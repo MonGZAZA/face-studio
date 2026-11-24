@@ -1,0 +1,187 @@
+/**
+ * Control catalogue, feature grouping and presets for the CAS-style shape editor.
+ *
+ * Every control has value range [-1, 1]. `rangeLabel` is the physical change at |value| = 1 for an
+ * average-sized adult face (it scales with the person's own IPD). Natural mode applies a soft knee
+ * above ~0.65, so the full physical range is only reachable in "free" (non-natural) mode.
+ */
+import type { ControlDef, FeatureId, Preset } from '../core/types';
+
+export interface ControlSpec extends ControlDef {
+  /** Weight of this control in the naturalness energy (higher = more visually sensitive). */
+  sensitivity: number;
+}
+
+const c = (
+  id: string,
+  feature: FeatureId,
+  label: string,
+  hint: string,
+  rangeLabel: string,
+  softLimit = 0.6,
+  sensitivity = 1,
+  textureOnly = false,
+  positiveOnly = textureOnly,
+): ControlSpec => ({
+  id, feature, label, hint, rangeLabel, softLimit, sensitivity,
+  ...(textureOnly ? { textureOnly } : {}),
+  ...(positiveOnly ? { positiveOnly } : {}),
+});
+
+/** Controls listed under "More" in their feature panel; the rest are the essentials shown first. */
+const ADVANCED = new Set<string>([
+  'chin.width',
+  'eyes.height',
+  'eyes.innerCorner',
+  'eyes.outerCorner',
+  'eyes.spacing',
+  'eyes.underEye',
+  'face.cheekFullness',
+  'face.forehead',
+  'face.jowls',
+  'face.length',
+  'face.midface',
+  'face.nasolabial',
+  'face.temples',
+  'jaw.angle',
+  'lips.cupidBow',
+  'lips.dimples',
+  'lips.philtrum',
+  'lips.position',
+  'nose.bridgeWidth',
+  'nose.hump',
+  'nose.length',
+  'nose.radix',
+  'nose.tipSize',
+]);
+
+const CONTROL_LIST: ControlSpec[] = [
+  // ---- Face shape (cheeks belong here) -------------------------------------------------------
+  c('face.width', 'face', 'Width', 'Slimmer or broader face from cheeks to jaw', '±3 mm per side', 0.6, 1.0),
+  c('face.length', 'face', 'Lower face', 'Shorter or longer lower third (nose to chin)', '±5 mm', 0.55, 1.1),
+  c('face.vline', 'face', 'V-line', 'Taper the jawline toward the chin for a V-shaped face', '±4 mm per side', 0.65, 0.85),
+  c('face.cheekbones', 'face', 'Cheekbones', 'Softer or more defined cheekbones', '±2.5 mm', 0.6, 0.9),
+  c('face.cheekFullness', 'face', 'Cheek fullness', 'Slimmer (buccal) or fuller lower cheeks', '±2 mm', 0.6, 0.9),
+  c('face.forehead', 'face', 'Forehead', 'Flatter or rounder, fuller forehead (augmentation)', '±3 mm', 0.6, 0.85),
+  c('face.temples', 'face', 'Temples', 'Hollower or fuller temples (filler)', '±2.5 mm', 0.6, 0.8),
+  c('face.midface', 'face', 'Apple cheeks', 'Flatter or fuller mid-cheek volume under the eyes', '±2.5 mm', 0.6, 0.9),
+  c('face.nasolabial', 'face', 'Smile lines', 'Deeper or softer nasolabial folds (filler)', '±1.5 mm', 0.6, 0.8),
+  c('face.jowls', 'face', 'Jowl lift', 'Heavier or lifted jowls along the jawline (face lift)', '±2.5 mm', 0.6, 0.9),
+  c('face.symmetry', 'face', 'Symmetry', 'Balance the left and right sides of your face (asymmetry correction)', '0-100% toward balanced', 0.75, 0.6, false, true),
+  // ---- Jaw & chin ------------------------------------------------------------------------------
+  c('jaw.width', 'jaw', 'Jaw width', 'Narrow or widen the jaw angles', '±4 mm per side', 0.6, 0.95),
+  c('jaw.angle', 'jaw', 'Jaw angle', 'Sharper or softer, rounder jaw corners', '±3 mm', 0.65, 0.8),
+  c('chin.projection', 'jaw', 'Chin forward', 'Move the chin forward or back in profile', '±6 mm', 0.6, 1.0),
+  c('chin.length', 'jaw', 'Chin length', 'Shorter or longer chin', '±4 mm', 0.6, 1.0),
+  c('chin.width', 'jaw', 'Chin width', 'Pointier or broader chin', '±2 mm per side', 0.6, 0.9),
+  // ---- Nose ------------------------------------------------------------------------------------
+  c('nose.bridge', 'nose', 'Bridge height', 'Lower or higher nasal bridge', '±3 mm', 0.65, 0.9),
+  c('nose.width', 'nose', 'Nose width', 'Narrow or widen the nostrils (alar base)', '±3 mm', 0.6, 1.0),
+  c('nose.tipProjection', 'nose', 'Tip projection', 'Tip sits closer to or further from the face', '±2.5 mm', 0.6, 1.0),
+  c('nose.tipRotation', 'nose', 'Tip rotation', 'Turn the tip down or up', '±6°', 0.55, 1.1),
+  c('nose.tipSize', 'nose', 'Tip size', 'Refined or rounder nose tip', '±12%', 0.6, 0.9),
+  c('nose.length', 'nose', 'Nose length', 'Shorter or longer nose', '±3 mm', 0.55, 1.1),
+  c('nose.radix', 'nose', 'Bridge start', 'Bridge starts lower or higher between the eyes (radix)', '±2.5 mm', 0.6, 0.9),
+  c('nose.hump', 'nose', 'Hump', 'Smooth out or add a bump on the bridge (dorsal hump)', '±1.5 mm', 0.6, 1.0),
+  c('nose.bridgeWidth', 'nose', 'Bridge width', 'Slimmer or wider bony bridge (osteotomy)', '±1.2 mm per side', 0.6, 0.95),
+  // ---- Eyes ------------------------------------------------------------------------------------
+  c('eyes.size', 'eyes', 'Size', 'Smaller or larger eyes', '±8%', 0.5, 1.25),
+  c('eyes.spacing', 'eyes', 'Spacing', 'Eyes closer together or further apart', '±3 mm', 0.5, 1.2),
+  c('eyes.height', 'eyes', 'Height', 'Move the eyes down or up', '±2 mm', 0.55, 1.1),
+  c('eyes.tilt', 'eyes', 'Tilt', 'Droopier or more lifted outer corners (canthal tilt)', '±6°', 0.6, 1.0),
+  c('eyes.crease', 'eyes', 'Double eyelid', 'Add a natural double-eyelid crease (right = higher, more defined)', 'crease 0-3 mm', 0.65, 0.35, true),
+  c('eyes.opening', 'eyes', 'Opening', 'Sleepier or more open eyes (ptosis correction)', '±12% height', 0.55, 1.15),
+  c('eyes.innerCorner', 'eyes', 'Inner corner', 'Open the inner corner (epicanthoplasty)', '±1.2 mm', 0.6, 1.0),
+  c('eyes.outerCorner', 'eyes', 'Outer corner', 'Lengthen the outer corner (lateral canthoplasty)', '±1.2 mm', 0.6, 1.0),
+  c('eyes.underEye', 'eyes', 'Under-eye', 'Hollower or smoother under-eye area (tear trough)', '±1.2 mm', 0.6, 0.8),
+  // ---- Brows -----------------------------------------------------------------------------------
+  c('brows.height', 'brows', 'Height', 'Lower or raise the brows', '±3 mm', 0.6, 0.85),
+  c('brows.tilt', 'brows', 'Arch', 'Flatter or more lifted brow tails', '±3 mm', 0.6, 0.85),
+  // ---- Lips ------------------------------------------------------------------------------------
+  c('lips.upper', 'lips', 'Upper lip', 'Thinner or fuller upper lip', '±2 mm', 0.6, 1.0),
+  c('lips.lower', 'lips', 'Lower lip', 'Thinner or fuller lower lip', '±2 mm', 0.6, 1.0),
+  c('lips.width', 'lips', 'Mouth width', 'Narrower or wider mouth', '±4 mm', 0.55, 1.05),
+  c('lips.position', 'lips', 'Mouth height', 'Move the mouth down or up', '±2 mm', 0.55, 1.05),
+  c('lips.corners', 'lips', 'Corners', 'Downturned or lifted mouth corners (soft smile)', '±2 mm', 0.6, 0.9),
+  c('lips.philtrum', 'lips', 'Lip lift', 'Longer or shorter skin between nose and lip (lip lift)', '±1.2 mm', 0.6, 0.95),
+  c('lips.cupidBow', 'lips', "Cupid's bow", "Softer or more defined cupid's bow peaks", '±0.6 mm', 0.6, 0.8),
+  c('lips.dimples', 'lips', 'Dimples', 'Add soft cheek dimples beside the mouth corners (dimpleplasty)', 'dimple 0-100%', 0.7, 0.3, true),
+];
+
+export const CONTROL_SPECS: ControlSpec[] = CONTROL_LIST.map((c) => (ADVANCED.has(c.id) ? { ...c, advanced: true } : c));
+
+export const FEATURE_LABELS: Record<Exclude<FeatureId, 'skin'>, string> = {
+  face: 'Face shape',
+  jaw: 'Jaw & chin',
+  nose: 'Nose',
+  eyes: 'Eyes',
+  brows: 'Brows',
+  lips: 'Lips',
+};
+
+/** Feature order shown in the UI. */
+export const FEATURE_ORDER: Exclude<FeatureId, 'skin'>[] = ['face', 'jaw', 'nose', 'eyes', 'brows', 'lips'];
+
+export const PRESETS: Preset[] = [
+  {
+    id: 'soft-vline',
+    label: 'Soft V-line',
+    description: 'Gently tapered jaw and slimmer lower cheeks',
+    params: { 'face.vline': 0.5, 'jaw.width': -0.3, 'face.cheekFullness': -0.2, 'chin.length': 0.15 },
+  },
+  {
+    id: 'refined-nose',
+    label: 'Refined nose',
+    description: 'Slimmer nostrils, neater tip and a touch more bridge',
+    params: { 'nose.width': -0.4, 'nose.tipSize': -0.4, 'nose.bridge': 0.3, 'nose.tipRotation': 0.15 },
+  },
+  {
+    id: 'brighter-eyes',
+    label: 'Brighter eyes',
+    description: 'Slightly larger eyes with a lifted outer corner',
+    params: { 'eyes.size': 0.35, 'eyes.tilt': 0.25, 'brows.height': 0.15 },
+  },
+  {
+    id: 'double-eyelid',
+    label: 'Double eyelid',
+    description: 'Natural tapered crease, slightly more open eyes and inner corner',
+    params: { 'eyes.crease': 0.6, 'eyes.opening': 0.25, 'eyes.innerCorner': 0.25 },
+  },
+  {
+    id: 'fuller-lips',
+    label: 'Fuller lips',
+    description: 'Natural-looking volume with softly lifted corners',
+    params: { 'lips.upper': 0.4, 'lips.lower': 0.3, 'lips.corners': 0.25 },
+  },
+  {
+    id: 'balanced-profile',
+    label: 'Balanced profile',
+    description: 'Stronger chin and bridge for a harmonious side view',
+    params: { 'chin.projection': 0.4, 'nose.bridge': 0.3, 'nose.tipProjection': 0.15, 'chin.length': 0.1 },
+  },
+  {
+    id: 'youthful-volume',
+    label: 'Youthful volume',
+    description: 'Soft fullness at temples, mid-cheeks and smile lines, like fat grafting',
+    params: { 'face.temples': 0.4, 'face.midface': 0.35, 'face.nasolabial': 0.4, 'face.forehead': 0.25, 'eyes.underEye': 0.3, 'face.jowls': 0.3 },
+  },
+  {
+    id: 'balanced-symmetry',
+    label: 'Balanced symmetry',
+    description: 'Evens out left/right differences while keeping your own features',
+    params: { 'face.symmetry': 0.6 },
+  },
+  {
+    id: 'thai-trend',
+    label: 'Thai trend',
+    description: 'Higher bridge, slimmer nose and a soft V-line',
+    params: {
+      'nose.bridge': 0.5,
+      'nose.width': -0.35,
+      'nose.tipProjection': 0.2,
+      'face.vline': 0.45,
+      'jaw.width': -0.25,
+      'chin.projection': 0.2,
+    },
+  },
+];

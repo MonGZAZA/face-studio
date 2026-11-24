@@ -1,0 +1,485 @@
+/* CHOM Face Studio - guided face scan. Mobile-first, one thumb, safe-area aware. */
+
+.scan-root {
+  --d900: #0F1218; --d800: #171B24; --d700: #222734; --d600: #32394B; --d500: #4D566E;
+  --rose300: #E4BAB5; --rose400: #D2928A; --rose500: #C06E64; --rose600: #AB534A;
+  --gold300: #ECD2A0; --gold400: #E1BC73; --gold500: #CCA04D;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--d900);
+  color: #fff;
+  font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+  z-index: 10;
+}
+
+.scan-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* selfie mirror: display only; frames + landmarks stay unmirrored */
+  background: var(--d900);
+}
+
+.scan-mesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 400ms ease;
+}
+.scan-root--success .scan-mesh { opacity: 0; }
+
+/* ---- Oval guide + ring ------------------------------------------------------------------------- */
+
+.scan-guide {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--safe-t) + 44%);
+  width: min(64vw, 38dvh, 320px);
+  aspect-ratio: 200 / 264;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.scan-guide__hole {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 200vmax rgba(15, 18, 24, 0.66);
+  transition: box-shadow 500ms ease;
+}
+.scan-root--starting .scan-guide__hole { box-shadow: 0 0 0 200vmax rgba(15, 18, 24, 0.9); }
+
+/* The SVG overhangs the oval by 30 units on every side: viewBox 260x324 around a 200x264 oval. */
+.scan-ring {
+  position: absolute;
+  left: -15%;
+  top: -11.3636%;
+  width: 130%;
+  height: 122.7273%;
+  overflow: visible;
+}
+
+.scan-ring__oval {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.5;
+  transition: stroke 400ms ease, stroke-width 400ms ease;
+}
+.scan-guide.is-frontal .scan-ring__oval { stroke: rgba(225, 188, 115, 0.75); }
+.scan-guide.is-success .scan-ring__oval { stroke: var(--gold400); stroke-width: 3; }
+
+.scan-tick {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transition: stroke 260ms ease, stroke-width 260ms ease;
+}
+.scan-tick.is-gap { stroke: rgba(255, 255, 255, 0.12); }
+.scan-tick.is-lit {
+  stroke: var(--gold400);
+  stroke-width: 3.2;
+  filter: drop-shadow(0 0 2px rgba(225, 188, 115, 0.65));
+}
+.scan-guide.is-success .scan-tick.is-lit { stroke: var(--gold300); }
+
+.scan-pointer {
+  fill: var(--rose300);
+  filter: drop-shadow(0 0 4px rgba(228, 186, 181, 0.9));
+  transition: opacity 200ms ease;
+}
+
+/* Capture flash on the oval */
+.scan-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--gold300), 0 0 28px rgba(236, 210, 160, 0.55);
+  opacity: 0;
+  animation: scan-flash 520ms ease-out;
+}
+@keyframes scan-flash {
+  0% { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+/* ---- Direction arrows -------------------------------------------------------------------------- */
+
+.scan-arrow {
+  position: absolute;
+  display: flex;
+  color: var(--gold300);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.5));
+}
+.scan-arrow svg { width: 26px; height: 26px; margin: 0 -7px; }
+.scan-arrow svg:nth-child(1) { animation: scan-chev 1.2s infinite; }
+.scan-arrow svg:nth-child(2) { animation: scan-chev 1.2s 0.15s infinite; }
+.scan-arrow svg:nth-child(3) { animation: scan-chev 1.2s 0.3s infinite; }
+.scan-arrow.is-on { opacity: 1; }
+@keyframes scan-chev { 0%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+
+/* Base chevrons point left; nearest chevron (first) leads. */
+.scan-arrow--left { right: 104%; top: 50%; transform: translateY(-50%); animation: scan-nudge-x 1.2s ease-in-out infinite; }
+.scan-arrow--right { left: 104%; top: 50%; transform: translateY(-50%) rotate(180deg); animation: scan-nudge-x-r 1.2s ease-in-out infinite; }
+.scan-arrow--up { left: 50%; bottom: 106%; transform: translateX(-50%) rotate(90deg); }
+.scan-arrow--down { left: 50%; top: 106%; transform: translateX(-50%) rotate(-90deg); }
+@keyframes scan-nudge-x { 0%, 100% { margin-right: 0; } 50% { margin-right: 6px; } }
+@keyframes scan-nudge-x-r { 0%, 100% { margin-left: 0; } 50% { margin-left: 6px; } }
+
+/* ---- Success ----------------------------------------------------------------------------------- */
+
+.scan-success {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.scan-success svg { width: 34%; animation: scan-pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.scan-success circle { fill: rgba(15, 18, 24, 0.55); stroke: var(--gold400); stroke-width: 2; }
+.scan-success path {
+  fill: none; stroke: var(--gold300); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 40; stroke-dashoffset: 40; animation: scan-draw 420ms 160ms ease-out forwards;
+}
+@keyframes scan-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes scan-draw { to { stroke-dashoffset: 0; } }
+
+/* ---- Top bar ----------------------------------------------------------------------------------- */
+
+.scan-top {
+  position: absolute;
+  top: calc(var(--safe-t) + 12px);
+  left: calc(var(--safe-l) + 16px);
+  right: calc(var(--safe-r) + 16px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.scan-top--static { position: static; margin-bottom: 8px; }
+.scan-top__progress {
+  font-family: 'Mitr', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  color: var(--gold300);
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+  text-align: center;
+}
+.scan-top__spacer { width: 48px; }
+
+.scan-iconbtn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(23, 27, 36, 0.6);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+.scan-iconbtn:active { transform: scale(0.94); }
+
+.scan-pill {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(225, 188, 115, 0.5);
+  background: rgba(23, 27, 36, 0.6);
+  color: var(--gold300);
+  font: 500 16px 'Mitr', sans-serif;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  animation: scan-fade-in 300ms ease both;
+}
+
+/* ---- Prompt ------------------------------------------------------------------------------------ */
+
+.scan-prompt {
+  position: absolute;
+  left: calc(var(--safe-l) + 20px);
+  right: calc(var(--safe-r) + 20px);
+  bottom: calc(var(--safe-b) + clamp(28px, 7dvh, 64px));
+  text-align: center;
+  z-index: 2;
+}
+.scan-prompt__text {
+  margin: 0;
+  font-family: 'Mitr', sans-serif;
+  font-weight: 500;
+  font-size: clamp(24px, 7vw, 32px);
+  line-height: 1.2;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  animation: scan-rise 280ms ease both;
+}
+.scan-prompt__th {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.scan-prompt__hint {
+  margin: 14px auto 0;
+  max-width: 30ch;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.scan-prompt.is-problem .scan-prompt__text { color: var(--rose300); }
+.scan-prompt.is-problem .scan-prompt__text::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--rose400);
+  vertical-align: 0.15em;
+  box-shadow: 0 0 0 4px rgba(210, 146, 138, 0.25);
+}
+.scan-root--success .scan-prompt__text { color: var(--gold300); }
+
+@keyframes scan-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes scan-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.scan-spinner {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--gold400);
+  animation: scan-spin 0.9s linear infinite;
+}
+@keyframes scan-spin { to { transform: rotate(360deg); } }
+
+/* ---- Intro / error sheets ---------------------------------------------------------------------- */
+
+.scan-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-t) + 12px) calc(var(--safe-r) + 24px) calc(var(--safe-b) + 24px) calc(var(--safe-l) + 24px);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(192, 110, 100, 0.22), transparent 60%),
+    radial-gradient(90% 50% at 50% 100%, rgba(204, 160, 77, 0.12), transparent 70%),
+    var(--d900);
+  overflow-y: auto;
+  user-select: text;
+  animation: scan-fade-in 260ms ease both;
+}
+.scan-sheet .scan-top { margin-left: -8px; }
+
+.scan-intro__hero {
+  display: grid;
+  place-items: center;
+  margin: 4px 0 18px;
+}
+.scan-intro__hero svg { width: min(38vw, 150px); height: auto; overflow: visible; }
+.hero-oval { fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; }
+.hero-arc {
+  fill: none;
+  stroke: var(--gold400);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 90 400;
+  transform-origin: 80px 100px;
+  animation: hero-sweep 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(225, 188, 115, 0.5));
+}
+.hero-face { fill: none; stroke: var(--rose300); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform-origin: 80px 100px; animation: hero-turn 3.2s ease-in-out infinite; }
+@keyframes hero-sweep { 0% { transform: rotate(-40deg); } 50% { transform: rotate(200deg); } 100% { transform: rotate(320deg); } }
+@keyframes hero-turn { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-8px) scaleX(0.92); } 65% { transform: translateX(8px) scaleX(0.92); } }
+
+.scan-title {
+  margin: 0;
+  font-family: 'Mitr', sans-serif;
+  font-weight: 500;
+  font-size: clamp(28px, 8vw, 34px);
+  line-height: 1.15;
+  text-align: center;
+}
+.scan-title-th {
+  margin: 6px 0 0;
+  text-align: center;
+  color: var(--rose300);
+  font-size: 16px;
+}
+.scan-lead {
+  margin: 14px auto 0;
+  max-width: 34ch;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.scan-tips {
+  list-style: none;
+  margin: 26px auto 0;
+  padding: 0;
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 10px;
+}
+.scan-tip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(34, 39, 52, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.scan-tip__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(225, 188, 115, 0.12);
+  color: var(--gold400);
+}
+.scan-tip__title { display: block; font-size: 17px; font-weight: 500; }
+.scan-tip__th { display: block; font-size: 14px; color: rgba(255, 255, 255, 0.55); margin-top: 2px; }
+
+.scan-actions {
+  /* Sticky so the primary action is always on screen, even when the tips overflow a short phone.
+     The negative bottom / margin cancel the sheet's bottom padding; the gradient fades the tips out. */
+  --sheet-pad-b: calc(var(--safe-b) + 24px);
+  position: sticky;
+  bottom: calc(-1 * var(--sheet-pad-b));
+  z-index: 1;
+  margin: auto auto calc(-1 * var(--sheet-pad-b));
+  padding: 28px 0 var(--sheet-pad-b);
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 12px;
+  background: linear-gradient(to bottom, rgba(15, 18, 24, 0), var(--d900) 26px);
+}
+.scan-btn {
+  min-height: 58px;
+  border-radius: 18px;
+  border: 0;
+  font: 500 18px 'Mitr', sans-serif;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.scan-btn:active { transform: scale(0.98); filter: brightness(0.95); }
+.scan-btn--primary {
+  color: var(--d900);
+  background: linear-gradient(135deg, var(--gold300), var(--gold400) 45%, var(--rose400));
+  box-shadow: 0 10px 30px rgba(210, 146, 138, 0.28);
+}
+.scan-btn--ghost {
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.scan-btn:focus-visible, .scan-iconbtn:focus-visible, .scan-pill:focus-visible {
+  outline: 3px solid var(--gold300);
+  outline-offset: 3px;
+}
+.scan-privacy {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.scan-error__icon {
+  margin: 8vh auto 22px;
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: rgba(192, 110, 100, 0.16);
+  color: var(--rose300);
+}
+
+/* Typical phones (360x640 .. 390x844 with browser bars): compact hero and tips so the whole intro fits. */
+@media (max-height: 820px) {
+  .scan-intro__hero { margin: 0 0 10px; }
+  .scan-intro__hero svg { width: 96px; }
+  .scan-lead { font-size: 15px; line-height: 1.5; }
+  .scan-tips { margin-top: 18px; gap: 8px; }
+  .scan-tip { padding: 8px 12px; gap: 12px; border-radius: 14px; }
+  .scan-tip__icon { width: 36px; height: 36px; border-radius: 11px; }
+  .scan-tip__title { font-size: 16px; }
+  .scan-tip__th { font-size: 13px; }
+  .scan-actions { padding-top: 20px; }
+}
+
+/* Short screens (landscape phones / small devices) */
+@media (max-height: 620px) {
+  .scan-intro__hero { display: none; }
+  .scan-tips { margin-top: 16px; }
+  .scan-prompt__hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-arrow, .scan-arrow svg, .hero-arc, .hero-face, .scan-flash, .scan-prompt__text { animation: none !important; }
+  .scan-arrow.is-on svg { opacity: 1; }
+}
+
+/* Photo fallback on the error sheet */
+.scan-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.scan-note { margin: 0; text-align: center; font-size: 14px; color: var(--rose300); }
+
+/* Real-device diagnostics (?debug=1). */
+.scan-debug {
+  position: absolute; z-index: 20; left: 8px; top: calc(env(safe-area-inset-top, 0px) + 64px);
+  max-width: min(92vw, 360px); padding: 8px 10px; border-radius: 10px;
+  background: rgba(0, 0, 0, 0.72); color: #9ef0b8; font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.scan-debug pre { margin: 0 0 6px; white-space: pre-wrap; }
+.scan-debug button {
+  min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(158, 240, 184, 0.5);
+  background: transparent; color: #9ef0b8; font: inherit; cursor: pointer;
+}
+
+/* Face-tracking download / preparation bar (scan start). */
+.scan-load {
+  position: relative; width: min(260px, 70vw); height: 8px; margin: 14px auto 0;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: visible;
+}
+.scan-load__bar {
+  height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e4bab5, #c98f88);
+  transition: width 0.25s ease-out;
+}
+.scan-load.is-indeterminate { overflow: hidden; }
+.scan-load.is-indeterminate .scan-load__bar { width: 35%; animation: scan-load-slide 1.3s ease-in-out infinite; }
+.scan-load__pct {
+  position: absolute; right: 0; top: 12px; font-size: 12px; font-variant-numeric: tabular-nums; opacity: 0.8;
+}
+@keyframes scan-load-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }
+@media (prefers-reduced-motion: reduce) {
+  .scan-load.is-indeterminate .scan-load__bar { animation: none; width: 100%; opacity: 0.5; }
+}
