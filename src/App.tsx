@@ -157,7 +157,7 @@ export default function App() {
         setPhase({ kind: 'processing', title, stage, fraction });
       });
       track('reconstruct_done', { source: scan.source, views: scan.views.length, ms: Math.round(performance.now() - t0) });
-      if (import.meta.env.DEV) void import('./devCapture').then((m) => m.uploadDevModel(model));
+      if (import.meta.env.DEV) void import('./devCapture').then((m) => { m.uploadDevModel(model); m.uploadDevScan(scan); });
       openStudio(model, id);
     } catch (err) {
       console.error(err);

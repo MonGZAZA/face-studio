@@ -35,12 +35,13 @@ function devModelRoute(req, res) {
     req.on('end', () => { console.log(`  [scan] ${body.slice(0, 300)}`); res.writeHead(204); res.end(); });
     return true;
   }
-  if (req.method === 'POST' && req.url === '/__dev/model') {
+  if (req.method === 'POST' && (req.url === '/__dev/model' || req.url === '/__dev/scan')) {
+    const prefix = req.url === '/__dev/scan' ? 'scan' : 'model';
     const chunks = [];
     req.on('data', (c) => chunks.push(c));
     req.on('end', () => {
       fs.mkdirSync(CAPTURES, { recursive: true });
-      const file = path.join(CAPTURES, `model-${Date.now()}.json`);
+      const file = path.join(CAPTURES, `${prefix}-${Date.now()}.json`);
       fs.writeFileSync(file, Buffer.concat(chunks));
       console.log(`  [dev] model from ${req.socket.remoteAddress} saved: ${file}`);
       res.writeHead(204); res.end();
@@ -49,7 +50,7 @@ function devModelRoute(req, res) {
   }
   const m = req.method === 'GET' && req.url?.match(/^\/__dev\/model\/([\w-]+)$/);
   if (m) {
-    const files = fs.existsSync(CAPTURES) ? fs.readdirSync(CAPTURES).filter((f) => f.endsWith('.json')).sort() : [];
+    const files = fs.existsSync(CAPTURES) ? fs.readdirSync(CAPTURES).filter((f) => f.startsWith('model-') && f.endsWith('.json')).sort() : [];
     const name = m[1] === 'latest' ? files[files.length - 1] : files.find((f) => f.startsWith(m[1]));
     if (!name) { res.writeHead(404); res.end(); return true; }
     res.writeHead(200, { 'content-type': 'application/json' });

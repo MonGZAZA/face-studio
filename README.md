@@ -428,3 +428,15 @@ Every control is checked by the editing tests:
 - **Balance proportions** (Nose tab, `src/edit/suggest.ts`): a greedy search over 10 nose controls on the engine's natural-mode output. It looks for the smallest change that brings nose width ÷ inner-eye distance, the Goode ratio and the nasofrontal and nasolabial angles into their typical ranges. Tested: it more than halves the out-of-range penalty, stays natural (≥ 70), touches only nose controls, and leaves a balanced nose almost alone.
 - **Jaw tab** is grouped into Jaw / Chin.
 - **Balance profile** (Jaw / Chin tab): the same search over chin forward and length, lip position and lower-face length. It targets the E-line, facial thirds and the lower-third split. Both Balance buttons change only their own controls, so edits elsewhere (lips, face) are kept, and Undo reverts them. On the test scan it moves the chin forward to bring the lower lip back within the E-line range.
+
+### Depth accuracy: parallax-driven fusion
+
+MediaPipe's per-frame depth is a regression pulled toward an average face, so a nose that projects more than average comes out flatter. `fuseShape` now sets its depth trust from the spread of head angles:
+
+- **Single photo or under ~15° of yaw:** unchanged. The regressed depth is trusted at 0.25, with a prior toward the canonical depth.
+- **50° or more (a normal scan):** 0.05, with a weaker prior, so the side views' image positions triangulate the real depth.
+- **In between:** a smooth blend.
+
+On a synthetic face whose nose projects 4.5 mm more than average, with the detector's depth fully biased to the average and 0.8 px landmark noise, mean error drops from 0.85 mm to under 0.6 mm and most of the real extra projection is recovered. `src/review/reconstruction.depth.test.ts` guards this.
+
+Real-data check: in dev, `dev:phone` also saves each scan's raw landmarks (`.dev-captures/scan-*.json`, no images), so the fusion can be compared on real scans.

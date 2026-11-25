@@ -60,3 +60,18 @@ export async function loadDevModel(): Promise<FaceModel | null> {
   if (!res.ok) throw new Error(`dev model: HTTP ${res.status}`);
   return dec(await res.json()) as FaceModel;
 }
+
+/**
+ * Phone side: the scan's raw landmarks per view (no images; a few KB per frame) so fusion settings can be
+ * compared on real data on the PC (re-run fuseShape on these observations).
+ */
+export function uploadDevScan(scan: import('./core/types').ScanResult): void {
+  if (!import.meta.env.DEV || location.protocol !== 'https:') return;
+  const views = scan.views.map((v) => ({
+    landmarks: v.landmarks, transform: v.transform, width: v.image.width, height: v.image.height,
+    yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, sharpness: v.sharpness,
+  }));
+  void fetch('/__dev/scan', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(enc({ kind: 'scan-landmarks', source: scan.source, frontalIndex: scan.frontalIndex, views })) })
+    .catch(() => { /* not running behind dev-phone */ });
+}

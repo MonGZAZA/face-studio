@@ -192,8 +192,9 @@ export function fuseShape(views: ViewObservation[], opts: FusionOptions = {}): F
   if (valid.length === 0) throw new Error('fuseShape: no view has a full set of face landmarks');
   const K = valid.length;
   const iterations = opts.iterations ?? 4;
-  const lambda = opts.depthWeight ?? 0.25;
-  const priorZ = (opts.priorDepth ?? 0.35) / K;
+  // Depth trust is decided below from the spread of head angles (parallax), unless given.
+  let lambda = opts.depthWeight ?? 0.25;
+  let priorZ = (opts.priorDepth ?? 0.35) / K;
   const priorXY = (opts.priorPlane ?? 0.02) / K;
   const smoothing = opts.smoothing ?? 0.5;
   const ipdCm = opts.ipdCm ?? DEFAULT_IPD_CM;
@@ -225,6 +226,19 @@ export function fuseShape(views: ViewObservation[], opts: FusionOptions = {}): F
   if (dist.some((d) => d !== null)) {
     relift();
     for (let k = 0; k < K; k++) if (dist[k] !== null) sims[k] = hornSimilarity(est, obs[k], baseRigid);
+  }
+  // Parallax-driven depth. MediaPipe's z is a regression pulled toward an average face, so with a single
+  // frontal view it is all we have (trusted at 0.25 + a prior toward the canonical depth). When the views
+  // span a wide yaw range, the image-plane positions in the side views triangulate the real depth: trust
+  // the regressed z much less and the prior less. On a synthetic face whose nose projects 4.5 mm more than
+  // average, with depth fully biased to the average, mean error drops 0.85 -> ~0.45 mm and the recovered
+  // nose projection goes from 4.1 mm short to ~2 mm short (src/review/reconstruction.depth.test.ts).
+  if (opts.depthWeight === undefined && K >= 3) {
+    const yaws = sims.map((s) => poseFromRotation(s.R).yawDeg);
+    const span = Math.max(...yaws) - Math.min(...yaws);
+    const t = smoothstep(15, 50, span);
+    lambda = 0.25 + (0.05 - 0.25) * t;
+    if (opts.priorDepth === undefined) priorZ = (0.35 + (0.1 - 0.35) * t) / K;
   }
   const vis = obs.map(() => new Float64Array(N));
   const robustW = obs.map(() => new Float64Array(N).fill(1));
