@@ -158,6 +158,13 @@ export default function App() {
         if (job.current !== id) return;
         setPhase({ kind: 'processing', title, stage, fraction });
       });
+      // Match the 3D profile (nose, lips, chin) to the outline in the side views. Off with ?profileFit=0.
+      if (scan.source !== 'photo' && new URLSearchParams(location.search).get('profileFit') !== '0') {
+        if (job.current === id) setPhase({ kind: 'processing', title, stage: 'Refining profile', fraction: 0.98 });
+        const { refineProfile } = await import('./reconstruct/profileRefine');
+        const fit = await refineProfile(model);
+        if (fit) model.stats.profileFit = fit;
+      }
       track('reconstruct_done', { source: scan.source, views: scan.views.length, ms: Math.round(performance.now() - t0) });
       if (import.meta.env.DEV) void import('./devCapture').then((m) => { m.uploadDevModel(model); });
       openStudio(model, id);

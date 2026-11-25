@@ -8,13 +8,13 @@
  *   3. 'Finishing': assemble the FaceModel and stats.
  * Yields to the event loop between stages so the UI can animate progress.
  */
-import type { CapturedView, FaceModel, HairView, ProgressFn, ScanResult } from '../core/types';
+import type { CapturedView, FaceModel, HairView, ProfileView, ProgressFn, ScanResult } from '../core/types';
 import { blurChannel, createImage, type RGBAImage } from '../core/image';
 import { MESH_VERTEX_COUNT, TEXTURE_SIZE } from '../core/types';
 import { CANONICAL_TRIANGLES, CANONICAL_UVS } from '../data/canonicalFace';
 import { bakeTexture, type BakeView } from './bake';
 import { delightTexture } from './delight';
-import { fuseShape, type FusionOptions, type ViewObservation } from './fusion';
+import { distanceFromIris, fuseShape, type FusionOptions, type ViewObservation } from './fusion';
 import { clamp } from './math';
 import { getTexelRaster } from './raster';
 
@@ -96,7 +96,7 @@ export function selectBakeViews(
 }
 
 /** Up to `max` frames spread over yaw (reference first), downscaled for hair segmentation. */
-function pickHairViews(views: ScanResult['views'], alignments: { sim: { s: number; R: ArrayLike<number>; t: ArrayLike<number> }; yawDeg: number }[], ref: number, max = 6): HairView[] {
+function pickHairViews(views: ScanResult['views'], alignments: { sim: { s: number; R: ArrayLike<number>; t: ArrayLike<number> }; yawDeg: number }[], ref: number, max = 6, dist?: (number | null)[]): HairView[] {
   const chosen = [ref];
   const order = alignments.map((a, k) => ({ k, y: a.yawDeg })).filter((o) => o.k !== ref);
   // Greedy farthest-yaw selection (covers left and right profiles first, then in between).
@@ -118,8 +118,59 @@ function pickHairViews(views: ScanResult['views'], alignments: { sim: { s: numbe
       image: f < 1 ? downscale(img, f) : img,
       sim: { s: sim.s * f, R: Array.from(sim.R), t: Array.from(sim.t).map((v) => v * f) },
       yawDeg: alignments[k].yawDeg,
+      distanceCm: dist?.[k] ?? undefined,
     };
   });
+}
+
+/**
+ * Full-resolution face crops of the most turned frames (up to 2 per side, |yaw| >= 35 deg) for the
+ * profile silhouette fit: the face fills the crop at native camera resolution (vs ~190 px tall in the
+ * 720 px hair views), so the outline is located to a fraction of a millimetre.
+ */
+export function pickProfileViews(
+  views: ScanResult['views'], alignments: { sim: { s: number; R: ArrayLike<number>; t: ArrayLike<number> }; yawDeg: number }[],
+  dist: (number | null)[] | undefined, maxSide = 900,
+): ProfileView[] {
+  const out: ProfileView[] = [];
+  for (const sign of [1, -1]) {
+    const cand = alignments.map((a, k) => ({ k, y: a.yawDeg * sign })).filter((c) => c.y >= 35).sort((a, b) => b.y - a.y).slice(0, 2);
+    for (const { k } of cand) {
+      const v = views[k], img = v.image, W = img.width, H = img.height;
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (let i = 0; i < 468; i++) {
+        const x = v.landmarks[i * 3] * W, y = v.landmarks[i * 3 + 1] * H;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      const mx = (x1 - x0) * 0.35, my = (y1 - y0) * 0.25;
+      const cx0 = Math.max(0, Math.floor(x0 - mx)), cy0 = Math.max(0, Math.floor(y0 - my));
+      const cx1 = Math.min(W, Math.ceil(x1 + mx)), cy1 = Math.min(H, Math.ceil(y1 + my));
+      const cw = cx1 - cx0, ch = cy1 - cy0;
+      if (cw < 32 || ch < 32) continue;
+      const crop = createImage(cw, ch);
+      for (let y = 0; y < ch; y++) crop.data.set(img.data.subarray(((cy0 + y) * W + cx0) * 4, ((cy0 + y) * W + cx1) * 4), y * cw * 4);
+      const f = Math.min(1, maxSide / Math.max(cw, ch));
+      const image = f < 1 ? downscale(crop, f) : crop;
+      const fx = image.width / cw, fy = image.height / ch;
+      const sim = alignments[k].sim;
+      const lm = new Float32Array(v.landmarks.length);
+      for (let i = 0; i < lm.length / 3; i++) {
+        lm[i * 3] = (v.landmarks[i * 3] * W - cx0) / cw;
+        lm[i * 3 + 1] = (v.landmarks[i * 3 + 1] * H - cy0) / ch;
+        lm[i * 3 + 2] = v.landmarks[i * 3 + 2];
+      }
+      out.push({
+        image,
+        // px_crop = (px - cx0) * fx ; py_crop = (py - cy0) * fy with py = -(s R1.p + t1).
+        sim: { s: sim.s * fx, R: Array.from(sim.R), t: [(sim.t[0] - cx0) * fx, (sim.t[1] + cy0) * fy, sim.t[2] * fx] },
+        yawDeg: alignments[k].yawDeg,
+        landmarks: lm,
+        principal: [(W / 2 - cx0) * fx, (H / 2 - cy0) * fy],
+        distanceCm: dist?.[k] ?? undefined,
+      });
+    }
+  }
+  return out;
 }
 
 /** Luminance unsharp mask: L' = L + amount * (L - blur(L)), applied as an RGB gain where coverage > 0. */
@@ -246,7 +297,11 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
       meanResidualCm: fused.meanResidualCm,
     },
   };
-  model.hairViews = pickHairViews(views, fused.alignments, ref);
+  // Perspective distance per view (same rule as the fusion) so later steps can re-project like the photo.
+  const dists = scan.source === 'photo' ? undefined
+    : views.map((v) => distanceFromTransform(v.transform) ?? distanceFromIris(v.landmarks, v.image.width, v.image.height));
+  model.hairViews = pickHairViews(views, fused.alignments, ref, 6, dists);
+  if (scan.source !== 'photo') model.profileViews = pickProfileViews(views, fused.alignments, dists);
   report('Finishing', 1);
   return model;
 }

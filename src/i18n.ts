@@ -204,6 +204,7 @@ const TH: Record<string, string> = {
   'Loading': 'กำลังโหลด', 'Getting things ready': 'กำลังเตรียมพร้อม', 'Preparing': 'กำลังเตรียม', 'Loading sample': 'กำลังโหลดหน้าตัวอย่าง',
   'Preparing a sample face': 'กำลังเตรียมหน้าตัวอย่าง', 'Reading your photo': 'กำลังอ่านรูปของคุณ', 'Finding your face': 'กำลังค้นหาใบหน้า',
   'Building your face from the photo': 'กำลังสร้างใบหน้าจากรูปถ่าย', 'Building your 3D face': 'กำลังสร้างใบหน้า 3D ของคุณ',
+  'Refining profile': 'กำลังปรับเส้นโครงหน้าด้านข้าง',
   'Aligning views': 'กำลังจัดเรียงมุมภาพ', 'Building 3D shape': 'กำลังสร้างรูปทรง 3D', 'Painting skin texture': 'กำลังลงสีผิว', 'Finishing': 'กำลังเก็บรายละเอียด',
   'Everything runs on your device, nothing is uploaded.': 'ทุกอย่างทำงานบนเครื่องของคุณ ไม่มีการอัปโหลด',
   'Natural limits keep every change realistic.': 'ขีดจำกัดธรรมชาติช่วยให้ทุกการปรับดูสมจริง',

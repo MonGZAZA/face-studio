@@ -69,13 +69,35 @@ export interface FaceModel {
    * Used to capture the real hair (segmentation) for the 3D head. Absent for 'sample'.
    */
   hairViews?: HairView[];
-  stats: { viewsUsed: number; yawRangeDeg: [number, number]; meanResidualCm: number };
+  /**
+   * Full-resolution face crops of the most turned scan frames, for the profile silhouette fit: the
+   * crop's own landmarks (normalised to the crop), the similarity into crop pixels, the frame's
+   * principal point in crop pixels and the camera distance used by the fusion. Absent for photos.
+   */
+  profileViews?: ProfileView[];
+  stats: {
+    viewsUsed: number; yawRangeDeg: [number, number]; meanResidualCm: number;
+    /** Profile silhouette fit (side-view outline): views used and the largest depth correction. */
+    profileFit?: { views: number; maxCorrectionMm: number };
+  };
+}
+
+export interface ProfileView {
+  image: RGBAImage;
+  sim: { s: number; R: ArrayLike<number>; t: ArrayLike<number> };
+  yawDeg: number;
+  landmarks: Float32Array;
+  /** Principal point (optical centre of the original frame) in crop pixels. */
+  principal: [number, number];
+  distanceCm?: number;
 }
 
 export interface HairView {
   image: RGBAImage;
   sim: { s: number; R: ArrayLike<number>; t: ArrayLike<number> };
   yawDeg: number;
+  /** Camera distance (cm) of the face in this frame (perspective); absent for photos / old models. */
+  distanceCm?: number;
 }
 
 export type ProgressFn = (stage: string, fraction: number) => void;

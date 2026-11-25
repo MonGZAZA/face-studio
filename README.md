@@ -341,6 +341,8 @@ Contract: `docs/face-studio-integration.md` (v1, owned by the website side). Stu
 
 ## Next steps
 
+Research-backed improvement ideas, with sources and a ranked roadmap, are in [docs/RESEARCH_NOTES.md](docs/RESEARCH_NOTES.md).
+
 1. Real-device testing with debug logs. Then tune the scan thresholds and blemish detection, and confirm the transformation-matrix convention.
 2. Surgeon review of control ranges, presets, proportion norms and naturalness weights.
 3. Denser geometry (photometric refinement or a learned 3DMM / depth network), plus separate eyeballs and teeth.
@@ -440,3 +442,21 @@ MediaPipe's per-frame depth is a regression pulled toward an average face, so a 
 On a synthetic face whose nose projects 4.5 mm more than average, with the detector's depth fully biased to the average and 0.8 px landmark noise, mean error drops from 0.85 mm to under 0.6 mm and most of the real extra projection is recovered. `src/review/reconstruction.depth.test.ts` guards this.
 
 Real-data check: in dev, `dev:phone` also saves each scan's raw landmarks (`.dev-captures/scan-*.json`, no images), so the fusion can be compared on real scans.
+
+### Profile silhouette fit (`src/reconstruct/silhouette.ts`, `profileRefine.ts`)
+
+After reconstruction, the most turned scan frames (kept as full-resolution face crops,
+`model.profileViews`) are segmented with the multi-class selfie segmenter, and the depth of the
+midline profile (bridge, tip, columella, lips, chin) is nudged so the 3D outline matches the outline in
+the photos. Safeguards, because on real scans a few px of pose error can read as millimetres:
+
+- the model is re-projected with the **same perspective as the photo** (camera distance per view, the
+  fusion's own value) and **re-aligned per view** on landmarks away from the profile (eyes, brows,
+  forehead, cheekbones), so pose and perspective are not mistaken for shape;
+- only outline points near the midline count (at ~55° the far cheek, not the chin, is the outline);
+- a correction is applied only where **both sides of the face agree within 1.5 mm** (or a clean
+  ≥60° profile saw it), across **at least two neighbouring profile points**, capped at 6 mm.
+
+Synthetic tests recover a 3 mm more projected nose to ~0.7 mm. On the first real scan (old upload,
+720 px side views, 51–56° only) the evidence did not agree, so nothing was changed: new scans store
+full-resolution crops for a fair test. Turn it off with `?profileFit=0`.
