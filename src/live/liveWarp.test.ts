@@ -73,7 +73,8 @@ describe('live mirror warp', () => {
 
   it('every triangle index is valid and the band is drawn before the face', () => {
     const w = computeLiveWarp(base, base, liveLandmarks(), W, H, CANONICAL_TRIANGLES);
-    for (const t of w.tris) expect(t).toBeLessThan(w.vertexCount);
-    expect(w.tris.length).toBeGreaterThan(CANONICAL_TRIANGLES.length);
+    for (const t of [...w.bandTris, ...w.faceTris]) expect(t).toBeLessThan(w.vertexCount);
+    expect(w.faceTris.length).toBe(CANONICAL_TRIANGLES.length);
+    expect(w.bandTris.length).toBeGreaterThan(0);
   });
 });

@@ -12,3 +12,4 @@ Caveat noted on Commons: the UK and Hong Kong give computer-generated works 50 y
 ## Models
 
 - `public/models/hair_segmenter.tflite`: MediaPipe HairSegmenter, Apache-2.0. Source: https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Hair
+- `public/models/selfie_multiclass_256x256.tflite`: MediaPipe multi-class selfie segmenter (hair, body skin, face skin, clothes, accessories), Apache-2.0. Source: https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite
