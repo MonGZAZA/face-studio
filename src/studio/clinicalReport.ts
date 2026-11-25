@@ -10,7 +10,7 @@ import type { ProcedureMatch } from '../chom/procedures';
 import type { ViewName } from './featureViews';
 
 export interface ClinicalReportInput {
-  tiles: { view: ViewName; before: HTMLCanvasElement; after: HTMLCanvasElement; heat: HTMLCanvasElement }[];
+  tiles: { view: ViewName; label?: string; before: HTMLCanvasElement; after: HTMLCanvasElement; heat: HTMLCanvasElement }[];
   metricsBefore: Metric[];
   metricsAfter: Metric[];
   procedures: ProcedureMatch[];
@@ -71,8 +71,11 @@ export async function buildClinicalReport(r: ClinicalReportInput): Promise<Blob>
       g.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2 - src.height * 0.02, sw, sh, x, y, tileW, tileH);
       g.restore();
       if (ci === 0) {
-        g.fillStyle = 'rgba(15,18,24,0.78)'; roundRect(g, x + 10, y + 10, 150, 30, 15); g.fill();
-        g.fillStyle = TEXT; g.font = body(16, 600); g.fillText(VIEW_LABEL[tile.view][r.th ? 1 : 0], x + 22, y + 31);
+        const lab = tile.label ?? VIEW_LABEL[tile.view][r.th ? 1 : 0];
+        g.font = body(16, 600);
+        const lw = Math.max(150, g.measureText(lab).width + 28);
+        g.fillStyle = 'rgba(15,18,24,0.78)'; roundRect(g, x + 10, y + 10, lw, 30, 15); g.fill();
+        g.fillStyle = TEXT; g.fillText(lab, x + 22, y + 31);
       }
     });
   });

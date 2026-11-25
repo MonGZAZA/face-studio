@@ -998,3 +998,15 @@ p { margin: 0; }
 /* Sub-groups inside a feature panel (nose: Bridge / Tip / Nostrils). */
 .slider-group + .slider-group { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .slider-group__title { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold, #ECD2A0); opacity: .9; }
+
+/* Phones: compact toolbar chips so the rows take less of the face area. */
+@media (max-width: 600px) {
+  .hair-row { top: calc(var(--safe-t) + 112px); gap: 5px; }
+  .view-row { top: calc(var(--safe-t) + 146px); gap: 5px; }
+  .heat-legend { top: calc(var(--safe-t) + 178px); }
+  .hair-row .hair-chip, .view-row .hair-chip { height: 28px; padding: 0 10px; font-size: 12.5px; }
+  .morph-bar { bottom: calc(var(--safe-b) + 68px); }
+}
+
+/* Nose shape presets above the nose sliders. */
+.shape-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }

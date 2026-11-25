@@ -483,3 +483,10 @@
 @media (prefers-reduced-motion: reduce) {
   .scan-load.is-indeterminate .scan-load__bar { animation: none; width: 100%; opacity: 0.5; }
 }
+
+/* Detail level next to the scan percentage. */
+.scan-detail { display: block; font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 11.5px; letter-spacing: 0; margin-top: 2px; opacity: .9; }
+.scan-detail small { display: block; font-size: 10.5px; opacity: .75; }
+.scan-detail--basic { color: #cfc6bd; }
+.scan-detail--good { color: #ecd2a0; }
+.scan-detail--great { color: #8fdcb3; }

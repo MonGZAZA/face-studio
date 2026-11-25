@@ -600,3 +600,17 @@ export class CaptureController {
     };
   }
 }
+
+/**
+ * Detail level of the scan so far (more angles = better texture on the sides, steadier shape), shown
+ * next to the percentage so people know scanning longer pays off.
+ */
+export function scanDetail(s: ScanStatus): { level: 'basic' | 'good' | 'great'; en: string; th: string } {
+  const side = (id: string) => s.bins.find((b) => b.id === id)?.filled;
+  const leftN = ['y1', 'y2', 'y3', 'y4', 'y5'].filter(side).length, rightN = ['y-1', 'y-2', 'y-3', 'y-4', 'y-5'].filter(side).length;
+  const pitch = (side('up') ? 1 : 0) + (side('down') ? 1 : 0);
+  if (leftN >= 4 && rightN >= 4 && pitch >= 1) return { level: 'great', en: 'Great detail', th: 'ละเอียดมาก' };
+  if (s.canFinish && leftN >= 2 && rightN >= 2) return { level: 'good', en: 'Good detail · keep turning for more', th: 'ดี · หมุนต่อเพื่อความละเอียด' };
+  return { level: 'basic', en: 'Basic detail', th: 'ละเอียดพื้นฐาน' };
+}
+

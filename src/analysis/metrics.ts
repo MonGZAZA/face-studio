@@ -60,6 +60,15 @@ export function computeMetrics(p: P): Metric[] {
   return ms.map((m) => (m.approx && calibration![m.id] != null ? { ...m, value: m.value + calibration![m.id] } : m));
 }
 
+/** Goode ratio (sagittal plane): alar crease -> pronasale projection over nasion -> pronasale length. */
+function goode(p: P): number {
+  const prn = v(p, LM.noseTipLower), nas = v(p, LM.noseBridgeTop);
+  const ac = [LM.alaLeft, LM.alaRight].map((i) => v(p, i));
+  const acY = (ac[0][1] + ac[1][1]) / 2, acZ = (ac[0][2] + ac[1][2]) / 2;
+  const len = Math.hypot(prn[1] - nas[1], prn[2] - nas[2]) || 1;
+  return Math.hypot(prn[1] - acY, prn[2] - acZ) / len;
+}
+
 function rawMetrics(p: P): Metric[] {
   const icd = dist(p, LM.eyeInnerLeft, LM.eyeInnerRight);
   const alar = dist(p, LM.alaLeft, LM.alaRight);
@@ -96,6 +105,8 @@ function rawMetrics(p: P): Metric[] {
       noteEn: 'Thai survey ideals: about 88–98° for women and 97–108° for men.', noteTh: 'ผลสำรวจคนไทย: ผู้หญิงประมาณ 88–98° ผู้ชายประมาณ 97–108°' },
     { id: 'nasofrontal', en: 'Forehead–nose angle', th: 'มุมหน้าผาก–จมูก', value: sagittalAngle(p, LM.glabella, LM.noseBridgeTop, LM.noseTipLower), unit: '°', range: [115, 140], approx: true,
       noteEn: 'Angle at the start of the bridge. Lower values = deeper, more defined bridge start.', noteTh: 'มุมที่จุดเริ่มสันจมูก ค่ายิ่งน้อยสันจมูกยิ่งชัด' },
+    { id: 'goode', en: 'Nose tip projection ÷ length (Goode)', th: 'การยื่นของปลายจมูก ÷ ความยาวจมูก (Goode)', value: goode(p), unit: '', range: [0.55, 0.6], approx: true,
+      noteEn: 'Goode ratio: tip projection from the alar crease is about 55–60% of the nose length (nasion to tip).', noteTh: 'อัตราส่วน Goode: ปลายจมูกยื่นจากร่องปีกจมูกประมาณ 55–60% ของความยาวจมูก (จากจุดเริ่มสันจมูกถึงปลาย)' },
     { id: 'eline', en: 'Lower lip to E-line', th: 'ริมฝีปากล่างถึงเส้น E-line', value: eline, unit: 'mm', range: [-4, 1], approx: true,
       noteEn: "Ricketts' line from nose tip to chin; lips usually sit on or a little behind it.", noteTh: 'เส้นจากปลายจมูกถึงคาง ริมฝีปากมักอยู่บนเส้นหรือหลังเส้นเล็กน้อย' },
   ];
@@ -113,6 +124,7 @@ export function metricStatus(m: Metric): MetricStatus {
 export interface MeasureOverlay {
   angles: { id: string; label: string; vertex: number[]; a: number[]; b: number[]; value: number; status: MetricStatus }[];
   eline: { from: number[]; to: number[]; lip: number[]; foot: number[]; value: number; status: MetricStatus };
+  goode: { nasion: number[]; tip: number[]; crease: number[]; value: number; status: MetricStatus };
   widths: { id: string; label: string; a: number[]; b: number[]; mm: number }[];
   thirds: { y: number[]; x0: number; x1: number; z: number };
 }
@@ -120,7 +132,7 @@ export interface MeasureOverlay {
 export function measureOverlay(p: P, th = false): MeasureOverlay {
   const ms = computeMetrics(p);
   const get = (id: string) => ms.find((m) => m.id === id)!;
-  const nl = get('nasolabial'), nf = get('nasofrontal'), el = get('eline');
+  const nl = get('nasolabial'), nf = get('nasofrontal'), el = get('eline'), gd = get('goode');
   const prn = v(p, LM.noseTipLower);
   const pog = [175, 199, 152].map((i) => v(p, i)).reduce((a, b) => (b[2] > a[2] ? b : a));
   const lip = [17, 14, 16, 15].map((i) => v(p, i)).reduce((a, b) => (b[2] > a[2] ? b : a));
@@ -136,6 +148,7 @@ export function measureOverlay(p: P, th = false): MeasureOverlay {
       { id: 'nasofrontal', label: th ? 'มุมหน้าผาก–จมูก' : 'Nasofrontal', vertex: v(p, LM.noseBridgeTop), a: v(p, LM.glabella), b: v(p, LM.noseTipLower), value: nf.value, status: metricStatus(nf) },
     ],
     eline: { from: prn, to: pog, lip, foot, value: el.value, status: metricStatus(el) },
+    goode: { nasion: v(p, LM.noseBridgeTop), tip: prn, crease: v(p, LM.alaLeft), value: gd.value, status: metricStatus(gd) },
     widths: [
       w('icd', 'Inner eyes', 'หัวตา', LM.eyeInnerRight, LM.eyeInnerLeft),
       w('alar', 'Nose width', 'จมูก', LM.alaRight, LM.alaLeft),

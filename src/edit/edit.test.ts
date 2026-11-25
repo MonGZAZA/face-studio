@@ -491,3 +491,23 @@ describe('proportion guards (unit)', () => {
     expect(proportionExcess(new Float64Array([0.6]), st, out)[0]).toBeCloseTo(1, 10);
   });
 });
+
+describe('nose shapes', () => {
+  it('use only nose controls, stay valid, and keep a natural score', async () => {
+    const { NOSE_SHAPES } = await import('./controls');
+    expect(NOSE_SHAPES.length).toBeGreaterThanOrEqual(5);
+    for (const p of NOSE_SHAPES) {
+      for (const id of Object.keys(p.params)) {
+        expect(ids.includes(id), `${p.id}: ${id} exists`).toBe(true);
+        expect(id.startsWith('nose.'), `${p.id}: ${id} is a nose control`).toBe(true);
+      }
+      const r = engine.apply(p.params);
+      expect(countInvalid(r.positions, baseRef), p.id).toBe(0);
+      expect(r.naturalness, p.id).toBeGreaterThanOrEqual(70);
+      // Each shape visibly changes the nose (> 0.8 mm somewhere).
+      let mx = 0;
+      for (let i = 0; i < N; i++) mx = Math.max(mx, Math.hypot(r.positions[3 * i] - CANONICAL_POSITIONS[3 * i], r.positions[3 * i + 1] - CANONICAL_POSITIONS[3 * i + 1], r.positions[3 * i + 2] - CANONICAL_POSITIONS[3 * i + 2]));
+      expect(mx * 10, p.id).toBeGreaterThan(0.8);
+    }
+  });
+});

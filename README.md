@@ -415,3 +415,13 @@ Every control is checked by the editing tests:
 - linearity
 - mesh validity, alone and in random extreme combinations
 - every slider visibly moves something (≥ 0.6 mm in natural mode)
+
+### Round: phone layout, speed, nose shapes, scan detail, Goode ratio
+
+- **Phone layout:** the face is framed below all toolbar rows (Face/Head, display/views, legend) and above the before/after slider. Chips are compact under 600 px wide.
+- **Speed:** the generated head is built only when "Full head" is switched on. Face only no longer pays for building it, or for re-fitting it on every slider drag.
+- **Nose shapes** (Nose tab): Natural refine, Soft K-style, High straight bridge, Button tip, Straight profile, Slim nostrils. Each is a one-tap starting point that sets only the nose sliders. Tested: valid, naturalness ≥ 70, visible change, Thai labels.
+- **Scan detail meter:** next to the percentage, Basic → Good ("keep turning for more") → Great, based on the angles captured (`scanDetail`, tested).
+- **Goode ratio:** nose-tip projection ÷ nose length (ideal ≈ 0.55–0.60). It appears in Analysis, the 3D report table and the profile Measure overlay, and is tested to respond to tip projection.
+- **3D report:** when the nose was edited, it shows nose close-ups (zoomed profile with angles, and zoomed from below) instead of the ¾ and base rows. Captures ignore the on-screen toolbar offset so the crops are centred.
+- **Eyes:** a gentler clear coat. The profile inset caption is now localised.

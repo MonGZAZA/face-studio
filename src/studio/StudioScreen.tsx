@@ -14,9 +14,10 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
 import type { ApplyResult, EditEngine, EditParams, FaceModel, FeatureId, HealSpot, Preset } from '../core/types';
 import { createImage, toCanvas, type RGBAImage } from '../core/image';
-import { createEditEngine } from '../edit';
+import { createEditEngine, NOSE_SHAPES } from '../edit';
 import { createPhotoRenderer, createPreviewPhotoRenderer } from '../photo';
 import { FaceViewer } from './FaceViewer';
+import { LM } from '../core/landmarks';
 import { HAIR_STYLES, type HairStyle } from './head';
 import {
   canRedo, canUndo, currentDoc, emptyDoc, historyReducer, initHistory, isPristine, type StudioDoc,
@@ -256,6 +257,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
     if (!v) return;
     v.setSideBySide(sideBySide && mode === '3d');
     v.setSideBySideLabels(tr('Before'), tr('After'));
+    v.setProfileInsetLabel(tr('Profile'));
   }, [sideBySide, mode, lang]);
   useEffect(() => { viewer.current?.setMeasureOverlay(measureOn && mode === '3d', getLang() === 'th'); }, [measureOn, mode, lang]);
   const [morph, setMorph] = useState(100);
@@ -392,15 +394,24 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
     if (!stage) return;
     const measure = () => {
       const s = stage.getBoundingClientRect();
-      const top = stageRowRef.current ? stageRowRef.current.getBoundingClientRect().bottom - s.top + 6 : 0;
-      const bottom = stageActionsRef.current ? s.bottom - stageActionsRef.current.getBoundingClientRect().top + 4 : 0;
+      // Top: below the lowest toolbar row (stage row, Face/Head + hair row, display/views row, legend).
+      let top = stageRowRef.current ? stageRowRef.current.getBoundingClientRect().bottom - s.top + 6 : 0;
+      for (const el of stage.querySelectorAll('.hair-row, .view-row, .heat-legend')) {
+        const r = el.getBoundingClientRect();
+        if (r.height > 0) top = Math.max(top, r.bottom - s.top + 6);
+      }
+      // Bottom: above the bottom buttons and the before/after slider.
+      let bottom = stageActionsRef.current ? s.bottom - stageActionsRef.current.getBoundingClientRect().top + 4 : 0;
+      const morphEl = stage.querySelector('.morph-bar');
+      if (morphEl) { const r = morphEl.getBoundingClientRect(); if (r.height > 0) bottom = Math.max(bottom, s.bottom - r.top + 4); }
       viewer.current?.setInsets(top, bottom);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
-    return () => ro.disconnect();
-  }, [model]);
+    const raf = requestAnimationFrame(measure); // rows mount after this effect
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
+  }, [model, mode, displayMode, doc]);
 
   // ---- Photo view ---------------------------------------------------------------------
   const photoEdited = useRef<HTMLCanvasElement>(null);
@@ -1053,7 +1064,15 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
         setMode('3d');
         await new Promise((r) => setTimeout(r, 400)); // let the 3D canvas take its size
       }
-      const tiles = await viewer.current.captureViews(['front', 'right', 'profileRight', 'base'], ['profileRight']);
+      // Nose edited: add close-ups (profile with angles, and from below), as a rhinoplasty consult would.
+      const noseEdited = Object.entries(doc.params).some(([k, v]) => k.startsWith('nose.') && Math.abs(v) > 0.01);
+      const th = getLang() === 'th';
+      const noseFocus = Array.from(model.positions.slice(LM.noseTip * 3, LM.noseTip * 3 + 3));
+      const tiles = await viewer.current.captureViews(noseEdited
+        ? ['front', 'profileRight',
+          { view: 'profileRight', zoom: 2.1, focus: noseFocus, measure: true, label: th ? 'จมูก ด้านข้าง (ใกล้)' : 'Nose profile (close-up)' },
+          { view: 'base', zoom: 2.1, focus: noseFocus, label: th ? 'จมูก มุมล่าง (ใกล้)' : 'Nose from below (close-up)' }]
+        : ['front', 'right', 'profileRight', 'base'], ['profileRight']);
       if (!tiles.length) throw new Error('nothing to capture');
       const blob = await buildClinicalReport({
         tiles, metricsBefore, metricsAfter, procedures: procedures.matches, naturalness: result.naturalness, th: getLang() === 'th',
@@ -1542,6 +1561,17 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
           ) : (
             <>
               <PanelHeader tab={tab} canReset={editedTabs.has(tab)} onReset={() => resetFeature(tab)} />
+              {tab === 'nose' && (
+                <div className="shape-presets" role="group" aria-label={tr('Nose shapes')}>
+                  {NOSE_SHAPES.map((p) => {
+                    const on = presetActive(p.params, doc.params);
+                    return (
+                      <button key={p.id} type="button" className={`hair-chip${on ? ' is-on' : ''}`} aria-pressed={on} title={tr(p.description)}
+                        onClick={() => applyPreset({ ...p, label: tr(p.label) })}>{tr(p.label)}</button>
+                    );
+                  })}
+                </div>
+              )}
               <ShapePanel controls={activeControls} valueOf={valueOf} flash={flash} onChange={handleParam} />
               <FeatureProcedures
                 matches={procedures.matches.filter((m) => m.controls.some((c) => controlsById.get(c)?.feature === tab))}

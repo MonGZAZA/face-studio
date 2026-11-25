@@ -76,7 +76,14 @@ export function trDescriptor(word: string, amount: number): string {
 
 const TH: Record<string, string> = {
   // ---- 3D hair ----
-  Hair: 'ผม', 'Side by side': 'เทียบข้างกัน', Measure: 'วัดสัดส่วน', Display: 'การแสดงผล', Clay: 'ผิวเรียบ', 'Change map': 'แผนที่การเปลี่ยนแปลง', Front: 'ด้านหน้า', '¾ R': '¾ ขวา', '¾ L': '¾ ซ้าย', 'Profile R': 'ด้านข้างขวา', 'Profile L': 'ด้านข้างซ้าย', Below: 'มุมล่าง', 'Before to after': 'ก่อนถึงหลัง', 'Change map: blue = reduced, red = added': 'แผนที่: สีน้ำเงิน = ลดลง สีแดง = เพิ่มขึ้น', 'Face only': 'เฉพาะใบหน้า', 'Full head': 'ทั้งศีรษะ', 'My hair': 'ผมของฉัน', 'Reading your hair…': 'กำลังอ่านทรงผมของคุณ…', Short: 'สั้น', Bob: 'บ็อบ', Long: 'ยาว', 'Tied back': 'มัดผม', 'No hair': 'ไม่มีผม',
+  Hair: 'ผม', Profile: 'ด้านข้าง', 'Nose shapes': 'ทรงจมูก', 'Natural refine': 'ปรับเล็กน้อยแบบธรรมชาติ', 'Soft K-style': 'สไตล์เกาหลีละมุน',
+  'High straight bridge': 'สันโด่งตรง', 'Button tip': 'ปลายเชิดน่ารัก', 'Straight profile': 'สันตรง (ลดโหนก)', 'Slim nostrils': 'ปีกจมูกเล็ก',
+  'A little higher bridge and a neater, more defined tip.': 'สันจมูกโด่งขึ้นเล็กน้อย ปลายจมูกเรียบร้อยและชัดขึ้น',
+  'Soft, smooth bridge, slightly lifted small tip, slimmer nostrils.': 'สันจมูกนุ่มเรียบ ปลายเล็กเชิดเล็กน้อย ปีกจมูกเพรียว',
+  'Higher, straight bridge from between the eyes to a defined tip.': 'สันจมูกสูงตรงตั้งแต่ระหว่างตาถึงปลายจมูกที่ชัด',
+  'Shorter nose with a cute, lifted rounded tip.': 'จมูกสั้นลง ปลายมนเชิดน่ารัก',
+  'Hump smoothed out for a straight side profile.': 'เกลาโหนกสันจมูกให้ด้านข้างตรง',
+  'Narrower nostril base and less flare, slimmer tip.': 'ฐานปีกจมูกแคบลง บานน้อยลง ปลายเพรียวขึ้น', 'Side by side': 'เทียบข้างกัน', Measure: 'วัดสัดส่วน', Display: 'การแสดงผล', Clay: 'ผิวเรียบ', 'Change map': 'แผนที่การเปลี่ยนแปลง', Front: 'ด้านหน้า', '¾ R': '¾ ขวา', '¾ L': '¾ ซ้าย', 'Profile R': 'ด้านข้างขวา', 'Profile L': 'ด้านข้างซ้าย', Below: 'มุมล่าง', 'Before to after': 'ก่อนถึงหลัง', 'Change map: blue = reduced, red = added': 'แผนที่: สีน้ำเงิน = ลดลง สีแดง = เพิ่มขึ้น', 'Face only': 'เฉพาะใบหน้า', 'Full head': 'ทั้งศีรษะ', 'My hair': 'ผมของฉัน', 'Reading your hair…': 'กำลังอ่านทรงผมของคุณ…', Short: 'สั้น', Bob: 'บ็อบ', Long: 'ยาว', 'Tied back': 'มัดผม', 'No hair': 'ไม่มีผม',
   // ---- Welcome ----
   'See your refined look in 3D before you decide.': 'เห็นลุคใหม่ของคุณแบบ 3D ก่อนตัดสินใจ',
   'A 20-second scan builds a 3D model of your face. Then fine-tune nose, eyes, lips and jaw with natural-looking limits.':

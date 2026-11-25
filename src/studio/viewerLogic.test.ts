@@ -102,3 +102,20 @@ describe('generated head proportions', () => {
     expect(widthAt(C[1] + 0.75 * rig.frame.bUp) / widthAt(C[1])).toBeGreaterThan(0.72);
   });
 });
+
+describe('Goode ratio (nose tip projection / length)', () => {
+  it('is calibrated to the typical range on the average face and follows tip edits', async () => {
+    const { createEditEngine } = await import('../edit');
+    const goodeOf = (p: ArrayLike<number>) => computeMetrics(p).find((m) => m.id === 'goode')!.value;
+    const g0 = goodeOf(CANONICAL_POSITIONS);
+    expect(g0).toBeGreaterThanOrEqual(0.55);
+    expect(g0).toBeLessThanOrEqual(0.6);
+    const engine = createEditEngine({ positions: new Float32Array(CANONICAL_POSITIONS), uvs: new Float32Array(936), triangles: CANONICAL_TRIANGLES,
+      texture: { width: 1, height: 1, data: new Uint8ClampedArray(4) }, coverage: new Uint8Array(1), source: 'sample',
+      stats: { viewsUsed: 1, yawRangeDeg: [0, 0], meanResidualCm: 0 } } as never);
+    expect(goodeOf(engine.apply({ 'nose.tipProjection': 1 }, { natural: false }).positions)).toBeGreaterThan(g0 + 0.01);
+    expect(goodeOf(engine.apply({ 'nose.tipProjection': -1 }, { natural: false }).positions)).toBeLessThan(g0 - 0.01);
+    // The overlay carries the same value.
+    expect(measureOverlay(CANONICAL_POSITIONS).goode.value).toBeCloseTo(g0, 6);
+  });
+});

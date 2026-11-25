@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { setLang, tr, trDescriptor } from './i18n';
-import { CONTROL_SPECS, PRESETS } from './edit/controls';
+import { CONTROL_SPECS, NOSE_SHAPES, PRESETS } from './edit/controls';
 
 describe('Thai localisation', () => {
   afterAll(() => setLang('en'));
@@ -28,7 +28,7 @@ describe('Thai localisation', () => {
       expect(tr(c.label), c.id).not.toBe(c.label);
       expect(tr(c.hint), c.id).not.toBe(c.hint);
     }
-    for (const p of PRESETS) {
+    for (const p of [...PRESETS, ...NOSE_SHAPES]) {
       expect(tr(p.label), p.id).not.toBe(p.label);
       expect(tr(p.description), p.id).not.toBe(p.description);
     }

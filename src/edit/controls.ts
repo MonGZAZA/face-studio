@@ -189,3 +189,22 @@ export const PRESETS: Preset[] = [
     },
   },
 ];
+
+/**
+ * Nose shapes: one-tap starting points modelled on common rhinoplasty requests in Thailand, fine-tuned
+ * afterwards with the nose sliders. Applying one replaces only the nose values (other features stay).
+ */
+export const NOSE_SHAPES: Preset[] = [
+  { id: 'nose-natural', label: 'Natural refine', description: 'A little higher bridge and a neater, more defined tip.',
+    params: { 'nose.bridge': 0.3, 'nose.tipSize': -0.3, 'nose.tipDefinition': 0.4, 'nose.width': -0.2 } },
+  { id: 'nose-korean', label: 'Soft K-style', description: 'Soft, smooth bridge, slightly lifted small tip, slimmer nostrils.',
+    params: { 'nose.radix': 0.3, 'nose.bridge': 0.45, 'nose.bridgeLower': 0.2, 'nose.tipRotation': 0.35, 'nose.tipProjection': 0.3, 'nose.tipSize': -0.35, 'nose.tipWidth': -0.3, 'nose.supratip': -0.3, 'nose.width': -0.25 } },
+  { id: 'nose-high', label: 'High straight bridge', description: 'Higher, straight bridge from between the eyes to a defined tip.',
+    params: { 'nose.radix': 0.5, 'nose.bridge': 0.7, 'nose.bridgeLower': 0.4, 'nose.hump': -0.3, 'nose.tipProjection': 0.3, 'nose.tipDefinition': 0.3 } },
+  { id: 'nose-button', label: 'Button tip', description: 'Shorter nose with a cute, lifted rounded tip.',
+    params: { 'nose.tipRotation': 0.6, 'nose.length': -0.4, 'nose.tipSize': -0.2, 'nose.tipWidth': -0.2, 'nose.columella': 0.3, 'nose.supratip': -0.4 } },
+  { id: 'nose-straight', label: 'Straight profile', description: 'Hump smoothed out for a straight side profile.',
+    params: { 'nose.hump': -0.8, 'nose.bridgeLower': 0.15, 'nose.supratip': -0.2, 'nose.tipProjection': 0.1 } },
+  { id: 'nose-slim', label: 'Slim nostrils', description: 'Narrower nostril base and less flare, slimmer tip.',
+    params: { 'nose.width': -0.6, 'nose.nostrilFlare': -0.6, 'nose.tipWidth': -0.3 } },
+];

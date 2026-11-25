@@ -107,6 +107,7 @@ export class FaceViewer {
   private readonly insetCamera = new THREE.PerspectiveCamera(FOV, 1, 1, 600);
   private insetOn = false;
   private insetLabel: HTMLDivElement | null = null;
+  private insetText = 'Profile';
 
   /** Procedural head (skull shell, hair, ears, neck) around the scanned face, so it reads as a real head. */
   private head: THREE.Group | null = null;
@@ -120,6 +121,8 @@ export class FaceViewer {
   /** Stacked strand layers for short / tied hair (positions refreshed with the head). */
   private hairLayers: { geo: THREE.BufferGeometry; h: number }[] = [];
   private faceCenterZ = 0;
+  /** The head missed edits while hidden: re-fit it when shown. */
+  private headStale = false;
   private hairStyle: HairStyle = 'short';
   private fadeSrc: { model: FaceModel; dist: Float32Array } | null = null;
   /** Show the generated head (skull, hair, ears, neck) or the scanned face only. */
@@ -247,7 +250,9 @@ export class FaceViewer {
       color: 0xffffff, roughness, metalness: 0, clearcoat, clearcoatRoughness,
       vertexColors: true, transparent: true, depthWrite: true, side: THREE.FrontSide,
     });
-    this.eyeMaterial = glossy(0.18, 1, 0.04);
+    // Moist eyes, but a modest clear coat: at steep angles (the "from below" view) a strong one turned the eyes white.
+    this.eyeMaterial = glossy(0.42, 0.18, 0.2);
+    this.eyeMaterial.envMapIntensity = 0.22;
     this.lipMaterial = glossy(0.42, 0.35, 0.3);
     this.overlayMaterial = new THREE.MeshBasicMaterial({
       color: 0xe4bab5,
@@ -333,7 +338,10 @@ export class FaceViewer {
 
     this.basePositions = new Float32Array(model.positions.length);
     this.baseNormals = new Float32Array(model.positions.length);
-    this.buildHeadMeshes(model);
+    // The generated head is built lazily (only for "Full head"): in face-only mode it would cost a few
+    // hundred ms to build on a phone and a re-fit on every slider drag, for something hidden.
+    this.headModel = model;
+    if (this.showHead) this.buildHeadMeshes(model);
     this.updatePositions(model.positions);
     this.baseTex = this.uploadInto(this.baseTex, model.texture);
     this.setMap(this.baseTex.tex);
@@ -572,6 +580,12 @@ export class FaceViewer {
       out += `<line x1="${f(A[0] - dx * 0.25)}" y1="${f(A[1] - dy * 0.25)}" x2="${f(B[0] + dx * 0.2)}" y2="${f(B[1] + dy * 0.2)}" stroke="#e4bab5" stroke-width="1.4" stroke-dasharray="5 4"/>`;
       out += `<line x1="${f(L[0])}" y1="${f(L[1])}" x2="${f(F[0])}" y2="${f(F[1])}" stroke="${col}" stroke-width="1.6"/><circle cx="${f(L[0])}" cy="${f(L[1])}" r="2.5" fill="${col}"/>`;
       out += pill(L[0] - side * 90, L[1] + 6, `E-line ${e.value > 0 ? '+' : ''}${e.value.toFixed(1)} mm`, col);
+      // Goode ratio: tip projection (alar crease -> tip) over nose length (nasion -> tip).
+      const gd = m.goode, N = P(gd.nasion), T = P(gd.tip), K = P(gd.crease);
+      const gcol = ok(gd.status);
+      out += `<line x1="${f(N[0])}" y1="${f(N[1])}" x2="${f(T[0])}" y2="${f(T[1])}" stroke="#c9b7f0" stroke-width="1.2" stroke-opacity=".8"/>`;
+      out += `<line x1="${f(K[0])}" y1="${f(K[1])}" x2="${f(T[0])}" y2="${f(T[1])}" stroke="${gcol}" stroke-width="1.6"/><circle cx="${f(K[0])}" cy="${f(K[1])}" r="2.5" fill="${gcol}"/>`;
+      out += pill(T[0] - side * 70, (N[1] + T[1]) / 2 + 26, `Goode ${gd.value.toFixed(2)}`, gcol);
     } else {
       // ---- front: widths + thirds ----
       const t = m.thirds;
@@ -919,7 +933,12 @@ export class FaceViewer {
   setHeadVisible(on: boolean): void {
     if (on === this.showHead) return;
     this.showHead = on;
+    if (on && !this.head && this.headModel && this.geometry) {
+      this.buildHeadMeshes(this.headModel);
+      this.updateHead();
+    }
     if (this.head) this.head.visible = on && this.displayMode === 'photo';
+    if (on && this.headStale) this.updateHead();
     this.refreshFade();
     const yl = on ? YAW_LIMIT : FACE_ONLY_YAW_LIMIT;
     this.tYaw = clamp(this.tYaw, -yl, yl);
@@ -957,6 +976,8 @@ export class FaceViewer {
   private updateHead(): void {
     const rig = this.headRig;
     if (!rig || !this.shellGeo || !this.hairGeo || !this.basePositions.length) return;
+    if (!this.showHead) { this.headStale = true; return; } // re-fit when shown again
+    this.headStale = false;
     rig.update(this.basePositions);
     for (const { geo, h } of this.hairLayers) {
       const a = (geo.getAttribute('position') as THREE.BufferAttribute).array as Float32Array;
@@ -1121,13 +1142,22 @@ export class FaceViewer {
   }
 
   /** Small side-profile view in the lower-left corner (useful for nose and chin edits). */
+  /** Localised caption of the profile inset. */
+  setProfileInsetLabel(text: string): void {
+    this.insetText = text;
+    const sp = this.insetLabel?.querySelector('span');
+    if (sp) sp.textContent = text;
+  }
+
   setProfileInset(on: boolean): void {
     if (on === this.insetOn) return;
     this.insetOn = on;
     if (on && !this.insetLabel) {
       const l = document.createElement('div');
       l.className = 'viewer-inset';
-      l.innerHTML = '<span>Profile</span>';
+      const sp = document.createElement('span');
+      sp.textContent = this.insetText;
+      l.appendChild(sp);
       l.setAttribute('aria-hidden', 'true');
       this.container.appendChild(l);
       this.insetLabel = l;
@@ -1301,19 +1331,24 @@ export class FaceViewer {
    * and the change heat map, each composited over the viewer background; `measure` views also get the
    * measurement overlay drawn in. Restores the live view state afterwards.
    */
-  async captureViews(views: ViewName[], measure: ViewName[] = []): Promise<{ view: ViewName; before: HTMLCanvasElement; after: HTMLCanvasElement; heat: HTMLCanvasElement }[]> {
+  async captureViews(views: (ViewName | { view: ViewName; zoom?: number; focus?: ArrayLike<number>; measure?: boolean; label?: string })[], measure: ViewName[] = []): Promise<{ view: ViewName; label?: string; before: HTMLCanvasElement; after: HTMLCanvasElement; heat: HTMLCanvasElement }[]> {
     if (!this.mesh || !this.originalMesh || !this.originalBase || !this.editedBase) return [];
     const saved = {
       yaw: this.yaw, pitch: this.pitch, zoom: this.zoom, tYaw: this.tYaw, tPitch: this.tPitch, tZoom: this.tZoom,
       pan: this.pan.clone(), tPan: this.tPan.clone(), turntable: this.turntable, mode: this.displayMode,
       sbs: this.sideBySide, split: this.split, inset: this.insetOn, measure: this.measureOn, morph: this.morphT,
+      insetTop: this.insetTop, insetBottom: this.insetBottom,
     };
+    // Report renders are centred on the face: no on-screen toolbar offset.
+    this.insetTop = 0; this.insetBottom = 0;
+    this.applyViewOffset();
+    if (this.basePositions.length) this.fitCamera(this.basePositions);
     this.turntable = false;
     if (this.sideBySide) this.setSideBySide(false);
     this.split = null; this.insetOn = false; this.measureOn = false;
     if (this.morphT != null) this.setMorph(null);
     if (this.measureSvg) this.measureSvg.innerHTML = '';
-    const out: { view: ViewName; before: HTMLCanvasElement; after: HTMLCanvasElement; heat: HTMLCanvasElement }[] = [];
+    const out: { view: ViewName; label?: string; before: HTMLCanvasElement; after: HTMLCanvasElement; heat: HTMLCanvasElement }[] = [];
     const grab = async (withMeasure: Float32Array | null): Promise<HTMLCanvasElement> => {
       this.renderFrame();
       const w = this.canvas.width, h = this.canvas.height;
@@ -1331,11 +1366,16 @@ export class FaceViewer {
       return c;
     };
     try {
-      for (const view of views) {
+      for (const spec of views) {
+        const o = typeof spec === 'string' ? { view: spec } : spec;
+        const view = o.view;
         const a = VIEW_ANGLES[view];
-        this.yaw = this.tYaw = a.yaw; this.pitch = this.tPitch = a.pitch; this.zoom = this.tZoom = 1;
-        this.pan.set(0, 0, 0); this.tPan.set(0, 0, 0);
-        const m = measure.includes(view);
+        this.yaw = this.tYaw = a.yaw; this.pitch = this.tPitch = a.pitch;
+        this.zoom = this.tZoom = clamp(o.zoom ?? 1, ZOOM_MIN, ZOOM_MAX);
+        if (o.focus) this.pan.set(o.focus[0] - this.center.x, o.focus[1] - this.center.y, o.focus[2] - this.center.z);
+        else this.pan.set(0, 0, 0);
+        this.tPan.copy(this.pan);
+        const m = o.measure ?? measure.includes(view);
         // Before: the scan.
         this.setDisplayMode('photo');
         this.mesh.visible = false; this.originalMesh.visible = true;
@@ -1345,7 +1385,7 @@ export class FaceViewer {
         const after = await grab(m ? this.basePositions : null);
         this.setDisplayMode('heat');
         const heat = await grab(null);
-        out.push({ view, before, after, heat });
+        out.push({ view, label: o.label, before, after, heat });
       }
     } finally {
       this.setDisplayMode(saved.mode);
@@ -1353,6 +1393,9 @@ export class FaceViewer {
       Object.assign(this, { yaw: saved.yaw, pitch: saved.pitch, zoom: saved.zoom, tYaw: saved.tYaw, tPitch: saved.tPitch, tZoom: saved.tZoom, turntable: saved.turntable });
       this.pan.copy(saved.pan); this.tPan.copy(saved.tPan);
       this.split = saved.split; this.insetOn = saved.inset; this.measureOn = saved.measure;
+      this.insetTop = saved.insetTop; this.insetBottom = saved.insetBottom;
+      this.applyViewOffset();
+      if (this.basePositions.length) this.fitCamera(this.basePositions);
       if (saved.sbs) this.setSideBySide(true);
       if (saved.morph != null) this.setMorph(saved.morph);
       this.dirty = true;

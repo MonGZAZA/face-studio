@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ScanLogger, downloadScanLog, isDebugEnabled } from './scanLog';
 import type { ScanResult } from '../core/types';
-import { CaptureController, type ScanStatus, type TurnDirection } from './captureController';
+import { CaptureController, scanDetail, type ScanStatus, type TurnDirection } from './captureController';
 import { playCue, playDone, playProblem, playTick, unlockScanSounds } from './scanSounds';
 import { acquireVideo, detectVideoFrame, preloadDetector, unpackResult, subscribeDetectorProgress, type DetectorProgress } from './detector';
 import { grabCrop, grabFrame } from './frameGrab';
@@ -430,6 +430,10 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
             </button>
             <div className="scan-top__progress" aria-label="Scan progress">
               {stage.kind === 'scanning' && status ? `${Math.round(status.progress * 100)}%` : ''}
+              {stage.kind === 'scanning' && status && (() => {
+                const d = scanDetail(status);
+                return <span className={`scan-detail scan-detail--${d.level}`}>{d.en}<small>{d.th}</small></span>;
+              })()}
             </div>
             {stage.kind === 'scanning' && status?.canFinish && !status.done ? (
               <button type="button" className="scan-pill" onClick={finishNow}>Finish</button>

@@ -252,3 +252,16 @@ describe('near-profile angles never trap the user', () => {
     expect(t - t0).toBeLessThan(5000);
   });
 });
+
+describe('scan detail level', () => {
+  const st = (filled: string[], canFinish: boolean) => ({
+    bins: BINS.map((b) => ({ id: b.id, side: b.side, filled: filled.includes(b.id) })), canFinish,
+  }) as unknown as ScanStatus;
+  it('rises from basic to good to great as more angles are captured', async () => {
+    const { scanDetail } = await import('./captureController');
+    expect(scanDetail(st(['y0'], false)).level).toBe('basic');
+    expect(scanDetail(st(['y0', 'y1', 'y2', 'y-1', 'y-2'], true)).level).toBe('good');
+    expect(scanDetail(st(['y0', 'y1', 'y2', 'y3', 'y4', 'y-1', 'y-2', 'y-3', 'y-4', 'up'], true)).level).toBe('great');
+    expect(scanDetail(st(['y0', 'y1', 'y2', 'y-1', 'y-2'], true)).en).toMatch(/keep turning/i);
+  });
+});
