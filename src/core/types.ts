@@ -101,6 +101,8 @@ export interface ControlDef {
   positiveOnly?: boolean;
   /** Shown under "More" in its feature's panel (the essentials are listed first). */
   advanced?: boolean;
+  /** Sub-group heading inside the feature panel (e.g. the nose: Bridge / Tip / Nostrils). */
+  group?: string;
 }
 
 /** Control id -> value in [-1, 1]. Missing ids = 0. */

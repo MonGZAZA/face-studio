@@ -183,3 +183,28 @@ export function flipRowsOpaque(src: ArrayLike<number>, width: number, height: nu
   }
   return out;
 }
+
+/** Change-map colour (linear RGB 0..1) for a signed surface change in mm: blue = in, grey = none, red = out. */
+export function heatColor(mm: number, maxMm = 4): [number, number, number] {
+  const t = Math.max(-1, Math.min(1, mm / maxMm));
+  const N0 = 0.36; // neutral grey where unchanged (lit, so it reads mid-grey)
+  if (t >= 0) return [N0 + (0.95 - N0) * t, N0 - (N0 - 0.12) * t, N0 - (N0 - 0.1) * t];
+  const u = -t;
+  return [N0 - (N0 - 0.1) * u, N0 - (N0 - 0.32) * u, N0 + (0.95 - N0) * u];
+}
+
+/**
+ * Face-only silhouette fade: a thin edge (nothing is behind the face), extra thin below the mouth so
+ * the chin under the lips stays visible. `dist` = per-vertex distance to the silhouette (cm).
+ */
+export function faceOnlyFade(dist: Float32Array, positions: ArrayLike<number>, mouthY: number): Float32Array {
+  const thin = edgeFade(dist, 0.9), thinner = edgeFade(dist, 0.55);
+  const out = new Float32Array(thin.length);
+  for (let i = 0; i < thin.length; i++) {
+    const x = (mouthY + 0.5 - positions[i * 3 + 1]) / 1.5;
+    const t = Math.min(1, Math.max(0, x));
+    const low = t * t * (3 - 2 * t); // 1 below the mouth
+    out[i] = thin[i] + (thinner[i] - thin[i]) * low;
+  }
+  return out;
+}

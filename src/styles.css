@@ -994,3 +994,7 @@ p { margin: 0; }
   padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .02em;
   background: rgba(13, 16, 22, 0.72); border: 1px solid var(--line); pointer-events: none;
 }
+
+/* Sub-groups inside a feature panel (nose: Bridge / Tip / Nostrils). */
+.slider-group + .slider-group { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.slider-group__title { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold, #ECD2A0); opacity: .9; }

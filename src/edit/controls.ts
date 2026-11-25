@@ -28,6 +28,8 @@ const c = (
   ...(positiveOnly ? { positiveOnly } : {}),
 });
 
+const g = (group: string, spec: ControlSpec): ControlSpec => ({ ...spec, group });
+
 /** Controls listed under "More" in their feature panel; the rest are the essentials shown first. */
 const ADVANCED = new Set<string>([
   'chin.width',
@@ -48,11 +50,6 @@ const ADVANCED = new Set<string>([
   'lips.dimples',
   'lips.philtrum',
   'lips.position',
-  'nose.bridgeWidth',
-  'nose.hump',
-  'nose.length',
-  'nose.radix',
-  'nose.tipSize',
 ]);
 
 const CONTROL_LIST: ControlSpec[] = [
@@ -75,15 +72,22 @@ const CONTROL_LIST: ControlSpec[] = [
   c('chin.length', 'jaw', 'Chin length', 'Shorter or longer chin', '±4 mm', 0.6, 1.0),
   c('chin.width', 'jaw', 'Chin width', 'Pointier or broader chin', '±2 mm per side', 0.6, 0.9),
   // ---- Nose ------------------------------------------------------------------------------------
-  c('nose.bridge', 'nose', 'Bridge height', 'Lower or higher nasal bridge', '±3 mm', 0.65, 0.9),
-  c('nose.width', 'nose', 'Nose width', 'Narrow or widen the nostrils (alar base)', '±3 mm', 0.6, 1.0),
-  c('nose.tipProjection', 'nose', 'Tip projection', 'Tip sits closer to or further from the face', '±2.5 mm', 0.6, 1.0),
-  c('nose.tipRotation', 'nose', 'Tip rotation', 'Turn the tip down or up', '±6°', 0.55, 1.1),
-  c('nose.tipSize', 'nose', 'Tip size', 'Refined or rounder nose tip', '±12%', 0.6, 0.9),
-  c('nose.length', 'nose', 'Nose length', 'Shorter or longer nose', '±3 mm', 0.55, 1.1),
-  c('nose.radix', 'nose', 'Bridge start', 'Bridge starts lower or higher between the eyes (radix)', '±2.5 mm', 0.6, 0.9),
-  c('nose.hump', 'nose', 'Hump', 'Smooth out or add a bump on the bridge (dorsal hump)', '±1.5 mm', 0.6, 1.0),
-  c('nose.bridgeWidth', 'nose', 'Bridge width', 'Slimmer or wider bony bridge (osteotomy)', '±1.2 mm per side', 0.6, 0.95),
+  // Nose, grouped like a rhinoplasty consult: the bridge from top to bottom, then the tip, then the nostrils.
+  g('Bridge', c('nose.radix', 'nose', 'Bridge start', 'Bridge starts lower or higher between the eyes (radix)', '±2.5 mm', 0.6, 0.9)),
+  g('Bridge', c('nose.bridge', 'nose', 'Bridge height', 'Lower or higher nasal bridge', '±3 mm', 0.65, 0.9)),
+  g('Bridge', c('nose.hump', 'nose', 'Hump', 'Smooth out or add a bump on the bridge (dorsal hump)', '±1.5 mm', 0.6, 1.0)),
+  g('Bridge', c('nose.bridgeLower', 'nose', 'Lower bridge', 'Lower or raise the lower part of the bridge, just above the tip', '±1.8 mm', 0.6, 0.95)),
+  g('Bridge', c('nose.bridgeWidth', 'nose', 'Bridge width', 'Slimmer or wider bony bridge (osteotomy)', '±1.2 mm per side', 0.6, 0.95)),
+  g('Tip', c('nose.tipProjection', 'nose', 'Tip projection', 'Tip sits closer to or further from the face', '±2.5 mm', 0.6, 1.0)),
+  g('Tip', c('nose.tipRotation', 'nose', 'Tip rotation', 'Turn the tip down or up', '±6°', 0.55, 1.1)),
+  g('Tip', c('nose.tipSize', 'nose', 'Tip size', 'Refined or rounder nose tip', '±12%', 0.6, 0.9)),
+  g('Tip', c('nose.tipWidth', 'nose', 'Tip width', 'Narrower or wider, more bulbous tip', '±22%', 0.6, 0.95)),
+  g('Tip', c('nose.tipDefinition', 'nose', 'Tip definition', 'Softer or sharper, more defined tip', '±1.1 mm', 0.6, 0.9)),
+  g('Tip', c('nose.supratip', 'nose', 'Supratip', 'Deeper break or fuller area just above the tip', '±1 mm', 0.6, 0.9)),
+  g('Tip', c('nose.columella', 'nose', 'Columella', 'Less or more columella showing under the tip', '±0.8 mm', 0.6, 0.95)),
+  g('Nostrils', c('nose.width', 'nose', 'Nose width', 'Narrow or widen the nostrils (alar base)', '±3 mm', 0.6, 1.0)),
+  g('Nostrils', c('nose.nostrilFlare', 'nose', 'Nostril flare', 'Less or more flared nostril rims', '±1.5 mm per side', 0.6, 0.9)),
+  g('Nostrils', c('nose.length', 'nose', 'Nose length', 'Shorter or longer nose', '±3 mm', 0.55, 1.1)),
   // ---- Eyes ------------------------------------------------------------------------------------
   c('eyes.size', 'eyes', 'Size', 'Smaller or larger eyes', '±8%', 0.5, 1.25),
   c('eyes.spacing', 'eyes', 'Spacing', 'Eyes closer together or further apart', '±3 mm', 0.5, 1.2),

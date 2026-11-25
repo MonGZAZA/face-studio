@@ -19,7 +19,7 @@ import type { RGBAImage } from '../core/image';
 import { BOUNDARY_LOOPS } from '../data/canonicalFace';
 import {
   buildRefinePlan, computeNormals, refinePositions, refineLinear, sourceVertices,
-  distanceToLoop, edgeFade, bounds, flipRowsOpaque, type RefinePlan,
+  distanceToLoop, edgeFade, bounds, flipRowsOpaque, heatColor, faceOnlyFade, type RefinePlan,
 } from './meshUtils';
 import { VIEW_ANGLES, type ViewName } from './featureViews';
 import { LM } from '../core/landmarks';
@@ -121,6 +121,7 @@ export class FaceViewer {
   private hairLayers: { geo: THREE.BufferGeometry; h: number }[] = [];
   private faceCenterZ = 0;
   private hairStyle: HairStyle = 'short';
+  private fadeSrc: { model: FaceModel; dist: Float32Array } | null = null;
   /** Show the generated head (skull, hair, ears, neck) or the scanned face only. */
   private showHead = false;
   /** Clinic display modes: photo texture, grey clay (shape only), or a heat map of the change in mm. */
@@ -296,49 +297,8 @@ export class FaceViewer {
     // Silhouette fade from the scanned shape (stable while editing).
     const loop = BOUNDARY_LOOPS.silhouette.filter((i) => i < vertexCount);
     const dist = distanceToLoop(model.positions, model.triangles, vertexCount, loop);
-    this.fade = edgeFade(dist, EDGE_FADE_CM);
-    // Near the edge, also fade out texture the camera barely saw (cheek sides of a single photo are
-    // stretched hair / background): the skin-toned head shows through instead.
-    const cov = model.coverage, tw = model.texture.width, th = model.texture.height;
-    if (cov && cov.length === tw * th) {
-      for (let i = 0; i < vertexCount; i++) {
-        if (dist[i] > 4.5) continue;
-        const cx = Math.round(model.uvs[i * 2] * (tw - 1)), cy = Math.round((1 - model.uvs[i * 2 + 1]) * (th - 1));
-        let s = 0, n = 0;
-        for (let y = cy - 3; y <= cy + 3; y += 3) for (let x = cx - 3; x <= cx + 3; x += 3) {
-          if (x < 0 || y < 0 || x >= tw || y >= th) continue;
-          s += cov[y * tw + x]; n++;
-        }
-        const cf = smoothstep01((s / Math.max(1, n) - 25) / 90);
-        const inner = smoothstep01((dist[i] - 2.5) / 2);
-        this.fade[i] *= cf + (1 - cf) * inner;
-      }
-    }
-    // Real hair painted at the TOP edge of the face (a fringe, a low hairline) must not fade out: that
-    // would erase it and show bare skull. Keep hair-coloured forehead edge texels visible.
-    {
-      const sk = sampleSkin(model);
-      const skinLum = 0.3 * sk[0] + 0.59 * sk[1] + 0.11 * sk[2];
-      const browY = (model.positions[LM.browLeft[0] * 3 + 1] + model.positions[LM.browRight[0] * 3 + 1]) / 2;
-      const { data } = model.texture;
-      for (let i = 0; i < vertexCount; i++) {
-        if (dist[i] > 3.5 || model.positions[i * 3 + 1] < browY + 0.3) continue;
-        const cx = Math.round(model.uvs[i * 2] * (tw - 1)), cy = Math.round((1 - model.uvs[i * 2 + 1]) * (th - 1));
-        let l = 0, n = 0;
-        for (let y = cy - 2; y <= cy + 2; y += 2) for (let x = cx - 2; x <= cx + 2; x += 2) {
-          if (x < 0 || y < 0 || x >= tw || y >= th) continue;
-          const k = (y * tw + x) * 4;
-          l += 0.3 * data[k] + 0.59 * data[k + 1] + 0.11 * data[k + 2]; n++;
-        }
-        const r = n ? l / n / Math.max(1, skinLum) : 1;
-        const hairish = smoothstep01((0.78 - r) / 0.25);
-        if (hairish > 0) this.fade[i] = Math.max(this.fade[i], 0.97 * hairish);
-      }
-    }
-    // Blend the texture toward the head's skin colour near the silhouette, so stretched hair / background
-    // at the photo's edge never shows as a dark smeared band where the face meets the head.
-    this.edgeSkin = sampleEdgeSkin(model, this.fade);
-    this.edgeMask = buildEdgeMask(model.uvs, model.triangles, this.fade, model.texture.width, model.texture.height);
+    this.fadeSrc = { model, dist };
+    this.computeFade();
     const fadeRefined = refineLinear(plan, this.fade, 1);
     const colors = new Float32Array(plan.vertexCount * 4);
     for (let i = 0; i < plan.vertexCount; i++) {
@@ -397,6 +357,85 @@ export class FaceViewer {
     this.scene.add(this.originalMesh);
 
     this.fitCamera(model.positions);
+    this.dirty = true;
+  }
+
+
+  /** Silhouette fade + edge colour blend for the current mode (face only vs full head). */
+  private computeFade(): void {
+    const src = this.fadeSrc;
+    if (!src) return;
+    const { model, dist } = src;
+    // Face only: a thin edge (nothing behind the face), extra thin under the mouth so the chin stays.
+    // Full head: a wide blend into the generated head.
+    const vertexCount = model.positions.length / 3;
+    if (this.showHead) this.fade = edgeFade(dist, EDGE_FADE_CM);
+    else {
+      const mouthY = (model.positions[LM.mouthCornerLeft * 3 + 1] + model.positions[LM.mouthCornerRight * 3 + 1]) / 2;
+      this.fade = faceOnlyFade(dist, model.positions, mouthY);
+    }
+    // Near the edge, also fade out texture the camera barely saw (cheek sides of a single photo are
+    // stretched hair / background): the skin-toned head shows through instead.
+    const cov = model.coverage, tw = model.texture.width, th = model.texture.height;
+    // Coverage: how well the camera saw each spot (1 = well seen). Low-coverage texture (the far sides of
+    // a single photo) is stretched and smeared. Full head: fade it out (the head shows behind). Face
+    // only: keep the shape and blend that texture toward the person's skin colour instead.
+    const covF = new Float32Array(vertexCount).fill(1);
+    if (cov && cov.length === tw * th) {
+      for (let i = 0; i < vertexCount; i++) {
+        if (dist[i] > 4.5) continue;
+        const cx = Math.round(model.uvs[i * 2] * (tw - 1)), cy = Math.round((1 - model.uvs[i * 2 + 1]) * (th - 1));
+        let s = 0, n = 0;
+        for (let y = cy - 3; y <= cy + 3; y += 3) for (let x = cx - 3; x <= cx + 3; x += 3) {
+          if (x < 0 || y < 0 || x >= tw || y >= th) continue;
+          s += cov[y * tw + x]; n++;
+        }
+        const cf = smoothstep01((s / Math.max(1, n) - 25) / 90);
+        const inner = smoothstep01((dist[i] - 2.5) / 2);
+        covF[i] = cf + (1 - cf) * inner;
+        if (this.showHead) this.fade[i] *= covF[i];
+      }
+    }
+    // Real hair painted at the TOP edge of the face (a fringe, a low hairline) must not fade out: that
+    // would erase it and show bare skull. Keep hair-coloured forehead edge texels visible.
+    {
+      const sk = sampleSkin(model);
+      const skinLum = 0.3 * sk[0] + 0.59 * sk[1] + 0.11 * sk[2];
+      const browY = (model.positions[LM.browLeft[0] * 3 + 1] + model.positions[LM.browRight[0] * 3 + 1]) / 2;
+      const { data } = model.texture;
+      for (let i = 0; i < vertexCount; i++) {
+        if (dist[i] > 3.5 || model.positions[i * 3 + 1] < browY + 0.3) continue;
+        const cx = Math.round(model.uvs[i * 2] * (tw - 1)), cy = Math.round((1 - model.uvs[i * 2 + 1]) * (th - 1));
+        let l = 0, n = 0;
+        for (let y = cy - 2; y <= cy + 2; y += 2) for (let x = cx - 2; x <= cx + 2; x += 2) {
+          if (x < 0 || y < 0 || x >= tw || y >= th) continue;
+          const k = (y * tw + x) * 4;
+          l += 0.3 * data[k] + 0.59 * data[k + 1] + 0.11 * data[k + 2]; n++;
+        }
+        const r = n ? l / n / Math.max(1, skinLum) : 1;
+        const hairish = smoothstep01((0.78 - r) / 0.25);
+        if (hairish > 0) this.fade[i] = Math.max(this.fade[i], 0.97 * hairish);
+      }
+    }
+    // Blend the texture toward the head's skin colour near the silhouette, so stretched hair / background
+    // at the photo's edge never shows as a dark smeared band where the face meets the head.
+    this.edgeSkin = sampleEdgeSkin(model, this.fade);
+    // Skin-blend weight: near the edge, and (face only) wherever coverage is poor.
+    const maskFade = this.showHead ? this.fade : this.fade.map((f, i) => Math.min(f, 0.3 + 0.7 * covF[i]));
+    this.edgeMask = buildEdgeMask(model.uvs, model.triangles, maskFade, model.texture.width, model.texture.height);
+  }
+
+  /** Re-applies the fade after a mode change: vertex alpha and the edge-blended textures. */
+  private refreshFade(): void {
+    if (!this.fadeSrc || !this.plan || !this.geometry) return;
+    this.computeFade();
+    const a = refineLinear(this.plan, this.fade, 1);
+    const col = this.geometry.getAttribute('color') as THREE.BufferAttribute;
+    const c = col.array as Float32Array;
+    for (let i = 0; i < a.length; i++) c[i * 4 + 3] = a[i];
+    col.needsUpdate = true;
+    if (this.baseTex) this.baseTex = this.uploadInto(this.baseTex, this.baseTex.img!);
+    if (this.editTex) this.editTex = this.uploadInto(this.editTex, this.editTex.img!);
     this.dirty = true;
   }
 
@@ -604,12 +643,7 @@ export class FaceViewer {
     const MAX_MM = 4;
     for (let i = 0; i < p.length / 3; i++) {
       const d = ((p[i * 3] - o[i * 3]) * n[i * 3] + (p[i * 3 + 1] - o[i * 3 + 1]) * n[i * 3 + 1] + (p[i * 3 + 2] - o[i * 3 + 2]) * n[i * 3 + 2]) * 10; // mm
-      const t = Math.max(-1, Math.min(1, d / MAX_MM));
-      // Diverging ramp: blue (-) .. light grey (0) .. red (+).
-      let r: number, g: number, b: number;
-      const N0 = 0.36; // neutral grey where unchanged (lit, so it reads mid-grey)
-      if (t >= 0) { r = N0 + (0.95 - N0) * t; g = N0 - (N0 - 0.12) * t; b = N0 - (N0 - 0.1) * t; }
-      else { const u = -t; r = N0 - (N0 - 0.1) * u; g = N0 - (N0 - 0.32) * u; b = N0 + (0.95 - N0) * u; }
+      const [r, g, b] = heatColor(d, MAX_MM);
       c[i * 4] = r; c[i * 4 + 1] = g; c[i * 4 + 2] = b;
     }
     col.needsUpdate = true;
@@ -886,6 +920,7 @@ export class FaceViewer {
     if (on === this.showHead) return;
     this.showHead = on;
     if (this.head) this.head.visible = on && this.displayMode === 'photo';
+    this.refreshFade();
     const yl = on ? YAW_LIMIT : FACE_ONLY_YAW_LIMIT;
     this.tYaw = clamp(this.tYaw, -yl, yl);
     if (this.basePositions.length) this.fitCamera(this.basePositions);

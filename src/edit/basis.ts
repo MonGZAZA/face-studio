@@ -336,6 +336,39 @@ export function buildBasisFields(ctx: RuleContext, n = VERTEX_COUNT): Map<string
         window1(Z, radix[2] - 0.5 * s, INF, 1.0 * s, 0);
       o[0] = 0.12 * s * (X / bw) * m;
     },
+    // ================================ NOSE (fine detail) ================================
+    'nose.bridgeLower': (X, Y, Z, _nX, _nY, _nZ, o) => {
+      // Lower dorsum (between rhinion 195 and supratip 5): raise or lower that segment only.
+      // Flat core from just above the supratip up to the rhinion region (195), soft falloff beyond.
+      const along = window1(Y, supratip[1] + 0.05 * s, L(195)[1], 0.35 * s, 0.45 * s);
+      o[2] = 0.18 * s * along * window1(X, 0, 0.22 * s, 0, 1.0 * s) * window1(Z, radix[2] - 0.2 * s, INF, 1.0 * s, 0);
+    },
+    'nose.supratip': (X, Y, Z, _nX, _nY, _nZ, o) => {
+      // Just above the tip: negative = deeper supratip break, positive = fuller (polly-beak).
+      o[2] = 0.1 * s * wendland(Math.abs(Y - supratip[1]) / (0.55 * s)) * window1(X, 0, 0.25 * s, 0, 0.9 * s) * window1(Z, supratip[2] - 1.2 * s, INF, 0.8 * s, 0);
+    },
+    'nose.tipWidth': (X, Y, Z, _nX, _nY, _nZ, o) => {
+      // Lateral scale of the tip lobule (domes) only; the alar base is the 'nose.width' control.
+      const m = plateau(ellDist(X, Y - tipY, Z - (tipZ - 0.35 * s), 1.25 * s, 0.85 * s, 0.85 * s), 0.7);
+      o[0] = 0.24 * X * m;
+    },
+    'nose.tipDefinition': (X, Y, Z, _nX, _nY, _nZ, o) => {
+      // Sharper tip: the dome centre comes forward a little and the ring around it settles back.
+      const r = Math.hypot(X, Y - tipY);
+      const front = window1(Z, tipZ - 1.2 * s, INF, 0.6 * s, 0);
+      o[2] = 0.13 * s * (plateau(r / (0.8 * s), 0.45) - 0.3 * wendland(Math.abs(r - 1.1 * s) / (0.4 * s))) * front;
+    },
+    'nose.columella': (X, Y, Z, _nX, _nY, _nZ, o) => {
+      // Columella show: + lowers the columella (more visible in profile), - retracts it.
+      const cl = L(94);
+      o[1] = -0.08 * s * plateau(ellDist(X, Y - cl[1], Z - cl[2], 0.5 * s, 0.5 * s, 0.75 * s), 0.35);
+    },
+    'nose.nostrilFlare': (X, Y, Z, _nX, _nY, _nZ, o) => {
+      // Flare of the alar rims (lobules 64 / 294), separate from the alar base width.
+      const a = L(294);
+      const m = plateau(ellDist(Math.abs(X) - a[0], Y - a[1], Z - a[2], 0.6 * s, 0.6 * s, 0.6 * s), 0.35);
+      o[0] = 0.15 * s * Math.sign(X) * m;
+    },
     // ================================ EYES (detail) ================================
     'lips.dimples': () => {
       // Texture-only control: dimples are drawn into the skin texture by the skin engine.

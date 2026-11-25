@@ -402,3 +402,16 @@ Honest limit: clinic scanners such as VECTRA (stereo cameras, ~1 mm triangles) m
   - naturalness, matching procedures and a disclaimer that marks the estimates
 
   It's built from `FaceViewer.captureViews()` and `clinicalReport.ts`. The live view state is restored afterwards.
+
+### Detailed nose controls (15, grouped Bridge / Tip / Nostrils)
+
+- **Bridge:** start (radix), height, hump, **lower bridge** (segment above the tip), bony width.
+- **Tip:** projection, rotation, size, **width** (domes only), **definition** (sharper or softer), **supratip** (break or fullness), **columella** show.
+- **Nostrils:** alar base width, **flare** (rims only), nose length.
+
+Every control is checked by the editing tests:
+- it moves its own region and nothing far away
+- left/right mirror symmetry
+- linearity
+- mesh validity, alone and in random extreme combinations
+- every slider visibly moves something (≥ 0.6 mm in natural mode)

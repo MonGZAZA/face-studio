@@ -644,9 +644,9 @@ export function createEditEngine(model: FaceModel): EditEngine {
   }));
 
   return {
-    controls: specs.map(({ id, feature, label, hint, rangeLabel, softLimit, textureOnly, positiveOnly, advanced }) => ({
+    controls: specs.map(({ id, feature, label, hint, rangeLabel, softLimit, textureOnly, positiveOnly, advanced, group }) => ({
       id, feature, label, hint, rangeLabel, softLimit,
-      ...(textureOnly ? { textureOnly } : {}), ...(positiveOnly ? { positiveOnly } : {}), ...(advanced ? { advanced } : {}),
+      ...(textureOnly ? { textureOnly } : {}), ...(positiveOnly ? { positiveOnly } : {}), ...(advanced ? { advanced } : {}), ...(group ? { group } : {}),
     })),
     features,
     presets: PRESETS.map((p) => ({ ...p, params: { ...p.params } })),

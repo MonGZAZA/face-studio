@@ -51,3 +51,26 @@ describe('hair fit from segmentation masks', () => {
     expect(buildHead(CANONICAL_POSITIONS, CANONICAL_TRIANGLES, 'scan', null).style).toBe('short');
   });
 });
+
+describe('hair volume uses the tightest view (visual hull)', () => {
+  it('a view whose hair silhouette is smaller caps the thickness (regression: averaging made a spiky crest)', () => {
+    const rig = buildHead(CANONICAL_POSITIONS, CANONICAL_TRIANGLES, 'short');
+    const C = rig.frame.center;
+    const S = 20, Wd = 640, Hd = 720, cx = Wd / 2, cy = Hd / 2;
+    const sim = { s: S, R: [1, 0, 0, 0, 1, 0, 0, 0, 1], t: [cx - S * C[0], -cy - S * C[1], 0] };
+    const viewWith = (extra: number) => {
+      const mask = new Float32Array(Wd * Hd);
+      for (let py = 0; py < Hd; py++) for (let px = 0; px < Wd; px++) {
+        const x = (px - cx) / S + C[0], y = -(py - cy) / S + C[1];
+        mask[py * Wd + px] = Math.hypot((x - C[0]) / (rig.frame.a + extra), (y - C[1]) / (rig.frame.bUp + extra)) < 1 && y > 7.5 ? 1 : 0;
+      }
+      return { image: createImage(Wd, Hd, [50, 40, 30, 255]), mask, sim };
+    };
+    const W = N_LON + 1;
+    const k = Math.round((40 / 180) * N_LAT) * W + Math.round(((90 + 180) / 360) * N_LON);
+    const big = fitHair(rig, [viewWith(4)]).thickness[k];
+    const both = fitHair(rig, [viewWith(4), viewWith(1.5)]).thickness[k];
+    expect(big).toBeGreaterThan(both + 1);   // the tighter view wins, not an average
+    expect(both).toBeLessThan(2.6);
+  });
+});

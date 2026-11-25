@@ -157,6 +157,26 @@ export function ShapePanel({ controls, valueOf, flash, onChange }: {
       />
     );
   };
+  // Grouped features (the nose): every control shown under its sub-heading, in catalogue order.
+  if (controls.some((c) => c.group)) {
+    const groups: { name: string; items: ControlDef[] }[] = [];
+    for (const c of controls) {
+      const name = c.group ?? '';
+      let gr = groups.find((x) => x.name === name);
+      if (!gr) { gr = { name, items: [] }; groups.push(gr); }
+      gr.items.push(c);
+    }
+    return (
+      <div className="sliders">
+        {groups.map((gr) => (
+          <section key={gr.name} className="slider-group" aria-label={tr(gr.name)}>
+            {gr.name && <h4 className="slider-group__title">{tr(gr.name)}</h4>}
+            {gr.items.map(renderSlider)}
+          </section>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="sliders">
       {essentials.map(renderSlider)}
