@@ -425,3 +425,5 @@ Every control is checked by the editing tests:
 - **Goode ratio:** nose-tip projection ÷ nose length (ideal ≈ 0.55–0.60). It appears in Analysis, the 3D report table and the profile Measure overlay, and is tested to respond to tip projection.
 - **3D report:** when the nose was edited, it shows nose close-ups (zoomed profile with angles, and zoomed from below) instead of the ¾ and base rows. Captures ignore the on-screen toolbar offset so the crops are centred.
 - **Eyes:** a gentler clear coat. The profile inset caption is now localised.
+- **Balance proportions** (Nose tab, `src/edit/suggest.ts`): a greedy search over 10 nose controls on the engine's natural-mode output. It looks for the smallest change that brings nose width ÷ inner-eye distance, the Goode ratio and the nasofrontal and nasolabial angles into their typical ranges. Tested: it more than halves the out-of-range penalty, stays natural (≥ 70), touches only nose controls, and leaves a balanced nose almost alone.
+- **Jaw tab** is grouped into Jaw / Chin.

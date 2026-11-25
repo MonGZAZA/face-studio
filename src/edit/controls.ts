@@ -32,7 +32,6 @@ const g = (group: string, spec: ControlSpec): ControlSpec => ({ ...spec, group }
 
 /** Controls listed under "More" in their feature panel; the rest are the essentials shown first. */
 const ADVANCED = new Set<string>([
-  'chin.width',
   'eyes.height',
   'eyes.innerCorner',
   'eyes.outerCorner',
@@ -45,7 +44,6 @@ const ADVANCED = new Set<string>([
   'face.midface',
   'face.nasolabial',
   'face.temples',
-  'jaw.angle',
   'lips.cupidBow',
   'lips.dimples',
   'lips.philtrum',
@@ -66,11 +64,11 @@ const CONTROL_LIST: ControlSpec[] = [
   c('face.jowls', 'face', 'Jowl lift', 'Heavier or lifted jowls along the jawline (face lift)', '±2.5 mm', 0.6, 0.9),
   c('face.symmetry', 'face', 'Symmetry', 'Balance the left and right sides of your face (asymmetry correction)', '0-100% toward balanced', 0.75, 0.6, false, true),
   // ---- Jaw & chin ------------------------------------------------------------------------------
-  c('jaw.width', 'jaw', 'Jaw width', 'Narrow or widen the jaw angles', '±4 mm per side', 0.6, 0.95),
-  c('jaw.angle', 'jaw', 'Jaw angle', 'Sharper or softer, rounder jaw corners', '±3 mm', 0.65, 0.8),
-  c('chin.projection', 'jaw', 'Chin forward', 'Move the chin forward or back in profile', '±6 mm', 0.6, 1.0),
-  c('chin.length', 'jaw', 'Chin length', 'Shorter or longer chin', '±4 mm', 0.6, 1.0),
-  c('chin.width', 'jaw', 'Chin width', 'Pointier or broader chin', '±2 mm per side', 0.6, 0.9),
+  g('Jaw', c('jaw.width', 'jaw', 'Jaw width', 'Narrow or widen the jaw angles', '±4 mm per side', 0.6, 0.95)),
+  g('Jaw', c('jaw.angle', 'jaw', 'Jaw angle', 'Sharper or softer, rounder jaw corners', '±3 mm', 0.65, 0.8)),
+  g('Chin', c('chin.projection', 'jaw', 'Chin forward', 'Move the chin forward or back in profile', '±6 mm', 0.6, 1.0)),
+  g('Chin', c('chin.length', 'jaw', 'Chin length', 'Shorter or longer chin', '±4 mm', 0.6, 1.0)),
+  g('Chin', c('chin.width', 'jaw', 'Chin width', 'Pointier or broader chin', '±2 mm per side', 0.6, 0.9)),
   // ---- Nose ------------------------------------------------------------------------------------
   // Nose, grouped like a rhinoplasty consult: the bridge from top to bottom, then the tip, then the nostrils.
   g('Bridge', c('nose.radix', 'nose', 'Bridge start', 'Bridge starts lower or higher between the eyes (radix)', '±2.5 mm', 0.6, 0.9)),
