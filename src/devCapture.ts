@@ -67,11 +67,15 @@ export async function loadDevModel(): Promise<FaceModel | null> {
  */
 export function uploadDevScan(scan: import('./core/types').ScanResult): void {
   if (!import.meta.env.DEV || location.protocol !== 'https:') return;
+  const log = (msg: string) => void fetch('/__dev/log', { method: 'POST', body: msg }).catch(() => {});
+  try {
   const views = scan.views.map((v) => ({
     landmarks: v.landmarks, transform: v.transform, width: v.image.width, height: v.image.height,
     yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, sharpness: v.sharpness,
   }));
   void fetch('/__dev/scan', { method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify(enc({ kind: 'scan-landmarks', source: scan.source, frontalIndex: scan.frontalIndex, views })) })
-    .catch(() => { /* not running behind dev-phone */ });
+    .then((r) => log(`scan upload: ${views.length} views -> HTTP ${r.status}`))
+    .catch((e) => log(`scan upload failed: ${String(e)}`));
+  } catch (e) { log(`scan upload error: ${String(e)}`); }
 }

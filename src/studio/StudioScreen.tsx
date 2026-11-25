@@ -31,6 +31,8 @@ import { sculptMapping, sculptParams } from './sculpt';
 import { containToImage, nearestLandmark } from './photoPick';
 import { track } from '../core/analytics';
 import { getLang, tr, useLang } from '../i18n';
+import { lazy, Suspense } from 'react';
+const LiveMirror = lazy(() => import('../live/LiveMirror').then((m) => ({ default: m.LiveMirror })));
 import { LangSwitch } from '../ui/LangSwitch';
 import { LocalLooksStore, makeThumbnail, newLookId, type SavedLook } from '../chom/looksStore';
 import { formatPrice, matchProcedures, type ProcedureMatch } from '../chom/procedures';
@@ -54,7 +56,7 @@ import { NaturalnessMeter } from '../ui/NaturalnessMeter';
 import { HoldButton, Segmented, Switch } from '../ui/controls';
 import { safeStorage, useReducedMotion } from '../ui/hooks';
 import {
-  IconBack, IconClose, IconCompare, IconCube, IconPhoto, IconRedo, IconReset, IconRotate, IconShare, IconSplit, IconUndo,
+  IconBack, IconCamera, IconClose, IconCompare, IconCube, IconPhoto, IconRedo, IconReset, IconRotate, IconShare, IconSplit, IconUndo,
 } from '../ui/icons';
 
 export interface StudioScreenProps {
@@ -179,6 +181,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
   const [tab, setTab] = useState<TabId>(() => tabs[0]);
   // Photo-based faces open in the photo view: edits on the real photo are the most lifelike preview.
   const [mode, setMode] = useState<ViewMode>(() => (photo ? 'photo' : '3d'));
+  const [liveOn, setLiveOn] = useState(false);
   const [comparing, setComparing] = useState(false);
   const [split, setSplit] = useState(false);
   const [splitPos, setSplitPos] = useState(0.5);
@@ -1338,6 +1341,11 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
 
         {ripples.map((r) => <span key={r.id} className="heal-ripple" style={{ left: r.x, top: r.y }} aria-hidden="true" />)}
 
+        {liveOn && (
+          <Suspense fallback={null}>
+            <LiveMirror base={model.positions} edited={result.positions} triangles={model.triangles} onClose={() => setLiveOn(false)} />
+          </Suspense>
+        )}
         <header className="topbar">
           <button className="icon-btn" onClick={requestExit} aria-label="Back to start"><IconBack /></button>
           <div className="topbar-spacer" />
@@ -1353,6 +1361,9 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
           )}
           <button className="text-btn" aria-label={tr('Reset all')} onClick={resetAll} disabled={pristine}>
             <IconReset size={18} /><span className="reset-label">{tr('Reset all')}</span>
+          </button>
+          <button type="button" className="text-btn live-btn" onClick={() => setLiveOn(true)} aria-label={tr('See it live')}>
+            <IconCamera size={18} /><span className="reset-label">{tr('See it live')}</span>
           </button>
           <button className="icon-btn icon-btn-accent" onClick={share} disabled={busyShare} aria-label="Save or share image">
             <IconShare />

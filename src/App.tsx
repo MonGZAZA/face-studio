@@ -149,6 +149,8 @@ export default function App() {
     const title = titleOverride ?? (scan.source === 'photo' ? 'Building your face from the photo' : 'Building your 3D face');
     setPhase({ kind: 'processing', title, stage: 'Preparing', fraction: 0.02 });
     const t0 = performance.now();
+    // DEV: send the raw scan landmarks first (before anything can touch the scan's buffers).
+    if (import.meta.env.DEV) void import('./devCapture').then((m) => m.uploadDevScan(scan));
     try {
       const { reconstructOffThread } = await loadReconstruct();
       await nextFrame();
@@ -157,7 +159,7 @@ export default function App() {
         setPhase({ kind: 'processing', title, stage, fraction });
       });
       track('reconstruct_done', { source: scan.source, views: scan.views.length, ms: Math.round(performance.now() - t0) });
-      if (import.meta.env.DEV) void import('./devCapture').then((m) => { m.uploadDevModel(model); m.uploadDevScan(scan); });
+      if (import.meta.env.DEV) void import('./devCapture').then((m) => { m.uploadDevModel(model); });
       openStudio(model, id);
     } catch (err) {
       console.error(err);
