@@ -15,7 +15,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSS
 import type { ApplyResult, EditEngine, EditParams, FaceModel, FeatureId, HealSpot, Preset } from '../core/types';
 import { createImage, toCanvas, type RGBAImage } from '../core/image';
 import { createEditEngine, NOSE_SHAPES } from '../edit';
-import { balanceFeature, NOSE_BALANCE } from '../edit/suggest';
+import { balanceFeature, NOSE_BALANCE, PROFILE_BALANCE } from '../edit/suggest';
 import { createPhotoRenderer, createPreviewPhotoRenderer } from '../photo';
 import { FaceViewer } from './FaceViewer';
 import { LM } from '../core/landmarks';
@@ -602,6 +602,28 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
       (params) => { tween.current = null; setInteracting(false); commit({ params, skin }); });
     if (msg) showToast(msg, 'success');
   }, [reduced, preview, commit, showToast, controlsById, setInteracting]);
+
+  /** Animates to exactly `to` for the given controls (others untouched): used by "Balance". */
+  const applyBalanced = useCallback((controls: string[], targets: string[], label: string, track_id: string) => {
+    const cur = liveDoc.current.params;
+    const r = balanceFeature(engine, cur, controls, targets);
+    const to: EditParams = { ...cur };
+    let changed = false;
+    for (const id of controls) {
+      const v = r.params[id] ?? 0;
+      if (Math.abs(v - (cur[id] ?? 0)) > 0.02) changed = true;
+      if (Math.abs(v) < 0.02) delete to[id]; else to[id] = v;
+    }
+    if (!changed) { showToast(tr('Already balanced'), 'info'); return; }
+    cancelTween();
+    const skin = liveDoc.current.skin;
+    setInteracting(true);
+    track('look_apply', { look: track_id, fixed: r.fixed.length });
+    tween.current = runParamTween(cur, to, reduced ? 0 : PRESET_MS,
+      (params) => preview({ params, skin }),
+      (params) => { tween.current = null; setInteracting(false); commit({ params, skin }); });
+    showToast(`${label} · ${tr('undo to go back')}`, 'success');
+  }, [engine, reduced, preview, commit, showToast, setInteracting]);
 
   const autoSkin = useCallback(async () => {
     if (autoBusy) return;
@@ -1565,16 +1587,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               {tab === 'nose' && (
                 <div className="shape-presets" role="group" aria-label={tr('Nose shapes')}>
                   <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the nose measurements into their typical ranges')}
-                    onClick={() => {
-                      const cur = liveDoc.current.params;
-                      const r = balanceFeature(engine, cur, NOSE_BALANCE.controls, NOSE_BALANCE.targets);
-                      const noseParams: EditParams = {};
-                      for (const [k, v] of Object.entries(r.params)) if (k.startsWith('nose.')) noseParams[k] = v;
-                      const changed = Object.keys({ ...noseParams, ...cur }).some((k) => k.startsWith('nose.') && Math.abs((noseParams[k] ?? 0) - (cur[k] ?? 0)) > 0.02);
-                      if (!changed) { showToast(tr('Nose proportions are already balanced'), 'info'); return; }
-                      applyPreset({ id: 'nose-balance', label: tr('Balanced proportions'), description: '', params: noseParams });
-                      track('look_apply', { look: 'nose-balance', fixed: r.fixed.length });
-                    }}>
+                    onClick={() => applyBalanced(NOSE_BALANCE.controls, NOSE_BALANCE.targets, tr('Balanced proportions'), 'nose-balance')}>
                     ✨ {tr('Balance proportions')}
                   </button>
                   {NOSE_SHAPES.map((p) => {
@@ -1584,6 +1597,14 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
                         onClick={() => applyPreset({ ...p, label: tr(p.label) })}>{tr(p.label)}</button>
                     );
                   })}
+                </div>
+              )}
+              {tab === 'jaw' && (
+                <div className="shape-presets">
+                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the E-line and facial thirds into their typical ranges')}
+                    onClick={() => applyBalanced(PROFILE_BALANCE.controls, PROFILE_BALANCE.targets, tr('Balanced profile'), 'profile-balance')}>
+                    ✨ {tr('Balance profile')}
+                  </button>
                 </div>
               )}
               <ShapePanel controls={activeControls} valueOf={valueOf} flash={flash} onChange={handleParam} />

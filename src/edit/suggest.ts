@@ -77,3 +77,9 @@ export const NOSE_BALANCE = {
   controls: ['nose.bridge', 'nose.radix', 'nose.hump', 'nose.bridgeLower', 'nose.width', 'nose.tipProjection', 'nose.tipRotation', 'nose.tipSize', 'nose.tipWidth', 'nose.length'],
   targets: ['nose-icd', 'goode', 'nasofrontal', 'nasolabial'],
 };
+
+/** Profile / lower face: chin and lip position against the E-line and the facial thirds. */
+export const PROFILE_BALANCE = {
+  controls: ['chin.projection', 'chin.length', 'lips.position', 'face.length'],
+  targets: ['eline', 'thirds', 'lower-split'],
+};

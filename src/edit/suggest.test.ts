@@ -31,3 +31,15 @@ describe('balance proportions (nose)', () => {
     expect(moved).toBeLessThan(0.8);
   });
 });
+
+describe('balance profile (chin / lips)', () => {
+  const engine = createEditEngine(model);
+  it('fixes a retruded chin (lips in front of the E-line) with chin / lip moves only', async () => {
+    const { PROFILE_BALANCE } = await import('./suggest');
+    const start = { 'chin.projection': -0.8, 'chin.length': -0.5 };
+    const r = balanceFeature(engine, start, PROFILE_BALANCE.controls, PROFILE_BALANCE.targets);
+    expect(r.after).toBeLessThan(r.before * 0.6);
+    expect(engine.apply(r.params).naturalness).toBeGreaterThanOrEqual(70);
+    for (const id of Object.keys(r.params)) expect(PROFILE_BALANCE.controls.includes(id) || id in start).toBe(true);
+  });
+});
