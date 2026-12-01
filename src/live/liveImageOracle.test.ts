@@ -31,7 +31,10 @@ function landmarksSeen(c: Cam, yaw: number, pitch: number, face: Float32Array = 
   const pb = projectModel(face, yaw, pitch, c);
   const lm = new Float32Array(478 * 3);
   for (let i = 0; i < 468; i++) { lm[i * 3] = pb.px[i] / c.W; lm[i * 3 + 1] = pb.py[i] / c.H; lm[i * 3 + 2] = (-(c.f / c.D) * pb.z[i]) / c.W; }
-  const r = (0.585 * c.f) / c.D; // the iris is 1.17 cm wide
+  // The iris sits at the eye plane, nearer the camera than the model origin: drawn at the origin's distance it was ~10% too small, which made the app's
+  // distance estimate (from the iris) read the origin distance instead of the eye distance (note 75).
+  const zEye = (pb.z[33] + pb.z[133] + pb.z[362] + pb.z[263]) / 4;
+  const r = (0.585 * c.f) / (c.D - zEye); // the iris is 1.17 cm wide
   for (const [first, a1, a2] of [[468, 33, 133], [473, 362, 263]]) {
     const cx = (pb.px[a1] + pb.px[a2]) / 2, cy = (pb.py[a1] + pb.py[a2]) / 2;
     [[0, 0], [-r, 0], [0, -r], [r, 0], [0, r]].forEach(([dx, dy], k) => {
@@ -54,7 +57,7 @@ describe('the warped frame matches the true edited render, as an image', () => {
           const none = compare(S.img, G.img, S.face, G.face);
           const label = `${c.name} yaw ${yaw} pitch ${pitch}`;
           expect(e.meanAbs, label).toBeLessThan(1.6);
-          expect(e.badFraction, label).toBeLessThan(0.0025);
+          expect(e.badFraction, label).toBeLessThan(0.003); // 0.0025 before the iris was drawn at the eye plane (note 75): the same warp, a more truthful distance
           if (none.meanAbs > 2) expect(e.meanAbs, label).toBeLessThan(none.meanAbs * 0.4); // a real edit must be mostly reproduced
         }
       }
