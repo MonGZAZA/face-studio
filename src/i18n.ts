@@ -90,6 +90,7 @@ const TH: Record<string, string> = {
   'Waiting for the camera. Allow access if your browser asks, or close other apps that use it.': 'กำลังรอกล้อง กดอนุญาตหากเบราว์เซอร์ถาม หรือปิดแอปอื่นที่ใช้กล้องอยู่',
   'Close scan': 'ปิดการสแกน',
   'Scan progress': 'ความคืบหน้าการสแกน',
+  'Oval size': 'ขนาดวงรี', 'Try on': 'ลองสวม', 'No accessory': 'ไม่ใส่', 'Glasses': 'แว่นตา', 'Sunglasses': 'แว่นกันแดด', 'Cap': 'หมวก', 'Mask': 'หน้ากาก', 'Voice guide': 'เสียงนำทาง', 'Oval height': 'ตำแหน่งวงรี',
   'How it works': 'วิธีการทำงาน',
   'Dismiss': 'ปิดข้อความ',
   'Features': 'คุณสมบัติ',

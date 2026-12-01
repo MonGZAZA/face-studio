@@ -71,10 +71,10 @@ function paintLid(img: RGBAImage, lid: Lid, s: number): void {
   const { width: W, height: H, data } = img;
   const { pts, normals, t, eyeW } = lid;
   // Crease height above the lash line: ~1.5 mm at low strength up to ~3 mm (eye width ~28 mm).
-  const Hmax = eyeW * (0.05 + 0.06 * s);
+  const Hmax = eyeW * (0.04 + 0.045 * s);
   const height = (u: number) => Hmax * (0.45 + 0.55 * smooth(u * 1.4));
-  const ends = (u: number) => smooth(u / 0.12) * smooth((1 - u) / 0.08);
-  const sigmaLine = Math.max(0.8, eyeW * 0.012);
+  const ends = (u: number) => smooth(u / 0.22) * smooth((1 - u) / 0.16);
+  const sigmaLine = Math.max(1.1, eyeW * 0.018);
   const crease = pts.map((p, i) => {
     const h = height(t[i]);
     return [p[0] + normals[i][0] * h, p[1] + normals[i][1] * h] as [number, number];
@@ -113,7 +113,7 @@ function paintLid(img: RGBAImage, lid: Lid, s: number): void {
       const line = Math.exp(-(sd * sd) / (2 * sigmaLine * sigmaLine));
       const over = sd > 0 ? Math.exp(-(sd * sd) / (2 * (3 * sigmaLine) ** 2)) : 0;
       const platform = sd < 0 && -sd < hAt ? smooth(-sd / (2 * sigmaLine)) * smooth((hAt + sd) / (2 * sigmaLine)) : 0;
-      const f = 1 - e * (0.26 * line + 0.07 * over) + e * 0.05 * platform;
+      const f = 1 - e * (0.18 * line + 0.05 * over) + e * 0.02 * platform;
       if (Math.abs(f - 1) < 1e-3) continue;
       const p = (y * W + x) * 4;
       data[p] = data[p] * f;

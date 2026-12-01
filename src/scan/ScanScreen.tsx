@@ -12,9 +12,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ScanLogger, downloadScanLog, isDebugEnabled } from './scanLog';
 import type { ScanResult } from '../core/types';
-import { tr, useLang } from '../i18n';
+import { getLang, tr, useLang } from '../i18n';
 import { CaptureController, scanDetail, type ScanStatus, type TurnDirection } from './captureController';
-import { playCue, playDone, playProblem, playTick, unlockScanSounds } from './scanSounds';
+import { playCue, playDone, playProblem, playTick, setScanVoice, speak, stopSpeaking, unlockScanSounds } from './scanSounds';
 import { acquireVideo, detectVideoFrame, leaseVideo, preloadDetector, unpackResult, subscribeDetectorProgress, type DetectorProgress } from './detector';
 import { grabCrop, grabFrame } from './frameGrab';
 import { msg } from './messages';
@@ -79,6 +79,16 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
   useEffect(() => subscribeDetectorProgress(setLoad), []);
   const [status, setStatus] = useState<ScanStatus | null>(null);
   const [pulseBin, setPulseBin] = useState(0);
+  const [alertPulse, setAlertPulse] = useState(0); // bumps whenever the user should look back at the screen (flashes the frame)
+  const [voice, setVoice] = useState(() => { try { return localStorage.getItem('chom.scanVoice') !== '0'; } catch { return true; } });
+  useEffect(() => { setScanVoice(voice); try { localStorage.setItem('chom.scanVoice', voice ? '1' : '0'); } catch { /* storage unavailable */ } }, [voice]);
+  useEffect(() => () => stopSpeaking(), []);
+  // The oval is adjustable (size and height) so it can be fitted to the face and the camera; remembered between scans.
+  const [oval, setOval] = useState<{ s: number; y: number }>(() => {
+    try { const v = JSON.parse(localStorage.getItem('chom.ovalAdjust') || 'null'); if (v && typeof v.s === 'number' && typeof v.y === 'number') return { s: Math.min(1.6, Math.max(0.6, v.s)), y: Math.min(20, Math.max(-20, v.y)) }; } catch { /* storage unavailable */ }
+    return { s: 1, y: 0 };
+  });
+  const changeOval = (next: { s: number; y: number }) => { setOval(next); try { localStorage.setItem('chom.ovalAdjust', JSON.stringify(next)); } catch { /* storage unavailable */ } };
 
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -217,7 +227,7 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
     loggerRef.current?.end(result, reason, lastElapsed.current);
     if (!result) return;
     haptic([18, 60, 28]);
-    playDone();
+    playDone(); haptic([40, 40, 40, 40, 160]); speak(getLang() === 'th' ? 'สแกนเสร็จแล้ว ดูหน้าจอได้เลย' : 'Scan complete. You can look at the screen.', getLang() === 'th' ? 'th' : 'en');
     setStage({ kind: 'success' });
     const v = videoRef.current;
     if (v) v.pause(); // freeze on the last frame while the success state shows
@@ -377,12 +387,15 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
       }
       const cueKey = `${st.phase}:${st.instruction.key}:${st.turn ?? ''}`;
       if (!st.problem && cueKey !== lastCueKey && now - lastCueAt > 700 && st.instruction.key !== 'hold' && st.instruction.key !== 'findFace') {
-        if (lastCueKey) playCue();
+        if (lastCueKey) {
+          // "Look at the screen": a rising chime, a double buzz and the instruction spoken aloud, plus a flash on screen.
+          playCue(); haptic([70, 50, 70]); speak(getLang() === 'th' ? st.instruction.th : st.instruction.text, getLang() === 'th' ? 'th' : 'en'); setAlertPulse((n) => n + 1);
+        }
         lastCueAt = now;
       }
       if (!st.problem) lastCueKey = cueKey;
       const pk = st.problem?.key ?? '';
-      if (pk && pk !== lastProblem) playProblem();
+      if (pk && pk !== lastProblem) { playProblem(); haptic([180, 80, 180]); speak(getLang() === 'th' ? st.problem!.th : st.problem!.text, getLang() === 'th' ? 'th' : 'en'); setAlertPulse((n) => n + 1); }
       lastProblem = pk;
       const sig = statusSignature(st);
       if (sig !== signature) { signature = sig; setStatus(st); }
@@ -423,12 +436,14 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
 
   return (
     <div ref={rootRef} className={`scan-root scan-root--${stage.kind}`}>
+      {alertPulse > 0 && <div key={alertPulse} className="scan-alert" aria-hidden="true" />}
       <video ref={videoRef} className="scan-video" playsInline muted autoPlay aria-hidden="true" style={{ visibility: live ? 'visible' : 'hidden' }} />
 
       {live && (
         <>
           <canvas ref={meshRef} className="scan-mesh" aria-hidden="true" />
-          <div ref={guideRef} className={`scan-guide${frontalDone ? ' is-frontal' : ''}${stage.kind === 'success' ? ' is-success' : ''}`}>
+          <div ref={guideRef} className={`scan-guide${frontalDone ? ' is-frontal' : ''}${stage.kind === 'success' ? ' is-success' : ''}`}
+            style={{ '--ovs': oval.s, '--ovy': `${oval.y}%` } as React.CSSProperties}>
             <div className="scan-guide__hole" />
             <svg className="scan-ring" viewBox="-130 -162 260 324" aria-hidden="true">
               <ellipse className="scan-ring__oval" cx="0" cy="0" rx={OVAL.rx} ry={OVAL.ry} />
@@ -476,6 +491,18 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
               <button type="button" className="scan-pill" onClick={finishNow}>Finish</button>
             ) : <span className="scan-top__spacer" />}
           </header>
+
+          <div className="scan-oval-ctl">
+            <label className="scan-oval-ctl__row">
+              <input type="checkbox" checked={voice} onChange={(e) => setVoice(e.target.checked)} />{tr('Voice guide')}
+            </label>
+            <label>{tr('Oval size')}
+              <input type="range" min={0.6} max={1.6} step={0.05} value={oval.s} onChange={(e) => changeOval({ ...oval, s: Number(e.target.value) })} aria-label={tr('Oval size')} />
+            </label>
+            <label>{tr('Oval height')}
+              <input type="range" min={-20} max={20} step={1} value={oval.y} onChange={(e) => changeOval({ ...oval, y: Number(e.target.value) })} aria-label={tr('Oval height')} />
+            </label>
+          </div>
 
           {debug && (
             <div className="scan-debug">

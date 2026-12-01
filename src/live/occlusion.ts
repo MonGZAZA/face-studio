@@ -40,6 +40,41 @@ export function occluderFromCategories(cat: ArrayLike<number>, out?: Uint8Array)
 }
 
 /**
+ * Glasses frames are thin "accessory" (class 5) structures that sit ON the face and move with it, so they must be warped with the skin: if
+ * they are classed as occluders the frames stay frozen while the face behind them changes, which tears the picture along the rims. A hand
+ * or a mask is a thick blob. This relabels accessory pixels that do not survive a morphological opening of `radius` cells (thin parts:
+ * frames, temples, a chain) as face skin (3), in place, and leaves thick accessories (hand-held objects, a mask, a big hat) alone.
+ * Pure, unit-tested.
+ */
+export function dropThinAccessories(cat: Uint8Array, width: number, height: number, radius = 3): Uint8Array {
+  const n = width * height;
+  let any = false;
+  for (let i = 0; i < n; i++) if (cat[i] === 5) { any = true; break; }
+  if (!any || radius < 1) return cat;
+  const a = new Uint8Array(n), b = new Uint8Array(n);
+  for (let i = 0; i < n; i++) a[i] = cat[i] === 5 ? 1 : 0;
+  // Separable box min (erode) / max (dilate); out-of-frame counts as "not accessory" for erosion.
+  const pass = (src: Uint8Array, dst: Uint8Array, horizontal: boolean, erode: boolean) => {
+    const len = horizontal ? width : height, lines = horizontal ? height : width;
+    for (let l = 0; l < lines; l++) {
+      for (let k = 0; k < len; k++) {
+        let v = erode ? 1 : 0;
+        for (let d = -radius; d <= radius; d++) {
+          const kk = k + d;
+          const s = kk < 0 || kk >= len ? 0 : src[horizontal ? l * width + kk : kk * width + l];
+          if (erode ? !s : s) { v = erode ? 0 : 1; break; }
+        }
+        dst[horizontal ? l * width + k : k * width + l] = v;
+      }
+    }
+  };
+  pass(a, b, true, true); pass(b, a, false, true);   // erode
+  pass(a, b, true, false); pass(b, a, false, false); // dilate: `a` is now the opened accessory mask
+  for (let i = 0; i < n; i++) if (cat[i] === 5 && !a[i]) cat[i] = 3;
+  return cat;
+}
+
+/**
  * "Person" (anything that is not background: hair, skin, clothes, accessories) from the category mask, 255 = person, grown by
  * `grow` cells so the segmenter's slightly-off outline never leaves a sliver of the person classed as background. The live
  * warp lets the background keep still and only bends what belongs to the person. Pure, unit-tested.
@@ -215,6 +250,7 @@ export class OcclusionTracker {
         const cats = cat.getAsUint8Array();
         const grid = crop ? cropToFrameGrid(cats, cat.width, cat.height, crop, vw, vh, gw, gh, this.grid ?? undefined) : cats;
         if (crop) this.grid = grid;
+        dropThinAccessories(grid as Uint8Array, crop ? gw : cat.width, crop ? gh : cat.height, crop ? 3 : 1); // glasses frames move with the face
         const mw = crop ? gw : cat.width, mh = crop ? gh : cat.height;
         this.mask = { data: occluderFromCategories(grid, this.mask?.data), width: mw, height: mh };
         this.person = { data: personFromCategories(grid, mw, mh, crop ? 3 : 2, this.person?.data), width: mw, height: mh };
