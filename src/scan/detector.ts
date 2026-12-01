@@ -7,9 +7,10 @@
  */
 import { FaceLandmarker, FilesetResolver, type FaceLandmarkerResult } from '@mediapipe/tasks-vision';
 import { createDetectorGate } from './detectorGate';
+import { publicUrl } from '../basePath';
 
-export const MODEL_URL = '/models/face_landmarker.task';
-export const WASM_URL = '/wasm';
+export const MODEL_URL = publicUrl('models/face_landmarker.task');
+export const WASM_URL = publicUrl('wasm');
 /**
  * Faces to track. 1 keeps VIDEO-mode tracking cheap (MediaPipe re-runs its face detector on every frame
  * while fewer than numFaces faces are tracked). Set to 2 to enable the "Only one face please" check;

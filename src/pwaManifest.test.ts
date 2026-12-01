@@ -11,7 +11,8 @@ const pngSize = (p: string) => { const b = readFileSync(p); return { sig: b.slic
 
 describe('web manifest', () => {
   it('has the identity fields and a standalone display', () => {
-    expect(manifest.id).toBe('/'); expect(manifest.start_url).toBe('/'); expect(manifest.scope).toBe('/'); expect(manifest.display).toBe('standalone');
+    // Relative to the manifest, so the app installs from a root host or a sub-path (GitHub Pages).
+    expect(manifest.id).toBe('./'); expect(manifest.start_url).toBe('./'); expect(manifest.scope).toBe('./'); expect(manifest.display).toBe('standalone');
   });
   it('declares real PNG icons at 192 and 512 (any) and a separate 512 maskable, each file the size it claims', () => {
     for (const [purpose, size] of [['any', 192], ['any', 512], ['maskable', 512]] as const) {

@@ -10,8 +10,9 @@ import { ImageSegmenter } from '@mediapipe/tasks-vision';
 import type { FaceModel } from '../core/types';
 import { visionFileset } from '../scan/detector';
 import { refineWithSilhouettes, type SilhouetteView } from './silhouette';
+import { publicUrl } from '../basePath';
 
-const MODEL_URL = '/models/selfie_multiclass_256x256.tflite';
+const MODEL_URL = publicUrl('models/selfie_multiclass_256x256.tflite');
 
 export interface ProfileFitStats { views: number; maxCorrectionMm: number }
 

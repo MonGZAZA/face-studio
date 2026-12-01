@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 type Res = { ok: boolean; status: number; headers: { get: (k: string) => string | null }; clone: () => Res; tag: string };
 const res = (tag: string, status = 200, type = 'application/octet-stream'): Res => ({ ok: status >= 200 && status < 300, status, headers: { get: (k) => (k.toLowerCase() === 'content-type' ? type : null) }, clone() { return this; }, tag });
 
-function boot(network: (url: string) => Res | Promise<Res>) {
+function boot(network: (url: string) => Res | Promise<Res>, scope?: string) {
   const store = new Map<string, Res>();
   const listeners: Record<string, (e: unknown) => void> = {};
   const cache = {
@@ -19,7 +19,7 @@ function boot(network: (url: string) => Res | Promise<Res>) {
     addAll: async () => {},
   };
   const caches = { open: async () => cache, match: async (r: string) => store.get(r), keys: async () => [], delete: async () => true };
-  const self = { location: { origin: 'https://x.test' }, addEventListener: (n: string, f: (e: unknown) => void) => { listeners[n] = f; }, skipWaiting: () => {}, clients: { claim: () => {} } };
+  const self = { location: { origin: 'https://x.test' }, registration: scope ? { scope } : undefined, addEventListener: (n: string, f: (e: unknown) => void) => { listeners[n] = f; }, skipWaiting: () => {}, clients: { claim: () => {} } };
   runInNewContext(readFileSync(join(__dirname, '..', 'public', 'sw.js'), 'utf8'), { self, caches, fetch: async (r: { url: string }) => network(r.url), URL, Promise });
   const fetchEvent = async (url: string, mode = 'no-cors') => {
     let p: Promise<Res> | undefined;
@@ -30,6 +30,13 @@ function boot(network: (url: string) => Res | Promise<Res>) {
 }
 
 describe('service worker caching', () => {
+  it('works under a sub-path (GitHub Pages): caches the sub-path assets, not same-origin files of other apps', async () => {
+    const sw = boot((u) => res(u), 'https://x.test/face-studio/');
+    await sw.fetchEvent('https://x.test/face-studio/models/a.task');
+    expect(sw.store.has('https://x.test/face-studio/models/a.task')).toBe(true);
+    await sw.fetchEvent('https://x.test/other-app/models/b.task');
+    expect(sw.store.has('https://x.test/other-app/models/b.task')).toBe(false);
+  });
   it('keeps real model, wasm, chunk and demo files, and serves them from the cache afterwards', async () => {
     let hits = 0; const sw = boot((u) => { hits++; return res(u); });
     for (const p of ['/models/a.task', '/wasm/a.wasm', '/assets/a-1.js', '/demo/demo-face-1.jpg']) {

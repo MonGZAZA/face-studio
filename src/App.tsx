@@ -16,6 +16,7 @@ import { Dialog } from './ui/Dialog';
 import { getLang, useLang } from './i18n';
 import { makeRunGuard, safeLocalStorage } from './runGuard';
 import { runProfileFit } from './reconstruct/profileFitRun';
+import { publicUrl } from './basePath';
 
 const loadScan = () => import('./scan');
 const loadReconstruct = () => import('./reconstruct');
@@ -41,14 +42,14 @@ const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** The post-scan profile fit may take at most this long; after that the model is used as it is. */
 const PROFILE_FIT_LIMIT_MS = 30_000;
-const DEMO_FACE_URL = '/demo/demo-face-2.jpg';
+const DEMO_FACE_URL = publicUrl('demo/demo-face-2.jpg');
 /**
  * Face landmarks of the demo photo, computed once (same detector, same decode) and shipped with it: building
  * the demo face then never touches the live face tracker. Before this, the background demo build switched the
  * shared tracker to still-image mode, which could strand a scan on "Preparing face tracking..." (and on a phone
  * a mode switch costs a graph re-initialisation either way).
  */
-const DEMO_LANDMARKS_URL = '/demo/demo-face-2.landmarks.json';
+const DEMO_LANDMARKS_URL = publicUrl('demo/demo-face-2.landmarks.json');
 async function loadDemoLandmarks(): Promise<{ landmarks: Float32Array; transform: Float32Array | null } | undefined> {
   try {
     const res = await fetch(DEMO_LANDMARKS_URL);

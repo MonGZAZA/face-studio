@@ -8,8 +8,9 @@
 import { ImageSegmenter } from '@mediapipe/tasks-vision';
 import { fetchWithProgress, visionFileset } from '../scan/detector';
 import { makeRunGuard, type GuardState, type GuardStorage } from '../runGuard';
+import { publicUrl } from '../basePath';
 
-export const SELFIE_MULTICLASS_URL = '/models/selfie_multiclass_256x256.tflite';
+export const SELFIE_MULTICLASS_URL = publicUrl('models/selfie_multiclass_256x256.tflite');
 
 /** Classes that count as covering the face (hair, body skin = hands, accessories). */
 export const OCCLUDER_CLASSES = [1, 2, 5] as const;

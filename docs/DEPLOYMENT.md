@@ -2,6 +2,17 @@
 
 The app is a static single-page site (`npm run build` -> `dist/`). It has no backend of its own.
 
+## GitHub Pages (live)
+
+The site is published from the `gh-pages` branch: https://mongzaza.github.io/face-studio/. `npm run deploy:pages` builds it and pushes `dist/` there.
+It is built with
+`BASE_PATH=/<repo>/`, because Pages serves the site from a sub-path. Every file in `public/` (models, wasm, demo faces, the service worker) is
+addressed through `src/basePath.ts`, and the manifest and `public/sw.js` use paths relative to their own scope. To build the same thing
+locally: `BASE_PATH=/face-studio/ npm run build` (in Git Bash also set `MSYS_NO_PATHCONV=1`, or Git Bash rewrites the path).
+To deploy automatically on every push instead, copy `docs/github-pages-workflow.yml` to `.github/workflows/pages.yml` and switch the
+repository's Pages source to "GitHub Actions" (pushing a workflow file needs a token with the `workflow` scope).
+Pages cannot set the response headers below (CSP, Permissions-Policy, cache control); it serves HTTPS, which the camera needs.
+
 ## What leaves the device
 
 Measured by reading every network call in `src/` and checking the production bundle (`src/privacy.test.ts` keeps this true):

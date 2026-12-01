@@ -5,7 +5,10 @@
  */
 const VERSION = 'v1';
 const CACHE = `chom-face-studio-${VERSION}`;
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png'];
+// Paths are relative to the worker's own scope, so the app works at the root of a host or under a sub-path (GitHub Pages: /face-studio/).
+const SCOPE_URL = (self.registration && self.registration.scope) || self.location.href || self.location.origin + '/';
+const BASE = new URL(SCOPE_URL).pathname.replace(/[^/]*$/, '');
+const SHELL = ['', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'].map((p) => BASE + p);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -20,7 +23,7 @@ self.addEventListener('activate', (event) => {
 });
 
 const isImmutable = (url) =>
-  url.pathname.startsWith('/models/') || url.pathname.startsWith('/wasm/') || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/demo/');
+  ['models/', 'wasm/', 'assets/', 'demo/'].some((d) => url.pathname.startsWith(BASE + d));
 
 // Only a real file is worth keeping: an error page, a redirect, or the SPA fallback (index.html served with 200 for a path that no longer exists,
 // e.g. a chunk removed by a release) must never be stored under an asset URL, where cache-first would then serve it for good.
@@ -48,8 +51,8 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
-        .then((res) => { if (cacheable(res, false)) caches.open(CACHE).then((c) => c.put('/index.html', res.clone())); return res; }) // an error page must not replace the offline shell
-        .catch(() => caches.match('/index.html')),
+        .then((res) => { if (cacheable(res, false)) caches.open(CACHE).then((c) => c.put(BASE + 'index.html', res.clone())); return res; }) // an error page must not replace the offline shell
+        .catch(() => caches.match(BASE + 'index.html')),
     );
   }
 });

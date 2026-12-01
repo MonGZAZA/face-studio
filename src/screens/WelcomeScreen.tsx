@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { ChomMark, IconCamera, IconClose, IconLock, IconUpload } from '../ui/icons';
 import { tr, useLang } from '../i18n';
 import { LangSwitch } from '../ui/LangSwitch';
+import { publicUrl } from '../basePath';
 
 export interface WelcomeScreenProps {
   error?: string;
@@ -22,7 +23,7 @@ export function WelcomeScreen({ error, onScan, onUpload, onSample, onDismissErro
       <LangSwitch className="welcome-lang" />
       {/* Desktop hero visual (hidden on phones): the demo face with a scanning sweep. */}
       <button type="button" className="welcome-visual" onClick={onSample} aria-label={tr('Try with a sample face')}>
-        <img src="/demo/demo-face-2.jpg" alt="" />
+        <img src={publicUrl('demo/demo-face-2.jpg')} alt="" />
         <span className="wv-sweep" aria-hidden="true" />
         <span className="wv-chip wv-chip-a">{lang === 'th' ? 'ความเป็นธรรมชาติ 97' : 'Naturalness 97'}</span>
         <span className="wv-chip wv-chip-b">{lang === 'th' ? 'เสริมจมูก · Open Recon' : 'Rhinoplasty · Open Recon'}</span>

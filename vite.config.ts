@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 
 // `npm run dev:phone` (scripts/dev-phone.mjs) serves HTTPS/1.1 on the LAN so a phone can use its camera.
 export default defineConfig(() => ({
+  // BASE_PATH=/face-studio/ for GitHub Pages (.github/workflows/pages.yml); '/' everywhere else. Public files go through src/basePath.ts.
+  base: process.env.BASE_PATH || '/',
   plugins: [react()],
   server: { port: 5173 },
   build: {

@@ -9,8 +9,9 @@
 import { ImageSegmenter } from '@mediapipe/tasks-vision';
 import type { RGBAImage } from '../core/image';
 import { visionFileset } from './detector';
+import { publicUrl } from '../basePath';
 
-export const HAIR_MODEL_URL = '/models/hair_segmenter.tflite';
+export const HAIR_MODEL_URL = publicUrl('models/hair_segmenter.tflite');
 
 let loading: Promise<ImageSegmenter> | null = null;
 
