@@ -224,11 +224,14 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   const usable = scan.views.map((v, i) => ({ v, i })).filter(({ v }) => isUsableView(v));
   if (!usable.length) throw new Error('reconstruct: no view has a complete set of face landmarks');
   const views = usable.map((u) => u.v);
+  // Shape-only extra views (thumbnails) count for the geometry only; texture, hair and profile use the full frames.
+  const full = views.map((v, k) => (v.geometryOnly ? -1 : k)).filter((k) => k >= 0);
+  if (!full.length) throw new Error('reconstruct: no full-size view');
   let ref = usable.findIndex((u) => u.i === frontalIdx);
-  if (ref < 0) {
+  if (ref < 0 || views[ref].geometryOnly) {
     // Frontal view unusable: fall back to the most frontal usable one.
-    ref = 0;
-    for (let k = 1; k < views.length; k++) {
+    ref = full[0];
+    for (const k of full) {
       if (Math.hypot(views[k].yawDeg, views[k].pitchDeg) < Math.hypot(views[ref].yawDeg, views[ref].pitchDeg)) ref = k;
     }
   }
@@ -243,7 +246,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   await yieldToEventLoop();
 
   const observations: ViewObservation[] = views.map((v, k) => ({
-    landmarks: v.landmarks, width: v.image.width, height: v.image.height,
+    landmarks: v.landmarks, width: v.frameWidth ?? v.image.width, height: v.frameHeight ?? v.image.height,
     // The reference view is usually the best-lit, most frontal frame: let it count a little more.
     weight: quality[k] * (k === ref ? 1.5 : 1),
     distanceCm: distanceFromTransform(v.transform) ?? undefined,
@@ -256,7 +259,8 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   await yieldToEventLoop();
 
   // ---- Texture ---------------------------------------------------------------------------------
-  const selected = selectBakeViews(fused.alignments, quality, ref, maxBakeViews);
+  const fullRef = full.indexOf(ref);
+  const selected = selectBakeViews(full.map((k) => fused.alignments[k]), full.map((k) => quality[k]), fullRef, maxBakeViews).map((j) => full[j]);
   const bakeViews: BakeView[] = selected.map((k) => ({
     image: views[k].image,
     landmarks: views[k].landmarks,
@@ -299,9 +303,10 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   };
   // Perspective distance per view (same rule as the fusion) so later steps can re-project like the photo.
   const dists = scan.source === 'photo' ? undefined
-    : views.map((v) => distanceFromTransform(v.transform) ?? distanceFromIris(v.landmarks, v.image.width, v.image.height));
-  model.hairViews = pickHairViews(views, fused.alignments, ref, 6, dists);
-  if (scan.source !== 'photo') model.profileViews = pickProfileViews(views, fused.alignments, dists);
+    : full.map((k) => distanceFromTransform(views[k].transform) ?? distanceFromIris(views[k].landmarks, views[k].image.width, views[k].image.height));
+  const fullViews = full.map((k) => views[k]), fullAlign = full.map((k) => fused.alignments[k]);
+  model.hairViews = pickHairViews(fullViews, fullAlign, fullRef, 6, dists);
+  if (scan.source !== 'photo') model.profileViews = pickProfileViews(fullViews, fullAlign, dists);
   report('Finishing', 1);
   return model;
 }

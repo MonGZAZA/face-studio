@@ -154,6 +154,14 @@ export interface CaptureConfig {
   binRegrabMs: number;
   /** A filled bin is replaced only by a frame scoring this much better. */
   improveFactor: number;
+  /**
+   * Shape-only extra views kept per bin while the user turns through it (needs the thumbnail grabber): each one at least
+   * `extraSpreadDeg` from the bin's other views, scoring at least `extraMinScore` of the bin's best. More head angles average out the
+   * tracker's per-view errors in the fused shape (synthetic scans: 11 views 0.87 mm -> 23 views 0.57 mm at 3 px landmark noise).
+   */
+  extraPerBin: number;
+  extraSpreadDeg: number;
+  extraMinScore: number;
 }
 
 export const DEFAULT_CONFIG: CaptureConfig = {
@@ -170,6 +178,9 @@ export const DEFAULT_CONFIG: CaptureConfig = {
   minGrabIntervalMs: 120,
   binRegrabMs: 300,
   improveFactor: 1.12,
+  extraPerBin: 2,
+  extraSpreadDeg: 2.5,
+  extraMinScore: 0.8,
 };
 
 // Absolute pose / expression thresholds.
@@ -180,7 +191,7 @@ const MOUTH_OPEN = 0.28;          // inner-lip gap / mouth width
 const ROLL_LIMIT = 20;
 const PERSIST_MS = 900;           // a blink/talk lasting this long becomes a visible problem
 
-interface BinState { view: CapturedView | null; score: number; lastGrab: number }
+interface BinState { view: CapturedView | null; score: number; lastGrab: number; extras: CapturedView[] }
 
 interface Debounced { key: MessageKey | null; since: number; shown: MessageKey | null; clearedSince: number }
 
@@ -234,7 +245,7 @@ export class CaptureController {
   }
 
   reset(): void {
-    this.bins = new Map(BINS.map((b) => [b.id, { view: null, score: 0, lastGrab: -Infinity }]));
+    this.bins = new Map(BINS.map((b) => [b.id, { view: null, score: 0, lastGrab: -Infinity, extras: [] }]));
     this.phase = 'frontal';
     this.pass = 1;
     this.phaseActiveMs = 0;
@@ -270,7 +281,15 @@ export class CaptureController {
     return out;
   }
 
-  result(): ScanResult | null { return makeScanResult(this.views(), 'scan', this.pitchRef ?? 0); }
+  /** Shape-only extra views, in bin order. */
+  extraViews(): CapturedView[] {
+    const out: CapturedView[] = [];
+    for (const b of BINS) out.push(...this.bins.get(b.id)!.extras);
+    return out;
+  }
+
+  /** The best view per bin first, then the shape-only extras. */
+  result(): ScanResult | null { return makeScanResult([...this.views(), ...this.extraViews()], 'scan', this.pitchRef ?? 0); }
 
   /** Finish early (UI "Finish now"). Returns the result, or null when nothing was captured. */
   finish(): ScanResult | null {
@@ -283,7 +302,7 @@ export class CaptureController {
    * Process one detection tick. `grab` must return the CURRENT full frame (unmirrored, any downscale;
    * landmarks are normalised so they stay valid). It is only called when the frame will be kept.
    */
-  update(obs: FrameObservation, grab: () => RGBAImage): ScanStatus {
+  update(obs: FrameObservation, grab: () => RGBAImage, grabThumb?: () => RGBAImage): ScanStatus {
     const t = obs.timestamp;
     const dt = this.lastTs === null ? 0 : Math.max(0, Math.min(600, t - this.lastTs));
     this.lastTs = t;
@@ -370,6 +389,17 @@ export class CaptureController {
         st.lastGrab = this.lastGrabAny = t;
         if (wasEmpty) { capturedBin = bin.id; this.lastCaptureActive = this.activeMs; }
         if (bin.id === 'y0' && this.pitchRef === null) this.pitchRef = pose.pitchDeg;
+      } else if (grabThumb && st.view && st.extras.length < this.config.extraPerBin && score >= this.config.extraMinScore * st.score
+        && t - this.lastGrabAny >= this.config.minGrabIntervalMs) {
+        // A different head angle inside an already filled bin: keep it for the shape (a thumbnail, not a full frame).
+        const angle = (v: CapturedView) => Math.hypot(v.yawDeg - pose.yawDeg, (v.pitchDeg - pose.pitchDeg) * 1.3);
+        if ([st.view, ...st.extras].every((v) => angle(v) >= this.config.extraSpreadDeg)) {
+          st.extras.push(makeCapturedView({
+            tag: `${bin.id}x`, image: grabThumb(), landmarks: lm, transform: obs.transform ?? null, pose,
+            sharpness: q.sharpness, brightness: q.brightness, timestamp: t, geometryOnly: { frameWidth: W, frameHeight: H },
+          }));
+          this.lastGrabAny = t;
+        }
       }
     }
 

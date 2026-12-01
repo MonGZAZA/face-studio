@@ -93,4 +93,17 @@ describe('landmark measures', () => {
     expect(slow).toBeLessThan(0.25);
     expect(fast / slow).toBeGreaterThan(3.5);
   });
+
+  it('tracker jitter on a still head does not read as motion (the scan used to stall on noisy tracking)', () => {
+    const a = synthesizeDetection({ ...front, yawDeg: 10 }).landmarks;
+    let s = 7;
+    const g = () => { s = (s * 16807) % 2147483647; const u1 = s / 2147483647; s = (s * 16807) % 2147483647; return Math.sqrt(-2 * Math.log(Math.max(1e-9, u1))) * Math.cos(2 * Math.PI * (s / 2147483647)); };
+    const noisy = (lm: ArrayLike<number>, px: number) => Float32Array.from(lm, (v, i) => v + (i % 3 === 2 ? 0 : (g() * px) / (i % 3 === 0 ? W : H)));
+    // 3 px of independent landmark noise per frame, 55 ms apart: the per-point RMS read ~0.36 face-heights/s (above the 0.32 limit).
+    const still = landmarkMotion(noisy(a, 3), noisy(a, 3), 55, W, H);
+    expect(still).toBeLessThan(0.12);
+    // A real 30 deg/s turn under the same noise still reads as motion, well above the still head.
+    const turned = synthesizeDetection({ ...front, yawDeg: 10 + 30 * 0.055 }).landmarks;
+    expect(landmarkMotion(noisy(a, 3), noisy(turned, 3), 55, W, H)).toBeGreaterThan(still * 1.5);
+  });
 });

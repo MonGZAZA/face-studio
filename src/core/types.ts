@@ -36,6 +36,13 @@ export interface CapturedView {
   /** Mean luma 0..255 over the face crop. */
   brightness: number;
   timestamp: number;
+  /**
+   * Extra view kept only for the 3D shape (more head angles average out the tracker's per-view errors): its `image` is a small thumbnail,
+   * so it is never used for the skin texture, hair or profile; `frameWidth` / `frameHeight` give the size the landmarks refer to.
+   */
+  geometryOnly?: boolean;
+  frameWidth?: number;
+  frameHeight?: number;
 }
 
 export interface ScanResult {

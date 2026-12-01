@@ -23,8 +23,11 @@ export function makeCapturedView(args: {
   sharpness: number;
   brightness: number;
   timestamp: number;
+  /** Shape-only extra view: `image` is a thumbnail, landmarks refer to a frameWidth x frameHeight frame. */
+  geometryOnly?: { frameWidth: number; frameHeight: number };
 }): CapturedView {
   return {
+    ...(args.geometryOnly ? { geometryOnly: true, frameWidth: args.geometryOnly.frameWidth, frameHeight: args.geometryOnly.frameHeight } : {}),
     id: `${args.tag}-${Math.round(args.timestamp)}-${++seq}`,
     image: args.image,
     // Copy: MediaPipe / callers may reuse their buffers.
@@ -47,6 +50,7 @@ export function pickFrontalIndex(views: CapturedView[], pitchRefDeg = 0): number
   if (!views.length) return -1;
   let best = -1, bestSharp = -Infinity;
   views.forEach((v, i) => {
+    if (v.geometryOnly) return;
     if (Math.abs(v.yawDeg) <= 8 && Math.abs(v.pitchDeg - pitchRefDeg) <= 10 && v.sharpness > bestSharp) {
       best = i; bestSharp = v.sharpness;
     }
@@ -54,6 +58,7 @@ export function pickFrontalIndex(views: CapturedView[], pitchRefDeg = 0): number
   if (best >= 0) return best;
   let bestCost = Infinity;
   views.forEach((v, i) => {
+    if (v.geometryOnly) return;
     const cost = Math.hypot(v.yawDeg, v.pitchDeg - pitchRefDeg) - 1e-3 * Math.log1p(Math.max(0, v.sharpness));
     if (cost < bestCost) { bestCost = cost; best = i; }
   });

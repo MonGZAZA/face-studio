@@ -30,3 +30,11 @@ export function grabCrop(video: HTMLVideoElement, rect: Rect, maxSide: number): 
 export function grabFrame(video: HTMLVideoElement): RGBAImage {
   return fromSource(video, video.videoWidth, video.videoHeight, { maxSide: MAX_FRAME_SIDE });
 }
+
+/** Shape-only extra views keep just a thumbnail (the landmarks carry the geometry): longer side <= this. */
+export const THUMB_SIDE = 160;
+
+/** A small copy of the current UNMIRRORED frame for shape-only extra views (~100 kB instead of ~8 MB). */
+export function grabThumb(video: HTMLVideoElement): RGBAImage {
+  return fromSource(video, video.videoWidth, video.videoHeight, { maxSide: THUMB_SIDE });
+}

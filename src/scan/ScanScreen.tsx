@@ -16,7 +16,7 @@ import { getLang, tr, useLang } from '../i18n';
 import { CaptureController, scanDetail, type ScanStatus, type TurnDirection } from './captureController';
 import { playCue, playDone, playProblem, playTick, setScanVoice, speak, stopSpeaking, unlockScanSounds } from './scanSounds';
 import { acquireVideo, detectVideoFrame, leaseVideo, preloadDetector, unpackResult, subscribeDetectorProgress, type DetectorProgress } from './detector';
-import { grabCrop, grabFrame } from './frameGrab';
+import { grabCrop, grabFrame, grabThumb } from './frameGrab';
 import { msg } from './messages';
 import { detectPhoto } from './photo';
 import { coverMapping, groupFill, pointerAngle, ringTicks, tickLit } from './overlay';
@@ -346,6 +346,7 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
       const st = ctrl.update(
         { timestamp: now, faceCount, landmarks, transform, frameWidth: vw, frameHeight: vh, quality },
         () => grabFrame(video),
+        () => grabThumb(video), // extra head angles for the 3D shape (thumbnails)
       );
       lastElapsed.current = st.elapsedMs;
       if (import.meta.env.DEV) {

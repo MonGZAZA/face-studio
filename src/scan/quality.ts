@@ -182,16 +182,62 @@ const MOTION_POINTS = LM.rigid;
 /**
  * Landmark motion between two frames, in face-heights per second (RMS over rigid points).
  * Normalising by face size makes the threshold independent of distance to the camera.
+ *
+ * The head's motion is the motion, linear in each point's 3D position, that best explains ALL 468 points (translation, zoom, a turn,
+ * a nod, a roll), evaluated at the rigid points. Per-point tracker jitter averages out in that fit instead of reading as motion: with 3 px of
+ * landmark noise the raw per-point RMS called a still head "moving" (0.36 face-heights/s, above the 0.32 capture limit) and the scan
+ * stalled until its gates relaxed.
  */
 export function landmarkMotion(
   prev: ArrayLike<number>, curr: ArrayLike<number>, dtMs: number, width: number, height: number,
 ): number {
   if (dtMs <= 0) return 0;
+  const n = Math.min(468, Math.floor(Math.min(prev.length, curr.length) / 3));
+  // Least squares d = [x y z 1] . c for dx and dy: linear in the 3D position, so it explains translation, zoom and any small rotation
+  // (a turn moves the nose more than the cheeks, by depth). Centred coordinates for conditioning.
+  const m = [0, 0, 0];
+  for (let i = 0; i < n; i++) { m[0] += prev[i * 3] * width; m[1] += prev[i * 3 + 1] * height; m[2] += prev[i * 3 + 2] * width; }
+  for (let k = 0; k < 3; k++) m[k] /= Math.max(1, n);
+  const A = new Float64Array(16), bx = new Float64Array(4), by = new Float64Array(4);
+  const f = [0, 0, 0, 1];
+  for (let i = 0; i < n; i++) {
+    f[0] = prev[i * 3] * width - m[0]; f[1] = prev[i * 3 + 1] * height - m[1]; f[2] = prev[i * 3 + 2] * width - m[2];
+    const dx = (curr[i * 3] - prev[i * 3]) * width, dy = (curr[i * 3 + 1] - prev[i * 3 + 1]) * height;
+    for (let r = 0; r < 4; r++) { bx[r] += f[r] * dx; by[r] += f[r] * dy; for (let c = 0; c < 4; c++) A[r * 4 + c] += f[r] * f[c]; }
+  }
+  const cx = n >= 8 ? solve4(A, bx) : null, cy = cx ? solve4(A, by) : null;
   let acc = 0;
   for (const i of MOTION_POINTS) {
-    const dx = (curr[i * 3] - prev[i * 3]) * width, dy = (curr[i * 3 + 1] - prev[i * 3 + 1]) * height;
+    let dx: number, dy: number;
+    if (cx && cy) {
+      f[0] = prev[i * 3] * width - m[0]; f[1] = prev[i * 3 + 1] * height - m[1]; f[2] = prev[i * 3 + 2] * width - m[2];
+      dx = cx[0] * f[0] + cx[1] * f[1] + cx[2] * f[2] + cx[3];
+      dy = cy[0] * f[0] + cy[1] * f[1] + cy[2] * f[2] + cy[3];
+    } else {
+      dx = (curr[i * 3] - prev[i * 3]) * width; dy = (curr[i * 3 + 1] - prev[i * 3 + 1]) * height;
+    }
     acc += dx * dx + dy * dy;
   }
   const rms = Math.sqrt(acc / MOTION_POINTS.length);
   return rms / faceScalePx(curr, height) / (dtMs / 1000);
+}
+
+/** 4x4 linear solve with partial pivoting (small ridge on the diagonal); null when singular. */
+function solve4(A: Float64Array, b: Float64Array): number[] | null {
+  const M = new Float64Array(20);
+  let tr = 0; for (let r = 0; r < 4; r++) tr += A[r * 5];
+  const ridge = 1e-9 * (tr || 1);
+  for (let r = 0; r < 4; r++) { for (let c = 0; c < 4; c++) M[r * 5 + c] = A[r * 4 + c] + (r === c ? ridge : 0); M[r * 5 + 4] = b[r]; }
+  for (let c = 0; c < 4; c++) {
+    let p = c;
+    for (let r = c + 1; r < 4; r++) if (Math.abs(M[r * 5 + c]) > Math.abs(M[p * 5 + c])) p = r;
+    if (Math.abs(M[p * 5 + c]) < 1e-12) return null;
+    if (p !== c) for (let k = 0; k < 5; k++) { const x = M[c * 5 + k]; M[c * 5 + k] = M[p * 5 + k]; M[p * 5 + k] = x; }
+    for (let r = 0; r < 4; r++) {
+      if (r === c) continue;
+      const q = M[r * 5 + c] / M[c * 5 + c];
+      for (let k = c; k < 5; k++) M[r * 5 + k] -= q * M[c * 5 + k];
+    }
+  }
+  return [0, 1, 2, 3].map((r) => M[r * 5 + 4] / M[r * 5 + r]);
 }
