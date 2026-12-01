@@ -24,7 +24,6 @@ import { MASK_WAIT_MS, getOcclusion, holdOcclusion, makeMaskGuard } from './occl
 import { vertexNormals, type Light } from './shading';
 import { fillGain, scanLumaPerVertex, stretchFill } from './liveHybrid';
 import { IconClose } from '../ui/icons';
-import { ACCESSORIES, drawAccessory, type AccessoryKind } from './accessories';
 import './live.css';
 
 interface Props {
@@ -343,17 +342,9 @@ const ERROR_TEXT: Record<ErrorKind, string> = {
 /** When the camera was last reopened automatically after it ended or froze (survives the restart that setAttempt causes). */
 let lastCamRestart: number | null = null;
 
-const ACCESSORY_LABEL: Record<AccessoryKind, string> = { none: 'No accessory', glasses: 'Glasses', sunglasses: 'Sunglasses', cap: 'Cap', mask: 'Mask' };
-
 export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const accCanvasRef = useRef<HTMLCanvasElement>(null);
-  // Virtual accessory (glasses, sunglasses, cap, mask) drawn over the picture; remembered between visits.
-  const [accessory, setAccessory] = useState<AccessoryKind>(() => { try { const v = localStorage.getItem('chom.accessory') as AccessoryKind | null; return v && ACCESSORIES.includes(v) ? v : 'none'; } catch { return 'none'; } });
-  const accRef = useRef(accessory);
-  accRef.current = accessory;
-  useEffect(() => { try { localStorage.setItem('chom.accessory', accessory); } catch { /* storage unavailable */ } }, [accessory]);
   const [stage, setStage] = useState<Stage>('starting');
   const [errorKind, setErrorKind] = useState<ErrorKind>('unavailable');
   const [attempt, setAttempt] = useState(0);
@@ -500,35 +491,6 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
         stream.getVideoTracks().forEach((tr2) => tr2.addEventListener('ended', camLost));
         onShown = () => { stallAt = performance.now(); if (stream?.getVideoTracks().some((tr2) => tr2.readyState === 'ended')) camLost(); else if (video.paused) void video.play().catch(() => {}); };
         let lastWarp: ReturnType<typeof computeLiveWarp> | null = null; let lastHealth: HealthInput | null = null;
-        let lastSmooth: Float32Array | null = null; let accDrawn = false;
-        // Hands in front of the face hide the accessory: the segmenter's hand cells become an alpha image the overlay is erased with.
-        const handCanvas = document.createElement('canvas'); let handSrc: Uint8Array | null = null;
-        const handImage = (): HTMLCanvasElement | null => {
-          const m = occ.hands;
-          if (!m) return null;
-          if (m.data !== handSrc || handCanvas.width !== m.width || handCanvas.height !== m.height) {
-            handSrc = m.data;
-            if (handCanvas.width !== m.width || handCanvas.height !== m.height) { handCanvas.width = m.width; handCanvas.height = m.height; }
-            const hc = handCanvas.getContext('2d');
-            if (!hc) return null;
-            const id = hc.createImageData(m.width, m.height);
-            for (let i = 0; i < m.data.length; i++) id.data[i * 4 + 3] = m.data[i];
-            hc.putImageData(id, 0, 0);
-          }
-          return handCanvas;
-        };
-        const paintAccessory = (w: number, h: number, face: Float32Array | null) => {
-          const c = accCanvasRef.current;
-          if (!c) return;
-          const kind = accRef.current;
-          if (kind === 'none' && !accDrawn) return;
-          if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-          const ctx = c.getContext('2d');
-          if (!ctx) return;
-          // Dimmed to the room (skin luma ~0.55 is a normally lit face), so it does not glow in a dark room.
-          drawAccessory(ctx, kind, face, w, h, { light: skinLumaEma / 0.55, hands: kind === 'none' ? null : handImage() });
-          accDrawn = kind !== 'none';
-        };
         let lastUiAt = 0, lastLevel: HealthLevel = 'good', lastReason: HealthReason | null = null, lastTelemetry = performance.now();
         let frames = 0, levelCounts = { good: 0, weak: 0, lost: 0 } as Record<HealthLevel, number>;
         const reasonCounts: Partial<Record<HealthReason, number>> = {};
@@ -560,7 +522,6 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
             if (lastWarp === null) return; // no face yet: nothing new to track or draw until the camera delivers a frame
             const t0d = performance.now();
             gl!.draw(video, w, h, lastWarp, occ.mask, liveSkinAmounts(skinRef.current, strength), occ.person);
-            paintAccessory(w, h, lastSmooth);
             perf.add('draw', performance.now() - t0d);
             return;
           }
@@ -580,7 +541,6 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
             missed = 0; lastGoodAt = now;
             const jitterPx = jitter.update(landmarks, w, h);
             const smooth = euro.filter(landmarks, now, [w, h, w]);
-            lastSmooth = smooth;
             const t1 = performance.now();
             // The brightness copy (a GPU->CPU read-back of the frame) only feeds the slow light fit and the darkness check: every 3rd camera frame is plenty.
             if (lumTick++ % 3 === 0) lum.update(video, w, h);
@@ -641,7 +601,6 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
           lastWarp = warp; if (warp) lastHealth = health;
           const t3 = performance.now();
           gl!.draw(video, w, h, warp, warp ? occ.mask : null, liveSkinAmounts(skinRef.current, strength), occ.person);
-          paintAccessory(w, h, warp ? lastSmooth : null);
           perf.add('draw', performance.now() - t3);
           if (!firstDrawn) { firstDrawn = true; setReady(true); devLog(`live first picture after ${since()}`); }
           perf.frame(performance.now() - tFrame);
@@ -711,7 +670,6 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
     <div className={`live-mirror${loading ? ' is-loading' : ''}`} role="dialog" aria-label={tr('Live mirror')}>
       <video ref={videoRef} className="live-mirror__video" playsInline muted />
       <canvas key={attempt} ref={canvasRef} className={`live-mirror__canvas${rear ? ' is-rear' : ''}`} />
-      <canvas ref={accCanvasRef} className={`live-mirror__canvas live-mirror__acc${rear ? ' is-rear' : ''}`} aria-hidden="true" />
       {shown && <div className={`live-mirror__edge is-${healthUi.level}`} aria-hidden="true" />}
       {showPerf && <pre ref={perfRef} className="live-mirror__perf" aria-hidden="true" />}
       <div className="live-mirror__top">
@@ -764,13 +722,6 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
       )}
       {ready && (
         <div className="live-mirror__bottom">
-          <div className="live-mirror__acc-picker" role="group" aria-label={tr('Try on')}>
-            {ACCESSORIES.map((k) => (
-              <button key={k} type="button" className={`live-chip${accessory === k ? ' is-on' : ''}`} aria-pressed={accessory === k} onClick={() => setAccessory(k)}>
-                {tr(ACCESSORY_LABEL[k])}
-              </button>
-            ))}
-          </div>
           <button type="button" className="btn btn-secondary live-mirror__hold"
             onPointerDown={() => setShowBefore(true)} onPointerUp={() => setShowBefore(false)}
             onPointerLeave={() => setShowBefore(false)} onPointerCancel={() => setShowBefore(false)}
@@ -782,3 +733,6 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
     </div>
   );
 }
+
+/** The mirror's WebGL renderer, for dev inspection harnesses only (renders a warped frame from any image source). */
+export const makeLiveGlForInspection = makeGl;
