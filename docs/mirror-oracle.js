@@ -8,7 +8,9 @@
  *   __mo.measure(yaw, presetId, opts)          - { yaw, err, none, bad, hf } where err = mean |output - truth| (grey levels) over the face,
  *                                                none = the same for the unedited frame, hf = high-frequency energy of the output / the input
  *                                                inside the edited region (1 = the warp keeps the camera's grain; < 1 softer, > 1 crunchier)
- *   opts: { warp: {...computeLiveWarp options}, noise: sensor noise sigma (grey levels), skin: {smooth, evenTone}, masks: true }
+ *   opts: { warp: {...computeLiveWarp options}, noise: sensor noise sigma (grey levels), skin: {smooth, evenTone}, masks: true,
+ *           landmarks: a previous result's .lm (score variants on identical tracking), shadeGain: scale of the shading ratio's deviation }
+ *   __mo.shadingOpts(yaw, presetId) - the mirror's shading inputs (normals + the frame's brightness) for opts.warp.shading
  * Pitfalls: the renderer re-uploads the frame only when video.currentTime changes; the segmenter needs videoWidth; never give a DOM
  * element the id "dbg" (MediaPipe's wasm calls a global dbg).
  */
@@ -83,16 +85,28 @@
     }
     return n ? e / n : 0;
   };
+  mo.shadingOpts = async (yaw, preset) => {
+    const sh = await import('/src/live/shading.ts');
+    const ed = mo.engine.apply(mo.edit.PRESETS.find((p) => p.id === preset).params).positions;
+    const d = mo.render(yaw).getContext('2d').getImageData(0, 0, W, H).data;
+    const sampleLum = (x, y) => { const i = (Math.round(Math.min(H - 1, Math.max(0, y))) * W + Math.round(Math.min(W - 1, Math.max(0, x)))) * 4; return (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255; };
+    return { nBase: sh.vertexNormals(mo.model.positions, mo.model.triangles, 468), nEdit: sh.vertexNormals(ed, mo.model.triangles, 468), sampleLum, prevLight: null };
+  };
   mo.measure = (yaw, preset, opts = {}) => {
     const v = mo.viewer, model = mo.model;
     const edited = mo.engine.apply(mo.edit.PRESETS.find((p) => p.id === preset).params).positions;
     v.updatePositions(edited); const T = mo.render(yaw);
     v.updatePositions(model.positions); const S = mo.render(yaw);
     const Sn = mo.noisy(S, opts.noise ?? 0, 11);
-    let r; for (let i = 0; i < 4; i++) r = mo.det.unpackResult(mo.det.detectVideoFrame(Sn, (ts += 40)));
-    const lm = r.landmarks; if (!lm) return null;
+    // The tracker runs in video mode (it carries state between frames): 10 frames settle it after a jump to a new pose. Pass
+    // opts.landmarks (a previous result's .lm) to score several variants on IDENTICAL tracking: run-to-run tracker differences are larger than
+    // many effects worth measuring.
+    let lm = opts.landmarks ?? null;
+    if (!lm) { let r; for (let i = 0; i < 10; i++) r = mo.det.unpackResult(mo.det.detectVideoFrame(Sn, (ts += 40))); lm = r.landmarks; }
+    if (!lm) return null;
     if (opts.masks) { mo.occ.mask = null; mo.occ.person = null; for (let i = 0; i < 16; i++) mo.occ.update(Sn, (ts += 40), 33, mo.met.faceBox(lm)); }
     const warp = mo.lw.computeLiveWarp(model.positions, edited, lm, W, H, model.triangles, { strength: 1, ...(opts.warp ?? {}) });
+    if (opts.shadeGain !== undefined) for (let i = 0; i < warp.shade.length; i++) warp.shade[i] = 1 + (warp.shade[i] - 1) * opts.shadeGain;
     const draw = (frame) => {
       frame.currentTime = Math.random();
       mo.gl.draw(frame, W, H, warp, opts.masks ? mo.occ.mask : null, mo.skin.liveSkinAmounts(opts.skin ?? {}, 1), opts.masks ? mo.occ.person : null);
@@ -113,7 +127,7 @@
     let hf = null;
     if (opts.noise) hf = hfEnergy(lumOf(On), region) / Math.max(1e-9, hfEnergy(lumOf(Sn), region));
     mo.last = { S, T, O, On, Sn, lm, warp, region };
-    return { yaw: +warp.pose.yawDeg.toFixed(1), err: +(e / cnt).toFixed(3), none: +(n0 / cnt).toFixed(3), bad: +((bad / cnt) * 100).toFixed(3), hf: hf === null ? null : +hf.toFixed(3) };
+    return { lm, yaw: +warp.pose.yawDeg.toFixed(1), err: +(e / cnt).toFixed(3), none: +(n0 / cnt).toFixed(3), bad: +((bad / cnt) * 100).toFixed(3), hf: hf === null ? null : +hf.toFixed(3) };
   };
   return 'mirror oracle loaded: await __mo.setup()';
 })();

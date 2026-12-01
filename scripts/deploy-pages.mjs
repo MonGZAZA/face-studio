@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', shell: process.platform === 'win32', ...opts });
+// npm is a .cmd on Windows (needs a shell); git is run directly so arguments with spaces stay whole.
+const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', shell: cmd === 'npm' && process.platform === 'win32', ...opts });
 const out = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8' }).trim();
 
 const remote = out('git', ['remote', 'get-url', 'origin']);
@@ -17,7 +18,7 @@ const dist = join(process.cwd(), 'dist');
 writeFileSync(join(dist, '.nojekyll'), ''); // serve files as they are (no Jekyll processing)
 const sha = out('git', ['rev-parse', '--short', 'HEAD']);
 rmSync(join(dist, '.git'), { recursive: true, force: true });
-const g = (...a) => run('git', a, { cwd: dist });
+const g = (...a) => run('git', ['-c', 'core.autocrlf=false', ...a], { cwd: dist });
 g('init', '-q', '-b', 'gh-pages');
 g('add', '-A');
 g('commit', '-q', '-m', `Deploy ${sha}`);

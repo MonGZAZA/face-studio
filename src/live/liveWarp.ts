@@ -71,6 +71,15 @@ export interface LiveWarpOptions {
 
 const N = FACE_VERTEX_COUNT;
 
+/**
+ * How much of the modelled light change to apply. The light model (ambient + one direction, fitted to the frame) predicts the change in
+ * brightness when the shape changes; a real face is lit more softly than that (room light from many directions, light scattering under
+ * the skin), so the full prediction overshoots. Against the true edited render of a physically lit head (studio renderer, room-style
+ * environment light; docs/mirror-oracle.js) the error is lowest at 0.5-0.6 in all 15 cases (5 looks x 3 head angles): total 3.78 at 1.0
+ * -> 3.14 at 0.55 (-17%), no shading 3.98 (note 83). The earlier CPU oracle put the optimum at 1-1.5, but its own light WAS this model.
+ */
+export const SHADE_GAIN = 0.55;
+
 /** Four rings out to ~1.05 face radii, eased: gentle background (see WarpMeshOptions.ringFractions). */
 export const LIVE_RINGS = [0.12, 0.3, 0.6, 1.05] as const;
 
@@ -294,7 +303,7 @@ export function computeLiveWarp(
     if (fit) light = mixLight(o.shading.prevLight ?? null, fit, 0.15);
     if (light) {
       const ratio = shadingRatio(light, nb, ne, mesh.faceMask);
-      for (let i = 0; i < N; i++) shade[i] = ratio[i];
+      for (let i = 0; i < N; i++) shade[i] = 1 + (ratio[i] - 1) * SHADE_GAIN;
     }
   }
 
