@@ -39,6 +39,13 @@ export function occluderFromCategories(cat: ArrayLike<number>, out?: Uint8Array)
   return o;
 }
 
+/** Hands (and any bare skin that is not the face: class 2) from the category mask, 255 = hand. The virtual accessories are erased there. Pure. */
+export function handsFromCategories(cat: ArrayLike<number>, out?: Uint8Array): Uint8Array {
+  const o = out && out.length === cat.length ? out : new Uint8Array(cat.length);
+  for (let i = 0; i < cat.length; i++) o[i] = cat[i] === 2 ? 255 : 0;
+  return o;
+}
+
 /**
  * Glasses frames are thin "accessory" (class 5) structures that sit ON the face and move with it, so they must be warped with the skin: if
  * they are classed as occluders the frames stay frozen while the face behind them changes, which tears the picture along the rims. A hand
@@ -170,6 +177,8 @@ export class OcclusionTracker {
   private grid: Uint8Array | null = null;
   mask: OcclusionMask | null = null;
   person: PersonMask | null = null;
+  /** Hand mask on the same grid (255 = hand); null until a pass has run. */
+  hands: OcclusionMask | null = null;
   failed = false;
   /** Smoothed cost of one segmentation pass (ms); 0 until measured. */
   costMs = 0;
@@ -228,7 +237,7 @@ export class OcclusionTracker {
     this.wait = segmentInterval(this.costMs, frameMs) - 1;
     const vw = video.videoWidth, vh = video.videoHeight;
     if (!vw || !vh) return;
-    if (!maskFitsFrame(this.mask, vw, vh) || !maskFitsFrame(this.person, vw, vh)) { this.mask = null; this.person = null; }
+    if (!maskFitsFrame(this.mask, vw, vh) || !maskFitsFrame(this.person, vw, vh)) { this.mask = null; this.person = null; this.hands = null; }
     // The mask handed to the shader is a whole-frame grid: 256 cells wide as before, or 512 when a face crop was segmented (the crop holds
     // far more detail than a 256-wide frame grid can show: a face 18% of the frame height measured IoU 0.84 at 256 and higher at 512).
     const gw = faceBox ? 512 : 256, gh = Math.max(2, Math.round((gw * vh) / vw));
@@ -254,6 +263,7 @@ export class OcclusionTracker {
         const mw = crop ? gw : cat.width, mh = crop ? gh : cat.height;
         this.mask = { data: occluderFromCategories(grid, this.mask?.data), width: mw, height: mh };
         this.person = { data: personFromCategories(grid, mw, mh, crop ? 3 : 2, this.person?.data), width: mw, height: mh };
+        this.hands = { data: handsFromCategories(grid, this.hands?.width === mw && this.hands.height === mh ? this.hands.data : undefined), width: mw, height: mh };
       } finally { res.close(); }
       const cost = performance.now() - t0;
       this.passes++;
@@ -261,7 +271,7 @@ export class OcclusionTracker {
       if (this.costMs > MAX_SEGMENT_MS) {
         // Too slow here (older phone / CPU fallback): a choppy picture is worse than no hand mask.
         console.warn(`[live] occlusion mask off: ${this.costMs.toFixed(0)} ms per pass on ${this.delegate}`);
-        this.failed = true; this.tooSlow = true; this.mask = null; this.person = null; this.dispose();
+        this.failed = true; this.tooSlow = true; this.mask = null; this.person = null; this.hands = null; this.dispose();
       }
     } catch (err) {
       console.warn('[live] segmentation failed', err);
@@ -280,6 +290,7 @@ export class OcclusionTracker {
     this.loading = null;
     this.mask = null;
     this.person = null;
+    this.hands = null;
     this.wait = 0;
     if (!this.tooSlow) this.failed = false;
   }

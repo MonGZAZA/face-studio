@@ -501,6 +501,22 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
         onShown = () => { stallAt = performance.now(); if (stream?.getVideoTracks().some((tr2) => tr2.readyState === 'ended')) camLost(); else if (video.paused) void video.play().catch(() => {}); };
         let lastWarp: ReturnType<typeof computeLiveWarp> | null = null; let lastHealth: HealthInput | null = null;
         let lastSmooth: Float32Array | null = null; let accDrawn = false;
+        // Hands in front of the face hide the accessory: the segmenter's hand cells become an alpha image the overlay is erased with.
+        const handCanvas = document.createElement('canvas'); let handSrc: Uint8Array | null = null;
+        const handImage = (): HTMLCanvasElement | null => {
+          const m = occ.hands;
+          if (!m) return null;
+          if (m.data !== handSrc || handCanvas.width !== m.width || handCanvas.height !== m.height) {
+            handSrc = m.data;
+            if (handCanvas.width !== m.width || handCanvas.height !== m.height) { handCanvas.width = m.width; handCanvas.height = m.height; }
+            const hc = handCanvas.getContext('2d');
+            if (!hc) return null;
+            const id = hc.createImageData(m.width, m.height);
+            for (let i = 0; i < m.data.length; i++) id.data[i * 4 + 3] = m.data[i];
+            hc.putImageData(id, 0, 0);
+          }
+          return handCanvas;
+        };
         const paintAccessory = (w: number, h: number, face: Float32Array | null) => {
           const c = accCanvasRef.current;
           if (!c) return;
@@ -509,7 +525,8 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
           if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
           const ctx = c.getContext('2d');
           if (!ctx) return;
-          drawAccessory(ctx, kind, face, w, h);
+          // Dimmed to the room (skin luma ~0.55 is a normally lit face), so it does not glow in a dark room.
+          drawAccessory(ctx, kind, face, w, h, { light: skinLumaEma / 0.55, hands: kind === 'none' ? null : handImage() });
           accDrawn = kind !== 'none';
         };
         let lastUiAt = 0, lastLevel: HealthLevel = 'good', lastReason: HealthReason | null = null, lastTelemetry = performance.now();
