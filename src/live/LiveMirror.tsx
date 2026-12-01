@@ -25,6 +25,8 @@ import { vertexNormals, type Light } from './shading';
 import { fillGain, scanLumaPerVertex, stretchFill } from './liveHybrid';
 import { IconClose } from '../ui/icons';
 import './live.css';
+import { loadCameraProfile, profileFor, setAssumedVfovDeg } from '../cameraModel';
+import { safeStorage } from '../ui/hooks';
 
 interface Props {
   base: Float32Array;
@@ -469,6 +471,8 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
         stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: pick ? { deviceId: { exact: pick }, ...sizes } : { facingMode: 'user', ...sizes } });
         if (!alive) { stream.getTracks().forEach((t) => t.stop()); return; }
         const settings = stream.getVideoTracks()[0]?.getSettings?.();
+        // The field of view the scan measured, but only for the camera it was measured with; any other camera keeps the 63 degree default.
+        setAssumedVfovDeg(profileFor(stream.getVideoTracks()[0]?.label ?? '', loadCameraProfile(safeStorage)));
         setRear(settings?.facingMode === 'environment');
         // Labels (and a full list) only exist once permission is granted, so list the cameras now.
         void navigator.mediaDevices.enumerateDevices?.().then((all) => {

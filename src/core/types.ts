@@ -50,6 +50,8 @@ export interface ScanResult {
   /** Index into `views` of the most frontal, sharpest view. */
   frontalIndex: number;
   source: 'scan' | 'photo';
+  /** Label of the camera that took the scan (the field of view found for it is reused only for the same camera). */
+  cameraLabel?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -86,6 +88,8 @@ export interface FaceModel {
     viewsUsed: number; yawRangeDeg: [number, number]; meanResidualCm: number;
     /** Profile silhouette fit (side-view outline): views used and the largest depth correction. */
     profileFit?: { views: number; maxCorrectionMm: number };
+    /** Vertical field of view of the scan camera, measured from the scan itself (absent when the scan could not tell). */
+    cameraVfovDeg?: number;
   };
 }
 

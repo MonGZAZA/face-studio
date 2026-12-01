@@ -17,6 +17,8 @@ import { getLang, useLang } from './i18n';
 import { makeRunGuard, safeLocalStorage } from './runGuard';
 import { runProfileFit } from './reconstruct/profileFitRun';
 import { publicUrl } from './basePath';
+import { saveCameraProfile, setAssumedVfovDeg } from './cameraModel';
+import { safeStorage } from './ui/hooks';
 
 const loadScan = () => import('./scan');
 const loadReconstruct = () => import('./reconstruct');
@@ -199,6 +201,11 @@ export default function App() {
           await runProfileFit(model, refineProfile, fitGuard, PROFILE_FIT_LIMIT_MS, (msg, err) => console.warn(msg, err ?? ''));
         } finally { window.removeEventListener('pagehide', settle); }
       }
+      // The scan measured its camera's field of view: use it from now on, and remember it for that camera only.
+      if (model.stats.cameraVfovDeg !== undefined) {
+        setAssumedVfovDeg(model.stats.cameraVfovDeg);
+        if (scan.cameraLabel) saveCameraProfile(safeStorage, { vfovDeg: model.stats.cameraVfovDeg, label: scan.cameraLabel });
+      } else setAssumedVfovDeg(undefined);
       track('reconstruct_done', { source: scan.source, views: scan.views.length, ms: Math.round(performance.now() - t0) });
       if (import.meta.env.DEV) void import('./devCapture').then((m) => { m.uploadDevModel(model); });
       openStudio(model, id);

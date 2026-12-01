@@ -12,6 +12,7 @@
  * The composition is a 2x3 linear map + translation: px = M * p + t. Only M matters for edits,
  * because edited pixel targets are landmarkPx + M * (edited - base).
  */
+import { focalPxForHeight } from '../cameraModel';
 
 export interface PhotoProjection {
   /** 2x3 row-major linear part: [m00 m01 m02 m10 m11 m12]. px = M p + t. */
@@ -213,13 +214,12 @@ export function fitProjection(
   return { m, t, rotation, rmsPx: Math.sqrt(se / count) };
 }
 
-/** MediaPipe's assumed camera (vertical FOV 63 deg) and the near-constant human iris diameter (cm). */
-const MEDIAPIPE_VFOV_DEG = 63;
+/** The near-constant human iris diameter (cm). The camera's field of view comes from cameraModel.ts (63 deg until the scan measures it). */
 const IRIS_DIAMETER_CM = 1.17;
 
 /** MediaPipe's assumed focal length in pixels for an image of this height (vertical FOV 63 deg). */
 export function assumedFocalPx(height: number): number {
-  return (height / 2) / Math.tan((MEDIAPIPE_VFOV_DEG / 2) * Math.PI / 180);
+  return focalPxForHeight(height);
 }
 
 /**
@@ -228,7 +228,7 @@ export function assumedFocalPx(height: number): number {
  */
 export function photoDistanceCm(landmarks: ArrayLike<number>, width: number, height: number): number | null {
   if (landmarks.length < 478 * 3) return null;
-  const f0 = (height / 2) / Math.tan((MEDIAPIPE_VFOV_DEG / 2) * Math.PI / 180);
+  const f0 = focalPxForHeight(height);
   let sum = 0, cnt = 0;
   for (const c of [468, 473]) {
     const d = (a: number, b: number) =>

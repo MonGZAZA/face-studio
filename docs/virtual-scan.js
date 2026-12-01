@@ -16,9 +16,13 @@
 (async () => {
   window.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 16); // a hidden pane pauses rAF
   window.cancelAnimationFrame = (id) => clearTimeout(id);
-  history.replaceState(null, '', '/?devModel=latest');
-  const { loadDevModel } = await import('/src/devCapture.ts');
-  const model = await loadDevModel();
+  // The model to turn: window.__model when the studio is open with a sample face (nothing leaves the page), else the last dev capture.
+  let model = window.__model;
+  if (!model) {
+    history.replaceState(null, '', '/?devModel=latest');
+    const { loadDevModel } = await import('/src/devCapture.ts');
+    model = await loadDevModel();
+  }
   const { FaceViewer } = await import('/src/studio/FaceViewer.ts');
   const host = document.createElement('div');
   Object.assign(host.style, { position: 'fixed', left: '-9999px', top: '0', width: '720px', height: '960px' });

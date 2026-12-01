@@ -17,6 +17,8 @@ import { delightTexture } from './delight';
 import { distanceFromIris, fuseShape, type FusionOptions, type ViewObservation } from './fusion';
 import { clamp } from './math';
 import { getTexelRaster } from './raster';
+import { setAssumedVfovDeg } from '../cameraModel';
+import { estimateFov } from './focal';
 
 export interface ReconstructOptions {
   /** Texture side in texels (default TEXTURE_SIZE). */
@@ -28,6 +30,8 @@ export interface ReconstructOptions {
   fusion?: FusionOptions;
   /** Soften baked-in room lighting (default true). Tests that compare against a known texture turn it off. */
   delight?: boolean;
+  /** Measure the camera's field of view from the scan (default true); false keeps MediaPipe's 63 degrees (for comparisons). */
+  measureFov?: boolean;
 }
 
 const yieldToEventLoop = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
@@ -251,6 +255,20 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
     weight: quality[k] * (k === ref ? 1.5 : 1),
     distanceCm: distanceFromTransform(v.transform) ?? undefined,
   }));
+  // The camera's field of view, measured from the scan itself (focal.ts): used only when the residual curve has a clear minimum, otherwise the
+  // 63 degree assumption stays. A trusted value sets the camera model, which the iris-based distances (every view without a usable matrix) and
+  // the live mirror use; distances read from MediaPipe's matrix are left as they are.
+  setAssumedVfovDeg(undefined);
+  let cameraVfovDeg: number | undefined;
+  if (scan.source !== 'photo' && opts.measureFov !== false) {
+    try {
+      const est = estimateFov(views.map((v) => ({ landmarks: v.landmarks, width: v.frameWidth ?? v.image.width, height: v.frameHeight ?? v.image.height, yawDeg: v.yawDeg })), opts.fusion);
+      if (est?.trusted) {
+        cameraVfovDeg = Math.round(est.vfovDeg * 10) / 10;
+        setAssumedVfovDeg(cameraVfovDeg);
+      }
+    } catch { /* the estimate is optional: keep the 63 degree assumption */ }
+  }
   report('Building 3D shape', 0.1);
   await yieldToEventLoop();
   // Uploaded photos come from unknown cameras (lens, crop): treat them as orthographic.
@@ -299,6 +317,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
       viewsUsed: baked.viewsUsed,
       yawRangeDeg: [Math.round(yawMin * 10) / 10, Math.round(yawMax * 10) / 10],
       meanResidualCm: fused.meanResidualCm,
+      ...(cameraVfovDeg !== undefined ? { cameraVfovDeg } : {}),
     },
   };
   // Perspective distance per view (same rule as the fusion) so later steps can re-project like the photo.

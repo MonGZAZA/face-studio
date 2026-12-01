@@ -33,6 +33,7 @@ import { DEFAULT_IPD_CM, LM } from '../core/landmarks';
 import { applySim, hornSimilarity, invertSimPoint, robustSimilarity, type Similarity } from './align';
 import { mat3Inverse, mat3Mul, median, smoothstep, type Mat3 } from './math';
 import { vertexAdjacency, vertexNormals } from './mesh';
+import { focalPxForHeight } from '../cameraModel';
 
 export interface ViewObservation {
   /** Normalised MediaPipe landmarks, at least 468*3 values (478*3 with iris). */
@@ -114,8 +115,7 @@ export function poseFromRotation(R: Mat3): { yawDeg: number; pitchDeg: number; r
 
 const RIGID_SET = new Set<number>(LM.rigid);
 
-/** MediaPipe's assumed camera (vertical FOV 63 deg) and the near-constant human iris diameter. */
-const MEDIAPIPE_VFOV_DEG = 63;
+/** The near-constant human iris diameter. The camera's field of view comes from cameraModel.ts. */
 const IRIS_DIAMETER_CM = 1.17;
 
 /**
@@ -124,7 +124,7 @@ const IRIS_DIAMETER_CM = 1.17;
  */
 export function distanceFromIris(lm: ArrayLike<number>, width: number, height: number): number | null {
   if (lm.length < 478 * 3) return null;
-  const f0 = (height / 2) / Math.tan((MEDIAPIPE_VFOV_DEG / 2) * Math.PI / 180);
+  const f0 = focalPxForHeight(height);
   let sum = 0, cnt = 0;
   for (const c of [LM.irisCenterRight, LM.irisCenterLeft]) {
     // Iris contour: centre, then 4 points (c+2 = top / c+4 = bottom in MediaPipe's ordering; use the

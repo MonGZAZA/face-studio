@@ -232,8 +232,9 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
     const v = videoRef.current;
     if (v) v.pause(); // freeze on the last frame while the success state shows
     timersRef.current.push(window.setTimeout(() => {
+      const label = streamRef.current?.getVideoTracks()[0]?.label;
       stopCamera();
-      onCompleteRef.current(result);
+      onCompleteRef.current(label ? { ...result, cameraLabel: label } : result);
     }, SUCCESS_HOLD_MS));
   }, [stopCamera]);
 

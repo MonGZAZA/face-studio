@@ -583,6 +583,12 @@ loop got nothing, forever ("detector not ready for 37 s ..."). Reproduced in the
 - Dev only: `window.__detector` exposes the app's tracker instance to the console (a second import of the module
   makes a second tracker, which hid the bug in my first test).
 
+### Camera field of view
+
+The scan measures its camera's vertical field of view from the face itself (`src/reconstruct/focal.ts`, note 84 in
+`docs/RESEARCH_NOTES.md`) and uses it only when the evidence is clear; otherwise MediaPipe's 63 degrees stay. It is remembered per camera
+label and reused by the live mirror for that camera only.
+
 ### Live-mirror picture oracle (`docs/mirror-oracle.js`)
 
 Runs the mirror's real tracker, warp and WebGL shader on a rendered head and scores the output against the true edited render at
