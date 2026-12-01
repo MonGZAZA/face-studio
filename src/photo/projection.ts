@@ -217,6 +217,11 @@ export function fitProjection(
 const MEDIAPIPE_VFOV_DEG = 63;
 const IRIS_DIAMETER_CM = 1.17;
 
+/** MediaPipe's assumed focal length in pixels for an image of this height (vertical FOV 63 deg). */
+export function assumedFocalPx(height: number): number {
+  return (height / 2) / Math.tan((MEDIAPIPE_VFOV_DEG / 2) * Math.PI / 180);
+}
+
 /**
  * Camera distance (cm) of the photographed face from the vertical iris diameter under MediaPipe's
  * assumed focal length; null without iris landmarks (then the photo is treated as orthographic).

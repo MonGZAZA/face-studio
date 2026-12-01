@@ -14,7 +14,7 @@
  * Pure (typed arrays), unit-tested in Node; the WebGL drawing is in LiveMirror.tsx.
  */
 import { depthToNdc } from './liveHybrid';
-import { fitProjection, perspectiveGains, photoDistanceCm } from '../photo/projection';
+import { assumedFocalPx, fitProjection, perspectiveGains, photoDistanceCm } from '../photo/projection';
 import { buildWarpMesh, propagateRingDisplacement, FACE_VERTEX_COUNT } from '../photo/mesh';
 import { LM } from '../core/landmarks';
 import { poseFromRotation } from '../reconstruct/fusion';
@@ -61,6 +61,8 @@ export interface LiveWarpFrame {
 export interface LiveWarpOptions {
   /** 0..1 blend (0 = original face, 1 = full edit), for hold-to-compare and fades. */
   strength?: number;
+  /** Use the pinhole displacement model (default on; off = the earlier affine scale with perspective gains, for comparison). */
+  projective?: boolean;
   /** Fit the pose to expression-stable points only (default true). */
   rigidFit?: boolean;
   /** Shading inputs: normals of the original and edited mesh (model frame, 468*3) and a brightness sampler (px -> 0..1). */
@@ -205,18 +207,44 @@ export function computeLiveWarp(
   const depth = new Float64Array(N);
   for (let i = 0; i < N; i++) depth[i] = R[6] * base[i * 3] + R[7] * base[i * 3 + 1] + R[8] * base[i * 3 + 2];
   const mesh = buildWarpMesh(lmPx, width, height, triangles, depth, { skipBackground: true, ringFractions: LIVE_RINGS, falloff: 'smooth' });
-  const persp = perspectiveGains(depth, photoDistanceCm(landmarks, width, height));
+  const distCm = photoDistanceCm(landmarks, width, height);
+  const persp = perspectiveGains(depth, distCm);
   const cx = width / 2, cy = height / 2;
 
   const V = mesh.vertexCount;
   const dispX = new Float64Array(V), dispY = new Float64Array(V);
   const s = Math.max(0, Math.min(1, o.strength ?? 1));
-  for (let i = 0; i < N; i++) {
-    const ex = (edited[i * 3] - base[i * 3]) * s, ey = (edited[i * 3 + 1] - base[i * 3 + 1]) * s, ez = (edited[i * 3 + 2] - base[i * 3 + 2]) * s;
-    const g = persp.gain[i];
-    const dz = (R[6] * ex + R[7] * ey + R[8] * ez) * persp.radial[i];
-    dispX[i] = g * (m[0] * ex + m[1] * ey + m[2] * ez) + (lmPx[i * 2] - cx) * dz;
-    dispY[i] = g * (m[3] * ex + m[4] * ey + m[5] * ez) + (lmPx[i * 2 + 1] - cy) * dz;
+  // Projective displacement (pinhole): a vertex at camera distance Z_i that moves by e (camera frame: x right, y up, z toward the camera) moves in the
+  // image by [f ex + (u - cx) ez] / (Z_i - ez) (and the same for y, flipped). f / Z_i comes straight from the measured iris size, so it does not depend on
+  // the assumed field of view; Z_i is the iris distance corrected by the vertex depth relative to the eye plane. This replaced the affine fit's scale
+  // times a perspective gain, which understated every edit by ~12% face-on (note 75). Without iris landmarks the affine path below is kept.
+  // The iris-derived scale is only trusted while it agrees with the pose fit's (a blink or a hand can collapse the iris points, which would shrink every
+  // displacement for a few frames): at the fit points' mean depth the two must agree within 10%, otherwise the affine path below is used.
+  const f0 = assumedFocalPx(height);
+  const zEye = (depth[33] + depth[133] + depth[362] + depth[263]) / 4;
+  let irisTrusted = false;
+  if (distCm !== null && o.projective !== false) {
+    let zFit = 0; for (const v of RIGID) zFit += depth[v]; zFit /= RIGID.length;
+    const magIris = f0 / Math.max(1, distCm - (zFit - zEye)), magFit = Math.hypot(m[3], m[4], m[5]);
+    irisTrusted = magFit > 0 && Math.abs(magIris / magFit - 1) <= 0.1;
+  }
+  if (irisTrusted && distCm !== null) {
+    for (let i = 0; i < N; i++) {
+      const ex = (edited[i * 3] - base[i * 3]) * s, ey = (edited[i * 3 + 1] - base[i * 3 + 1]) * s, ez = (edited[i * 3 + 2] - base[i * 3 + 2]) * s;
+      const xc = R[0] * ex + R[1] * ey + R[2] * ez, yc = R[3] * ex + R[4] * ey + R[5] * ez, zc = R[6] * ex + R[7] * ey + R[8] * ez;
+      const Zi = Math.min(2 * distCm, Math.max(0.5 * distCm, distCm - (depth[i] - zEye)));
+      const den = Math.max(0.25 * Zi, Zi - zc);
+      dispX[i] = (f0 * xc + (lmPx[i * 2] - cx) * zc) / den;
+      dispY[i] = (-f0 * yc + (lmPx[i * 2 + 1] - cy) * zc) / den;
+    }
+  } else {
+    for (let i = 0; i < N; i++) {
+      const ex = (edited[i * 3] - base[i * 3]) * s, ey = (edited[i * 3 + 1] - base[i * 3 + 1]) * s, ez = (edited[i * 3 + 2] - base[i * 3 + 2]) * s;
+      const g = persp.gain[i];
+      const dz = (R[6] * ex + R[7] * ey + R[8] * ez) * persp.radial[i];
+      dispX[i] = g * (m[0] * ex + m[1] * ey + m[2] * ez) + (lmPx[i * 2] - cx) * dz;
+      dispY[i] = g * (m[3] * ex + m[4] * ey + m[5] * ez) + (lmPx[i * 2 + 1] - cy) * dz;
+    }
   }
   propagateRingDisplacement(mesh, dispX, dispY);
   const dstX = new Float64Array(V), dstY = new Float64Array(V);
