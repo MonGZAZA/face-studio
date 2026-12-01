@@ -103,10 +103,33 @@ describe('profile silhouette refinement', () => {
     // ...whereas ignoring perspective would wrongly "find" a more projected nose.
     const noD = refineWithSilhouettes(base, [{ ...view(base, 65, 30), distanceCm: undefined }, { ...view(base, -60, 30), distanceCm: undefined }]);
     expect(noD.maxCorrectionMm).toBeGreaterThan(1);
-    // And a real difference is still recovered under perspective.
+    // And a real difference is still moved toward the truth under perspective (conservatively: the smallest of the
+    // corrections implied by the plausible camera distances, so it never overshoots).
     const truth = truthFace(0.3, 0);
     const r = refineWithSilhouettes(base, [view(truth, 65, 30), view(truth, -60, 30)]);
-    expect(Math.abs(r.positions[LM.noseTip * 3 + 2] - truth[LM.noseTip * 3 + 2])).toBeLessThan(0.1);
+    const gain = r.positions[LM.noseTip * 3 + 2] - base[LM.noseTip * 3 + 2];
+    expect(gain).toBeGreaterThan(0.03);
+    expect(gain).toBeLessThan(0.31);
+  });
+
+  it('never applies more than the most favourable plausible camera distance justifies', () => {
+    // The photos were taken at 30 cm, but the distance estimate (iris size under an assumed field of view) says 40 cm:
+    // the sort of error a phone with a different field of view causes. A face with NO difference must stay put.
+    const wrongDistance = [view(base, 65, 30), view(base, -60, 30)].map((v) => ({ ...v, distanceCm: 40 }));
+    const single = refineWithSilhouettes(base, wrongDistance, { perspectiveSensitivity: false });
+    const robust = refineWithSilhouettes(base, wrongDistance);
+    expect(single.maxCorrectionMm).toBeGreaterThan(1.5);                        // the single estimate is fooled
+    expect(robust.maxCorrectionMm).toBeLessThan(single.maxCorrectionMm * 0.5);  // the guard keeps most of that out
+    // A real 3 mm difference is still found, in the right direction, and not overshot while the true distance (30 cm)
+    // is inside the plausible range of the estimate (x0.8 .. x1.25): estimates of 30 and 36 cm.
+    const truth = truthFace(0.3, 0);
+    for (const D of [30, 36]) {
+      const views = [view(truth, 65, 30), view(truth, -60, 30)].map((v) => ({ ...v, distanceCm: D }));
+      const r = refineWithSilhouettes(base, views);
+      const gained = r.positions[LM.noseTip * 3 + 2] - base[LM.noseTip * 3 + 2];
+      expect(gained, `D ${D}`).toBeGreaterThan(0.03);
+      expect(gained, `D ${D}`).toBeLessThan(0.31);
+    }
   });
 
   it('applies nothing when the two sides disagree (real scans: pose error swings single views)', () => {

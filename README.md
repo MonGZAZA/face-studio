@@ -6,7 +6,7 @@ CHOM Face Studio is a mobile-first web app. It scans a person's face with a phon
 Scan (or photo, or sample face)  ->  3D reconstruction  ->  Studio (shape + skin edits, before/after, photo view)
 ```
 
-Everything runs **on the device** in the browser. No server, and no image ever leaves the phone.
+Everything runs **on the device** in the browser. No server of its own, and no image or landmark leaves the phone; the only thing that can leave is a look (procedure ids, slider values and a small preview) that the user explicitly chooses to send to their CHOM account. Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ---
 
@@ -92,6 +92,11 @@ The shared contracts live in `src/core/types.ts`. Every algorithm works on plain
 | `src/photo/` | `createPhotoRenderer()`: projects the model onto the frontal photo and warps it with a face + ring mesh, adding the retouched skin delta. |
 | `src/studio/` | `StudioScreen`, `FaceViewer` (three.js renderer and orbit), panels, history, tweening, skin Web Worker runner. |
 | `src/ui/`, `src/screens/` | UI kit (Slider, Switch, Dialog, Toast, NaturalnessMeter, …) and the Welcome and Processing screens. |
+| `src/live/` | The live mirror ("See it live"): `LiveMirror.tsx` (camera loop, loading / error cards, camera picker), `liveWarp.ts` (rigid pose fit, mesh warp, no-fold guard), `oneEuro.ts` (`SimilaritySmoother`), `liveHealth.ts` + `liveMetrics.ts` (tracking health and its warnings), `occlusion.ts` (hands / hair mask, background freeze), `lowLight.ts`, `dropout.ts`, `cameraWatch.ts`, `liveSkin.ts`, `liveHybrid.ts` (off by default), and the CPU raster oracle (`rasterOracle.ts`) the `*Oracle.test.ts` files score against. See "Live mirror: current state" below. |
+| `src/chom/` | CHOM-specific layer: consent record, procedures and techniques catalogue, recovery preview, saved looks, the hand-off bridge to the CHOM website (`bridge.ts`). |
+| `src/analysis/` | Face proportion metrics for the Analysis tab. |
+| `src/review/`, `src/testHelpers/` | Review test suites (naturalness continuity / geometry / prevalence, reconstruction, UX budgets) and small shared test helpers. |
+| `src/prefetch.ts`, `src/runGuard.ts`, `src/devLog.ts`, `src/i18n.ts` | Prefetch policy (Save-Data / slow network), run-token guard for stale async results, dev-phone telemetry (dev only), Thai / English strings (`tr()`). |
 | `public/models`, `public/wasm` | MediaPipe `face_landmarker.task` model and the tasks-vision WASM runtime, served locally (works offline). |
 | `src/integration.test.ts` | Headless end-to-end checks: sample face → edit → skin; synthetic scan → reconstruct → edit → skin → photo. |
 
@@ -182,7 +187,7 @@ The limiter (see above) still works on slider energy and guarantees the floor of
 
 - **Reconstruction runs in a Web Worker** (`src/reconstruct/runReconstruct.ts`), falling back to the main thread if workers are unavailable. On a desktop an 11-view synthetic scan takes about 1 s, with main-thread stalls under 20 ms.
 - **Installable and offline.** `public/manifest.webmanifest` and `public/sw.js` make the production build installable ("Add to Home Screen") and usable offline after the first visit.
-  - The face model, WASM and build assets are cached. Pages are network-first, falling back to the cached shell.
+  - The face model, WASM, build assets, demo faces and install icons are cached (only plain 200 responses; an error page or the SPA fallback is never stored). Pages are network-first, falling back to the cached shell (a good page only).
   - The service worker only registers in production builds over HTTPS or localhost. Bump `VERSION` in `sw.js` on each release.
   - It could not be verified inside the Claude desktop browser pane, which blocks service workers; check it in Chrome or Safari.
 
@@ -329,6 +334,56 @@ Contract: `docs/face-studio-integration.md` (v1, owned by the website side). Stu
 - Configure the website origin with `VITE_CHOM_WEB_ORIGIN` (default `http://localhost:3000`). The website must list this studio's origin as `NEXT_PUBLIC_FACE_STUDIO_URL`.
 - Procedure ids stay studio ids; the website owns the alias table. Twelve procedures now show the web catalog's price ranges (`inCatalog: true`); the six that only have a "closest" page on the website keep "price on consultation".
 
+## Tablets, laptops and webcams
+
+- Virtual cameras (`docs/virtual-camera.js`, dev server only) render the scanned 3D face through a pinhole camera of a given
+  resolution, field of view, distance and sensor noise (phone, tablet portrait/landscape, laptop 720p/480p, 1080p webcam, far webcam) so the scan and
+  mirror can be tested without a device. Measured: rebuilt accuracy is ~1.7-1.8 mm mean at 480p and 1080p alike (the landmark model, not the sensor, is the limit).
+- Scan: vertical centring is more tolerant while tilting the chin up/down (a webcam head pivots below the lens); the oval grows on big screens.
+- Live mirror: the "move closer" check uses the frame's short side plus a pixel floor (a landscape webcam is no longer wrongly "too far");
+  tablets/computers show the whole picture (letterboxed); Space/B hold to compare, Esc closes; a camera picker appears with several cameras.
+- Not verified: real devices; the full 1440x1080 virtual scan was too slow in the hidden in-app browser to finish, so that case is covered by unit tests only.
+
+## Hybrid 3D live mirror
+
+The mirror keeps your real camera pixels and adds what the edited 3D mesh knows (research basis: Round 6 in `docs/RESEARCH_NOTES.md`):
+each face vertex carries the camera-space depth of the EDITED surface and the GPU depth-tests it (no more painter's-order mistakes when a raised
+nose overlaps a turned cheek); where a warped triangle is stretched to more than ~1.35x its camera area (up to full at 2.4x) the brightness-matched
+scan texture is blended in instead of stretched video (`src/live/liveHybrid.ts`, unit-tested). It is **off by default** (on a real webcam face it showed the edited layer along the lower face); `?hybrid=1` switches it on for comparison.
+
+Verified: unit tests; on a virtual webcam facing the camera the mirror was closer to the edited ground truth than the unedited frame
+(mean error on the changed pixels 12.1 -> 4.9 grey levels); the shader compiles and renders cleanly on a turned head. Not verified: accuracy at
+turned angles (the in-app browser stalls the mirror's loop when its pane is hidden, so those comparisons were unreliable) and real devices.
+
+## Live mirror: current state (read this first)
+
+The rounds below are history; this is how the mirror works now. Every number is logged in `docs/RESEARCH_NOTES.md` (notes 12-42).
+
+- **Pipeline.** MediaPipe FaceLandmarker (VIDEO mode, one shared instance) -> `SimilaritySmoother` -> `computeLiveWarp` (rigid pose fit with a trimmed
+  refit, mesh warp, `untangle` + `cullInverted` so no triangle folds) -> WebGL shader (bilinear resample, light unsharp where moved, occluder mix,
+  background freeze outside the person) -> health (`computeHealth`, `HealthSmoother`, edit fade). The hybrid scan-texture layer stays off (`?hybrid=1`).
+- **Smoothing.** `SimilaritySmoother` + `LIVE_SIM` (`oneEuro.ts`): head position / scale / roll are filtered first, the rest in the head's own frame; the
+  local filter is 1.5 Hz minimum cutoff, beta 0.1 (0.5 on the rigid points, `liveBetaPerPoint`). Tuned on the real tracker and re-checked on pans,
+  zooms, rolls and 3D turns (notes 21, 32).
+- **Time, not frames.** All easing (edit strength, health) uses `easeFactor(perFrame, dtMs)`, so a 15 fps webcam fades in the same time as a 60 fps one.
+- **Hands and hair.** The segmenter (`occlusion.ts`) sees a face crop (2.2x the face box, `SEGMENT_CROP`) laid back on a 512-wide frame grid; the 16 MB
+  model is prefetched while the studio is idle (`prefetchSegmenterModel`) unless Save-Data or a slow network is detected (`src/prefetch.ts`). Cold start
+  1.9 s, later opens 0.35-0.4 s.
+- **Low light.** `lowLight.ts` denoises the frame before tracking and drawing when the measured skin luma is low, so the tracker stays steady in a dim room.
+- **Health limits** (`liveHealth.ts`): speed warns 1.6-3.0, mouth open 6.5-10 cm-units, mouth widen 2-2.8, head roll warns 60-85 deg and fades the edit
+  75-100 deg; the edit fades only near real failure, so a failing track shows your real face.
+- **How it is scored (permanent tests, CPU rasteriser `rasterOracle.ts`).** `liveOracle` (geometry vs true perspective), `liveImageOracle` (the picture,
+  grey-level error), `liveShadingOracle`, `liveBackgroundOracle` (line bending), `liveOccluderOracle` (hand mask), `photoOracle` (studio photo view),
+  `liveStability` / `similaritySmootherRobustness` (jitter vs lag), `liveHeadMotionHealth`, `liveStress` (zero folds), `lowLight`, `occlusionCrop`,
+  and `sourceHygiene` (no garbled text, every `tr()` string has Thai). Run `npx vitest run`: 80 files, 535 tests at the time of writing (about 17 s; the slowest file is a 16 s slice of the slider-prevalence review, `src/review/naturalness.prevalence*.test.ts`, split in three so they run in parallel). Also guarded by tests: `sourceHygiene` / `messagesThai` (no garbled text, every shown string has a Thai key), `privacy` (analytics allow-list, no dev endpoints in the production bundle), `pwaManifest` / `indexHtml` / `serviceWorker` (install icons, non-blocking fonts, what the offline cache may keep).
+- **Real-model measurements** (no device needed): with the dev server running, open it in a browser, `import('/src/...')` the modules from the page
+  console, feed the public demo faces (`/demo/demo-face-1.jpg`, `-2`) through a virtual camera (`getUserMedia` override + `canvas.captureStream`), and read
+  `window.__livePerf`; use `img.onload` rather than `img.decode()` in a hidden pane. Patterns in notes 21, 22, 26, 38. Never use real scans for this.
+- **Robustness (notes 44-52).** The segmenter's GPU graph is freed after 30 s with the tab hidden and no mirror open (`occlusion.ts`, reloads on the next open); a mask made for another frame shape is dropped when the video size changes (`maskFitsFrame`); a camera that ends or freezes (`cameraWatch.ts`) is reopened once, then the error card shows; a lost WebGL context restarts the mirror on a fresh canvas; a camera request with no answer says what it is waiting for after 8 s; a tracker dropout is held 130 ms and the smoothers restart after 170 ms, in time not frames (`dropout.ts`); the jitter estimate restarts on a face jump (`JitterTracker`). The mirror does not check who is in front of it (see Known limitations).
+- **Still unverified:** real motion blur, real dim rooms, real hands, real wide-open mouths and a cold real network; those need camera footage.
+
+Hosting, response headers (CSP, Permissions-Policy), caching, and exactly what leaves the device: see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## Known limitations
 
 - **Face only.** No ears, hair or back of the head. The neck is a simple stand-in, not scanned.
@@ -337,6 +392,7 @@ Contract: `docs/face-studio-integration.md` (v1, owned by the website side). Stu
 - **Single photo.** A model from one photo has a generic profile.
 - **Synthetic validation only.** Scan, reconstruction and skin detection were validated on synthetic and procedural data in a desktop browser. They have **not yet been tested end to end on real phones and real faces**. Use debug mode to collect logs.
 - **Naturalness norms are not clinically calibrated.** The ranges and weights are reasoned from aesthetic literature, not tuned with surgeons.
+- **The live mirror does not check who is in front of it.** It follows the one face the tracker holds and applies the scanned edit to it. The fit check (rms of a 2D similarity fit over the landmarks) cannot tell two frontal faces apart: the two public demo faces measure 0.0449 of face width against a fade that starts at 0.045, the same size as expression and pose changes. A second person stepping in gets the edit too (the tracker keeps the first face it found while that face stays visible).
 - **Not a medical prediction.** The edits are plausible visualisations to support a consultation, not a simulation of tissue, healing or a surgical outcome.
 
 ## Next steps
@@ -348,7 +404,8 @@ Research-backed improvement ideas, with sources and a ranked roadmap, are in [do
 3. Denser geometry (photometric refinement or a learned 3DMM / depth network), plus separate eyeballs and teeth.
 4. A wider scan covering ears, hairline and neck.
 5. Connect `LooksStore` and analytics to Supabase after the security migration and a PDPA review. Link "Procedures for this look" to clinic pages and consultation booking.
-6. Full Thai localisation, an accessibility pass, and an Expo wrapper once the web version is validated on phones.
+6. A review of the Thai wording by a Thai speaker (every shown string already has a Thai entry and a test keeps it so; the wording itself has not been reviewed), a pass with a real screen reader, and an Expo wrapper once the web version is validated on phones.
+7. Validate the live mirror on real phone footage: motion blur, dim rooms, hands, wide-open mouths and a cold network are the cases the in-browser oracles could not cover (`docs/RESEARCH_NOTES.md`, notes 44-64).
 
 ### Full head in 3D (`src/studio/head.ts`)
 
@@ -460,3 +517,122 @@ the photos. Safeguards, because on real scans a few px of pose error can read as
 Synthetic tests recover a 3 mm more projected nose to ~0.7 mm. On the first real scan (old upload,
 720 px side views, 51–56° only) the evidence did not agree, so nothing was changed: new scans store
 full-resolution crops for a fair test. Turn it off with `?profileFit=0`.
+
+### Live mirror: speed and realism round
+
+- **Measure first.** `?perf=1` on the app shows per-stage timings (detect / luma / segment / warp / draw)
+  and the processed camera fps; in dev they are also in `window.__livePerf`. The first reading found
+  the hands/hair segmenter on the CPU at ~340 ms a pass, dropping the mirror to 5 fps.
+- **Fixes:** the segmenter now runs on the GPU (≈34 ms, warmed up during the "Loading" step because its
+  first call compiles shaders for seconds), reads back one category mask instead of six confidence
+  masks, and is **budgeted**: it runs often enough to use at most a quarter of the frame time
+  (`segmentInterval`) and switches itself off if a pass is still too slow (>160 ms), because a smooth
+  picture matters more than the hand mask. Each camera frame is processed once (no duplicate tracking
+  when the screen refreshes faster than the camera); the face-edge weights are cached and the unused
+  background triangulation is skipped. Measured on the dev PC: 5 → 25 fps with the mask on, ~30 fps without.
+- **Looks:** a light unsharp mask on warped skin only (resampling softens it next to untouched skin),
+  and the edit fades out automatically when the live landmarks stop agreeing with the scanned face
+  (`trackingQuality`: lost tracking, a different face, extreme angle) so it never wobbles on bad data.
+- **No tearing, guaranteed.** `untangle` (`liveWarp.ts`) relaxes any visible warp-mesh triangle that an
+  edit would fold over itself (steep triangles at the nostril flank and temple on a turned head), at just
+  that triangle's vertices. `liveStress.test.ts` checks that every preset at four head angles, every
+  single slider at both ends, and a close-up selfie with the strongest look produce zero folded triangles.
+- **Gentler background.** Measured: typical looks move the background 3–5 px next to the jaw (6–10 px for
+  the strongest jaw edits at a close selfie) and fade to nothing; a straight line bends by the *slope* of
+  that fade. The live warp now uses four rings out to ~1.05 face radii with an eased falloff (`LIVE_RINGS`,
+  `falloff: 'smooth'`), about half the steepest slope of the photo view's, so lines near the jaw bend
+  roughly half as much (`liveRealism.test.ts` checks the slope).
+- **Phone safety net for the hand/hair mask.** Loading a second vision model next to face tracking froze
+  an iPhone before, and a freeze cannot be caught in-page. So `makeMaskGuard` writes "unfinished" before
+  loading the mask and "ok" after a few good passes, on a normal close, or when the page is hidden or
+  closed (a frozen page cannot run those handlers). If the next run finds "unfinished", it skips the mask
+  and the mirror runs without it; the skip expires after a day. `?mask=1` forces the mask on, `?mask=0`
+  off. It also switches itself off for speed (a pass over 160 ms).
+- **Skin sliders live.** The mirror now also shows the studio's **Smooth** and **Even tone** sliders
+  (`liveSkin.ts` + the fragment shader): an edge-preserving blur (17 taps, neighbours that differ much in
+  colour count little, so lashes and creases survive) and a colour-evening step that keeps brightness
+  detail, only on skin (`skin` per-vertex weights: 0 on eyes, brows, lips and outside the face), capped
+  at 75% / 70% so skin never turns plastic, and off while holding "Hold to see before". Measured with
+  Smooth at maximum: cheek detail −23%, mean brightness unchanged (155.8 → 155.7), eyes and lips crisp.
+  The studio's own retouch (blemish removal, pores) is a texture edit that cannot be laid onto a moving
+  face pixel for pixel, so it is not mirrored live.
+- **Stability, measured on the real tracker.** The first smoothing settings were tuned on simulated 1 px tracking noise (`liveStability.test.ts` still
+  runs that stress). Measured with the real MediaPipe landmarker on a synthetic video of a demo face, the tracker is far steadier than that
+  (0.19 px jitter on a still face), so smoothing cost more than it saved: the picture was 27-68% further from the exact result while the head
+  moved than with no smoothing at all. `SimilaritySmoother` (`oneEuro.ts`) takes the head's position, scale and in-plane roll out first and
+  filters the rest in the head's own frame: within 4% of the raw landmarks while the head pans, zooms and rolls and 0.6 px from them on a 3D turn, with 19% less jitter at rest
+  (docs/RESEARCH_NOTES.md, notes 21 and 32). An older test also caught a real bug: the filter measured vertical speed with the image width instead
+  of the height, so `filter` takes a per-axis scale `[W, H, W]`.
+
+### Face tracking gate: no more "Preparing face tracking..." forever
+
+Symptom: after tapping Scan, the screen sometimes sat on "Preparing face tracking..." for good. The dev-phone
+log showed it: tracking started, then ~1 s later the app analysed the **demo face photo** (a background job
+that starts 2.5 s after the welcome screen) with the *same* tracker. That flips the tracker out of video
+mode (on a phone a mode switch is also a graph re-initialisation) and nothing flipped it back, so the scan
+loop got nothing, forever ("detector not ready for 37 s ..."). Reproduced in the browser, then fixed:
+
+- `src/scan/detectorGate.ts` (tested): every use of the tracker is serialised; a scan or the live mirror
+  **leases** video mode while it runs; background jobs wait for the lease (`detectImage(img, { background: true })`),
+  user-chosen photos still run immediately.
+- The demo face no longer uses the tracker at all: its landmarks ship in `public/demo/demo-face-2.landmarks.json`
+  (computed once with the app's own detector and decode path, checked identical; `demoLandmarks.test.ts`
+  guards the file). Sample face now opens in ~0.3 s and the tracker never leaves video mode on the welcome screen.
+- The scan loop **self-heals**: if tracking returns nothing for 2 s it asks for video mode back (queued behind
+  whatever is using the tracker). Measured: knocked out mid-scan, back tracking in ~2.2 s (before: never).
+- Dev only: `window.__detector` exposes the app's tracker instance to the console (a second import of the module
+  makes a second tracker, which hid the bug in my first test).
+
+### End-to-end scan test without a phone (`docs/virtual-scan.js`)
+
+A "virtual head" renders the scanned 3D face on a canvas, turns it like a person following the prompts
+(frontal hold, left, right, chin up/down, pausing on "Too fast") and feeds it to the app as the camera, so
+MediaPipe tracks a genuinely turning head and the **real** capture, reconstruction, profile fit and studio run.
+Results on the dev PC: a complete scan in ~27 s (10 views, ±54°, 0.13 cm fit error, 4 profile crops), twice in a
+row in one session, and also when started 1.2 s after page load so the background demo build fires mid-scan
+(the original stall): no "Preparing face tracking..." screen, studio reached every time. Rebuilt nose
+proportions match the source model within ~4% and angles within ~2°.
+
+Also run in a phone-sized (375x812, mobile-emulated) window, with a simulated **graphics-chip failure injected
+mid-scan** (dev-only `window.__detector.failNextVideoFrame()`: the tracker is rebuilt on the CPU): a 0.1-0.2 s
+"Preparing face tracking..." blip, then the scan carried on and finished (10 views, +-56 deg, 0.10 cm); the scan
+UI (progress ring, Finish button, turn arrows, prompts) lays out correctly at that size; and a run where the
+virtual head could not re-centre ran into the 45 s scan limit and still finished and opened the studio. That
+run exposed a guard bug (a partial scan with no side views switched the profile fit off for a day):
+`runProfileFit` (`src/reconstruct/profileFitRun.ts`, tested) now separates "nothing to fit" from "failed or
+too slow". The virtual person also reacts to "Move back a little" (zoom) like a real user.
+
+### Phone feedback round: layout, loading screen, tracking health (live mirror)
+
+From a real phone test ("UI looks clumped", "black screen when the mirror starts", "make sure the filter does not fail
+on turns and expressions, and show me when it will"):
+
+- **Phone layout.** In the 3D view the head/hair/display/camera chips were four stacked rows (top bar, meter + 3D/Photo,
+  Face only / Full head, a long chip row) over the face. On phones (<= 600 px) they now live in one **View** panel
+  (stage row: meter | View | 3D-Photo; tap outside to close); wide screens keep the inline rows. The framing ignores the
+  overlay. Top-bar gaps are 8 px.
+- **Loading screen.** No more black screen: from the first instant the mirror shows the camera preview behind a card with a
+  spinner, one honest progress bar (camera 10%, face tracking 60%, skin filter 25%, first picture 5%), three step marks, a
+  "first time only, up to a minute on a phone" note after 7 s, and a clear camera-error screen (permission denied /
+  camera busy / needs https / tracking could not start) with **Try again**. The dev-phone log of the previous phone test
+  showed the cause: the first open sat 27 s on the 16 MB hand-mask download and GPU warm-up, and every re-open paid it
+  again. Now one mask engine lives for the whole page (freed when a scan starts), and the mirror waits at most 6 s for it:
+  it goes live without the mask and the mask joins when ready (re-opening: 0.33 s).
+- **Tracking health, with a warning before failure** (`liveHealth.ts`, `liveMetrics.ts`). Twelve factors: no face, head
+  turned, tilted, moving too fast, mouth very wide, big expression, shaky tracking (jitter that ignores steady motion),
+  face not matching the scan, too small / at the frame edge, hand or hair over the face, too dark. A pill at the top says
+  **Tracking good / Weak · reason / Lost · reason** (English and Thai) and the screen edge glows amber or red. Two outputs:
+  `confidence` warns early (turn warning from ~46 deg), `quality` fades the edit only near the real failure point (from
+  ~57 deg), so a failing track shows your real face, never a glitchy one. "Lost" means the edit itself is failing.
+- **Measured, not guessed.** Rendered heads through the real tracker, ground truth from the renderer's own camera: with a
+  63 deg phone-like camera and the app's limited edits the warp's mean error is 0.10-0.27% of the face width for the
+  Thai-trend and Soft V-line looks, and *improves* with the turn (Thai trend 0.27% at 20 deg, 0.10% at 50 deg); nose
+  0.3-0.9 px. The tracker itself gives up at ~58-60 deg. Synthetic expressions (mouth open to 4.5 cm, smile, frown, puffed
+  cheeks, closed eyes, combined) at 0/25/45 deg, and the real tracker on deformed renders, never tore the warp (0 folds),
+  kept the pose and the nose edit attached. Mouth opening is measured in cm (talking ~2 cm is fine, 3+ warns).
+- **Profile fit made safe.** A profile silhouette correction depends strongly on the assumed camera distance (3 mm nose
+  difference reads 0.7 mm / 3.0 mm / 5.0 mm for -20% / exact / +25% distance), so it is now computed at 0.8x / 1x / 1.25x
+  and the smallest same-direction value is applied: bounded damage. With a 63 deg camera a self-consistent scan gets 0 mm.
+- **Phone telemetry (dev only).** `src/devLog.ts` sends one line every 2 s from the mirror to the `npm run dev:phone`
+  console (`live fps=... mask=... good/weak/lost=... why=... yaw=... mouth=...cm fit=... jit=...`) plus start-up timings
+  (`camera ready`, `tracker ready`, `mask ready`, `first picture`) and errors, so a real phone can be read from the PC.

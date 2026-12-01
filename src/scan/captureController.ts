@@ -285,7 +285,7 @@ export class CaptureController {
    */
   update(obs: FrameObservation, grab: () => RGBAImage): ScanStatus {
     const t = obs.timestamp;
-    const dt = this.lastTs === null ? 0 : Math.max(0, Math.min(200, t - this.lastTs));
+    const dt = this.lastTs === null ? 0 : Math.max(0, Math.min(600, t - this.lastTs));
     this.lastTs = t;
     if (this.doneReason) return this.status(null, null, false);
 
@@ -403,7 +403,10 @@ export class CaptureController {
       // Generous: the oval is a guide, not a target (arm's length varies, and so do faces).
       if (ratio < 0.42) return 'closer';
       if (ratio > 1.2) return 'back';
-      if (Math.abs(b.cx - g.cx) > 0.4 * g.w || Math.abs(b.cy - g.cy) > 0.34 * g.h) return 'center';
+      // Tilting the chin up/down moves the face vertically in the frame (more so on a webcam, where the head pivots
+      // about the neck below the lens), so the vertical tolerance is wider in those phases.
+      const pitching = this.phase === 'up' || this.phase === 'down';
+      if (Math.abs(b.cx - g.cx) > 0.4 * g.w || Math.abs(b.cy - g.cy) > (pitching ? 0.62 : 0.34) * g.h) return 'center';
     } else {
       const s = faceSizeRatio(lm, W, H);
       if (s < 0.2) return 'closer';

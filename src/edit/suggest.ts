@@ -45,7 +45,8 @@ export function balanceFeature(
     const ms = computeMetrics(r.positions);
     let move = 0;
     for (const id of controls) move += Math.abs((p[id] ?? 0) - (start[id] ?? 0));
-    return { cost: penalty(ms, targets) + moveCost * move, pen: penalty(ms, targets), ms };
+    const pen = penalty(ms, targets);
+    return { cost: pen + moveCost * move, pen, ms };
   };
   const p: EditParams = { ...start };
   const first = evalAt(p);

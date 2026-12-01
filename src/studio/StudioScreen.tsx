@@ -30,6 +30,7 @@ import { FEATURE_ORDER, FEATURE_VIEW, FEATURE_ZOOM, PROFILE_FEATURES } from './f
 import { sculptMapping, sculptParams } from './sculpt';
 import { containToImage, nearestLandmark } from './photoPick';
 import { track } from '../core/analytics';
+import { ensureCanvasFonts } from '../ui/canvasFonts';
 import { getLang, tr, useLang } from '../i18n';
 import { lazy, Suspense } from 'react';
 const LiveMirror = lazy(() => import('../live/LiveMirror').then((m) => ({ default: m.LiveMirror })));
@@ -55,6 +56,7 @@ import { Toast, useToasts } from '../ui/Toast';
 import { NaturalnessMeter } from '../ui/NaturalnessMeter';
 import { HoldButton, Segmented, Switch } from '../ui/controls';
 import { safeStorage, useReducedMotion } from '../ui/hooks';
+import { currentPrefetchPolicy } from '../prefetch';
 import {
   IconBack, IconCamera, IconClose, IconCompare, IconCube, IconPhoto, IconRedo, IconReset, IconRotate, IconShare, IconSplit, IconUndo,
 } from '../ui/icons';
@@ -151,6 +153,15 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
   const frame = useRef(0);
   const tween = useRef<TweenHandle | null>(null);
 
+  // The live mirror's hand-and-hair model (16 MB) is fetched while the studio is idle, so the first "See it live" starts fast: cold start
+  // 1.9 s against 0.35-0.4 s for later opens with the model cached locally; on a real network the download is the bigger share. Not on
+  // Save-Data or a slow connection (prefetch.ts).
+  useEffect(() => {
+    if (!currentPrefetchPolicy().tracker) return;
+    const run = () => { import('../live/occlusion').then((m) => m.prefetchSegmenterModel()).catch(() => { /* optional */ }); };
+    if (typeof window.requestIdleCallback === 'function') { const id = window.requestIdleCallback(run, { timeout: 8000 }); return () => window.cancelIdleCallback?.(id); }
+    const id = window.setTimeout(run, 3000); return () => window.clearTimeout(id);
+  }, []);
   useEffect(() => { if (!pendingDoc.current) liveDoc.current = currentDoc(hist); }, [hist]);
   useEffect(() => () => { cancelAnimationFrame(frame.current); tween.current?.cancel(); }, []);
 
@@ -182,6 +193,15 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
   // Photo-based faces open in the photo view: edits on the real photo are the most lifelike preview.
   const [mode, setMode] = useState<ViewMode>(() => (photo ? 'photo' : '3d'));
   const [liveOn, setLiveOn] = useState(false);
+  /** Phones: the 3D view options (head / hair / display / camera views) live in a panel behind a "View" button. */
+  const [viewOpen, setViewOpen] = useState(false);
+  useEffect(() => {
+    if (!viewOpen) return;
+    // Tap anywhere outside the panel (and its button) to close it.
+    const close = (e: PointerEvent) => { if ((e.target as HTMLElement | null)?.closest('.view-panel, .view-toggle')) return; setViewOpen(false); };
+    document.addEventListener('pointerdown', close, true);
+    return () => document.removeEventListener('pointerdown', close, true);
+  }, [viewOpen]);
   const [comparing, setComparing] = useState(false);
   const [split, setSplit] = useState(false);
   const [splitPos, setSplitPos] = useState(0.5);
@@ -310,7 +330,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
   }, [model, showHead]);
 
   useEffect(() => {
-    let v: FaceViewer;
+    let v!: FaceViewer;
     try {
       v = new FaceViewer(viewerHost.current!, {
         reducedMotion: reduced,
@@ -328,6 +348,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
       if (import.meta.env.DEV) Object.assign(window as object, { __viewer: v, __model: model }); // dev-only inspection
     } catch (err) {
       console.error(err);
+      try { v?.dispose(); } catch { /* half-built viewer: free what exists */ }
       setViewerError('3D preview needs WebGL, which isn’t available on this browser.');
       return;
     }
@@ -401,6 +422,8 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
       // Top: below the lowest toolbar row (stage row, Face/Head + hair row, display/views row, legend).
       let top = stageRowRef.current ? stageRowRef.current.getBoundingClientRect().bottom - s.top + 6 : 0;
       for (const el of stage.querySelectorAll('.hair-row, .view-row, .heat-legend')) {
+        // On phones the rows sit in the View panel (static, an overlay): it must not push the face down.
+        if (getComputedStyle(el).position !== 'absolute') continue;
         const r = el.getBoundingClientRect();
         if (r.height > 0) top = Math.max(top, r.bottom - s.top + 6);
       }
@@ -410,12 +433,27 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
       if (morphEl) { const r = morphEl.getBoundingClientRect(); if (r.height > 0) bottom = Math.max(bottom, s.bottom - r.top + 4); }
       viewer.current?.setInsets(top, bottom);
     };
+    measureRef.current = measure;
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
     const raf = requestAnimationFrame(measure); // rows mount after this effect
-    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
-  }, [model, mode, displayMode, doc]);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); measureRef.current = null; };
+  }, [model, mode, displayMode]);
+
+  // Edits (a slider drag dispatches one per frame) rarely change the toolbar layout: re-measure only when a row that
+  // affects the insets appeared or disappeared (a cheap DOM count, no layout read), coalesced to one frame.
+  const measureRef = useRef<(() => void) | null>(null);
+  const layoutSig = useRef('');
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !measureRef.current) return;
+    const sig = `${stage.querySelectorAll('.hair-row, .view-row, .heat-legend, .morph-bar').length}`;
+    if (sig === layoutSig.current) return;
+    layoutSig.current = sig;
+    const raf = requestAnimationFrame(() => measureRef.current?.());
+    return () => cancelAnimationFrame(raf);
+  }, [doc]);
 
   // ---- Photo view ---------------------------------------------------------------------
   const photoEdited = useRef<HTMLCanvasElement>(null);
@@ -1175,10 +1213,10 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
         thumbnail: thumb,
         source: model.source,
       };
-      await looksStore.save(look);
+      const dropped = (await looksStore.save(look)) || 0;
       setSavedLooks(await looksStore.list());
       track('look_save', { naturalness: Math.round(result.naturalness) });
-      showToast('Look saved on this phone', 'success');
+      showToast(dropped > 0 ? 'Look saved. The oldest look was removed to make room.' : 'Look saved on this phone', 'success');
     } catch (err) {
       console.error(err);
       showToast('Couldn’t save this look', 'limit');
@@ -1254,8 +1292,8 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
   const showPhoto = mode === 'photo' && photoAvailable;
 
   return (
-    <div className={`studio screen-enter${sheetCollapsed ? ' is-collapsed' : ''}`}>
-      <section className="stage" ref={stageRef} aria-label="Preview">
+    <div className={`studio screen-enter${sheetCollapsed ? ' is-collapsed' : ''}`} role="main" aria-label={tr('Face studio')}>
+      <section className="stage" ref={stageRef} aria-label={tr('Preview')}>
         <div className={`viewer${showPhoto ? ' is-hidden' : ''}`} ref={viewerHost}>
           {viewerError && <div className="viewer-error">{viewerError}</div>}
         </div>
@@ -1270,11 +1308,11 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
             onPointerLeave={(e) => { if (e.pointerType === 'mouse' && !photoDrag.current) setHoverTip(null); }}
           >
             <div className="photo-zoom" style={photoZoomStyle}>
-              <canvas ref={photoOriginal} className="photo-canvas photo-original" aria-label="Original photo" />
+              <canvas ref={photoOriginal} className="photo-canvas photo-original" aria-label={tr('Original photo')} />
               <canvas
                 ref={photoEdited}
                 className="photo-canvas photo-edited"
-                aria-label="Edited photo"
+                aria-label={tr('Edited photo')}
                 style={split && !comparing ? { clipPath: `inset(0 0 0 ${splitPos * 100}%)` } : undefined}
               />
               {guidePx && photo && <GuidesOverlay px={guidePx} width={photo.width} height={photo.height} thirdsRatio={metricsAfter.find((m) => m.id === 'thirds')?.value ?? 1} />}
@@ -1294,7 +1332,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
                 onPointerDown={onSplitDrag}
                 onPointerMove={onSplitDrag}
                 role="slider"
-                aria-label="Before and after divider"
+                aria-label={tr('Before and after divider')}
                 aria-valuemin={5}
                 aria-valuemax={95}
                 aria-valuenow={Math.round(splitPos * 100)}
@@ -1322,7 +1360,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               onPointerDown={onSplit3dDrag}
               onPointerMove={onSplit3dDrag}
               role="slider"
-              aria-label="Before and after divider"
+              aria-label={tr('Before and after divider')}
               aria-valuemin={5}
               aria-valuemax={95}
               aria-valuenow={Math.round(splitPos * 100)}
@@ -1343,11 +1381,11 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
 
         {liveOn && (
           <Suspense fallback={null}>
-            <LiveMirror base={model.positions} edited={result.positions} triangles={model.triangles} onClose={() => setLiveOn(false)} />
+            <LiveMirror base={model.positions} edited={result.positions} triangles={model.triangles} skin={{ smooth: doc.skin.smooth, evenTone: doc.skin.evenTone }} scan={{ uvs: model.uvs, texture: model.texture }} onClose={() => setLiveOn(false)} />
           </Suspense>
         )}
         <header className="topbar">
-          <button className="icon-btn" onClick={requestExit} aria-label="Back to start"><IconBack /></button>
+          <button className="icon-btn" onClick={requestExit} aria-label={tr('Back to start')}><IconBack /></button>
           <div className="topbar-spacer" />
           <button type="button" className="icon-btn help-btn" onClick={() => setShowTour(true)} aria-label={getLang() === 'th' ? 'แนะนำการใช้งาน' : 'Quick tour'}>?</button>
           <LangSwitch />
@@ -1365,13 +1403,19 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
           <button type="button" className="text-btn live-btn" onClick={() => setLiveOn(true)} aria-label={tr('See it live')}>
             <IconCamera size={18} /><span className="reset-label">{tr('See it live')}</span>
           </button>
-          <button className="icon-btn icon-btn-accent" onClick={share} disabled={busyShare} aria-label="Save or share image">
+          <button className="icon-btn icon-btn-accent" onClick={share} disabled={busyShare} aria-label={tr('Save or share image')}>
             <IconShare />
           </button>
         </header>
 
         <div className="stage-row" ref={stageRowRef}>
           <NaturalnessMeter value={result.naturalness} limitsOn={natural} expanded={meterOpen} onClick={() => setMeterOpen((o) => !o)} />
+          {mode === '3d' && (
+            <button type="button" className={`hair-chip view-toggle${viewOpen ? ' is-on' : ''}`} aria-expanded={viewOpen}
+              aria-controls="view-panel" onClick={() => setViewOpen((o) => !o)}>
+              <IconCube size={15} /> {tr('View')}
+            </button>
+          )}
           {photoAvailable && (
             <Segmented<ViewMode>
               label="Preview type"
@@ -1386,6 +1430,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
         </div>
 
         {mode === '3d' && (
+          <div id="view-panel" className={`view-panel${viewOpen ? ' is-open' : ''}`}>
           <div className="hair-row" role="group" aria-label={tr('Hair')}>
             <button type="button" className={`hair-chip${!showHead ? ' is-on' : ''}`} aria-pressed={!showHead} onClick={() => pickHeadMode(false)}>{tr('Face only')}</button>
             <button type="button" className={`hair-chip${showHead ? ' is-on' : ''}`} aria-pressed={showHead} onClick={() => pickHeadMode(true)}>{tr('Full head')}</button>
@@ -1398,9 +1443,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               </button>
             ))}
           </div>
-        )}
 
-        {mode === '3d' && (
           <div className="view-row" role="toolbar" aria-label={tr('Display')}>
             {([['photo', 'Photo'], ['clay', 'Clay'], ['heat', 'Change map']] as const).map(([m, label]) => (
               <button key={m} type="button" className={`hair-chip${displayMode === m ? ' is-on' : ''}`} aria-pressed={displayMode === m}
@@ -1416,8 +1459,9 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
             </button>
             <span className="view-row__sep" aria-hidden="true" />
             {([['front', 'Front'], ['right', '¾ R'], ['left', '¾ L'], ['profileRight', 'Profile R'], ['profile', 'Profile L'], ['base', 'Below']] as const).map(([v, label]) => (
-              <button key={v} type="button" className="hair-chip" onClick={() => viewer.current?.setView(v)}>{tr(label)}</button>
+              <button key={v} type="button" className="hair-chip" onClick={() => { viewer.current?.setView(v); setViewOpen(false); }}>{tr(label)}</button>
             ))}
+          </div>
           </div>
         )}
         {mode === '3d' && displayMode === 'heat' && (
@@ -1435,8 +1479,8 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
         )}
 
         {meterOpen && (
-          <div className="meter-pop" role="dialog" aria-label="Naturalness" ref={meterPopRef}>
-            <button className="meter-pop-close" onClick={() => setMeterOpen(false)} aria-label="Close"><IconClose size={18} /></button>
+          <div className="meter-pop" role="dialog" aria-label={tr('Naturalness')} ref={meterPopRef}>
+            <button className="meter-pop-close" onClick={() => setMeterOpen(false)} aria-label={tr('Close')}><IconClose size={18} /></button>
             <p className="meter-pop-title">{tr('Naturalness')} <strong>{Math.round(result.naturalness)}</strong>/100</p>
             <p className="meter-pop-text">{tr('How believable your result looks. Above 75 reads as a natural, achievable change.')}</p>
             <label className="meter-pop-row" htmlFor="limits-switch">
@@ -1480,20 +1524,20 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
                 <strong>{tr('Healing brush')}</strong>
                 <small>Tap a spot to heal it · <b>{doc.skin.heals.length}</b> healed</small>
               </span>
-              <button className="icon-btn" onClick={undo} disabled={!canUndo(hist)} aria-label="Undo last heal"><IconUndo /></button>
+              <button className="icon-btn" onClick={undo} disabled={!canUndo(hist)} aria-label={tr('Undo last heal')}><IconUndo /></button>
               <button className="chip-btn chip-btn-solid" onClick={() => setHeal(false)}>{tr('Done')}</button>
             </div>
           ) : (
             <>
               <div className="history-group">
-                <button className="icon-btn" onClick={undo} disabled={!canUndo(hist)} aria-label="Undo"><IconUndo /></button>
-                <button className="icon-btn" onClick={redo} disabled={!canRedo(hist)} aria-label="Redo"><IconRedo /></button>
+                <button className="icon-btn" onClick={undo} disabled={!canUndo(hist)} aria-label={tr('Undo')}><IconUndo /></button>
+                <button className="icon-btn" onClick={redo} disabled={!canRedo(hist)} aria-label={tr('Redo')}><IconRedo /></button>
               </div>
               <HoldButton onHold={(on) => { setComparing(on); if (on) track('compare'); }} label="Hold to compare with your original" className={comparing ? 'is-held' : ''}>
                 <IconCompare size={20} />
                 <span>{comparing ? tr('Original') : tr('Compare')}</span>
               </HoldButton>
-              <button className={`pill-btn${split ? ' is-on' : ''}`} onClick={() => { setSplit((s) => !s); setSideBySide(false); }} aria-pressed={split} aria-label="Split before and after">
+              <button className={`pill-btn${split ? ' is-on' : ''}`} onClick={() => { setSplit((s) => !s); setSideBySide(false); }} aria-pressed={split} aria-label={tr('Split before and after')}>
                 <IconSplit size={18} /><span className="pill-label">{tr('Split')}</span>
               </button>
             </>
@@ -1503,7 +1547,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
         <Toast toast={toast} onClose={hideToast} />
       </section>
 
-      <section className="sheet" aria-label="Edit tools">
+      <section className="sheet" aria-label={tr('Edit tools')}>
         <button
           className="sheet-grip"
           onClick={() => setSheetCollapsed((c) => !c)}
@@ -1627,7 +1671,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
           )}
         </div>
         {finePointer && (
-          <p className="shortcuts" aria-label="Keyboard and mouse shortcuts">
+          <p className="shortcuts" aria-label={tr('Keyboard and mouse shortcuts')}>
             <span><kbd>Drag</kbd> feature to reshape</span>
             <span><kbd>Right-drag</kbd> turn</span>
             <span><kbd>Shift</kbd>+<kbd>drag</kbd> move</span>
@@ -1704,13 +1748,14 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
         {'Your edits on this face will be lost. Save an image first if you want to keep it.'}
       </Dialog>
       {showTour && <Tour steps={tourSteps} onClose={() => { setShowTour(false); selectTab(tabs[0]); }} />}
-      <span className="sr-only" aria-live="polite">{tabLabel(tab).en} selected</span>
+      <span className="sr-only" aria-live="polite">{tabLabelText(tab)} {tr('selected')}</span>
     </div>
   );
 }
 
 /** Edited photo (optionally side-by-side with the original) with a small wordmark, as PNG. */
 async function photoSnapshot(edited: HTMLCanvasElement, original: HTMLCanvasElement | null): Promise<Blob> {
+  await ensureCanvasFonts(['500 24px Mitr'], 'Before After CHOM Face Studio simulation'); // a canvas does not wait for fonts (note 67)
   const w = edited.width, h = edited.height;
   const pair = !!original && original.width === w && original.height === h;
   const gap = pair ? Math.round(w * 0.02) : 0;

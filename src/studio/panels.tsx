@@ -45,7 +45,7 @@ export function FeatureTabs({ tabs, active, edited, onSelect }: {
   };
 
   return (
-    <div className="tabs" role="tablist" aria-label="Features" ref={ref} onKeyDown={onKeyDown}>
+    <div className="tabs" role="tablist" aria-label={tr('Features')} ref={ref} onKeyDown={onKeyDown}>
       {tabs.map((t) => {
         const l = tabLabel(t);
         const on = t === active;
@@ -60,7 +60,7 @@ export function FeatureTabs({ tabs, active, edited, onSelect }: {
             tabIndex={on ? 0 : -1}
             className={`tab${on ? ' is-on' : ''}`}
             onClick={() => onSelect(t)}
-            aria-label={edited.has(t) ? `${l.en}, edited` : l.en}
+            aria-label={`${getLang() === 'th' ? l.th : l.en}${edited.has(t) ? tr(', edited') : ''}`}
             title={`${l.en} · ${l.th}`}
           >
             <span className="tab-icon"><FeatureIcon feature={t} size={24} /></span>

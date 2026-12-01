@@ -11,17 +11,12 @@
  * Tests whose name starts with "BUG:" reproduce a real problem and are expected to FAIL until fixed.
  */
 import { describe, expect, it } from 'vitest';
-import { CANONICAL_POSITIONS } from '../data/canonicalFace';
-import type { EditEngine, EditParams, FeatureId } from '../core/types';
-import { createEditEngine } from '../edit';
+import type { EditParams, FeatureId } from '../core/types';
+import { base, engine, ids, POP_MM, sweep } from './naturalnessSweep';
 import { mulberry32 } from '../edit/math';
-import { allAt, makeModel, maxDisp, verticesOf } from './naturalnessHarness';
+import { allAt, maxDisp, verticesOf } from './naturalnessHarness';
 
-const base = new Float32Array(CANONICAL_POSITIONS);
-const engine = createEditEngine(makeModel(base));
-const ids = engine.controls.map((c) => c.id);
-
-const POP_MM = 0.25;
+// the slider sweep and the engine are shared with the prevalence slices: see naturalnessSweep.ts
 
 /** Max per-vertex motion (cm) of a -> b beyond the dragged control's own field (alone - base). */
 function coupling(a: Float32Array, b: Float32Array, alone: Float32Array, verts: number[]): number {
@@ -35,36 +30,6 @@ function coupling(a: Float32Array, b: Float32Array, alone: Float32Array, verts: 
   return m;
 }
 
-interface Sweep {
-  /** Largest mesh change between consecutive steps (mm) and where it happened. */
-  maxStepMm: number; at: number;
-  /** Largest DROP in |effective| of the dragged control while |v| grows. */
-  maxDrop: number; dropAt: number;
-  /** Largest per-step change of any OTHER control's effective value. */
-  maxOther: number; otherId: string;
-}
-
-/** Drags `id` from 0 to +-1 in `step` increments on top of `bg`. */
-function sweep(eng: EditEngine, bg: EditParams, id: string, dir: 1 | -1, natural = true, step = 0.01): Sweep {
-  let prev = eng.apply({ ...bg, [id]: 0 }, { natural });
-  const s: Sweep = { maxStepMm: 0, at: 0, maxDrop: 0, dropAt: 0, maxOther: 0, otherId: '' };
-  const n = Math.round(1 / step);
-  for (let k = 1; k <= n; k++) {
-    const v = dir * Math.round(k * step * 1000) / 1000;
-    const r = eng.apply({ ...bg, [id]: v }, { natural });
-    const mm = 10 * maxDisp(r.positions, prev.positions);
-    if (mm > s.maxStepMm) { s.maxStepMm = mm; s.at = v; }
-    const drop = Math.abs(prev.effective[id]) - Math.abs(r.effective[id]);
-    if (drop > s.maxDrop) { s.maxDrop = drop; s.dropAt = v; }
-    for (const o of ids) {
-      if (o === id) continue;
-      const d = Math.abs(r.effective[o] - prev.effective[o]);
-      if (d > s.maxOther) { s.maxOther = d; s.otherId = `${o}@${v}`; }
-    }
-    prev = r;
-  }
-  return s;
-}
 
 describe('BUG: natural-mode limiter is discontinuous when the unconstrained target crosses the mesh-validity boundary', () => {
   // Root cause (src/edit/engine.ts offenderShares/apply): the scale-back direction `share` is computed at the
@@ -115,34 +80,6 @@ describe('BUG: natural-mode limiter is discontinuous when the unconstrained targ
     expect.soft(10 * maxDisp(a.positions, b.positions), 'mesh change (mm)').toBeLessThan(POP_MM);
   });
 
-  it('BUG: prevalence — power-user sessions (~half the sliders at an end): no slider may pop, reverse, or yank another feature', () => {
-    // 6 sessions x 27 sliders x 2 directions, 0.02 steps. Each session has every slider at +-1 with probability 0.5.
-    const rnd = mulberry32(7);
-    let sweeps = 0, pops = 0, reversals = 0, yanks = 0, worst = 0;
-    const examples: string[] = [];
-    for (let t = 0; t < 6; t++) {
-      const session: EditParams = {};
-      for (const id of ids) if (rnd() < 0.5) session[id] = rnd() < 0.5 ? -1 : 1;
-      for (const id of ids) {
-        const bg = { ...session };
-        delete bg[id];
-        for (const dir of [1, -1] as const) {
-          const s = sweep(engine, bg, id, dir, true, 0.02);
-          sweeps++;
-          worst = Math.max(worst, s.maxStepMm);
-          const pop = s.maxStepMm > 2 * POP_MM, rev = s.maxDrop > 0.04, yank = s.maxOther > 0.1;
-          if (pop) pops++;
-          if (rev) reversals++;
-          if (yank) yanks++;
-          if ((pop || rev || yank) && examples.length < 4) {
-            examples.push(`session ${t}: ${id} dir ${dir}: step ${s.maxStepMm.toFixed(2)} mm @${s.at}, drop ${s.maxDrop.toFixed(2)}, other ${s.maxOther.toFixed(2)} ${s.otherId}`);
-          }
-        }
-      }
-    }
-    // Measured: 324 sweeps -> 13 pops (> 0.5 mm per 0.02 step), 11 reversals, 13 yanks of another control.
-    expect({ sweeps, pops, reversals, yanks, worstMm: +worst.toFixed(2), examples }).toMatchObject({ pops: 0, reversals: 0, yanks: 0 });
-  }, 180_000);
 });
 
 describe('continuity that currently holds (regression guards)', () => {

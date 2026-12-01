@@ -89,9 +89,29 @@ function computeFaceMask(triangles: Uint16Array | Uint32Array, oval: readonly nu
  * @param faceTriangles canonical face triangles (indices < 468).
  * @param depth optional per face vertex depth toward the camera (bigger = nearer), for painter order.
  */
+export interface WarpMeshOptions {
+  /** Skip the (static) background Delaunay triangulation: live drawing paints the whole frame itself. */
+  skipBackground?: boolean;
+  /**
+   * Ring offsets (fractions of the mean face radius) and the falloff of the displacement they carry.
+   * Default: the photo view's three rings with a quadratic falloff. A wider set with 'smooth' (eased,
+   * zero slope at the face edge) bends straight background lines less: the bend angle of a line is the
+   * slope of the displacement, and the smooth falloff has half the steepest slope of the quadratic one.
+   */
+  ringFractions?: readonly number[];
+  falloff?: 'quadratic' | 'smooth';
+}
+
+let maskCache: { tris: Uint16Array | Uint32Array; mask: Float32Array } | null = null;
+/** The face mask depends only on the (fixed) face topology: compute it once per triangle array. */
+function cachedFaceMask(tris: Uint16Array | Uint32Array, oval: readonly number[]): Float32Array {
+  if (maskCache?.tris !== tris) maskCache = { tris, mask: computeFaceMask(tris, oval) };
+  return maskCache.mask;
+}
+
 export function buildWarpMesh(
   landmarkPx: Float64Array, width: number, height: number,
-  faceTriangles: Uint16Array | Uint32Array, depth?: Float64Array,
+  faceTriangles: Uint16Array | Uint32Array, depth?: Float64Array, opts: WarpMeshOptions = {},
 ): WarpMesh {
   const oval = [...BOUNDARY_LOOPS.silhouette] as number[];
   const L = oval.length;
@@ -104,9 +124,10 @@ export function buildWarpMesh(
   meanRadius = Math.max(1, meanRadius / L);
 
   // --- ring vertices along rays centroid -> oval vertex --------------------------------------
-  const outer = RING_FRACTIONS[RING_FRACTIONS.length - 1];
+  const fractions = opts.ringFractions ?? RING_FRACTIONS;
+  const outer = fractions[fractions.length - 1];
   const ringPts: number[] = [];
-  for (let k = 0; k < RING_FRACTIONS.length; k++) {
+  for (let k = 0; k < fractions.length; k++) {
     for (let j = 0; j < L; j++) {
       const ox = landmarkPx[oval[j] * 2], oy = landmarkPx[oval[j] * 2 + 1];
       let ux = ox - cx, uy = oy - cy;
@@ -116,7 +137,7 @@ export function buildWarpMesh(
       // squash the rings below 15% of their nominal width (face touching the frame edge).
       const room = rayToRect(cx, cy, ux, uy, width, height) - d;
       const scale = Math.min(1, Math.max(0.15, (0.95 * room) / (outer * meanRadius)));
-      const off = RING_FRACTIONS[k] * meanRadius * scale;
+      const off = fractions[k] * meanRadius * scale;
       ringPts.push(ox + ux * off, oy + uy * off);
     }
   }
@@ -138,12 +159,15 @@ export function buildWarpMesh(
   const borderStart = ringStart + ringPts.length / 2;
   for (let i = 0; i < border.length / 2; i++) { srcX[borderStart + i] = border[i * 2]; srcY[borderStart + i] = border[i * 2 + 1]; }
 
-  const rings: RingInfo[] = RING_FRACTIONS.map((f, k) => ({
-    start: ringStart + k * L,
-    // Quadratic falloff to exactly 0 at the outer ring: 0.62, 0.25, 0.
-    weight: (1 - f / outer) ** 2,
-    sigma: 0.75 + 1.25 * k,
-  }));
+  const rings: RingInfo[] = fractions.map((f, k) => {
+    const t = f / outer;
+    return {
+      start: ringStart + k * L,
+      // To exactly 0 at the outer ring. Quadratic: 0.62, 0.25, 0 (photo view). Smooth: 1 - smoothstep.
+      weight: opts.falloff === 'smooth' ? 1 - t * t * (3 - 2 * t) : (1 - t) ** 2,
+      sigma: 0.75 + 1.25 * Math.min(k, 3),
+    };
+  });
   const fixedStart = rings[rings.length - 1].start;
 
   // --- band triangles ----------------------------------------------------------------------------
@@ -158,13 +182,16 @@ export function buildWarpMesh(
   }
 
   // --- background: Delaunay of fixed outer ring + border (covers the full image, never moves) -----
-  const bgIdx: number[] = [];
-  for (let i = fixedStart; i < vertexCount; i++) bgIdx.push(i);
-  const coords = new Float64Array(bgIdx.length * 2);
-  bgIdx.forEach((v, i) => { coords[i * 2] = srcX[v]; coords[i * 2 + 1] = srcY[v]; });
-  const del = new Delaunator(coords);
-  const backgroundTris = new Uint32Array(del.triangles.length);
-  for (let i = 0; i < del.triangles.length; i++) backgroundTris[i] = bgIdx[del.triangles[i]];
+  let backgroundTris = new Uint32Array(0);
+  if (!opts.skipBackground) {
+    const bgIdx: number[] = [];
+    for (let i = fixedStart; i < vertexCount; i++) bgIdx.push(i);
+    const coords = new Float64Array(bgIdx.length * 2);
+    bgIdx.forEach((v, i) => { coords[i * 2] = srcX[v]; coords[i * 2 + 1] = srcY[v]; });
+    const del = new Delaunator(coords);
+    backgroundTris = new Uint32Array(del.triangles.length);
+    for (let i = 0; i < del.triangles.length; i++) backgroundTris[i] = bgIdx[del.triangles[i]];
+  }
 
   // --- face triangles in painter order -------------------------------------------------------------
   const triCount = faceTriangles.length / 3;
@@ -197,7 +224,7 @@ export function buildWarpMesh(
   return {
     vertexCount, srcX, srcY, oval, rings, fixedStart,
     faceTris, bandTris: new Uint32Array(band), backgroundTris,
-    faceMask: computeFaceMask(faceTriangles, oval),
+    faceMask: cachedFaceMask(faceTriangles, oval),
     centroid: [cx, cy], meanRadius,
   };
 }

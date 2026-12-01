@@ -12,6 +12,7 @@
  * - Camera: custom damped orbit (one-finger drag, pinch / wheel zoom, double-tap reset, idle
  *   turntable until the first touch). Renders on demand only, to save battery.
  */
+import { ensureCanvasFonts } from '../ui/canvasFonts';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { FaceModel } from '../core/types';
@@ -963,7 +964,14 @@ export class FaceViewer {
     if (this.head) {
       this.scene.remove(this.head);
       this.head.traverse((o) => {
-        if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); }
+        if (o instanceof THREE.Mesh) {
+          o.geometry.dispose();
+          const m = o.material as THREE.Material & { map?: THREE.Texture | null; bumpMap?: THREE.Texture | null; alphaMap?: THREE.Texture | null };
+          // The per-build clones (bump / strand-density channels) own GPU textures that Material.dispose() leaves behind;
+          // the shared base textures are cached on the viewer and reused, so those stay.
+          for (const t of [m.map, m.bumpMap, m.alphaMap]) if (t && t !== this.hairTex && t !== this.densityTex) t.dispose();
+          m.dispose();
+        }
       });
       this.head = null;
     }
@@ -1405,6 +1413,7 @@ export class FaceViewer {
 
   /** PNG of the current view composited over the viewer background, with a small wordmark. */
   async snapshot(): Promise<Blob> {
+    await ensureCanvasFonts(['500 24px Mitr'], 'CHOM Face Studio simulation'); // before renderFrame(): the draw below must stay in one task
     this.renderFrame();
     const w = this.canvas.width, h = this.canvas.height;
     const c = document.createElement('canvas');

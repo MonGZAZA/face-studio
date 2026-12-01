@@ -6,6 +6,12 @@
 .live-mirror__video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 /* Selfie view: mirrored, cover the screen. */
 .live-mirror__canvas { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.live-mirror__canvas.is-rear { transform: none; }
+/* Tablets and computers: the camera is usually landscape and the window any shape, so show the WHOLE picture
+   (letterboxed on the dark backdrop) instead of cropping the face's surroundings away. */
+@media (min-width: 700px) { .live-mirror__canvas { object-fit: contain; } }
+.live-mirror__cams { display: flex; gap: 8px; align-items: center; }
+.live-mirror__cams select { max-width: 220px; min-height: 40px; border-radius: 999px; padding: 0 14px; background: rgba(20,20,26,.72); color: inherit; border: 1px solid rgba(255,255,255,.18); font: inherit; font-size: 13px; }
 .live-mirror__top {
   position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
   gap: 12px; padding: max(12px, env(safe-area-inset-top)) 16px 12px;
@@ -17,4 +23,60 @@
   padding: 16px 16px max(20px, env(safe-area-inset-bottom));
   background: linear-gradient(transparent, rgba(0,0,0,0.5));
 }
+.live-mirror__perf {
+  position: absolute; left: 12px; top: 64px; margin: 0; padding: 6px 8px; border-radius: 8px;
+  background: rgba(0,0,0,0.55); color: #cfe9d8; font: 12px/1.35 ui-monospace, Menlo, Consolas, monospace;
+  pointer-events: none; white-space: pre;
+}
 .live-mirror__hold { min-width: 220px; -webkit-touch-callout: none; }
+
+/* ---- loading / error screen: the camera preview behind a calm card, never a black screen ---- */
+.live-mirror.is-loading .live-mirror__video {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; object-fit: cover; transform: scaleX(-1); filter: blur(7px) saturate(0.9);
+}
+.live-mirror.is-loading .live-mirror__canvas { visibility: hidden; }
+.live-load {
+  position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(15, 18, 24, 0.35), rgba(15, 18, 24, 0.82));
+}
+.live-load__card { width: min(340px, 100%); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.live-load__ring {
+  width: 54px; height: 54px; border-radius: 50%; border: 3px solid rgba(244, 239, 235, 0.18); border-top-color: #ECD2A0;
+  animation: live-spin 0.9s linear infinite;
+}
+@keyframes live-spin { to { transform: rotate(360deg); } }
+.live-load__title { margin: 0; font-weight: 600; font-size: 17px; color: #F4EFEB; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+.live-load__bar { width: 100%; height: 8px; border-radius: 4px; background: rgba(244, 239, 235, 0.16); overflow: hidden; }
+.live-load__fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #E4BAB5, #ECD2A0); transition: width 0.35s ease; }
+.live-load__steps { list-style: none; margin: 2px 0 0; padding: 0; display: flex; gap: 14px; font-size: 12.5px; color: rgba(244, 239, 235, 0.55); }
+.live-load__steps li { display: inline-flex; align-items: center; gap: 6px; }
+.live-load__steps i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; }
+.live-load__steps li.is-active { color: #F4EFEB; }
+.live-load__steps li.is-active i { background: #ECD2A0; border-color: #ECD2A0; animation: live-pulse 1s ease-in-out infinite; }
+.live-load__steps li.is-done { color: #8FDCB3; }
+.live-load__steps li.is-done i { background: #8FDCB3; border-color: #8FDCB3; }
+@keyframes live-pulse { 50% { opacity: 0.35; } }
+.live-load__hint { margin: 0; min-height: 1.3em; font-size: 13px; line-height: 1.4; color: rgba(244, 239, 235, 0.7); }
+.live-load__actions { display: flex; gap: 10px; margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .live-load__ring, .live-load__steps li.is-active i { animation: none; } }
+
+/* ---- tracking health: a pill with the reason, and a glow around the screen edge ---- */
+.live-mirror__status {
+  position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); top: calc(max(12px, env(safe-area-inset-top)) + 54px);
+  display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); padding: 7px 14px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; color: #F4EFEB; background: rgba(15, 18, 24, 0.62);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); pointer-events: none; text-align: center; line-height: 1.25;
+  transition: background 0.25s ease;
+}
+.live-mirror__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #8FDCB3; box-shadow: 0 0 0 3px rgba(143, 220, 179, 0.25); }
+.live-mirror__status.is-good { opacity: 0.8; font-weight: 500; }
+.live-mirror__status.is-weak { background: rgba(120, 78, 12, 0.78); }
+.live-mirror__status.is-weak .live-mirror__dot { background: #F4B26A; box-shadow: 0 0 0 3px rgba(244, 178, 106, 0.3); }
+.live-mirror__status.is-lost { background: rgba(122, 28, 24, 0.82); }
+.live-mirror__status.is-lost .live-mirror__dot { background: #FF7A70; box-shadow: 0 0 0 3px rgba(255, 122, 112, 0.3); animation: live-pulse 0.8s ease-in-out infinite; }
+.live-mirror__edge {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: inset 0 0 0 0 transparent;
+}
+.live-mirror__edge.is-weak { opacity: 1; box-shadow: inset 0 0 36px 4px rgba(244, 178, 106, 0.55); }
+.live-mirror__edge.is-lost { opacity: 1; box-shadow: inset 0 0 46px 8px rgba(255, 90, 80, 0.7); }

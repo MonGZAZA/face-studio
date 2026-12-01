@@ -5,6 +5,7 @@
  * change, typical range and status, the naturalness score, matching procedures and a disclaimer.
  * Browser-only (canvas).
  */
+import { ensureCanvasFonts } from '../ui/canvasFonts';
 import { metricStatus, type Metric } from '../analysis/metrics';
 import type { ProcedureMatch } from '../chom/procedures';
 import type { ViewName } from './featureViews';
@@ -27,11 +28,14 @@ const VIEW_LABEL: Record<ViewName, [string, string]> = {
   profile: ['Profile left', 'ด้านข้างซ้าย'], profileRight: ['Profile right', 'ด้านข้างขวา'], base: ['Base (below)', 'มุมล่าง'],
 };
 
+/** Every font face the report canvas draws with (see head() and body() inside buildClinicalReport). */
+export const REPORT_FONTS = ['600 38px Mitr', '400 20px "Noto Sans Thai"', '600 16px "Noto Sans Thai"'];
+
 export async function buildClinicalReport(r: ClinicalReportInput): Promise<Blob> {
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d')!;
-  try { await document.fonts?.ready; } catch { /* optional */ }
+  await ensureCanvasFonts(REPORT_FONTS); // a canvas does not wait for fonts (note 66)
   const head = (s: number) => `600 ${s}px Mitr, 'Noto Sans Thai', system-ui, sans-serif`;
   const body = (s: number, w = 400) => `${w} ${s}px 'Noto Sans Thai', system-ui, sans-serif`;
   const T = (en: string, th: string) => (r.th ? th : en);

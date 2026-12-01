@@ -22,7 +22,7 @@ const frame = () => createImage(4, 4);
  * A cooperative simulated user: follows `turn` at a calm 25 deg/s, otherwise holds still.
  * This exercises the full guidance loop (instructions must actually lead to completion).
  */
-function simulateUser(ctrl: CaptureController, opts: { maxMs?: number; speed?: number; maxYaw?: number; startPose?: HeadPose } = {}) {
+function simulateUser(ctrl: CaptureController, opts: { maxMs?: number; speed?: number; maxYaw?: number; startPose?: HeadPose; cam?: SyntheticCamera; pitchShiftCm?: number } = {}) {
   const speed = opts.speed ?? 25, maxYaw = opts.maxYaw ?? 60;
   const pose: HeadPose = { ...(opts.startPose ?? { yawDeg: 0, pitchDeg: 0, rollDeg: 0 }) };
   let grabs = 0;
@@ -30,7 +30,9 @@ function simulateUser(ctrl: CaptureController, opts: { maxMs?: number; speed?: n
   const captured: string[] = [];
   let st: ScanStatus | null = null;
   for (let t = 0; t < (opts.maxMs ?? 120_000); t += TICK) {
-    st = ctrl.update(obs(t, pose), () => { grabs++; return frame(); });
+    // A head pitching on a webcam moves up / down in the frame (it pivots about the neck, below the lens).
+    const cam = opts.cam ? { ...opts.cam, offsetCm: [0, -(opts.pitchShiftCm ?? 0) * (pose.pitchDeg / 20)] as [number, number] } : DEFAULT_CAMERA;
+    st = ctrl.update(obs(t, pose, {}, cam), () => { grabs++; return frame(); });
     if (instructions[instructions.length - 1] !== st.instruction.key) instructions.push(st.instruction.key);
     if (st.capturedBin) captured.push(st.capturedBin);
     if (st.done) break;
@@ -113,6 +115,27 @@ describe('CaptureController guided flow', () => {
     expect(r.views.length).toBe(1);
     expect(ctrl.done).toBe(true);
   });
+});
+
+describe('tablets, laptops and webcams', () => {
+  const f = (h: number, vfov: number) => (h / 2) / Math.tan((vfov * Math.PI) / 360);
+  const cams: [string, SyntheticCamera, { cx: number; cy: number; w: number; h: number }][] = [
+    // Guides are the oval as the screen shows it, mapped into the (cover-cropped) camera frame.
+    ['laptop 720p, 1366x768 window', { width: 1280, height: 720, focalPx: f(720, 42), distanceCm: 55 }, { cx: 0.5, cy: 0.44, w: 0.21, h: 0.5 }],
+    ['480p webcam', { width: 640, height: 480, focalPx: f(480, 45), distanceCm: 55 }, { cx: 0.5, cy: 0.44, w: 0.3, h: 0.78 }],
+    ['1080p webcam, far', { width: 1920, height: 1080, focalPx: f(1080, 40), distanceCm: 65 }, { cx: 0.5, cy: 0.44, w: 0.2, h: 0.5 }],
+    ['tablet landscape', { width: 1440, height: 1080, focalPx: f(1080, 55), distanceCm: 42 }, { cx: 0.5, cy: 0.44, w: 0.3, h: 0.5 }],
+    ['tablet portrait', { width: 1080, height: 1440, focalPx: f(1440, 55), distanceCm: 42 }, { cx: 0.5, cy: 0.44, w: 0.5, h: 0.43 }],
+  ];
+  for (const [name, cam, guide] of cams) {
+    it(`${name}: the guided scan completes even when the head moves in the frame while tilting`, () => {
+      const ctrl = new CaptureController();
+      ctrl.setGuide(guide);
+      const { st, instructions } = simulateUser(ctrl, { cam, pitchShiftCm: 8 });
+      expect(st.doneReason, instructions.join(',')).toBe('complete');
+      expect(st.bins.every((b) => b.filled)).toBe(true);
+    });
+  }
 });
 
 describe('CaptureController problems and frame rejection', () => {
@@ -264,4 +287,67 @@ describe('scan detail level', () => {
     expect(scanDetail(st(['y0', 'y1', 'y2', 'y3', 'y4', 'y-1', 'y-2', 'y-3', 'y-4', 'up'], true)).level).toBe('great');
     expect(scanDetail(st(['y0', 'y1', 'y2', 'y-1', 'y-2'], true)).en).toMatch(/keep turning/i);
   });
+});
+
+describe('the guided scan never flips its prompts back and forth', () => {
+  const f = (h: number, vfov: number) => (h / 2) / Math.tan((vfov * Math.PI) / 360);
+  const cams: [string, SyntheticCamera | undefined, { cx: number; cy: number; w: number; h: number } | null][] = [
+    ['phone front camera', undefined, null],
+    ['laptop 720p', { width: 1280, height: 720, focalPx: f(720, 42), distanceCm: 55 }, { cx: 0.5, cy: 0.44, w: 0.21, h: 0.5 }],
+    ['480p webcam', { width: 640, height: 480, focalPx: f(480, 45), distanceCm: 55 }, { cx: 0.5, cy: 0.44, w: 0.3, h: 0.78 }],
+    ['tablet portrait', { width: 1080, height: 1440, focalPx: f(1440, 55), distanceCm: 42 }, { cx: 0.5, cy: 0.44, w: 0.5, h: 0.43 }],
+  ];
+  // Measured: every camera completes at 12 / 25 / 45 deg/s of head turn in 7-20 s with 9-10 prompt changes (hold, turn left, further left,
+  // turn right, further right, face the camera, chin up, chin down, done) and nothing repeated but one final "hold still".
+  for (const speed of [12, 25, 45]) {
+    for (const [name, cam, guide] of cams) {
+      it(`${name} at ${speed} deg/s: completes, in order, with no oscillation`, () => {
+        const ctrl = new CaptureController();
+        if (guide) ctrl.setGuide(guide);
+        const { st, instructions } = simulateUser(ctrl, { speed, cam, pitchShiftCm: cam ? 8 : 0 });
+        expect(st.doneReason, instructions.join(',')).toBe('complete');
+        expect(st.elapsedMs).toBeLessThan(25_000);
+        expect(instructions.length, instructions.join(',')).toBeLessThanOrEqual(12);
+        const counts = new Map<string, number>();
+        for (const k of instructions) counts.set(k, (counts.get(k) ?? 0) + 1);
+        for (const [k, n] of counts) expect(n, `${k} repeated in ${instructions.join(',')}`).toBeLessThanOrEqual(2);
+      });
+    }
+  }
+});
+
+describe('the guided scan does not depend on the detection rate', () => {
+  /** Like simulateUser, but with detections every `tickMs` (slow phones track at 3-8 fps, a desktop at 30-60). */
+  function replay(fps: number, speed: number) {
+    const tick = 1000 / fps, ctrl = new CaptureController();
+    const pose: HeadPose = { yawDeg: 0, pitchDeg: 0, rollDeg: 0 };
+    const instructions: MessageKey[] = []; let st!: ScanStatus;
+    for (let t = 0; t < 120_000; t += tick) {
+      st = ctrl.update(obs(t, pose), frame);
+      if (instructions[instructions.length - 1] !== st.instruction.key) instructions.push(st.instruction.key);
+      if (st.done) break;
+      const step = (speed * tick) / 1000;
+      switch (st.turn) {
+        case 'left': pose.yawDeg = Math.min(60, pose.yawDeg + step); break;
+        case 'right': pose.yawDeg = Math.max(-60, pose.yawDeg - step); break;
+        case 'up': pose.pitchDeg += step; break;
+        case 'down': pose.pitchDeg -= step; break;
+      }
+    }
+    return { st, instructions };
+  }
+
+  // Measured with a time-based controller: 25 deg/s completes in 11.6 / 11.6 / 11.3 / 10.8 / 10.7 s at 5 / 8 / 15 / 30 / 60 fps (same nine prompts).
+  for (const speed of [12, 25, 45]) {
+    it(`${speed} deg/s: the same scan, in about the same time, from 5 to 60 fps`, () => {
+      const base = replay(30, speed);
+      expect(base.st.doneReason).toBe('complete');
+      for (const fps of [5, 8, 15, 60]) {
+        const r = replay(fps, speed);
+        expect(r.st.doneReason, `${fps} fps: ${r.instructions.join(',')}`).toBe('complete');
+        expect(Math.abs(r.st.elapsedMs - base.st.elapsedMs) / base.st.elapsedMs, `${fps} fps`).toBeLessThan(0.25);
+        expect(r.instructions.length, `${fps} fps: ${r.instructions.join(',')}`).toBeLessThanOrEqual(12);
+      }
+    });
+  }
 });

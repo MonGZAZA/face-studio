@@ -23,7 +23,8 @@ export interface SavedLook {
 
 export interface LooksStore {
   list(): Promise<SavedLook[]>;
-  save(look: SavedLook): Promise<void>;
+  /** Resolves with how many older looks had to be dropped to make room (0 normally). */
+  save(look: SavedLook): Promise<number | void>;
   remove(id: string): Promise<void>;
 }
 
@@ -33,24 +34,31 @@ export const MAX_LOOKS = 12;
 /** Minimal storage interface so the store is testable without a browser. */
 export interface KeyValue { getItem(k: string): string | null; setItem(k: string, v: string): void }
 
+/** `localStorage`, or null when the browser blocks it (reading the property itself can throw, `typeof` does not guard that). */
+function defaultStorage(): KeyValue | null {
+  try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch { return null; }
+}
+
 export class LocalLooksStore implements LooksStore {
-  constructor(private readonly kv: KeyValue | null = typeof localStorage !== 'undefined' ? localStorage : null) {}
+  constructor(private readonly kv: KeyValue | null = defaultStorage()) {}
 
   private read(): SavedLook[] {
     try {
       const raw = this.kv?.getItem(KEY);
       const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
+      // Drop anything malformed (a hand-edited or older entry) so one bad record cannot break saving every later look.
+      return Array.isArray(arr) ? arr.filter((x): x is SavedLook => !!x && typeof x.id === 'string' && typeof x.thumbnail === 'string') : [];
     } catch {
       return [];
     }
   }
 
-  private write(looks: SavedLook[]): void {
+  /** Returns how many of `looks` were NOT stored (over the cap, or dropped because storage was full). */
+  private write(looks: SavedLook[]): number {
     // Newest first; drop the oldest when storage is full rather than failing the save.
     let list = looks.slice(0, MAX_LOOKS);
     for (;;) {
-      try { this.kv?.setItem(KEY, JSON.stringify(list)); return; } catch (err) {
+      try { this.kv?.setItem(KEY, JSON.stringify(list)); return looks.length - list.length; } catch (err) {
         if (list.length <= 1) throw err;
         list = list.slice(0, -1);
       }
@@ -59,8 +67,8 @@ export class LocalLooksStore implements LooksStore {
 
   async list(): Promise<SavedLook[]> { return this.read(); }
 
-  async save(look: SavedLook): Promise<void> {
-    this.write([look, ...this.read().filter((l) => l.id !== look.id)]);
+  async save(look: SavedLook): Promise<number> {
+    return this.write([look, ...this.read().filter((l) => l.id !== look.id)]);
   }
 
   async remove(id: string): Promise<void> {

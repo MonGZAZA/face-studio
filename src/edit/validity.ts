@@ -40,7 +40,7 @@ export function initValidity(basePos: ArrayLike<number>, tris: ArrayLike<number>
   const minArea = 1e-7 * scale * scale;
   for (let t = 0; t < T; t++) {
     triCross(basePos, tris[3 * t], tris[3 * t + 1], tris[3 * t + 2], cr);
-    const l = Math.hypot(cr[0], cr[1], cr[2]);
+    const l = Math.sqrt(cr[0] * cr[0] + cr[1] * cr[1] + cr[2] * cr[2]);
     area0[t] = l / 2;
     if (area0[t] <= minArea) continue;
     judged[t] = 1;
@@ -64,7 +64,7 @@ export function countInvalid(pos: ArrayLike<number>, ref: ValidityRef, badVerts?
     if (!judged[t]) continue;
     const a = tris[3 * t], b = tris[3 * t + 1], c = tris[3 * t + 2];
     triCross(pos, a, b, c, cr);
-    const l = Math.hypot(cr[0], cr[1], cr[2]);
+    const l = Math.sqrt(cr[0] * cr[0] + cr[1] * cr[1] + cr[2] * cr[2]);
     const ratio = l / 2 / area0[t];
     let ok = ratio >= AREA_MIN && ratio <= AREA_MAX;
     if (ok) {
@@ -91,7 +91,7 @@ export function areaRatios(pos: ArrayLike<number>, ref: ValidityRef): Float64Arr
   const cr: Vec3 = [0, 0, 0];
   for (let t = 0; t < T; t++) {
     triCross(pos, ref.tris[3 * t], ref.tris[3 * t + 1], ref.tris[3 * t + 2], cr);
-    out[t] = ref.judged[t] ? Math.hypot(cr[0], cr[1], cr[2]) / 2 / ref.area0[t] : 1;
+    out[t] = ref.judged[t] ? Math.sqrt(cr[0] * cr[0] + cr[1] * cr[1] + cr[2] * cr[2]) / 2 / ref.area0[t] : 1;
   }
   return out;
 }
@@ -140,7 +140,8 @@ export function initStrain(basePos: ArrayLike<number>, v: ValidityRef): StrainRe
 }
 
 function edgeLen(p: ArrayLike<number>, i: number, j: number): number {
-  return Math.hypot(p[3 * i] - p[3 * j], p[3 * i + 1] - p[3 * j + 1], p[3 * i + 2] - p[3 * j + 2]);
+  const dx = p[3 * i] - p[3 * j], dy = p[3 * i + 1] - p[3 * j + 1], dz = p[3 * i + 2] - p[3 * j + 2];
+  return Math.sqrt(dx * dx + dy * dy + dz * dz); // Math.hypot is several times slower in V8 and this is the per-drag hot loop
 }
 
 /**
@@ -157,7 +158,7 @@ export function strain(pos: ArrayLike<number>, ref: StrainRef, out?: Float64Arra
     if (!judged[t]) { if (out) out[t] = 0; continue; }
     const a = tris[3 * t], b = tris[3 * t + 1], c = tris[3 * t + 2];
     triCross(pos, a, b, c, cr);
-    const l = Math.hypot(cr[0], cr[1], cr[2]);
+    const l = Math.sqrt(cr[0] * cr[0] + cr[1] * cr[1] + cr[2] * cr[2]);
     const r = l / 2 / area0[t];
     let s = r < 1 ? (1 - r) / (1 - NAT_AREA_MIN) : (r - 1) / (NAT_AREA_MAX - 1);
     const d = l > 0 ? (cr[0] * n0[3 * t] + cr[1] * n0[3 * t + 1] + cr[2] * n0[3 * t + 2]) / l : -1;

@@ -13,7 +13,7 @@ export function SavedLooksSection({ looks, canSave, saving, onSave, onApply, onR
   onRemove(l: SavedLook): void;
 }) {
   return (
-    <section className="chom-section" aria-label="My looks">
+    <section className="chom-section" aria-label={tr('My looks')}>
       <div className="chom-section-head">
         <h3>{tr('My looks')}</h3>
         <button className="chip-btn chip-btn-solid" onClick={onSave} disabled={!canSave || saving}>
@@ -52,7 +52,7 @@ export function ProceduresSection({ matches, notAchievable, onOpen }: {
   onOpen(m: ProcedureMatch): void;
 }) {
   return (
-    <section className="chom-section" aria-label="Procedures for this look">
+    <section className="chom-section" aria-label={tr('Procedures for this look')}>
       <div className="chom-section-head"><h3>{tr('Procedures for this look')}</h3></div>
       {matches.length === 0 ? (
         <p className="chom-empty">{tr('Edit a feature to see which procedures could achieve it.')}</p>

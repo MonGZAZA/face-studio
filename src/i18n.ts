@@ -43,7 +43,7 @@ export function useLang(): Lang {
 /** Translate an English UI string (falls back to English). `{n}` placeholders are filled from `vars`. */
 export function tr(en: string, vars?: Record<string, string | number>): string {
   let s = current === 'th' ? TH[en] ?? trPattern(en) ?? en : en;
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, String(v));
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
   return s;
 }
 
@@ -83,7 +83,38 @@ const TH: Record<string, string> = {
   'Higher, straight bridge from between the eyes to a defined tip.': 'สันจมูกสูงตรงตั้งแต่ระหว่างตาถึงปลายจมูกที่ชัด',
   'Shorter nose with a cute, lifted rounded tip.': 'จมูกสั้นลง ปลายมนเชิดน่ารัก',
   'Hump smoothed out for a straight side profile.': 'เกลาโหนกสันจมูกให้ด้านข้างตรง',
-  'Narrower nostril base and less flare, slimmer tip.': 'ฐานปีกจมูกแคบลง บานน้อยลง ปลายเพรียวขึ้น', 'Side by side': 'เทียบข้างกัน', Measure: 'วัดสัดส่วน', Display: 'การแสดงผล', Clay: 'ผิวเรียบ', 'Change map': 'แผนที่การเปลี่ยนแปลง', Front: 'ด้านหน้า', '¾ R': '¾ ขวา', '¾ L': '¾ ซ้าย', 'Profile R': 'ด้านข้างขวา', 'Profile L': 'ด้านข้างซ้าย', Below: 'มุมล่าง', 'Before to after': 'ก่อนถึงหลัง', 'Change map: blue = reduced, red = added': 'แผนที่: สีน้ำเงิน = ลดลง สีแดง = เพิ่มขึ้น', 'Face only': 'เฉพาะใบหน้า', 'Full head': 'ทั้งศีรษะ', 'My hair': 'ผมของฉัน', 'Reading your hair…': 'กำลังอ่านทรงผมของคุณ…', Short: 'สั้น', Bob: 'บ็อบ', Long: 'ยาว', 'Tied back': 'มัดผม', 'No hair': 'ไม่มีผม', 'Starting camera…': 'กำลังเปิดกล้อง…', 'Loading face tracking…': 'กำลังโหลดระบบจับใบหน้า…', 'Look at the camera': 'มองที่กล้อง', 'Camera unavailable': 'ใช้กล้องไม่ได้', 'Your plan, live': 'แผนของคุณ แบบสด', 'Live mirror': 'กระจกสด', 'See it live': 'ลองดูแบบสด', Close: 'ปิด', 'Hold to see before': 'กดค้างเพื่อดูก่อนทำ',
+  'Narrower nostril base and less flare, slimmer tip.': 'ฐานปีกจมูกแคบลง บานน้อยลง ปลายเพรียวขึ้น', 'Side by side': 'เทียบข้างกัน', Measure: 'วัดสัดส่วน', Display: 'การแสดงผล', Clay: 'ผิวเรียบ', 'Change map': 'แผนที่การเปลี่ยนแปลง', Front: 'ด้านหน้า', '¾ R': '¾ ขวา', '¾ L': '¾ ซ้าย', 'Profile R': 'ด้านข้างขวา', 'Profile L': 'ด้านข้างซ้าย', Below: 'มุมล่าง', 'Before to after': 'ก่อนถึงหลัง', 'Change map: blue = reduced, red = added': 'แผนที่: สีน้ำเงิน = ลดลง สีแดง = เพิ่มขึ้น', 'Face only': 'เฉพาะใบหน้า', 'Full head': 'ทั้งศีรษะ', 'My hair': 'ผมของฉัน', 'Reading your hair…': 'กำลังอ่านทรงผมของคุณ…', Short: 'สั้น', Bob: 'บ็อบ', Long: 'ยาว', 'Tied back': 'มัดผม', 'No hair': 'ไม่มีผม', 'Starting camera…': 'กำลังเปิดกล้อง…', 'Loading face tracking…': 'กำลังโหลดระบบจับใบหน้า…', 'Look at the camera': 'มองที่กล้อง', 'Camera unavailable': 'ใช้กล้องไม่ได้', 'Your plan, live': 'แผนของคุณ แบบสด', 'Live mirror': 'กระจกสด', 'Face studio': 'สตูดิโอใบหน้า', 'See it live': 'ลองดูแบบสด', View: 'มุมมอง', 'Getting ready…': 'กำลังเตรียมความพร้อม…', Camera: 'กล้อง', 'Face tracking': 'ระบบจับใบหน้า', 'Skin filter': 'ฟิลเตอร์ผิว',
+  'Downloading face tracking…': 'กำลังดาวน์โหลดระบบจับใบหน้า…', 'Preparing face tracking…': 'กำลังเตรียมระบบจับใบหน้า…',
+  'Downloading skin filter…': 'กำลังดาวน์โหลดฟิลเตอร์ผิว…', 'Preparing skin filter…': 'กำลังเตรียมฟิลเตอร์ผิว…', 'Almost there…': 'ใกล้เสร็จแล้ว…',
+  'First time only: this can take up to a minute on a phone.': 'ครั้งแรกเท่านั้น: บนมือถืออาจใช้เวลาถึงหนึ่งนาที',
+  'Waiting for the camera. Allow access if your browser asks, or close other apps that use it.': 'กำลังรอกล้อง กดอนุญาตหากเบราว์เซอร์ถาม หรือปิดแอปอื่นที่ใช้กล้องอยู่',
+  'Close scan': 'ปิดการสแกน',
+  'Scan progress': 'ความคืบหน้าการสแกน',
+  'How it works': 'วิธีการทำงาน',
+  'Dismiss': 'ปิดข้อความ',
+  'Features': 'คุณสมบัติ',
+  'Preview': 'ตัวอย่าง',
+  'Original photo': 'รูปต้นฉบับ',
+  'Edited photo': 'รูปที่แก้ไขแล้ว',
+  'Before and after divider': 'ตัวแบ่งก่อนและหลัง',
+  'Back to start': 'กลับไปหน้าแรก',
+  'Save or share image': 'บันทึกหรือแชร์รูป',
+  'Undo last heal': 'ย้อนการลบจุดบกพร่องล่าสุด',
+  'Redo': 'ทำซ้ำ',
+  'Split before and after': 'แบ่งดูก่อนและหลัง',
+  'Edit tools': 'เครื่องมือแก้ไข',
+  'Keyboard and mouse shortcuts': 'คีย์ลัดคีย์บอร์ดและเมาส์',
+  Undo: 'ย้อนกลับ', selected: 'เลือกแล้ว', ', edited': ', แก้ไขแล้ว', 'Loading face tracking': 'กำลังโหลดระบบจับใบหน้า',
+  'Still working. Hang on…': 'ยังทำงานอยู่ รอสักครู่…', 'Try again': 'ลองอีกครั้ง',
+  'Camera access is off. Allow the camera for this site in your browser settings, then try again.': 'การเข้าถึงกล้องปิดอยู่ อนุญาตกล้องสำหรับเว็บไซต์นี้ในการตั้งค่าเบราว์เซอร์ แล้วลองอีกครั้ง',
+  "Can't open the camera. Close other apps that use it, then try again.": 'เปิดกล้องไม่ได้ ปิดแอปอื่นที่ใช้กล้องอยู่ แล้วลองอีกครั้ง',
+  "We couldn't find a face in that photo. Try a well-lit, front-facing photo with your whole face visible.": 'เราไม่พบใบหน้าในรูปนั้น ลองใช้รูปที่แสงดี ถ่ายตรงหน้า และเห็นใบหน้าทั้งหมด',
+  'Something went wrong while building your 3D face. Please try again in soft, even light.': 'เกิดข้อผิดพลาดระหว่างสร้างใบหน้า 3 มิติของคุณ กรุณาลองอีกครั้งในแสงนุ่มและสม่ำเสมอ',
+  "Couldn't load that part of the app. Check your connection and try again.": 'โหลดส่วนนี้ของแอปไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง',
+  "We couldn't read that file. Use a JPG or PNG photo.": 'อ่านไฟล์นั้นไม่ได้ กรุณาใช้รูปถ่ายแบบ JPG หรือ PNG',
+  "Face tracking couldn't start. Check your connection and try again.": 'เริ่มระบบจับใบหน้าไม่ได้ ตรวจสอบการเชื่อมต่อ แล้วลองอีกครั้ง',
+  'This page needs a secure (https) connection to use the camera.': 'หน้านี้ต้องใช้การเชื่อมต่อที่ปลอดภัย (https) เพื่อใช้กล้อง',
+  'Tracking good': 'การจับใบหน้าดี', 'Tracking recovering…': 'กำลังจับใบหน้าใหม่…', Weak: 'อ่อน', Lost: 'หลุด', Close: 'ปิด', 'Hold to see before': 'กดค้างเพื่อดูก่อนทำ',
   // ---- Welcome ----
   'See your refined look in 3D before you decide.': 'เห็นลุคใหม่ของคุณแบบ 3D ก่อนตัดสินใจ',
   'A 20-second scan builds a 3D model of your face. Then fine-tune nose, eyes, lips and jaw with natural-looking limits.':
@@ -191,7 +222,7 @@ const TH: Record<string, string> = {
   // ---- Toasts ----
   'Back to your natural face · Undo anytime': 'กลับเป็นหน้าธรรมชาติแล้ว · กดย้อนกลับได้ตลอด',
   'Couldn’t save the image': 'บันทึกรูปไม่สำเร็จ', 'Couldn’t save this look': 'บันทึกลุคไม่สำเร็จ', 'Image saved': 'บันทึกรูปแล้ว',
-  'Limits off · results may look unrealistic': 'ปิดขีดจำกัดแล้ว · ผลลัพธ์อาจดูไม่สมจริง', 'Look saved on this phone': 'บันทึกลุคไว้ในเครื่องนี้แล้ว',
+  'Limits off · results may look unrealistic': 'ปิดขีดจำกัดแล้ว · ผลลัพธ์อาจดูไม่สมจริง', 'Look saved on this phone': 'บันทึกลุคไว้ในเครื่องนี้แล้ว', 'Look saved. The oldest look was removed to make room.': 'บันทึกลุคแล้ว ลุคเก่าที่สุดถูกลบเพื่อเว้นที่ว่าง',
   'Natural limits on': 'เปิดขีดจำกัดธรรมชาติแล้ว', 'Skin refined, naturally': 'ปรับผิวอย่างเป็นธรรมชาติแล้ว',
   // ---- Dialogs ----
   'Turn off natural limits?': 'ปิดขีดจำกัดธรรมชาติ?', 'Turn off': 'ปิด', 'Keep limits': 'คงขีดจำกัดไว้',

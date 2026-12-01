@@ -6,6 +6,7 @@
  * initialise or throws during inference (some mobile GPUs / WebViews do).
  */
 import { FaceLandmarker, FilesetResolver, type FaceLandmarkerResult } from '@mediapipe/tasks-vision';
+import { createDetectorGate } from './detectorGate';
 
 export const MODEL_URL = '/models/face_landmarker.task';
 export const WASM_URL = '/wasm';
@@ -25,6 +26,16 @@ interface DetectorState {
   mode: Mode;
 }
 
+/**
+ * Serialises every use of the shared tracker and lets a live session hold it in VIDEO mode (see
+ * detectorGate.ts: a background still-image job used to flip it out of VIDEO mid-scan and strand the scan on
+ * "Preparing face tracking...").
+ */
+const gate = createDetectorGate();
+
+/** Hold the tracker in video mode while a scan / the live mirror runs; call the returned function to release. */
+export function leaseVideo(): () => void { return gate.lease(); }
+
 /** In-flight or finished creation. Reset on failure so "Try again" re-downloads. */
 let loading: Promise<DetectorState> | null = null;
 /** The ready instance (null while loading / switching / rebuilding). Read synchronously by the live loop. */
@@ -34,8 +45,14 @@ let lastVideoTs = 0;
 /** Rejects after `ms` so a stalled GPU init can't leave the scan stuck forever. */
 function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
   return new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error(`${what} timed out after ${ms / 1000}s`)), ms);
-    p.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
+    let timedOut = false;
+    const t = setTimeout(() => { timedOut = true; reject(new Error(`${what} timed out after ${ms / 1000}s`)); }, ms);
+    p.then((v) => {
+      clearTimeout(t);
+      // Arrived after the timeout: nobody will use it, so free its GPU / WASM memory.
+      if (timedOut) (v as { close?: () => void } | null)?.close?.();
+      else resolve(v);
+    }, (e) => { clearTimeout(t); if (!timedOut) reject(e); });
   });
 }
 
@@ -68,7 +85,7 @@ export function detectorReady(): boolean { return ready != null; }
  */
 let assets: Promise<{ wasmBinaryUrl: string; model: Uint8Array }> | null = null;
 
-async function fetchWithProgress(url: string, onBytes: (n: number, total: number) => void): Promise<Uint8Array> {
+export async function fetchWithProgress(url: string, onBytes: (n: number, total: number) => void): Promise<Uint8Array> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   const total = Number(res.headers.get('content-length')) || 0;
@@ -159,9 +176,12 @@ async function ensureMode(mode: Mode): Promise<DetectorState> {
   const st = await load(mode);
   if (st.mode !== mode) {
     ready = null; // the live loop must not call detectForVideo mid-switch
-    await st.landmarker.setOptions({ runningMode: mode });
-    st.mode = mode;
-    ready = st;
+    try {
+      await st.landmarker.setOptions({ runningMode: mode });
+      st.mode = mode;
+    } finally {
+      ready = st; // even if switching failed the instance is intact: never leave the tracker "not ready" for good
+    }
   }
   return st;
 }
@@ -173,19 +193,26 @@ export async function preloadDetector(): Promise<void> {
 
 /** Make the detector ready for detectVideoFrame(). Rejects if the model cannot be loaded. */
 export async function acquireVideo(): Promise<void> {
-  await ensureMode('VIDEO');
+  await gate.run(() => ensureMode('VIDEO'));
 }
 
 /**
  * Detect on a live video frame (synchronous). Returns null while the detector is not ready for video.
  * Timestamps are forced strictly increasing, as MediaPipe requires.
  */
-export function detectVideoFrame(video: HTMLVideoElement, nowMs: number): FaceLandmarkerResult | null {
+/** DEV only: the shared landmarker, for measurement scripts run in the browser (null in production builds). */
+export function devLandmarker(): FaceLandmarker | null { return import.meta.env.DEV ? ready?.landmarker ?? null : null; }
+
+/** DEV only: make the next video detection throw once, like a phone GPU that fails mid-scan. */
+let devFailNextVideoFrame = false;
+
+export function detectVideoFrame(video: HTMLVideoElement | HTMLCanvasElement, nowMs: number): FaceLandmarkerResult | null {
   const st = ready;
   if (!st || st.mode !== 'VIDEO') return null;
   const ts = Math.max(Math.round(nowMs), lastVideoTs + 1);
   lastVideoTs = ts;
   try {
+    if (import.meta.env.DEV && devFailNextVideoFrame) { devFailNextVideoFrame = false; throw new Error('dev: simulated GPU inference failure'); }
     return st.landmarker.detectForVideo(video, ts);
   } catch (err) {
     if (st.delegate === 'GPU') {
@@ -196,16 +223,23 @@ export function detectVideoFrame(video: HTMLVideoElement, nowMs: number): FaceLa
   }
 }
 
-/** Detect on a still image (photo upload). */
-export async function detectImage(image: ImageData | HTMLCanvasElement | ImageBitmap | HTMLImageElement): Promise<FaceLandmarkerResult> {
-  const st = await ensureMode('IMAGE');
-  try {
-    return st.landmarker.detect(image);
-  } catch (err) {
-    if (st.delegate !== 'GPU') throw err;
-    await rebuildOnCpu(st);
-    return (await ensureMode('IMAGE')).landmarker.detect(image);
-  }
+/**
+ * Detect on a still image (photo upload). Runs exclusively. `background: true` (work the user did not ask for
+ * right now) waits until no scan / live mirror holds the tracker, so it can never take it away from them.
+ */
+export async function detectImage(
+  image: ImageData | HTMLCanvasElement | ImageBitmap | HTMLImageElement, opts: { background?: boolean } = {},
+): Promise<FaceLandmarkerResult> {
+  return gate.run(async () => {
+    const st = await ensureMode('IMAGE');
+    try {
+      return st.landmarker.detect(image);
+    } catch (err) {
+      if (st.delegate !== 'GPU') throw err;
+      await rebuildOnCpu(st);
+      return (await ensureMode('IMAGE')).landmarker.detect(image);
+    }
+  }, { background: opts.background });
 }
 
 /** Primary face of a result as flat arrays (478*3 landmarks, 16-float transform) plus the face count. */
@@ -228,4 +262,14 @@ export function unpackResult(res: FaceLandmarkerResult | null): {
   const m = res?.facialTransformationMatrixes?.[best];
   const transform = m?.data && m.data.length >= 16 ? Float32Array.from(m.data.slice(0, 16)) : null;
   return { faceCount: faces.length, landmarks, transform };
+}
+
+// DEV only: lets the browser console drive the app's own tracker instance (a second import of this module
+// would create a second, separate tracker). Used to reproduce and verify tracker-sharing bugs.
+if (import.meta.env.DEV && typeof window !== 'undefined') {
+  (window as unknown as { __detector?: unknown }).__detector = {
+    detectImage, detectVideoFrame, acquireVideo, leaseVideo, detectorReady,
+    failNextVideoFrame: () => { devFailNextVideoFrame = true; },
+    state: () => ({ mode: ready?.mode ?? null, delegate: ready?.delegate ?? null, leases: gate.leases }),
+  };
 }

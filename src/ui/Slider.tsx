@@ -10,6 +10,7 @@
  * haptic tick at 0. Fully keyboard accessible (role=slider).
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { relativeDragValue } from './sliderMath';
 
 export type SliderPhase = 'start' | 'move' | 'end';
 
@@ -53,7 +54,7 @@ export function Slider(props: SliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{
     pointerId: number; x0: number; y0: number; v0: number; started: boolean; abandoned: boolean;
-    onThumb: boolean; last: number; mouse: boolean; t0: number;
+    onThumb: boolean; last: number; mouse: boolean; t0: number; shownPrev: number; stallSince: number; limited: boolean; absolute: boolean;
   } | null>(null);
   /** Touch track tap waiting for the browser's click (which is suppressed after a fling stop). */
   const pendingTap = useRef<{ v: number; at: number } | null>(null);
@@ -71,7 +72,17 @@ export function Slider(props: SliderProps) {
     return () => window.clearTimeout(t);
   }, [flash]);
 
-  useEffect(() => () => { if (kbTimer.current) window.clearTimeout(kbTimer.current); }, []);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const valueRef = useRef(value);
+  valueRef.current = value;
+  // Unmounting during a keyboard edit's grace period: still send the closing 'end' so the edit is committed to history.
+  useEffect(() => () => {
+    if (kbTimer.current) {
+      window.clearTimeout(kbTimer.current);
+      if (kbValue.current !== null) onChangeRef.current(kbValue.current, 'end');
+    }
+  }, []);
 
   const clampV = (v: number) => Math.min(1, Math.max(min, v));
   const detent = (v: number) => (bipolar && Math.abs(v) < DETENT ? 0 : v);
@@ -95,10 +106,20 @@ export function Slider(props: SliderProps) {
     const onThumb = (e.target as HTMLElement).closest('.slider-thumb') !== null;
     drag.current = {
       pointerId: e.pointerId, x0: e.clientX, y0: e.clientY, v0: value, started: false, abandoned: false,
-      onThumb, last: value, mouse: e.pointerType === 'mouse', t0: performance.now(),
+      onThumb, last: value, mouse: e.pointerType === 'mouse', t0: performance.now(), shownPrev: value, stallSince: 0, limited: false, absolute: false,
     };
     pendingTap.current = null;
     e.currentTarget.setPointerCapture(e.pointerId);
+    // Mouse / pen pressed on the bar itself: like a native slider, the thumb goes straight under the pointer and
+    // keeps following it (a relative drag from far away felt like the slider was fighting the user).
+    if (!onThumb && e.pointerType !== 'touch') {
+      const v = valueFromClientX(e.clientX);
+      const d = drag.current;
+      d.v0 = v; d.x0 = e.clientX; d.started = true; d.last = v; d.absolute = true;
+      setActive(true);
+      onChange(value, 'start');
+      if (v !== value) onChange(v, 'move');
+    }
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -118,7 +139,8 @@ export function Slider(props: SliderProps) {
       onChange(d.v0, 'start');
     }
     const w = trackRef.current?.getBoundingClientRect().width || 1;
-    const next = detent(clampV(d.v0 + ((e.clientX - d.x0) / w) * range));
+    // Natural limits may hold the edit back (the thumb shows what is really applied): see relativeDragValue.
+    const next = d.absolute ? valueFromClientX(e.clientX) : detent(relativeDragValue(d, e.clientX, w, valueRef.current, min, range, performance.now()));
     if (next !== d.last) {
       tickIfCrossed(d.last, next);
       d.last = next;

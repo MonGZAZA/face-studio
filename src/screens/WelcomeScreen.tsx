@@ -40,7 +40,7 @@ export function WelcomeScreen({ error, onScan, onUpload, onSample, onDismissErro
       <section className="welcome-hero">
         <p className="welcome-lede">{tr('See your refined look in 3D before you decide.')}</p>
         <p className="welcome-sub">{tr('A 20-second scan builds a 3D model of your face. Then fine-tune nose, eyes, lips and jaw with natural-looking limits.')}</p>
-        <ol className="welcome-steps" aria-label="How it works">
+        <ol className="welcome-steps" aria-label={tr('How it works')}>
           <li><span className="step-num">1</span><span>{tr('Scan')}</span>{sub('สแกน')}</li>
           <li aria-hidden="true" className="step-line" />
           <li><span className="step-num">2</span><span>{tr('Refine')}</span>{sub('ปรับ')}</li>
@@ -51,8 +51,8 @@ export function WelcomeScreen({ error, onScan, onUpload, onSample, onDismissErro
 
       {error && (
         <div className="banner banner-error" role="alert">
-          <span>{error}</span>
-          <button className="icon-btn icon-btn-sm" onClick={onDismissError} aria-label="Dismiss">
+          <span>{tr(error)}</span>
+          <button className="icon-btn icon-btn-sm" onClick={onDismissError} aria-label={tr('Dismiss')}>
             <IconClose size={18} />
           </button>
         </div>

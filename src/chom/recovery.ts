@@ -84,6 +84,19 @@ export function editedFeatures(params: EditParams, featureOf: (id: string) => Fe
  * Positions with stage swelling added: each edited feature region swells outward along the surface
  * normal, with weights smoothed over the mesh so there are no creases at region borders.
  */
+let nbrCache: { tris: ArrayLike<number>; n: number; nbr: number[][] } | null = null;
+/** Vertex adjacency, built once per triangle list (it depends on the topology only, not on the slider values). */
+function neighboursOf(triangles: ArrayLike<number>, n: number): number[][] {
+  if (nbrCache && nbrCache.tris === triangles && nbrCache.n === n) return nbrCache.nbr;
+  const nbr: number[][] = Array.from({ length: n }, () => []);
+  for (let t = 0; t < triangles.length; t += 3) {
+    const a = triangles[t], b = triangles[t + 1], c = triangles[t + 2];
+    nbr[a].push(b, c); nbr[b].push(a, c); nbr[c].push(a, b);
+  }
+  nbrCache = { tris: triangles, n, nbr };
+  return nbr;
+}
+
 export function applySwelling(
   positions: Float32Array,
   triangles: ArrayLike<number>,
@@ -101,11 +114,7 @@ export function applySwelling(
     const s = edited.get(f);
     if (s) amt[i] = PEAK_CM[f] * s * swellingFraction(f, day);
   }
-  const nbr: number[][] = Array.from({ length: n }, () => []);
-  for (let t = 0; t < triangles.length; t += 3) {
-    const a = triangles[t], b = triangles[t + 1], c = triangles[t + 2];
-    nbr[a].push(b, c); nbr[b].push(a, c); nbr[c].push(a, b);
-  }
+  const nbr = neighboursOf(triangles, n);
   for (let it = 0; it < 4; it++) {
     const next = new Float32Array(n);
     for (let i = 0; i < n; i++) {

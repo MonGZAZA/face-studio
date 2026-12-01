@@ -5,7 +5,7 @@
  */
 const VERSION = 'v1';
 const CACHE = `chom-face-studio-${VERSION}`;
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -20,7 +20,11 @@ self.addEventListener('activate', (event) => {
 });
 
 const isImmutable = (url) =>
-  url.pathname.startsWith('/models/') || url.pathname.startsWith('/wasm/') || url.pathname.startsWith('/assets/');
+  url.pathname.startsWith('/models/') || url.pathname.startsWith('/wasm/') || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/demo/');
+
+// Only a real file is worth keeping: an error page, a redirect, or the SPA fallback (index.html served with 200 for a path that no longer exists,
+// e.g. a chunk removed by a release) must never be stored under an asset URL, where cache-first would then serve it for good.
+const cacheable = (res, asset) => res.ok && res.status === 200 && (!asset || !(res.headers.get('content-type') || '').toLowerCase().includes('text/html'));
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -34,7 +38,7 @@ self.addEventListener('fetch', (event) => {
         const hit = await cache.match(req);
         if (hit) return hit;
         const res = await fetch(req);
-        if (res.ok) cache.put(req, res.clone());
+        if (cacheable(res, true)) cache.put(req, res.clone());
         return res;
       }),
     );
@@ -44,7 +48,7 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
-        .then((res) => { caches.open(CACHE).then((c) => c.put('/index.html', res.clone())); return res; })
+        .then((res) => { if (cacheable(res, false)) caches.open(CACHE).then((c) => c.put('/index.html', res.clone())); return res; }) // an error page must not replace the offline shell
         .catch(() => caches.match('/index.html')),
     );
   }

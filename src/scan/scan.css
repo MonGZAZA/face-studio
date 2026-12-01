@@ -49,10 +49,17 @@
   position: absolute;
   left: 50%;
   top: calc(var(--safe-t) + 44%);
-  width: min(64vw, 38dvh, 320px);
+  /* Phones are capped by width, computers and tablets by height (the cap grows with the window so the oval is a
+     comfortable target on a 1080p monitor instead of a small badge in the middle). */
+  width: min(64vw, 38dvh, 440px);
   aspect-ratio: 200 / 264;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+/* Wide windows (computers, tablets on their side) show a landscape camera cropped to the window: a far bigger oval
+   (about two thirds of the window height) matches how large a face looks there. */
+@media (min-aspect-ratio: 5/4) and (min-height: 560px) {
+  .scan-guide { width: min(44vw, 50dvh, 620px); top: calc(var(--safe-t) + 46%); }
 }
 
 .scan-guide__hole {

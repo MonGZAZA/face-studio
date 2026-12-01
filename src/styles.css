@@ -999,16 +999,55 @@ p { margin: 0; }
 .slider-group + .slider-group { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .slider-group__title { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold, #ECD2A0); opacity: .9; }
 
-/* Phones: compact toolbar chips so the rows take less of the face area. */
+/* 3D view options: inline rows on wide screens (the panel wrapper adds no box), a tidy panel behind a "View" button on phones. */
+.view-panel { display: contents; }
+.view-toggle { display: none; align-items: center; gap: 6px; height: 44px; padding: 0 14px; }
+
+/* Phones: the stage row is  meter | View | 3D-Photo  and the options open as a panel, so the face keeps the room. */
 @media (max-width: 600px) {
-  .hair-row { top: calc(var(--safe-t) + 112px); gap: 5px; }
-  .view-row { top: calc(var(--safe-t) + 146px); gap: 5px; }
-  .heat-legend { top: calc(var(--safe-t) + 178px); }
-  .hair-row .hair-chip, .view-row .hair-chip { height: 28px; padding: 0 10px; font-size: 12.5px; }
+  .stage-row { gap: 6px; }
+  .view-toggle { display: inline-flex; flex: none; }
+  .view-panel {
+    display: none; position: absolute; z-index: 6; flex-direction: column; gap: 12px;
+    left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px); top: calc(var(--safe-t) + 114px);
+    padding: 14px; border-radius: 20px; background: rgba(20, 24, 32, 0.95); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    max-height: 56vh; overflow-y: auto;
+  }
+  .view-panel.is-open { display: flex; }
+  .view-panel .hair-row, .view-panel .view-row {
+    position: static; flex-wrap: wrap; overflow: visible; gap: 8px; pointer-events: auto;
+  }
+  .view-panel .view-row__sep { display: none; }
+  .view-panel .hair-chip { height: 34px; padding: 0 14px; font-size: 13.5px; }
+  .heat-legend { top: calc(var(--safe-t) + 114px); }
+  .sbs-label { top: calc(var(--safe-t) + 122px); }
   .morph-bar { bottom: calc(var(--safe-b) + 68px); }
+  /* A little more air in the top bar (five buttons on one line). */
+  .topbar { gap: 8px; }
 }
 
 /* Nose shape presets above the nose sliders. */
 .shape-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
 
 .hair-chip--accent { background: rgba(236, 210, 160, 0.16); border-color: rgba(236, 210, 160, 0.6); }
+
+/* Touch targets: 44 px is the platform guidance (Apple 44, Material 48); these three were 36 / 36 / 22 px tall on phones and tablets. The
+   grip keeps its look but gets a taller invisible hit area. Audited with a DOM script in the in-app browser (see RESEARCH_NOTES.md, note 25). */
+@media (pointer: coarse) {
+  .segmented-opt { height: 44px; }
+  .lang-switch button { min-height: 44px; }
+  .sheet-grip { position: relative; height: 26px; }
+  .sheet-grip::after { content: ''; position: absolute; left: 0; right: 0; top: -9px; bottom: -9px; }
+}
+
+/* Windows high-contrast / forced-colors mode: the custom controls draw their shapes with background colours, which the browser replaces with the
+   system palette, so give every one a real border, show the "on" state with a heavier one, and keep the slider and meter marks visible. */
+@media (forced-colors: active) {
+  .tab, .pill-btn, .icon-btn, .hair-chip, .planner-proc, .recovery-stage, .segmented-opt, .lang-switch button, .switch { border: 1px solid ButtonText; }
+  .tab.is-on, .pill-btn.is-on, .hair-chip.is-on, .planner-proc.is-on, .recovery-stage.is-on, .segmented-opt.is-on, .switch.is-on { border: 3px solid Highlight; }
+  .slider-track, .meter-bg { forced-color-adjust: none; background: GrayText; }
+  .slider-fill, .meter-fg { forced-color-adjust: none; background: Highlight; }
+  .slider-thumb, .switch-knob { forced-color-adjust: none; background: ButtonText; border: 2px solid Highlight; }
+  :focus-visible { outline-color: Highlight; }
+}

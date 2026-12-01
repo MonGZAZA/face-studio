@@ -31,7 +31,8 @@ export function Dialog({ open, title, children, confirmLabel, cancelLabel = 'Can
     lastFocus.current = document.activeElement;
     cancelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { cancelCb.current(); return; }
+      // The dialog is the topmost layer: Escape closes only it (not the tour or popover behind it).
+      if (e.key === 'Escape') { e.stopPropagation(); cancelCb.current(); return; }
       if (e.key !== 'Tab' || !boxRef.current) return;
       // Focus trap: cycle between the dialog's buttons.
       const items = [...boxRef.current.querySelectorAll<HTMLElement>('button:not([disabled])')];
@@ -41,9 +42,9 @@ export function Dialog({ open, title, children, confirmLabel, cancelLabel = 'Can
       if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
     };
-    window.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true); // capture: runs before the other layers' bubble listeners
     return () => {
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey, true);
       (lastFocus.current as HTMLElement | null)?.focus?.();
     };
   }, [open]);

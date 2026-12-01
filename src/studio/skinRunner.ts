@@ -93,6 +93,15 @@ export function createSkinRunner(
     worker.onerror = (ev) => {
       ev.preventDefault();
       if (!workerReady) useMainThread();
+      else { // died mid-session (out of memory on phones): carry on on the main thread instead of stalling forever
+        const pending = inFlight?.params ?? null;
+        inFlight = null;
+        worker?.terminate(); worker = null;
+        useMainThread();
+        const again = queued ?? pending ?? latestRequested;
+        queued = null;
+        if (again) request(again);
+      }
     };
     // Structured clone of the model (texture ~4 MB) happens once.
     worker.postMessage({ type: 'init', model: { ...model } });

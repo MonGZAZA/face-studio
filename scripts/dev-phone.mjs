@@ -28,18 +28,21 @@ const cert = await getCertificate(path.resolve('node_modules/.vite/basic-ssl'));
 // DEV ONLY: the phone uploads its reconstructed model here so problems can be reproduced on this PC
 // (src/devCapture.ts). Stored locally under .dev-captures/ (git-ignored); never sent anywhere else.
 const CAPTURES = path.resolve('.dev-captures');
+const MAX_BODY = 50 * 1024 * 1024;
+const isLoopback = (a) => a === '::1' || a === '127.0.0.1' || a === '::ffff:127.0.0.1';
 function devModelRoute(req, res) {
   if (req.method === 'POST' && req.url === '/__dev/log') {
     let body = '';
-    req.on('data', (c) => { body += c; });
+    req.on('data', (c) => { if (body.length < 4096) body += c; });
     req.on('end', () => { console.log(`  [scan] ${body.slice(0, 300)}`); res.writeHead(204); res.end(); });
     return true;
   }
   if (req.method === 'POST' && (req.url === '/__dev/model' || req.url === '/__dev/scan')) {
     const prefix = req.url === '/__dev/scan' ? 'scan' : 'model';
-    const chunks = [];
-    req.on('data', (c) => chunks.push(c));
+    const chunks = []; let size = 0, tooBig = false;
+    req.on('data', (c) => { size += c.length; if (size > MAX_BODY) { tooBig = true; req.destroy(); } else chunks.push(c); });
     req.on('end', () => {
+      if (tooBig) return;
       fs.mkdirSync(CAPTURES, { recursive: true });
       const file = path.join(CAPTURES, `${prefix}-${Date.now()}.json`);
       fs.writeFileSync(file, Buffer.concat(chunks));
@@ -50,6 +53,8 @@ function devModelRoute(req, res) {
   }
   const m = req.method === 'GET' && req.url?.match(/^\/__dev\/model\/([\w-]+)$/);
   if (m) {
+    // The face model (with the photo) is only ever read back on THIS computer, never by another device on the network.
+    if (!isLoopback(req.socket.remoteAddress)) { res.writeHead(403); res.end(); return true; }
     const files = fs.existsSync(CAPTURES) ? fs.readdirSync(CAPTURES).filter((f) => f.startsWith('model-') && f.endsWith('.json')).sort() : [];
     const name = m[1] === 'latest' ? files[files.length - 1] : files.find((f) => f.startsWith(m[1]));
     if (!name) { res.writeHead(404); res.end(); return true; }

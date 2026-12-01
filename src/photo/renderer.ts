@@ -117,6 +117,8 @@ export function createPhotoRenderer(model: FaceModel): DetailedPhotoRenderer | n
   // Textures are treated as immutable (every skin render returns a new image).
   let deltaKey: { tex: RGBAImage; data: Uint8ClampedArray } | null = null;
   let deltaResult: SkinDelta | null = null;
+  let prevKey: { tex: RGBAImage; data: Uint8ClampedArray } | null = null;
+  let prevResult: SkinDelta | null = null;
   const src32 = new Uint32Array(photo.data.buffer, photo.data.byteOffset, W * H);
   let lastStats: PhotoRenderStats = { trianglesRastered: 0, pixelsWritten: 0, skinApplied: false, ms: 0 };
 
@@ -133,6 +135,14 @@ export function createPhotoRenderer(model: FaceModel): DetailedPhotoRenderer | n
   function computeSkinDelta(texture: RGBAImage): SkinDelta | null {
     if (texture === originalTexture || texture.width !== tw || texture.height !== th) return null;
     if (deltaKey && deltaKey.tex === texture && deltaKey.data === texture.data) return deltaResult;
+    // Holding "compare" alternates two textures: a second cache slot keeps the toggle from redoing the full diff.
+    if (prevKey && prevKey.tex === texture && prevKey.data === texture.data) {
+      [deltaKey, prevKey] = [prevKey, deltaKey]; [deltaResult, prevResult] = [prevResult, deltaResult];
+      return deltaResult;
+    }
+    prevKey = deltaKey; prevResult = deltaResult;
+    // diffSkin overwrites the shared buffer, so the older slot's result is only reusable if it was null (nothing changed).
+    if (prevResult) { prevKey = null; prevResult = null; }
     deltaResult = diffSkin(texture);
     deltaKey = { tex: texture, data: texture.data };
     return deltaResult;

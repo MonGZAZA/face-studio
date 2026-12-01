@@ -12,9 +12,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ScanLogger, downloadScanLog, isDebugEnabled } from './scanLog';
 import type { ScanResult } from '../core/types';
+import { tr, useLang } from '../i18n';
 import { CaptureController, scanDetail, type ScanStatus, type TurnDirection } from './captureController';
 import { playCue, playDone, playProblem, playTick, unlockScanSounds } from './scanSounds';
-import { acquireVideo, detectVideoFrame, preloadDetector, unpackResult, subscribeDetectorProgress, type DetectorProgress } from './detector';
+import { acquireVideo, detectVideoFrame, leaseVideo, preloadDetector, unpackResult, subscribeDetectorProgress, type DetectorProgress } from './detector';
 import { grabCrop, grabFrame } from './frameGrab';
 import { msg } from './messages';
 import { detectPhoto } from './photo';
@@ -69,6 +70,7 @@ function statusSignature(s: ScanStatus): string {
 }
 
 export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
+  useLang(); // re-render on a language switch: the aria-labels below use tr()
   const [stage, setStage] = useState<Stage>({ kind: 'intro' });
   /** While starting: false = waiting for the camera, true = camera on, loading the face model. */
   const [modelWait, setModelWait] = useState(false);
@@ -96,12 +98,17 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
 
   const ticks = useMemo(() => ringTicks(72), []);
 
+  /** Holds the face tracker in video mode for as long as the camera runs (background jobs wait). */
+  const videoLease = useRef<(() => void) | null>(null);
+  const releaseVideo = useCallback(() => { videoLease.current?.(); videoLease.current = null; }, []);
+
   const stopCamera = useCallback(() => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
     const v = videoRef.current;
     if (v) { v.pause(); v.srcObject = null; }
-  }, []);
+    releaseVideo();
+  }, [releaseVideo]);
 
   // Warm up the model while the user reads the tips; clean up everything on unmount.
   useEffect(() => {
@@ -111,14 +118,16 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
       timers.forEach((id) => window.clearTimeout(id));
       streamRef.current?.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
+      releaseVideo();
     };
-  }, []);
+  }, [releaseVideo]);
 
   /** Starts (or, with keepProgress, resumes) the camera; resuming keeps the views already captured. */
   const start = useCallback(async (keepProgress = false) => {
     unlockScanSounds(); // runs inside the Start tap (user gesture), as iOS requires
     // Free the hair segmenter (a second WASM engine) if the studio loaded it: iPhones struggle with two.
     void import('./hairSegmenter').then((m) => m.disposeHairSegmenter()).catch(() => {});
+    void import('../live/occlusion').then((m) => m.disposeOcclusion()).catch(() => {}); // the live mirror's mask engine too
     if (typeof window !== 'undefined' && !window.isSecureContext) { setStage({ kind: 'error', error: 'insecure' }); return; }
     if (!navigator.mediaDevices?.getUserMedia) { setStage({ kind: 'error', error: 'unsupported' }); return; }
     setStage({ kind: 'starting' });
@@ -126,6 +135,8 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
     setTrackerStalled(false);
     setStatus(null);
     stopCamera();
+    // Take the tracker BEFORE asking for video mode, so no background job can slip in between.
+    videoLease.current = leaseVideo();
     let stream: MediaStream;
     const model = acquireVideo().then(() => null, (e: unknown) => e ?? new Error('model'));
     try {
@@ -135,6 +146,7 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
         video: { facingMode: 'user', width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
       });
     } catch (err) {
+      stopCamera(); // also releases the tracker lease, so background work is not held up behind the error sheet
       setStage({ kind: 'error', error: classifyCameraError(err) });
       return;
     }
@@ -154,6 +166,10 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
     }
     if (!keepProgress || !ctrlRef.current) ctrlRef.current = new CaptureController();
     if (debug && (!keepProgress || !loggerRef.current)) loggerRef.current = new ScanLogger(stream.getVideoTracks()[0] ?? null);
+    // The camera may have died or the page been hidden while the model loaded (the pause listeners only exist once scanning).
+    if (stream.getVideoTracks().some((t) => t.readyState === 'ended') || document.visibilityState === 'hidden') {
+      stopCamera(); setStage({ kind: 'paused' }); return;
+    }
     setStage({ kind: 'scanning' });
   }, [stopCamera, debug]);
 
@@ -216,11 +232,12 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
     if (stage.kind !== 'scanning') return;
     const video = videoRef.current, root = rootRef.current, ctrl = ctrlRef.current;
     if (!video || !root || !ctrl) return;
+    let lastVideoTime = -1, detectFailures = 0;
     let raf = 0, lastDetect = -Infinity, lastGuide = -Infinity, signature = '', pointerAng: number | null = null;
     // Audio cues: a new instruction or problem (so the user knows to look back at the screen).
     let lastCueKey = '', lastCueAt = 0, lastProblem = '';
     let lastDevLog = 0; // DEV ONLY: once a second, a status line to the dev-phone server console
-    let nullSince = 0, trackerWait = false;
+    let nullSince = 0, trackerWait = false, lastHeal = 0;
     let stopped = false;
 
     const updateGuide = (vw: number, vh: number) => {
@@ -277,12 +294,17 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
       raf = requestAnimationFrame(tick);
       if (now - lastDetect < DETECT_INTERVAL_MS) return;
       if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+      // The same camera frame twice (slow camera in low light) would count as "no motion" and waste a detection.
+      if (video.currentTime === lastVideoTime) return;
+      lastVideoTime = video.currentTime;
       lastDetect = now;
       const vw = video.videoWidth, vh = video.videoHeight;
       if (now - lastGuide > 500) { updateGuide(vw, vh); lastGuide = now; }
 
       let res;
-      try { res = detectVideoFrame(video, now); } catch (err) {
+      try { res = detectVideoFrame(video, now); detectFailures = 0; } catch (err) {
+        // One bad frame is not the end of the scan (its captured views would be lost): give up after a few in a row.
+        if (++detectFailures < 5) return;
         console.error('[scan] detection failed', err);
         if (import.meta.env.DEV && location.protocol === 'https:') void fetch('/__dev/log', { method: 'POST', body: `detection threw: ${String(err).slice(0, 200)}` }).catch(() => {});
         stopped = true;
@@ -294,6 +316,12 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
         // Detector (re)initialising (e.g. GPU failure -> CPU): say so instead of a frozen instruction.
         if (!nullSince) nullSince = now;
         if (now - nullSince > 1500 && !trackerWait) { trackerWait = true; setTrackerStalled(true); }
+        // Self-heal: if the tracker is not in video mode (anything else touched it), ask for it back. This
+        // is queued behind whatever is using it, a no-op when it is already in video mode or being rebuilt.
+        if (now - nullSince > 2000 && now - lastHeal > 4000) {
+          lastHeal = now;
+          void acquireVideo().catch((e) => console.warn('[scan] could not restore video tracking', e));
+        }
         if (import.meta.env.DEV && location.protocol === 'https:' && now - lastDevLog > 1000) {
           lastDevLog = now;
           void fetch('/__dev/log', { method: 'POST', body: `detector not ready for ${((now - nullSince) / 1000).toFixed(1)}s` }).catch(() => {});
@@ -310,6 +338,15 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
         () => grabFrame(video),
       );
       lastElapsed.current = st.elapsedMs;
+      if (import.meta.env.DEV) {
+        // DEV: what the scan sees right now (rejections by reason, quality, face size), for camera comparisons.
+        const w = window as unknown as { __scanStats?: { frames: number; rejects: Record<string, number>; sharp: number[]; faceFrac: number; last: string | null; video: [number, number] } };
+        const stt = (w.__scanStats ??= { frames: 0, rejects: {}, sharp: [], faceFrac: 0, last: null, video: [vw, vh] });
+        stt.frames++; stt.video = [vw, vh]; stt.last = st.lastReject;
+        if (st.lastReject) stt.rejects[st.lastReject] = (stt.rejects[st.lastReject] ?? 0) + 1;
+        if (quality && stt.sharp.length < 400) stt.sharp.push(Math.round(quality.sharpness));
+        if (landmarks) { let x0 = 1, x1 = 0; for (let i = 0; i < 468; i++) { const x = landmarks[i * 3]; if (x < x0) x0 = x; if (x > x1) x1 = x; } stt.faceFrac = x1 - x0; }
+      }
       const logger = loggerRef.current;
       if (logger) {
         logger.frame(st, faceCount, quality);
@@ -425,10 +462,10 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
           </div>
 
           <header className="scan-top">
-            <button type="button" className="scan-iconbtn" onClick={cancel} aria-label="Close scan">
+            <button type="button" className="scan-iconbtn" onClick={cancel} aria-label={tr('Close scan')}>
               <CloseIcon />
             </button>
-            <div className="scan-top__progress" aria-label="Scan progress">
+            <div className="scan-top__progress" aria-label={tr('Scan progress')}>
               {stage.kind === 'scanning' && status ? `${Math.round(status.progress * 100)}%` : ''}
               {stage.kind === 'scanning' && status && (() => {
                 const d = scanDetail(status);
@@ -461,7 +498,7 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
                 </p>
                 {modelWait && (
                   <div className={`scan-load${load.phase === 'download' ? '' : ' is-indeterminate'}`} role="progressbar"
-                    aria-label="Loading face tracking" aria-valuemin={0} aria-valuemax={100}
+                    aria-label={tr('Loading face tracking')} aria-valuemin={0} aria-valuemax={100}
                     aria-valuenow={load.phase === 'download' ? Math.round(load.fraction * 100) : undefined}>
                     <div className="scan-load__bar" style={load.phase === 'download' ? { width: `${Math.max(3, load.fraction * 100)}%` } : undefined} />
                     {load.phase === 'download' && <span className="scan-load__pct">{Math.round(load.fraction * 100)}%</span>}
@@ -496,7 +533,7 @@ function Intro({ onStart, onCancel }: { onStart(): void; onCancel(): void }) {
   return (
     <div className="scan-sheet scan-intro">
       <header className="scan-top scan-top--static">
-        <button type="button" className="scan-iconbtn" onClick={onCancel} aria-label="Close"><CloseIcon /></button>
+        <button type="button" className="scan-iconbtn" onClick={onCancel} aria-label={tr('Close')}><CloseIcon /></button>
       </header>
       <div className="scan-intro__hero" aria-hidden="true">
         <svg viewBox="0 0 160 200">
@@ -576,7 +613,7 @@ function PausedView({ onResume, onCancel }: { onResume(): void; onCancel(): void
   return (
     <div className="scan-sheet scan-error" role="alert">
       <header className="scan-top scan-top--static">
-        <button type="button" className="scan-iconbtn" onClick={onCancel} aria-label="Close"><CloseIcon /></button>
+        <button type="button" className="scan-iconbtn" onClick={onCancel} aria-label={tr('Close')}><CloseIcon /></button>
       </header>
       <div className="scan-error__icon" aria-hidden="true"><CameraOffIcon /></div>
       <h1 className="scan-title">Camera paused</h1>
@@ -598,7 +635,7 @@ function ErrorView({ kind, onRetry, onCancel, onPhoto, photoState }: {
   return (
     <div className="scan-sheet scan-error" role="alert">
       <header className="scan-top scan-top--static">
-        <button type="button" className="scan-iconbtn" onClick={onCancel} aria-label="Close"><CloseIcon /></button>
+        <button type="button" className="scan-iconbtn" onClick={onCancel} aria-label={tr('Close')}><CloseIcon /></button>
       </header>
       <div className="scan-error__icon" aria-hidden="true"><CameraOffIcon /></div>
       <h1 className="scan-title">{e.title}</h1>

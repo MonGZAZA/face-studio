@@ -4,6 +4,7 @@
  * Heavy modules (MediaPipe scan, three.js studio, reconstruction) are code-split and
  * prefetched while the user reads the welcome screen.
  */
+import { currentPrefetchPolicy } from './prefetch';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import type { FaceModel, ScanResult } from './core/types';
 import { WelcomeScreen } from './screens/WelcomeScreen';
@@ -13,6 +14,8 @@ import { track } from './core/analytics';
 import { hasConsent, recordConsent } from './chom/consent';
 import { Dialog } from './ui/Dialog';
 import { getLang, useLang } from './i18n';
+import { makeRunGuard, safeLocalStorage } from './runGuard';
+import { runProfileFit } from './reconstruct/profileFitRun';
 
 const loadScan = () => import('./scan');
 const loadReconstruct = () => import('./reconstruct');
@@ -36,7 +39,25 @@ const nextFrame = () => new Promise<void>((resolve) => {
 });
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+/** The post-scan profile fit may take at most this long; after that the model is used as it is. */
+const PROFILE_FIT_LIMIT_MS = 30_000;
 const DEMO_FACE_URL = '/demo/demo-face-2.jpg';
+/**
+ * Face landmarks of the demo photo, computed once (same detector, same decode) and shipped with it: building
+ * the demo face then never touches the live face tracker. Before this, the background demo build switched the
+ * shared tracker to still-image mode, which could strand a scan on "Preparing face tracking..." (and on a phone
+ * a mode switch costs a graph re-initialisation either way).
+ */
+const DEMO_LANDMARKS_URL = '/demo/demo-face-2.landmarks.json';
+async function loadDemoLandmarks(): Promise<{ landmarks: Float32Array; transform: Float32Array | null } | undefined> {
+  try {
+    const res = await fetch(DEMO_LANDMARKS_URL);
+    if (!res.ok) return undefined;
+    const j = (await res.json()) as { landmarks?: number[]; transform?: number[] | null };
+    if (!Array.isArray(j.landmarks) || j.landmarks.length < 468 * 3) return undefined;
+    return { landmarks: Float32Array.from(j.landmarks), transform: Array.isArray(j.transform) && j.transform.length === 16 ? Float32Array.from(j.transform) : null };
+  } catch { return undefined; }
+}
 
 /**
  * The photo demo face, built once per session (detect + reconstruct in the worker) and reused, so
@@ -50,7 +71,9 @@ function buildDemoModel(onProgress?: (stage: string, fraction: number) => void):
       const [{ detectPhoto }, { reconstructOffThread }] = await Promise.all([loadScan(), loadReconstruct()]);
       const res = await fetch(DEMO_FACE_URL);
       if (!res.ok) throw new Error(`demo photo ${res.status}`);
-      const result = await detectPhoto(await res.blob());
+      // Known landmarks: no tracker needed. Without them, detect as BACKGROUND work (never steals a live scan).
+      const known = await loadDemoLandmarks();
+      const result = await detectPhoto(await res.blob(), { background: true, known });
       if (!result || result.views.length === 0) throw new Error('no face in demo photo');
       return reconstructOffThread({ ...result, source: 'photo' }, (s, f) => demoProgress?.(s, f));
     })();
@@ -62,6 +85,7 @@ function buildDemoModel(onProgress?: (stage: string, fraction: number) => void):
 let demoProgress: ((stage: string, fraction: number) => void) | null = null;
 const MSG_NO_FACE = "We couldn't find a face in that photo. Try a well-lit, front-facing photo with your whole face visible.";
 const MSG_BUILD_FAILED = 'Something went wrong while building your 3D face. Please try again in soft, even light.';
+const MSG_BAD_FILE = "We couldn't read that file. Use a JPG or PNG photo.";
 const MSG_LOAD_FAILED = "Couldn't load that part of the app. Check your connection and try again.";
 
 export default function App() {
@@ -77,17 +101,19 @@ export default function App() {
   const job = useRef(0);
   const modelKey = useRef(0);
 
-  // Warm up the face detector and prefetch the studio chunk while the user reads the welcome screen.
+  // Warm up the face detector and prefetch the studio chunk while the user reads the welcome screen (unless Save-Data or a slow
+  // connection says the 18 MB tracker should wait until a scan or photo is actually started: see prefetch.ts).
   useEffect(() => {
     track('app_open', { standalone: window.matchMedia?.('(display-mode: standalone)').matches ?? false });
-    loadScan().then((m) => m.preloadDetector()).catch(() => { /* retried when scanning */ });
+    const policy = currentPrefetchPolicy();
+    if (policy.tracker) loadScan().then((m) => m.preloadDetector()).catch(() => { /* retried when scanning */ });
     const idle = (cb: () => void) => {
       if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(cb, { timeout: 2500 });
       else setTimeout(cb, 1200);
     };
-    idle(() => { loadStudio().catch(() => {}); loadReconstruct().catch(() => {}); });
+    if (policy.chunks) idle(() => { loadStudio().catch(() => {}); loadReconstruct().catch(() => {}); });
     // Prepare the demo face in the background (runs in the reconstruction worker).
-    const t = window.setTimeout(() => idle(() => { buildDemoModel().catch(() => {}); }), 2500);
+    const t = policy.demo ? window.setTimeout(() => idle(() => { buildDemoModel().catch(() => {}); }), 2500) : 0;
     return () => window.clearTimeout(t);
   }, []);
 
@@ -158,12 +184,19 @@ export default function App() {
         if (job.current !== id) return;
         setPhase({ kind: 'processing', title, stage, fraction });
       });
-      // Match the 3D profile (nose, lips, chin) to the outline in the side views. Off with ?profileFit=0.
-      if (scan.source !== 'photo' && new URLSearchParams(location.search).get('profileFit') !== '0') {
+      // Match the 3D profile (nose, lips, chin) to the outline in the side views. It loads a second vision
+      // model, so it is optional work with a safety net: a time limit, and a crash guard that skips it next
+      // time if this run never finished (`?profileFit=0` off, `?profileFit=1` forces it on).
+      const fitGuard = makeRunGuard('chom.profileFit', 'profileFit', safeLocalStorage(), location.search);
+      if (scan.source !== 'photo' && fitGuard.allowed()) {
         if (job.current === id) setPhase({ kind: 'processing', title, stage: 'Refining profile', fraction: 0.98 });
-        const { refineProfile } = await import('./reconstruct/profileRefine');
-        const fit = await refineProfile(model);
-        if (fit) model.stats.profileFit = fit;
+        // Leaving the page mid-fit proves the page was alive (a frozen page cannot run this): not a crash.
+        const settle = () => fitGuard.ok();
+        window.addEventListener('pagehide', settle);
+        try {
+          const { refineProfile } = await import('./reconstruct/profileRefine');
+          await runProfileFit(model, refineProfile, fitGuard, PROFILE_FIT_LIMIT_MS, (msg, err) => console.warn(msg, err ?? ''));
+        } finally { window.removeEventListener('pagehide', settle); }
       }
       track('reconstruct_done', { source: scan.source, views: scan.views.length, ms: Math.round(performance.now() - t0) });
       if (import.meta.env.DEV) void import('./devCapture').then((m) => { m.uploadDevModel(model); });
@@ -193,7 +226,8 @@ export default function App() {
       await runReconstruct(result, id);
     } catch (err) {
       console.error(err);
-      if (job.current === id) goWelcome(MSG_NO_FACE);
+      // A file that cannot be read is not "no face in the photo"; a tracker that could not load is a connection problem.
+      if (job.current === id) goWelcome((err as Error)?.name === 'PhotoDecodeError' ? MSG_BAD_FILE : MSG_NO_FACE);
     }
   }, [goWelcome, runReconstruct]);
 

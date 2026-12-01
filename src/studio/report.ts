@@ -3,6 +3,7 @@
  * price, the proportions that changed, the naturalness score and a medical disclaimer. Meant to be
  * saved or shared with a clinic before a consultation. Browser-only (canvas).
  */
+import { ensureCanvasFonts } from '../ui/canvasFonts';
 import type { Metric } from '../analysis/metrics';
 import { formatPrice, type ProcedureMatch } from '../chom/procedures';
 
@@ -21,11 +22,14 @@ export interface ReportInput {
 const W = 1080, H = 1600;
 const ROSE = '#E4BAB5', GOLD = '#ECD2A0', TEXT = '#F4EFEB', DIM = 'rgba(244,239,235,0.68)', BG = '#0F1218', CARD = '#171B24';
 
+/** Every font face buildReport draws with (head() = Mitr 600; body() = Noto Sans Thai 400 and 500). */
+export const SHARE_REPORT_FONTS = ['600 46px Mitr', '400 24px "Noto Sans Thai"', '500 22px "Noto Sans Thai"'];
+
 export async function buildReport(r: ReportInput): Promise<Blob> {
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d')!;
-  try { await document.fonts?.ready; } catch { /* fonts optional */ }
+  await ensureCanvasFonts(SHARE_REPORT_FONTS); // a canvas does not wait for fonts (notes 66, 67)
   const head = (size: number) => `600 ${size}px Mitr, 'Noto Sans Thai', system-ui, sans-serif`;
   const body = (size: number, w = 400) => `${w} ${size}px 'Noto Sans Thai', system-ui, sans-serif`;
 

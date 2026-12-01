@@ -13,9 +13,11 @@
  *     brightness ratio light(edited normal) / light(original normal) (see shading.ts).
  * Pure (typed arrays), unit-tested in Node; the WebGL drawing is in LiveMirror.tsx.
  */
+import { depthToNdc } from './liveHybrid';
 import { fitProjection, perspectiveGains, photoDistanceCm } from '../photo/projection';
 import { buildWarpMesh, propagateRingDisplacement, FACE_VERTEX_COUNT } from '../photo/mesh';
 import { LM } from '../core/landmarks';
+import { poseFromRotation } from '../reconstruct/fusion';
 import { fitLight, mixLight, rotateNormals, shadingRatio, type Light } from './shading';
 
 export interface LiveWarpFrame {
@@ -32,12 +34,28 @@ export interface LiveWarpFrame {
   shade: Float32Array;
   /** Per mesh vertex 0..1: how much the occlusion mask applies (1 inside the face, 0 on the band). */
   faceWeight: Float32Array;
+  /** Per mesh vertex displacement in px (the shader sharpens where the image was resampled). */
+  shift: Float32Array;
+  /** Per mesh vertex 0..1: skin that live smoothing may touch (0 on eyes, brows, lips and outside the face). */
+  skin: Float32Array;
+  /** Face width in the image, px (sets the live skin filter radius). */
+  faceWidthPx: number;
+  /** Head pose from the rigid-point fit (degrees; yaw > 0 = the face's forward points to the image's right). */
+  pose: { yawDeg: number; pitchDeg: number; rollDeg: number };
+  /** Scale of the fit: image px per cm of face (turns pixel measurements into centimetres). */
+  pxPerCm: number;
   /** Fit quality (px rms over the rigid points); large = poor tracking or someone else. */
   rmsPx: number;
+  /** rmsPx as a fraction of the face width in the image: 0 = perfect fit. */
+  fitError: number;
   /** Largest displacement in px (0 when there is nothing to show). */
   maxShiftPx: number;
   /** The light used for shading (pass back next frame as `prevLight` for temporal smoothing). */
   light: Light | null;
+  /** Per mesh vertex NDC z for the GPU depth test (edited surface depth for the face, far for the band and background). */
+  depth: Float32Array;
+  /** Hybrid 3D, filled in by the caller (liveHybrid.ts): scan-texture blend 0..1 and its brightness gain per vertex. */
+  fill?: Float32Array; gain?: Float32Array;
 }
 
 export interface LiveWarpOptions {
@@ -50,6 +68,9 @@ export interface LiveWarpOptions {
 }
 
 const N = FACE_VERTEX_COUNT;
+
+/** Four rings out to ~1.05 face radii, eased: gentle background (see WarpMeshOptions.ringFractions). */
+export const LIVE_RINGS = [0.12, 0.3, 0.6, 1.05] as const;
 
 /** Extra rigid points (forehead band, temples, nose base) on top of LM.rigid, for a well-spread fit. */
 const RIGID = [...new Set<number>([...LM.rigid, 109, 338, 67, 297, 8, 168, 193, 417, 245, 465, 6, 197])];
@@ -72,6 +93,76 @@ export function skinWeights(base: Float32Array): Float32Array {
   return w;
 }
 
+/**
+ * How much of the edit to show given the tracking fit: full when the live landmarks agree with the
+ * scanned face, fading to nothing when they do not (lost tracking, a different face, extreme angle),
+ * so the filter never wobbles on bad data. fitError = rmsPx / face width.
+ */
+export function trackingQuality(fitError: number): number {
+  const t = Math.min(1, Math.max(0, (fitError - 0.045) / 0.05));
+  return 1 - t * t * (3 - 2 * t);
+}
+
+/**
+ * Untangle: where an edit would fold a visible triangle over itself (steep triangles at the side of a
+ * turned head: nostril flank, temple), shrink the displacement of just that triangle's vertices until it
+ * no longer flips. Front-facing means the triangle has the orientation most of the face has in the
+ * camera view; back-facing ones are hidden anyway. Returns the number of triangles that needed it.
+ */
+export function untangle(
+  srcX: Float64Array, srcY: Float64Array, dstX: Float64Array, dstY: Float64Array,
+  tris: ArrayLike<number>, fixedStart: number, maxIter = 12, keepInverted = false,
+): number {
+  const area = (X: Float64Array, Y: Float64Array, a: number, b: number, c: number) => (X[b] - X[a]) * (Y[c] - Y[a]) - (X[c] - X[a]) * (Y[b] - Y[a]);
+  let pos = 0, neg = 0;
+  for (let t = 0; t + 2 < tris.length; t += 3) { const s = area(srcX, srcY, tris[t], tris[t + 1], tris[t + 2]); if (s > 0) pos += s; else neg -= s; }
+  const front = pos >= neg ? 1 : -1;
+  let fixed = 0;
+  for (let it = 0; it < maxIter; it++) {
+    let any = false;
+    for (let t = 0; t + 2 < tris.length; t += 3) {
+      const a = tris[t], b = tris[t + 1], c = tris[t + 2];
+      const s0 = area(srcX, srcY, a, b, c) * front;
+      if (s0 < 3) continue; // hidden, edge-on or degenerate in the camera view
+      const s1 = area(dstX, dstY, a, b, c) * front;
+      if (s1 > 0.12 * s0) continue; // still clearly the right way round
+      if (keepInverted && s1 <= 0) continue; // turned inside out: the caller hides it (cullInverted) instead of shrinking the edit
+      any = true;
+      if (it === 0) fixed++;
+      for (const v of [a, b, c]) {
+        if (v >= fixedStart) continue;
+        dstX[v] = srcX[v] + (dstX[v] - srcX[v]) * 0.6;
+        dstY[v] = srcY[v] + (dstY[v] - srcY[v]) * 0.6;
+      }
+    }
+    if (!any) break;
+  }
+  return fixed;
+}
+
+/**
+ * Triangles of the visible surface that the edit turned inside out (a steep triangle at the jaw or cheek corner of a frontal face: the
+ * jaw edit slides its outer vertices past its inner one) would be drawn mirrored over their neighbours. The true surface hides such a
+ * triangle behind the silhouette, and the neighbours already cover its footprint, so it is dropped (made degenerate) rather than
+ * shrinking the whole edit at that corner. Returns the same array when nothing is inverted.
+ */
+export function cullInverted(
+  srcX: Float64Array, srcY: Float64Array, dstX: Float64Array, dstY: Float64Array, tris: Uint32Array,
+): Uint32Array {
+  const area = (X: Float64Array, Y: Float64Array, a: number, b: number, c: number) => (X[b] - X[a]) * (Y[c] - Y[a]) - (X[c] - X[a]) * (Y[b] - Y[a]);
+  let pos = 0, neg = 0;
+  for (let t = 0; t + 2 < tris.length; t += 3) { const s = area(srcX, srcY, tris[t], tris[t + 1], tris[t + 2]); if (s > 0) pos += s; else neg -= s; }
+  const front = pos >= neg ? 1 : -1;
+  let out: Uint32Array | null = null;
+  for (let t = 0; t + 2 < tris.length; t += 3) {
+    const a = tris[t], b = tris[t + 1], c = tris[t + 2];
+    if (area(srcX, srcY, a, b, c) * front < 3) continue;
+    if (area(dstX, dstY, a, b, c) * front > 0) continue;
+    out ??= Uint32Array.from(tris);
+    out[t + 1] = a; out[t + 2] = a;
+  }
+  return out ?? tris;
+}
 export function computeLiveWarp(
   base: Float32Array, edited: Float32Array, landmarks: Float32Array, width: number, height: number,
   triangles: Uint16Array | Uint32Array, opts: LiveWarpOptions | number = {},
@@ -86,12 +177,34 @@ export function computeLiveWarp(
     const b = new Float32Array(k * 3), l = new Float32Array(k * 3);
     RIGID.forEach((v, j) => { for (let c = 0; c < 3; c++) { b[j * 3 + c] = base[v * 3 + c]; l[j * 3 + c] = landmarks[v * 3 + c]; } });
     proj = fitProjection(b, l, width, height, k);
+    // Trimmed refit: a few of the 'rigid' points still move with the expression (a raised or frowning brow, a squint, a smile pulling the
+    // cheek), and a plain least-squares fit lets them tilt the pose. Drop the points that disagree most and fit again.
+    const res = new Float64Array(k);
+    for (let j = 0; j < k; j++) {
+      const x = b[j * 3], y = b[j * 3 + 1], z = b[j * 3 + 2];
+      res[j] = Math.hypot(proj.m[0] * x + proj.m[1] * y + proj.m[2] * z + proj.t[0] - l[j * 3] * width, proj.m[3] * x + proj.m[4] * y + proj.m[5] * z + proj.t[1] - l[j * 3 + 1] * height);
+    }
+    const sorted = Array.from(res).sort((a, c) => a - c);
+    const limit = Math.max(2.5 * sorted[k >> 1], 0.004 * width);
+    const keep: number[] = [];
+    for (let j = 0; j < k; j++) if (res[j] <= limit) keep.push(j);
+    if (keep.length < k && keep.length >= 14) {
+      const b2 = new Float32Array(keep.length * 3), l2 = new Float32Array(keep.length * 3);
+      keep.forEach((j, n2) => { for (let c = 0; c < 3; c++) { b2[n2 * 3 + c] = b[j * 3 + c]; l2[n2 * 3 + c] = l[j * 3 + c]; } });
+      proj = fitProjection(b2, l2, width, height, keep.length);
+    }
   } else proj = fitProjection(base, landmarks, width, height, N);
   const R = proj.rotation, m = proj.m;
+  // Face width in the image as if seen from the front: the fit's scale (px per cm) times the scanned face's real width.
+  // A turned head looks narrower, but it is not smaller: size must not depend on the turn.
+  const modelWidthCm = Math.hypot(
+    base[LM.cheekboneRight * 3] - base[LM.cheekboneLeft * 3], base[LM.cheekboneRight * 3 + 1] - base[LM.cheekboneLeft * 3 + 1],
+    base[LM.cheekboneRight * 3 + 2] - base[LM.cheekboneLeft * 3 + 2]);
+  const faceW = Math.max(20, Math.hypot(m[3], m[4], m[5]) * modelWidthCm);
 
   const depth = new Float64Array(N);
   for (let i = 0; i < N; i++) depth[i] = R[6] * base[i * 3] + R[7] * base[i * 3 + 1] + R[8] * base[i * 3 + 2];
-  const mesh = buildWarpMesh(lmPx, width, height, triangles, depth);
+  const mesh = buildWarpMesh(lmPx, width, height, triangles, depth, { skipBackground: true, ringFractions: LIVE_RINGS, falloff: 'smooth' });
   const persp = perspectiveGains(depth, photoDistanceCm(landmarks, width, height));
   const cx = width / 2, cy = height / 2;
 
@@ -107,16 +220,28 @@ export function computeLiveWarp(
   }
   propagateRingDisplacement(mesh, dispX, dispY);
   const dstX = new Float64Array(V), dstY = new Float64Array(V);
-  let maxShift = 0;
   for (let i = 0; i < V; i++) {
     let dx = i >= mesh.fixedStart ? 0 : dispX[i], dy = i >= mesh.fixedStart ? 0 : dispY[i];
     if (!Number.isFinite(dx) || !Number.isFinite(dy)) { dx = 0; dy = 0; }
     dstX[i] = mesh.srcX[i] + dx; dstY[i] = mesh.srcY[i] + dy;
-    maxShift = Math.max(maxShift, Math.hypot(dx, dy));
+  }
+  // Never let the warp fold a visible triangle over itself (the face first, then the ring band).
+  untangle(mesh.srcX, mesh.srcY, dstX, dstY, mesh.faceTris, mesh.fixedStart, 12, true);
+  untangle(mesh.srcX, mesh.srcY, dstX, dstY, mesh.bandTris, mesh.fixedStart);
+  untangle(mesh.srcX, mesh.srcY, dstX, dstY, mesh.faceTris, mesh.fixedStart, 12, true);
+  const faceTris = cullInverted(mesh.srcX, mesh.srcY, dstX, dstY, mesh.faceTris);
+  const shift = new Float32Array(V);
+  let maxShift = 0;
+  for (let i = 0; i < V; i++) {
+    shift[i] = Math.hypot(dstX[i] - mesh.srcX[i], dstY[i] - mesh.srcY[i]);
+    maxShift = Math.max(maxShift, shift[i]);
   }
 
   const faceWeight = new Float32Array(V);
   for (let i = 0; i < N; i++) faceWeight[i] = mesh.faceMask[i];
+  const skin = new Float32Array(V);
+  const sw = skinWeights(base);
+  for (let i = 0; i < N; i++) skin[i] = sw[i] * mesh.faceMask[i];
 
   const shade = new Float32Array(V).fill(1);
   let light: Light | null = o.shading?.prevLight ?? null;
@@ -145,9 +270,18 @@ export function computeLiveWarp(
     }
   }
 
+  // Depth of the EDITED surface (camera space) for the depth test: a nose raised by the edit really is nearer the camera.
+  const editDepth = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const x = base[i * 3] + (edited[i * 3] - base[i * 3]) * s, y = base[i * 3 + 1] + (edited[i * 3 + 1] - base[i * 3 + 1]) * s, z = base[i * 3 + 2] + (edited[i * 3 + 2] - base[i * 3 + 2]) * s;
+    editDepth[i] = R[6] * x + R[7] * y + R[8] * z;
+  }
+  const depthNdc = depthToNdc(editDepth, N, V);
+
   return {
-    vertexCount: V, srcX: mesh.srcX, srcY: mesh.srcY, dstX, dstY,
-    bandTris: mesh.bandTris, faceTris: mesh.faceTris, shade, faceWeight,
-    rmsPx: proj.rmsPx, maxShiftPx: maxShift, light,
+    vertexCount: V, srcX: mesh.srcX, srcY: mesh.srcY, dstX, dstY, depth: depthNdc,
+    bandTris: mesh.bandTris, faceTris, shade, faceWeight, shift, skin, faceWidthPx: faceW,
+    pose: poseFromRotation(Array.from(R) as never), pxPerCm: Math.hypot(m[3], m[4], m[5]),
+    rmsPx: proj.rmsPx, fitError: proj.rmsPx / faceW, maxShiftPx: maxShift, light,
   };
 }

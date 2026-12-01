@@ -74,6 +74,16 @@ describe('LocalLooksStore', () => {
     expect(ids).not.toContain('l3');
   });
 
+  it('says how many looks it had to drop, and ignores malformed stored entries', async () => {
+    const kv = new MemKV();
+    const s = new LocalLooksStore(kv);
+    for (let i = 0; i < MAX_LOOKS; i++) expect(await s.save(look(i))).toBe(0);
+    expect(await s.save(look(50))).toBe(1); // over the cap: the oldest went
+    kv.data.set('chom.looks.v1', JSON.stringify([null, 5, { id: 'x' }, look(7)])); // one bad record must not break saving
+    expect(await s.save(look(8))).toBe(0);
+    expect((await s.list()).map((l) => l.id)).toEqual(['l8', 'l7']);
+  });
+
   it('survives corrupt storage', async () => {
     const kv = new MemKV();
     kv.data.set('chom.looks.v1', '{not json');

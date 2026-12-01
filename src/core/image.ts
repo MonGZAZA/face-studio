@@ -78,10 +78,18 @@ export function fromSource(
 ): RGBAImage {
   const s = opts.maxSide ? Math.min(1, opts.maxSide / Math.max(srcW, srcH)) : 1;
   const w = Math.round(srcW * s), h = Math.round(srcH * s);
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const ctx = c.getContext('2d', { willReadFrequently: true })!;
+  // One scratch canvas reused across calls (a scan grabs a 1080p frame several times a second: a new canvas each time is
+  // a GC and readback-surface churn on phones). getImageData copies, so the returned pixels never alias it.
+  scratch ??= document.createElement('canvas');
+  if (scratch.width !== w) scratch.width = w;
+  if (scratch.height !== h) scratch.height = h;
+  const ctx = (scratchCtx ??= scratch.getContext('2d', { willReadFrequently: true })!);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, w, h);
   if (opts.mirror) { ctx.translate(w, 0); ctx.scale(-1, 1); }
   ctx.drawImage(src, 0, 0, w, h);
   const d = ctx.getImageData(0, 0, w, h);
   return { width: w, height: h, data: d.data };
 }
+let scratch: HTMLCanvasElement | null = null;
+let scratchCtx: CanvasRenderingContext2D | null = null;

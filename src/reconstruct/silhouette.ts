@@ -88,11 +88,24 @@ export interface SilhouetteOptions {
   capCm?: number;
   /** Ignore views less turned than this. Default 25 deg. */
   minYawDeg?: number;
+  /**
+   * The camera distance behind each view's perspective correction is an ESTIMATE (iris size under an assumed 63 deg
+   * field of view; front cameras run from ~55 to ~75 deg, i.e. the distance is off by about -15% / +25%). Unless
+   * false, the fit is repeated with the distances scaled by 0.8 / 1 / 1.25; a correction is kept only where all three
+   * agree on its direction, and its size is the smallest of the three. Measured on a 3 mm nose difference: assuming the
+   * distance 20% too small reads 0.7 mm, exact reads 3.0 mm, 25% too large reads 5.0 mm, so a profile silhouette
+   * can only ever be good to about +-2 mm; this keeps the damage bounded.
+   */
+  perspectiveSensitivity?: boolean;
 }
 
-export function refineWithSilhouettes(
-  positions: Float32Array, views: SilhouetteView[], opts: SilhouetteOptions & { triangles?: ArrayLike<number>; debug?: { yaw: number; v: number; why: string; dzMm?: number }[] } = {},
-): SilhouetteResult {
+/** The camera-distance scalings the estimate is repeated at. */
+export const PERSPECTIVE_SCALES = [0.8, 1, 1.25] as const;
+
+type FitOptions = SilhouetteOptions & { triangles?: ArrayLike<number>; debug?: { yaw: number; v: number; why: string; dzMm?: number }[] };
+
+/** One estimate of the depth correction along the profile chain (before spreading it over the face), for the views as given. */
+function estimateCorrections(positions: Float32Array, views: SilhouetteView[], opts: FitOptions): { smooth: Map<number, number>; viewsUsed: number } {
   const tris = opts.triangles ?? CANONICAL_TRIANGLES;
   const cap = opts.capCm ?? 0.6;
   const minYaw = opts.minYawDeg ?? 25;
@@ -215,6 +228,34 @@ export function refineWithSilhouettes(
     }
     if (raw.has(vi) && w > 0) smooth.set(vi, sum / w);
   });
+  return { smooth, viewsUsed };
+}
+
+export function refineWithSilhouettes(positions: Float32Array, views: SilhouetteView[], opts: FitOptions = {}): SilhouetteResult {
+  const n = positions.length / 3;
+  const chain = PROFILE_CHAIN.filter((i) => i < n);
+  const yNoseTop = positions[NOSE_TOP * 3 + 1], ySub = positions[SUBNASALE * 3 + 1], yLip = positions[LIP_BOTTOM * 3 + 1];
+
+  // Repeat the estimate with the camera distance scaled, and keep only what does not depend on it.
+  const sensitive = opts.perspectiveSensitivity !== false && views.some((v) => v.distanceCm && v.distanceCm > 8);
+  const scales = sensitive ? PERSPECTIVE_SCALES : ([1] as const);
+  const runs = scales.map((k) => estimateCorrections(
+    positions, k === 1 ? views : views.map((v) => (v.distanceCm ? { ...v, distanceCm: v.distanceCm * k } : v)), k === 1 ? opts : { ...opts, debug: undefined }));
+  const main = runs[scales.indexOf(1)];
+  const viewsUsed = main.viewsUsed;
+  let smooth = main.smooth;
+  if (sensitive) {
+    smooth = new Map();
+    for (const [vi, v1] of main.smooth) {
+      const vals = runs.map((r) => r.smooth.get(vi));
+      if (vals.some((x) => x === undefined)) continue;
+      const nums = vals as number[];
+      if (!nums.every((x) => Math.sign(x) === Math.sign(v1))) continue; // the direction itself depends on the distance: no
+      // The size does too (about 1 mm per 10% of distance error), so apply only what the most favourable plausible
+      // distance justifies: under-correcting is safe, overshooting is not.
+      smooth.set(vi, nums.reduce((best, x) => (Math.abs(x) < Math.abs(best) ? x : best), nums[0]));
+    }
+  }
 
   // Spread sideways: each vertex takes the chain's correction at its height, with a falloff in |x|.
   const out = new Float32Array(positions);

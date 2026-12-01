@@ -22,13 +22,13 @@ export function personMask(background: ArrayLike<number>): Float32Array {
   return out;
 }
 
-export async function refineProfile(model: FaceModel): Promise<ProfileFitStats | null> {
+export async function refineProfile(model: FaceModel, signal?: AbortSignal): Promise<ProfileFitStats | null> {
   // Prefer the full-resolution profile crops (new scans); fall back to the small hair views.
   type Src = { image: FaceModel['texture']; sim: SilhouetteView['sim']; yawDeg: number; distanceCm?: number; landmarks?: Float32Array; principal?: [number, number] };
   const pool: Src[] = model.profileViews?.length ? model.profileViews : (model.hairViews ?? []);
   const side = pool.filter((v) => Math.abs(v.yawDeg) >= 25)
     .sort((a, b) => Math.abs(b.yawDeg) - Math.abs(a.yawDeg)).slice(0, 4);
-  if (!side.length) return null;
+  if (!side.length) return { views: 0, maxCorrectionMm: 0 }; // nothing to fit (partial scan): not a failure
   let seg: ImageSegmenter | null = null;
   try {
     const [fileset, buf] = await Promise.all([
@@ -53,8 +53,10 @@ export async function refineProfile(model: FaceModel): Promise<ProfileFitStats |
         });
       } finally { res.close(); }
     }
+    if (signal?.aborted) return null;
     const r = refineWithSilhouettes(model.positions, views, { triangles: model.triangles });
     if (r.viewsUsed === 0) return { views: 0, maxCorrectionMm: 0 };
+    if (signal?.aborted) return null;
     model.positions = r.positions;
     if (import.meta.env.DEV) {
       console.info('[profile] views', r.viewsUsed, 'max correction mm', r.maxCorrectionMm.toFixed(2),
