@@ -56,17 +56,26 @@ const FS = `#version 300 es
 precision highp float; // mediump is fp16 on phone GPUs: 1 px taps near the frame edge would quantise
 in vec2 vUv; in vec2 vDstUv; in float vShade; in float vFace; in float vSharp; in float vSkin; in vec2 vScanUv; in float vFill; in float vGain;
 uniform sampler2D uTex; uniform sampler2D uScan; uniform float uUseScan; uniform sampler2D uMask; uniform sampler2D uPerson; uniform float uUsePerson; uniform float uUseMask; uniform vec2 uTexel;
-uniform float uSmooth; uniform float uTone; uniform float uRadius; out vec4 o;
+uniform float uSmooth; uniform float uTone; uniform float uRadius; uniform float uSharpen; uniform float uGrainKeep; out vec4 o;
 float lum(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 const vec2 DIRS[8] = vec2[8](vec2(1.0, 0.0), vec2(0.70710678, 0.70710678), vec2(0.0, 1.0), vec2(-0.70710678, 0.70710678),
                              vec2(-1.0, 0.0), vec2(-0.70710678, -0.70710678), vec2(0.0, -1.0), vec2(0.70710678, -0.70710678));
 void main() {
   vec3 c = texture(uTex, vUv).rgb;
-  // Resampling softens warped skin next to untouched skin: a light unsharp mask where the image moved.
-  if (vSharp > 0.0) { // most of the frame (the untouched background) skips the four extra reads; textureLod: no derivatives needed
+  // Grain-preserving resampling. A bilinear read between texels averages up to four camera pixels, which wipes out the sensor grain and
+  // the finest skin texture: moved skin looked waxy next to untouched skin (measured: 32-47% of the camera's fine-detail energy left).
+  // The loss depends only on where the read falls between texels: the variance of the blend is s = sum of the squared weights. Boosting the
+  // fine detail by about 1/sqrt(s) puts it back; reads that land on texel centres (all of the untouched frame) have s = 1 and are left alone.
+  vec2 fr = fract(vUv / uTexel - 0.5);
+  vec2 q = (1.0 - fr) * (1.0 - fr) + fr * fr;
+  // (The 4-tap unsharp mask restores less than its gain on fine grain, so the gain grows faster than y: g = y / (1 - 0.64 y), fitted to the
+  // exact gain that restores white grain at offsets from 0.1 to 0.5 texel.)
+  float y = inversesqrt(max(q.x * q.y, 0.25)) - 1.0;
+  float g = uSharpen * y / (1.0 - 0.64 * y);
+  if (g > 0.01) { // textureLod: no derivatives needed
     vec3 blur = 0.25 * (textureLod(uTex, vUv + vec2(uTexel.x, 0.0), 0.0).rgb + textureLod(uTex, vUv - vec2(uTexel.x, 0.0), 0.0).rgb
                       + textureLod(uTex, vUv + vec2(0.0, uTexel.y), 0.0).rgb + textureLod(uTex, vUv - vec2(0.0, uTexel.y), 0.0).rgb);
-    c += (c - blur) * 0.55 * vSharp;
+    c += (c - blur) * g;
   }
   c = clamp(c, 0.0, 1.0);
   // Hybrid 3D: where the warp stretches the camera pixels far beyond what they cover (a surface the camera never saw) the
@@ -86,7 +95,13 @@ void main() {
       wide += texture(uTex, vUv + d * r4).rgb;
     }
     vec3 smoothed = acc / wsum;
-    c = mix(c, smoothed, uSmooth * vSkin);
+    // Frequency separation (how retouchers keep skin real): the smoothing evens out blotches and uneven texture at the filter's scale, then the
+    // finest layer (pores, the camera's grain: the pixel minus its 1-texel neighbours) is laid back on top, so smoothed skin does not turn
+    // into plastic (note 82).
+    vec3 near4 = 0.25 * (textureLod(uTex, vUv + vec2(uTexel.x, 0.0), 0.0).rgb + textureLod(uTex, vUv - vec2(uTexel.x, 0.0), 0.0).rgb
+                       + textureLod(uTex, vUv + vec2(0.0, uTexel.y), 0.0).rgb + textureLod(uTex, vUv - vec2(0.0, uTexel.y), 0.0).rgb);
+    vec3 fine = c - near4;
+    c = mix(c, smoothed, uSmooth * vSkin) + fine * (uSmooth * vSkin * uGrainKeep);
     // Even tone: pull the colour (not the brightness) toward the wider surroundings.
     vec3 mean = wide / 8.0;
     vec3 mn = mean / max(lum(mean), 0.02);
@@ -107,6 +122,14 @@ void main() {
   }
   o = vec4(warped, 1.0);
 }`;
+
+/** Shader constants, mutable only for the dev inspection harness (docs/mirror-oracle.js). */
+// sharpen: strength of the grain-preserving resampling. 1 (the fitted curve as is) keeps 0.99-1.06 of the camera's fine-detail energy in
+// moved skin at sensor noise 2-8 grey levels and 0-30 deg turns, against 0.32-0.47 with no correction and 0.49-0.78 with the earlier fixed
+// unsharp mask; the picture error against the true render is unchanged (note 82).
+// grainKeep: how much of the finest layer the Smooth slider lays back (frequency separation). 0.4 keeps 0.97-1.06 of the camera's
+// fine-detail energy at Smooth 0.25-1 (0.60-0.79 without it; 1.0 overshot to 1.3-1.75).
+export const LIVE_TUNING = { sharpen: 1, grainKeep: 0.4 };
 
 const SKIN_LUMA_POINTS = [LM.cheekLeft, LM.cheekRight, LM.forehead, LM.noseBridge];
 
@@ -160,6 +183,7 @@ function makeGl(canvas: HTMLCanvasElement) {
   const uMask = gl.getUniformLocation(prog, 'uMask'), uUseMask = gl.getUniformLocation(prog, 'uUseMask'), uTexel = gl.getUniformLocation(prog, 'uTexel');
   const uScan = gl.getUniformLocation(prog, 'uScan'), uUseScan = gl.getUniformLocation(prog, 'uUseScan');
   const uPerson = gl.getUniformLocation(prog, 'uPerson'), uUsePerson = gl.getUniformLocation(prog, 'uUsePerson');
+  const uSharpen = gl.getUniformLocation(prog, 'uSharpen'), uGrainKeep = gl.getUniformLocation(prog, 'uGrainKeep');
   const uSmooth = gl.getUniformLocation(prog, 'uSmooth'), uTone = gl.getUniformLocation(prog, 'uTone'), uRadius = gl.getUniformLocation(prog, 'uRadius');
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
 
@@ -187,6 +211,7 @@ function makeGl(canvas: HTMLCanvasElement) {
       gl.viewport(0, 0, w, h);
       gl.useProgram(prog); gl.bindVertexArray(vao);
       gl.uniform2f(uSize, w, h); gl.uniform2f(uTexel, 1 / w, 1 / h);
+      gl.uniform1f(uSharpen, LIVE_TUNING.sharpen); gl.uniform1f(uGrainKeep, LIVE_TUNING.grainKeep);
       gl.uniform1f(uSmooth, warp ? skinAmt.smooth : 0); gl.uniform1f(uTone, warp ? skinAmt.tone : 0);
       gl.uniform1f(uRadius, warp ? skinRadiusPx(warp.faceWidthPx) : 2);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);

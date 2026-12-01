@@ -583,6 +583,12 @@ loop got nothing, forever ("detector not ready for 37 s ..."). Reproduced in the
 - Dev only: `window.__detector` exposes the app's tracker instance to the console (a second import of the module
   makes a second tracker, which hid the bug in my first test).
 
+### Live-mirror picture oracle (`docs/mirror-oracle.js`)
+
+Runs the mirror's real tracker, warp and WebGL shader on a rendered head and scores the output against the true edited render at
+the same pose, plus the camera-grain ratio inside the edited region (open the studio with the sample face, run the file in the
+console, then `await __mo.setup()` and `__mo.measure(yaw, presetId, { noise: 4 })`). Notes 80 and 82 in `docs/RESEARCH_NOTES.md`.
+
 ### End-to-end scan test without a phone (`docs/virtual-scan.js`)
 
 A "virtual head" renders the scanned 3D face on a canvas, turns it like a person following the prompts
