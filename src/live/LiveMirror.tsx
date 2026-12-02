@@ -792,9 +792,9 @@ export function LiveMirror({ base, edited: planned, triangles, skin, scan, onClo
               ))}
             </div>
           )}
-          <div className="live-mirror__intensity" role="radiogroup" aria-label={tr('How strongly to show the change')}>
+          <div className="live-mirror__intensity" role="group" aria-label={tr('How strongly to show the change')}>
             {(Object.keys(LIVE_INTENSITY) as LiveIntensity[]).map((k) => (
-              <button key={k} type="button" role="radio" aria-checked={intensity === k} className={`live-chip${intensity === k ? ' is-on' : ''}`} onClick={() => setIntensity(k)}>
+              <button key={k} type="button" aria-pressed={intensity === k} className={`live-chip${intensity === k ? ' is-on' : ''}`} onClick={() => setIntensity(k)}>
                 {intensityLabels[k]}{k === 'real' ? '' : ` ×${LIVE_INTENSITY[k]}`}
               </button>
             ))}
