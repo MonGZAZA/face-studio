@@ -1298,6 +1298,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
 
   return (
     <div className={`studio screen-enter${sheetCollapsed ? ' is-collapsed' : ''}`} role="main" aria-label={tr('Face studio')}>
+      <h1 className="sr-only">{tr('Face studio')}</h1>
       <section className="stage" ref={stageRef} aria-label={tr('Preview')}>
         <div className={`viewer${showPhoto ? ' is-hidden' : ''}`} ref={viewerHost}>
           {viewerError && <div className="viewer-error">{viewerError}</div>}

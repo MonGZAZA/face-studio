@@ -26,3 +26,10 @@ describe('expandable notes', () => {
     expect(styles).toMatch(/details\.chom-note > summary \{[^}]*min-height: 44px/);
   });
 });
+
+describe('studio headings', () => {
+  it('the studio has a page heading for screen-reader heading navigation (note 102)', () => {
+    const studio = readFileSync(new URL('../studio/StudioScreen.tsx', import.meta.url), 'utf8');
+    expect(studio).toMatch(/<h1 className="sr-only">\{tr\('Face studio'\)\}<\/h1>/);
+  });
+});
