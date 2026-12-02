@@ -1,6 +1,6 @@
 /** CHOM platform sections inside the Looks tab: saved looks and matching procedures. */
 import type { SavedLook } from '../chom/looksStore';
-import { formatPrice, type ProcedureMatch } from '../chom/procedures';
+import { NOT_SIMULATED, formatPrice, type ProcedureMatch } from '../chom/procedures';
 import { IconClose } from '../ui/icons';
 import { getLang, tr } from '../i18n';
 
@@ -77,6 +77,10 @@ export function ProceduresSection({ matches, notAchievable, onOpen }: {
         </p>
       )}
       <p className="chom-note">{tr('Indicative price ranges from CHOM partner clinics where listed. A simulation, not a medical prediction: a licensed surgeon will advise what suits you.')}</p>
+      <details className="chom-note">
+        <summary>{tr("What this simulation can't show")}</summary>
+        <ul>{NOT_SIMULATED.map((n) => <li key={n.name}>{tr(n.name)}: {tr(n.reason)}</li>)}</ul>
+      </details>
     </section>
   );
 }
