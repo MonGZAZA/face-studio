@@ -582,6 +582,7 @@ function Intro({ onStart, onCancel }: { onStart(): void; onCancel(): void }) {
         <Tip icon={<SunIcon />} title="Find soft, even light" th="อยู่ในที่ที่มีแสงสว่างเพียงพอ" />
         <Tip icon={<GlassesIcon />} title="Take off your glasses" th="ถอดแว่นตา" />
         <Tip icon={<HairIcon />} title="Keep hair off your forehead" th="เปิดหน้าผากให้เห็นชัด" />
+        <Tip icon={<NeutralFaceIcon />} title="Relax your face, lips closed" th="ทำหน้านิ่ง ปิดปากเบา ๆ" />
       </ul>
       <div className="scan-actions">
         <button type="button" className="scan-btn scan-btn--primary" onClick={onStart}>Start scan</button>
@@ -712,6 +713,7 @@ const Svg = ({ children, size = 24 }: { children: ReactNode; size?: number }) =>
 const Chevron = () => <Svg><path d="M15 5l-7 7 7 7" /></Svg>;
 const CloseIcon = () => <Svg><path d="M6 6l12 12M18 6L6 18" /></Svg>;
 const SunIcon = () => <Svg><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></Svg>;
+const NeutralFaceIcon = () => <Svg><circle cx="12" cy="12" r="9" /><path d="M8.5 10h.01M15.5 10h.01M9 15.5h6" /></Svg>;
 const GlassesIcon = () => <Svg><circle cx="6.5" cy="14" r="3.5" /><circle cx="17.5" cy="14" r="3.5" /><path d="M10 14h4M3 13l1.5-6M21 13l-1.5-6" /><path d="M3 3l18 18" /></Svg>;
 const HairIcon = () => <Svg><path d="M5 12a7 7 0 0 1 14 0v2a7 7 0 0 1-14 0z" /><path d="M5 11c3 0 6-2 7-5 1 3 4 5 7 5" /></Svg>;
 const LockIcon = () => <Svg size={14}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Svg>;
