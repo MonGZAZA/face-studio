@@ -19,3 +19,10 @@ describe('live mirror options accessibility', () => {
     expect(Number(m?.[1])).toBeGreaterThanOrEqual(40);
   });
 });
+
+describe('expandable notes', () => {
+  it('the "what this simulation cannot show" summary is a 44 px row (note 100)', () => {
+    const styles = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+    expect(styles).toMatch(/details\.chom-note > summary \{[^}]*min-height: 44px/);
+  });
+});

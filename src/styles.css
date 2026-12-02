@@ -736,6 +736,9 @@ p { margin: 0; }
 .chom-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .chom-section-head h3 { font-size: 15px; }
 .chom-empty, .chom-note { font-size: 13px; color: var(--text-2); line-height: 1.45; margin: 6px 0 0; }
+/* The expandable 'what this simulation can't show' note: a full-width, finger-sized row (was a 19 px line). */
+details.chom-note > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+details.chom-note ul { margin: 0 0 6px; padding-left: 18px; }
 .saved-looks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .saved-look { position: relative; }
 .saved-look-main {
