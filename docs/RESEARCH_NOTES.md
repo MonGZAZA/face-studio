@@ -872,3 +872,8 @@ The Real / Clear / Strong switch (note 90) was a `role="radiogroup"` of buttons 
 **Change.** A "Delete my saved data from this device" link on the welcome screen (one confirmation, English and Thai) calls `chom/forget.ts`: removes every `chom.*` key from localStorage and sessionStorage, leaves other sites' keys alone, never throws on blocked storage, then reloads (which also clears the in-memory face, which is never written anywhere). Verified in the browser: with three keys set, the click left only the foreign one. Guard: `chom/forget.test.ts`. 590 tests pass.
 
 **Not covered, for the user / DPO:** the service worker's cache holds only app files (model, wasm, bundles, demo image), no personal data, and is not removed by this button; a clinic-side record of consent (if the clinic keeps one) is outside this app.
+
+
+## 95. Loop pass 4, area 11 (languages): nothing to change
+
+Checked in Thai mode that every look name and description (8 looks, 6 nose shapes) and every slider label and description (all `CONTROL_SPECS`) has a Thai entry: 0 missing. The new mirror strings (note 90) and the delete-data strings (note 94) are covered by `sourceHygiene.test.ts`. Not checkable here: the quality of the Thai wording itself (a Thai reader is still an open item in the README).
