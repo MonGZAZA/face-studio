@@ -957,3 +957,8 @@ Continued from 104c. On the hair layer (render order 2) the dot survives switchi
 ## 104e. Loop pass 20, area 15 (docs): the README now describes the current app
 
 The README had no mention of the live mirror's looks and strength switch, the new look sizes, the delete-data button, the "cannot show" list, the consultation questions, share-sheet delivery or the open items the loop logged. Added a "Latest changes" section (before "Known limitations") that summarises each with the note number that holds the numbers and sources. Docs only; no code changed.
+
+
+## 104f. Loop pass 21, area 8: could not render the A4 report in the dev browser this pass
+
+Tried to render the clinical A4 report in the dev browser (to see whether a "not simulated" line fits at the foot, note 99c) by intercepting `URL.createObjectURL`. The photo snapshot came out (1024 x 1024, with the "CHOM Face Studio . simulation" watermark, which is a good honest default), but the 3D report never produced a blob within 30 s through the share menu in the headless pane (the report path switches to the 3D view, waits 400 ms and captures several views, and the pane's WebGL / timing is too slow or the click did not reach the report item). Nothing changed. The line stays on the list: a test-only way to build the report without the UI (call `buildClinicalReport` with fixed tiles and measurements, then look at the PNG) is the reliable route.
