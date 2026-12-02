@@ -982,3 +982,8 @@ Closes the gap logged in notes 99c / 104f. Built the A4 report directly in the d
 ## 106c. Loop pass 25, area 12: colour contrast of the palette - all text colours pass AA
 
 Computed WCAG 2.x contrast ratios ([formula](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)) for the text colours of `styles.css` on the four dark surfaces (the translucent text colours composited over each surface): `--text` 10.1-16.4, `--text-2` (72%) 6.1-8.8, `--text-3` (60%) 4.8-6.4, gold 400 / 500 4.8-10.4, rose 300 / 400 4.5-10.7, good 6.5-10.6, warn 4.7-7.6. Every pair is at or above 4.5:1 (the AA minimum for body text), the lowest being rose-400 and `--text-3` on the lightest surface (4.5 and 4.8). Not covered: text drawn over the camera picture in the live mirror (depends on the scene; the chips and the status pill sit on translucent dark backgrounds with blur) and the red / amber edge glow, which carries no text. Nothing changed. Live site checked at the start of the pass: 200.
+
+
+## 106d. Loop pass 26, area 15: dependency check and safe updates
+
+`npm audit --omit=dev`: 0 vulnerabilities (also after adding the two font packages, note 106). Four packages had newer versions inside their allowed range: `@types/react` 19.3.0 -> 19.3.3, `@vitejs/plugin-react` 6.3.0 -> 6.3.1, `vite` 8.3.8 -> 8.4.1, `vitest` 5.1.1 -> 5.1.2. Updated with `npm update` (only `package-lock.json` changes), then: tsc clean, 607 tests pass, production build OK, and the built app opened the studio from the sample face in a browser with no failed requests. Deployed. Not updated: nothing outside the allowed ranges.
