@@ -785,3 +785,8 @@ The tracker, the iris-based distances and the live mirror's perspective all assu
 **Measured (face width in px, error ratio):** 462 px 0.71, 322 px 0.65, 230 px 0.61, 160 px 0.61, and 1.4x larger than the default 0.62. The edit is reproduced as well on a small face as on a large one. Below about 115 px (zoom 0.25) the tracker returns no face, so the mirror shows no edit instead of a wrong one, and `liveHealth` already tells the user "Move closer" (`far`). **Decision: nothing to change** (note 36). Sources: none new; this is a generalisation check on the recipe of notes 73-78.
 
 Still unmeasurable without real footage: motion blur, rolling shutter, real hands, glasses and beards on the real tracker.
+
+
+## 86. Realism pass: grain kept across sensor noise levels - holds, nothing changed
+
+Mirror oracle, preset Thai trend, grain-energy ratio of output / input in the edited region (1 = the camera's grain kept), sensor noise 2 / 4 / 8 / 12 grey levels: 1.00 / 0.98 / 0.97 / 0.97 face-on, 1.17 / 1.04 / 1.01 / 1.00 at 30 deg yaw. Picture error ratio unchanged by noise (0.70-0.71 face-on, 0.53-0.54 at 30 deg). On a nearly noise-free frame the ratio reads 1.2-1.5, but the denominator is then a tiny number (a render has almost no grain), and real cameras are never that clean. **Decision: nothing to change** (note 36). Together with notes 82 and 85 the realism and accuracy measurements are flat; further gains need real-camera footage.
