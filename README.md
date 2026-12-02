@@ -384,6 +384,16 @@ The rounds below are history; this is how the mirror works now. Every number is 
 
 Hosting, response headers (CSP, Permissions-Policy), caching, and exactly what leaves the device: see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## Latest changes (notes 85-104 in docs/RESEARCH_NOTES.md)
+
+- **Looks are sized like real procedures** (`edit/controls.ts`, note 91): each look is scaled to the typical surgical amounts in the literature (chin advancement about 4.5 mm, lips about 1-2 mm, alar base 4-5 mm, jaw a few mm per side) as far as the naturalness limiter allows; the researched figures and sources are in the note.
+- **Live mirror** (`live/LiveMirror.tsx`): the looks and a strength switch sit on the right side. **Real** shows the plan as planned, **Clear x1.6** (default) and **Strong x2.2** scale only the shape change, and the header always says when the plan is shown stronger. With an empty plan it says so instead of showing an unedited face. The warp band follows the visible nose / lip outline on turned heads (note 89).
+- **Camera field of view** is measured from the scan and remembered per camera (note 84); the live site is served from a sub-path (see `docs/DEPLOYMENT.md`, `npm run deploy:pages`), and the service worker revalidates pages so a reload right after a release shows the new build (note 93); a tab left open across a release reloads once when a lazy file has gone (note 99).
+- **Privacy:** "Delete my saved data from this device" on the welcome screen removes every `chom.*` key (note 94).
+- **Plan panel:** a collapsed "What this simulation can't show" list (ears, neck, hairline, septoplasty; note 98) and "Questions to ask at your consultation" (note 103), both in English and Thai.
+- **Sharing:** the consultation summary and the A4 report open the phone's share sheet where files can be shared, otherwise they download (note 101).
+- **Open items** the loop logged for real devices or a Thai reader: notes 96 (a half-size mask model), 99b (Thai norm tables), 99c (the reports do not mention what is not simulated) and 104 (effect of the new scan tip on real scans).
+
 ## Known limitations
 
 - **Face only.** No ears, hair or back of the head. The neck is a simple stand-in, not scanned.

@@ -952,3 +952,8 @@ Bisected with dev-only handles (`window.__viewer`, `window.__model`) on the samp
 ## 104d. Loop pass 19: the forehead dot is the hair texture itself - closed as cosmetic
 
 Continued from 104c. On the hair layer (render order 2) the dot survives switching it to front faces only, and with depth writing off, and disappears only when its front faces are hidden, so it is not a draw-order artefact. The fitted hair texture (512 x 256, built from the photo's fringe) has a darker patch about 12 x 12 texels wide at (260-264, 96-102): luminance 20-27 against 35-50 around it, i.e. a gap between two strands of the sample face's fringe, drawn through the semi-transparent forehead band of the "Full head" blend. So it is real image content, not a bug in the geometry, normals, colours or blending. **Decision:** closed, not changed (note 36). If it ever bothers a clinic, the fix would be to smooth the hair texture where the fringe meets the forehead (a blur of the lowest 8 texel rows), measured on real scans with fringes first.
+
+
+## 104e. Loop pass 20, area 15 (docs): the README now describes the current app
+
+The README had no mention of the live mirror's looks and strength switch, the new look sizes, the delete-data button, the "cannot show" list, the consultation questions, share-sheet delivery or the open items the loop logged. Added a "Latest changes" section (before "Known limitations") that summarises each with the note number that holds the numbers and sources. Docs only; no code changed.
