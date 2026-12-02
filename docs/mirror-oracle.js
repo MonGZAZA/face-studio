@@ -85,6 +85,46 @@
     }
     return n ? e / n : 0;
   };
+  /**
+   * Source and truth frames through a camera model (both get the same degradation: the camera sees the edited face the same way).
+   * cam: { blurDeg: head turn during the exposure (motion blur = mean of renders across it), shutterDeg: head turn during the rolling
+   * shutter's read-out (row r shows the head at yaw + shutterDeg * (r / H - 0.5)), gain: exposure multiplier, tint: [r, g, b] multipliers,
+   * jpeg: quality 0..1 (lossy encode / decode) }. Returns { S, T } for measure(..., { frames }).
+   */
+  mo.frames = async (yaw, preset, cam = {}) => {
+    const v = mo.viewer, model = mo.model;
+    const edited = mo.engine.apply(mo.edit.PRESETS.find((p) => p.id === preset).params).positions;
+    const shot = (pos) => {
+      v.updatePositions(pos);
+      const n = cam.blurDeg || cam.shutterDeg ? 7 : 1;
+      const yaws = Array.from({ length: n }, (_, k) => (n === 1 ? yaw : yaw + ((cam.blurDeg || cam.shutterDeg) * (k / (n - 1) - 0.5))));
+      const shots = yaws.map((y) => mo.render(y));
+      const out = document.createElement('canvas'); out.width = W; out.height = H;
+      const o = out.getContext('2d');
+      if (cam.shutterDeg) { for (let k = 0; k < n; k++) { const y0 = Math.round((k * H) / n), y1 = Math.round(((k + 1) * H) / n); o.drawImage(shots[k], 0, y0, W, y1 - y0, 0, y0, W, y1 - y0); } }
+      else if (n > 1) { const acc = new Float32Array(W * H * 4); for (const s of shots) { const d = s.getContext('2d').getImageData(0, 0, W, H).data; for (let i = 0; i < acc.length; i++) acc[i] += d[i] / n; } const id = o.createImageData(W, H); for (let i = 0; i < acc.length; i++) id.data[i] = acc[i]; o.putImageData(id, 0, 0); }
+      else o.drawImage(shots[0], 0, 0);
+      if (cam.gain || cam.tint) {
+        const id = o.getImageData(0, 0, W, H), d = id.data, g = cam.gain ?? 1, t = cam.tint ?? [1, 1, 1];
+        for (let i = 0; i < d.length; i += 4) { d[i] *= g * t[0]; d[i + 1] *= g * t[1]; d[i + 2] *= g * t[2]; }
+        o.putImageData(id, 0, 0);
+      }
+      return out;
+    };
+    const finish = async (cv) => {
+      let out = cv;
+      if (cam.jpeg) {
+        const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', cam.jpeg));
+        const bmp = await createImageBitmap(blob);
+        out = document.createElement('canvas'); out.width = W; out.height = H; out.getContext('2d').drawImage(bmp, 0, 0);
+      }
+      out.videoWidth = W; out.videoHeight = H; out.currentTime = Math.random();
+      return out;
+    };
+    const T = await finish(shot(edited)), S = await finish(shot(model.positions));
+    v.updatePositions(model.positions);
+    return { S, T };
+  };
   mo.shadingOpts = async (yaw, preset) => {
     const sh = await import('/src/live/shading.ts');
     const ed = mo.engine.apply(mo.edit.PRESETS.find((p) => p.id === preset).params).positions;
@@ -95,8 +135,10 @@
   mo.measure = (yaw, preset, opts = {}) => {
     const v = mo.viewer, model = mo.model;
     const edited = mo.engine.apply(mo.edit.PRESETS.find((p) => p.id === preset).params).positions;
-    v.updatePositions(edited); const T = mo.render(yaw);
-    v.updatePositions(model.positions); const S = mo.render(yaw);
+    // opts.frames = { S, T }: pre-rendered (e.g. degraded by a camera model) source and truth frames, see mo.frames().
+    let T, S;
+    if (opts.frames) ({ S, T } = opts.frames);
+    else { v.updatePositions(edited); T = mo.render(yaw); v.updatePositions(model.positions); S = mo.render(yaw); }
     const Sn = mo.noisy(S, opts.noise ?? 0, 11);
     // The tracker runs in video mode (it carries state between frames): 10 frames settle it after a jump to a new pose. Pass
     // opts.landmarks (a previous result's .lm) to score several variants on IDENTICAL tracking: run-to-run tracker differences are larger than
