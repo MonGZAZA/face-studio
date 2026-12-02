@@ -12,12 +12,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Not render-blocking: the page paints with the system font stack and swaps when the web fonts arrive (display=swap), so a slow or blocked
-         Google Fonts connection (clinic wifi, offline) cannot hold up the first paint. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" /></noscript>
+    <!-- Fonts (Mitr, Noto Sans Thai) are bundled with the app (src/fonts.ts): no request to Google Fonts, so a visit does not tell a third party who is using the app, and they work offline (note 106). -->
   </head>
   <body>
     <div id="root"></div>

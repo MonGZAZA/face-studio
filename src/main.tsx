@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import './fonts';
 import './styles.css';
 import { publicUrl } from './basePath';
 import { installChunkReload } from './chunkReload';

@@ -17,7 +17,7 @@ Pages cannot set the response headers below (CSP, Permissions-Policy, cache cont
 
 Measured by reading every network call in `src/` and checking the production bundle (`src/privacy.test.ts` keeps this true):
 
-- **Requests the app makes:** same-origin files only (`/models/*`, `/wasm/*`, `/assets/*`, `/demo/*`), plus Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) for the Mitr and Noto Sans Thai faces.
+- **Requests the app makes:** same-origin files only (`/models/*`, `/wasm/*`, `/assets/*`, `/demo/*`). The Mitr and Noto Sans Thai fonts are bundled (`src/fonts.ts`, `@fontsource`, SIL OFL), so nothing is requested from Google Fonts (note 106).
 - **Face data:** camera frames, photos, landmarks and the 3D model stay in the browser (detection runs in WebAssembly / WebGL on the device). The dev-only upload endpoints (`/__dev/*`, used by `npm run dev:phone`) are compiled out of production builds (tested).
 - **Analytics:** `track()` keeps coarse events (a choice, a count) in an in-memory buffer of 200. Nothing is sent anywhere unless the host calls `setAnalyticsSink(fn)`; the property names are allow-listed by test (no image, landmark, thumbnail, name, free text).
 - **Stored on the device (localStorage):** the language, the consent record (version + timestamp), "tour done", the studio's head / hair view choices, the mask guard flag. No face data.
@@ -32,8 +32,8 @@ Content-Security-Policy:
   default-src 'self';
   script-src 'self' 'wasm-unsafe-eval';
   worker-src 'self' blob:;
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src https://fonts.gstatic.com;
+  style-src 'self' 'unsafe-inline';
+  font-src 'self';
   img-src 'self' data: blob:;
   media-src 'self' blob:;
   connect-src 'self';
