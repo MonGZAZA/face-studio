@@ -11,9 +11,11 @@
  * Slider values: the engine reports `effective` in slider units (its soft knee is inverted), so the
  * thumb shows what is really applied and writing it back reproduces the same face.
  */
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
+import {
+  useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
 import type { ApplyResult, EditEngine, EditParams, FaceModel, FeatureId, HealSpot, Preset } from '../core/types';
 import { createImage, toCanvas, type RGBAImage } from '../core/image';
+import { shareOrDownload } from './deliver';
 import { createEditEngine, NOSE_SHAPES } from '../edit';
 import { balanceFeature, NOSE_BALANCE, PROFILE_BALANCE } from '../edit/suggest';
 import { createPhotoRenderer, createPreviewPhotoRenderer } from '../photo';
@@ -1103,18 +1105,26 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
         before, after, crop, procedures: procedures.matches, metricsBefore, metricsAfter,
         naturalness: result.naturalness, th: getLang() === 'th',
       });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `chom-consultation-${Date.now()}.png`;
-      document.body.appendChild(a); a.click(); a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-      showToast('Image saved', 'success');
+      await deliverImage(blob, `chom-consultation-${Date.now()}.png`, 'My CHOM consultation summary');
     } catch (err) {
       console.error(err);
       showToast('Couldn’t save the image', 'limit');
     } finally {
       setBusyReport(false);
     }
+  };
+
+  /** Share sheet on phones, download elsewhere (notes: deliver.ts); a cancelled sheet is silent. */
+  const deliverImage = async (blob: Blob, name: string, title: string) => {
+    const file = new File([blob], name, { type: 'image/png' });
+    const how = await shareOrDownload(file, title, () => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+    if (how === 'saved') showToast('Image saved', 'success');
   };
 
   // ---- Clinical 3D report (standard views x before / after / change map + measurement table) ------
@@ -1141,12 +1151,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
       const blob = await buildClinicalReport({
         tiles, metricsBefore, metricsAfter, procedures: procedures.matches, naturalness: result.naturalness, th: getLang() === 'th',
       });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `chom-3d-report-${Date.now()}.png`;
-      document.body.appendChild(a); a.click(); a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-      showToast('Image saved', 'success');
+      await deliverImage(blob, `chom-3d-report-${Date.now()}.png`, 'My CHOM 3D consultation report');
     } catch (err) {
       console.error(err);
       showToast('Couldn’t save the image', 'limit');
