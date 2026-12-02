@@ -94,13 +94,13 @@ describe('catalogue', () => {
     }
   });
 
-  it('has 5-6 presets that only use known controls with subtle values', () => {
+  it('has 5-6 presets that only use known controls with values inside the slider range', () => {
     expect(engine.presets.length).toBeGreaterThanOrEqual(5);
     for (const p of engine.presets) {
       expect(p.label.length).toBeGreaterThan(0);
       for (const [id, v] of Object.entries(p.params)) {
         expect(allIds).toContain(id);
-        expect(Math.abs(v)).toBeLessThanOrEqual(0.6);
+        expect(Math.abs(v)).toBeLessThanOrEqual(1); // sizes follow the typical surgical amounts (note 91), not 'subtle' fractions
       }
     }
   });

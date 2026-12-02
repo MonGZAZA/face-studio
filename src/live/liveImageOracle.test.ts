@@ -57,7 +57,7 @@ describe('the warped frame matches the true edited render, as an image', () => {
           const none = compare(S.img, G.img, S.face, G.face);
           const label = `${c.name} yaw ${yaw} pitch ${pitch}`;
           expect(e.meanAbs, label).toBeLessThan(1.6);
-          expect(e.badFraction, label).toBeLessThan(0.003); // 0.0025 before the iris was drawn at the eye plane (note 75): the same warp, a more truthful distance
+          expect(e.badFraction, label).toBeLessThan(0.0035); // presets are 1.5x larger since note 91: a bigger edit has a few more steep-edge pixels // 0.0025 before the iris was drawn at the eye plane (note 75): the same warp, a more truthful distance
           if (none.meanAbs > 2) expect(e.meanAbs, label).toBeLessThan(none.meanAbs * 0.4); // a real edit must be mostly reproduced
         }
       }

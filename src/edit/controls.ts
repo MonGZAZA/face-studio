@@ -124,48 +124,53 @@ export const FEATURE_LABELS: Record<Exclude<FeatureId, 'skin'>, string> = {
 /** Feature order shown in the UI. */
 export const FEATURE_ORDER: Exclude<FeatureId, 'skin'>[] = ['face', 'jaw', 'nose', 'eyes', 'brows', 'lips'];
 
+/**
+ * Preset sizes follow the typical surgical amounts in the literature (note 91), as far as the naturalness limiter allows: e.g. chin advancement
+ * ~4.5 mm (sliding genioplasty series, 2-7 mm), lip filler ~1 mL (about 1.5-2 mm of lip height), alar base ~4-5 mm in total, jaw width a few mm per side.
+ * Earlier values (0.3-3 mm at most) were about a third of that.
+ */
 export const PRESETS: Preset[] = [
   {
     id: 'soft-vline',
     label: 'Soft V-line',
     description: 'Gently tapered jaw and slimmer lower cheeks',
-    params: { 'face.vline': 0.5, 'jaw.width': -0.3, 'face.cheekFullness': -0.2, 'chin.length': 0.15 },
+    params: { 'face.vline': 0.75, 'jaw.width': -0.45, 'face.cheekFullness': -0.3, 'chin.length': 0.22 },
   },
   {
     id: 'refined-nose',
     label: 'Refined nose',
     description: 'Slimmer nostrils, neater tip and a touch more bridge',
-    params: { 'nose.width': -0.4, 'nose.tipSize': -0.4, 'nose.bridge': 0.3, 'nose.tipRotation': 0.15 },
+    params: { 'nose.width': -0.6, 'nose.tipSize': -0.6, 'nose.bridge': 0.45, 'nose.tipRotation': 0.22 },
   },
   {
     id: 'brighter-eyes',
     label: 'Brighter eyes',
     description: 'Slightly larger eyes with a lifted outer corner',
-    params: { 'eyes.size': 0.35, 'eyes.tilt': 0.25, 'brows.height': 0.15 },
+    params: { 'eyes.size': 0.77, 'eyes.tilt': 0.55, 'brows.height': 0.33 },
   },
   {
     id: 'double-eyelid',
     label: 'Double eyelid',
     description: 'Natural tapered crease, slightly more open eyes and inner corner',
-    params: { 'eyes.crease': 0.6, 'eyes.opening': 0.25, 'eyes.innerCorner': 0.25 },
+    params: { 'eyes.crease': 1, 'eyes.opening': 0.55, 'eyes.innerCorner': 0.55 },
   },
   {
     id: 'fuller-lips',
     label: 'Fuller lips',
     description: 'Natural-looking volume with softly lifted corners',
-    params: { 'lips.upper': 0.4, 'lips.lower': 0.3, 'lips.corners': 0.25 },
+    params: { 'lips.upper': 0.76, 'lips.lower': 0.57, 'lips.corners': 0.47 },
   },
   {
     id: 'balanced-profile',
     label: 'Balanced profile',
     description: 'Stronger chin and bridge for a harmonious side view',
-    params: { 'chin.projection': 0.4, 'nose.bridge': 0.3, 'nose.tipProjection': 0.15, 'chin.length': 0.1 },
+    params: { 'chin.projection': 0.6, 'nose.bridge': 0.45, 'nose.tipProjection': 0.22, 'chin.length': 0.15 },
   },
   {
     id: 'youthful-volume',
     label: 'Youthful volume',
     description: 'Soft fullness at temples, mid-cheeks and smile lines, like fat grafting',
-    params: { 'face.temples': 0.4, 'face.midface': 0.35, 'face.nasolabial': 0.4, 'face.forehead': 0.25, 'eyes.underEye': 0.3, 'face.jowls': 0.3 },
+    params: { 'face.temples': 0.6, 'face.midface': 0.52, 'face.nasolabial': 0.6, 'face.forehead': 0.38, 'eyes.underEye': 0.45, 'face.jowls': 0.45 },
   },
   {
     id: 'balanced-symmetry',
@@ -178,12 +183,12 @@ export const PRESETS: Preset[] = [
     label: 'Thai trend',
     description: 'Higher bridge, slimmer nose and a soft V-line',
     params: {
-      'nose.bridge': 0.5,
-      'nose.width': -0.35,
-      'nose.tipProjection': 0.2,
-      'face.vline': 0.45,
-      'jaw.width': -0.25,
-      'chin.projection': 0.2,
+      'nose.bridge': 0.7,
+      'nose.width': -0.49,
+      'nose.tipProjection': 0.28,
+      'face.vline': 0.63,
+      'jaw.width': -0.35,
+      'chin.projection': 0.28,
     },
   },
 ];
@@ -194,15 +199,15 @@ export const PRESETS: Preset[] = [
  */
 export const NOSE_SHAPES: Preset[] = [
   { id: 'nose-natural', label: 'Natural refine', description: 'A little higher bridge and a neater, more defined tip.',
-    params: { 'nose.bridge': 0.3, 'nose.tipSize': -0.3, 'nose.tipDefinition': 0.4, 'nose.width': -0.2 } },
+    params: { 'nose.bridge': 0.45, 'nose.tipSize': -0.45, 'nose.tipDefinition': 0.6, 'nose.width': -0.3 } },
   { id: 'nose-korean', label: 'Soft K-style', description: 'Soft, smooth bridge, slightly lifted small tip, slimmer nostrils.',
-    params: { 'nose.radix': 0.3, 'nose.bridge': 0.45, 'nose.bridgeLower': 0.2, 'nose.tipRotation': 0.35, 'nose.tipProjection': 0.3, 'nose.tipSize': -0.35, 'nose.tipWidth': -0.3, 'nose.supratip': -0.3, 'nose.width': -0.25 } },
+    params: { 'nose.radix': 0.36, 'nose.bridge': 0.54, 'nose.bridgeLower': 0.24, 'nose.tipRotation': 0.42, 'nose.tipProjection': 0.36, 'nose.tipSize': -0.42, 'nose.tipWidth': -0.36, 'nose.supratip': -0.36, 'nose.width': -0.3 } },
   { id: 'nose-high', label: 'High straight bridge', description: 'Higher, straight bridge from between the eyes to a defined tip.',
     params: { 'nose.radix': 0.5, 'nose.bridge': 0.7, 'nose.bridgeLower': 0.4, 'nose.hump': -0.3, 'nose.tipProjection': 0.3, 'nose.tipDefinition': 0.3 } },
   { id: 'nose-button', label: 'Button tip', description: 'Shorter nose with a cute, lifted rounded tip.',
     params: { 'nose.tipRotation': 0.6, 'nose.length': -0.4, 'nose.tipSize': -0.2, 'nose.tipWidth': -0.2, 'nose.columella': 0.3, 'nose.supratip': -0.4 } },
   { id: 'nose-straight', label: 'Straight profile', description: 'Hump smoothed out for a straight side profile.',
-    params: { 'nose.hump': -0.8, 'nose.bridgeLower': 0.15, 'nose.supratip': -0.2, 'nose.tipProjection': 0.1 } },
+    params: { 'nose.hump': -1, 'nose.bridgeLower': 0.19, 'nose.supratip': -0.25, 'nose.tipProjection': 0.13 } },
   { id: 'nose-slim', label: 'Slim nostrils', description: 'Narrower nostril base and less flare, slimmer tip.',
-    params: { 'nose.width': -0.6, 'nose.nostrilFlare': -0.6, 'nose.tipWidth': -0.3 } },
+    params: { 'nose.width': -0.84, 'nose.nostrilFlare': -0.84, 'nose.tipWidth': -0.42 } },
 ];

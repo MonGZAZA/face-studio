@@ -106,13 +106,13 @@ describe('continuity that currently holds (regression guards)', () => {
     }
   });
 
-  it('a preset survives pushing any other slider to the end (keeps >= 80% of each preset value)', () => {
+  it('a preset survives pushing any other slider to the end (keeps >= 75% of each preset value (presets are 1.4-2x larger since note 91, so closer to the naturalness limit))', () => {
     for (const p of engine.presets) {
       for (const c of engine.controls) {
         if (p.params[c.id] !== undefined) continue;
         for (const v of [-1, 1]) {
           const r = engine.apply({ ...p.params, [c.id]: v });
-          for (const [k, x] of Object.entries(p.params)) expect(r.effective[k] / x, `${p.id} + ${c.id}=${v}: ${k}`).toBeGreaterThan(0.8);
+          for (const [k, x] of Object.entries(p.params)) expect(r.effective[k] / x, `${p.id} + ${c.id}=${v}: ${k}`).toBeGreaterThan(0.75);
         }
       }
     }

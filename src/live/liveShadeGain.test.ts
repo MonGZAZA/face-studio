@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { CANONICAL_POSITIONS, CANONICAL_TRIANGLES } from '../data/canonicalFace';
 import { createEditEngine } from '../edit';
-import { PRESETS } from '../edit/controls';
+
 import { SHADE_GAIN, computeLiveWarp } from './liveWarp';
 import { rotateNormals, shadingRatio, vertexNormals } from './shading';
 
@@ -20,7 +20,8 @@ const engine = createEditEngine({
 describe('shading gain', () => {
   it('is tuned to the physically lit oracle', () => { expect(SHADE_GAIN).toBeGreaterThanOrEqual(0.5); expect(SHADE_GAIN).toBeLessThanOrEqual(0.6); });
   it('the warp shades by exactly SHADE_GAIN of the modelled ratio', () => {
-    const edited = engine.apply(PRESETS.find((p) => p.id === 'thai-trend')!.params).positions;
+    // The warp mechanics are tested on the original, smaller Thai trend (the shading ratio is not linear in the edit size).
+    const edited = engine.apply({ 'nose.bridge': 0.5, 'nose.width': -0.35, 'nose.tipProjection': 0.2, 'face.vline': 0.45, 'jaw.width': -0.25, 'chin.projection': 0.2 }).positions;
     const W = 1280, H = 720, S = 26;
     const lm = new Float32Array(478 * 3);
     for (let i = 0; i < 468; i++) { lm[i * 3] = (W / 2 + S * base[i * 3]) / W; lm[i * 3 + 1] = (H / 2 - S * base[i * 3 + 1]) / H; lm[i * 3 + 2] = (-S * base[i * 3 + 2]) / W; }

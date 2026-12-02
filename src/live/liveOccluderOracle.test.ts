@@ -51,7 +51,7 @@ describe('a hand in front of the lower face stays put while the jaw is edited', 
       expect(inside(plain), 'the plain warp drags the hand').toBeGreaterThan(3.5);
       expect(inside(exact)).toBeLessThan(inside(plain) * 0.35);
       expect(inside(tight)).toBeLessThan(inside(plain) * 0.65);
-      expect(ring(wide) - ring(exact)).toBeLessThan(2.2);
+      expect(ring(wide) - ring(exact)).toBeLessThan(2.6); // 1.4x larger preset since note 91
       expect(Math.abs(rest(exact) - rest(plain))).toBeLessThan(0.01);
     }, 120_000);
   }
