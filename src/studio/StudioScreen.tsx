@@ -1381,7 +1381,9 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
 
         {liveOn && (
           <Suspense fallback={null}>
-            <LiveMirror base={model.positions} edited={result.positions} triangles={model.triangles} skin={{ smooth: doc.skin.smooth, evenTone: doc.skin.evenTone }} scan={{ uvs: model.uvs, texture: model.texture }} onClose={() => setLiveOn(false)} />
+            <LiveMirror base={model.positions} edited={result.positions} triangles={model.triangles} skin={{ smooth: doc.skin.smooth, evenTone: doc.skin.evenTone }} scan={{ uvs: model.uvs, texture: model.texture }} onClose={() => setLiveOn(false)}
+              looks={engine.presets.map((p) => ({ id: p.id, label: tr(p.label), active: presetActive(p.params, doc.params) }))}
+              onPickLook={(id) => { const p = engine.presets.find((x) => x.id === id); if (p) applyPreset({ ...p, label: tr(p.label) }); }} />
           </Suspense>
         )}
         <header className="topbar">

@@ -29,6 +29,18 @@
   pointer-events: none; white-space: pre;
 }
 .live-mirror__hold { min-width: 220px; -webkit-touch-callout: none; }
+.live-mirror__bottom { flex-direction: column; align-items: center; gap: 10px; }
+.live-mirror__looks, .live-mirror__intensity { display: flex; gap: 8px; max-width: 100%; }
+.live-mirror__looks { overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; align-self: stretch; justify-content: safe center; }
+.live-mirror__looks::-webkit-scrollbar { display: none; }
+.live-chip {
+  flex: none; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.45); color: #fff; font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.live-chip.is-on { background: var(--gold, #d4b06a); border-color: transparent; color: #1a1408; font-weight: 600; }
+.live-chip:focus-visible { outline: 2px solid var(--gold, #d4b06a); outline-offset: 2px; }
+@media (forced-colors: active) { .live-chip { border-color: ButtonText; } .live-chip.is-on { border: 3px solid Highlight; } }
 
 /* ---- loading / error screen: the camera preview behind a calm card, never a black screen ---- */
 .live-mirror.is-loading .live-mirror__video {

@@ -37,6 +37,34 @@ interface Props {
   /** The scan texture and its UVs: hybrid 3D fills surfaces the camera never saw from it. */
   scan?: { uvs: Float32Array; texture: { width: number; height: number; data: Uint8ClampedArray } };
   onClose: () => void;
+  /** Looks the person can try without leaving the mirror (the studio applies the pick to the plan). */
+  looks?: { id: string; label: string; active: boolean }[];
+  onPickLook?: (id: string) => void;
+}
+
+/**
+ * How strongly the mirror shows the plan. 'real' is the plan as planned (what surgery would give); the others scale the shape change so a
+ * small plan is easy to see on a phone, and the mirror says so on screen. The choice is remembered.
+ */
+export const LIVE_INTENSITY = { real: 1, clear: 1.6, strong: 2.2 } as const;
+export type LiveIntensity = keyof typeof LIVE_INTENSITY;
+const INTENSITY_KEY = 'chom.liveIntensity';
+export function loadIntensity(storage: { get(key: string): string | null }): LiveIntensity {
+  const v = storage.get(INTENSITY_KEY);
+  return v === 'real' || v === 'clear' || v === 'strong' ? v : 'clear';
+}
+/** base + k (edited - base): the shape change scaled by k (k = 1 returns `edited` itself). */
+export function scaleEdit(base: Float32Array, edited: Float32Array, k: number): Float32Array {
+  if (k === 1) return edited;
+  const out = new Float32Array(edited.length);
+  for (let i = 0; i < edited.length; i++) out[i] = base[i] + k * (edited[i] - base[i]);
+  return out;
+}
+/** Largest vertex movement of the plan (model units, cm): ~0 means the plan has no shape change yet. */
+export function planSize(base: Float32Array, edited: Float32Array): number {
+  let m = 0;
+  for (let i = 0; i + 2 < Math.min(base.length, edited.length); i += 3) m = Math.max(m, Math.hypot(edited[i] - base[i], edited[i + 1] - base[i + 1], edited[i + 2] - base[i + 2]));
+  return m;
 }
 
 type Stage = 'starting' | 'loading' | 'live' | 'error';
@@ -369,7 +397,11 @@ const ERROR_TEXT: Record<ErrorKind, string> = {
 /** When the camera was last reopened automatically after it ended or froze (survives the restart that setAttempt causes). */
 let lastCamRestart: number | null = null;
 
-export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Props) {
+export function LiveMirror({ base, edited: planned, triangles, skin, scan, onClose, looks, onPickLook }: Props) {
+  const [intensity, setIntensityState] = useState<LiveIntensity>(() => loadIntensity(safeStorage));
+  const setIntensity = (v: LiveIntensity) => { setIntensityState(v); safeStorage.set(INTENSITY_KEY, v); };
+  const edited = useMemo(() => scaleEdit(base, planned, LIVE_INTENSITY[intensity]), [base, planned, intensity]);
+  const emptyPlan = useMemo(() => planSize(base, planned) < 0.02, [base, planned]);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [stage, setStage] = useState<Stage>('starting');
@@ -693,7 +725,9 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
   const statusText = healthUi.level === 'good' ? tr('Tracking good')
     : !reasonText ? tr('Tracking recovering…')
     : `${healthUi.level === 'weak' ? tr('Weak') : tr('Lost')} · ${reasonText}`;
-  const hint = showBefore ? tr('Before') : tr('Your plan, live');
+  const hint = showBefore ? tr('Before') : emptyPlan ? tr('No changes in your plan yet: pick a look below')
+    : intensity === 'real' ? tr('Your plan, live') : tr('Your plan, shown stronger (×{k})', { k: LIVE_INTENSITY[intensity] });
+  const intensityLabels: Record<LiveIntensity, string> = { real: tr('Real'), clear: tr('Clear'), strong: tr('Strong') };
 
   return (
     <div className={`live-mirror${loading ? ' is-loading' : ''}`} role="dialog" aria-label={tr('Live mirror')}>
@@ -751,6 +785,20 @@ export function LiveMirror({ base, edited, triangles, skin, scan, onClose }: Pro
       )}
       {ready && (
         <div className="live-mirror__bottom">
+          {looks && looks.length > 0 && onPickLook && (
+            <div className="live-mirror__looks" role="group" aria-label={tr('Looks')}>
+              {looks.map((l) => (
+                <button key={l.id} type="button" className={`live-chip${l.active ? ' is-on' : ''}`} aria-pressed={l.active} onClick={() => onPickLook(l.id)}>{l.label}</button>
+              ))}
+            </div>
+          )}
+          <div className="live-mirror__intensity" role="radiogroup" aria-label={tr('How strongly to show the change')}>
+            {(Object.keys(LIVE_INTENSITY) as LiveIntensity[]).map((k) => (
+              <button key={k} type="button" role="radio" aria-checked={intensity === k} className={`live-chip${intensity === k ? ' is-on' : ''}`} onClick={() => setIntensity(k)}>
+                {intensityLabels[k]}{k === 'real' ? '' : ` ×${LIVE_INTENSITY[k]}`}
+              </button>
+            ))}
+          </div>
           <button type="button" className="btn btn-secondary live-mirror__hold"
             onPointerDown={() => setShowBefore(true)} onPointerUp={() => setShowBefore(false)}
             onPointerLeave={() => setShowBefore(false)} onPointerCancel={() => setShowBefore(false)}
