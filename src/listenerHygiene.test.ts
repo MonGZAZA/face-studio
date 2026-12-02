@@ -18,6 +18,7 @@ const rel = (f: string) => relative(ROOT, f).split(sep).join('/');
 /** Listeners that live as long as the page on purpose, or die with the object they are on. */
 const LISTENER_SINGLETONS = new Set([
   'main.tsx',          // boot: service worker registration on load
+  'chunkReload.ts',    // one page-lifetime hook: reload once when a release removed a lazy file (note 99)
   'live/occlusion.ts', // one visibilitychange hook for the shared segmenter (note 44)
   'ui/Slider.tsx',     // one capture-phase scroll listener shared by every slider
   'live/LiveMirror.tsx', // 'ended' on the camera tracks: the tracks are stopped and dropped with the session
