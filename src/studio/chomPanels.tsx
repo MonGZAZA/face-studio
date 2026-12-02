@@ -1,6 +1,7 @@
 /** CHOM platform sections inside the Looks tab: saved looks and matching procedures. */
 import type { SavedLook } from '../chom/looksStore';
 import { NOT_SIMULATED, formatPrice, type ProcedureMatch } from '../chom/procedures';
+import { CONSULT_QUESTIONS } from '../chom/consultQuestions';
 import { IconClose } from '../ui/icons';
 import { getLang, tr } from '../i18n';
 
@@ -80,6 +81,10 @@ export function ProceduresSection({ matches, notAchievable, onOpen }: {
       <details className="chom-note">
         <summary>{tr("What this simulation can't show")}</summary>
         <ul>{NOT_SIMULATED.map((n) => <li key={n.name}>{tr(n.name)}: {tr(n.reason)}</li>)}</ul>
+      </details>
+      <details className="chom-note">
+        <summary>{tr('Questions to ask at your consultation')}</summary>
+        <ul>{CONSULT_QUESTIONS.map((q) => <li key={q.en}>{getLang() === 'th' ? q.th : q.en}</li>)}</ul>
       </details>
     </section>
   );
