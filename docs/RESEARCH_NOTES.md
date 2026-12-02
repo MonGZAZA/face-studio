@@ -987,3 +987,8 @@ Computed WCAG 2.x contrast ratios ([formula](https://www.w3.org/WAI/WCAG22/Under
 ## 106d. Loop pass 26, area 15: dependency check and safe updates
 
 `npm audit --omit=dev`: 0 vulnerabilities (also after adding the two font packages, note 106). Four packages had newer versions inside their allowed range: `@types/react` 19.3.0 -> 19.3.3, `@vitejs/plugin-react` 6.3.0 -> 6.3.1, `vite` 8.3.8 -> 8.4.1, `vitest` 5.1.1 -> 5.1.2. Updated with `npm update` (only `package-lock.json` changes), then: tsc clean, 607 tests pass, production build OK, and the built app opened the studio from the sample face in a browser with no failed requests. Deployed. Not updated: nothing outside the allowed ranges.
+
+
+## 107. Loop pass 27, area 10 (tablets): the bottom-sheet handle was 22 px tall
+
+Audit at 768 x 1024 (tablet portrait emulation) of the welcome screen and the studio: no horizontal overflow, the layout is the stage over a bottom sheet, nothing clipped. One target under the WCAG 2.2 minimum of 24 px ([SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)): the sheet handle, 768 x 22 (on phones a media rule already made it 26 px with an invisible 9 px extension above and below). **Change:** the base rule is now 28 px tall with the same invisible 8 px extension, so it is a 44 px target at every width; remeasured 768 x 28, no overflow. Guard: `liveA11y.test.ts`. 608 tests pass. Not audited: tablet landscape and the scan and live mirror screens (camera).

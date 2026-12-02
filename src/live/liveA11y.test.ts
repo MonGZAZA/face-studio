@@ -33,3 +33,11 @@ describe('studio headings', () => {
     expect(studio).toMatch(/<h1 className="sr-only">\{tr\('Face studio'\)\}<\/h1>/);
   });
 });
+
+describe('bottom sheet handle', () => {
+  it('is at least 24 px tall at every width (WCAG 2.2 target size, note 107)', () => {
+    const styles = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+    const m = styles.match(/\.sheet-grip \{[^}]*height: (\d+)px/);
+    expect(Number(m?.[1])).toBeGreaterThanOrEqual(24);
+  });
+});
