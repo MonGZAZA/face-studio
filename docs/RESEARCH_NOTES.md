@@ -877,3 +877,8 @@ The Real / Clear / Strong switch (note 90) was a `role="radiogroup"` of buttons 
 ## 95. Loop pass 4, area 11 (languages): nothing to change
 
 Checked in Thai mode that every look name and description (8 looks, 6 nose shapes) and every slider label and description (all `CONTROL_SPECS`) has a Thai entry: 0 missing. The new mirror strings (note 90) and the delete-data strings (note 94) are covered by `sourceHygiene.test.ts`. Not checkable here: the quality of the Thai wording itself (a Thai reader is still an open item in the README).
+
+
+## 96. Loop pass 5, area 13 (speed): what a first visit downloads - measured, nothing cheap to cut
+
+**Production build (gzip):** the first screen is `index` 102 kB + css 9.6 kB (everything else is lazy: studio 98 kB, three.js 134 kB, scan 17 kB, live mirror 17.6 kB, tracker glue 47 kB). **Models, as served by GitHub Pages with `Content-Encoding: gzip` (curl, Accept-Encoding gzip):** MediaPipe wasm 4.2 MB (14.7 MB raw), face landmarker 3.3 MB, selfie multiclass segmenter 15.1 MB (barely compressible: 16.4 MB raw). A first live mirror therefore moves about 22.6 MB over the wire (the scan needs only the first two, 7.5 MB); both are fetched once, kept by the service worker (cache-first for `models/` and `wasm/`), and shown with one progress bar. `public/wasm` also ships the `module_internal` wasm twin (14.7 MB raw) that a given browser never downloads (hosting size only, not user cost). **Possible saving, not done:** the 16 MB segmenter is float32; a float16 build would be about 8 MB, but the conversion needs the TFLite tooling (Python) that is not installed here and the accuracy of the occluder / person mask would have to be re-measured (note 77); candidate for a machine with the tooling. Nothing changed.
