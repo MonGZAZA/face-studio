@@ -24,7 +24,7 @@ export interface Procedure {
 export const PROCEDURES: Record<string, Procedure> = {
   'rhino-open': { id: 'rhino-open', nameEn: 'Open rhinoplasty (cartilage)', nameTh: 'เสริมจมูก Open Recon กระดูกอ่อน', category: 'rhinoplasty', priceMin: 45000, priceMax: 180000, downtimeDays: 7, inCatalog: true },
   'eye-subbrow': { id: 'eye-subbrow', nameEn: 'Double eyelid (hidden incision)', nameTh: 'ตาสองชั้น กรีดซ่อนแผลใต้คิ้ว', category: 'double_eyelid', priceMin: 18900, priceMax: 65000, downtimeDays: 5, inCatalog: true },
-  'chin-implant': { id: 'chin-implant', nameEn: 'Chin augmentation', nameTh: 'เสริมคาง แผลในปาก', category: 'chin_jaw', priceMin: 22000, priceMax: 55000, downtimeDays: 4, inCatalog: true },
+  'chin-implant': { id: 'chin-implant', nameEn: 'Chin augmentation', nameTh: 'เสริมคาง แผลในปาก', category: 'chin_jaw', priceMin: 22000, priceMax: 55000, downtimeDays: 7, inCatalog: true },
   'lip-contour': { id: 'lip-contour', nameEn: 'Lip contouring & lip filler', nameTh: 'ปากกระจับและฟิลเลอร์ปาก', category: 'lips', priceMin: 12900, priceMax: 35000, downtimeDays: 3, inCatalog: true },
   'filler-contour': { id: 'filler-contour', nameEn: 'Facial contour filler', nameTh: 'ฟิลเลอร์ปรับรูปหน้า', category: 'filler_botox', priceMin: 14000, priceMax: 70000, downtimeDays: 1, inCatalog: true },
   'hifu-lift': { id: 'hifu-lift', nameEn: 'Ultherapy / HIFU lifting', nameTh: 'Ultherapy / HIFU ยกกระชับ', category: 'skin_laser', priceMin: 9900, priceMax: 49000, downtimeDays: 0, inCatalog: true },
