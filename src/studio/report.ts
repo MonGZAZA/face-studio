@@ -104,8 +104,8 @@ export async function buildReport(r: ReportInput): Promise<Blob> {
   // Disclaimer
   g.fillStyle = DIM; g.font = body(20);
   wrap(g, r.th
-    ? 'ภาพจำลองเพื่อประกอบการปรึกษาเท่านั้น ไม่ใช่การพยากรณ์ทางการแพทย์ ผลจริงขึ้นกับโครงสร้างใบหน้า เทคนิค และการดูแลหลังทำ ช่วงราคาเป็นค่าประมาณ'
-    : 'A visual simulation to support a consultation, not a medical prediction. Real results depend on anatomy, technique and aftercare. Prices are indicative ranges.',
+    ? 'ภาพจำลองเพื่อประกอบการปรึกษาเท่านั้น ไม่ใช่การพยากรณ์ทางการแพทย์ ผลจริงขึ้นกับโครงสร้างใบหน้า เทคนิค และการดูแลหลังทำ ช่วงราคาเป็นค่าประมาณ ไม่รวมการจำลอง: หู คอ แนวผม ผนังกั้นช่องจมูก'
+    : 'A visual simulation to support a consultation, not a medical prediction. Real results depend on anatomy, technique and aftercare. Prices are indicative ranges. Not shown: ears, neck, hairline, septoplasty.',
   60, H - 92, W - 120, 28);
 
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('report failed'))), 'image/png'));

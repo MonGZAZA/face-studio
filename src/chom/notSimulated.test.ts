@@ -19,3 +19,13 @@ describe('procedures the editor cannot show', () => {
     expect(tr("What this simulation can't show")).not.toBe("What this simulation can't show");
   });
 });
+
+describe('reports say what is not simulated', () => {
+  it('both consultation exports name it, in English and Thai (note 105)', () => {
+    for (const f of ['../studio/clinicalReport.ts', '../studio/report.ts']) {
+      const src = readFileSync(new URL(f, import.meta.url), 'utf8');
+      expect(src, f).toContain('septoplasty');
+      expect(src, f).toMatch(/ผนังกั้นช่องจมูก/);
+    }
+  });
+});
