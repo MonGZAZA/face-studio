@@ -12,6 +12,7 @@ const res = (tag: string, status = 200, type = 'application/octet-stream'): Res 
 
 function boot(network: (url: string) => Res | Promise<Res>, scope?: string) {
   const store = new Map<string, Res>();
+  const inits: ({ cache?: string } | undefined)[] = [];
   const listeners: Record<string, (e: unknown) => void> = {};
   const cache = {
     match: async (r: string | { url: string }) => store.get(typeof r === 'string' ? r : r.url),
@@ -20,13 +21,13 @@ function boot(network: (url: string) => Res | Promise<Res>, scope?: string) {
   };
   const caches = { open: async () => cache, match: async (r: string) => store.get(r), keys: async () => [], delete: async () => true };
   const self = { location: { origin: 'https://x.test' }, registration: scope ? { scope } : undefined, addEventListener: (n: string, f: (e: unknown) => void) => { listeners[n] = f; }, skipWaiting: () => {}, clients: { claim: () => {} } };
-  runInNewContext(readFileSync(join(__dirname, '..', 'public', 'sw.js'), 'utf8'), { self, caches, fetch: async (r: { url: string }) => network(r.url), URL, Promise });
+  runInNewContext(readFileSync(join(__dirname, '..', 'public', 'sw.js'), 'utf8'), { self, caches, fetch: async (r: { url: string }, init?: { cache?: string }) => { inits.push(init); return network(r.url); }, URL, Promise });
   const fetchEvent = async (url: string, mode = 'no-cors') => {
     let p: Promise<Res> | undefined;
     listeners.fetch({ request: { method: 'GET', url, mode }, respondWith: (x: Promise<Res>) => { p = x; } });
     const out = await p; await new Promise((r) => setTimeout(r, 5)); return out;
   };
-  return { store, fetchEvent };
+  return { store, fetchEvent, inits };
 }
 
 describe('service worker caching', () => {
@@ -54,6 +55,11 @@ describe('service worker caching', () => {
     let status = 200; const sw = boot((u) => res(u, status, 'text/html'));
     await sw.fetchEvent('https://x.test/?a=1', 'navigate'); expect(sw.store.get('/index.html')?.status).toBe(200);
     status = 500; await sw.fetchEvent('https://x.test/?a=2', 'navigate'); expect(sw.store.get('/index.html')?.status).toBe(200);
+  });
+  it('page loads always revalidate with the server (GitHub Pages sends max-age=600; note 93)', async () => {
+    const sw = boot((u) => res(u, 200, 'text/html'));
+    await sw.fetchEvent('https://x.test/', 'navigate');
+    expect(sw.inits.at(-1)?.cache).toBe('no-cache');
   });
   it('ignores other origins (fonts go to the network)', async () => {
     const sw = boot((u) => res(u));

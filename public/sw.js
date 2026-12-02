@@ -50,7 +50,9 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      // no-cache: always revalidate the page with the server (a cheap 304 when unchanged). GitHub Pages sends max-age=600, so without this a reload
+      // within 10 minutes of a release would still show the previous build.
+      fetch(req, { cache: 'no-cache' })
         .then((res) => { if (cacheable(res, false)) caches.open(CACHE).then((c) => c.put(BASE + 'index.html', res.clone())); return res; }) // an error page must not replace the offline shell
         .catch(() => caches.match(BASE + 'index.html')),
     );
