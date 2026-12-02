@@ -776,3 +776,12 @@ The tracker, the iris-based distances and the live mirror's perspective all assu
 **What it buys.** Shape of a tight (50 deg) camera without a matrix: 1.02 -> 0.33 mm mean error; a 63 degree camera unchanged (0.32 vs 0.34 mm); untrusted cases identical to before. The live mirror's perspective now follows the lens (picture error moves a few percent: note 75 measured <= 3% for a 10 degree error). The value is saved with the scan camera's label (`chom.cameraProfile`) and used by the live mirror only when the open camera has that same label; any other camera keeps 63.
 
 **Not measured:** a real tracker's landmark errors are larger and correlated, which can make estimates less often trusted (the safe direction); and whether MediaPipe's matrix distance really follows 63 degrees on real cameras (it is left as it is).
+
+
+## 85. Accuracy pass 7: a face that is small in the frame (user far from the camera) - no failure, nothing changed
+
+**Question.** Notes 73-78 measured faces about 400 px wide in a 1280 x 720 frame. A phone held at arm's length or a user leaning back gives a much smaller face, and the tracker's error is roughly constant in pixels, so it could grow relative to the face. **Method.** The mirror oracle (`docs/mirror-oracle.js`, now with `__mo.zoom` to draw the face at a smaller size) on the studio's sample face: the real tracker, `computeLiveWarp` and the mirror's own GL pass, preset Thai trend, sensor noise 4, scored against the true edited render. Metric = picture error of the mirror / error of showing the unedited frame (lower is better; it is size-independent, the absolute grey levels are not, because the scored region shrinks with the face).
+
+**Measured (face width in px, error ratio):** 462 px 0.71, 322 px 0.65, 230 px 0.61, 160 px 0.61, and 1.4x larger than the default 0.62. The edit is reproduced as well on a small face as on a large one. Below about 115 px (zoom 0.25) the tracker returns no face, so the mirror shows no edit instead of a wrong one, and `liveHealth` already tells the user "Move closer" (`far`). **Decision: nothing to change** (note 36). Sources: none new; this is a generalisation check on the recipe of notes 73-78.
+
+Still unmeasurable without real footage: motion blur, rolling shutter, real hands, glasses and beards on the real tracker.

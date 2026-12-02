@@ -54,7 +54,7 @@
     v.renderer.render(v.scene, v.camera);
     const s = v.canvas, out = document.createElement('canvas'); out.width = W; out.height = H;
     const o = out.getContext('2d'); o.fillStyle = '#3a3530'; o.fillRect(0, 0, W, H);
-    const sc = (1.25 * H) / s.height;
+    const sc = ((1.25 * H) / s.height) * (mo.zoom ?? 1); // mo.zoom < 1 draws a smaller face (user far from the camera)
     o.drawImage(s, (W - s.width * sc) / 2, (H - s.height * sc) / 2 + 60, s.width * sc, s.height * sc);
     v.scene.rotation.y = 0; v.scene.position.set(0, 0, 0);
     out.videoWidth = W; out.videoHeight = H; out.currentTime = Math.random();
