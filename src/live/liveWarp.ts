@@ -215,7 +215,7 @@ export function computeLiveWarp(
 
   const depth = new Float64Array(N);
   for (let i = 0; i < N; i++) depth[i] = R[6] * base[i * 3] + R[7] * base[i * 3 + 1] + R[8] * base[i * 3 + 2];
-  const mesh = buildWarpMesh(lmPx, width, height, triangles, depth, { skipBackground: true, ringFractions: LIVE_RINGS, falloff: 'smooth' });
+  const mesh = buildWarpMesh(lmPx, width, height, triangles, depth, { skipBackground: true, ringFractions: LIVE_RINGS, falloff: 'smooth', profile: true });
   const distCm = photoDistanceCm(landmarks, width, height);
   const persp = perspectiveGains(depth, distCm);
   const cx = width / 2, cy = height / 2;

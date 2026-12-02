@@ -19,6 +19,13 @@ export const FACE_VERTEX_COUNT = 468;
 /** Ring offsets as fractions of the mean face-oval radius, and the share of the oval displacement each ring keeps. */
 export const RING_FRACTIONS = [0.15, 0.35, 0.7] as const;
 
+/**
+ * The outline takes over from the oval only where it lies clearly beyond it: 0.15 -> 0.3 face radii (a head turned ~50 deg or more, where the
+ * nose and lips form the far-side profile). Measured (note 89): a smaller ramp (0 -> 0.06) made 30-40 deg turns worse; this one leaves
+ * face-on to 45 deg unchanged and cuts the error at 55 deg by 4-10%.
+ */
+export const PROFILE_RAMP = [0.15, 0.3] as const;
+
 export interface RingInfo {
   /** First mesh-vertex index of this ring; ring vertex j corresponds to silhouette vertex j. */
   start: number;
@@ -45,6 +52,22 @@ export interface WarpMesh {
   faceMask: Float32Array;
   centroid: [number, number];
   meanRadius: number;
+  /**
+   * Present when built with `profile`: per oval-loop index j, where the ray from the centroid through oval vertex j leaves the image outline of
+   * ALL face points (their convex hull): the hull edge (a, b, t along it) and how far that lies beyond the oval vertex (px, >= 0). On a turned
+   * head the far side's oval is hidden behind the nose and lips, which form the visible outline; the rings start from that outline instead.
+   */
+  profile?: { a: Int32Array; b: Int32Array; t: Float64Array; beyond: Float64Array; w: Float64Array };
+}
+
+/** Convex hull (counter-clockwise in image coordinates, i.e. y down) of the first n points, as indices. Monotone chain. */
+export function convexHullIdx(px: ArrayLike<number>, n: number): number[] {
+  const idx = Array.from({ length: n }, (_, i) => i).sort((p, q) => px[p * 2] - px[q * 2] || px[p * 2 + 1] - px[q * 2 + 1]);
+  const cross = (o: number, a: number, b: number) => (px[a * 2] - px[o * 2]) * (px[b * 2 + 1] - px[o * 2 + 1]) - (px[a * 2 + 1] - px[o * 2 + 1]) * (px[b * 2] - px[o * 2]);
+  const lower: number[] = [], upper: number[] = [];
+  for (const i of idx) { while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], i) <= 0) lower.pop(); lower.push(i); }
+  for (let k = idx.length - 1; k >= 0; k--) { const i = idx[k]; while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], i) <= 0) upper.pop(); upper.push(i); }
+  return lower.slice(0, -1).concat(upper.slice(0, -1));
 }
 
 /** Distance from (cx, cy) along unit direction (ux, uy) to the image rectangle [0,W]x[0,H]. */
@@ -100,6 +123,10 @@ export interface WarpMeshOptions {
    */
   ringFractions?: readonly number[];
   falloff?: 'quadratic' | 'smooth';
+  /** Start the rings from the image outline of all face points where it lies beyond the oval (turned heads); see WarpMesh.profile. */
+  profile?: boolean;
+  /** Where the outline counts as the profile: from r0 to r1 face radii beyond the oval (eased in between). Default PROFILE_RAMP. */
+  profileRamp?: readonly [number, number];
 }
 
 let maskCache: { tris: Uint16Array | Uint32Array; mask: Float32Array } | null = null;
@@ -127,12 +154,33 @@ export function buildWarpMesh(
   const fractions = opts.ringFractions ?? RING_FRACTIONS;
   const outer = fractions[fractions.length - 1];
   const ringPts: number[] = [];
-  for (let k = 0; k < fractions.length; k++) {
+  let profile: WarpMesh['profile'];
+  if (opts.profile) {
+    const hull = convexHullIdx(landmarkPx, FACE_VERTEX_COUNT);
+    profile = { a: new Int32Array(L).fill(-1), b: new Int32Array(L).fill(-1), t: new Float64Array(L), beyond: new Float64Array(L), w: new Float64Array(L) };
+    const [r0, r1] = opts.profileRamp ?? PROFILE_RAMP;
     for (let j = 0; j < L; j++) {
       const ox = landmarkPx[oval[j] * 2], oy = landmarkPx[oval[j] * 2 + 1];
+      const d = Math.hypot(ox - cx, oy - cy) || 1, ux = (ox - cx) / d, uy = (oy - cy) / d;
+      let best = -1, bestT = 0, bestA = -1, bestB = -1;
+      for (let h = 0; h < hull.length; h++) {
+        const a = hull[h], b = hull[(h + 1) % hull.length];
+        const ax = landmarkPx[a * 2] - cx, ay = landmarkPx[a * 2 + 1] - cy, ex = landmarkPx[b * 2] - landmarkPx[a * 2], ey = landmarkPx[b * 2 + 1] - landmarkPx[a * 2 + 1];
+        const den = ux * ey - uy * ex;
+        if (Math.abs(den) < 1e-12) continue;
+        const s = (ax * ey - ay * ex) / den, t = (ax * uy - ay * ux) / den; // centroid + s u = a + t e
+        if (s > 0 && t >= -1e-9 && t <= 1 + 1e-9 && s > best) { best = s; bestT = Math.min(1, Math.max(0, t)); bestA = a; bestB = b; }
+      }
+      if (bestA >= 0) { profile.a[j] = bestA; profile.b[j] = bestB; profile.t[j] = bestT; profile.beyond[j] = Math.max(0, best - d); const u = Math.min(1, Math.max(0, (profile.beyond[j] - r0 * meanRadius) / ((r1 - r0) * meanRadius))); profile.w[j] = u * u * (3 - 2 * u); }
+    }
+  }
+  for (let k = 0; k < fractions.length; k++) {
+    for (let j = 0; j < L; j++) {
+      let ox = landmarkPx[oval[j] * 2], oy = landmarkPx[oval[j] * 2 + 1];
       let ux = ox - cx, uy = oy - cy;
-      const d = Math.hypot(ux, uy) || 1;
+      let d = Math.hypot(ux, uy) || 1;
       ux /= d; uy /= d;
+      if (profile && profile.w[j] > 0) { d += profile.beyond[j] * profile.w[j]; ox = cx + ux * d; oy = cy + uy * d; }
       // Keep the fixed outer ring inside the image (so image corners/edges never move), but never
       // squash the rings below 15% of their nominal width (face touching the frame edge).
       const room = rayToRect(cx, cy, ux, uy, width, height) - d;
@@ -225,7 +273,7 @@ export function buildWarpMesh(
     vertexCount, srcX, srcY, oval, rings, fixedStart,
     faceTris, bandTris: new Uint32Array(band), backgroundTris,
     faceMask: cachedFaceMask(faceTriangles, oval),
-    centroid: [cx, cy], meanRadius,
+    centroid: [cx, cy], meanRadius, profile,
   };
 }
 
@@ -235,6 +283,36 @@ export function buildWarpMesh(
  */
 export function propagateRingDisplacement(mesh: WarpMesh, dispX: Float64Array, dispY: Float64Array): void {
   const L = mesh.oval.length;
+  const pr = mesh.profile;
+  if (pr) {
+    // Where the outline lies clearly beyond the oval (PROFILE_RAMP), the rings follow the outline's own displacement
+    // (interpolated along the hull edge) instead of the hidden oval vertex's.
+    const srcX = new Float64Array(L), srcY = new Float64Array(L);
+    for (let j = 0; j < L; j++) {
+      const v = mesh.oval[j];
+      let x = dispX[v], y = dispY[v];
+      if (pr.a[j] >= 0 && pr.w[j] > 0) {
+        const w = pr.w[j], t = pr.t[j];
+        x += w * ((1 - t) * dispX[pr.a[j]] + t * dispX[pr.b[j]] - x);
+        y += w * ((1 - t) * dispY[pr.a[j]] + t * dispY[pr.b[j]] - y);
+      }
+      srcX[j] = x; srcY[j] = y;
+    }
+    for (const ring of mesh.rings) {
+      const r = Math.ceil(ring.sigma * 3);
+      for (let j = 0; j < L; j++) {
+        if (ring.weight <= 0) { dispX[ring.start + j] = 0; dispY[ring.start + j] = 0; continue; }
+        let sx = 0, sy = 0, sw = 0;
+        for (let o = -r; o <= r; o++) {
+          const w = Math.exp(-(o * o) / (2 * ring.sigma * ring.sigma)), jj = (((j + o) % L) + L) % L;
+          sx += w * srcX[jj]; sy += w * srcY[jj]; sw += w;
+        }
+        dispX[ring.start + j] = (ring.weight * sx) / sw;
+        dispY[ring.start + j] = (ring.weight * sy) / sw;
+      }
+    }
+    return;
+  }
   for (const ring of mesh.rings) {
     if (ring.weight <= 0) {
       for (let j = 0; j < L; j++) { dispX[ring.start + j] = 0; dispY[ring.start + j] = 0; }
