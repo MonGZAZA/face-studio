@@ -4,6 +4,7 @@ import { ChomMark, IconCamera, IconClose, IconLock, IconUpload } from '../ui/ico
 import { tr, useLang } from '../i18n';
 import { LangSwitch } from '../ui/LangSwitch';
 import { publicUrl } from '../basePath';
+import { forgetEverythingSaved } from '../chom/forget';
 
 export interface WelcomeScreenProps {
   error?: string;
@@ -84,6 +85,11 @@ export function WelcomeScreen({ error, onScan, onUpload, onSample, onDismissErro
           <IconLock size={15} />
           {tr('Your face never leaves your phone')}
         </p>
+        <button type="button" className="btn-link" onClick={() => {
+          if (!window.confirm(tr('Delete everything this app saved on this device (your consent, saved looks and settings)? Your face is never stored. The page will reload.'))) return;
+          forgetEverythingSaved();
+          window.location.reload();
+        }}>{tr('Delete my saved data from this device')}</button>
         <p className="disclaimer-note">{tr('A visual simulation, not a medical prediction. Real results depend on your anatomy. Always consult a licensed surgeon.')}</p>
       </section>
     </main>
