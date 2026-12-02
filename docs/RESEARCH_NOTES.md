@@ -997,3 +997,8 @@ Audit at 768 x 1024 (tablet portrait emulation) of the welcome screen and the st
 ## 107b. Loop pass 28, area 15 (docs): one checklist of what needs a real device or a real person
 
 The open items were spread over a dozen notes. `docs/REAL_DEVICE_CHECKLIST.md` now lists them in one place with what to try and what a good answer looks like: live mirror with a camera (turned heads, glasses, lighting, motion, strength switch, frame rate, field of view), scan (the new tip, glasses and beards, skin tones, a weak phone), sharing and install (share sheet, home-screen install, a tab open across a release, offline), and the items that need people (a Thai reader, the clinic's data-protection officer, the web catalogue, Thai norm tables), plus the small known items (hair fringe, the 16 MB mask model, a longer soak test, tablet landscape). Linked from the README. Docs only.
+
+
+## 107c. Loop pass 30, area 13: layout shift after the font change - none measured
+
+Production site in the dev browser pane (hidden pane, so paint timings are not reported; load timings are): DOMContentLoaded 1.77 s, 25 requests, cumulative layout shift 0 over the load including the swap from the system font to the bundled Mitr / Noto Sans Thai (`font-display: swap`; [CLS](https://web.dev/articles/cls) is the metric a font swap would hurt). The first paint and largest contentful paint need a visible pane or a real phone (they are on the checklist, `docs/REAL_DEVICE_CHECKLIST.md`). Nothing changed.
