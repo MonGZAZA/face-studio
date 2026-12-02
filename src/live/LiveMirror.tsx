@@ -725,7 +725,7 @@ export function LiveMirror({ base, edited: planned, triangles, skin, scan, onClo
   const statusText = healthUi.level === 'good' ? tr('Tracking good')
     : !reasonText ? tr('Tracking recovering…')
     : `${healthUi.level === 'weak' ? tr('Weak') : tr('Lost')} · ${reasonText}`;
-  const hint = showBefore ? tr('Before') : emptyPlan ? tr('No changes in your plan yet: pick a look below')
+  const hint = showBefore ? tr('Before') : emptyPlan ? tr('No changes in your plan yet: pick a look on the side')
     : intensity === 'real' ? tr('Your plan, live') : tr('Your plan, shown stronger (×{k})', { k: LIVE_INTENSITY[intensity] });
   const intensityLabels: Record<LiveIntensity, string> = { real: tr('Real'), clear: tr('Clear'), strong: tr('Strong') };
 
@@ -784,7 +784,7 @@ export function LiveMirror({ base, edited: planned, triangles, skin, scan, onClo
         </div>
       )}
       {ready && (
-        <div className="live-mirror__bottom">
+        <div className="live-mirror__side">
           {looks && looks.length > 0 && onPickLook && (
             <div className="live-mirror__looks" role="group" aria-label={tr('Looks')}>
               {looks.map((l) => (
@@ -799,6 +799,10 @@ export function LiveMirror({ base, edited: planned, triangles, skin, scan, onClo
               </button>
             ))}
           </div>
+        </div>
+      )}
+      {ready && (
+        <div className="live-mirror__bottom">
           <button type="button" className="btn btn-secondary live-mirror__hold"
             onPointerDown={() => setShowBefore(true)} onPointerUp={() => setShowBefore(false)}
             onPointerLeave={() => setShowBefore(false)} onPointerCancel={() => setShowBefore(false)}

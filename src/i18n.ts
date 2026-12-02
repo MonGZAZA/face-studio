@@ -115,7 +115,7 @@ const TH: Record<string, string> = {
   "We couldn't read that file. Use a JPG or PNG photo.": 'อ่านไฟล์นั้นไม่ได้ กรุณาใช้รูปถ่ายแบบ JPG หรือ PNG',
   "Face tracking couldn't start. Check your connection and try again.": 'เริ่มระบบจับใบหน้าไม่ได้ ตรวจสอบการเชื่อมต่อ แล้วลองอีกครั้ง',
   'This page needs a secure (https) connection to use the camera.': 'หน้านี้ต้องใช้การเชื่อมต่อที่ปลอดภัย (https) เพื่อใช้กล้อง',
-  'Tracking good': 'การจับใบหน้าดี', 'Tracking recovering…': 'กำลังจับใบหน้าใหม่…', Weak: 'อ่อน', Lost: 'หลุด', Close: 'ปิด', 'Hold to see before': 'กดค้างเพื่อดูก่อนทำ', 'No changes in your plan yet: pick a look below': 'แผนยังไม่มีการเปลี่ยนแปลง เลือกลุคด้านล่างได้เลย', 'Your plan, shown stronger (×{k})': 'แผนของคุณ แสดงชัดขึ้น (×{k})', Real: 'ตามจริง', Clear: 'ชัด', Looks: 'ลุค', 'How strongly to show the change': 'ความชัดของการเปลี่ยนแปลง',
+  'Tracking good': 'การจับใบหน้าดี', 'Tracking recovering…': 'กำลังจับใบหน้าใหม่…', Weak: 'อ่อน', Lost: 'หลุด', Close: 'ปิด', 'Hold to see before': 'กดค้างเพื่อดูก่อนทำ', 'No changes in your plan yet: pick a look on the side': 'แผนยังไม่มีการเปลี่ยนแปลง เลือกลุคด้านข้างได้เลย', 'Your plan, shown stronger (×{k})': 'แผนของคุณ แสดงชัดขึ้น (×{k})', Real: 'ตามจริง', Clear: 'ชัด', Looks: 'ลุค', 'How strongly to show the change': 'ความชัดของการเปลี่ยนแปลง',
   // ---- Welcome ----
   'See your refined look in 3D before you decide.': 'เห็นลุคใหม่ของคุณแบบ 3D ก่อนตัดสินใจ',
   'A 20-second scan builds a 3D model of your face. Then fine-tune nose, eyes, lips and jaw with natural-looking limits.':
