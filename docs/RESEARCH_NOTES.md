@@ -992,3 +992,8 @@ Computed WCAG 2.x contrast ratios ([formula](https://www.w3.org/WAI/WCAG22/Under
 ## 107. Loop pass 27, area 10 (tablets): the bottom-sheet handle was 22 px tall
 
 Audit at 768 x 1024 (tablet portrait emulation) of the welcome screen and the studio: no horizontal overflow, the layout is the stage over a bottom sheet, nothing clipped. One target under the WCAG 2.2 minimum of 24 px ([SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)): the sheet handle, 768 x 22 (on phones a media rule already made it 26 px with an invisible 9 px extension above and below). **Change:** the base rule is now 28 px tall with the same invisible 8 px extension, so it is a 44 px target at every width; remeasured 768 x 28, no overflow. Guard: `liveA11y.test.ts`. 608 tests pass. Not audited: tablet landscape and the scan and live mirror screens (camera).
+
+
+## 107b. Loop pass 28, area 15 (docs): one checklist of what needs a real device or a real person
+
+The open items were spread over a dozen notes. `docs/REAL_DEVICE_CHECKLIST.md` now lists them in one place with what to try and what a good answer looks like: live mirror with a camera (turned heads, glasses, lighting, motion, strength switch, frame rate, field of view), scan (the new tip, glasses and beards, skin tones, a weak phone), sharing and install (share sheet, home-screen install, a tab open across a release, offline), and the items that need people (a Thai reader, the clinic's data-protection officer, the web catalogue, Thai norm tables), plus the small known items (hair fringe, the 16 MB mask model, a longer soak test, tablet landscape). Linked from the README. Docs only.

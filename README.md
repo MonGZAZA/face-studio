@@ -392,6 +392,7 @@ Hosting, response headers (CSP, Permissions-Policy), caching, and exactly what l
 - **Privacy:** "Delete my saved data from this device" on the welcome screen removes every `chom.*` key (note 94).
 - **Plan panel:** a collapsed "What this simulation can't show" list (ears, neck, hairline, septoplasty; note 98) and "Questions to ask at your consultation" (note 103), both in English and Thai.
 - **Sharing:** the consultation summary and the A4 report open the phone's share sheet where files can be shared, otherwise they download (note 101).
+- **A checklist for real phones, a Thai reader and the clinic's DPO:** `docs/REAL_DEVICE_CHECKLIST.md` collects everything that could not be settled with sample faces and a virtual camera.
 - **Open items** the loop logged for real devices or a Thai reader: notes 96 (a half-size mask model), 99b (Thai norm tables), 99c (the reports do not mention what is not simulated) and 104 (effect of the new scan tip on real scans).
 
 ## Known limitations
