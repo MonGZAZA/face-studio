@@ -170,6 +170,58 @@ async function photoRun(): Promise<void> {
   }
 }
 
-if (new URLSearchParams(location.search).get('photos')) photoRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
+/** Depth mode (?depth=1): does Depth Anything V2 Small (Apache-2.0, transformers.js, browser) rank the real nose projections of the shaded renders? */
+async function depthRun(): Promise<void> {
+  const url = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/+esm';
+  const tf = await import(/* @vite-ignore */ url);
+  log('loading depth model...');
+  const estimator = await tf.pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small', { device: 'wasm', dtype: 'q8' });
+  log('model ready');
+  const buf = await (await fetch('/_local/registered.f32')).arrayBuffer();
+  const all = new Float32Array(buf);
+  const count = all.length / N3;
+  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8a8f95);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x887766, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(0.4, 0.6, 1); scene.add(key);
+  const camera = new THREE.PerspectiveCamera(45, 1, 5, 200); camera.position.set(0, 0, 35); camera.lookAt(0, 0, 0);
+  const F = (H / 2) / Math.tan((45 * Math.PI) / 360);
+  const colours = faceColours();
+  const N = Math.min(count, Number(new URLSearchParams(location.search).get('n') ?? 30));
+  const rows: { truthNose: number; truthChin: number; dNose: number; dChin: number }[] = [];
+  for (let k = 0; k < N; k++) {
+    const j = Math.round((k * (count - 1)) / Math.max(1, N - 1));
+    const pos = all.slice(j * N3, (j + 1) * N3);
+    let cx = 0, cy = 0; for (let v = 0; v < 468; v++) { cx += pos[v * 3] / 468; cy += pos[v * 3 + 1] / 468; }
+    for (let v = 0; v < 468; v++) { pos[v * 3] -= cx; pos[v * 3 + 1] -= cy; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(colours, 3)); g.setIndex(Array.from(CANONICAL_TRIANGLES)); g.computeVertexNormals();
+    const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0, side: THREE.DoubleSide }));
+    scene.add(mesh); renderer.render(scene, camera);
+    const dataUrl = canvas.toDataURL('image/png');
+    const out = await estimator(dataUrl);
+    scene.remove(mesh); g.dispose();
+    const img = out.depth; // RawImage, 1 channel, 0-255 (near = bright), original size
+    const px = (v: number): [number, number] => [Math.round(W / 2 + (F * pos[v * 3]) / (35 - pos[v * 3 + 2])), Math.round(H / 2 - (F * pos[v * 3 + 1]) / (35 - pos[v * 3 + 2]))];
+    const at = (v: number): number => { const [x, y] = px(v); let s = 0, n = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = Math.min(img.width - 1, Math.max(0, Math.round(((x + dx) * img.width) / W))), yy = Math.min(img.height - 1, Math.max(0, Math.round(((y + dy) * img.height) / H))); s += img.data[(yy * img.width + xx) * img.channels]; n++; } return s / n; };
+    const eye = Math.hypot(pos[33 * 3] - pos[263 * 3], pos[33 * 3 + 1] - pos[263 * 3 + 1], pos[33 * 3 + 2] - pos[263 * 3 + 2]);
+    const cheek = (at(234) + at(454) + at(50) + at(280)) / 4;
+    rows.push({
+      truthNose: (pos[4 * 3 + 2] - (pos[129 * 3 + 2] + pos[358 * 3 + 2]) / 2) / eye, truthChin: (pos[152 * 3 + 2] - pos[17 * 3 + 2]) / eye,
+      dNose: (at(4) - (at(129) + at(358)) / 2) / Math.max(1, at(4) - cheek), dChin: (at(152) - at(17)) / Math.max(1, at(4) - cheek),
+    });
+  }
+  const corr = (xs: number[], ys: number[]): string => {
+    const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n; let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
+    return `slope ${(sxy / sxx).toFixed(2)} corr ${(sxy / Math.sqrt(sxx * syy)).toFixed(2)}`;
+  };
+  log(`DEPTH done ${rows.length} faces: nose ${corr(rows.map((r) => r.truthNose), rows.map((r) => r.dNose))}; chin ${corr(rows.map((r) => r.truthChin), rows.map((r) => r.dChin))}`);
+}
+
+if (new URLSearchParams(location.search).get('depth')) depthRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
+else if (new URLSearchParams(location.search).get('photos')) photoRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
 else if (new URLSearchParams(location.search).get('export')) exportRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
 else main().catch((e) => log(`ERROR ${e?.message ?? e}`));
