@@ -228,3 +228,13 @@ The learned correction beats both the raw detector and the mean face on every me
 | face width | 18.22 | 3.42 | 1.74 | 3.32 / 3.30 |
 
 After a change of picture style the gain over simply using the training-mean face mostly disappears (vertex 1.92 -> 1.83-1.88; face width 3.42 -> 3.3; nose depth equal), while the raw detector stays 2.5 to 5 times worse than the mean face in both styles. So what generalises is "do not trust this detector's individual depth and widths; use a population shape"; the extra information the regression pulled out of the detector output is mostly specific to the picture style it was trained on. Practical reading: the population-mean (or a literature-based) prior is the robust part; a trained correction only helps if it is trained on real photographs from the app's own capture.
+
+#### The same ratios on the two public demo photographs (`research-detector.html?photos=1`, no truth available)
+
+| Photo (1024 x 1024) | nose depth | chin depth | lip depth | nose width | mouth width | face width | nose length | lower third | jaw width |
+|---|---|---|---|---|---|---|---|---|---|
+| demo-face-1.jpg | 0.334 | -0.136 | -0.146 | 0.503 | 0.770 | 1.526 | 0.532 | 0.850 | 1.209 |
+| demo-face-2.jpg | 0.330 | -0.265 | -0.113 | 0.449 | 0.610 | 1.420 | 0.550 | 0.596 | 1.118 |
+| shaded-mesh renders (40 faces), mean +- SD | 0.340 +- 0.004 | -0.220 +- 0.014 | -0.113 +- 0.010 | 0.506 +- 0.014 | 0.651 +- 0.016 | 1.567 +- 0.030 | 0.534 +- 0.027 | 0.816 +- 0.034 | 1.256 +- 0.040 |
+
+On two real photographs the detector's nose depth is 0.334 and 0.330, inside the 0.340 +- 0.004 band it gives for 40 different real face shapes drawn as shaded meshes, while the other measures differ clearly between the two photos (chin depth -0.136 against -0.265, lower third 0.850 against 0.596, mouth width 0.770 against 0.610). So the "almost constant nose depth" behaviour is not an artefact of the synthetic pictures: it shows on photographs too (n = 2, no truth, the two photos are AI-generated public faces). Nose projection is not something this detector reports about the person.

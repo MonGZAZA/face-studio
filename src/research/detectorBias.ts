@@ -153,5 +153,22 @@ async function exportRun(): Promise<void> {
   log(`EXPORT DONE ${meta.length} samples, ${failed} failed`);
 }
 
-if (new URLSearchParams(location.search).get('export')) exportRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
+/** Photo mode (?photos=1): the same ratios from the detector on the two public demo photographs (no truth, just the detector's own numbers). */
+async function photoRun(): Promise<void> {
+  const fileset = await FilesetResolver.forVisionTasks('/wasm');
+  const fl = await FaceLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: '/models/face_landmarker.task', delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 1 });
+  for (const name of ['demo-face-1.jpg', 'demo-face-2.jpg']) {
+    const img = new Image(); img.src = `/demo/${name}`; await img.decode();
+    const res = fl.detect(img);
+    const lm = res.faceLandmarks[0];
+    if (!lm) { log(`${name}: no face`); continue; }
+    const pts = new Float64Array(468 * 3);
+    for (let v = 0; v < 468; v++) { pts[v * 3] = lm[v].x * img.naturalWidth; pts[v * 3 + 1] = -lm[v].y * img.naturalHeight; pts[v * 3 + 2] = -lm[v].z * img.naturalWidth; }
+    const r = ratios(pts);
+    log(`${name} ${img.naturalWidth}x${img.naturalHeight}: ${(Object.keys(r) as RatioKey[]).map((k) => `${k} ${r[k].toFixed(3)}`).join(', ')}`);
+  }
+}
+
+if (new URLSearchParams(location.search).get('photos')) photoRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
+else if (new URLSearchParams(location.search).get('export')) exportRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
 else main().catch((e) => log(`ERROR ${e?.message ?? e}`));
