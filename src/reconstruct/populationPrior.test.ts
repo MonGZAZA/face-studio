@@ -26,3 +26,30 @@ describe('Thai profile prior', () => {
     expect(farMove).toBeLessThan(0.05);
   });
 });
+
+import { computeMetrics, setMetricsCalibration } from '../analysis/metrics';
+import { reconstruct } from '.';
+import { ARC_POSES, makeScan, trueFace, with478 } from '../review/reconstructionSynth';
+
+describe('profile prior bookkeeping', () => {
+  it('metrics calibrated on the Thai prior put that face mid-range (angles, Goode, E-line), and calibrating back restores the generic face', () => {
+    setMetricsCalibration(thaiProfilePrior());
+    const ms = computeMetrics(thaiProfilePrior());
+    for (const id of ['nasolabial', 'nasofrontal', 'goode', 'eline']) {
+      const m = ms.find((x) => x.id === id)!;
+      expect(m.value, id).toBeCloseTo((m.range[0] + m.range[1]) / 2, 6);
+    }
+    setMetricsCalibration(CANONICAL_POSITIONS);
+    const g = computeMetrics(CANONICAL_POSITIONS).find((x) => x.id === 'goode')!;
+    expect(g.value).toBeCloseTo((g.range[0] + g.range[1]) / 2, 6);
+  });
+
+  it('a single photo and a front-only scan record the Thai prior; a full arc keeps the generic one', async () => {
+    const F = with478(trueFace());
+    const opts = { textureSize: 64, delight: false, measureFov: false };
+    const one = await reconstruct(makeScan(F, [{ yaw: 0, pitch: 0 }]), undefined, opts);
+    expect(one.stats.profilePrior).toBe('thai');
+    const arc = await reconstruct(makeScan(F, ARC_POSES.map(([yaw, pitch]) => ({ yaw, pitch }))), undefined, opts);
+    expect(arc.stats.profilePrior).toBe('generic');
+  }, 60_000);
+});

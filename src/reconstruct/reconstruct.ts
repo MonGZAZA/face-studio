@@ -322,6 +322,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
       viewsUsed: baked.viewsUsed,
       yawRangeDeg: [Math.round(yawMin * 10) / 10, Math.round(yawMax * 10) / 10],
       meanResidualCm: fused.meanResidualCm,
+      profilePrior: thinProfile ? 'thai' as const : 'generic' as const,
       ...(cameraVfovDeg !== undefined ? { cameraVfovDeg } : {}),
     },
   };

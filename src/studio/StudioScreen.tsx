@@ -50,7 +50,9 @@ import { buildClinicalReport } from './clinicalReport';
 import { buildLookMessage, chomPlanUrl, chomTarget, sendLookToChom } from '../chom/bridge';
 import { GuidesOverlay } from './GuidesOverlay';
 import { Tour, tourDone, type TourStep } from './Tour';
-import { computeMetrics } from '../analysis/metrics';
+import { computeMetrics, setMetricsCalibration } from '../analysis/metrics';
+import { CANONICAL_POSITIONS } from '../data/canonicalFace';
+import { thaiProfilePrior } from '../reconstruct/populationPrior';
 import { downloadScanLog, getLastScanLog, isDebugEnabled } from '../scan/scanLog';
 import { FeatureTabs, LooksPanel, PanelHeader, ShapePanel, SkinPanel, tabLabel, type TabId } from './panels';
 import type { SliderPhase } from '../ui/Slider';
@@ -148,6 +150,8 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
   const doc = currentDoc(hist);
   const [natural, setNatural] = useState(true);
   const result = useMemo(() => safeApply(engine, doc.params, natural, model), [engine, doc.params, natural, model]);
+  // The profile metrics are calibrated so that the starting face of this capture (typical Thai profile for thin captures, generic face for wide scans) sits mid-range.
+  useMemo(() => setMetricsCalibration(model.stats.profilePrior === 'thai' ? thaiProfilePrior() : CANONICAL_POSITIONS), [model]);
   const metricsBefore = useMemo(() => computeMetrics(model.positions), [model]);
   const metricsAfter = useMemo(() => computeMetrics(result.positions), [result.positions]);
 
