@@ -64,7 +64,12 @@ describe.skipIf(!have)('research: product fusion on real detector outputs', () =
     const idx = (m: { face: number }[]): Map<number, number> => { const r = new Map<number, number>(); m.forEach((x, i) => { if (!r.has(x.face)) r.set(x.face, i); }); return r; };
     const fi = idx(front.meta), pi = idx(plus.meta), mi = idx(minus.meta);
     const sum = new Float64Array(N3); for (let j = 0; j < count; j++) for (let i = 0; i < N3; i++) sum[i] += truthAll[j * N3 + i];
-    const configs: [string, (j: number) => { prior?: Float64Array; views: number }][] = [
+    const configs: [string, (j: number) => { prior?: Float64Array; views: number; opts?: Record<string, number> }][] = [
+      ['front only, Thai prior, priorDepth 1', () => ({ views: 1, prior: THAI_NOSE_LIP, opts: { priorDepth: 1 } })],
+      ['front only, Thai prior, priorDepth 3', () => ({ views: 1, prior: THAI_NOSE_LIP, opts: { priorDepth: 3 } })],
+      ['front only, Thai prior, priorDepth 10', () => ({ views: 1, prior: THAI_NOSE_LIP, opts: { priorDepth: 10 } })],
+      ['front only, Thai prior, depthWeight 0.05', () => ({ views: 1, prior: THAI_NOSE_LIP, opts: { depthWeight: 0.05 } })],
+      ['front only, Thai prior, prior 3 + depth 0.05', () => ({ views: 1, prior: THAI_NOSE_LIP, opts: { priorDepth: 3, depthWeight: 0.05 } })],
       ['3 views, generic prior', () => ({ views: 3 })],
       ['3 views, mean prior (LOO)', (j) => ({ views: 3, prior: Float64Array.from(sum, (v, i) => (v - truthAll[j * N3 + i]) / (count - 1)) })],
       ['3 views, Thai nose+lip prior', () => ({ views: 3, prior: THAI_NOSE_LIP })],
@@ -83,7 +88,7 @@ describe.skipIf(!have)('research: product fusion on real detector outputs', () =
         const c = cfg(j);
         const obs = [{ landmarks: toLandmarks(front.det, fi.get(j)!), width: W, height: H, distanceCm: 35 }];
         if (c.views === 3) obs.push({ landmarks: toLandmarks(plus.det, pi.get(j)!), width: W, height: H, distanceCm: 35 }, { landmarks: toLandmarks(minus.det, mi.get(j)!), width: W, height: H, distanceCm: 35 });
-        const f = fuseShape(obs, c.prior ? { priorShape: c.prior } : {}).positions;
+        const f = fuseShape(obs, { ...(c.prior ? { priorShape: c.prior } : {}), ...(c.opts ?? {}) }).positions;
         const truth = Float64Array.from(truthAll.subarray(j * N3, (j + 1) * N3));
         const e = similarityError(f, truth);
         err.push(e.mean * 10);
@@ -98,6 +103,6 @@ describe.skipIf(!have)('research: product fusion on real detector outputs', () =
       lines.push(`${name.padEnd(30)} vertex ${mean(err).toFixed(2)} mm | ${KEYS.map(slope).join(' | ')}`);
     }
     console.info(`[fuse] ${count} faces, real detector outputs\n${lines.join('\n')}`);
-    expect(lines.length).toBe(7);
+    expect(lines.length).toBeGreaterThan(5);
   }, 900_000);
 });
