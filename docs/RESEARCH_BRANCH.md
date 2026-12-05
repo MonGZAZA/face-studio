@@ -162,3 +162,7 @@ Reading: published Thai numbers set the nose and lower-lip depth as well as the 
 | 3 views | Thai nose + lip | 0.59 / 0.98 | 0.69 / 0.53 |
 
 The Thai chin number hurts in both cases (front only 1.90 -> 3.68 unbiased), so it is not used. Lip only is nearly free of risk (large gain when the detector is biased, a loss of 0.1 mm at most when it is not). Nose + lip gains 0.7 mm on the nose when the detector is biased and loses 0.2 mm when it is not. Because the real detector's bias on real phone faces is unmeasured, nothing is shipped to `main` yet; the decision hinges on measuring that bias (real captures with a 3D scan of the same person).
+
+### HSRD-100 on Hugging Face has no scan files (checked 2026-12-05)
+
+The dataset (digitalrealitylab/HSRD-100, CC BY 4.0, every person marked licence "Commercial", two Asian people HSR0081 and HSR0028) lists LOD0/LOD1/LOD2 zips, but each file is a 41-byte placeholder ("Placeholder for HSR0081-Body-074-LOD1.zip"); the real scans are not hosted there (the dataset README points to humanscanrepository.com). Nothing to download. If real textured photogrammetry scans with a commercial licence can be obtained there, they would let us render real photos, run the real MediaPipe detector and measure its actual depth bias, which is the missing number for the prior decision above.
