@@ -275,3 +275,13 @@ At +-35 degrees 4,578 of about 5,000 profile-vertex readings were rejected with 
 | outline fit, guard off | 3.92 | 1.77 | 2.48 | 3.08 | 2.70 mm |
 
 The fit now runs (3,122 accepted readings, 25 "too far", 78 "no clear edge") but its readings are noise around zero: mean +0.04 mm, mean absolute 2.58 mm, and applying them does not improve the nose (1.69 -> 1.62 with the guard, 1.77 without). A plausible cause, not tested: the fusion's pose for a 60 degree view comes from landmarks the detector pulls toward the average face, so the sims place the model a few degrees and a few pixels off, and a pose error of that size reads as millimetres of depth. If so the outline would only help with a pose from a source that does not use the face landmarks (the phone's own head tracking, or an iterative pose-and-outline fit).
+
+#### Is pose error the cause? (`TRUEPOSE=1 ANG=60`, view poses from fusing the TRUE landmarks instead of the detector's, applied to the detector-fused shape)
+
+| | vertex | nose | lip | chin | mean largest correction |
+|---|---|---|---|---|---|
+| fusion only | 3.93 | 1.69 | 2.35 | 3.21 | - |
+| outline fit, guard on | 3.83 | 2.22 | 3.26 | 3.57 | 4.37 mm |
+| outline fit, guard off | 3.83 | 3.02 | 4.14 | 4.46 | 5.00 mm |
+
+With accurate poses the fit applies bigger corrections and makes nose, lip and chin worse; accepted readings average -2.02 mm (mean absolute 3.34), a systematic pull backward, not noise. So pose error alone does not explain the failure, and the test is confounded: the sims come from a different fusion than the shape they are applied to, so a few tenths of a millimetre of depth offset between the two gauges would show up as a constant bias; and the earlier perfect-landmark test on real shapes (guard off: chin 0.94 -> 1.59) already showed the walk itself is not neutral on real shapes. Open: a consistent test (shape and sims from the same fusion, with the fused shape deliberately perturbed) would separate frame bias from a bias in the outline walk.

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { CANONICAL_TRIANGLES } from '../data/canonicalFace';
 import { fuseShape } from '../reconstruct/fusion';
 import { refineWithSilhouettes, type SilhouetteView } from '../reconstruct/silhouette';
-import { similarityError } from '../review/reconstructionSynth';
+import { project, similarityError, with478 } from '../review/reconstructionSynth';
 
 const DIR = path.resolve(__dirname, '../../research-data');
 const have = fs.existsSync(path.join(DIR, 'detector_samples_yawm35_0_98.f32')) && fs.existsSync(path.join(DIR, 'detector_samples_yaw35_0_98.f32'));
@@ -79,9 +79,20 @@ describe.skipIf(!have)('research: outline fit on top of the real-detector fusion
         { landmarks: toLandmarks(minus.det, mi.get(j)!), width: W, height: H, distanceCm: D },
       ];
       const fused = fuseShape(obs);
+      // TRUEPOSE=1: take the view poses from the TRUE landmarks instead of the detector's (tests whether pose error is what ruins the outline fit).
+      let sims = fused.alignments;
+      if (process.env.TRUEPOSE) {
+        let cx = 0, cy = 0; for (let v = 0; v < 468; v++) { cx += truth[v * 3] / 468; cy += truth[v * 3 + 1] / 468; }
+        const centred = Float64Array.from(truth); for (let v = 0; v < 468; v++) { centred[v * 3] -= cx; centred[v * 3 + 1] -= cy; }
+        const t478 = with478(centred);
+        const cam = { width: W, height: H, focalPx: F, distanceCm: D };
+        const poses = [front.meta[fi.get(j)!], plus.meta[pi.get(j)!], minus.meta[mi.get(j)!]];
+        const tobs = poses.map((p) => ({ landmarks: project(t478, p.yaw, p.pitch, cam).landmarks, width: W, height: H, distanceCm: D }));
+        sims = fuseShape(tobs).alignments;
+      }
       const views: SilhouetteView[] = [[1, plus.meta[pi.get(j)!]], [2, minus.meta[mi.get(j)!]]].map(([k, mt]) => ({
-        sim: fused.alignments[k as number].sim, mask: maskOf(truth, (mt as Meta[number]).yaw, (mt as Meta[number]).pitch), maskWidth: W, maskHeight: H, width: W, height: H,
-        yawDeg: fused.alignments[k as number].yawDeg, distanceCm: D,
+        sim: sims[k as number].sim, mask: maskOf(truth, (mt as Meta[number]).yaw, (mt as Meta[number]).pitch), maskWidth: W, maskHeight: H, width: W, height: H,
+        yawDeg: sims[k as number].yawDeg, distanceCm: D,
       }));
       const record = (key: string, p: Float32Array, mm = 0): void => {
         const e = similarityError(p, truth), m = M(p, e.scale), a = acc[key];
