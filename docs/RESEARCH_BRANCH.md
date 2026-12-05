@@ -285,3 +285,15 @@ The fit now runs (3,122 accepted readings, 25 "too far", 78 "no clear edge") but
 | outline fit, guard off | 3.83 | 3.02 | 4.14 | 4.46 | 5.00 mm |
 
 With accurate poses the fit applies bigger corrections and makes nose, lip and chin worse; accepted readings average -2.02 mm (mean absolute 3.34), a systematic pull backward, not noise. So pose error alone does not explain the failure, and the test is confounded: the sims come from a different fusion than the shape they are applied to, so a few tenths of a millimetre of depth offset between the two gauges would show up as a constant bias; and the earlier perfect-landmark test on real shapes (guard off: chin 0.94 -> 1.59) already showed the walk itself is not neutral on real shapes. Open: a consistent test (shape and sims from the same fusion, with the fused shape deliberately perturbed) would separate frame bias from a bias in the outline walk.
+
+#### A consistent test of the outline fit (`PERTURB=1 TRUEPOSE=1`): model = fusion of the TRUE landmarks (so shape and sims are consistent) with nose +3 mm, lower lip -3 mm, chin +3 mm; perfect masks; 97 faces, mm
+
+| Views | | vertex | nose | lip | chin | readings accepted, mean |dz| |
+|---|---|---|---|---|---|---|
+| +-60 | perturbed model | 1.03 | 1.21 | 4.78 | 0.90 | - |
+| +-60 | outline fit, guard on | 0.92 | 0.87 | 3.93 | 2.03 | 3,771 readings, 2.64 mm |
+| +-60 | outline fit, guard off | 0.92 | 1.88 | 3.91 | 3.16 | |
+| +-35 | perturbed model | 1.00 | 1.41 | 4.90 | 0.92 | - |
+| +-35 | outline fit, guard on | 1.00 | 1.41 | 4.90 | 0.92 | 381 readings (4,600 rejected off-midline) |
+
+With shape and sims consistent and everything else perfect, the fit at +-60 degrees repairs part of the nose error (1.21 -> 0.87) and a little of the lip (4.78 -> 3.93) but spoils the chin (0.90 -> 2.03; guard off: 3.16), and its individual readings scatter by about 2.6 mm; at +-35 it does nothing. So the outline walk is a weak, noisy instrument even in ideal conditions (two sides of the mesh outline, perspective, a 468-vertex mesh as the mask), and in the shipped pipeline (poses from the detector) it applies about 1 mm of mostly noise. It should not be counted on for nose depth; a depth sensor or real photographs with a scan are still the way to a measurable gain.

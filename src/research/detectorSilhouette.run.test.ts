@@ -81,6 +81,7 @@ describe.skipIf(!have)('research: outline fit on top of the real-detector fusion
       const fused = fuseShape(obs);
       // TRUEPOSE=1: take the view poses from the TRUE landmarks instead of the detector's (tests whether pose error is what ruins the outline fit).
       let sims = fused.alignments;
+      let base = fused.positions;
       if (process.env.TRUEPOSE) {
         let cx = 0, cy = 0; for (let v = 0; v < 468; v++) { cx += truth[v * 3] / 468; cy += truth[v * 3 + 1] / 468; }
         const centred = Float64Array.from(truth); for (let v = 0; v < 468; v++) { centred[v * 3] -= cx; centred[v * 3 + 1] -= cy; }
@@ -88,7 +89,14 @@ describe.skipIf(!have)('research: outline fit on top of the real-detector fusion
         const cam = { width: W, height: H, focalPx: F, distanceCm: D };
         const poses = [front.meta[fi.get(j)!], plus.meta[pi.get(j)!], minus.meta[mi.get(j)!]];
         const tobs = poses.map((p) => ({ landmarks: project(t478, p.yaw, p.pitch, cam).landmarks, width: W, height: H, distanceCm: D }));
-        sims = fuseShape(tobs).alignments;
+        const ft = fuseShape(tobs);
+        sims = ft.alignments;
+        if (process.env.PERTURB) {
+          // Model = the fusion of the TRUE landmarks (consistent with its sims) with the nose pushed forward 3 mm, the lower lip back 3 mm, the chin forward 3 mm.
+          base = Float32Array.from(ft.positions);
+          const bump = (c: number, r: number, dz: number): void => { for (let v = 0; v < 468; v++) { const d = Math.hypot(ft.positions[v * 3] - ft.positions[c * 3], ft.positions[v * 3 + 1] - ft.positions[c * 3 + 1], ft.positions[v * 3 + 2] - ft.positions[c * 3 + 2]); base[v * 3 + 2] += dz * Math.exp(-(d * d) / (2 * r * r)); } };
+          bump(1, 1.2, 0.3); bump(17, 1.1, -0.3); bump(152, 1.4, 0.3);
+        }
       }
       const views: SilhouetteView[] = [[1, plus.meta[pi.get(j)!]], [2, minus.meta[mi.get(j)!]]].map(([k, mt]) => ({
         sim: sims[k as number].sim, mask: maskOf(truth, (mt as Meta[number]).yaw, (mt as Meta[number]).pitch), maskWidth: W, maskHeight: H, width: W, height: H,
@@ -98,11 +106,11 @@ describe.skipIf(!have)('research: outline fit on top of the real-detector fusion
         const e = similarityError(p, truth), m = M(p, e.scale), a = acc[key];
         a.v.push(e.mean * 10); a.nose.push(Math.abs(m.nose - tm.nose)); a.lip.push(Math.abs(m.lip - tm.lip)); a.chin.push(Math.abs(m.chin - tm.chin)); a.mm.push(mm);
       };
-      record('fusion only', fused.positions);
-      const on = refineWithSilhouettes(fused.positions, views);
+      record('fusion only', base);
+      const on = refineWithSilhouettes(base, views);
       record('outline fit (guard on)', on.positions, on.maxCorrectionMm);
       const dbg: { yaw: number; v: number; why: string; dzMm?: number }[] = [];
-      const off = refineWithSilhouettes(fused.positions, views, { perspectiveSensitivity: false, debug: dbg });
+      const off = refineWithSilhouettes(base, views, { perspectiveSensitivity: false, debug: dbg });
       for (const d of dbg) { const k = d.why.replace(/[0-9.-]+/g, '#'); why[k] = (why[k] ?? 0) + 1; if (d.dzMm !== undefined && d.why.startsWith('ok')) okDz.push(d.dzMm); }
       record('outline fit (guard off)', off.positions, off.maxCorrectionMm);
     }
