@@ -41,3 +41,11 @@ Everything in `docs/RESEARCH_NOTES.md` was measured with the public sample faces
 - [ ] **Nose and profile accuracy on real faces** (note 108): compare the scan's nose projection and nose-lip angle with a side photo or a clinician's measurement for several people; try the credit-card scale idea; check the side-outline fit with hair and glasses.
 - [ ] **Nasofrontal reference range for Thai adults** (note 110): read the 2025 Mahidol Vectra study (mean about 137 degrees men, 142.6 women, n=40) and the Thai norms; if confirmed, make the 115-140 range in `analysis/metrics.ts` sex- and population-specific.
 - [ ] **A real-scan validation set**: 5-20 consenting people with a TrueDepth or clinic 3D scan (or paired side photos), registered to the 468-point mesh, to measure nose/chin/lip depth error and fit a small learned correction (note 110).
+
+## Added by the accuracy research (notes 108-115)
+
+- [ ] **Does the tracker really give the same nose depth for everyone on real phone photos?** Measured on 98 real face shapes drawn as shaded meshes plus two public photographs (note 114). Check on 5-10 real people who also have a 3D scan (TrueDepth export or a clinic scan): compare the app's nose depth with the scan's.
+- [ ] **The Thai profile prior** (note 115, `reconstruct/populationPrior.ts`): compare a front-only capture of a real Thai person with a side photo or scan; check the nose and lower-lip depth moved the right way, and that a clearly more projecting nose is not flattened too much.
+- [ ] **Thai profile numbers from more than one paper:** the prior uses a single treated, pleasing-profile sample (Khon Kaen 2020, 200 adults). Add a 3D or photographic population norm for Thai adults (lower lip and chin depth too) and re-run the comparison on the research branch.
+- [ ] **The wording of the new notes** (Analysis tab, A4 report footnote, Balance tooltips) by a Thai reader.
+- [ ] **The side-outline fit on real photographs** (note 114 and the research branch): with perfect outlines on real shapes it scatters by about 2.6 mm; check what it does with real segmentation masks and a pose that does not come from the face landmarks.
