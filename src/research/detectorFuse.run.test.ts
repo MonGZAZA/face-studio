@@ -26,18 +26,19 @@ const KEYS: K[] = ['nose', 'lip', 'chin', 'noseW', 'mouthW', 'faceW'];
 const mean = (a: number[]): number => a.reduce((s, v) => s + v, 0) / a.length;
 
 /** The generic face with nose tip, lower lip (and optionally chin) depth moved to target numbers (cm, depth difference from the subnasale). */
-function bumpPrior(target: { nose: number; lip: number }): Float64Array {
+function bumpPrior(target: { nose: number; lip: number; upper?: number }): Float64Array {
   const c = Float64Array.from(CANONICAL_POSITIONS);
   const zm = (p: ArrayLike<number>, ids: number[]): number => Math.max(...ids.map((i) => p[i * 3 + 2]));
-  const meas = (p: ArrayLike<number>) => ({ nose: zm(p, [1, 4, 5]) - p[2 * 3 + 2], lip: p[17 * 3 + 2] - p[2 * 3 + 2] });
+  const meas = (p: ArrayLike<number>) => ({ nose: zm(p, [1, 4, 5]) - p[2 * 3 + 2], lip: p[17 * 3 + 2] - p[2 * 3 + 2], upper: p[0 * 3 + 2] - p[2 * 3 + 2] });
   const bump = (i: number, r: number): Float64Array => { const b = new Float64Array(468); for (let v = 0; v < 468; v++) { const d = Math.hypot(c[v * 3] - c[i * 3], c[v * 3 + 1] - c[i * 3 + 1], c[v * 3 + 2] - c[i * 3 + 2]); b[v] = Math.exp(-(d * d) / (2 * r * r)); } return b; };
-  const bases = [bump(1, 1.4), bump(17, 1.3)];
-  let amp = [0, 0];
-  const build = (a: number[]): Float64Array => { const p = Float64Array.from(c); for (let v = 0; v < 468; v++) p[v * 3 + 2] += a[0] * bases[0][v] + a[1] * bases[1][v]; return p; };
-  for (let it = 0; it < 14; it++) { const m = meas(build(amp)); amp = [amp[0] + (target.nose - m.nose), amp[1] + (target.lip - m.lip)]; }
+  const bases = [bump(1, 1.4), bump(17, 1.3), bump(0, 1.0)];
+  let amp = [0, 0, 0];
+  const build = (a: number[]): Float64Array => { const p = Float64Array.from(c); for (let v = 0; v < 468; v++) p[v * 3 + 2] += a[0] * bases[0][v] + a[1] * bases[1][v] + a[2] * bases[2][v]; return p; };
+  for (let it = 0; it < 14; it++) { const m = meas(build(amp)); amp = [amp[0] + (target.nose - m.nose), amp[1] + (target.lip - m.lip), amp[2] + (target.upper === undefined ? 0 : target.upper - m.upper)]; }
   return build(amp);
 }
 const THAI_NOSE_LIP = bumpPrior({ nose: 1.31, lip: 0.14 });
+const THAI_NOSE_LIPS = bumpPrior({ nose: 1.31, lip: 0.14, upper: 0.47 });
 
 function load(tag: string): { det: Float32Array; meta: { face: number }[] } {
   const b = fs.readFileSync(path.join(DIR, `detector_samples_${tag}.f32`));
@@ -68,6 +69,7 @@ describe.skipIf(!have)('research: product fusion on real detector outputs', () =
       ['3 views, mean prior (LOO)', (j) => ({ views: 3, prior: Float64Array.from(sum, (v, i) => (v - truthAll[j * N3 + i]) / (count - 1)) })],
       ['3 views, Thai nose+lip prior', () => ({ views: 3, prior: THAI_NOSE_LIP })],
       ['front only, generic prior', () => ({ views: 1 })],
+      ['front only, Thai nose+both lips prior', () => ({ views: 1, prior: THAI_NOSE_LIPS })],
       ['front only, Thai nose+lip prior', () => ({ views: 1, prior: THAI_NOSE_LIP })],
       ['front only, mean prior (LOO)', (j) => ({ views: 1, prior: Float64Array.from(sum, (v, i) => (v - truthAll[j * N3 + i]) / (count - 1)) })],
     ];
@@ -96,6 +98,6 @@ describe.skipIf(!have)('research: product fusion on real detector outputs', () =
       lines.push(`${name.padEnd(30)} vertex ${mean(err).toFixed(2)} mm | ${KEYS.map(slope).join(' | ')}`);
     }
     console.info(`[fuse] ${count} faces, real detector outputs\n${lines.join('\n')}`);
-    expect(lines.length).toBe(6);
+    expect(lines.length).toBe(7);
   }, 900_000);
 });

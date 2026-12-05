@@ -312,3 +312,13 @@ The one permissively licensed single-image depth model found (Apache-2.0, browse
 | trained on A + B | 1.83 | 1.69 | 1.83 | 3.35 | 1.47 | 0.89 | 3.28 |
 
 On a style never seen in training the learned correction stays within about 5% of the plain training-mean face (vertex 1.92 -> 1.83) and adding a second training style gains nothing over a single style. What survives is small and specific: lower-lip depth (2.12 -> 1.8) and mouth width (1.08 -> 0.9); nose and chin depth do not improve at all. So a trained correction cannot be built from rendered pictures; the population shape does almost all the work, which is what the shipped Thai profile prior uses.
+
+#### Adding the upper-lip figure to the Thai prior (Khon Kaen Table 3: upper lip to the subnasale vertical 4.7 +- 1.6 mm; `detectorFuse.run.test.ts`, front only, real detector output, mm)
+
+| Prior | vertex | nose | lower lip | chin |
+|---|---|---|---|---|
+| generic | 4.45 | 4.21 | 4.98 | 4.77 |
+| Thai nose + lower lip (shipped) | 4.28 | 2.91 | 2.38 | 3.98 |
+| Thai nose + both lips | 4.67 | 2.84 | 2.33 | 5.60 |
+
+The upper-lip figure changes nothing at the nose or lower lip and makes the chin worse (3.98 -> 5.60), so it is not used.
