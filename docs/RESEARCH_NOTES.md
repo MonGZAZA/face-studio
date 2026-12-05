@@ -1060,3 +1060,8 @@ Possible reference-range problem found on the way (snippet only, to verify by re
 (2) Profile capture: the scan already asks for turns up to 50-72 degrees each side (`captureController` bins y4/y5), keeps full-resolution crops of the most turned frames, and fits the nose, lip and chin outline to the person mask (`silhouette.ts`, `profileRefine.ts`, tests: nose recovered to about 0.7 mm in synthetic views, perspective-aware, applies nothing when the two sides disagree). A separate 90-degree photo would add little because the tracker fails beyond about 70 degrees, so there would be no landmarks to place it.
 
 What is left is real-data validation of the outline fit (hair, glasses, real segmentation masks), already on the checklist.
+
+
+## 111. Reference ranges vs real East Asian faces: wording fix
+
+On a private research branch (98 registered East Asian neutral scans, 3D, non-commercial data, not in this repo) the Analysis tab's ranges would call most people "outside typical" on four metrics: mouth/nose 94% below, eye width/inner-eye distance 97% below, Goode ratio 99% below, lower lip to E-line 81% above. Caveats: Chinese not Thai, registration error unknown, ranges are mostly Western literature. Change here: those four metric notes now say the range comes mostly from non-Asian studies and many East Asian faces fall outside it without anything being wrong (EN/TH, `analysis/metricsNotes.test.ts`). Still to do with Thai data: population-specific ranges (checklist).
