@@ -103,3 +103,18 @@ Training data: every registered face rendered through the synthetic phone camera
 Verdict: worth it only for front-only (single-photo) scans, mainly the chin (3.3 -> 1.9 mm) and a little the nose (3.0 -> 2.5 mm); no gain on the lip, and it makes the nose and lip worse whenever there are several views (the views already carry the shape and 98 people cannot describe a new face closely). Final front-only model trained on all 98 people: `research-data/ast-face/model_front_k30.f32` (mean, 30 components, 30 x 31 weights; derived from non-commercial data, not committed).
 
 Big caveat: the training assumes the detector's depth equals the generic face's depth. The real detector's bias is unmeasured, so the real gain may be smaller or larger. Data not used: the 10 HSRD-100 full-body scans (CC BY 4.0, commercially usable, but only 10 people and the face is a small part of a body mesh) and FaceVerse (conventions unresolved).
+
+### Three numbers are enough for most of the gain (`normPrior.run.test.ts`, 20 held-out real faces, mm)
+
+A prior that is the generic face with only nose-tip, lower-lip and chin depth moved (smooth bumps) to three target numbers (here the AST means: nose tip ahead of the alar base 21.0, chin behind lower lip -17.0, lip behind nose base -1.7) versus the generic prior and the full 98-face mean (leave-one-out):
+
+| Scan | Prior | vertex | nose | chin | lip |
+|---|---|---|---|---|---|
+| front only | generic | 2.86 | 6.08 | 5.24 | 3.80 |
+| front only | three numbers | 2.63 | 2.65 | 3.32 | 2.51 |
+| front only | full mean | 1.83 | 2.58 | 3.48 | 2.47 |
+| 3 views | generic | 1.59 | 2.80 | 1.11 | 1.27 |
+| 3 views | three numbers | 1.51 | 2.06 | 0.95 | 1.30 |
+| 3 views | full mean | 1.18 | 1.76 | 0.99 | 0.96 |
+
+The three numbers capture nearly all of the nose, chin and lip gain for single-photo scans (the full mean mainly wins on overall vertex error). Those numbers are the kind of figure that open anthropometric literature gives (with SD), so this is a route to a commercially clean prior: set the three targets from published Thai norms instead of licensed scans. Upper-bound caveat: the targets here come from the same population as the held-out faces; literature numbers carry their own definition and sampling differences.
