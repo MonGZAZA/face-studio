@@ -509,7 +509,7 @@ MediaPipe's per-frame depth is a regression pulled toward an average face, so a 
 
 On a synthetic face whose nose projects 4.5 mm more than average, with the detector's depth fully biased to the average and 0.8 px landmark noise, mean error drops from 0.85 mm to under 0.6 mm and most of the real extra projection is recovered. `src/review/reconstruction.depth.test.ts` guards this.
 
-Real-data check: in dev, `dev:phone` also saves each scan's raw landmarks (`.dev-captures/scan-*.json`, no images), so the fusion can be compared on real scans.
+**Correction (2026-12-05, notes 113 and 114):** the synthetic test above feeds the fusion landmarks that are the exact projection of the true face with only the depth biased. The real tracker is not like that. Run on pictures of 98 real face shapes (shaded meshes, synthetic appearance; two public photographs agree on the nose), the tracker reports almost the same nose depth for every face (nose depth slope against the true nose 0.01) and also pulls widths toward an average face (nose width keeps about 30% of the real differences between people). With the product's own fusion on frontal plus +-35 degree views the fused nose still has no individual information (slope 0.02, correlation 0.12) and mean vertex error is about 3.9 mm, not 0.6 mm. So the nose projection shown comes mostly from the average face, which the Analysis tab, the A4 report and this README now say. Real-data check: in dev, `dev:phone` also saves each scan's raw landmarks (`.dev-captures/scan-*.json`, no images), so the fusion can be compared on real scans.
 
 ### Profile silhouette fit (`src/reconstruct/silhouette.ts`, `profileRefine.ts`)
 
@@ -525,7 +525,7 @@ the photos. Safeguards, because on real scans a few px of pose error can read as
 - a correction is applied only where **both sides of the face agree within 1.5 mm** (or a clean
   ≥60° profile saw it), across **at least two neighbouring profile points**, capped at 6 mm.
 
-Synthetic tests recover a 3 mm more projected nose to ~0.7 mm. On the first real scan (old upload,
+Synthetic tests recover a 3 mm more projected nose to ~0.7 mm; on real face shapes with perfect outlines (research branch) the fit scatters by about 2.6 mm and is neutral at best, and with detector poses it applies about 1 mm of mostly noise. On the first real scan (old upload,
 720 px side views, 51–56° only) the evidence did not agree, so nothing was changed: new scans store
 full-resolution crops for a fair test. Turn it off with `?profileFit=0`.
 
