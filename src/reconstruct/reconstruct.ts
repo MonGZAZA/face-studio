@@ -16,7 +16,7 @@ import { bakeTexture, type BakeView } from './bake';
 import { delightTexture } from './delight';
 import { distanceFromIris, fuseShape, type FusionOptions, type ViewObservation } from './fusion';
 import { clamp } from './math';
-import { thaiProfilePrior } from './populationPrior';
+import { THIN_PRIOR_DEPTH, thaiProfilePrior } from './populationPrior';
 import { getTexelRaster } from './raster';
 import { setAssumedVfovDeg } from '../cameraModel';
 import { estimateFov } from './focal';
@@ -277,7 +277,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   // fusion's prior decides: use a typical Thai profile instead of the generic face (populationPrior.ts). With a wide head turn the generic prior stays.
   const yawSpan = Math.max(...views.map((v) => v.yawDeg)) - Math.min(...views.map((v) => v.yawDeg));
   const thinProfile = scan.source === 'photo' || views.length < 3 || yawSpan < 20;
-  const fused = fuseShape(observations, { perspective: scan.source !== 'photo', ...(thinProfile ? { priorShape: thaiProfilePrior() } : {}), ...opts.fusion });
+  const fused = fuseShape(observations, { perspective: scan.source !== 'photo', ...(thinProfile ? { priorShape: thaiProfilePrior(), priorDepth: THIN_PRIOR_DEPTH } : {}), ...opts.fusion });
   report('Building 3D shape', 0.25);
   await yieldToEventLoop();
 

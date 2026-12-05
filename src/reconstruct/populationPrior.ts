@@ -19,6 +19,13 @@
 import { CANONICAL_POSITIONS, VERTEX_COUNT } from '../data/canonicalFace';
 
 const N = VERTEX_COUNT;
+/**
+ * Weight of the prior along the depth axis for captures without turned views (the fusion's default is 0.35 divided by the number of views).
+ * With the tracker's depth nearly the same for every face, trusting the prior more helps: front only, real tracker output, 98 real shapes,
+ * nose error 2.9 -> 2.05 mm, chin 4.0 -> 3.5 mm, lower lip unchanged (2.4 mm), mean vertex error 4.28 -> 4.11 mm (priorDepth 1); 3 or 10 lower the
+ * nose error further but raise the lower-lip error (the lip figure of the prior is itself 3 mm from the mean of those shapes).
+ */
+export const THIN_PRIOR_DEPTH = 1;
 /** Depth of the pronasale ahead of the subnasale, cm. */
 export const THAI_NOSE_PROJECTION_CM = 1.31;
 /** Depth of the lower lip ahead of the subnasale, cm. */

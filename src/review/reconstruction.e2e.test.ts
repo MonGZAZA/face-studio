@@ -220,9 +220,12 @@ describe('review: single-photo path', () => {
     expect(m.source).toBe('photo');
     expect(m.stats.viewsUsed).toBe(1);
     for (const v of m.positions) expect(Number.isFinite(v)).toBe(true);
-    // Depth comes mostly from the prior: allow a few mm, but no gross failure.
+    // Depth comes mostly from the prior: allow a couple of mm, but no gross failure. This synthetic face has a nose 4.5 mm MORE projecting than
+    // the generic one and landmarks with correct depth, the opposite of the real tracker (same depth for everyone), so the Thai profile prior (less
+    // projecting nose, weight 1) costs about 1.4 mm here (was 1.1 with the generic prior).
     const far = await run(makeScan(F478, [{ yaw: 2, pitch: 1 }], 0, FAR_CAM));
-    expect(similarityError(far.positions, FACE).mean).toBeLessThan(0.12);
+    expect(similarityError(far.positions, FACE).mean).toBeLessThan(0.16);
+    expect(far.stats.profilePrior).toBe('thai');
     const reg = measureRegistration(m.texture, m.coverage, raster.kind);
     expect(reg.dotsMeasured).toBeGreaterThan(60);
     expect(reg.maxErrTexels).toBeLessThan(1.5);
