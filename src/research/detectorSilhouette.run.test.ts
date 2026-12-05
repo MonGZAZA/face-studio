@@ -14,6 +14,7 @@ import { similarityError } from '../review/reconstructionSynth';
 
 const DIR = path.resolve(__dirname, '../../research-data');
 const have = fs.existsSync(path.join(DIR, 'detector_samples_yawm35_0_98.f32')) && fs.existsSync(path.join(DIR, 'detector_samples_yaw35_0_98.f32'));
+const ANG = process.env.ANG ?? '35';
 const N3 = 468 * 3, W = 640, H = 640, D = 35;
 const PPC = (H / 2) / (Math.tan((45 * Math.PI) / 360) * D);
 const F = PPC * D;
@@ -63,9 +64,10 @@ describe.skipIf(!have)('research: outline fit on top of the real-detector fusion
     const tb = fs.readFileSync(path.join(DIR, 'ast-face/registered.f32'));
     const truthAll = new Float32Array(tb.buffer, tb.byteOffset, tb.byteLength / 4);
     const count = truthAll.length / N3;
-    const front = load('0_98'), plus = load('yaw35_0_98'), minus = load('yawm35_0_98');
+    const front = load('0_98'), plus = load(`yaw${ANG}_0_98`), minus = load(`yawm${ANG}_0_98`);
     const idx = (m: Meta): Map<number, number> => { const r = new Map<number, number>(); m.forEach((x, i) => { if (!r.has(x.face)) r.set(x.face, i); }); return r; };
     const fi = idx(front.meta), pi = idx(plus.meta), mi = idx(minus.meta);
+    const why: Record<string, number> = {}; const okDz: number[] = [];
     const keys = ['fusion only', 'outline fit (guard on)', 'outline fit (guard off)'];
     const acc: Record<string, { v: number[]; nose: number[]; lip: number[]; chin: number[]; mm: number[] }> = Object.fromEntries(keys.map((k) => [k, { v: [], nose: [], lip: [], chin: [], mm: [] }]));
     for (let j = 0; j < count; j++) {
@@ -88,12 +90,15 @@ describe.skipIf(!have)('research: outline fit on top of the real-detector fusion
       record('fusion only', fused.positions);
       const on = refineWithSilhouettes(fused.positions, views);
       record('outline fit (guard on)', on.positions, on.maxCorrectionMm);
-      const off = refineWithSilhouettes(fused.positions, views, { perspectiveSensitivity: false });
+      const dbg: { yaw: number; v: number; why: string; dzMm?: number }[] = [];
+      const off = refineWithSilhouettes(fused.positions, views, { perspectiveSensitivity: false, debug: dbg });
+      for (const d of dbg) { const k = d.why.replace(/[0-9.-]+/g, '#'); why[k] = (why[k] ?? 0) + 1; if (d.dzMm !== undefined && d.why.startsWith('ok')) okDz.push(d.dzMm); }
       record('outline fit (guard off)', off.positions, off.maxCorrectionMm);
     }
     const f = (a: number[]): string => mean(a).toFixed(2);
     const lines = keys.map((k) => `${k.padEnd(26)} vertex ${f(acc[k].v)} | nose ${f(acc[k].nose)} lip ${f(acc[k].lip)} chin ${f(acc[k].chin)} | mean max correction ${f(acc[k].mm)} mm`);
     console.info(`[outline] ${acc['fusion only'].v.length} faces, fused real-detector output, mm\n${lines.join('\n')}`);
+    console.info('[outline] reasons: ' + JSON.stringify(why) + '; accepted readings ' + okDz.length + ', mean dz ' + (okDz.length ? mean(okDz).toFixed(2) : 'n/a') + ' mm, mean |dz| ' + (okDz.length ? mean(okDz.map(Math.abs)).toFixed(2) : 'n/a'));
     expect(lines.length).toBe(3);
   }, 900_000);
 });

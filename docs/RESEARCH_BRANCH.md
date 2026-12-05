@@ -263,3 +263,15 @@ Consequence: with the real detector the fused nose carries essentially no indivi
 | outline fit, guard off | 4.09 | 1.69 | 2.42 | 3.26 | 0.21 mm |
 
 Even where the fused nose carries no individual information (slope 0.02) and the masks are perfect, `refineWithSilhouettes` applies nothing (0.00 mm with the guard, 0.21 mm without). Not diagnosed yet: candidates are the outline walk rejecting the evidence (profile vertex not on the projected outline, disagreement between the two sides, caps), or a frame mismatch between my masks and the fusion sims. Until that is understood, nothing in the shipped pipeline supplies individual nose depth except the prior.
+
+#### Why the outline fit did nothing, and what it does with near-profile views (`ANG=60 detectorSilhouette.run.test.ts`; debug reasons from `refineWithSilhouettes`)
+
+At +-35 degrees 4,578 of about 5,000 profile-vertex readings were rejected with "outline is off-midline": at that angle the outline at nose height is the far cheek or brow, not the nose, and the fit is built for views of 50 to 72 degrees (the scan's optional y5 bins). With frontal + yaw +-60 samples (detector failed on about 7% of the faces at that angle, 97 faces used), perfect masks, fusion sims and known camera distance:
+
+| | vertex | nose | lip | chin | mean largest correction |
+|---|---|---|---|---|---|
+| fusion only | 3.93 | 1.69 | 2.35 | 3.21 | - |
+| outline fit, guard on (shipped) | 3.92 | 1.62 | 2.34 | 3.14 | 0.98 mm |
+| outline fit, guard off | 3.92 | 1.77 | 2.48 | 3.08 | 2.70 mm |
+
+The fit now runs (3,122 accepted readings, 25 "too far", 78 "no clear edge") but its readings are noise around zero: mean +0.04 mm, mean absolute 2.58 mm, and applying them does not improve the nose (1.69 -> 1.62 with the guard, 1.77 without). A plausible cause, not tested: the fusion's pose for a 60 degree view comes from landmarks the detector pulls toward the average face, so the sims place the model a few degrees and a few pixels off, and a pose error of that size reads as millimetres of depth. If so the outline would only help with a pose from a source that does not use the face landmarks (the phone's own head tracking, or an iterative pose-and-outline fit).
