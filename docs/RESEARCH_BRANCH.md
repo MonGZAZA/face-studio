@@ -149,3 +149,16 @@ Prior from the Thai numbers (generic face with nose tip, lower lip and chin dept
 | 3 views | full AST mean | 1.18 | 0.70 | 1.10 | 1.00 |
 
 Reading: published Thai numbers set the nose and lower-lip depth as well as the AST means do (front only: nose 1.95 -> 1.22, lip 3.80 -> 2.31; 3 views: nose 0.76 -> 0.58, lip 1.35 -> 0.94), which gives a licence-clean route for those two. The Thai chin number (-3.8) is 5 mm more forward than the AST faces and makes the chin worse (3.06 -> 5.07): a pleasing-profile sample after treatment is not these faces, and the cephalogram chin point differs from the mesh chin. Leave the chin at the generic value until a matched figure exists.
+
+### Does the Thai-number prior survive an accurate detector? (same test, mm; "biased" = detector depth equals the generic face; "unbiased" = true depth + 0.4 px noise)
+
+| Scan | Prior | biased nose / lip | unbiased nose / lip |
+|---|---|---|---|
+| front only | generic | 1.95 / 3.80 | 1.00 / 2.51 |
+| front only | Thai lip only (Li-Sn +1.4) | 1.91 / 2.40 | 0.98 / 2.19 |
+| front only | Thai nose + lip (13.1, +1.4) | 1.22 / 2.31 | 1.22 / 2.01 |
+| 3 views | generic | 0.76 / 1.35 | 0.50 / 0.60 |
+| 3 views | Thai lip only | 0.71 / 0.70 | 0.51 / 0.72 |
+| 3 views | Thai nose + lip | 0.59 / 0.98 | 0.69 / 0.53 |
+
+The Thai chin number hurts in both cases (front only 1.90 -> 3.68 unbiased), so it is not used. Lip only is nearly free of risk (large gain when the detector is biased, a loss of 0.1 mm at most when it is not). Nose + lip gains 0.7 mm on the nose when the detector is biased and loses 0.2 mm when it is not. Because the real detector's bias on real phone faces is unmeasured, nothing is shipped to `main` yet; the decision hinges on measuring that bias (real captures with a 3D scan of the same person).

@@ -57,7 +57,7 @@ describe.skipIf(!have)('research: prior from published Thai cephalometric number
       `AST faces (mesh definitions), mm: nose Pn-Sn ${stat('nose')}, lower lip Li-Sn ${stat('lip')}, chin Pg-Sn ${stat('chin')}; generic face ${(gen.nose * 10).toFixed(1)}, ${(gen.lip * 10).toFixed(1)}, ${(gen.chin * 10).toFixed(1)}; Thai ceph 13.1 +- 4.3, 1.4 +- 3.1, -3.8 +- 5.1`,
     ];
     const thai: M = { nose: 1.31, lip: 0.14, chin: -0.38 };
-    const priors: [string, Float64Array | undefined][] = [['generic', undefined], ['Thai ceph numbers', bumpPrior(thai)], ['AST mean numbers', bumpPrior(measures(popMean))]];
+    const priors: [string, Float64Array | undefined][] = [['generic', undefined], ['Thai ceph numbers', bumpPrior(thai)], ['AST mean numbers', bumpPrior(measures(popMean))], ['Thai lip only', bumpPrior({ ...gen, lip: 0.14 })], ['Thai nose+lip', bumpPrior({ ...gen, nose: 1.31, lip: 0.14 })]];
     const canon478 = with478(Float64Array.from(CANONICAL_POSITIONS));
     const R = rng(44);
     const subjects = Array.from({ length: Math.min(count, Number(process.env.PRIOR_N ?? 20)) }, (_, k) => Math.round((k * (count - 1)) / 19));
@@ -69,7 +69,7 @@ describe.skipIf(!have)('research: prior from published Thai cephalometric number
         const views = poses.map(([yaw, pitch]) => {
           const pt = project(t478, yaw, pitch, PHONE_CAM), pc = project(canon478, yaw, pitch, PHONE_CAM);
           const lm = Float32Array.from(pt.landmarks);
-          for (let i = 0; i < 478; i++) { lm[i * 3 + 2] = pc.landmarks[i * 3 + 2]; lm[i * 3] += (R.g() * 0.8) / PHONE_CAM.width; lm[i * 3 + 1] += (R.g() * 0.8) / PHONE_CAM.height; }
+          for (let i = 0; i < 478; i++) { if (!process.env.UNBIASED) lm[i * 3 + 2] = pc.landmarks[i * 3 + 2]; else lm[i * 3 + 2] += (R.g() * 4) / PHONE_CAM.width; lm[i * 3] += (R.g() * 0.8) / PHONE_CAM.width; lm[i * 3 + 1] += (R.g() * 0.8) / PHONE_CAM.height; }
           return { landmarks: lm, width: PHONE_CAM.width, height: PHONE_CAM.height, distanceCm: PHONE_CAM.distanceCm };
         });
         for (const [label, prior] of [...priors, ['full AST mean (LOO)', loo]] as [string, Float64Array | undefined][]) {
