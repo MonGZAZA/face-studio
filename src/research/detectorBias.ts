@@ -223,7 +223,43 @@ async function depthRun(): Promise<void> {
   log(`DEPTH done ${rows.length} faces: nose ${corr(rows.map((r) => r.truthNose), rows.map((r) => r.dNose))}; chin ${corr(rows.map((r) => r.truthChin), rows.map((r) => r.dChin))}`);
 }
 
-if (new URLSearchParams(location.search).get('depth')) depthRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
+/** Lee mode (?lee=1&yaw=0): the detector on a TEXTURED render of the Lee Perry-Smith head scan (CC BY 3.0, Infinite / triplegangers.com). */
+async function leeRun(): Promise<void> {
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+  const q = new URLSearchParams(location.search);
+  const fileset = await FilesetResolver.forVisionTasks('/wasm');
+  const fl = await FaceLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: '/models/face_landmarker.task', delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 1 });
+  const gltf = await new GLTFLoader().loadAsync('/_local/lee/LeePerrySmith.glb');
+  const tex = new THREE.TextureLoader(), col = await tex.loadAsync('/_local/lee/Map-COL.jpg'), nrm = await tex.loadAsync('/_local/lee/Infinite-Level_02_Tangent_SmoothUV.jpg');
+  col.colorSpace = THREE.SRGBColorSpace; col.flipY = false; nrm.flipY = false;
+  const mesh = gltf.scene.children[0] as THREE.Mesh;
+  const g = (mesh.geometry as THREE.BufferGeometry).clone();
+  const CM = 23 / 7.95;
+  g.scale(CM, CM, CM);
+  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8a8f95);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x887766, 1.0));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(0.4, 0.6, 1); scene.add(key);
+  const camera = new THREE.PerspectiveCamera(45, 1, 5, 200); camera.position.set(0, 0, 35); camera.lookAt(0, 0, 0);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: col, normalMap: nrm, roughness: 0.6, metalness: 0 }));
+  const yaw = Number(q.get('yaw') ?? 0);
+  m.rotation.y = (yaw * Math.PI) / 180;
+  scene.add(m); renderer.render(scene, camera);
+  const res = fl.detect(canvas);
+  const lm = res.faceLandmarks[0];
+  if (!lm) { log('Lee: no face detected'); return; }
+  const pxPerCm = (H / 2) / (Math.tan((45 * Math.PI) / 360) * 35);
+  const det = new Float64Array(468 * 3);
+  for (let v = 0; v < 468; v++) { det[v * 3] = (lm[v].x * W) / pxPerCm; det[v * 3 + 1] = (-lm[v].y * H) / pxPerCm; det[v * 3 + 2] = (-lm[v].z * W) / pxPerCm; }
+  const r = ratios(det);
+  log('LEE detector ratios: ' + (Object.keys(r) as RatioKey[]).map((k) => k + ' ' + r[k].toFixed(3)).join(', '));
+  (window as unknown as { __png: string }).__png = canvas.toDataURL('image/png');
+}
+
+if (new URLSearchParams(location.search).get('lee')) leeRun().catch((e) => log('ERROR ' + (e?.message ?? e)));
+else if (new URLSearchParams(location.search).get('depth')) depthRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
 else if (new URLSearchParams(location.search).get('photos')) photoRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
 else if (new URLSearchParams(location.search).get('export')) exportRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
 else main().catch((e) => log(`ERROR ${e?.message ?? e}`));
