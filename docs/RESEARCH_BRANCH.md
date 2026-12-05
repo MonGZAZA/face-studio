@@ -43,3 +43,11 @@ Data: AST-Face public tier (`ASTFace_Public.zip`, 1.47 GB, OSF `ym24q`, 98 East 
 | full arc | 1.41 -> 1.20 | 2.60 -> 2.00 | 1.20 -> 1.13 | 1.44 -> 1.19 |
 
 Caveats: the faces are Chinese, not Thai; the mean comes from the same population as the held-out faces; the detector bias is modelled as "depth equals the generic face", the real bias is unmeasured; the AST-Face licence is non-commercial and no-derivatives, so shipping a mean derived from it needs a licence check (or a mean from data with commercial rights, e.g. Thai scans from the clinic).
+
+### PCA shape model on top of the mean prior: mostly not worth it (10 held-out faces, mm)
+
+`shapeModel.ts` (PCA of the other 97 registered faces) and `shapeFit.run.test.ts`: fuse with the population-mean prior, then fit the fused face into the model (ridge, depth down-weighted), optionally changing only depth.
+
+- Front-only scans: nose depth error 3.4 -> 1.9-2.3 mm in the best settings (z weight 0.03-0.1), chin 2.5 -> 2.1-2.6 (no gain), lip 2.8 -> 2.2.
+- 3-view and full-arc scans: no gain or worse (vertex error 1.2 -> 1.4-1.8 mm; chin 1.0 -> 1.3-2.6; lip 1.2 -> 1.6-2.4). With 97 training faces the model cannot represent a new face to better than about 1.7 mm, so it hurts whenever the views already carry the shape.
+- Verdict: keep the mean prior only. The PCA fit is a candidate for front-only / single-photo scans (nose only), to revisit with more training faces (Thai scans).
