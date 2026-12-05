@@ -384,6 +384,8 @@ The rounds below are history; this is how the mirror works now. Every number is 
 
 Hosting, response headers (CSP, Permissions-Policy), caching, and exactly what leaves the device: see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+How accurate the scan is, in one page (what was measured, what the app now says, what would settle it): [docs/ACCURACY_SUMMARY.md](docs/ACCURACY_SUMMARY.md). What needs a real phone, a real face or a real person: [docs/REAL_DEVICE_CHECKLIST.md](docs/REAL_DEVICE_CHECKLIST.md).
+
 ## Latest changes (notes 85-115 in docs/RESEARCH_NOTES.md)
 
 - **The profile is mostly a prior, and the app now says so (notes 108-115).** Measured on 98 real face shapes with the app's own tracker (private research branch; synthetic pictures, two real photos agree): the tracker reports almost the same nose depth for everyone and pulls widths toward an average face, even from turned views. The Analysis note, the A4 report footnote, the Balance buttons' tooltips and this README say so. For photo uploads and captures without a wide head turn, the fusion now starts from a typical Thai profile (nose and lower lip set from a published Thai sample, `reconstruct/populationPrior.ts`) instead of the generic face, and the profile metrics are calibrated to that same face (`stats.profilePrior`). A depth sensor, a clinic scan or real captures with a scan are what could measure the nose; the research branch `research/accuracy-noncommercial` (never merged; non-commercial data) holds the experiments.
