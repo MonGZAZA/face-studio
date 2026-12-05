@@ -37,12 +37,12 @@ function baseText(e: DepthEvidence, th: boolean): string | null {
         : 'Side-profile values (nose–lip angle, forehead–nose angle, Goode, E-line) are mostly the average face here, because this capture has too little head turn. In our tests the face tracker reports almost the same nose depth for everyone, so from a front view the nose projection is not measured. Height proportions are more reliable. Scan with the full left and right turn for better profile values.';
     case 'partial':
       return th
-        ? 'ค่าด้านข้างวัดจากมุมที่หันไปบ้าง แต่ยังไม่ได้ตรวจกับเส้นขอบด้านข้าง ถือเป็นค่าประมาณ อาจคลาดเคลื่อนได้ราว 1–2 มม. ที่ปลายจมูก'
-        : 'Profile values come from a partly turned scan and were not checked against the side outline. Treat them as estimates: the nose tip can be off by about 1–2 mm.';
+        ? 'ค่าด้านข้างวัดจากมุมที่หันไปบ้าง แต่ยังไม่ได้ตรวจกับเส้นขอบด้านข้าง ถือเป็นค่าประมาณ ในการทดสอบ ตัวติดตามแทบไม่ให้ความลึกของจมูกรายบุคคลแม้จะหันหน้า ค่าจึงอิงใบหน้าเฉลี่ย และปลายจมูกอาจคลาดเคลื่อน 2 มม. ขึ้นไป'
+        : 'Profile values come from a partly turned scan and were not checked against the side outline. Treat them as estimates: in our tests the tracker gave almost no individual nose depth even with turned views, so they lean on the average face and the nose tip can be off by 2 mm or more.';
     case 'good':
       return th
-        ? 'ค่าด้านข้างวัดจากการหันหน้าครบและตรวจกับเส้นขอบด้านข้างแล้ว ยังเป็นค่าประมาณจากภาพถ่าย ไม่ใช่การวัดจริงทางคลินิก'
-        : 'Profile values come from a full head turn and were checked against the side outline. They are still estimates from photos, not a clinical measurement.';
+        ? 'ค่าด้านข้างวัดจากการหันหน้าครบและตรวจกับเส้นขอบด้านข้างแล้ว เส้นขอบด้านข้างเป็นการตรวจเดียวที่ไม่พึ่งตัวติดตามใบหน้า และตัวติดตามเพียงอย่างเดียวแทบไม่ให้ความลึกของจมูกรายบุคคลในการทดสอบ ยังเป็นค่าประมาณจากภาพถ่าย ไม่ใช่การวัดจริงทางคลินิก'
+        : 'Profile values come from a full head turn and were checked against the side outline. The side outline is the only check that does not rely on the face tracker, and the tracker alone gave almost no individual nose depth in our tests. They are still estimates from photos, not a clinical measurement.';
     default:
       return null;
   }
