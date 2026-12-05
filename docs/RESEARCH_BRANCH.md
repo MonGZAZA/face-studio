@@ -202,3 +202,15 @@ The detector's nose depth is almost constant (SD 0.005 against a true SD of 0.03
 | lip depth | -0.022 +- 0.024 | -0.113 +- 0.010 | -0.22 | -0.53 |
 
 So on these pictures the detector shrinks the real differences between people for nose width (slope 0.29), mouth width (0.58) and face width (0.48), not only for depth. Heights and lengths follow the truth much better (0.8 to 0.9). This contradicts the earlier reading that frontal ratios from the detector are good: that check used a test truth built from the generic mesh itself, which cannot show this. Caveat as before: synthetic pictures (no skin texture); the app's alar/inner-eye ratio and mouth/nose ratio would be mostly the average face if this holds on photos.
+
+### A correction trained on the real detector's output (`detectorLearn.run.test.ts`; samples from `research-detector.html?export=1`, `research/receiver.mjs`)
+
+Data: 490 detector outputs (98 real shapes x 5 random poses +-12 deg yaw / +-6 deg pitch, light directions and 4 skin tones, shaded renders; the app's MediaPipe FaceLandmarker, CPU). Each output is aligned onto the generic face with a similarity on the rigid landmarks, projected on a 30-component PCA basis of the TRAINING people's true shapes, and mapped to the true shape's scores by ridge regression. Cross-validated by person (7 folds; held-out people are in neither the basis nor the regression). Mean absolute error in mm (widths and depths measured as before; the truth is the registered scan):
+
+| | vertex | nose depth | lip depth | chin depth | nose width | mouth width | face width | nose length |
+|---|---|---|---|---|---|---|---|---|
+| detector, aligned, as it comes | 5.20 | 5.00 | 7.73 | 9.25 | 4.32 | 7.18 | 21.41 | 3.25 |
+| training-mean face (no detector) | 1.92 | 1.70 | 2.12 | 3.41 | 1.61 | 1.08 | 3.42 | 1.38 |
+| learned correction (lambda 1) | 1.61 | 1.53 | 1.77 | 2.78 | 1.41 | 0.77 | 1.74 | 1.08 |
+
+The learned correction beats both the raw detector and the mean face on every measure (against the mean: vertex -16%, nose depth -10%, lip -17%, chin -18%, nose width -12%, mouth width -29%, face width -49%, nose length -22%), so the detector's output does carry some real individual information once it is mapped through a model of real shapes; most of the gain over the raw detector comes from replacing its average-face bias. Keeping a share of the detector's own deviation outside the basis made things worse (vertex 2.5), so the subspace-only version is the one to keep. Caveats: synthetic pictures (flat shading, 468-vertex mesh, no texture), single frontal-ish view, 98 people from one population, trained and tested on the same kind of images; no number here predicts the error on real phone photographs.

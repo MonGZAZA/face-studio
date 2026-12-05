@@ -90,4 +90,63 @@ async function main(): Promise<void> {
   log(text);
   (window as unknown as { __result: unknown }).__result = { text, rows };
 }
-main().catch((e) => log(`ERROR ${e?.message ?? e}`));
+/** Export mode (?export=1&variants=V): detector landmarks for every face under V random poses, lights and skin tones. */
+async function exportRun(): Promise<void> {
+  const q = new URLSearchParams(location.search);
+  const V = Number(q.get('variants') ?? 4), first = Number(q.get('from') ?? 0), last = Number(q.get('to') ?? 98);
+  const buf = await (await fetch('/_local/registered.f32')).arrayBuffer();
+  const all = new Float32Array(buf);
+  const count = all.length / N3;
+  const fileset = await FilesetResolver.forVisionTasks('/wasm');
+  const fl = await FaceLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: '/models/face_landmarker.task', delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 1 });
+  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8a8f95);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x887766, 1.0));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); scene.add(key);
+  const camera = new THREE.PerspectiveCamera(45, 1, 5, 200); camera.position.set(0, 0, 35); camera.lookAt(0, 0, 0);
+  const pxPerCm = (H / 2) / (Math.tan((45 * Math.PI) / 360) * 35);
+  let seed = 1234567;
+  const rnd = (): number => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const tones = [[0.85, 0.66, 0.54], [0.72, 0.52, 0.40], [0.58, 0.40, 0.30], [0.93, 0.78, 0.68]];
+  const out: number[] = []; const meta: { face: number; yaw: number; pitch: number; tone: number }[] = [];
+  let failed = 0;
+  for (let j = first; j < Math.min(count, last); j++) {
+    for (let v = 0; v < V; v++) {
+      const yaw = (rnd() - 0.5) * 24, pitch = (rnd() - 0.5) * 12, tone = Math.floor(rnd() * tones.length);
+      const a = (yaw * Math.PI) / 180, b = (pitch * Math.PI) / 180;
+      const pos = all.slice(j * N3, (j + 1) * N3);
+      let cx = 0, cy = 0; for (let k = 0; k < 468; k++) { cx += pos[k * 3] / 468; cy += pos[k * 3 + 1] / 468; }
+      const rot = new Float32Array(N3);
+      for (let k = 0; k < 468; k++) {
+        const x = pos[k * 3] - cx, y = pos[k * 3 + 1] - cy, z = pos[k * 3 + 2];
+        const x1 = Math.cos(a) * x + Math.sin(a) * z, z1 = -Math.sin(a) * x + Math.cos(a) * z;
+        rot[k * 3] = x1; rot[k * 3 + 1] = Math.cos(b) * y - Math.sin(b) * z1; rot[k * 3 + 2] = Math.sin(b) * y + Math.cos(b) * z1;
+      }
+      const col = new Float32Array(468 * 3);
+      for (let k = 0; k < 468; k++) col.set(tones[tone], k * 3);
+      const paint = (ids: readonly number[], c: number[]): void => { for (const i of ids) col.set(c.map((x, m) => x * (tones[tone][m] / tones[0][m])), i * 3); };
+      paint([...LM.eyeLeft, ...LM.eyeRight], [0.12, 0.08, 0.07]); paint([...LM.browLeft, ...LM.browRight], [0.25, 0.16, 0.12]); paint(LM.lipsOuter, [0.62, 0.28, 0.28]);
+      key.position.set((rnd() - 0.5) * 1.6, 0.2 + rnd() * 0.8, 0.6 + rnd());
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(rot, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(Array.from(CANONICAL_TRIANGLES)); g.computeVertexNormals();
+      const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0, side: THREE.DoubleSide }));
+      scene.add(mesh); renderer.render(scene, camera);
+      const res = fl.detect(canvas);
+      scene.remove(mesh); g.dispose();
+      const lm = res.faceLandmarks[0];
+      if (!lm) { failed++; continue; }
+      for (let k = 0; k < 468; k++) out.push((lm[k].x * W) / pxPerCm, (-lm[k].y * H) / pxPerCm, (-lm[k].z * W) / pxPerCm);
+      meta.push({ face: j, yaw, pitch, tone });
+    }
+    if (j % 10 === 0) log(`face ${j} done, samples ${meta.length}, failed ${failed}`);
+  }
+  const tag = `${first}_${Math.min(count, last)}`;
+  await fetch(`http://127.0.0.1:5199/detector_samples_${tag}.f32`, { method: 'POST', body: new Float32Array(out).buffer });
+  await fetch(`http://127.0.0.1:5199/detector_meta_${tag}.json`, { method: 'POST', body: JSON.stringify(meta) });
+  log(`EXPORT DONE ${meta.length} samples, ${failed} failed`);
+}
+
+if (new URLSearchParams(location.search).get('export')) exportRun().catch((e) => log(`ERROR ${e?.message ?? e}`));
+else main().catch((e) => log(`ERROR ${e?.message ?? e}`));
