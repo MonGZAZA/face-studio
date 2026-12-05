@@ -119,8 +119,8 @@ export async function buildClinicalReport(r: ClinicalReportInput): Promise<Blob>
   // ---- footnote / disclaimer ----
   g.fillStyle = DIM; g.font = body(15);
   wrap(g, T(
-    '* Estimated from a 468-point face mesh and photos (not a clinical 3D scanner); typical ranges vary by ethnicity and sex and are guidance, not targets. This is a visual simulation to support a consultation, not a medical prediction: real results depend on anatomy, technique and healing. Not shown by this simulation: ear, neck and hairline procedures, and septoplasty.',
-    '* ค่าประมาณจากโครงหน้า 468 จุดและภาพถ่าย (ไม่ใช่เครื่องสแกน 3 มิติทางคลินิก) ช่วงทั่วไปแตกต่างตามเชื้อชาติและเพศ ใช้เป็นแนวทาง ไม่ใช่เป้าหมาย ภาพนี้เป็นการจำลองเพื่อประกอบการปรึกษา ไม่ใช่การพยากรณ์ทางการแพทย์ ผลจริงขึ้นกับโครงสร้างใบหน้า เทคนิค และการฟื้นตัว การจำลองนี้ไม่รวม: การผ่าตัดหู คอ แนวผม และการผ่าตัดผนังกั้นช่องจมูก'),
+    '* Estimated from a 468-point face mesh and photos (not a clinical 3D scanner; the face tracker reports almost the same nose depth for everyone, so profile values such as nose projection and the nose–lip angle are indicative, not measured); typical ranges vary by ethnicity and sex and are guidance, not targets. This is a visual simulation to support a consultation, not a medical prediction: real results depend on anatomy, technique and healing. Not shown by this simulation: ear, neck and hairline procedures, and septoplasty.',
+    '* ค่าประมาณจากโครงหน้า 468 จุดและภาพถ่าย (ไม่ใช่เครื่องสแกน 3 มิติทางคลินิก ตัวติดตามใบหน้ารายงานความลึกของจมูกเกือบเท่ากันทุกคน ค่าด้านข้างเช่นความยื่นของจมูกและมุมจมูก–ปากจึงเป็นเพียงข้อบ่งชี้ ไม่ใช่ค่าที่วัดได้) ช่วงทั่วไปแตกต่างตามเชื้อชาติและเพศ ใช้เป็นแนวทาง ไม่ใช่เป้าหมาย ภาพนี้เป็นการจำลองเพื่อประกอบการปรึกษา ไม่ใช่การพยากรณ์ทางการแพทย์ ผลจริงขึ้นกับโครงสร้างใบหน้า เทคนิค และการฟื้นตัว การจำลองนี้ไม่รวม: การผ่าตัดหู คอ แนวผม และการผ่าตัดผนังกั้นช่องจมูก'),
   M, H - 76, W - 2 * M, 24);
 
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('report failed'))), 'image/png'));
