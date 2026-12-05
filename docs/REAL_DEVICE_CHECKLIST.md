@@ -39,3 +39,5 @@ Everything in `docs/RESEARCH_NOTES.md` was measured with the public sample faces
 - [ ] **Longer soak test** of the studio and the mirror (10+ open / close cycles with a camera) to watch graphics memory, which the dev browser cannot show (note 103b).
 - [ ] **Tablet landscape**, scan and mirror screens at tablet size (note 107).
 - [ ] **Nose and profile accuracy on real faces** (note 108): compare the scan's nose projection and nose-lip angle with a side photo or a clinician's measurement for several people; try the credit-card scale idea; check the side-outline fit with hair and glasses.
+- [ ] **Nasofrontal reference range for Thai adults** (note 110): read the 2025 Mahidol Vectra study (mean about 137 degrees men, 142.6 women, n=40) and the Thai norms; if confirmed, make the 115-140 range in `analysis/metrics.ts` sex- and population-specific.
+- [ ] **A real-scan validation set**: 5-20 consenting people with a TrueDepth or clinic 3D scan (or paired side photos), registered to the 468-point mesh, to measure nose/chin/lip depth error and fit a small learned correction (note 110).
