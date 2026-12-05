@@ -1029,3 +1029,14 @@ Not done (needs real people): a credit-card scale reference in the scan (true mi
 **Own data (option 1: track skin points through the head turn and triangulate).** Possible from the stored frames, testable only on synthetic textured faces; real nose skin has little texture and shading changes with pose, so it cannot be validated without real scans. Not built; needs the real-capture set below first.
 
 Decision: do not ship unvalidated geometry changes. Next step that unlocks everything is a small consented set of real scans with ground truth (TrueDepth export or clinic 3D scan), see `docs/REAL_DEVICE_CHECKLIST.md`.
+
+
+## 109. Photometric nose depth from the head turn: tried, reverted
+
+Idea (option 1 of note 108b): for each of the 69 nose vertices, try depth offsets of up to 5 mm and keep the one at which patches (7x7 px, normalised cross-correlation) agree between turned views; apply only clear single peaks, limit to 4 mm, smooth over the mesh.
+
+Test: synthetic textured faces (known truth, 11-pose arc, phone camera 480x640 at 35 cm, perspective, optionally strong pixel noise), detector depth set to the average face (worst case). Result, nose projection recovered / mean vertex error before -> after: 75% / 0.52 mm -> 64-67% / 0.53-0.66 mm (two view-pair baselines tried, both noise levels). It got worse in every variant, with a consistent -0.5 to -1 mm offset on all nose vertices instead of the +2 mm the truth needed.
+
+Why it fails here: at this resolution a 1 mm depth change moves a patch by under 1 pixel between views 15-25 degrees apart, below what the correlation can resolve, and small errors in the fused camera poses (scale, perspective lift) show up as the same-sized systematic depth shift. A real phone's full-resolution frames would help sensitivity, but real nose skin has less texture than the synthetic dots, so there is no reason to expect better. Kept per the rule "keep a change only if measured better": reverted, nothing shipped. Not repeated unless real captures exist.
+
+Remaining routes need real data or a sensor: the TrueDepth/clinic-scan import and registration (note 108b) and the credit-card scale reference.
