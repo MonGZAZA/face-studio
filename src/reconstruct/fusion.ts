@@ -77,6 +77,8 @@ export interface FusionOptions {
    * badly over-corrects (it distorted vertical proportions by ~30% on a 1024 px portrait).
    */
   perspective?: boolean;
+  /** Prior / reference shape (468*3, cm) instead of the generic canonical face, e.g. a population profile (populationPrior.ts). */
+  priorShape?: ArrayLike<number>;
 }
 
 export interface FusionResult {
@@ -199,8 +201,8 @@ export function fuseShape(views: ViewObservation[], opts: FusionOptions = {}): F
   const smoothing = opts.smoothing ?? 0.5;
   const ipdCm = opts.ipdCm ?? DEFAULT_IPD_CM;
 
-  const canon = Float64Array.from(CANONICAL_POSITIONS);
-  const est = Float64Array.from(CANONICAL_POSITIONS);
+  const canon = Float64Array.from(opts.priorShape ?? CANONICAL_POSITIONS);
+  const est = Float64Array.from(canon);
   const rawObs = valid.map((v) => landmarksToPoints(v.landmarks, v.width, v.height));
   // Perspective distance per view (null = treat as orthographic).
   const dist = valid.map((v) => {

@@ -33,8 +33,8 @@ function baseText(e: DepthEvidence, th: boolean): string | null {
   switch (e) {
     case 'prior':
       return th
-        ? 'โปรไฟล์ด้านข้าง (มุมจมูก–ปาก มุมหน้าผาก–จมูก Goode E-line) ประมาณจากใบหน้าเฉลี่ยเป็นหลัก เพราะรูปนี้ไม่มีมุมหันข้างพอ ในการทดสอบ ตัวติดตามใบหน้ารายงานความลึกของจมูกเกือบเท่ากันทุกคน ดังนั้นจากภาพด้านหน้าจึงไม่ได้วัดความยื่นของจมูก สัดส่วนความสูงเชื่อถือได้มากกว่า สแกนหันซ้าย–ขวาให้ครบเพื่อให้ค่าด้านข้างแม่นขึ้น'
-        : 'Side-profile values (nose–lip angle, forehead–nose angle, Goode, E-line) are mostly the average face here, because this capture has too little head turn. In our tests the face tracker reports almost the same nose depth for everyone, so from a front view the nose projection is not measured. Height proportions are more reliable. Scan with the full left and right turn for better profile values.';
+        ? 'โปรไฟล์ด้านข้าง (มุมจมูก–ปาก มุมหน้าผาก–จมูก Goode E-line) ประมาณจากใบหน้าเฉลี่ยเป็นหลัก เพราะรูปนี้ไม่มีมุมหันข้างพอ ในการทดสอบ ตัวติดตามใบหน้ารายงานความลึกของจมูกเกือบเท่ากันทุกคน ดังนั้นจากภาพด้านหน้าจึงไม่ได้วัดความยื่นของจมูก โมเดลเริ่มจากโปรไฟล์ทั่วไปของคนไทย (จมูกและริมฝีปากล่างตามงานวิจัยคนไทย 200 คน) แทนใบหน้าสามัญ สัดส่วนความสูงเชื่อถือได้มากกว่า สแกนหันซ้าย–ขวาให้ครบเพื่อให้ค่าด้านข้างแม่นขึ้น'
+        : 'Side-profile values (nose–lip angle, forehead–nose angle, Goode, E-line) are mostly the average face here, because this capture has too little head turn. In our tests the face tracker reports almost the same nose depth for everyone, so from a front view the nose projection is not measured: the model starts from a typical Thai profile (nose and lower lip set from a Thai study of 200 adults) instead of the generic face. Height proportions are more reliable. Scan with the full left and right turn for better profile values.';
     case 'partial':
       return th
         ? 'ค่าด้านข้างวัดจากมุมที่หันไปบ้าง แต่ยังไม่ได้ตรวจกับเส้นขอบด้านข้าง ถือเป็นค่าประมาณ ในการทดสอบ ตัวติดตามแทบไม่ให้ความลึกของจมูกรายบุคคลแม้จะหันหน้า ค่าจึงอิงใบหน้าเฉลี่ย และปลายจมูกอาจคลาดเคลื่อน 2 มม. ขึ้นไป'

@@ -1090,3 +1090,12 @@ Note 108 (and its test `reconstruction.depth.test.ts`) used landmarks that are t
 Update: the A4 clinical report footnote now says the face tracker reports almost the same nose depth for everyone, so profile values such as nose projection and the nose-lip angle are indicative, not measured (EN/TH, test reportNoseCaution.test.ts).
 
 Update: the tooltips of "Balance proportions" (nose) and "Balance profile" now say the reference ranges are general and the nose depth / profile is estimated, so the result is a starting point, not a plan (EN/TH). Both buttons search for the smallest change that brings estimated metrics into general ranges, and those metrics are mostly the average face for the nose and profile (notes 113, 114).
+
+
+## 115. A Thai profile prior for captures without turned views
+
+What changed: `reconstruct/populationPrior.ts` builds a starting face (the generic face with the nose tip and the lower lip moved in depth to 13.1 mm and +1.4 mm from the subnasale, the Thai figures of Sutthiprapaporn et al., Khon Kaen Dent J 2020, Table 3, 200 adults with pleasing profiles after treatment), and `reconstruct()` passes it to `fuseShape` as `priorShape` for photo uploads, scans with fewer than 3 views and scans with under 20 degrees of head turn. Wide scans keep the generic prior. The chin figure of the same paper is not used (it made the chin worse).
+
+Why: the tracker's nose depth is nearly the same for every face (note 114), so from a front view the prior decides. Evidence (private research branch, 98 real East Asian face shapes drawn as shaded meshes, the app's own MediaPipe and fusion, leave-one-out): front-only mean absolute depth error nose 4.21 -> 2.91 mm, lower lip 4.98 -> 2.38 mm, chin 4.77 -> 3.98 mm; with 3 views (+-35 degrees) nose 1.69 -> 1.81 mm (slightly worse), lip 2.42 -> 2.22 mm, which is why wide scans keep the generic prior.
+
+Limits: the test faces are Chinese, not Thai; the paper is a treated pleasing-profile sample, so a typical target, not a population mean; the pictures were synthetic; a clearly more projecting nose (for example a European face) is pulled about 2 mm toward a typical Thai profile in a front-only capture. The tests: `populationPrior.test.ts` (figures hit, only depth near nose and lip moves) and the existing reconstruction suites (all unchanged).
