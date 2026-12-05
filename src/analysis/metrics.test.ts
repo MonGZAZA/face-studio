@@ -37,3 +37,13 @@ describe('facial analysis metrics', () => {
     expect(get(upturned, 'nasolabial')).toBeGreaterThan(get(base, 'nasolabial'));
   });
 });
+
+describe('E-line reference range', () => {
+  it('is the Thai adult range (lower lip about 1.7 +- 2 mm ahead of the line), not the Caucasian on-or-behind range, and the note cites the Thai sources', () => {
+    const m = computeMetrics(CANONICAL_POSITIONS).find((x) => x.id === 'eline')!;
+    expect(m.range[0]).toBeLessThan(0);
+    expect(m.range[1]).toBeGreaterThanOrEqual(3);
+    expect(m.noteEn).toMatch(/Thai adults/);
+    expect(m.noteTh).toMatch(/คนไทย/);
+  });
+});
