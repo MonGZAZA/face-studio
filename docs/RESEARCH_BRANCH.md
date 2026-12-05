@@ -126,3 +126,26 @@ Read in the browser pane (Mahidol repository, https://repository.li.mahidol.ac.t
 Malay 3D paper (Al-Khatib et al., Cleft Palate Craniofac J 2012;49(4):463-471, 276 Malays, 25 nose and lip distances, DOI 10.1597/11-151): the repository page shows the abstract only, no numbers; the tables need the full text. Chinese young adults 3D norms (HKU) and the Thai cephalometric norms were not readable either. Still no readable Thai lip or chin depth norm.
 
 Search result (2026-12-05, standard web search over PMC / Thai-Jo / ThaiScience; values seen as snippets, not verified): the Khon Kaen article is also readable at https://he01.tci-thaijo.org/index.php/KDJ/article/download/241633/166001/ ; a Thai cephalometric table gave upper lip to E-line -1.8 +- 2.0 mm overall (women -2.2 +- 2.1, men -1.5 +- 1.9) and Pg-Pg prime 11.8 +- 1.7 mm. A Thai case report cites a normal female nasolabial angle 91 +- 7.98 deg (secondary citation). Goode 0.55-0.6 normal, below 0.67 inadequate (Asian rhinoplasty review, PMC4656173, not Thai-specific). Other leads: Thai nasolabial esthetic evaluation (https://www.thaiscience.info/Journals/Article/JMAT/10988897.pdf), PMC4656173 (Asian nasal anthropometry). None is a Thai photographic or 3D norm for lip and chin depth with a definition we can match to the generic face, so the three-number prior is still not set from literature.
+
+### Thai cephalometric numbers read from the paper PDF, and a prior set from them (`thaiTargets.run.test.ts`)
+
+Source (read in full, Table 3): Sutthiprapaporn et al., Khon Kaen Dent J 2020;23(2):31-4, 200 Thai adults (100 M, 100 F, 18-37) with pleasing profiles after orthodontic treatment, lateral cephalograms. Overall mean +- SD: nasolabial angle 99.9 +- 7.5 deg; upper lip to E-line -1.8 +- 2.0 mm; lower lip to E-line +0.5 +- 2.3 mm (M 0.2, F 0.9); nose projection (Pn to SnV) 13.1 +- 4.3 mm (M 14.8, F 11.5); lower lip to SnV 1.4 +- 3.1; soft-tissue pogonion to SnV -3.8 +- 5.1 mm. A treated "pleasing" sample, so a target, not a population norm.
+
+Measured on the 98 AST scans with the same kind of definition (depth of the point minus depth of the subnasale, mm): nose 12.9 +- 2.1 (generic face 15.3; Thai 13.1), lower lip -1.7 +- 2.6 (generic -5.2; Thai +1.4), chin -8.7 +- 4.4 (generic -8.8; Thai -3.8).
+
+**Correction of an earlier statement:** "the generic nose is 7.5 mm too projecting" used nose tip ahead of the alar base; by the subnasale definition used in cephalometry it is only about 2.4 mm too projecting. The size of the generic face's error depends on the definition, so literature numbers must be matched to a definition before they set a prior.
+
+Prior from the Thai numbers (generic face with nose tip, lower lip and chin depth moved to 13.1 / 1.4 / -3.8), 20 held-out real faces, mean absolute depth error in mm:
+
+| Scan | Prior | vertex | nose | chin | lip |
+|---|---|---|---|---|---|
+| front only | generic | 2.85 | 1.95 | 3.06 | 3.80 |
+| front only | Thai numbers | 2.76 | 1.22 | 5.07 | 2.31 |
+| front only | AST mean numbers | 2.63 | 1.21 | 3.01 | 2.52 |
+| front only | full AST mean | 1.83 | 1.24 | 3.09 | 2.48 |
+| 3 views | generic | 1.59 | 0.76 | 1.10 | 1.35 |
+| 3 views | Thai numbers | 1.55 | 0.58 | 1.09 | 0.94 |
+| 3 views | AST mean numbers | 1.52 | 0.59 | 1.40 | 1.44 |
+| 3 views | full AST mean | 1.18 | 0.70 | 1.10 | 1.00 |
+
+Reading: published Thai numbers set the nose and lower-lip depth as well as the AST means do (front only: nose 1.95 -> 1.22, lip 3.80 -> 2.31; 3 views: nose 0.76 -> 0.58, lip 1.35 -> 0.94), which gives a licence-clean route for those two. The Thai chin number (-3.8) is 5 mm more forward than the AST faces and makes the chin worse (3.06 -> 5.07): a pleasing-profile sample after treatment is not these faces, and the cephalogram chin point differs from the mesh chin. Leave the chin at the generic value until a matched figure exists.
