@@ -37,6 +37,12 @@ describe.skipIf(!have)('research: learned correction on the real detector output
     const det = new Float32Array(dBuf.buffer, dBuf.byteOffset, dBuf.byteLength / 4);
     const meta: { face: number }[] = JSON.parse(fs.readFileSync(path.join(DIR, 'detector_meta_0_98.json'), 'utf8'));
     const n = meta.length;
+    const shiftFile = path.join(DIR, 'detector_samples_shift_0_98.f32');
+    const hasShift = fs.existsSync(shiftFile);
+    const sBuf = hasShift ? fs.readFileSync(shiftFile) : null;
+    const sDet = sBuf ? new Float32Array(sBuf.buffer, sBuf.byteOffset, sBuf.byteLength / 4) : new Float32Array(0);
+    const sMeta: { face: number }[] = hasShift ? JSON.parse(fs.readFileSync(path.join(DIR, 'detector_meta_shift_0_98.json'), 'utf8')) : [];
+    const sn = sMeta.length;
     // Align every detector sample onto the generic face (rigid landmarks).
     const w = new Float64Array(468); for (const i of LM.rigid) w[i] = 1;
     const aligned = new Float64Array(n * N3);
@@ -44,6 +50,12 @@ describe.skipIf(!have)('research: learned correction on the real detector output
       const src = det.subarray(s * N3, (s + 1) * N3);
       const sim = hornSimilarity(src, CANONICAL_POSITIONS, w);
       for (let i = 0; i < 468; i++) { const p = applySim(sim, src, i); aligned.set(p, s * N3 + i * 3); }
+    }
+    const sAligned = new Float64Array(sn * N3);
+    for (let s = 0; s < sn; s++) {
+      const src = sDet.subarray(s * N3, (s + 1) * N3);
+      const sim = hornSimilarity(src, CANONICAL_POSITIONS, w);
+      for (let i = 0; i < 468; i++) { const p = applySim(sim, src, i); sAligned.set(p, s * N3 + i * 3); }
     }
     const truth = (j: number): Float64Array => Float64Array.from(truthAll.subarray(j * N3, (j + 1) * N3));
     const FOLDS = 7, KC = Number(process.env.KC ?? 30);
@@ -75,6 +87,7 @@ describe.skipIf(!have)('research: learned correction on the real detector output
         if (meta[s].face % FOLDS !== fold) continue;
         const f = aligned.subarray(s * N3, (s + 1) * N3), t = truth(meta[s].face);
         add('detector (aligned)', f, t);
+        void 0;
         add('training mean face', model.mean, t);
         const a = proj(f), rec = recon(a);
         for (const lam of lambdas) {
@@ -84,6 +97,19 @@ describe.skipIf(!have)('research: learned correction on the real detector output
           add(`learned (subspace only) lam ${lam}`, p, t);
           const q = Float64Array.from(p); for (let d = 0; d < N3; d++) q[d] += 0.5 * (f[d] - rec[d]);
           add(`learned + half residual lam ${lam}`, q, t);
+        }
+      }
+      // Shifted picture style (different camera, glossy mottled skin): same fold models, never trained on this style.
+      for (let s = 0; s < sn; s++) {
+        if (sMeta[s].face % FOLDS !== fold) continue;
+        const f = sAligned.subarray(s * N3, (s + 1) * N3), t = truth(sMeta[s].face);
+        add('SHIFTED style: detector (aligned)', f, t);
+        add('SHIFTED style: training mean face', model.mean, t);
+        const a = proj(f);
+        for (const lam of [1, 10]) {
+          const b = new Float64Array(k);
+          for (let o = 0; o < k; o++) { let v = sol[lam][o][k]; for (let i = 0; i < k; i++) v += sol[lam][o][i] * a[i]; b[o] = v; }
+          add(`SHIFTED style: learned lam ${lam}`, recon(b), t);
         }
       }
     }

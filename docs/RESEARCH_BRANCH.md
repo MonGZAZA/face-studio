@@ -214,3 +214,17 @@ Data: 490 detector outputs (98 real shapes x 5 random poses +-12 deg yaw / +-6 d
 | learned correction (lambda 1) | 1.61 | 1.53 | 1.77 | 2.78 | 1.41 | 0.77 | 1.74 | 1.08 |
 
 The learned correction beats both the raw detector and the mean face on every measure (against the mean: vertex -16%, nose depth -10%, lip -17%, chin -18%, nose width -12%, mouth width -29%, face width -49%, nose length -22%), so the detector's output does carry some real individual information once it is mapped through a model of real shapes; most of the gain over the raw detector comes from replacing its average-face bias. Keeping a share of the detector's own deviation outside the basis made things worse (vertex 2.5), so the subspace-only version is the one to keep. Caveats: synthetic pictures (flat shading, 468-vertex mesh, no texture), single frontal-ish view, 98 people from one population, trained and tested on the same kind of images; no number here predicts the error on real phone photographs.
+
+#### Does the learned correction survive a different picture style? (same folds; second export with `shift=1`: camera 48 cm instead of 35, 38 instead of 45 degree field of view, glossier material, mottled skin; 294 samples, never used for training)
+
+| Measure (mm) | detector, aligned | training mean face | learned, same style | learned, shifted style (lambda 1 / 10) |
+|---|---|---|---|---|
+| vertex | 4.90 | 1.92 | 1.61 | 1.88 / 1.83 |
+| nose depth | 5.07 | 1.70 | 1.53 | 1.65 / 1.70 |
+| lip depth | 6.87 | 2.12 | 1.77 | 2.00 / 1.92 |
+| chin depth | 8.30 | 3.41 | 2.78 | 3.04 / 3.00 |
+| nose width | 3.88 | 1.61 | 1.41 | 1.58 / 1.57 |
+| mouth width | 6.61 | 1.08 | 0.77 | 0.92 / 0.92 |
+| face width | 18.22 | 3.42 | 1.74 | 3.32 / 3.30 |
+
+After a change of picture style the gain over simply using the training-mean face mostly disappears (vertex 1.92 -> 1.83-1.88; face width 3.42 -> 3.3; nose depth equal), while the raw detector stays 2.5 to 5 times worse than the mean face in both styles. So what generalises is "do not trust this detector's individual depth and widths; use a population shape"; the extra information the regression pulled out of the detector output is mostly specific to the picture style it was trained on. Practical reading: the population-mean (or a literature-based) prior is the robust part; a trained correction only helps if it is trained on real photographs from the app's own capture.
