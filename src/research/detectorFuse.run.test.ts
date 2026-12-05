@@ -61,10 +61,15 @@ describe.skipIf(!have)('research: product fusion on real detector outputs', () =
     const truthAll = new Float32Array(tb.buffer, tb.byteOffset, tb.byteLength / 4);
     const count = truthAll.length / N3;
     const front = load('0_98'), plus = load('yaw35_0_98'), minus = load('yawm35_0_98');
+    const plus60 = load('yaw60_0_98'), minus60 = load('yawm60_0_98');
     const idx = (m: { face: number }[]): Map<number, number> => { const r = new Map<number, number>(); m.forEach((x, i) => { if (!r.has(x.face)) r.set(x.face, i); }); return r; };
-    const fi = idx(front.meta), pi = idx(plus.meta), mi = idx(minus.meta);
+    const fi = idx(front.meta), pi = idx(plus.meta), mi = idx(minus.meta), p60 = idx(plus60.meta), m60 = idx(minus60.meta);
     const sum = new Float64Array(N3); for (let j = 0; j < count; j++) for (let i = 0; i < N3; i++) sum[i] += truthAll[j * N3 + i];
     const configs: [string, (j: number) => { prior?: Float64Array; views: number; opts?: Record<string, number> }][] = [
+      ['wide 5 views (0, +-35, +-60), generic prior', () => ({ views: 5 })],
+      ['wide 5 views, Thai prior (default weight)', () => ({ views: 5, prior: THAI_NOSE_LIP })],
+      ['wide 5 views, Thai prior, priorDepth 1', () => ({ views: 5, prior: THAI_NOSE_LIP, opts: { priorDepth: 1 } })],
+      ['wide 5 views, Thai prior, priorDepth 3', () => ({ views: 5, prior: THAI_NOSE_LIP, opts: { priorDepth: 3 } })],
       ['3 views, Thai prior, priorDepth 1', () => ({ views: 3, prior: THAI_NOSE_LIP, opts: { priorDepth: 1 } })],
       ['3 views, Thai prior, priorDepth 3', () => ({ views: 3, prior: THAI_NOSE_LIP, opts: { priorDepth: 3 } })],
       ['3 views, Thai prior, priorDepth 10', () => ({ views: 3, prior: THAI_NOSE_LIP, opts: { priorDepth: 10 } })],
@@ -88,9 +93,10 @@ describe.skipIf(!have)('research: product fusion on real detector outputs', () =
       const ys: Record<K, number[]> = Object.fromEntries(KEYS.map((k) => [k, [] as number[]])) as Record<K, number[]>;
       const err: number[] = [], absErr: Record<K, number[]> = Object.fromEntries(KEYS.map((k) => [k, [] as number[]])) as Record<K, number[]>;
       for (let j = 0; j < count; j++) {
-        if (!fi.has(j) || !pi.has(j) || !mi.has(j)) continue;
+        if (!fi.has(j) || !pi.has(j) || !mi.has(j) || !p60.has(j) || !m60.has(j)) continue;
         const c = cfg(j);
         const obs = [{ landmarks: toLandmarks(front.det, fi.get(j)!), width: W, height: H, distanceCm: 35 }];
+        if (c.views === 5) obs.push({ landmarks: toLandmarks(plus.det, pi.get(j)!), width: W, height: H, distanceCm: 35 }, { landmarks: toLandmarks(minus.det, mi.get(j)!), width: W, height: H, distanceCm: 35 }, { landmarks: toLandmarks(plus60.det, p60.get(j)!), width: W, height: H, distanceCm: 35 }, { landmarks: toLandmarks(minus60.det, m60.get(j)!), width: W, height: H, distanceCm: 35 });
         if (c.views === 3) obs.push({ landmarks: toLandmarks(plus.det, pi.get(j)!), width: W, height: H, distanceCm: 35 }, { landmarks: toLandmarks(minus.det, mi.get(j)!), width: W, height: H, distanceCm: 35 });
         const f = fuseShape(obs, { ...(c.prior ? { priorShape: c.prior } : {}), ...(c.opts ?? {}) }).positions;
         const truth = Float64Array.from(truthAll.subarray(j * N3, (j + 1) * N3));

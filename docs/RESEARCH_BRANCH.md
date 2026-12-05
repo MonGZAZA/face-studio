@@ -333,3 +333,14 @@ The upper-lip figure changes nothing at the nose or lower lip and makes the chin
 | Thai, priorDepth 10 | 3.92 | 1.69 | 3.07 | 3.76 | 4.53 |
 
 With three views at +-35 degrees the Thai prior at weight 1 helps the lower lip (2.42 -> 1.97), the chin (3.28 -> 2.99) and the mean vertex error (4.09 -> 3.92) and costs a little at the nose (1.69 -> 1.76) and the mouth width (3.77 -> 4.16): mixed but net slightly positive. Not applied to wide scans in the app: the +-35 data say nothing about a full +-55 degree arc, where the fusion already lowers its depth trust and its prior weight by itself.
+
+#### A wide scan (frontal, +-35 and +-60 degrees: 5 views, real detector output, faces with all five views, mm)
+
+| Prior | vertex | nose | lower lip | chin | mouth width | face width |
+|---|---|---|---|---|---|---|
+| generic (shipped for wide scans) | 3.87 | 1.76 | 2.21 | 3.05 | 2.74 | 2.31 |
+| Thai, default weight | 3.87 | 1.90 | 2.17 | 3.09 | 2.81 | 2.39 |
+| Thai, priorDepth 1 | 3.82 | 1.87 | 2.13 | 2.98 | 2.82 | 2.86 |
+| Thai, priorDepth 3 | 3.77 | 1.82 | 2.16 | 2.94 | 2.89 | 3.41 |
+
+With five views up to 60 degrees the Thai prior does not help (nose 1.76 -> 1.82-1.90, everything else within 0.1 mm, face width worse with a heavier weight), which confirms keeping the generic prior for wide scans. The wide scan is only slightly better than the three-view one (3.87 against 4.09 mm), so extra turned views add little with this tracker.
