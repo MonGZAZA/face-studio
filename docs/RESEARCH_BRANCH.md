@@ -253,3 +253,13 @@ Per face: one near-frontal sample, one yaw +35 and one yaw -35 sample (the app's
 Per view, aligned detector landmarks against truth at yaw 35 +-4 degrees: nose depth slope 0.03 (correlation 0.17), lip -0.02, chin 0.02, nose width 0.11 (frontal: 0.01, -0.22, -0.12, 0.28), so a turned head does not make the detector's depth follow the person.
 
 Consequence: with the real detector the fused nose carries essentially no individual information even from a 3-view +-35 degree scan (slope 0.02): the multi-view "recovers 77 to 100% of the nose" results earlier in this file and in main's note 108 assumed landmarks that are the exact projection of the true face, which the detector does not give (its x and y are also pulled toward the average face, widths slope 0.3). Mean vertex error with the real detector is 3.9 to 4.5 mm, three times the 1.2 to 1.6 mm of the perfect-landmark simulations. What is left for nose depth: the prior (mean or literature numbers), the side-outline fit (image evidence that does not pass through the detector, untested here against real masks), a depth sensor, or real captures. Caveat as always: synthetic pictures, and the two real photos only confirm the constant nose depth.
+
+### The outline fit on top of the real-detector fusion changes almost nothing (`detectorSilhouette.run.test.ts`, 98 faces, perfect masks, fusion sims and camera distance as in the product, mm)
+
+| | vertex | nose | lip | chin | mean largest correction |
+|---|---|---|---|---|---|
+| fusion only | 4.09 | 1.69 | 2.42 | 3.28 | - |
+| outline fit, guard on (shipped) | 4.09 | 1.69 | 2.42 | 3.28 | 0.00 mm |
+| outline fit, guard off | 4.09 | 1.69 | 2.42 | 3.26 | 0.21 mm |
+
+Even where the fused nose carries no individual information (slope 0.02) and the masks are perfect, `refineWithSilhouettes` applies nothing (0.00 mm with the guard, 0.21 mm without). Not diagnosed yet: candidates are the outline walk rejecting the evidence (profile vertex not on the projected outline, disagreement between the two sides, caps), or a frame mismatch between my masks and the fusion sims. Until that is understood, nothing in the shipped pipeline supplies individual nose depth except the prior.
