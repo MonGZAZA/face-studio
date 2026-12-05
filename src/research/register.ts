@@ -158,3 +158,18 @@ export function registerCanonical(scan: ScanMesh, opts: RegisterOptions = {}): R
   }
   return { positions: cur, meanDistanceCm: meanD, matched };
 }
+
+/** Distance (cm) from each point to the nearest sampled point of the scan surface (any normal). */
+export function distanceToScan(positions: ArrayLike<number>, scan: ScanMesh, samples = 60000): Float64Array {
+  const { points } = sampleSurface(scan, samples);
+  const grid = new Grid(points, 0.4);
+  const n = positions.length / 3;
+  const out = new Float64Array(n).fill(NaN);
+  for (let i = 0; i < n; i++) {
+    for (const r of [0.4, 1, 3, 8]) {
+      const q = grid.nearest(positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2], null, 0, 0, 0, r, -2);
+      if (q >= 0) { out[i] = Math.hypot(points[q * 3] - positions[i * 3], points[q * 3 + 1] - positions[i * 3 + 1], points[q * 3 + 2] - positions[i * 3 + 2]); break; }
+    }
+  }
+  return out;
+}

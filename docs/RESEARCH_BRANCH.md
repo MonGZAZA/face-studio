@@ -27,3 +27,19 @@ Put downloaded scans under `research-data/` (ignored by git). Never put real fac
 1. Run each scan through the app's own reconstruction (render or use the paired phone video) and through `registerCanonical`; compare nose, chin and lip depth per vertex.
 2. Fit a small ridge regression from the reconstruction (landmarks, fused positions) to the registered-scan depth offsets; report the error before and after on held-out people.
 3. Only if it clearly helps, re-derive the numbers on data with commercial rights, or ship the learned offsets as the developer's own derived coefficients (check each dataset's licence on derived models).
+
+## Results so far (2026-12-05)
+
+Data: AST-Face public tier (`ASTFace_Public.zip`, 1.47 GB, OSF `ym24q`, 98 East Asian adults, registered neutral meshes with unified topology, paper CC BY-NC-ND 4.0), kept in `research-data/` and not committed. Scale of the meshes is "normalised" (about a decimetre per unit); the registration solves scale, everything below is normalised by outer-eye-corner distance.
+
+1. **Registration** (`astface.run.test.ts`): the canonical face lands on all 98 scans (0.15 mm mean distance to the scan surface; this proves the vertices sit on the surface, not that each one is on the right anatomical spot).
+2. **The generic face is not an East Asian average.** Nose tip ahead of the alar base 19.8 +- 2.5 mm (generic face 27.4 mm); lower lip ahead of the nose base -0.7 +- 2.3 mm (generic -5.2); chin ahead of the lower lip -15.3 +- 4.1 mm (generic -12.7). The generic nose is about 3 standard deviations too projecting. The 19.8 mm agrees with the 2025 Mahidol Thai figure for women (19.8 mm, snippet, definition may differ).
+3. **A population-mean prior beats the generic face** (`priorShift.run.test.ts`, leave-one-out on 24 held-out real faces, detector depth set to the generic face's depth, 0.8 px landmark noise; mean absolute depth error in mm, generic prior -> mean prior):
+
+| Scan | mean vertex | nose | chin | lip |
+|---|---|---|---|---|
+| front only | 2.88 -> 1.89 | 6.62 -> 3.37 | 5.20 -> 3.61 | 4.16 -> 2.40 |
+| 3 views +-30 | 1.66 -> 1.27 | 2.95 -> 1.90 | 1.28 -> 1.19 | 1.41 -> 1.05 |
+| full arc | 1.41 -> 1.20 | 2.60 -> 2.00 | 1.20 -> 1.13 | 1.44 -> 1.19 |
+
+Caveats: the faces are Chinese, not Thai; the mean comes from the same population as the held-out faces; the detector bias is modelled as "depth equals the generic face", the real bias is unmeasured; the AST-Face licence is non-commercial and no-derivatives, so shipping a mean derived from it needs a licence check (or a mean from data with commercial rights, e.g. Thai scans from the clinic).
