@@ -68,3 +68,21 @@ Caveats: the faces are Chinese, not Thai; the mean comes from the same populatio
 | mean prior + silhouette fit (guard off) | 1.30 | 2.23 | 1.57 | 0.93 |
 
 With the perspective guard on (the shipped default) the fit applies 0.00 mm in these runs. So on real face shapes the fit either does nothing (guard) or makes chin and nose slightly worse. The synthetic tests that pass (note 109 era) use a canonical face with a bump added; real shapes differ in ways the outline walk does not handle (far cheek at chin height, bridge vs outline). Possible causes not separated: the frame of my renderer vs the fused pose (small rotation / offset), the outline rule itself. Consequence: do not count on the fit for accuracy; the population prior is the measured gain.
+
+### The app's reference ranges against 98 real East Asian faces (`metricsReal.run.test.ts`)
+
+The Analysis tab's metrics computed on the registered scans (profile angles use the app's calibration, which puts the generic face at the middle of each range). Share of these faces the app would call "below / above typical":
+
+| Metric | Mean +- SD | App range | Below / above |
+|---|---|---|---|
+| Nose width / inner-eye distance | 1.06 +- 0.05 | 0.90-1.15 | 0% / 6% |
+| Mouth width / nose width | 1.26 +- 0.07 | 1.35-1.65 | 94% / 0% |
+| Eye width / inner-eye distance | 0.74 +- 0.03 | 0.80-1.10 | 97% / 0% |
+| Middle third / lower third | 0.99 +- 0.06 | 0.90-1.10 | 7% / 1% |
+| Upper lip / lips-to-chin | 0.55 +- 0.05 | 0.42-0.58 | 1% / 30% |
+| Nose-lip angle | 87.6 +- 8.6 deg | 88-108 | 57% / 2% |
+| Forehead-nose angle | 126.0 +- 7.4 deg | 115-140 | 6% / 3% |
+| Goode ratio | 0.44 +- 0.05 | 0.55-0.60 | 99% / 0% |
+| Lower lip to E-line | +3.5 +- 3.0 mm | -4 to +1 | 0% / 81% |
+
+Caveats: n = 98, Chinese not Thai; the registration smooths and slides, so single-vertex measures such as the nose-lip angle and Goode carry registration error of unknown size; the ranges are Western / mixed literature ranges. Even so, for a Southeast or East Asian clinic the app would label most people "outside typical" on four metrics (mouth/nose, eye width, Goode, E-line), which is a population mismatch, not a finding about the person. The Thai-specific figures found earlier (note 110) point the same way for the forehead-nose angle. To do before it matters: population-specific ranges from Thai data (clinic scans), and in the meantime wording on those four metrics that says the reference may not suit the person's ethnicity.
