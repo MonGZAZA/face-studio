@@ -107,11 +107,13 @@ async function exportRun(): Promise<void> {
   const key = new THREE.DirectionalLight(0xffffff, 1.6); scene.add(key);
   // shift=1: a different camera (distance 48 cm, 38 degree field of view), a glossier material and mottled skin, to test whether a
   // correction trained on the first picture style survives a change of appearance.
-  const shift = q.get('shift') === '1';
+  const shift2 = q.get('shift') === '2';
+  const shift = q.get('shift') === '1' || shift2;
   const yawCentre = Number(q.get('yawc') ?? 0);
-  const camDist = shift ? 48 : 35, fovDeg = shift ? 38 : 45;
+  const camDist = shift2 ? 28 : shift ? 48 : 35, fovDeg = shift2 ? 58 : shift ? 38 : 45;
   const camera = new THREE.PerspectiveCamera(fovDeg, 1, 5, 200); camera.position.set(0, 0, camDist); camera.lookAt(0, 0, 0);
   const pxPerCm = (H / 2) / (Math.tan((fovDeg * Math.PI) / 360) * camDist);
+  scene.background = new THREE.Color(shift2 ? 0x3a3f46 : 0x8a8f95);
   let seed = shift ? 987654321 : 1234567;
   const rnd = (): number => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
   const tones = [[0.85, 0.66, 0.54], [0.72, 0.52, 0.40], [0.58, 0.40, 0.30], [0.93, 0.78, 0.68]];
@@ -137,7 +139,7 @@ async function exportRun(): Promise<void> {
       if (shift) for (let k = 0; k < 468; k++) { const m = 1 + (rnd() - 0.5) * 0.14; col[k * 3] *= m; col[k * 3 + 1] *= m * (1 + (rnd() - 0.5) * 0.05); col[k * 3 + 2] *= m; }
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(rot, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(Array.from(CANONICAL_TRIANGLES)); g.computeVertexNormals();
-      const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: shift ? 0.35 : 0.8, metalness: 0, side: THREE.DoubleSide }));
+      const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: shift2 ? 0.55 : shift ? 0.35 : 0.8, metalness: 0, side: THREE.DoubleSide }));
       scene.add(mesh); renderer.render(scene, camera);
       const res = fl.detect(canvas);
       scene.remove(mesh); g.dispose();
@@ -148,7 +150,7 @@ async function exportRun(): Promise<void> {
     }
     if (j % 10 === 0) log(`face ${j} done, samples ${meta.length}, failed ${failed}`);
   }
-  const tag = `${shift ? 'shift_' : ''}${yawCentre ? `yaw${yawCentre < 0 ? `m${-yawCentre}` : yawCentre}_` : ''}${first}_${Math.min(count, last)}`;
+  const tag = `${shift2 ? 'shift2_' : shift ? 'shift_' : ''}${yawCentre ? `yaw${yawCentre < 0 ? `m${-yawCentre}` : yawCentre}_` : ''}${first}_${Math.min(count, last)}`;
   await fetch(`http://127.0.0.1:5199/detector_samples_${tag}.f32`, { method: 'POST', body: new Float32Array(out).buffer });
   await fetch(`http://127.0.0.1:5199/detector_meta_${tag}.json`, { method: 'POST', body: JSON.stringify(meta) });
   log(`EXPORT DONE ${meta.length} samples, ${failed} failed`);

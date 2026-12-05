@@ -301,3 +301,14 @@ With shape and sims consistent and everything else perfect, the fit at +-60 degr
 ### Depth Anything V2 Small on the shaded renders (`research-detector.html?depth=1`, transformers.js 3.7.6 from jsDelivr, `onnx-community/depth-anything-v2-small`, q8, wasm; 30 real shapes, frontal)
 
 The one permissively licensed single-image depth model found (Apache-2.0, browser build): its relative depth map sampled at the nose tip, alar base, chin and lower lip, nose protrusion normalised by the tip-to-cheek depth step, against the true nose projection / eye width across the 30 faces: nose slope -0.09, correlation -0.05; chin slope -0.26, correlation -0.09. It carries no information about the individual differences in nose or chin projection (true spread about 2 mm of nose projection and 4 mm of chin), as expected from a model trained to give scene depth, not millimetres of face relief. Not a route to nose depth; the shading-only pictures may handicap it, but nothing suggests a photograph would give a different answer at this scale.
+
+### Training on several picture styles does not help on a new one (`detectorLearn2.run.test.ts`; styles A: 35 cm / 45 deg / matte, B: 48 cm / 38 deg / glossy and mottled, C: 28 cm / 58 deg / mid-gloss on a dark background; 7-fold by person, test on C only, mean absolute error mm)
+
+| | vertex | nose | lip | chin | nose width | mouth width | face width |
+|---|---|---|---|---|---|---|---|
+| detector, aligned | 5.30 | 4.74 | 7.00 | 8.50 | 4.41 | 7.67 | 23.5 |
+| training-mean face | 1.92 | 1.70 | 2.12 | 3.41 | 1.61 | 1.08 | 3.42 |
+| trained on A only | 1.84 | 1.73 | 1.80 | 3.41 | 1.49 | 0.91 | 3.32 |
+| trained on A + B | 1.83 | 1.69 | 1.83 | 3.35 | 1.47 | 0.89 | 3.28 |
+
+On a style never seen in training the learned correction stays within about 5% of the plain training-mean face (vertex 1.92 -> 1.83) and adding a second training style gains nothing over a single style. What survives is small and specific: lower-lip depth (2.12 -> 1.8) and mouth width (1.08 -> 0.9); nose and chin depth do not improve at all. So a trained correction cannot be built from rendered pictures; the population shape does almost all the work, which is what the shipped Thai profile prior uses.
