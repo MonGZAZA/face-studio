@@ -86,6 +86,8 @@ export interface FaceModel {
   profileViews?: ProfileView[];
   stats: {
     viewsUsed: number; yawRangeDeg: [number, number]; meanResidualCm: number;
+    /** Which starting face the fusion used for the profile: a typical Thai profile (thin captures) or the generic face (wide scans). Metrics are calibrated to the same one. */
+    profilePrior?: 'thai' | 'generic';
     /** Profile silhouette fit (side-view outline): views used and the largest depth correction. */
     profileFit?: { views: number; maxCorrectionMm: number };
     /** Vertical field of view of the scan camera, measured from the scan itself (absent when the scan could not tell). */

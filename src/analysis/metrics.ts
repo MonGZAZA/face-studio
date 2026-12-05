@@ -94,9 +94,9 @@ function rawMetrics(p: P): Metric[] {
     { id: 'nose-icd', en: 'Nose width ÷ inner-eye distance', th: 'ความกว้างจมูก ÷ ระยะหัวตา', value: alar / icd, unit: '', range: [0.9, 1.15],
       noteEn: 'Asian guideline: nostril width about equal to the distance between the inner eye corners.', noteTh: 'แนวทางสำหรับคนเอเชีย: ความกว้างปีกจมูกใกล้เคียงระยะระหว่างหัวตา' },
     { id: 'mouth-nose', en: 'Mouth width ÷ nose width', th: 'ความกว้างปาก ÷ ความกว้างจมูก', value: mouth / alar, unit: '', range: [1.35, 1.65],
-      noteEn: 'Classic canon: the mouth is about 1.5 times as wide as the nose.', noteTh: 'สัดส่วนคลาสสิก: ปากกว้างประมาณ 1.5 เท่าของจมูก' },
+      noteEn: 'Classic canon: the mouth is about 1.5 times as wide as the nose. These reference ranges come mostly from non-Asian studies, so many East Asian faces fall outside them without anything being wrong.', noteTh: 'สัดส่วนคลาสสิก: ปากกว้างประมาณ 1.5 เท่าของจมูก ช่วงอ้างอิงนี้มาจากงานวิจัยที่ไม่ใช่คนเอเชียเป็นหลัก ใบหน้าคนเอเชียตะวันออกจำนวนมากจึงอยู่นอกช่วงนี้ได้โดยไม่ได้ผิดปกติ' },
     { id: 'eye-icd', en: 'Eye width ÷ inner-eye distance', th: 'ความกว้างตา ÷ ระยะหัวตา', value: eyeW / icd, unit: '', range: [0.8, 1.1],
-      noteEn: 'Facial fifths: each eye about as wide as the gap between the eyes (often a little shorter in Asian faces).', noteTh: 'สัดส่วน 5 ส่วน: ความกว้างตาแต่ละข้างใกล้เคียงระยะห่างระหว่างตา (คนเอเชียมักสั้นกว่าเล็กน้อย)' },
+      noteEn: 'Facial fifths: each eye about as wide as the gap between the eyes (often a little shorter in Asian faces). These reference ranges come mostly from non-Asian studies, so many East Asian faces fall outside them without anything being wrong.', noteTh: 'สัดส่วน 5 ส่วน: ความกว้างตาแต่ละข้างใกล้เคียงระยะห่างระหว่างตา (คนเอเชียมักสั้นกว่าเล็กน้อย) ช่วงอ้างอิงนี้มาจากงานวิจัยที่ไม่ใช่คนเอเชียเป็นหลัก ใบหน้าคนเอเชียตะวันออกจำนวนมากจึงอยู่นอกช่วงนี้ได้โดยไม่ได้ผิดปกติ' },
     { id: 'thirds', en: 'Middle third ÷ lower third', th: 'ใบหน้าส่วนกลาง ÷ ส่วนล่าง', value: middle / lower, unit: '', range: [0.9, 1.1],
       noteEn: 'Facial thirds: brow-to-nose base about equal to nose base-to-chin.', noteTh: 'สัดส่วน 3 ส่วน: ระยะคิ้วถึงฐานจมูกใกล้เคียงฐานจมูกถึงคาง' },
     { id: 'lower-split', en: 'Upper lip ÷ lips-to-chin', th: 'ริมฝีปากบน ÷ ปากถึงคาง', value: upperLower, unit: '', range: [0.42, 0.58],
@@ -106,9 +106,9 @@ function rawMetrics(p: P): Metric[] {
     { id: 'nasofrontal', en: 'Forehead–nose angle', th: 'มุมหน้าผาก–จมูก', value: sagittalAngle(p, LM.glabella, LM.noseBridgeTop, LM.noseTipLower), unit: '°', range: [115, 140], approx: true,
       noteEn: 'Angle at the start of the bridge. Lower values = deeper, more defined bridge start.', noteTh: 'มุมที่จุดเริ่มสันจมูก ค่ายิ่งน้อยสันจมูกยิ่งชัด' },
     { id: 'goode', en: 'Nose tip projection ÷ length (Goode)', th: 'การยื่นของปลายจมูก ÷ ความยาวจมูก (Goode)', value: goode(p), unit: '', range: [0.55, 0.6], approx: true,
-      noteEn: 'Goode ratio: tip projection from the alar crease is about 55–60% of the nose length (nasion to tip).', noteTh: 'อัตราส่วน Goode: ปลายจมูกยื่นจากร่องปีกจมูกประมาณ 55–60% ของความยาวจมูก (จากจุดเริ่มสันจมูกถึงปลาย)' },
+      noteEn: 'Goode ratio: tip projection from the alar crease is about 55–60% of the nose length (nasion to tip). These reference ranges come mostly from non-Asian studies, so many East Asian faces fall outside them without anything being wrong.', noteTh: 'อัตราส่วน Goode: ปลายจมูกยื่นจากร่องปีกจมูกประมาณ 55–60% ของความยาวจมูก (จากจุดเริ่มสันจมูกถึงปลาย) ช่วงอ้างอิงนี้มาจากงานวิจัยที่ไม่ใช่คนเอเชียเป็นหลัก ใบหน้าคนเอเชียตะวันออกจำนวนมากจึงอยู่นอกช่วงนี้ได้โดยไม่ได้ผิดปกติ' },
     { id: 'eline', en: 'Lower lip to E-line', th: 'ริมฝีปากล่างถึงเส้น E-line', value: eline, unit: 'mm', range: [-4, 1], approx: true,
-      noteEn: "Ricketts' line from nose tip to chin; lips usually sit on or a little behind it.", noteTh: 'เส้นจากปลายจมูกถึงคาง ริมฝีปากมักอยู่บนเส้นหรือหลังเส้นเล็กน้อย' },
+      noteEn: "Ricketts' line from nose tip to chin; lips usually sit on or a little behind it. These reference ranges come mostly from non-Asian studies, so many East Asian faces fall outside them without anything being wrong.", noteTh: 'เส้นจากปลายจมูกถึงคาง ริมฝีปากมักอยู่บนเส้นหรือหลังเส้นเล็กน้อย ช่วงอ้างอิงนี้มาจากงานวิจัยที่ไม่ใช่คนเอเชียเป็นหลัก ใบหน้าคนเอเชียตะวันออกจำนวนมากจึงอยู่นอกช่วงนี้ได้โดยไม่ได้ผิดปกติ' },
   ];
 }
 

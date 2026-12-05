@@ -50,7 +50,9 @@ import { buildClinicalReport } from './clinicalReport';
 import { buildLookMessage, chomPlanUrl, chomTarget, sendLookToChom } from '../chom/bridge';
 import { GuidesOverlay } from './GuidesOverlay';
 import { Tour, tourDone, type TourStep } from './Tour';
-import { computeMetrics } from '../analysis/metrics';
+import { computeMetrics, setMetricsCalibration } from '../analysis/metrics';
+import { CANONICAL_POSITIONS } from '../data/canonicalFace';
+import { thaiProfilePrior } from '../reconstruct/populationPrior';
 import { downloadScanLog, getLastScanLog, isDebugEnabled } from '../scan/scanLog';
 import { FeatureTabs, LooksPanel, PanelHeader, ShapePanel, SkinPanel, tabLabel, type TabId } from './panels';
 import type { SliderPhase } from '../ui/Slider';
@@ -148,6 +150,8 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
   const doc = currentDoc(hist);
   const [natural, setNatural] = useState(true);
   const result = useMemo(() => safeApply(engine, doc.params, natural, model), [engine, doc.params, natural, model]);
+  // The profile metrics are calibrated so that the starting face of this capture (typical Thai profile for thin captures, generic face for wide scans) sits mid-range.
+  useMemo(() => setMetricsCalibration(model.stats.profilePrior === 'thai' ? thaiProfilePrior() : CANONICAL_POSITIONS), [model]);
   const metricsBefore = useMemo(() => computeMetrics(model.positions), [model]);
   const metricsAfter = useMemo(() => computeMetrics(result.positions), [result.positions]);
 
@@ -1651,7 +1655,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               <PanelHeader tab={tab} canReset={editedTabs.has(tab)} onReset={() => resetFeature(tab)} />
               {tab === 'nose' && (
                 <div className="shape-presets" role="group" aria-label={tr('Nose shapes')}>
-                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the nose measurements into their typical ranges')}
+                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the nose measurements into their typical ranges. The ranges are general and the nose depth is estimated, so treat it as a starting point, not a plan')}
                     onClick={() => applyBalanced(NOSE_BALANCE.controls, NOSE_BALANCE.targets, tr('Balanced proportions'), 'nose-balance')}>
                     ✨ {tr('Balance proportions')}
                   </button>
@@ -1666,7 +1670,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               )}
               {tab === 'jaw' && (
                 <div className="shape-presets">
-                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the E-line and facial thirds into their typical ranges')}
+                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the E-line and facial thirds into their typical ranges. The ranges are general and the profile is estimated, so treat it as a starting point, not a plan')}
                     onClick={() => applyBalanced(PROFILE_BALANCE.controls, PROFILE_BALANCE.targets, tr('Balanced profile'), 'profile-balance')}>
                     ✨ {tr('Balance profile')}
                   </button>

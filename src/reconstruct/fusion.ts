@@ -77,7 +77,7 @@ export interface FusionOptions {
    * badly over-corrects (it distorted vertical proportions by ~30% on a 1024 px portrait).
    */
   perspective?: boolean;
-  /** Prior / reference shape (468*3, cm) instead of the generic canonical face, e.g. a population mean. Research only. */
+  /** Prior / reference shape (468*3, cm) instead of the generic canonical face, e.g. a population profile (populationPrior.ts). */
   priorShape?: ArrayLike<number>;
 }
 

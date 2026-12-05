@@ -16,6 +16,7 @@ import { bakeTexture, type BakeView } from './bake';
 import { delightTexture } from './delight';
 import { distanceFromIris, fuseShape, type FusionOptions, type ViewObservation } from './fusion';
 import { clamp } from './math';
+import { thaiProfilePrior } from './populationPrior';
 import { getTexelRaster } from './raster';
 import { setAssumedVfovDeg } from '../cameraModel';
 import { estimateFov } from './focal';
@@ -272,7 +273,11 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   report('Building 3D shape', 0.1);
   await yieldToEventLoop();
   // Uploaded photos come from unknown cameras (lens, crop): treat them as orthographic.
-  const fused = fuseShape(observations, { perspective: scan.source !== 'photo', ...opts.fusion });
+  // Without turned views nothing measures how far the nose and lower lip stand out (the tracker's depth is nearly the same for every face), so the
+  // fusion's prior decides: use a typical Thai profile instead of the generic face (populationPrior.ts). With a wide head turn the generic prior stays.
+  const yawSpan = Math.max(...views.map((v) => v.yawDeg)) - Math.min(...views.map((v) => v.yawDeg));
+  const thinProfile = scan.source === 'photo' || views.length < 3 || yawSpan < 20;
+  const fused = fuseShape(observations, { perspective: scan.source !== 'photo', ...(thinProfile ? { priorShape: thaiProfilePrior() } : {}), ...opts.fusion });
   report('Building 3D shape', 0.25);
   await yieldToEventLoop();
 
@@ -317,6 +322,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
       viewsUsed: baked.viewsUsed,
       yawRangeDeg: [Math.round(yawMin * 10) / 10, Math.round(yawMax * 10) / 10],
       meanResidualCm: fused.meanResidualCm,
+      profilePrior: thinProfile ? 'thai' as const : 'generic' as const,
       ...(cameraVfovDeg !== undefined ? { cameraVfovDeg } : {}),
     },
   };

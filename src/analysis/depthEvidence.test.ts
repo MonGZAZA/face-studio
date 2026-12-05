@@ -20,5 +20,7 @@ describe('depthEvidence', () => {
       expect(depthEvidenceText(e, true)).toMatch(/[ก-๙]/);
     }
     expect(depthEvidenceText('sample', false)).toBeNull();
+    // The width caution rides on every non-sample variant (the tracker pulls widths toward an average face).
+    for (const e of ['prior', 'partial', 'good'] as const) expect(depthEvidenceText(e, false)).toMatch(/Width proportions/);
   });
 });

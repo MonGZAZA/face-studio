@@ -384,8 +384,9 @@ The rounds below are history; this is how the mirror works now. Every number is 
 
 Hosting, response headers (CSP, Permissions-Policy), caching, and exactly what leaves the device: see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Latest changes (notes 85-104 in docs/RESEARCH_NOTES.md)
+## Latest changes (notes 85-115 in docs/RESEARCH_NOTES.md)
 
+- **The profile is mostly a prior, and the app now says so (notes 108-115).** Measured on 98 real face shapes with the app's own tracker (private research branch; synthetic pictures, two real photos agree): the tracker reports almost the same nose depth for everyone and pulls widths toward an average face, even from turned views. The Analysis note, the A4 report footnote, the Balance buttons' tooltips and this README say so. For photo uploads and captures without a wide head turn, the fusion now starts from a typical Thai profile (nose and lower lip set from a published Thai sample, `reconstruct/populationPrior.ts`) instead of the generic face, and the profile metrics are calibrated to that same face (`stats.profilePrior`). A depth sensor, a clinic scan or real captures with a scan are what could measure the nose; the research branch `research/accuracy-noncommercial` (never merged; non-commercial data) holds the experiments.
 - **Looks are sized like real procedures** (`edit/controls.ts`, note 91): each look is scaled to the typical surgical amounts in the literature (chin advancement about 4.5 mm, lips about 1-2 mm, alar base 4-5 mm, jaw a few mm per side) as far as the naturalness limiter allows; the researched figures and sources are in the note.
 - **Live mirror** (`live/LiveMirror.tsx`): the looks and a strength switch sit on the right side. **Real** shows the plan as planned, **Clear x1.6** (default) and **Strong x2.2** scale only the shape change, and the header always says when the plan is shown stronger. With an empty plan it says so instead of showing an unedited face. The warp band follows the visible nose / lip outline on turned heads (note 89).
 - **Camera field of view** is measured from the scan and remembered per camera (note 84); the live site is served from a sub-path (see `docs/DEPLOYMENT.md`, `npm run deploy:pages`), and the service worker revalidates pages so a reload right after a release shows the new build (note 93); a tab left open across a release reloads once when a lazy file has gone (note 99).
@@ -400,7 +401,7 @@ Hosting, response headers (CSP, Permissions-Policy), caching, and exactly what l
 - **Face only.** No ears, hair or back of the head. The neck is a simple stand-in, not scanned.
 - **Topology resolution.** The shape is 468 landmark vertices fused across views and smoothed in the viewer. There is no photometric or depth-sensor refinement, so fine detail (nostril shape, eyelid creases) comes from the texture. Eyes and mouth are closed surfaces with the photo painted on: now glossy, but not separate eyeballs or teeth.
 - **Texture.** Delighting only softens low-frequency lighting, so strong side light still shows. Mixed lighting can leave seams between views.
-- **Single photo.** A model from one photo has a generic profile.
+- **Single photo.** A model from one photo has a typical Thai profile as its starting point; nose projection, lower-lip depth and chin depth are not measured from it.
 - **Synthetic validation only.** Scan, reconstruction and skin detection were validated on synthetic and procedural data in a desktop browser. They have **not yet been tested end to end on real phones and real faces**. Use debug mode to collect logs.
 - **Naturalness norms are not clinically calibrated.** The ranges and weights are reasoned from aesthetic literature, not tuned with surgeons.
 - **The live mirror does not check who is in front of it.** It follows the one face the tracker holds and applies the scanned edit to it. The fit check (rms of a 2D similarity fit over the landmarks) cannot tell two frontal faces apart: the two public demo faces measure 0.0449 of face width against a fade that starts at 0.045, the same size as expression and pose changes. A second person stepping in gets the edit too (the tracker keeps the first face it found while that face stays visible).
@@ -509,7 +510,7 @@ MediaPipe's per-frame depth is a regression pulled toward an average face, so a 
 
 On a synthetic face whose nose projects 4.5 mm more than average, with the detector's depth fully biased to the average and 0.8 px landmark noise, mean error drops from 0.85 mm to under 0.6 mm and most of the real extra projection is recovered. `src/review/reconstruction.depth.test.ts` guards this.
 
-Real-data check: in dev, `dev:phone` also saves each scan's raw landmarks (`.dev-captures/scan-*.json`, no images), so the fusion can be compared on real scans.
+**Correction (2026-12-05, notes 113 and 114):** the synthetic test above feeds the fusion landmarks that are the exact projection of the true face with only the depth biased. The real tracker is not like that. Run on pictures of 98 real face shapes (shaded meshes, synthetic appearance; two public photographs agree on the nose), the tracker reports almost the same nose depth for every face (nose depth slope against the true nose 0.01) and also pulls widths toward an average face (nose width keeps about 30% of the real differences between people). With the product's own fusion on frontal plus +-35 degree views the fused nose still has no individual information (slope 0.02, correlation 0.12) and mean vertex error is about 3.9 mm, not 0.6 mm. So the nose projection shown comes mostly from the average face, which the Analysis tab, the A4 report and this README now say. Real-data check: in dev, `dev:phone` also saves each scan's raw landmarks (`.dev-captures/scan-*.json`, no images), so the fusion can be compared on real scans.
 
 ### Profile silhouette fit (`src/reconstruct/silhouette.ts`, `profileRefine.ts`)
 
@@ -525,7 +526,7 @@ the photos. Safeguards, because on real scans a few px of pose error can read as
 - a correction is applied only where **both sides of the face agree within 1.5 mm** (or a clean
   ≥60° profile saw it), across **at least two neighbouring profile points**, capped at 6 mm.
 
-Synthetic tests recover a 3 mm more projected nose to ~0.7 mm. On the first real scan (old upload,
+Synthetic tests recover a 3 mm more projected nose to ~0.7 mm; on real face shapes with perfect outlines (research branch) the fit scatters by about 2.6 mm and is neutral at best, and with detector poses it applies about 1 mm of mostly noise. On the first real scan (old upload,
 720 px side views, 51–56° only) the evidence did not agree, so nothing was changed: new scans store
 full-resolution crops for a fair test. Turn it off with `?profileFit=0`.
 

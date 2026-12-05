@@ -1060,3 +1060,44 @@ Possible reference-range problem found on the way (snippet only, to verify by re
 (2) Profile capture: the scan already asks for turns up to 50-72 degrees each side (`captureController` bins y4/y5), keeps full-resolution crops of the most turned frames, and fits the nose, lip and chin outline to the person mask (`silhouette.ts`, `profileRefine.ts`, tests: nose recovered to about 0.7 mm in synthetic views, perspective-aware, applies nothing when the two sides disagree). A separate 90-degree photo would add little because the tracker fails beyond about 70 degrees, so there would be no landmarks to place it.
 
 What is left is real-data validation of the outline fit (hair, glasses, real segmentation masks), already on the checklist.
+
+
+## 111. Reference ranges vs real East Asian faces: wording fix
+
+On a private research branch (98 registered East Asian neutral scans, 3D, non-commercial data, not in this repo) the Analysis tab's ranges would call most people "outside typical" on four metrics: mouth/nose 94% below, eye width/inner-eye distance 97% below, Goode ratio 99% below, lower lip to E-line 81% above. Caveats: Chinese not Thai, registration error unknown, ranges are mostly Western literature. Change here: those four metric notes now say the range comes mostly from non-Asian studies and many East Asian faces fall outside it without anything being wrong (EN/TH, `analysis/metricsNotes.test.ts`). Still to do with Thai data: population-specific ranges (checklist).
+
+
+## 112. Methods on GitHub and Hugging Face (search only, nothing downloaded or run; licences not opened)
+
+Research candidates (non-commercial is fine for the private research branch, not for the product): Pixel3DMM (https://github.com/SimonGiebenhain/pixel3dmm, code CC BY-NC 4.0, FLAME-based, per-pixel normals and UV from a ViT then FLAME fit, no browser version); Sapiens normal estimation 0.3b-2b (https://huggingface.co/facebook/sapiens-normal-0.3b-torchscript, weights CC BY-NC 4.0, ONNX conversions at https://huggingface.co/onnx-community/sapiens-normal-0.3b and -0.6b, WebGPU use unverified, dense normals of the face that could be integrated to refine nose and chin relief); MICA (https://github.com/Zielon/MICA, NoW metrical median 1.08 mm vs DECA 1.35, FLAME, best-benchmarked metric shape prior); Multiview-3DMM-Fitting (https://github.com/YuelangX/Multiview-3DMM-Fitting, landmark-only joint multi-view FLAME fit, licence unverified); DECA and Deep3DFaceRecon as per-frame baselines.
+
+Possibly commercial: Depth Anything V2 Small (Apache-2.0; ONNX for Transformers.js at https://huggingface.co/onnx-community/depth-anything-v2-small; relative depth only, no metric scale, so at most a soft cue for depth ordering; Base/Large/Giant are CC BY-NC); Sapiens2 under its own licence (read it first). Not verified: DSINE, Marigold, Lotus, SMIRK, HRN, FaceVerse, GaussianAvatars, FaceLift, FaceScape, MoFaNeRF, and any nose-region error figure (NoW reports whole-face error only).
+
+Why not run one now: every candidate needs real face photos with 3D ground truth to show a gain, and we have only two AI-generated public photos (no truth) and untextured scans (a shaded grey render is not a photo, so a normal network would be out of its domain). The cheapest test once real data exists: Sapiens-0.3b normals on a few scan frames of a person who also has a 3D scan, compared with the fused nose and with the scan.
+
+
+## 113. The tracker also pulls widths toward the average face: wording
+
+Private research branch (98 real face shapes drawn as shaded meshes, the app's own MediaPipe landmarker on each picture; synthetic pictures, so a caution, not a measurement of real photos): the detector keeps only about 30% of the real differences between people in nose width (slope 0.29), 48% in face width, 58% in mouth width, 75% in jaw width, and about 80-90% in lengths and heights; nose depth is almost constant across people (slope 0.01). Change here: the Analysis note now says height proportions are more reliable and that width proportions (nose, mouth and face width) are also pulled toward an average face, so small differences from the reference range are not meaningful (EN/TH, test extended). Still needed: confirmation on real photographs of people with a 3D scan.
+
+Update: the "front view" note now also says that in our tests the tracker reports almost the same nose depth for everyone (40 real face shapes drawn as meshes: slope 0.01; two public photographs: 0.334 and 0.330 against 0.340 +- 0.004), so nose projection from a front view is not measured.
+
+
+## 114. Correction to note 108: with the real tracker, turned views do not recover the nose
+
+Note 108 (and its test `reconstruction.depth.test.ts`) used landmarks that are the exact projection of the true face with the depth set to the average face. The real detector is not like that: on a private research branch the app's MediaPipe landmarker was run on pictures of 98 real face shapes (shaded meshes, synthetic appearance) and the product's `fuseShape` was run on near-frontal plus +-35 degree samples. Fused nose depth against the true nose: slope 0.02, correlation 0.12 (front only: -0.00); chin 0.21, lip 0.09; mean vertex error 3.9 mm against 1.2 mm in the perfect-landmark simulation. The tracker's x and y are also pulled toward the average face (nose width slope 0.30). So the "full arc recovers 77-100% of the nose projection" numbers of note 108 do not describe the real tracker. The Analysis note for turned scans now says the values lean on the average face and the nose tip can be off by 2 mm or more; the side-outline fit is described as the only check that does not rely on the tracker (its effect on real shapes is neutral at best, see the research branch). Not yet confirmed on real photographs of people with a 3D scan (two public photos only confirm the constant nose depth).
+
+Update: the A4 clinical report footnote now says the face tracker reports almost the same nose depth for everyone, so profile values such as nose projection and the nose-lip angle are indicative, not measured (EN/TH, test reportNoseCaution.test.ts).
+
+Update: the tooltips of "Balance proportions" (nose) and "Balance profile" now say the reference ranges are general and the nose depth / profile is estimated, so the result is a starting point, not a plan (EN/TH). Both buttons search for the smallest change that brings estimated metrics into general ranges, and those metrics are mostly the average face for the nose and profile (notes 113, 114).
+
+
+## 115. A Thai profile prior for captures without turned views
+
+What changed: `reconstruct/populationPrior.ts` builds a starting face (the generic face with the nose tip and the lower lip moved in depth to 13.1 mm and +1.4 mm from the subnasale, the Thai figures of Sutthiprapaporn et al., Khon Kaen Dent J 2020, Table 3, 200 adults with pleasing profiles after treatment), and `reconstruct()` passes it to `fuseShape` as `priorShape` for photo uploads, scans with fewer than 3 views and scans with under 20 degrees of head turn. Wide scans keep the generic prior. The chin figure of the same paper is not used (it made the chin worse).
+
+Why: the tracker's nose depth is nearly the same for every face (note 114), so from a front view the prior decides. Evidence (private research branch, 98 real East Asian face shapes drawn as shaded meshes, the app's own MediaPipe and fusion, leave-one-out): front-only mean absolute depth error nose 4.21 -> 2.91 mm, lower lip 4.98 -> 2.38 mm, chin 4.77 -> 3.98 mm; with 3 views (+-35 degrees) nose 1.69 -> 1.81 mm (slightly worse), lip 2.42 -> 2.22 mm, which is why wide scans keep the generic prior.
+
+Limits: the test faces are Chinese, not Thai; the paper is a treated pleasing-profile sample, so a typical target, not a population mean; the pictures were synthetic; a clearly more projecting nose (for example a European face) is pulled about 2 mm toward a typical Thai profile in a front-only capture. The tests: `populationPrior.test.ts` (figures hit, only depth near nose and lip moves) and the existing reconstruction suites (all unchanged).
+
+Update to note 115: the profile metrics (nose-lip angle, forehead-nose angle, Goode, E-line) are calibrated so a mid-range face is the capture's own starting face (`stats.profilePrior`: "thai" for thin captures, "generic" for wide scans, none for the sample face). Without this, every front-only capture would have read Goode 0.515 (below the 0.55-0.60 range) and E-line +3.9 mm (above -4 to +1) merely because the starting face changed.
