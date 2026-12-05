@@ -1651,7 +1651,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               <PanelHeader tab={tab} canReset={editedTabs.has(tab)} onReset={() => resetFeature(tab)} />
               {tab === 'nose' && (
                 <div className="shape-presets" role="group" aria-label={tr('Nose shapes')}>
-                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the nose measurements into their typical ranges')}
+                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the nose measurements into their typical ranges. The ranges are general and the nose depth is estimated, so treat it as a starting point, not a plan')}
                     onClick={() => applyBalanced(NOSE_BALANCE.controls, NOSE_BALANCE.targets, tr('Balanced proportions'), 'nose-balance')}>
                     ✨ {tr('Balance proportions')}
                   </button>
@@ -1666,7 +1666,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               )}
               {tab === 'jaw' && (
                 <div className="shape-presets">
-                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the E-line and facial thirds into their typical ranges')}
+                  <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the E-line and facial thirds into their typical ranges. The ranges are general and the profile is estimated, so treat it as a starting point, not a plan')}
                     onClick={() => applyBalanced(PROFILE_BALANCE.controls, PROFILE_BALANCE.targets, tr('Balanced profile'), 'profile-balance')}>
                     ✨ {tr('Balance profile')}
                   </button>
