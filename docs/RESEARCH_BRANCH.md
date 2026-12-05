@@ -322,3 +322,14 @@ On a style never seen in training the learned correction stays within about 5% o
 | Thai nose + both lips | 4.67 | 2.84 | 2.33 | 5.60 |
 
 The upper-lip figure changes nothing at the nose or lower lip and makes the chin worse (3.98 -> 5.60), so it is not used.
+
+#### Prior weight, with turned views (`detectorFuse.run.test.ts`, frontal + yaw +-35, real detector output, 97 faces, mm; priorDepth is divided by the number of views)
+
+| Prior | vertex | nose | lower lip | chin | mouth width |
+|---|---|---|---|---|---|
+| generic (shipped for wide scans) | 4.09 | 1.69 | 2.42 | 3.28 | 3.77 |
+| Thai, priorDepth 1 | 3.92 | 1.76 | 1.97 | 2.99 | 4.16 |
+| Thai, priorDepth 3 | 3.89 | 1.72 | 2.37 | 3.19 | 4.37 |
+| Thai, priorDepth 10 | 3.92 | 1.69 | 3.07 | 3.76 | 4.53 |
+
+With three views at +-35 degrees the Thai prior at weight 1 helps the lower lip (2.42 -> 1.97), the chin (3.28 -> 2.99) and the mean vertex error (4.09 -> 3.92) and costs a little at the nose (1.69 -> 1.76) and the mouth width (3.77 -> 4.16): mixed but net slightly positive. Not applied to wide scans in the app: the +-35 data say nothing about a full +-55 degree arc, where the fusion already lowers its depth trust and its prior weight by itself.

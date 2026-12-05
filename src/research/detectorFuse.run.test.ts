@@ -65,6 +65,10 @@ describe.skipIf(!have)('research: product fusion on real detector outputs', () =
     const fi = idx(front.meta), pi = idx(plus.meta), mi = idx(minus.meta);
     const sum = new Float64Array(N3); for (let j = 0; j < count; j++) for (let i = 0; i < N3; i++) sum[i] += truthAll[j * N3 + i];
     const configs: [string, (j: number) => { prior?: Float64Array; views: number; opts?: Record<string, number> }][] = [
+      ['3 views, Thai prior, priorDepth 1', () => ({ views: 3, prior: THAI_NOSE_LIP, opts: { priorDepth: 1 } })],
+      ['3 views, Thai prior, priorDepth 3', () => ({ views: 3, prior: THAI_NOSE_LIP, opts: { priorDepth: 3 } })],
+      ['3 views, Thai prior, priorDepth 10', () => ({ views: 3, prior: THAI_NOSE_LIP, opts: { priorDepth: 10 } })],
+      ['3 views, Thai prior, prior 3 + depth 0.05', () => ({ views: 3, prior: THAI_NOSE_LIP, opts: { priorDepth: 3, depthWeight: 0.05 } })],
       ['front only, Thai prior, priorDepth 1', () => ({ views: 1, prior: THAI_NOSE_LIP, opts: { priorDepth: 1 } })],
       ['front only, Thai prior, priorDepth 3', () => ({ views: 1, prior: THAI_NOSE_LIP, opts: { priorDepth: 3 } })],
       ['front only, Thai prior, priorDepth 10', () => ({ views: 1, prior: THAI_NOSE_LIP, opts: { priorDepth: 10 } })],
