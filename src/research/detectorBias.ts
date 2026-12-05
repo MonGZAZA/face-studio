@@ -15,13 +15,21 @@ const N3 = 468 * 3, W = 640, H = 640;
 
 const alarZ = (p: ArrayLike<number>): number => (p[129 * 3 + 2] + p[358 * 3 + 2]) / 2;
 const eyeW = (p: ArrayLike<number>): number => Math.hypot(p[33 * 3] - p[263 * 3], p[33 * 3 + 1] - p[263 * 3 + 1], p[33 * 3 + 2] - p[263 * 3 + 2]);
-const ratios = (p: ArrayLike<number>) => { const e = eyeW(p); return { nose: (p[4 * 3 + 2] - alarZ(p)) / e, chin: (p[152 * 3 + 2] - p[17 * 3 + 2]) / e, lip: (p[17 * 3 + 2] - p[2 * 3 + 2]) / e }; };
+const d2 = (p: ArrayLike<number>, a: number, b: number): number => Math.hypot(p[a * 3] - p[b * 3], p[a * 3 + 1] - p[b * 3 + 1]);
+const ratios = (p: ArrayLike<number>) => {
+  const e = eyeW(p);
+  return {
+    nose: (p[4 * 3 + 2] - alarZ(p)) / e, chin: (p[152 * 3 + 2] - p[17 * 3 + 2]) / e, lip: (p[17 * 3 + 2] - p[2 * 3 + 2]) / e,
+    noseW: d2(p, 129, 358) / e, mouthW: d2(p, 61, 291) / e, faceW: d2(p, 234, 454) / e, noseL: d2(p, 168, 2) / e, lowerThird: d2(p, 2, 152) / e, jawW: d2(p, 172, 397) / e,
+  };
+};
+type RatioKey = keyof ReturnType<typeof ratios>;
 
 function faceColours(): Float32Array {
   const c = new Float32Array(468 * 3);
   const skin = [0.85, 0.66, 0.54];
   for (let v = 0; v < 468; v++) c.set(skin, v * 3);
-  const paint = (ids: number[], col: number[]): void => { for (const i of ids) c.set(col, i * 3); };
+  const paint = (ids: readonly number[], col: number[]): void => { for (const i of ids) c.set(col, i * 3); };
   paint([...LM.eyeLeft, ...LM.eyeRight], [0.12, 0.08, 0.07]);
   paint([...LM.browLeft, ...LM.browRight], [0.25, 0.16, 0.12]);
   paint(LM.lipsOuter, [0.62, 0.28, 0.28]);
@@ -71,14 +79,14 @@ async function main(): Promise<void> {
     for (let v = 0; v < 468; v++) { det[v * 3] = (lm[v].x * W) / pxPerCm; det[v * 3 + 1] = (-lm[v].y * H) / pxPerCm; det[v * 3 + 2] = (-lm[v].z * W) / pxPerCm; }
     rows.push({ truth: ratios(pos), det: ratios(det) });
   }
-  const fit = (k: 'nose' | 'chin' | 'lip'): string => {
+  const fit = (k: RatioKey): string => {
     const x = rows.map((r) => r.truth[k]), y = rows.map((r) => r.det[k]);
     const mx = x.reduce((a, b) => a + b, 0) / x.length, my = y.reduce((a, b) => a + b, 0) / y.length;
     let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < x.length; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; }
     const sdx = Math.sqrt(sxx / x.length), sdy = Math.sqrt(syy / x.length);
     return `${k}: truth ${mx.toFixed(3)} +- ${sdx.toFixed(3)}, detector ${my.toFixed(3)} +- ${sdy.toFixed(3)}, slope ${(sxy / sxx).toFixed(2)}, corr ${(sxy / Math.sqrt(sxx * syy)).toFixed(2)}`;
   };
-  const text = `faces detected ${rows.length}/${N} (failed ${failed})\n${fit('nose')}\n${fit('chin')}\n${fit('lip')}`;
+  const text = `faces detected ${rows.length}/${N} (failed ${failed})\n${(['nose', 'chin', 'lip', 'noseW', 'mouthW', 'faceW', 'noseL', 'lowerThird', 'jawW'] as RatioKey[]).map(fit).join('\n')}`;
   log(text);
   (window as unknown as { __result: unknown }).__result = { text, rows };
 }

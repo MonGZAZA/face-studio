@@ -186,3 +186,19 @@ Result (24 of 24 detected):
 | Lower lip ahead of nose base / eye width | -0.011 +- 0.021 | -0.114 +- 0.012 | -0.18 | -0.34 |
 
 The detector's nose depth is almost constant (SD 0.005 against a true SD of 0.035) and unrelated to the real nose (slope 0.01): on these pictures it reports the same nose for every face, about 50% more projecting than these faces really are. Chin depth carries a little signal (slope 0.19), lip depth none. This supports the assumption used in all the "biased detector" experiments above (detector depth is close to the generic face's depth) and means that on a frontal view nose depth cannot be read from the detector at all, so the prior decides it. It still needs checking on real photographs (real faces with a scan, see the HumanScanRepository notes).
+
+#### The detector regresses widths too (same page, 40 faces, ratios to the outer eye-corner distance)
+
+| Measure | Truth (mean +- SD) | Detector (mean +- SD) | Slope | Correlation |
+|---|---|---|---|---|
+| nose width (alar to alar) | 0.431 +- 0.023 | 0.506 +- 0.014 | 0.29 | 0.47 |
+| mouth width | 0.544 +- 0.015 | 0.651 +- 0.016 | 0.58 | 0.56 |
+| face width (234 to 454) | 1.713 +- 0.049 | 1.567 +- 0.030 | 0.48 | 0.79 |
+| jaw width | 1.301 +- 0.047 | 1.256 +- 0.040 | 0.75 | 0.88 |
+| nose length (168 to 2) | 0.546 +- 0.021 | 0.534 +- 0.027 | 0.91 | 0.70 |
+| lower third (2 to 152) | 0.758 +- 0.029 | 0.816 +- 0.034 | 0.83 | 0.71 |
+| nose depth | 0.231 +- 0.030 | 0.340 +- 0.004 | -0.01 | -0.07 |
+| chin depth | -0.183 +- 0.042 | -0.220 +- 0.014 | 0.12 | 0.36 |
+| lip depth | -0.022 +- 0.024 | -0.113 +- 0.010 | -0.22 | -0.53 |
+
+So on these pictures the detector shrinks the real differences between people for nose width (slope 0.29), mouth width (0.58) and face width (0.48), not only for depth. Heights and lengths follow the truth much better (0.8 to 0.9). This contradicts the earlier reading that frontal ratios from the detector are good: that check used a test truth built from the generic mesh itself, which cannot show this. Caveat as before: synthetic pictures (no skin texture); the app's alar/inner-eye ratio and mouth/nose ratio would be mostly the average face if this holds on photos.
