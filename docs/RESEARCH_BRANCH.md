@@ -172,3 +172,17 @@ HumanScanRepository (https://humanscanrepository.com): 304 people, 50+ poses eac
 HumanScanRepository free samples (https://humanscanrepository.com/free-3d-human-models/): six full-body photogrammetry scans (HSR0152-Body-090, HSR0056-Body-039, HSR0044-Body-010, HSR0022-Body-075, HSR0018-Body-070, HSR0015-Body-029), "free to use for both personal and commercial work" with credit, no resale or redistribution of the models or derivatives. Each "Free Download" button is a shop add-to-cart link (a EUR 0 checkout), so getting a file means filling a checkout form (name, e-mail), which is a personal-data step left to the developer. Only HSR0015 (Hispanic, 23, F) is known from the HSRD-100 manifest; the others' ethnicity was not checked. These would be the first commercially usable, textured real scans, enough to render real photos and measure the real detector's depth bias on a few faces.
 
 HumanScanRepository Faces library (https://humanscanrepository.com/faces/): about 11 pages of face and head scans (HSR0296 to HSR0308 series, "Face" and "Head" items) at EUR 35 each, no free ones seen; buying is the developer's decision. A face-only scan with texture is the best fit for the detector-bias measurement because the whole scan resolution goes into the face.
+
+### The real detector's depth against real face shapes (`research-detector.html`, `src/research/detectorBias.ts`, 2026-12-05)
+
+Method: 24 of the registered AST-Face shapes are drawn as a shaded skin-coloured mesh (eyes, brows, lips coloured; frontal, camera 35 cm, 45 degree field of view) in the dev browser, the app's own MediaPipe FaceLandmarker (CPU, IMAGE mode, the shipped `face_landmarker.task`) runs on each picture, and nose / chin / lip depth ratios (depth difference over the outer eye-corner distance, same definitions as above) from the detector's landmarks are compared with the true shapes. The faces are real shapes but the pictures are synthetic (no skin texture, no photographic shading), so the detector may behave differently on real photos.
+
+Result (24 of 24 detected):
+
+| Measure | Truth (mean +- SD) | Detector (mean +- SD) | Slope detector on truth | Correlation |
+|---|---|---|---|---|
+| Nose tip ahead of alar base / eye width | 0.223 +- 0.035 | 0.341 +- 0.005 | 0.01 | 0.07 |
+| Chin ahead of lower lip / eye width | -0.188 +- 0.042 | -0.221 +- 0.013 | 0.19 | 0.61 |
+| Lower lip ahead of nose base / eye width | -0.011 +- 0.021 | -0.114 +- 0.012 | -0.18 | -0.34 |
+
+The detector's nose depth is almost constant (SD 0.005 against a true SD of 0.035) and unrelated to the real nose (slope 0.01): on these pictures it reports the same nose for every face, about 50% more projecting than these faces really are. Chin depth carries a little signal (slope 0.19), lip depth none. This supports the assumption used in all the "biased detector" experiments above (detector depth is close to the generic face's depth) and means that on a frontal view nose depth cannot be read from the detector at all, so the prior decides it. It still needs checking on real photographs (real faces with a scan, see the HumanScanRepository notes).
