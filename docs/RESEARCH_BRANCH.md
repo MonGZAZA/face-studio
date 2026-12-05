@@ -238,3 +238,18 @@ After a change of picture style the gain over simply using the training-mean fac
 | shaded-mesh renders (40 faces), mean +- SD | 0.340 +- 0.004 | -0.220 +- 0.014 | -0.113 +- 0.010 | 0.506 +- 0.014 | 0.651 +- 0.016 | 1.567 +- 0.030 | 0.534 +- 0.027 | 0.816 +- 0.034 | 1.256 +- 0.040 |
 
 On two real photographs the detector's nose depth is 0.334 and 0.330, inside the 0.340 +- 0.004 band it gives for 40 different real face shapes drawn as shaded meshes, while the other measures differ clearly between the two photos (chin depth -0.136 against -0.265, lower third 0.850 against 0.596, mouth width 0.770 against 0.610). So the "almost constant nose depth" behaviour is not an artefact of the synthetic pictures: it shows on photographs too (n = 2, no truth, the two photos are AI-generated public faces). Nose projection is not something this detector reports about the person.
+
+### The product's own fusion on real detector outputs: turned views do not recover the nose (`detectorFuse.run.test.ts`, `detectorYaw.run.test.ts`)
+
+Per face: one near-frontal sample, one yaw +35 and one yaw -35 sample (the app's MediaPipe on shaded renders, camera 35 cm; 98 real shapes), turned back into normalised landmarks and fused with `fuseShape` (camera distance known). Compared with the registered true shape (mm; slope and correlation of fused against true across the 98 people):
+
+| Fusion | vertex | nose depth slope (corr), error | lip slope (corr) | chin slope (corr) | nose width slope | face width slope |
+|---|---|---|---|---|---|---|
+| 3 views, generic prior | 4.09 | 0.02 (0.12), 1.69 | 0.09 (0.25) | 0.21 (0.60) | 0.30 | 0.53 |
+| 3 views, mean prior (leave-one-out) | 3.87 | 0.02 (0.13), 1.71 | 0.08 (0.23) | 0.20 (0.61) | 0.30 | 0.53 |
+| front only, generic prior | 4.45 | -0.00 (-0.01), 4.21 | -0.09 (-0.39) | -0.04 (-0.26) | 0.35 | 0.66 |
+| front only, mean prior (LOO) | 3.75 | -0.01 (-0.07), 2.97 | -0.10 (-0.41) | -0.05 (-0.34) | 0.35 | 0.68 |
+
+Per view, aligned detector landmarks against truth at yaw 35 +-4 degrees: nose depth slope 0.03 (correlation 0.17), lip -0.02, chin 0.02, nose width 0.11 (frontal: 0.01, -0.22, -0.12, 0.28), so a turned head does not make the detector's depth follow the person.
+
+Consequence: with the real detector the fused nose carries essentially no individual information even from a 3-view +-35 degree scan (slope 0.02): the multi-view "recovers 77 to 100% of the nose" results earlier in this file and in main's note 108 assumed landmarks that are the exact projection of the true face, which the detector does not give (its x and y are also pulled toward the average face, widths slope 0.3). Mean vertex error with the real detector is 3.9 to 4.5 mm, three times the 1.2 to 1.6 mm of the perfect-landmark simulations. What is left for nose depth: the prior (mean or literature numbers), the side-outline fit (image evidence that does not pass through the detector, untested here against real masks), a depth sensor, or real captures. Caveat as always: synthetic pictures, and the two real photos only confirm the constant nose depth.

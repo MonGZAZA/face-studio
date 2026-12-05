@@ -108,6 +108,7 @@ async function exportRun(): Promise<void> {
   // shift=1: a different camera (distance 48 cm, 38 degree field of view), a glossier material and mottled skin, to test whether a
   // correction trained on the first picture style survives a change of appearance.
   const shift = q.get('shift') === '1';
+  const yawCentre = Number(q.get('yawc') ?? 0);
   const camDist = shift ? 48 : 35, fovDeg = shift ? 38 : 45;
   const camera = new THREE.PerspectiveCamera(fovDeg, 1, 5, 200); camera.position.set(0, 0, camDist); camera.lookAt(0, 0, 0);
   const pxPerCm = (H / 2) / (Math.tan((fovDeg * Math.PI) / 360) * camDist);
@@ -118,7 +119,7 @@ async function exportRun(): Promise<void> {
   let failed = 0;
   for (let j = first; j < Math.min(count, last); j++) {
     for (let v = 0; v < V; v++) {
-      const yaw = (rnd() - 0.5) * 24, pitch = (rnd() - 0.5) * 12, tone = Math.floor(rnd() * tones.length);
+      const yaw = yawCentre + (rnd() - 0.5) * (yawCentre ? 8 : 24), pitch = (rnd() - 0.5) * 12, tone = Math.floor(rnd() * tones.length);
       const a = (yaw * Math.PI) / 180, b = (pitch * Math.PI) / 180;
       const pos = all.slice(j * N3, (j + 1) * N3);
       let cx = 0, cy = 0; for (let k = 0; k < 468; k++) { cx += pos[k * 3] / 468; cy += pos[k * 3 + 1] / 468; }
@@ -147,7 +148,7 @@ async function exportRun(): Promise<void> {
     }
     if (j % 10 === 0) log(`face ${j} done, samples ${meta.length}, failed ${failed}`);
   }
-  const tag = `${shift ? 'shift_' : ''}${first}_${Math.min(count, last)}`;
+  const tag = `${shift ? 'shift_' : ''}${yawCentre ? `yaw${yawCentre < 0 ? `m${-yawCentre}` : yawCentre}_` : ''}${first}_${Math.min(count, last)}`;
   await fetch(`http://127.0.0.1:5199/detector_samples_${tag}.f32`, { method: 'POST', body: new Float32Array(out).buffer });
   await fetch(`http://127.0.0.1:5199/detector_meta_${tag}.json`, { method: 'POST', body: JSON.stringify(meta) });
   log(`EXPORT DONE ${meta.length} samples, ${failed} failed`);
