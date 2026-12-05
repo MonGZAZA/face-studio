@@ -86,3 +86,20 @@ The Analysis tab's metrics computed on the registered scans (profile angles use 
 | Lower lip to E-line | +3.5 +- 3.0 mm | -4 to +1 | 0% / 81% |
 
 Caveats: n = 98, Chinese not Thai; the registration smooths and slides, so single-vertex measures such as the nose-lip angle and Goode carry registration error of unknown size; the ranges are Western / mixed literature ranges. Even so, for a Southeast or East Asian clinic the app would label most people "outside typical" on four metrics (mouth/nose, eye width, Goode, E-line), which is a population mismatch, not a finding about the person. The Thai-specific figures found earlier (note 110) point the same way for the forehead-nose angle. To do before it matters: population-specific ranges from Thai data (clinic scans), and in the meantime wording on those four metrics that says the reference may not suit the person's ethnicity.
+
+### Trained depth correction on all 98 scans (`learnGen.run.test.ts`, `learnFit.run.test.ts`)
+
+Training data: every registered face rendered through the synthetic phone camera 3 times per scan type (front only / 3 views / full arc), landmark noise 0.5-1.3 px, view angles jittered by +-2 degrees, detector depth set to the generic face's depth, fused with the population-mean prior: 294 fused faces per scan type. Model: PCA basis (30 components) of the training people's true faces; ridge regression from the fused face's scores to the true face's scores (plus an intercept); the part of the fused face outside the basis is kept as it is. Cross-validated by PERSON (7 folds, the held-out people are in neither the basis nor the regression). Mean absolute error, mm:
+
+| Scan | | vertex | nose | chin | lip |
+|---|---|---|---|---|---|
+| front only | fusion only | 1.82 | 3.01 | 3.32 | 2.34 |
+| front only | learned (lambda 0.3) | 1.81 | 2.50 | 1.88 | 2.36 |
+| 3 views | fusion only | 1.16 | 1.80 | 1.13 | 1.04 |
+| 3 views | learned | 1.24 | 2.26 | 1.03 | 1.84 |
+| full arc | fusion only | 1.11 | 1.95 | 1.10 | 1.08 |
+| full arc | learned | 1.16 | 2.21 | 0.93 | 1.87 |
+
+Verdict: worth it only for front-only (single-photo) scans, mainly the chin (3.3 -> 1.9 mm) and a little the nose (3.0 -> 2.5 mm); no gain on the lip, and it makes the nose and lip worse whenever there are several views (the views already carry the shape and 98 people cannot describe a new face closely). Final front-only model trained on all 98 people: `research-data/ast-face/model_front_k30.f32` (mean, 30 components, 30 x 31 weights; derived from non-commercial data, not committed).
+
+Big caveat: the training assumes the detector's depth equals the generic face's depth. The real detector's bias is unmeasured, so the real gain may be smaller or larger. Data not used: the 10 HSRD-100 full-body scans (CC BY 4.0, commercially usable, but only 10 people and the face is a small part of a body mesh) and FaceVerse (conventions unresolved).
