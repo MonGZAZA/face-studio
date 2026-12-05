@@ -36,7 +36,12 @@ export function AnalysisPanel({ before, after, recovery, guides, depthNote }: { 
           ? 'สัดส่วนใบหน้าเทียบกับช่วงอ้างอิงที่ใช้ในการปรึกษาศัลยกรรม ค่าอ้างอิงแตกต่างตามเชื้อชาติและเพศ ใช้เป็นแนวทาง ไม่ใช่เป้าหมาย'
           : 'Your proportions compared with reference ranges used in aesthetic consultations. References vary by ethnicity and sex: a guide, not a target.'}
       </p>
-      {depthNote && <p className="metric-note depth-note" role="note">{depthNote}</p>}
+      {depthNote && (
+        <details className="chom-note depth-note">
+          <summary><strong>{th ? 'ค่าด้านข้างและความกว้างเป็นค่าประมาณ แตะเพื่อดูเหตุผล' : 'Side-profile and width values are estimates. Tap to see why.'}</strong></summary>
+          <p className="metric-note" role="note">{depthNote}</p>
+        </details>
+      )}
       <ul className="metrics">
         {after.map((m, i) => {
           const b = before[i];
