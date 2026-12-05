@@ -41,6 +41,7 @@ import { LocalLooksStore, makeThumbnail, newLookId, type SavedLook } from '../ch
 import { formatPrice, matchProcedures, type ProcedureMatch } from '../chom/procedures';
 import { FeatureProcedures, ProceduresSection, SavedLooksSection } from './chomPanels';
 import { AnalysisPanel } from './AnalysisPanel';
+import { depthEvidence, depthEvidenceText } from '../analysis/depthEvidence';
 import { PlannerSection } from './PlannerSection';
 import type { Technique } from '../chom/techniques';
 import { RECOVERY_STAGES, applySwelling, editedFeatures, stageNote } from '../chom/recovery';
@@ -1618,6 +1619,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
             <AnalysisPanel
               before={metricsBefore}
               after={metricsAfter}
+              depthNote={depthEvidenceText(depthEvidence(model), getLang() === 'th')}
               recovery={{
                 idx: recoveryIdx,
                 onIdx: setRecoveryIdx,

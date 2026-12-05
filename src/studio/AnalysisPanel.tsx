@@ -10,7 +10,7 @@ export interface RecoveryProps { idx: number; onIdx(i: number): void; note: stri
 
 export interface GuidesProps { available: boolean; on: boolean; toggle(): void }
 
-export function AnalysisPanel({ before, after, recovery, guides }: { before: Metric[]; after: Metric[]; recovery: RecoveryProps; guides: GuidesProps }) {
+export function AnalysisPanel({ before, after, recovery, guides, depthNote }: { before: Metric[]; after: Metric[]; recovery: RecoveryProps; guides: GuidesProps; depthNote?: string | null }) {
   const th = getLang() === 'th';
   return (
     <div className="analysis">
@@ -36,6 +36,7 @@ export function AnalysisPanel({ before, after, recovery, guides }: { before: Met
           ? 'สัดส่วนใบหน้าเทียบกับช่วงอ้างอิงที่ใช้ในการปรึกษาศัลยกรรม ค่าอ้างอิงแตกต่างตามเชื้อชาติและเพศ ใช้เป็นแนวทาง ไม่ใช่เป้าหมาย'
           : 'Your proportions compared with reference ranges used in aesthetic consultations. References vary by ethnicity and sex: a guide, not a target.'}
       </p>
+      {depthNote && <p className="metric-note depth-note" role="note">{depthNote}</p>}
       <ul className="metrics">
         {after.map((m, i) => {
           const b = before[i];

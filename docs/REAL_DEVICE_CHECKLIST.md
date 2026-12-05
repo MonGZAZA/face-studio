@@ -38,3 +38,4 @@ Everything in `docs/RESEARCH_NOTES.md` was measured with the public sample faces
 - [ ] **Half-size mask model**: the occluder model is 16 MB (15 MB over the wire); converting it to half precision would roughly halve the first live-mirror download, but needs the TFLite tools and a re-measure of the mask (note 96).
 - [ ] **Longer soak test** of the studio and the mirror (10+ open / close cycles with a camera) to watch graphics memory, which the dev browser cannot show (note 103b).
 - [ ] **Tablet landscape**, scan and mirror screens at tablet size (note 107).
+- [ ] **Nose and profile accuracy on real faces** (note 108): compare the scan's nose projection and nose-lip angle with a side photo or a clinician's measurement for several people; try the credit-card scale idea; check the side-outline fit with hair and glasses.
