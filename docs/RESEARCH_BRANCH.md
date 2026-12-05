@@ -55,3 +55,16 @@ Caveats: the faces are Chinese, not Thai; the mean comes from the same populatio
 ### FaceVerse v1 (East Asian 3DMM): downloaded, not used
 
 `faceverse_v1.zip` (687,551,225 bytes, public Google Drive link from https://github.com/LizhenWangT/FaceVerse, code BSD-2-Clause, data licence not stated) holds `faceverse_base_v1.npy` (a pickled dict, read with a restricted unpickler that only allows numpy arrays, `python -I`): mean shape 28,632 vertices, identity basis 150 components, expression basis 74. Idea: sample identities, register the generic face onto each, and get hundreds more East Asian training faces and an independent check of the AST-Face finding. Not done: the mesh's axis conventions and unit are undocumented, and four axis-flip attempts gave inconsistent registrations (nose 6 to 17 mm, only 340-424 of 468 vertices matched), so no number from it is trustworthy. Needs the FaceVerse code (its renderer fixes the conventions) or a landmark list (keypoints index list) to start the registration correctly.
+
+### Profile silhouette fit on real shapes: neutral at best (12 real faces, full-arc fusion, perfect masks, known camera distance, mm)
+
+`silhouetteReal.run.test.ts`: masks rendered from the true registered face at +-38 and +-45 degrees (so mask quality, hair and background are not tested), `refineWithSilhouettes` applied to the fused face.
+
+| | vertex | nose | chin | lip |
+|---|---|---|---|---|
+| generic prior, fusion only | 1.50 | 2.72 | 0.94 | 0.99 |
+| generic prior + silhouette fit (guard off) | 1.51 | 2.83 | 1.59 | 1.18 |
+| mean prior, fusion only | 1.28 | 2.09 | 1.00 | 0.83 |
+| mean prior + silhouette fit (guard off) | 1.30 | 2.23 | 1.57 | 0.93 |
+
+With the perspective guard on (the shipped default) the fit applies 0.00 mm in these runs. So on real face shapes the fit either does nothing (guard) or makes chin and nose slightly worse. The synthetic tests that pass (note 109 era) use a canonical face with a bump added; real shapes differ in ways the outline walk does not handle (far cheek at chin height, bridge vs outline). Possible causes not separated: the frame of my renderer vs the fused pose (small rotation / offset), the outline rule itself. Consequence: do not count on the fit for accuracy; the population prior is the measured gain.
