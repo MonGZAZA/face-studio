@@ -1,4 +1,4 @@
-# Branch `research`
+# Branch `research/accuracy-noncommercial`
 
 For the current paper-facing synthesis of measured results, negative findings,
 and remaining validation requirements, see
