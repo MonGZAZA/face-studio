@@ -1,4 +1,8 @@
-# Branch `research/accuracy-noncommercial`
+# Branch `research`
+
+For the current paper-facing synthesis of measured results, negative findings,
+and remaining validation requirements, see
+[`RESEARCH_EXECUTIVE_SUMMARY.md`](RESEARCH_EXECUTIVE_SUMMARY.md).
 
 **Never merge this branch into `main` and never deploy it.** It exists to find out how accurate the scan can get when data and models that forbid commercial use are allowed. Whatever it learns can only reach the product as (a) numbers the developer derived and is entitled to ship, or (b) a method re-done on data with commercial rights. Datasets and weights fetched for this branch stay out of git (`research-data/` is ignored) and must not be redistributed.
 
@@ -21,6 +25,22 @@ Accepting a dataset licence, creating an account, or downloading a file is the d
 | Clinic Vectra / 3dMD scans | patient consent, clinic approval | also gives lips and chin |
 
 Put downloaded scans under `research-data/` (ignored by git). Never put real faces in `public/` or in tests.
+
+## Five-view nasal ratio baseline
+
+The [full comparison and reproduction instructions](FIVE_VIEW_RATIO_RESULTS.md) cover the learned corrections, sparse reconstruction methods, and external reproduction attempts.
+
+From the Face Studio directory in PowerShell, run:
+
+```powershell
+$env:FACE_STUDIO_RATIO_EVAL = '1'
+npm run test -- src/research/fivePhotoRatio.run.test.ts --reporter=verbose
+Remove-Item Env:FACE_STUDIO_RATIO_EVAL
+```
+
+The evaluator joins the five existing AST-Face detector caches by subject. Within each batch it picks the render closest to the target yaw and zero pitch. It requires all five detections, weights the frontal view by 1.5, and uses the known render distance for the current perspective fusion. The report at `research-data/ast-face-five-photo-ratio-baseline.json` records cache hashes and row indices so later methods can use the same inputs.
+
+The reference is 3D nose width divided by inner-eye distance, measured at Face Studio's landmark indices on each registered AST-Face mesh. The run replays cached detections from shaded renders. It measures the geometry stage against registered vertices, with no independent anatomical annotations or real-phone capture.
 
 ## Next steps once scans exist
 
@@ -203,6 +223,24 @@ The detector's nose depth is almost constant (SD 0.005 against a true SD of 0.03
 
 So on these pictures the detector shrinks the real differences between people for nose width (slope 0.29), mouth width (0.58) and face width (0.48), not only for depth. Heights and lengths follow the truth much better (0.8 to 0.9). This contradicts the earlier reading that frontal ratios from the detector are good: that check used a test truth built from the generic mesh itself, which cannot show this. Caveat as before: synthetic pictures (no skin texture); the app's alar/inner-eye ratio and mouth/nose ratio would be mostly the average face if this holds on photos.
 
+### Frozen dense-model benchmark and statistical audit (2026-12-19)
+
+The official UVFaceFusion and VGGTFace programs were run on the same frozen
+five-photo AST-Face manifest: 97 subjects, 485 images, zero missing outputs and
+zero inference errors for both models. Raw MAPE was 6.56% for UVFaceFusion and
+27.15% for VGGTFace. On the 96-subject intersection with the exact-frame Face
+Studio replay, paired bootstrap MAPE changes versus Face Studio were -7.65 pp
+([-9.13, -6.14]) and +13.13 pp ([+10.57, +16.03]) respectively. Training-fold
+calibration gave 3.21% for UVFaceFusion, with a -11.00 pp interval
+([-12.03, -9.95]); VGGTFace calibration gave 10.49%, but its interval crossed
+zero (-7.67, +1.34 pp).
+
+The audit is reproducible with `research/statistical_benchmark_report.py` and
+stored in `research-data/dense-benchmark/statistical-report.json`. These are
+AST-Face results only; the Pan Shot transfer run remains the domain-shift test,
+where calibrated UVFaceFusion scored 22.79% versus 16.34% for the original
+Face Studio pipeline.
+
 ### A correction trained on the real detector's output (`detectorLearn.run.test.ts`; samples from `research-detector.html?export=1`, `research/receiver.mjs`)
 
 Data: 490 detector outputs (98 real shapes x 5 random poses +-12 deg yaw / +-6 deg pitch, light directions and 4 skin tones, shaded renders; the app's MediaPipe FaceLandmarker, CPU). Each output is aligned onto the generic face with a similarity on the rigid landmarks, projected on a 30-component PCA basis of the TRAINING people's true shapes, and mapped to the true shape's scores by ridge regression. Cross-validated by person (7 folds; held-out people are in neither the basis nor the regression). Mean absolute error in mm (widths and depths measured as before; the truth is the registered scan):
@@ -350,3 +388,5 @@ With five views up to 60 degrees the Thai prior does not help (nose 1.76 -> 1.82
 Source and credit: "Infinite, 3D Head Scan" by Lee Perry-Smith, licensed under Creative Commons Attribution 3.0 Unported, based on a work at www.triplegangers.com (permissions beyond the licence at http://www.ir-ltd.net/); the 9,279-vertex mesh, colour map and tangent-space normal map come from the three.js examples (`examples/models/gltf/LeePerrySmith/`, 0.4 MB + 0.3 MB, public GitHub). It is the first commercially usable textured real scan used here (a bald Caucasian male bust, eyes closed).
 
 The app's own MediaPipe on a frontal render of it (camera 35 cm, 45 deg, textured and lit, head about 23 cm tall) detects the face and gives these ratios (depth and widths over the outer eye-corner distance): nose depth 0.317, chin -0.138, lower lip -0.028, nose width 0.443, mouth width 0.551, face width 1.518. The 40 shaded Asian shapes gave nose 0.340 +- 0.004, chin -0.220, lip -0.113; the two photographs gave nose 0.334 / 0.330, chin -0.136 / -0.265, lip -0.146 / -0.113. So with a real texture the nose depth is still close to the same value (0.317 against 0.33 to 0.34, within 6%), while the lower-lip and chin values move by more than their spread on the shaded meshes (lip -0.028 against -0.11 to -0.15), i.e. the detector is not strictly constant on a textured face. Whether those values follow this scan's true shape cannot be said: registering the generic face onto the full head (hair-free skull, ears, neck, shoulders) with the similarity ICP converged to implausible proportions (face width ratio 0.985 against 1.5 to 1.7 on the face scans), so no truth is available for it; one scan is also not a sample.
+
+- [Paper-style draft](RESEARCH_PAPER_DRAFT.md)

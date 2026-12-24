@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="title desc">
+  <title id="title">AST-Face single-image geometry error comparison</title>
+  <desc id="desc">Mean vertex error in millimetres for five evaluated methods. Lower is better.</desc>
+  <rect width="980" height="520" fill="#fbfaf7"/>
+  <text x="60" y="48" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#222">AST-Face single-image geometry error</text>
+  <text x="60" y="76" font-family="Arial,sans-serif" font-size="14" fill="#555">Subject-held-out evaluation; mean aligned vertex error (mm), lower is better</text>
+  <line x1="280" y1="105" x2="280" y2="440" stroke="#444" stroke-width="1"/>
+  <line x1="280" y1="440" x2="910" y2="440" stroke="#444" stroke-width="1"/>
+  <g font-family="Arial,sans-serif" font-size="12" fill="#666">
+    <text x="280" y="462">0</text><text x="397" y="462">1</text><text x="523" y="462">2</text><text x="649" y="462">3</text><text x="775" y="462">4</text><text x="901" y="462">5.3</text>
+  </g>
+  <g stroke="#e5e0d8" stroke-width="1">
+    <line x1="399" y1="105" x2="399" y2="440"/><line x1="518" y1="105" x2="518" y2="440"/><line x1="637" y1="105" x2="637" y2="440"/><line x1="756" y1="105" x2="756" y2="440"/><line x1="875" y1="105" x2="875" y2="440"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="15" fill="#222">
+    <text x="60" y="143">Landmark lift</text><text x="60" y="203">Population mean</text><text x="60" y="263">PCA projection only</text><text x="60" y="323">Calibrated dense-cue fit</text><text x="60" y="383" font-weight="700">Learned shape correction</text>
+  </g>
+  <g>
+    <rect x="280" y="121" width="585" height="30" rx="4" fill="#b75b4b"/><rect x="280" y="181" width="215" height="30" rx="4" fill="#8c8175"/><rect x="280" y="241" width="416" height="30" rx="4" fill="#9c9389"/><rect x="280" y="301" width="234" height="30" rx="4" fill="#8c8175"/><rect x="280" y="361" width="181" height="30" rx="4" fill="#2d7f73"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">
+    <text x="875" y="143">5.214</text><text x="505" y="203">1.917</text><text x="706" y="263">3.716</text><text x="524" y="323">2.093</text><text x="471" y="383">1.616</text>
+  </g>
+  <text x="60" y="495" font-family="Arial,sans-serif" font-size="12" fill="#666">AST-Face registered 468-point meshes; not a dense-scan result</text>
+</svg>

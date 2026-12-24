@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+const root=path.resolve(import.meta.dirname,'..'),data=path.join(root,'research-data');
+const inputs=JSON.parse(fs.readFileSync(path.join(data,'3dmdlab-face-studio-landmarks.json'),'utf8'));
+const baseline=JSON.parse(fs.readFileSync(path.join(data,'3dmdlab-face-studio-meshes.json'),'utf8'));
+if(inputs.inputsSha256!==baseline.detectorInputManifestSha256)throw new Error('Input manifest mismatch');
+const build=path.join(root,'work','3dmdlab-regional-weight-tsc');fs.mkdirSync(build,{recursive:true});
+execFileSync(process.execPath,[path.join(root,'node_modules/typescript/bin/tsc'),path.join(root,'src/reconstruct/fusion.ts'),'--ignoreConfig','--target','es2020','--module','es2020','--moduleResolution','bundler','--rootDir',path.join(root,'src'),'--outDir',build,'--esModuleInterop','--skipLibCheck'],{cwd:root,stdio:'inherit'});
+fs.writeFileSync(path.join(build,'package.json'),'{\"type\":\"module\"}\n');
+function patch(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())patch(p);else if(e.name.endsWith('.js')){const s=fs.readFileSync(p,'utf8');fs.writeFileSync(p,s.replace(/((?:from\s*|import\s*\()(['"]))((?:\.{1,2}\/)[^'"]+)(['"])/g,(m,a,q,x,z)=>a+(path.extname(x)?x:x+'.js')+z));}}}patch(build);
+const {fuseShape}=await import(pathToFileURL(path.join(build,'reconstruct/fusion.js')));
+const nose=[129,358],weights=new Float32Array(468).fill(1);for(const i of nose)weights[i]=.5;
+const grouped=new Map();for(const r of inputs.rows)grouped.set(r.subject,[...(grouped.get(r.subject)||[]),r]);
+const rows=[];for(const base of baseline.rows){const views=(grouped.get(base.subject)||[]).sort((a,b)=>a.view-b.view);if(views.length!==2||JSON.stringify(base.inputSha256)!==JSON.stringify(views.map(v=>v.imageSha256)))throw new Error('Exact view identity mismatch '+base.subject);
+const observations=views.map(v=>({landmarks:Float32Array.from(v.landmarks.flat()),width:v.width,height:v.height,weight:1}));
+const defaultOutput=fuseShape(observations,{perspective:false}).positions;
+const weighted=fuseShape(observations.map(v=>({...v,landmarkWeights:weights})),{perspective:false}).positions;
+const saved=base.geometry.positionsCm;let max=0;for(let i=0;i<saved.length;i++)max=Math.max(max,Math.abs(saved[i]-defaultOutput[i]));
+if(max>1e-6)throw new Error('Default parity failed '+base.subject+': '+max);
+rows.push({subject:base.subject,defaultPositionsCm:Array.from(defaultOutput),regionalPositionsCm:Array.from(weighted),maxDefaultDifferenceCm:max,inputSha256:base.inputSha256});}
+const out={dataset:'iBUG 3dMDLab real; exact two-view photos',candidate:'AST-selected nose landmark weight 0.5, eye landmarks 1, consistently applied in pose alignment and per-vertex solve',inputManifestSha256:inputs.inputsSha256,subjects:rows.length,rows};
+const outpath=path.join(data,'3dmdlab-regional-weight-transfer-predictions.json');fs.writeFileSync(outpath,JSON.stringify(out,null,2)+'\n');console.log(JSON.stringify({output:outpath,subjects:rows.length,maxDefaultDifferenceCm:Math.max(...rows.map(r=>r.maxDefaultDifferenceCm))}));

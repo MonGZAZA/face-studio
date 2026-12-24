@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Face Studio Pixel-Face research runner</title></head>
+<body><pre id="status">running</pre><script type="module">
+import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
+import { fuseShape } from '/src/reconstruct/fusion.ts';
+import { thaiProfilePrior, THIN_PRIOR_DEPTH } from '/src/reconstruct/populationPrior.ts';
+import { CANONICAL_TRIANGLES } from '/src/data/canonicalFace.ts';
+import { LM } from '/src/core/landmarks.ts';
+const output=document.getElementById('status');
+const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
+const manifest=await (await fetch('/research-data/pixelface-public/input-manifest.json')).json();
+const fileset=await FilesetResolver.forVisionTasks('/wasm');
+const landmarker=await FaceLandmarker.createFromOptions(fileset,{baseOptions:{modelAssetPath:'/models/face_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:1,outputFacialTransformationMatrixes:true,outputFaceBlendshapes:false});
+const obs=[], hashes=[], views=[];
+for(const item of manifest.rows[0].photos){
+ const url='/research-data/pixelface-public/captures/0/'+views.length+'.png';
+ const res=await fetch(url);const bytes=await res.arrayBuffer();hashes.push(await sha(bytes));
+ const blob=new Blob([bytes],{type:'image/png'});const image=await createImageBitmap(blob);
+ const result=landmarker.detect(image);if(result.faceLandmarks.length!==1)throw new Error('Expected one detected face at view '+views.length+', got '+result.faceLandmarks.length);
+ const face=result.faceLandmarks[0];const landmarks=new Float32Array(face.length*3);face.forEach((p,i)=>{landmarks[3*i]=p.x;landmarks[3*i+1]=p.y;landmarks[3*i+2]=p.z});
+ const transform=result.facialTransformationMatrixes?.[0]?.data;const distance=transform?.length>=16&&Math.abs(transform[14])>8&&Math.abs(transform[14])<2000?-transform[14]:undefined;
+ obs.push({landmarks,width:image.width,height:image.height,...(distance===undefined?{}:{distanceCm:distance})});views.push({index:views.length,width:image.width,height:image.height,hasTransform:!!transform,distanceCm:distance??null});image.close();
+}
+if(JSON.stringify(hashes)!==JSON.stringify(manifest.rows[0].photos.map(x=>x.sha256)))throw new Error('Pixel-Face photo hashes do not match the frozen manifest');
+const make=(name,options)=>{const f=fuseShape(obs,options);const p=f.positions;const dist=(a,b)=>Math.hypot(p[3*a]-p[3*b],p[3*a+1]-p[3*b+1],p[3*a+2]-p[3*b+2]);const alar=dist(LM.alaRight,LM.alaLeft),iwd=dist(LM.eyeInnerRight,LM.eyeInnerLeft);return {name,positionsCm:Array.from(p),triangles:Array.from(CANONICAL_TRIANGLES),measurements:{alarWidthCm:alar,innerCanthalDistanceCm:iwd,alarWidthOverInnerCanthal:alar/iwd,noseLengthCm:dist(LM.noseBridgeTop,LM.noseTipLower),nasalHeightCm:dist(LM.noseBridgeTop,LM.subnasale)},yawDeg:f.alignments.map(x=>x.yawDeg),meanResidualCm:f.meanResidualCm,scaleSource:f.scaleSource};};
+const outputs=[make('Face Studio generic three-view fusion',{perspective:false}),make('Face Studio perspective-aware three-view fusion',{perspective:true}),make('Face Studio photo path with thin-profile prior',{perspective:false,priorShape:thaiProfilePrior(),priorDepth:THIN_PRIOR_DEPTH})];
+landmarker.close();output.textContent=JSON.stringify({dataset:'Pixel-Face public example',inputsSha256:hashes,views,perViewLandmarks:obs.map(o=>Array.from(o.landmarks)),outputs},null,2);
+</script></body></html>

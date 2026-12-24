@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" role="img" aria-labelledby="title desc">
+  <title id="title">AST-Face anatomical ratio error</title>
+  <desc id="desc">Mean absolute percentage error for landmark lift and learned shape correction across 490 detector samples.</desc>
+  <rect width="980" height="560" fill="#fbfaf7"/>
+  <text x="52" y="48" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="700" fill="#1f2933">Anatomical ratio error on AST-Face</text>
+  <text x="52" y="75" font-family="Inter,Arial,sans-serif" font-size="14" fill="#5b6470">Mean absolute percentage error · 490 samples · lower is better</text>
+  <line x1="250" y1="108" x2="250" y2="475" stroke="#c9c4bb"/>
+  <line x1="250" y1="475" x2="905" y2="475" stroke="#c9c4bb"/>
+  <g font-family="Inter,Arial,sans-serif" font-size="12" fill="#68717b">
+    <text x="250" y="496">0%</text><text x="377" y="496">10%</text><text x="508" y="496">20%</text><text x="639" y="496">30%</text><text x="770" y="496">40%</text><text x="890" y="496">50%</text>
+    <line x1="381" y1="108" x2="381" y2="475" stroke="#e7e2da"/><line x1="512" y1="108" x2="512" y2="475" stroke="#e7e2da"/><line x1="643" y1="108" x2="643" y2="475" stroke="#e7e2da"/><line x1="774" y1="108" x2="774" y2="475" stroke="#e7e2da"/><line x1="905" y1="108" x2="905" y2="475" stroke="#e7e2da"/>
+  </g>
+  <g font-family="Inter,Arial,sans-serif" font-size="13" fill="#1f2933">
+    <text x="52" y="139">Nose / inner-eye</text><text x="52" y="189">Mouth / nose</text><text x="52" y="239">Eye / inner-eye</text><text x="52" y="289">Middle / lower third</text><text x="52" y="339">Lower-face split</text><text x="52" y="389">Goode projection</text><text x="52" y="439">Nose projection</text>
+  </g>
+  <g fill="#b8c0c8"><rect x="250" y="124" width="230" height="14" rx="3"/><rect x="250" y="174" width="70" height="14" rx="3"/><rect x="250" y="224" width="52" height="14" rx="3"/><rect x="250" y="274" width="99" height="14" rx="3"/><rect x="250" y="324" width="238" height="14" rx="3"/><rect x="250" y="374" width="646" height="14" rx="3"/><rect x="250" y="424" width="655" height="14" rx="3"/></g>
+  <g fill="#2f7f78"><rect x="250" y="141" width="47" height="14" rx="3"/><rect x="250" y="191" width="53" height="14" rx="3"/><rect x="250" y="241" width="42" height="14" rx="3"/><rect x="250" y="291" width="42" height="14" rx="3"/><rect x="250" y="341" width="68" height="14" rx="3"/><rect x="250" y="391" width="96" height="14" rx="3"/><rect x="250" y="441" width="111" height="14" rx="3"/></g>
+  <g font-family="Inter,Arial,sans-serif" font-size="12" fill="#4b5560"><rect x="690" y="32" width="12" height="12" fill="#b8c0c8"/><text x="708" y="42">Landmark lift</text><rect x="800" y="32" width="12" height="12" fill="#2f7f78"/><text x="818" y="42">Learned correction</text></g>
+  <text x="52" y="532" font-family="Inter,Arial,sans-serif" font-size="12" fill="#68717b">Controlled registered 468-point benchmark; not a dense scan or clinical validation.</text>
+</svg>

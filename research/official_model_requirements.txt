@@ -1,0 +1,4 @@
+# Dependencies required by the official UVFaceFusion/VGGTFace preprocessing
+# harness in run_dense_benchmark.py. Torch/torchvision/timm are intentionally
+# not pinned here because the local CUDA wheel is selected by the host.
+git+https://github.com/FacePerceiver/facer.git@ddd35c76ff840174b8a5403ad1c1255e37b8782b

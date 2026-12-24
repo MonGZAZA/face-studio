@@ -47,6 +47,7 @@ import type { Technique } from '../chom/techniques';
 import { RECOVERY_STAGES, applySwelling, editedFeatures, stageNote } from '../chom/recovery';
 import { buildReport } from './report';
 import { buildClinicalReport } from './clinicalReport';
+import { downloadText, faceMeasurementsJson, faceMeshPly } from './meshExport';
 import { buildLookMessage, chomPlanUrl, chomTarget, sendLookToChom } from '../chom/bridge';
 import { GuidesOverlay } from './GuidesOverlay';
 import { Tour, tourDone, type TourStep } from './Tour';
@@ -1612,6 +1613,12 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               </button>
               <button type="button" className="btn btn-secondary btn-report" onClick={() => void makeClinicalReport()} disabled={busyReport || pristine}>
                 {busyReport ? tr('Saving…') : getLang() === 'th' ? 'บันทึกรายงาน 3 มิติ (มุมมองมาตรฐาน + การวัด)' : 'Save 3D report (standard views + measurements)'}
+              </button>
+              <button type="button" className="btn btn-secondary btn-report" onClick={() => downloadText(faceMeshPly(result.positions, model.triangles), 'face-studio-mesh.ply', 'application/octet-stream')} disabled={pristine}>
+                {getLang() === 'th' ? 'ส่งออกโมเดลใบหน้า (.PLY)' : 'Export face mesh (.PLY)'}
+              </button>
+              <button type="button" className="btn btn-secondary btn-report" onClick={() => downloadText(faceMeasurementsJson({ ...model, positions: result.positions }, metricsAfter), 'face-studio-measurements.json', 'application/json')} disabled={pristine}>
+                {getLang() === 'th' ? 'ส่งออกอัตราส่วนและการวัด (.JSON)' : 'Export ratios and measurements (.JSON)'}
               </button>
               <ProceduresSection
                 matches={procedures.matches}

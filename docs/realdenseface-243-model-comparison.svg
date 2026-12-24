@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="470" viewBox="0 0 1020 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#182230}.title{font-size:21px;font-weight:700}.sub{font-size:13px;fill:#55616e}.head{font-size:17px;font-weight:700}.label{font-size:12px}.value{font-size:12px;font-weight:700}</style>
+<text x="34" y="32" class="title">Five-photo facial ratio error: held-out cohorts</text>
+<text x="34" y="54" class="sub">Lower is better · MAPE · identical five-photo inputs within each cohort</text>
+<text x="60" y="88" class="head">RealDenseFace official validation</text>
+<line x1="230.0" y1="105" x2="230.0" y2="330" stroke="#e5e9ef"/>
+<text x="230.0" y="350" class="label" text-anchor="middle">0%</text>
+<line x1="275.3" y1="105" x2="275.3" y2="330" stroke="#e5e9ef"/>
+<text x="275.3" y="350" class="label" text-anchor="middle">5%</text>
+<line x1="320.7" y1="105" x2="320.7" y2="330" stroke="#e5e9ef"/>
+<text x="320.7" y="350" class="label" text-anchor="middle">10%</text>
+<line x1="366.0" y1="105" x2="366.0" y2="330" stroke="#e5e9ef"/>
+<text x="366.0" y="350" class="label" text-anchor="middle">15%</text>
+<line x1="411.3" y1="105" x2="411.3" y2="330" stroke="#e5e9ef"/>
+<text x="411.3" y="350" class="label" text-anchor="middle">20%</text>
+<line x1="456.7" y1="105" x2="456.7" y2="330" stroke="#e5e9ef"/>
+<text x="456.7" y="350" class="label" text-anchor="middle">25%</text>
+<line x1="502.0" y1="105" x2="502.0" y2="330" stroke="#e5e9ef"/>
+<text x="502.0" y="350" class="label" text-anchor="middle">30%</text>
+<text x="220" y="133" class="label" text-anchor="end">raw UVFaceFusion</text>
+<rect x="230" y="118" width="68.4" height="22" rx="3" fill="#8792a2"/>
+<text x="306.4" y="133" class="value">7.55%</text>
+<text x="220" y="176" class="label" text-anchor="end">Training-only scalar calibration</text>
+<rect x="230" y="161" width="63.1" height="22" rx="3" fill="#4181a7"/>
+<text x="301.1" y="176" class="value">6.96%</text>
+<text x="220" y="219" class="label" text-anchor="end">Ridge endpoint correction</text>
+<rect x="230" y="204" width="61.8" height="22" rx="3" fill="#367a62"/>
+<text x="299.8" y="219" class="value">6.81%</text>
+<text x="220" y="262" class="label" text-anchor="end">Ratio-aware endpoint MLP</text>
+<rect x="230" y="247" width="65.6" height="22" rx="3" fill="#ce7838"/>
+<text x="303.6" y="262" class="value">7.23%</text>
+<text x="60" y="395" class="sub">n=13 subjects · bars show cohort MAPE</text>
+<text x="550" y="88" class="head">Pan Shot phone photos</text>
+<line x1="720.0" y1="105" x2="720.0" y2="330" stroke="#e5e9ef"/>
+<text x="720.0" y="350" class="label" text-anchor="middle">0%</text>
+<line x1="764.6" y1="105" x2="764.6" y2="330" stroke="#e5e9ef"/>
+<text x="764.6" y="350" class="label" text-anchor="middle">5%</text>
+<line x1="809.2" y1="105" x2="809.2" y2="330" stroke="#e5e9ef"/>
+<text x="809.2" y="350" class="label" text-anchor="middle">10%</text>
+<line x1="853.7" y1="105" x2="853.7" y2="330" stroke="#e5e9ef"/>
+<text x="853.7" y="350" class="label" text-anchor="middle">15%</text>
+<line x1="898.3" y1="105" x2="898.3" y2="330" stroke="#e5e9ef"/>
+<text x="898.3" y="350" class="label" text-anchor="middle">20%</text>
+<line x1="942.9" y1="105" x2="942.9" y2="330" stroke="#e5e9ef"/>
+<text x="942.9" y="350" class="label" text-anchor="middle">25%</text>
+<line x1="987.5" y1="105" x2="987.5" y2="330" stroke="#e5e9ef"/>
+<text x="987.5" y="350" class="label" text-anchor="middle">30%</text>
+<text x="710" y="133" class="label" text-anchor="end">raw UVFaceFusion</text>
+<rect x="720" y="118" width="236.5" height="22" rx="3" fill="#8792a2"/>
+<text x="964.5" y="133" class="value">26.53%</text>
+<text x="710" y="176" class="label" text-anchor="end">Training-only scalar calibration</text>
+<rect x="720" y="161" width="211.9" height="22" rx="3" fill="#4181a7"/>
+<text x="939.9" y="176" class="value">23.76%</text>
+<text x="710" y="219" class="label" text-anchor="end">Ridge endpoint correction</text>
+<rect x="720" y="204" width="212.9" height="22" rx="3" fill="#367a62"/>
+<text x="940.9" y="219" class="value">23.88%</text>
+<text x="710" y="262" class="label" text-anchor="end">Ratio-aware endpoint MLP</text>
+<rect x="720" y="247" width="216.9" height="22" rx="3" fill="#ce7838"/>
+<text x="944.9" y="262" class="value">24.32%</text>
+<text x="710" y="305" class="label" text-anchor="end">Original Face Studio</text>
+<rect x="720" y="290" width="137.0" height="22" rx="3" fill="#6552a1"/>
+<text x="865.0" y="305" class="value">15.37%</text>
+<text x="550" y="395" class="sub">n=15 subjects · bars show cohort MAPE</text>
+<text x="34" y="418" class="sub">On 11 validation subjects with exact Face Studio replay frames: MLP 7.26% vs Face Studio 12.64%.</text>
+<text x="34" y="440" class="sub">Pan Shot references are estimated from marked views; paired sensitivity intervals are in the JSON.</text>
+</svg>

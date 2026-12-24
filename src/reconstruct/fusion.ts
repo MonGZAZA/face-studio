@@ -42,6 +42,8 @@ export interface ViewObservation {
   height: number;
   /** Relative view quality (e.g. from sharpness), default 1. */
   weight?: number;
+  /** Optional per-landmark information multiplier, one value per vertex. Defaults to 1. */
+  landmarkWeights?: ArrayLike<number>;
   /**
    * Camera distance (cm) of the canonical model origin, e.g. -t_z of MediaPipe's facial transformation
    * matrix. When absent it is estimated from the iris size; perspective is ignored if neither is known.
@@ -67,8 +69,10 @@ export interface FusionOptions {
   /** Prior information toward the canonical shape along canonical Z / X,Y (divided by the number of views). */
   priorDepth?: number;
   priorPlane?: number;
-  /** Laplacian smoothing of the displacement from canonical (0 = off). Removes per-vertex noise, keeps detail. */
-  smoothing?: number;
+  /** Huber cutoff in robust standard deviations for cross-view residuals (default 2). */
+  robustThresholdScale?: number | ArrayLike<number>;
+  /** Laplacian smoothing of displacement from canonical: one global coefficient or one per vertex. */
+  smoothing?: number | ArrayLike<number>;
   /** Interpupillary distance assumed for metric scale. */
   ipdCm?: number;
   /**
@@ -213,6 +217,7 @@ export function fuseShape(views: ViewObservation[], opts: FusionOptions = {}): F
   // Lifted (orthographic-equivalent) observations; start as the raw ones.
   const obs = rawObs.map((q) => Float64Array.from(q));
   const viewW = valid.map((v) => Math.max(0.05, v.weight ?? 1));
+  const landmarkW = valid.map((v) => v.landmarkWeights);
   const baseRigid = rigidWeights();
   const adjacency = vertexAdjacency(CANONICAL_TRIANGLES, N);
 
@@ -289,17 +294,20 @@ export function fuseShape(views: ViewObservation[], opts: FusionOptions = {}): F
   };
 
   const smoothDisplacement = (): void => {
-    if (smoothing <= 0) return;
+    if (typeof smoothing === 'number' && smoothing <= 0) return;
     const disp = new Float64Array(N * 3);
     for (let j = 0; j < N * 3; j++) disp[j] = est[j] - canon[j];
     for (let i = 0; i < N; i++) {
+      const alphaValue = typeof smoothing === 'number' ? smoothing : (i < smoothing.length ? Number(smoothing[i]) : 0.5);
+      const alpha = Number.isFinite(alphaValue) ? alphaValue : 0.5;
+      if (alpha <= 0) continue;
       const s = adjacency.offsets[i], e = adjacency.offsets[i + 1];
       if (e === s) continue;
       for (let c = 0; c < 3; c++) {
         let m = 0;
         for (let k = s; k < e; k++) m += disp[adjacency.neighbors[k] * 3 + c];
         m /= e - s;
-        est[i * 3 + c] = canon[i * 3 + c] + (1 - smoothing) * disp[i * 3 + c] + smoothing * m;
+        est[i * 3 + c] = canon[i * 3 + c] + (1 - alpha) * disp[i * 3 + c] + alpha * m;
       }
     }
   };
@@ -314,7 +322,10 @@ export function fuseShape(views: ViewObservation[], opts: FusionOptions = {}): F
     // (a) robust per-view alignment onto the current estimate.
     for (let k = 0; k < K; k++) {
       visibilityWeights(normals, sims[k].R, vis[k]);
-      for (let i = 0; i < N; i++) alignWeights[i] = baseRigid[i] * vis[k][i] * (it > 0 ? robustW[k][i] : 1);
+      for (let i = 0; i < N; i++) {
+        const regional = landmarkW[k] && i < landmarkW[k]!.length ? landmarkW[k]![i] : 1;
+        alignWeights[i] = baseRigid[i] * vis[k][i] * Math.max(0, Number.isFinite(regional) ? regional : 0) * (it > 0 ? robustW[k][i] : 1);
+      }
       sims[k] = robustSimilarity(est, obs[k], alignWeights, { depthWeight: lambda, init: sims[k] }).sim;
       visibilityWeights(normals, sims[k].R, vis[k]);
     }
@@ -322,7 +333,10 @@ export function fuseShape(views: ViewObservation[], opts: FusionOptions = {}): F
     const infos = sims.map((s) => infoMatrix(s.R));
 
     // (b) per-vertex anisotropic weighted least squares, then robust reweighting and a second solve.
-    for (let k = 0; k < K; k++) for (let i = 0; i < N; i++) combined[k][i] = viewW[k] * vis[k][i];
+    for (let k = 0; k < K; k++) for (let i = 0; i < N; i++) {
+      const regional = landmarkW[k] && i < landmarkW[k]!.length ? landmarkW[k]![i] : 1;
+      combined[k][i] = viewW[k] * vis[k][i] * Math.max(0, Number.isFinite(regional) ? regional : 0);
+    }
     solveVertices(combined, infos);
     if (K >= 3) {
       const d = obs.map(() => new Float64Array(N));
@@ -338,11 +352,16 @@ export function fuseShape(views: ViewObservation[], opts: FusionOptions = {}): F
         }
       }
       const sigma = Math.max(1.4826 * median(pool), 1e-6);
-      const thr = 2 * sigma;
+      const thresholdScale = opts.robustThresholdScale;
       for (let k = 0; k < K; k++) {
         for (let i = 0; i < N; i++) {
+          const localScale = typeof thresholdScale === 'number'
+            ? thresholdScale
+            : thresholdScale && i < thresholdScale.length ? thresholdScale[i] : 2;
+          const thr = Number.isFinite(localScale) && localScale > 0 ? localScale * sigma : 2 * sigma;
           robustW[k][i] = d[k][i] <= thr ? 1 : thr / d[k][i];
-          combined[k][i] = viewW[k] * vis[k][i] * robustW[k][i];
+          const regional = landmarkW[k] && i < landmarkW[k]!.length ? landmarkW[k]![i] : 1;
+          combined[k][i] = viewW[k] * vis[k][i] * Math.max(0, Number.isFinite(regional) ? regional : 0) * robustW[k][i];
         }
       }
       solveVertices(combined, infos);
