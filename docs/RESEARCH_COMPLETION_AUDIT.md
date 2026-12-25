@@ -14,9 +14,12 @@ mission:
   reconstructed position array. The measurement and mesh are therefore
   coupled, but a ratio can still be accurate while other mesh regions are
   wrong. Surface metrics and direct component errors remain necessary.
-- Scan-supervised endpoint heads in `src/research/` are research modules; the
-  source search found no import from the production reconstruction or Studio
-  path. Their benchmark scores must not be presented as current app output.
+- Scan-supervised endpoint heads in `src/research/` remain research modules;
+  the source search found no import from the production reconstruction or
+  Studio path. The graph-refiner is the explicit exception: it is exposed only
+  through the opt-in `counterfactualGraphRefiner` option and is disabled by
+  default. Benchmark scores for all research heads must not be presented as
+  default app output.
 
 The AST-Face archive and staged neutral folder each contain 98 subject IDs,
 and `registration.json` contains 98 rows. The five-render detector cache has
@@ -77,6 +80,19 @@ over published dense mesh methods. Next compare the shape-correction output
 against accessible dense scan references and run a measurement-aware loss
 ablation that reports alar width, nose length, nasal height, nose-region error,
 and whole-face error separately.
+
+### Graph-refiner audit update
+
+The proposed graph residual is now implemented in both Python and the Face
+Studio reconstruction API (`counterfactualGraphRefiner: true`). A 7-fold
+subject-disjoint AST-Face training control scores **8.348%** ratio APE and
+**4.427 mm** vertex RMSE, improving raw fusion but remaining behind the nested
+shape correction (**4.202%**, **2.666 mm**) and fold-calibrated UVFaceFusion
+(**3.211%**). A RealDenseFace-trained transfer was positive on AST-Face but
+negative on the staged 4DMaja real-photo case (**16.559% → 26.795%**). These
+results rule out presenting the graph residual as a validated universal model;
+it remains a reproducible research ablation pending a larger independent
+scan-backed cohort.
 
 ### Measurement-aware nasal-width ablation (negative result)
 
@@ -1240,3 +1256,114 @@ I applied the RealDenseFace-only, CV-selected Pixel3DMM normal correction to two
 Pixel3DMM correction worsened mean nose-centered surface error versus raw Face Studio (9.526 vs 8.146 percent IWD; candidate-minus-baseline +1.380, subject-bootstrap 95% CI [+0.195,+2.138]) and face-region surface error (27.370 vs 20.977 percent IWD; +6.393, CI [+5.112,+7.233]). Mean ratio APE rose from 6.824% to 7.936% (delta +1.112 points; CI [-1.735,+4.526]). It also worsened face-region error versus the existing two-view dense-shape correction (27.370 vs 26.877; +0.493, CI [-0.953,+1.919]). It did slightly reduce nose error versus that correction (9.526 vs 10.201 percent IWD; -0.675, CI [-1.170,-0.039]), but remained worse than raw Face Studio on the absolute nose metric. The ratio comparison to the existing dense correction is inconclusive (7.936 vs 7.207%; delta +0.729 points, CI [-6.441,+5.922]).
 
 This mixed four-subject result does not support deployment or a general accuracy claim: the correction regresses the raw baseline on the main surface metrics and is not consistently better than the established correction. The surface score is a custom sampled diagnostic rather than the official ITWMM ARMSE. Inputs, predictions, per-capture scores, and bootstrap evidence are in `research-data/3dmdlab-pixel3dmm-normal-correction-transfer.json`. Reproduce with `python research/transfer_pixel3dmm_normal_correction_3dmdlab.py`.
+
+## Counterfactual utility predictability gate (24 December 2026)
+
+The corrected five-photo replacement experiment was followed by an explicit
+predictability audit, `research/evaluate_counterfactual_utility_predictability.py`.
+It uses the 232/11 RealDenseFace identity split, five-fold grouped OOF training,
+target-free candidate features, and a shuffled-label negative control. On the
+locked validation fold, the full utility representation improved regional RMSE
+by 0.152 mm (nose), 3.114 mm (mouth), and 2.122 mm (jaw), but worsened the eye
+region by 1.712 mm. Candidate-level Spearman correlations were 0.672, 0.550,
+0.709 and 0.645 for nose, eyes, mouth and jaw respectively. This supports
+continuing regional utility learning for mouth/jaw while rejecting the current
+representation for eye fusion; no regional head was enabled in production.
+The complete report is `research-data/realdenseface-counterfactual-utility-predictability.json`.
+An additional camera-pose/asymmetry feature control reduced, but did not remove,
+the eye regression (−1.136 mm); it is also rejected for production use. A
+target-free RGB eye-crop descriptor reduced it to −0.954 mm, while concatenating
+camera and RGB features remained −0.992 mm. These are controlled negative
+ablations, not production changes. Frozen DINOv2 ViT-B/14 eye crops were then
+run over 2,387 unique views; the locked eye selection regressed by 1.386 mm,
+while mouth/jaw improved by 1.056/1.213 mm. DINO is consequently rejected for
+eye fusion and retained only as a reproducible analysis control. A direct
+within-subject pairwise ranking objective using the same embeddings worsened
+eye error by 1.592 mm (0/11 improved), so this loss change is rejected too.
+## Latest regional visibility-blend experiment
+
+The latest executable candidate uses target-free per-region visibility and
+occlusion descriptors to rank the existing five-photo counterfactual meshes,
+then blends the selected nose, mouth and jaw displacements with soft
+anatomical masks. Eyes are held at the baseline after repeated failed eye
+utility experiments. Radius and strength are selected on subject-disjoint OOF
+training predictions only.
+
+On the locked 11-subject RealDenseFace validation split, the detector-only
+phone-ready candidate changed ratio MAPE from 7.1759% to 6.9601% (−0.2157 pp)
+and whole corresponding-vertex error from 10.9373 to 9.7919 mm (−1.1454 mm).
+Nose, eye, mouth and jaw regional errors changed 5.7144→5.3444,
+2.5381→2.4788, 13.7850→11.1396 and 19.9139→17.1170 mm. The calibrated-rig
+upper-bound version reaches 6.6747% ratio MAPE, but is not phone-ready. The
+detector-only result passes the current in-domain joint-gain gate, but still
+needs an independent phone-plus-scan cohort. Reproduction is
+`python research/evaluate_regional_visibility_mesh_blend.py` and the complete
+machine-readable artifact is
+`research-data/realdenseface-regional-visibility-mesh-blend.json`.
+### External Multiface transfer check
+
+The detector-only utility models were trained on RealDenseFace and transferred
+to Multiface with radius `0.5` IOD and strength `1.0` frozen. Ratio MAPE changed
+8.947%→8.552% (−0.396 pp) on holdout, 10.060%→5.687% (−4.374 pp) on
+expansion, 20.396%→21.978% (+1.582 pp) on fresh-v1, and 10.662%→9.054%
+(−1.608 pp) on fresh-v2. Across all eight scored identities the paired mean
+changed 12.516%→11.318% (−1.198 pp), with 5/8 improved. These are ratio-only
+checks against input-exclusive triangulated landmark references, not registered
+dense-scan surface validation; the small cohort and fresh-v1 regression prevent
+a generalization claim. Reproduce with
+`python research/evaluate_detector_regional_blend_multiface.py`; artifact:
+`research-data/multiface-detector-regional-blend-transfer.json`.
+
+### Uncertainty-aware selector control
+
+An uncertainty-aware control replaced point-utility ranking with an ensemble
+risk score (predicted error plus `k` times ExtraTrees member spread). `k=0.25`
+was selected from RealDenseFace training-fold OOF predictions and then frozen.
+It changed locked RealDenseFace validation ratio MAPE from 7.176% to 6.892%
+(−0.284 pp) and whole error from 10.937 to 9.783 mm (−1.154 mm). On the same
+eight Multiface identities, however, pooled ratio MAPE changed 12.516% to
+12.004% (−0.512 pp), which is weaker than the point-ranking blend's −1.199 pp;
+fresh-v1 still regressed (+3.216 pp). This is therefore a useful robustness
+ablation, not a replacement or production change. Artifact:
+`research-data/realdenseface-uncertainty-aware-visibility-blend.json`.
+The cohort comparison is plotted in
+`research-data/multiface-visibility-transfer-comparison.png`.
+
+### Target-free OOD gate control
+
+I also tested a global feature-cloud gate that falls back to the baseline when
+a selected candidate is far from the RealDenseFace detector-feature cloud. The
+threshold was selected from training-fold rows only. It gated both fresh-v1
+identities, preventing their regression, but also gated all holdout and
+expansion identities. External results were therefore 0.000 pp on holdout and
+expansion, 0.000 pp on fresh-v1, and −1.608 pp on fresh-v2; it is inferior to
+the point-ranking blend for overall accuracy and is rejected. Artifact:
+`research-data/realdenseface-ood-gated-visibility-blend.json`.
+
+### Direct ratio-error selector ablation
+
+Because the product objective is ratio accuracy, I tested a selector trained
+directly on each candidate's absolute ratio error rather than regional mesh
+RMSE. It used the candidate's own reconstructed ratio plus target-free detector
+features and grouped OOF training. The locked validation result regressed from
+7.176% to 7.799% ratio MAPE. External transfer was also negative on holdout
+(8.947%→9.892%), expansion (10.060%→11.202%) and fresh-v1
+(20.396%→20.566%); fresh-v2 improved only 0.460 pp. This metric-aligned
+formulation is rejected. Artifact:
+`research-data/realdenseface-ratio-aware-counterfactual-selector.json`.
+
+### Frozen ratio calibration after regional blending
+
+The selected regional blend was followed by a single log-ratio offset fitted
+only on the 232 RealDenseFace training identities (offset −0.014107). This is
+a measurement-bias correction, not a new geometric model. It improved locked
+RealDenseFace validation from 6.960% to 6.735% MAPE (−0.225 pp versus the
+uncalibrated blend). Across the eight Multiface identities, pooled MAPE changed
+11.317% to 10.458% (−0.859 pp); fresh-v1 still regressed, 21.978%→23.071%.
+The calibration is therefore useful as a ratio readout component, but the novel
+research contribution remains the regional counterfactual view utility and the
+calibration must be reported separately. Artifact:
+`research-data/realdenseface-calibrated-visibility-blend.json`.
+An affine log-ratio calibration was tested in the same run; it was slightly
+worse than the constant offset on validation (6.756% versus 6.735%) and on all
+four external cohorts, so the constant offset is the only retained calibration.

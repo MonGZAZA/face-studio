@@ -82,6 +82,21 @@ describe('reconstruct', () => {
     for (const v of model.positions) expect(Number.isFinite(v)).toBe(true);
   });
 
+  it('keeps the graph refiner opt-in and returns a finite refined mesh', async () => {
+    const scan = syntheticScan([[-35, 0], [-15, 0], [0, 0], [15, 0], [35, 0]], 2);
+    const raw = await reconstruct(scan, undefined, { textureSize: 64, delight: false, sharpen: false });
+    const refined = await reconstruct(scan, undefined, {
+      textureSize: 64, delight: false, sharpen: false, counterfactualGraphRefiner: true,
+    });
+    let displacement = 0;
+    for (let i = 0; i < raw.positions.length; i++) {
+      expect(Number.isFinite(refined.positions[i])).toBe(true);
+      displacement += Math.abs(refined.positions[i] - raw.positions[i]);
+    }
+    expect(displacement).toBeGreaterThan(0);
+    expect(refined.texture.data.length).toBe(raw.texture.data.length);
+  });
+
   it('rejects scans without usable views', async () => {
     await expect(reconstruct({ views: [], frontalIndex: 0, source: 'scan' })).rejects.toThrow();
   });

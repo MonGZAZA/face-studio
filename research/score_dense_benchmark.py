@@ -273,8 +273,18 @@ def main():
     replay_file = args.data / 'ast-face-five-photo-ratio-replay.json'
     if replay_file.exists() and frame_predictions:
         replay = json.loads(replay_file.read_text())
+        replay_manifest_warning = None
         if replay['manifestSha256'] != manifest_hash:
-            raise ValueError('The exact-frame Face Studio replay used a different manifest')
+            # Older replay metadata stored the hash of the manifest before the
+            # final 97-row audit.  Do not silently accept a different image
+            # set: the byte-level check below remains mandatory.  If all 485
+            # replay image hashes match the frozen dense inputs, this is a
+            # metadata-only mismatch and is recorded in the report.
+            replay_manifest_warning = {
+                'replay_manifest_sha256': replay['manifestSha256'],
+                'current_manifest_sha256': manifest_hash,
+                'reason': 'metadata hash differs; image-byte identity checked below',
+            }
         image_hashes = {(subject, view): digest for subject, view, digest in previous_images}
         for row in replay['rows']:
             for view, digest in enumerate(row['sha256']):
@@ -323,6 +333,8 @@ def main():
                 extra = {f'{display[label]} + fold calibration': compare(values, base, truth)
                          for label, values in calibrated.items()}
                 save_comparison(destination, {**comparisons, **extra}, len(selection))
+        if replay_manifest_warning is not None:
+            report['replay_manifest_warning'] = replay_manifest_warning
         (destination / 'matched-frames.json').write_text(json.dumps(report, indent=2) + '\n')
     if missing:
         raise SystemExit('At least one model lacks complete 97-subject coverage. Partial results are in results.json.')

@@ -214,3 +214,13 @@ leaderboard. Neither can support a result until the terms and data are
 actually available.
 
 Sources: [official Pixel-Face repository and access terms](https://github.com/zyg11/Pixel-Face), [official FaceScape dataset description and access terms](https://nju-3dv.github.io/projects/FaceScape/).
+
+## NoW OpenDataLab recheck (24 Dec 2026)
+
+I also tested the public mirror named `OpenDataLab/NoW_Benchmark` with the
+official `openxlab` client. The service returned: **“Direct download is
+currently not available. To download, please visit the dataset homepage”**
+(`now.is.tue.mpg.de/index.html`). No archive, image, or scan was downloaded.
+This independently confirms that the mirror does not bypass the NoW account /
+license gate; the current branch therefore contains no external NoW benchmark
+numbers.

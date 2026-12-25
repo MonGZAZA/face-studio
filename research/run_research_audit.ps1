@@ -60,6 +60,18 @@ if (Test-Path research-data/ratio-aware-endpoint-mlp-checkpoint.json) {
 }
 python research/test_endpoint_pairwise_cohort_holdout.py
 python research/test_endpoint_external_lambda_sweep.py
+python research/test_counterfactual_utility_predictability.py
+python research/test_dinov2_eye_utility.py
+python research/test_pairwise_eye_utility.py
+python research/test_visibility_utility_predictability.py
+python research/test_regional_visibility_mesh_blend.py
+python research/test_detector_regional_blend_multiface.py
+python research/test_uncertainty_aware_visibility_blend.py
+python research/plot_visibility_transfer_comparison.py
+python research/test_ood_gated_visibility_blend.py
+python research/test_ratio_aware_counterfactual_selector.py
+python research/test_calibrated_visibility_blend.py
+python research/test_detector_visibility_utility.py
 python research/test_build_final_comparison_table.py
 python research/test_prepare_h3ds_benchmark.py
 python research/test_prepare_nersemble_benchmark.py

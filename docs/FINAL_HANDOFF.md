@@ -13,9 +13,10 @@ reproducibility checks.
 | Method | Dataset | Ratio MAPE |
 |---|---|---:|
 | Face Studio baseline | AST-Face, 96 matched subjects | 14.214% |
+| AST-trained graph refiner (7-fold CV) | AST-Face, 96 matched subjects | 8.348% |
 | UVFaceFusion | AST-Face, 96 matched subjects | 6.565% |
 | UVFaceFusion + fold calibration | AST-Face, 96 matched subjects | 3.211% |
-| VGGTFace | AST-Face, 96 matched subjects | 27.343% |
+| VGGTFace | AST-Face, 96 matched subjects | 27.154% |
 | MICA five-mesh mean | AST-Face, 97 subjects | 12.937% |
 | RealDenseFace UVFaceFusion baseline | Corrected 13-subject studio-rig pilot | 7.545% |
 | RealDenseFace local-patch endpoint refiner | Corrected 13-subject LOSO; -0.171 pp vs UVFaceFusion, CI crosses zero | 7.374% |
@@ -23,6 +24,14 @@ reproducibility checks.
 The AST-Face learned shape correction reduced mean landmark-mesh error from
 5.214 mm to 1.616 mm. The ratio-aware endpoint ablation reduced nasal-width /
 inner-eye-width MAPE from 17.550% to 3.706% under nested subject holdout.
+
+The graph-refiner control improves raw AST-Face fusion by 5.867 percentage
+points and 2.191 mm (95/96 subjects improve), but remains weaker than the
+held-out shape correction and calibrated UVFaceFusion. A RealDense-trained
+graph transfer lowered AST raw-fusion error from 14.214% to 9.180%, yet a
+staged independent 4DMaja case worsened from 16.559% to 26.795%. The graph is
+therefore an executable research ablation, not the recommended production
+correction.
 
 ## External benchmark correction
 
@@ -38,11 +47,56 @@ and blend do not beat ridge. See `docs/REALDENSEFACE_ENDPOINT_MAPPING_AUDIT.md`.
 ## Recommended paper claim
 
 The defensible contribution is a scan-supervised, ratio-aware cross-view
-endpoint correction protocol. It predicts endpoint offsets from permutation-
-invariant cross-view residuals and measures the final anatomical ratio from the
-corrected 3-D endpoints. The contribution includes explicit negative transfer
-analysis: AST-trained calibration does not automatically generalize to real
-photos.
+endpoint correction protocol with counterfactual view-utility supervision as
+the research analysis. It predicts endpoint offsets from permutation-invariant
+cross-view residuals and measures the final anatomical ratio from the corrected
+3-D endpoints. The contribution includes explicit negative-transfer analysis:
+AST-trained calibration and graph residuals do not automatically generalize to
+real photos.
+
+The counterfactual first-milestone audit is now stronger than an oracle-only
+claim. On the locked 232/11 RealDenseFace split, target-free utility predictors
+show positive validation signal for nose (+0.152 mm), mouth (+3.114 mm), and jaw
+(+2.122 mm), but worsen eye error by 1.712 mm. The eye failure is retained as a
+negative result and is the gate for the next architecture: add eye-specific
+visibility/occlusion and local image evidence before enabling regional fusion.
+See `docs/COUNTERFACTUAL_VIEW_SUPERVISION_FIRST_EXPERIMENT.md` and
+`research-data/realdenseface-counterfactual-utility-predictability.json`.
+The first local-eye feature control also regressed eye error (−1.519 mm gain),
+and the camera-pose/asymmetry control still regressed it by 1.136 mm. Both are
+explicit failed ablations rather than hidden improvements; a signed
+relative-to-baseline target also remained negative by 1.306 mm, and the
+combined camera-plus-RGB representation remained negative by 0.992 mm.
+Frozen DINOv2 eye-crop embeddings were also tested on all 2,387 unique staged
+views; eye selection worsened by 1.386 mm, so the DINO head is retained only as
+an analysis artifact. A direct within-subject pairwise ranking model worsened
+eye error by 1.592 mm and improved 0/11 validation subjects, so changing the
+loss alone is also rejected.
+
+### New visibility-utility regional mesh blend
+
+I tested a narrower, target-free regional fusion after the utility audit. For
+nose, mouth and jaw, each five-photo candidate is ranked using explicit
+per-region visibility/occlusion descriptors (camera pose, landmark depth
+spread, region support and face-relative coverage). Eyes remain frozen to the
+baseline because every eye-specific predictor previously failed the locked
+validation gate. The selected regional candidates are blended into the
+baseline mesh with smooth anatomical distance masks. Mask radius and strength
+were selected only from subject-disjoint OOF predictions on the 232 training
+identities; the 11 validation identities were untouched.
+
+The calibrated-rig diagnostic changed ratio MAPE from **7.176% to 6.675%**
+(−0.501 percentage points), while whole corresponding-vertex error changed
+from **10.937 to 9.808 mm** (−1.129 mm). A detector-only, phone-ready pose
+proxy was then tested without camera metadata. It changed ratio MAPE from
+**7.176% to 6.960%** (−0.216 percentage points) and whole error from **10.937
+to 9.792 mm** (−1.145 mm). Its regional errors changed nose 5.714→5.344 mm,
+eyes 2.538→2.479 mm, mouth 13.785→11.140 mm and jaw 19.914→17.117 mm. This
+is the current standalone research candidate, not yet a production claim: it
+has only been validated on the locked RealDenseFace cohort and still needs an
+independent phone-plus-scan test. The complete sweep and per-subject rows are
+in `research-data/realdenseface-regional-visibility-mesh-blend.json`; the
+runner is `research/evaluate_regional_visibility_mesh_blend.py`.
 
 ## Deferred, not fabricated
 
@@ -63,6 +117,104 @@ artifact verifier and reproducibility manifest generation. The main outputs
 are `research-data/final-comparison-table.json`,
 `research-data/final-comparison.png`, `research-data/runtime-comparison.png`,
 `docs/RESEARCH_PAPER_DRAFT.md` and `docs/RESEARCH_COMPLETION_AUDIT.md`.
+The latest graph and 4DMaja diagnostic rows are added by
+`python research/update_final_comparison_table.py` after running their
+respective research runners.
 
 For the model selection decision and next trainable architecture, see
 `docs/MODEL_SELECTION_AND_NEXT_DESIGN.md`.
+The first frozen external transfer check was also run. RealDenseFace-trained
+detector-only utility models improved ratio MAPE on Multiface holdout by 0.396
+pp and expansion by 4.374 pp, regressed fresh-v1 by 1.582 pp, and improved
+fresh-v2 by 1.608 pp. Pooled across eight identities the change was 12.516% to
+11.318% (−1.198 pp; 5/8 improved). These references are input-exclusive
+triangulated landmarks rather than registered scans, so this is a ratio transfer
+check only, not independent surface validation. See
+`research-data/multiface-detector-regional-blend-transfer.json`.
+
+The uncertainty-aware safety control was evaluated separately. It improved the
+locked RealDenseFace validation ratio MAPE from 7.176% to 6.892%, but its pooled
+Multiface gain was only 0.512 pp versus 1.199 pp for point ranking, and it still
+regressed fresh-v1. It remains an ablation, not the selected method. The visual
+comparison is `research-data/multiface-visibility-transfer-comparison.png`.
+
+The target-free OOD fallback gate was also evaluated. It suppressed the
+fresh-v1 regression but gated all holdout and expansion corrections, producing
+no overall accuracy gain; it is rejected as the main method.
+
+A direct ratio-error candidate selector was also tested. It regressed locked
+validation and most external cohorts, so the research candidate remains the
+regional geometric-utility selector rather than a naive ratio-target model.
+
+A frozen log-ratio calibration was then applied to the selected regional blend.
+It improved RealDenseFace validation from 6.960% to 6.735% MAPE and pooled
+Multiface transfer from 11.317% to 10.458%. This is a separate readout-bias
+correction, not the novelty claim; fresh-v1 still regressed.
+An affine log-ratio variant was also tested and was consistently worse than the
+constant offset, so it was rejected.
+
+### 8-Region Counterfactual Oracle & Controlled E1–E9 PyTorch Suite (25 Dec 2026)
+
+I built the missing leave-one-out 4-view contexts `F(C)` (`research/run_realdenseface_four_view_contexts.mjs`),
+partitioned all 468 vertices into the 8 anatomical regions from the revised plan
+(`research/build_counterfactual_8region_dataset.py`), and executed the full
+unified **E1–E9 PyTorch ablation suite** on CUDA (`research/train_counterfactual_e1_e9_suite.py`,
+5-fold subject-disjoint CV on `n=232`, locked `n=11` validation, 5-seed finalists,
+and 10,000-resample paired subject-bootstrap CIs):
+
+- **8-region oracle passed decisively:** 100% of both train (`232/232`) and validation
+  (`11/11`) subjects prefer different 5-photo candidates across regions. Unconstrained
+  oracle whole-face RMSE drops 10.546 → 8.895 mm (train) and 10.937 → 8.895 mm (val);
+  smoothly blended topology-valid oracle (0 flips) drops to 9.987 / 10.388 mm.
+- **Regional utility is strongly learnable:** On 5-fold CV (`n=232`), `E7` (regional
+  utility + pairwise ranking) reached **Spearman 0.448 / pairwise accuracy 69.3%**
+  across all 8 regions (mouth `0.740 / 82.7%`, jaw `0.681 / 78.6%`, nose `0.486 / 70.1%`,
+  left eye `0.442 / 67.0%`), vs `E3` standard attention (`0.023 / 51.2%`) and `E9`
+  shuffled labels (`-0.037 / 47.1%`).
+- **Key test (`E7` vs `E3`) reconstruction:** Not yet resolved at `n=232` CV
+  (`+0.070 mm`, 95% CI `[-0.018, +0.160]`). Over 5 seeds on locked val (`n=11`),
+  `E7` (`10.283 ± 0.107 mm`) was marginally below `E3` (`10.315 ± 0.114 mm`).
+- **Complete model (`E8`):** Beat `B0` on `n=232` CV by **−1.033 mm** whole-face RMSE
+  (95% CI `[-1.205, -0.867]`, 195/232 improved) and **−0.380 mm** nose RMSE (194/232
+  improved), and beat `E3` by **−0.122 mm** (`[-0.241, -0.006]`), while regressing
+  direct `refRatio` MAPE by `+0.474 pp`.
+- **Bottleneck found:** The global `topology_guard` clipped predicted displacements to
+  `6.7–11.0%` (`meanGuardScale = 0.067–0.110`), capping both in-domain gains and
+  frozen Multiface transfer (`12.516%` B0 vs `12.409%` E3 / `12.482%` E7 / `12.636%` E8,
+  0 flips).
+
+See `docs/COUNTERFACTUAL_E1_E9_EXPERIMENT_RESULTS.md`,
+`research-data/counterfactual-e1-e9-suite.json`,
+`research-data/counterfactual-e1-e9-multiface-transfer.json`, and
+`research-output/counterfactual-e1-e9-comparison.png`.
+
+### CGF-Net: Counterfactual Geometric Face Fusion (25 Dec 2026)
+
+Replacing latent-space utility pooling and the over-clipping global `topology_guard`
+with **Stage 1A (LOO Coalition Mesh Bank) + Stage 1B (Differentiable Anisotropic
+3×3 Ray-WLS)** plus **Stage 2 (fold-fitted 40-mode PCA + aperture-masked biharmonic
+residual + Jacobian log-barrier + localized 1-ring `local_jacobian_topology_guard`)**
+and a detached barycentric anthropometric readout delivered the strongest result in
+this repository with **0 topology flips everywhere**:
+
+- **RDF-232 5-fold CV:** `CGF-Full` = **`5.590 mm`** whole (`-4.956 mm` vs `B0`,
+  `232/232` improved), **`2.525 mm`** nose (`-1.888 mm`, `228/232`), **`9.029%`**
+  direct `refMAPE` (**`8.500%`** barycentric), **`4.647%`** `tgtMAPE`, **`98.1%`**
+  displacement retention (vs `21.0%` global guard, `-3.707 mm` gain from local guard alone).
+- **Decisive `E7 > E3` win:** `CGF-Full` beats `CGF-E3-Control` by **`-0.367 mm`**
+  whole-face RMSE (95% CI **`[-0.462, -0.273]`**, `168/232` improved) and
+  **`-0.349 pp`** `tgtMAPE` (CI **`[-0.588, -0.099]`**).
+- **Zero-shot Multiface (`n=8`):** **`11.610%`** legacy / **`10.442%`** barycentric
+  vs `B0` `12.516%` and `E3` `11.841%` (`100%` retention, `0` flips).
+- **Zero-shot iBUG 3dMDLab (`n=4`, 8 physical LSFM scans):** Improves **both**
+  width/IWD ratio (**`6.824% → 5.819%`**) and 3D nasal surface (**`6.906 → 6.793 %IWD`**)
+  simultaneously with `0` flips.
+- **Corrupted-view stress test (`RDF-11`):** At `k=2` corrupted views, `CGF-Full`
+  moves only **`+0.071 mm`** (`5.837 → 5.908 mm`) vs `CGF-E3-Control` **`+0.312 mm`**
+  (`4.4×` more robust).
+
+See `docs/CGF_NET_EXPERIMENTAL_RESULTS.md`,
+`research-data/cgf-phase1-stage1-results.json`,
+`research-data/cgf-phase2-full-results.json`,
+`research-data/cgf-phase3-external-transfer.json`, and
+`research-output/cgf-{ablation-and-guard,depth-and-width-slopes,corruption-stress-test}.png`.

@@ -20,6 +20,8 @@ import { THIN_PRIOR_DEPTH, thaiProfilePrior } from './populationPrior';
 import { getTexelRaster } from './raster';
 import { setAssumedVfovDeg } from '../cameraModel';
 import { estimateFov } from './focal';
+import { applyCounterfactualGraphRefinerToMesh } from '../research/counterfactualGraphRefiner';
+import { counterfactualGraphRefinerModel } from '../research/counterfactualGraphRefinerModel';
 
 export interface ReconstructOptions {
   /** Texture side in texels (default TEXTURE_SIZE). */
@@ -33,6 +35,8 @@ export interface ReconstructOptions {
   delight?: boolean;
   /** Measure the camera's field of view from the scan (default true); false keeps MediaPipe's 63 degrees (for comparisons). */
   measureFov?: boolean;
+  /** Research-only: apply the frozen RealDenseFace graph residual to the fused mesh. Default false. */
+  counterfactualGraphRefiner?: boolean;
 }
 
 const yieldToEventLoop = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
@@ -278,6 +282,12 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   const yawSpan = Math.max(...views.map((v) => v.yawDeg)) - Math.min(...views.map((v) => v.yawDeg));
   const thinProfile = scan.source === 'photo' || views.length < 3 || yawSpan < 20;
   const fused = fuseShape(observations, { perspective: scan.source !== 'photo', ...(thinProfile ? { priorShape: thaiProfilePrior(), priorDepth: THIN_PRIOR_DEPTH } : {}), ...opts.fusion });
+  // Keep this opt-in: the checkpoint is a research transfer model and has not
+  // replaced the validated default correction path. Baking uses the same
+  // positions that are returned so geometry and texture remain consistent.
+  const shapePositions = opts.counterfactualGraphRefiner
+    ? applyCounterfactualGraphRefinerToMesh(fused.positions, counterfactualGraphRefinerModel)
+    : fused.positions;
   report('Building 3D shape', 0.25);
   await yieldToEventLoop();
 
@@ -292,7 +302,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
     quality: quality[k],
   }));
   report('Painting skin texture', 0.25);
-  const baked = await bakeTexture(fused.positions, CANONICAL_UVS, CANONICAL_TRIANGLES, bakeViews, {
+  const baked = await bakeTexture(shapePositions, CANONICAL_UVS, CANONICAL_TRIANGLES, bakeViews, {
     size,
     referenceIndex: 0, // selectBakeViews puts the reference first
     onProgress: (f) => report('Painting skin texture', 0.25 + 0.7 * f),
@@ -311,7 +321,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
     yawMin = Math.min(yawMin, y); yawMax = Math.max(yawMax, y);
   }
   const model: FaceModel = {
-    positions: fused.positions,
+    positions: Float32Array.from(shapePositions),
     uvs: Float32Array.from(CANONICAL_UVS),
     triangles: Uint16Array.from(CANONICAL_TRIANGLES),
     texture,

@@ -415,7 +415,6 @@ describe.runIf(enabled)('research: exact-frame five-view mesh benchmark', () => 
         );
         const uvMultiplier = Math.exp(median(innerTrain.map(subject => Math.log(trueRatio(subject) / uvRatioMap.get(subject)!))));
         for (const subject of innerValidation) {
-          const reference = Float64Array.from(allTruth.subarray(subject * N3, (subject + 1) * N3));
           const shapeRatio = alarRatio(correctSingleImage(innerModel, inputs.get(subject)!));
           const uvRatio = uvRatioMap.get(subject)! * uvMultiplier;
           const target = trueRatio(subject);

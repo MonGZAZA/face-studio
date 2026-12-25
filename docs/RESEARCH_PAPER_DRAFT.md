@@ -682,3 +682,28 @@ We implemented a PRDL-style loss using FaRL CelebM nose masks and visible projec
 We ran the official Pixel3DMM normal checkpoint on the exact RealDenseFace crops for the 232-subject training and 11-subject development-validation cohorts. The predictor received only RGB and an all-ones mask. Under a primary four-eye-anchor scan alignment, macro validation normal angular error was 39.27° (95% subject-bootstrap CI [34.59°, 44.59°], 55 valid views); the channel map was fitted on 16 training identities. A PnP-based frame conversion produced 35.29°, but the PnP rotations differed from scan-anchor/camera rotations by 18.76° on average, so this difference exposes unresolved pose mapping rather than a verified gain. A matched-resolution local DINOv2 normal decoder trained directly on RealDenseFace training scans scored 11.75° (CI [10.28°, 13.82°]); Pixel3DMM was worse on all 11 subjects, paired difference +27.52° (CI [+22.72°, +33.04°]). This is an in-domain diagnostic rather than a fair external ranking because the local decoder has direct scan-normal supervision. These are not reconstruction scores; the Pixel3DMM channel map uses training scan labels, and the validation cohort has already been reused during development. The cache, exact command, comparison, and limitations are documented in `docs/PIXEL3DMM_NORMALS_PILOT.md`.
 
 In a separate scan-backed mesh refinement using the local generic-DINO normal predictor, final orientation projection kept all meshes valid and reduced face-region surface error by 1.966 mm (95% subject-bootstrap CI [-2.214, -1.720]) on the reused 11-subject validation cohort. Whole-scan error was unchanged (+0.010 mm, CI [-0.248, +0.263]). The mesh-derived nose-width/inner-eye ratio MAPE worsened from 15.087% for Face Studio to 22.151%, versus 7.823% for UVFaceFusion and 12.932% for VGGTFace. Alar-width, bridge-to-tip length and nasal-height MAEs also increased. Thus the lower normal-map angular error and better face-region surface score did not translate into accurate nasal measurements. This exploratory variant is rejected as a joint mesh-and-ratio improvement; results and exact configuration are in `docs/RESEARCH_COMPLETION_AUDIT.md`.
+### Counterfactual regional visibility utility and frozen ratio readout
+
+The final research candidate uses controlled five-photo replacements to learn
+which candidate is geometrically useful for each anatomical region. A detector-
+only visibility/occlusion representation ranks candidate meshes independently
+for the nose, mouth and jaw; the eye region remains the baseline because all
+locked eye-utility predictors regressed validation. The selected regional
+displacements are blended with soft anatomical masks (0.5 inner-eye-distance
+radius, strength 1.0), with all choices and mask parameters selected on grouped
+training identities only. A separate log-ratio offset is fit on the same
+training identities and reported as calibration, not as the novelty claim.
+
+On the locked RealDenseFace counterfactual validation split, the uncorrected
+counterfactual baseline scored 7.176% ratio MAPE, the regional utility blend
+6.960% (−0.216 pp), and the blend plus frozen calibration 6.735% (−0.441 pp
+versus baseline; −0.225 pp versus the blend). The first external ratio-transfer
+check contains eight Multiface identities with input-exclusive triangulated
+references, not registered dense scans: 12.516% baseline, 11.317% regional
+blend, and 10.458% calibrated blend. The fresh-v1 pair remains a failure case
+(20.396% baseline, 21.978% blend, 23.071% calibrated), so these results do not
+support a universal accuracy claim. The uncertainty penalty, OOD fallback and
+direct ratio-error selector were all executed as negative controls and are not
+retained. Machine-readable results are in
+`research-data/realdenseface-calibrated-visibility-blend.json` and the external
+comparison is kept separate in `research-data/final-comparison-table.json`.

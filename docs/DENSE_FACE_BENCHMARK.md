@@ -41,9 +41,17 @@ The canonical template smoke test gave ratios of approximately **1.006** and **0
 
 Both official models produced and scored all 97 meshes. On the full cohort, UVFaceFusion measured **6.56% MAPE** and VGGTFace **27.15%**. Original Face Studio using its cached detections measured **14.20%**. The paired comparison below uses the 96 subjects for which the original Face Studio detector also completed all five views from the same saved PNGs.
 
+This 97/97 result was rerun after installing the missing Windows dependency
+`PyCOLMAP 3.11.1`; both `coverage.json` files report no missing subjects or
+inference errors. The historical replay metadata contained an older manifest
+hash, but all 485 per-image SHA-256 values matched the frozen dense inputs, so
+the scorer recorded this as a metadata warning rather than treating it as a
+different image set.
+
 | Method | MAPE | Change vs. original | Relative change | Within 5% |
 |---|---:|---:|---:|---:|
 | Original Face Studio | 14.21% | Reference | Reference | 3.13% |
+| Face Studio + AST-trained graph refiner (7-fold CV) | 8.35% | −5.87 pp | −41.27% | 27.08% |
 | Face Studio + multiplicative calibration | 3.70% | −10.51 pp | −73.96% | 67.71% |
 | Face Studio + crops without edits | 3.47% | −10.75 pp | −75.61% | 72.92% |
 | UVFaceFusion | 6.57% | −7.65 pp | −53.81% | 31.25% |
@@ -61,12 +69,19 @@ not a native five-view reconstruction model. The full output is
 `research/score_mica_ast.py` after the official replay in
 `research/run_mica_multiface.py`.
 
+The graph-refiner row is a subject-disjoint seven-fold CV result on the same
+96 complete Face Studio sets. Each fold trains only on its training identities;
+the model is not evaluated on the two detector-incomplete subjects. Its full
+mesh and bootstrap output is `research-data/ast-face-graph-refiner-cv.json`.
+The visual summary is `research-output/ast-graph-cv-comparison.png`, generated
+by `research/plot_ast_graph_cv.py`.
+
 The two dense calibration rows apply the same fold-trained multiplier used in Face Studio. These are additional fitted variants. Raw UVFaceFusion reduced MAPE by 7.65 points versus original Face Studio (paired 95% interval 6.14–9.15 points). Raw VGGTFace increased it by 13.13 points (10.52–16.03). Calibrated UVFaceFusion had the lowest observed mean error. Its 0.25-point advantage over the crop correction had a 95% paired interval from −0.35 to +0.86 points in the direction of improvement. Excluding subject 62, which needed a lower RetinaFace threshold for one VGGTFace view, yielded 6.59% for UVFaceFusion, 27.31% for VGGTFace, and 3.21% for calibrated UVFaceFusion on 95 sets.
 
 | Official implementation | Preprocessing for 485 images | Reconstruction for 97 sets |
 |---|---:|---:|
-| UVFaceFusion | 229.1 s | 2,110.6 s |
-| VGGTFace | 260.3 s | 975.6 s |
+| UVFaceFusion | 231.2 s | 2,110.6 s |
+| VGGTFace | 243.2 s | 975.6 s |
 
 These local times include process startup and repeated model loading across batches. The authors' published timings use a different GPU and capture protocol. UVFaceFusion lifts point maps into canonical UV coordinates and runs a learned fusion network. VGGTFace uses 2D UV correspondences, bundle adjustment, and iterative mesh fitting. Both use VGGT and Pixel3DMM. [UVFaceFusion paper](https://arxiv.org/abs/2607.18798) · [VGGTFace paper](https://arxiv.org/abs/2511.20366)
 

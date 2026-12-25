@@ -125,6 +125,32 @@ def main(root=Path("research-data")):
             entry["trials"], entry["hierarchical"]["mean_mape_percent"], None, None,
             adaptation["raw_external_mape_percent"],
         ))
+    # Counterfactual regional-utility study is kept as its own protocol: its
+    # baseline is the RealDenseFace counterfactual baseline, not AST-Face.
+    visibility = json.loads((data / "realdenseface-calibrated-visibility-blend.json").read_text())
+    vis = visibility["validation"]
+    table.extend([
+        row("Regional visibility utility blend", "Target-free counterfactual regional selector",
+            "RealDenseFace counterfactual validation", vis["subjects"], vis["blendMapePercent"], None, None,
+            vis["baselineMapePercent"]),
+        row("Regional visibility blend + frozen calibration", "Regional selector + training-fold log-ratio offset",
+            "RealDenseFace counterfactual validation", vis["subjects"], vis["calibratedMapePercent"], None, None,
+            vis["baselineMapePercent"]),
+    ])
+    pooled_baseline = float(sum(v["constantOffset"]["baselineMapePercent"] * v["constantOffset"]["subjects"] for v in visibility["external"].values()) /
+                            sum(v["constantOffset"]["subjects"] for v in visibility["external"].values()))
+    pooled_blend = float(sum(v["constantOffset"]["blendMapePercent"] * v["constantOffset"]["subjects"] for v in visibility["external"].values()) /
+                         sum(v["constantOffset"]["subjects"] for v in visibility["external"].values()))
+    pooled_calibrated = float(sum(v["constantOffset"]["calibratedMapePercent"] * v["constantOffset"]["subjects"]
+                                  for v in visibility["external"].values()) /
+                              sum(v["constantOffset"]["subjects"] for v in visibility["external"].values()))
+    total_external = sum(v["constantOffset"]["subjects"] for v in visibility["external"].values())
+    table.extend([
+        row("Regional visibility utility blend", "Frozen RealDenseFace-trained transfer",
+            "Multiface ratio-transfer cohorts", total_external, pooled_blend, None, None, pooled_baseline),
+        row("Regional visibility blend + frozen calibration", "Frozen selector + RealDenseFace offset",
+            "Multiface ratio-transfer cohorts", total_external, pooled_calibrated, None, None, pooled_baseline),
+    ])
     output = data / "final-comparison-table.json"
     output.write_text(json.dumps({"rows": table}, indent=2) + "\n")
     with (data / "final-comparison-table.csv").open("w", newline="") as stream:
