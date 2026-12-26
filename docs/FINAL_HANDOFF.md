@@ -218,3 +218,25 @@ See `docs/CGF_NET_EXPERIMENTAL_RESULTS.md`,
 `research-data/cgf-phase2-full-results.json`,
 `research-data/cgf-phase3-external-transfer.json`, and
 `research-output/cgf-{ablation-and-guard,depth-and-width-slopes,corruption-stress-test}.png`.
+
+### CGF-Net v2: Joint Stage 1, 4-Cohort Zero-Shot & TypeScript Port (26 Dec 2026)
+
+- **Joint Stage 1 (`CGF-v2-Stage1`) is an unqualified win:** Unfreezing `enc` with low
+  LR (`4e-4`) + utility-retention regularizer dropped Stage-1 CV whole-face RMSE
+  **`9.829 → 9.197 mm` (−0.632 mm)** and locked val **`10.023 → 9.284 mm` (−0.739 mm,
+  beating `S1_E3_Attn` `9.454 mm`)** while keeping `r_s = 0.442` (`0.453` val) and `0` flips.
+  It is the **only model in this repo improving/holding across all cohorts zero-shot**:
+  AST-Face `n=96` (`3.326 → 3.132 mm` whole, `1.949 → 1.879 mm` nose), Pan Shot `n=15`
+  (`14.503% → 14.497%`, `0` flips), and 3dMDLab 8 scans (`6.906 → 6.907 %IWD`).
+- **Stage 2 CCC + trained OOD gate tradeoff (`CGF-v2-Full`):** Set a new best on
+  zero-shot Multiface `n=8` (**`10.505%` legacy / `9.610%` barycentric**, `0` flips),
+  but CCC amplified PCA residuals enough to hurt 3dMDLab nasal surface (`9.443 %IWD`),
+  AST-Face (`8.615 mm`), and Pan Shot (`16.754%`). Combining **`CGF-v2-Stage1`** with
+  **`CGF-v1` Stage 2** is the clear next step.
+- **Browser-safe TypeScript port:** `src/research/cgfNet.ts` + `src/research/cgfNet.test.ts`
+  (zero PyTorch/runtime dependencies; exported non-commercial weights stay in ignored
+  `research-data/cgf-v2-model-export.json`).
+
+See `docs/CGF_NET_V2_RESULTS.md`, `research-data/cgf-v2-results.json`,
+`research-data/cgf-v2-external-results.json`, and
+`research-output/cgf-v2-summary-comparison.png`.

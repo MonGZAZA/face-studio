@@ -393,3 +393,69 @@ class BarycentricAnthropometricReadout:
         obj.tri_ids = np.asarray(d["tri_ids"], dtype=np.int64)
         obj.bary = np.asarray(d["bary"], dtype=np.float64)
         return obj
+
+
+# --- CGF-Net v2 helpers: CCC anatomical slope loss & synthetic phone degradation ---
+
+def ccc_loss(pred: torch.Tensor, target: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
+    """1 - Concordance Correlation Coefficient across the batch (counters mean-face shrinkage)."""
+    pm = pred.mean()
+    tm = target.mean()
+    pv = ((pred - pm) ** 2).mean()
+    tv = ((target - tm) ** 2).mean()
+    cov = ((pred - pm) * (target - tm)).mean()
+    ccc = (2.0 * cov) / (pv + tv + (pm - tm) ** 2 + eps)
+    return 1.0 - ccc
+
+
+def _tip_projection_batch(m: torch.Tensor) -> torch.Tensor:
+    """Differentiable face-normal tip projection (cm) from 4-eye-corner plane."""
+    v1 = m[:, LM_EYE_OUT_R] - m[:, LM_EYE_OUT_L]
+    v2 = ((m[:, LM_EYE_IN_L] + m[:, LM_EYE_IN_R]) * 0.5) - ((m[:, LM_EYE_OUT_L] + m[:, LM_EYE_OUT_R]) * 0.5)
+    n = torch.cross(v1, v2, dim=-1)
+    n = n / torch.norm(n, dim=-1, keepdim=True).clamp_min(1e-6)
+    c = (m[:, LM_EYE_IN_L] + m[:, LM_EYE_IN_R]) * 0.5
+    return torch.abs(((m[:, LM_TIP] - c) * n).sum(dim=-1))
+
+
+def anatomical_ccc_and_mae_loss(pred_mesh: torch.Tensor, tgt_mesh: torch.Tensor, ccc_weight: float = 0.35) -> torch.Tensor:
+    """Smooth L1 MAE + CCC variance-preservation loss on nose width, length, height, ICD, and tip projection."""
+    dims_p = [
+        torch.norm(pred_mesh[:, LM_ALA_R] - pred_mesh[:, LM_ALA_L], dim=-1),
+        torch.norm(pred_mesh[:, LM_NASION] - pred_mesh[:, LM_TIP], dim=-1),
+        torch.norm(pred_mesh[:, LM_NASION] - pred_mesh[:, LM_SUBNASALE], dim=-1),
+        torch.norm(pred_mesh[:, LM_EYE_IN_R] - pred_mesh[:, LM_EYE_IN_L], dim=-1),
+        _tip_projection_batch(pred_mesh),
+    ]
+    dims_t = [
+        torch.norm(tgt_mesh[:, LM_ALA_R] - tgt_mesh[:, LM_ALA_L], dim=-1),
+        torch.norm(tgt_mesh[:, LM_NASION] - tgt_mesh[:, LM_TIP], dim=-1),
+        torch.norm(tgt_mesh[:, LM_NASION] - tgt_mesh[:, LM_SUBNASALE], dim=-1),
+        torch.norm(tgt_mesh[:, LM_EYE_IN_R] - tgt_mesh[:, LM_EYE_IN_L], dim=-1),
+        _tip_projection_batch(tgt_mesh),
+    ]
+    mae = sum(F.smooth_l1_loss(p, t, beta=0.05) for p, t in zip(dims_p, dims_t)) / len(dims_p)
+    if pred_mesh.shape[0] >= 4:
+        ccc = sum(ccc_loss(p, t) for p, t in zip(dims_p, dims_t)) / len(dims_p)
+        return mae + ccc_weight * ccc
+    return mae
+
+
+def synthetic_phone_degrade_batch(
+    x_aniso: torch.Tensor,
+    h_views: torch.Tensor,
+    reproj_mean: torch.Tensor,
+    degrade_frac: float = 0.30,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Perturb a fraction of a training batch to simulate noisy/OOD handheld phone captures.
+
+    Returns (x_aug, h_aug, reproj_aug, is_degraded_mask).
+    """
+    bsz = x_aniso.shape[0]
+    mask = (torch.rand(bsz, device=x_aniso.device) < degrade_frac).float()
+    sev = (0.5 + 1.5 * torch.rand(bsz, device=x_aniso.device)) * mask  # 0 on clean, 0.5-2.0 on degraded
+    x_aug = x_aniso + (0.015 + 0.04 * sev.view(bsz, 1, 1)) * torch.randn_like(x_aniso)
+    h_aug = h_views + (0.04 + 0.12 * sev.view(bsz, 1, 1, 1)) * torch.randn_like(h_views)
+    reproj_aug = reproj_mean + 0.8 * sev
+    return x_aug, h_aug, reproj_aug, mask
+
