@@ -1,0 +1,825 @@
+{
+  "dataset": "RealDenseFace-Ava256 locked validation subset with complete candidate detections",
+  "subjects": 11,
+  "subjectIds": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "methods": [
+    "active_regional_gain",
+    "active_learned_utility",
+    "random",
+    "max_yaw_spread",
+    "oracle_geometry"
+  ],
+  "protocol": "Estimate the face center as the least-squares intersection of the 24 calibrated camera optical rays. Select four detected views nearest yaw targets -18,-6,6,18 degrees using this estimate. The target-free geometry policy maximizes summed regional increase in minimum tangent-plane ray-precision eigenvalue, weighted by hand-defined regional visibility and missing-region coverage. The learned policy multiplies that same gain by softplus of candidate regional utility from the frozen RealDenseFace-train CGF-v3-Full encoder. For scoring, triangulate 468 MediaPipe normalized x/y landmarks with calibrated camera intrinsics/extrinsics using linear DLT, then align by similarity on four rigid upper-face anchors to the registered 468 target. Random, maximum-yaw-spread, and whole-face-RMSE ground-truth oracle use the same per-subject candidate pool. Policy selection is target-free; metric alignment and the oracle use validation targets.",
+  "bootstrapResamples": 10000,
+  "rows": [
+    {
+      "subject": 1,
+      "initialViews": [
+        0,
+        8,
+        16,
+        17
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 1,
+          "wholeFaceRmseMm": 12.260679911137506,
+          "noseRmseMm": 4.64088171417915,
+          "tipProjectionErrorMm": 7.042921255421632,
+          "baryRefMapePercent": 23.322586787375666
+        },
+        "active_learned_utility": {
+          "view": 1,
+          "wholeFaceRmseMm": 12.260679911137506,
+          "noseRmseMm": 4.64088171417915,
+          "tipProjectionErrorMm": 7.042921255421632,
+          "baryRefMapePercent": 23.322586787375666
+        },
+        "random": {
+          "view": 13,
+          "wholeFaceRmseMm": 11.902619371285684,
+          "noseRmseMm": 4.081380866271901,
+          "tipProjectionErrorMm": 10.376963537601071,
+          "baryRefMapePercent": 22.371133010217847
+        },
+        "max_yaw_spread": {
+          "view": 1,
+          "wholeFaceRmseMm": 12.260679911137506,
+          "noseRmseMm": 4.64088171417915,
+          "tipProjectionErrorMm": 7.042921255421632,
+          "baryRefMapePercent": 23.322586787375666
+        },
+        "oracle_geometry": {
+          "view": 13,
+          "wholeFaceRmseMm": 11.902619371285684,
+          "noseRmseMm": 4.081380866271901,
+          "tipProjectionErrorMm": 10.376963537601071,
+          "baryRefMapePercent": 22.371133010217847
+        }
+      },
+      "eligibleCandidateCount": 16
+    },
+    {
+      "subject": 2,
+      "initialViews": [
+        8,
+        9,
+        18,
+        19
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 22,
+          "wholeFaceRmseMm": 13.252294512742536,
+          "noseRmseMm": 4.952121517342771,
+          "tipProjectionErrorMm": 2.6501899455469378,
+          "baryRefMapePercent": 34.59563691541536
+        },
+        "active_learned_utility": {
+          "view": 22,
+          "wholeFaceRmseMm": 13.252294512742536,
+          "noseRmseMm": 4.952121517342771,
+          "tipProjectionErrorMm": 2.6501899455469378,
+          "baryRefMapePercent": 34.59563691541536
+        },
+        "random": {
+          "view": 15,
+          "wholeFaceRmseMm": 12.775886535364213,
+          "noseRmseMm": 4.2860715421374715,
+          "tipProjectionErrorMm": 10.782937777553645,
+          "baryRefMapePercent": 37.00342137006132
+        },
+        "max_yaw_spread": {
+          "view": 22,
+          "wholeFaceRmseMm": 13.252294512742536,
+          "noseRmseMm": 4.952121517342771,
+          "tipProjectionErrorMm": 2.6501899455469378,
+          "baryRefMapePercent": 34.59563691541536
+        },
+        "oracle_geometry": {
+          "view": 2,
+          "wholeFaceRmseMm": 12.296902457707708,
+          "noseRmseMm": 4.981563386139859,
+          "tipProjectionErrorMm": 7.451294415287489,
+          "baryRefMapePercent": 35.016668349913346
+        }
+      },
+      "eligibleCandidateCount": 14
+    },
+    {
+      "subject": 5,
+      "initialViews": [
+        8,
+        13,
+        18,
+        21
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 17,
+          "wholeFaceRmseMm": 10.774020354442209,
+          "noseRmseMm": 3.2580979197773274,
+          "tipProjectionErrorMm": 4.470749989909411,
+          "baryRefMapePercent": 0.8317067629093344
+        },
+        "active_learned_utility": {
+          "view": 17,
+          "wholeFaceRmseMm": 10.774020354442209,
+          "noseRmseMm": 3.2580979197773274,
+          "tipProjectionErrorMm": 4.470749989909411,
+          "baryRefMapePercent": 0.8317067629093344
+        },
+        "random": {
+          "view": 22,
+          "wholeFaceRmseMm": 12.165937795437598,
+          "noseRmseMm": 3.700432254471676,
+          "tipProjectionErrorMm": 6.983168557474524,
+          "baryRefMapePercent": 1.6654096948338637
+        },
+        "max_yaw_spread": {
+          "view": 17,
+          "wholeFaceRmseMm": 10.774020354442209,
+          "noseRmseMm": 3.2580979197773274,
+          "tipProjectionErrorMm": 4.470749989909411,
+          "baryRefMapePercent": 0.8317067629093344
+        },
+        "oracle_geometry": {
+          "view": 15,
+          "wholeFaceRmseMm": 9.722022601110677,
+          "noseRmseMm": 3.414161393688728,
+          "tipProjectionErrorMm": 9.687225266345175,
+          "baryRefMapePercent": 3.4534685002076015
+        }
+      },
+      "eligibleCandidateCount": 14
+    },
+    {
+      "subject": 6,
+      "initialViews": [
+        0,
+        6,
+        8,
+        17
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 12,
+          "wholeFaceRmseMm": 16.948612750965236,
+          "noseRmseMm": 5.563219876805743,
+          "tipProjectionErrorMm": 9.91024572040535,
+          "baryRefMapePercent": 2.420763545692717
+        },
+        "active_learned_utility": {
+          "view": 12,
+          "wholeFaceRmseMm": 16.948612750965236,
+          "noseRmseMm": 5.563219876805743,
+          "tipProjectionErrorMm": 9.91024572040535,
+          "baryRefMapePercent": 2.420763545692717
+        },
+        "random": {
+          "view": 7,
+          "wholeFaceRmseMm": 15.219498179663107,
+          "noseRmseMm": 5.660765018468976,
+          "tipProjectionErrorMm": 14.670529728381467,
+          "baryRefMapePercent": 4.079728029348906
+        },
+        "max_yaw_spread": {
+          "view": 1,
+          "wholeFaceRmseMm": 15.364564446852228,
+          "noseRmseMm": 5.748240223979115,
+          "tipProjectionErrorMm": 8.949063695854118,
+          "baryRefMapePercent": 5.548371492160098
+        },
+        "oracle_geometry": {
+          "view": 5,
+          "wholeFaceRmseMm": 14.25941360381983,
+          "noseRmseMm": 5.556270995695406,
+          "tipProjectionErrorMm": 12.606331112579767,
+          "baryRefMapePercent": 3.0870700840879284
+        }
+      },
+      "eligibleCandidateCount": 17
+    },
+    {
+      "subject": 7,
+      "initialViews": [
+        1,
+        2,
+        7,
+        14
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 16,
+          "wholeFaceRmseMm": 15.65006872055285,
+          "noseRmseMm": 4.336017690683263,
+          "tipProjectionErrorMm": 1.3772598891466288,
+          "baryRefMapePercent": 0.00041590245846157003
+        },
+        "active_learned_utility": {
+          "view": 16,
+          "wholeFaceRmseMm": 15.65006872055285,
+          "noseRmseMm": 4.336017690683263,
+          "tipProjectionErrorMm": 1.3772598891466288,
+          "baryRefMapePercent": 0.00041590245846157003
+        },
+        "random": {
+          "view": 0,
+          "wholeFaceRmseMm": 14.195594752745492,
+          "noseRmseMm": 3.3966039939321746,
+          "tipProjectionErrorMm": 8.33175080740062,
+          "baryRefMapePercent": 6.563536250655044
+        },
+        "max_yaw_spread": {
+          "view": 5,
+          "wholeFaceRmseMm": 12.70496689478794,
+          "noseRmseMm": 4.198199170151037,
+          "tipProjectionErrorMm": 0.4271218161660819,
+          "baryRefMapePercent": 2.0393935468910662
+        },
+        "oracle_geometry": {
+          "view": 5,
+          "wholeFaceRmseMm": 12.70496689478794,
+          "noseRmseMm": 4.198199170151037,
+          "tipProjectionErrorMm": 0.4271218161660819,
+          "baryRefMapePercent": 2.0393935468910662
+        }
+      },
+      "eligibleCandidateCount": 13
+    },
+    {
+      "subject": 8,
+      "initialViews": [
+        5,
+        8,
+        16,
+        17
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 0,
+          "wholeFaceRmseMm": 11.697702620969501,
+          "noseRmseMm": 4.656207120400032,
+          "tipProjectionErrorMm": 5.636971608147348,
+          "baryRefMapePercent": 24.567991425099358
+        },
+        "active_learned_utility": {
+          "view": 0,
+          "wholeFaceRmseMm": 11.697702620969501,
+          "noseRmseMm": 4.656207120400032,
+          "tipProjectionErrorMm": 5.636971608147348,
+          "baryRefMapePercent": 24.567991425099358
+        },
+        "random": {
+          "view": 23,
+          "wholeFaceRmseMm": 11.007888215008512,
+          "noseRmseMm": 4.12625829010196,
+          "tipProjectionErrorMm": 10.427417169688063,
+          "baryRefMapePercent": 29.970531921114805
+        },
+        "max_yaw_spread": {
+          "view": 18,
+          "wholeFaceRmseMm": 10.188923161371386,
+          "noseRmseMm": 4.15234802442459,
+          "tipProjectionErrorMm": 7.464291377341723,
+          "baryRefMapePercent": 29.231622312825657
+        },
+        "oracle_geometry": {
+          "view": 7,
+          "wholeFaceRmseMm": 9.954331367156826,
+          "noseRmseMm": 3.8582514222272373,
+          "tipProjectionErrorMm": 7.977599854524318,
+          "baryRefMapePercent": 29.769914374954574
+        }
+      },
+      "eligibleCandidateCount": 20
+    },
+    {
+      "subject": 9,
+      "initialViews": [
+        8,
+        20,
+        21,
+        23
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 16,
+          "wholeFaceRmseMm": 9.078511121390044,
+          "noseRmseMm": 4.240708086151097,
+          "tipProjectionErrorMm": 12.454592636753809,
+          "baryRefMapePercent": 4.524190001826933
+        },
+        "active_learned_utility": {
+          "view": 2,
+          "wholeFaceRmseMm": 8.071588158651885,
+          "noseRmseMm": 3.6662903247507046,
+          "tipProjectionErrorMm": 5.32879873206025,
+          "baryRefMapePercent": 4.818004127763564
+        },
+        "random": {
+          "view": 4,
+          "wholeFaceRmseMm": 8.642518636784441,
+          "noseRmseMm": 3.923820115240939,
+          "tipProjectionErrorMm": 10.87206752479515,
+          "baryRefMapePercent": 5.284835505064667
+        },
+        "max_yaw_spread": {
+          "view": 3,
+          "wholeFaceRmseMm": 9.627538677425958,
+          "noseRmseMm": 3.632707168966954,
+          "tipProjectionErrorMm": 8.988177891166359,
+          "baryRefMapePercent": 4.9688983661464015
+        },
+        "oracle_geometry": {
+          "view": 2,
+          "wholeFaceRmseMm": 8.071588158651885,
+          "noseRmseMm": 3.6662903247507046,
+          "tipProjectionErrorMm": 5.32879873206025,
+          "baryRefMapePercent": 4.818004127763564
+        }
+      },
+      "eligibleCandidateCount": 13
+    },
+    {
+      "subject": 10,
+      "initialViews": [
+        13,
+        17,
+        21,
+        22
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 0,
+          "wholeFaceRmseMm": 14.096163340553494,
+          "noseRmseMm": 7.096989789636999,
+          "tipProjectionErrorMm": 2.8092757267848967,
+          "baryRefMapePercent": 10.179413967803441
+        },
+        "active_learned_utility": {
+          "view": 0,
+          "wholeFaceRmseMm": 14.096163340553494,
+          "noseRmseMm": 7.096989789636999,
+          "tipProjectionErrorMm": 2.8092757267848967,
+          "baryRefMapePercent": 10.179413967803441
+        },
+        "random": {
+          "view": 1,
+          "wholeFaceRmseMm": 12.227617962509834,
+          "noseRmseMm": 4.799035848466123,
+          "tipProjectionErrorMm": 5.465075617499359,
+          "baryRefMapePercent": 8.828035915061205
+        },
+        "max_yaw_spread": {
+          "view": 0,
+          "wholeFaceRmseMm": 14.096163340553494,
+          "noseRmseMm": 7.096989789636999,
+          "tipProjectionErrorMm": 2.8092757267848967,
+          "baryRefMapePercent": 10.179413967803441
+        },
+        "oracle_geometry": {
+          "view": 7,
+          "wholeFaceRmseMm": 12.14948545030385,
+          "noseRmseMm": 5.089190382991605,
+          "tipProjectionErrorMm": 5.1007854416921745,
+          "baryRefMapePercent": 9.486831234219405
+        }
+      },
+      "eligibleCandidateCount": 17
+    },
+    {
+      "subject": 11,
+      "initialViews": [
+        4,
+        5,
+        16,
+        17
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 21,
+          "wholeFaceRmseMm": 9.863712271594865,
+          "noseRmseMm": 3.482972043393726,
+          "tipProjectionErrorMm": 6.519623215447702,
+          "baryRefMapePercent": 14.125806585906986
+        },
+        "active_learned_utility": {
+          "view": 0,
+          "wholeFaceRmseMm": 11.125119378642747,
+          "noseRmseMm": 3.1075923723506786,
+          "tipProjectionErrorMm": 7.228678195221086,
+          "baryRefMapePercent": 11.944026639900684
+        },
+        "random": {
+          "view": 21,
+          "wholeFaceRmseMm": 9.863712271594865,
+          "noseRmseMm": 3.482972043393726,
+          "tipProjectionErrorMm": 6.519623215447702,
+          "baryRefMapePercent": 14.125806585906986
+        },
+        "max_yaw_spread": {
+          "view": 7,
+          "wholeFaceRmseMm": 9.357226823032127,
+          "noseRmseMm": 3.427940190411615,
+          "tipProjectionErrorMm": 5.088581740095794,
+          "baryRefMapePercent": 12.59915960187703
+        },
+        "oracle_geometry": {
+          "view": 6,
+          "wholeFaceRmseMm": 8.849923370735974,
+          "noseRmseMm": 2.9334995162761865,
+          "tipProjectionErrorMm": 8.319987522478982,
+          "baryRefMapePercent": 15.145340219427572
+        }
+      },
+      "eligibleCandidateCount": 15
+    },
+    {
+      "subject": 12,
+      "initialViews": [
+        5,
+        7,
+        16,
+        23
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 15,
+          "wholeFaceRmseMm": 9.866246402952285,
+          "noseRmseMm": 3.4258127098666042,
+          "tipProjectionErrorMm": 5.667612422819282,
+          "baryRefMapePercent": 8.638468147237077
+        },
+        "active_learned_utility": {
+          "view": 20,
+          "wholeFaceRmseMm": 9.51151474818154,
+          "noseRmseMm": 3.529708345194092,
+          "tipProjectionErrorMm": 3.8240789759869642,
+          "baryRefMapePercent": 7.747457768358967
+        },
+        "random": {
+          "view": 13,
+          "wholeFaceRmseMm": 9.495279279785596,
+          "noseRmseMm": 3.287972183668248,
+          "tipProjectionErrorMm": 4.949951907014373,
+          "baryRefMapePercent": 7.727362003938887
+        },
+        "max_yaw_spread": {
+          "view": 20,
+          "wholeFaceRmseMm": 9.51151474818154,
+          "noseRmseMm": 3.529708345194092,
+          "tipProjectionErrorMm": 3.8240789759869642,
+          "baryRefMapePercent": 7.747457768358967
+        },
+        "oracle_geometry": {
+          "view": 1,
+          "wholeFaceRmseMm": 7.901669706952554,
+          "noseRmseMm": 3.3584394755777804,
+          "tipProjectionErrorMm": 4.833270126460452,
+          "baryRefMapePercent": 9.188538339991869
+        }
+      },
+      "eligibleCandidateCount": 17
+    },
+    {
+      "subject": 13,
+      "initialViews": [
+        2,
+        8,
+        11,
+        23
+      ],
+      "selected": {
+        "active_regional_gain": {
+          "view": 18,
+          "wholeFaceRmseMm": 16.37511219545774,
+          "noseRmseMm": 6.410655055621386,
+          "tipProjectionErrorMm": 4.859322228048043,
+          "baryRefMapePercent": 20.643192221931848
+        },
+        "active_learned_utility": {
+          "view": 1,
+          "wholeFaceRmseMm": 15.72818496755261,
+          "noseRmseMm": 5.504974599654582,
+          "tipProjectionErrorMm": 9.41358324398854,
+          "baryRefMapePercent": 18.234502549331587
+        },
+        "random": {
+          "view": 3,
+          "wholeFaceRmseMm": 14.822166624709665,
+          "noseRmseMm": 4.602873560808304,
+          "tipProjectionErrorMm": 10.042700082432681,
+          "baryRefMapePercent": 22.390920963476056
+        },
+        "max_yaw_spread": {
+          "view": 22,
+          "wholeFaceRmseMm": 13.482038244865794,
+          "noseRmseMm": 5.744333815736101,
+          "tipProjectionErrorMm": 3.149089306180688,
+          "baryRefMapePercent": 22.615009461969304
+        },
+        "oracle_geometry": {
+          "view": 10,
+          "wholeFaceRmseMm": 12.264874328029425,
+          "noseRmseMm": 4.09742932430126,
+          "tipProjectionErrorMm": 8.245556779513421,
+          "baryRefMapePercent": 23.638472595887873
+        }
+      },
+      "eligibleCandidateCount": 18
+    }
+  ],
+  "summary": {
+    "active_regional_gain": {
+      "wholeFaceRmseMm": {
+        "mean": 12.714829472978023,
+        "bootstrap95Ci": [
+          11.184512715137505,
+          14.296043928507935
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 4.733062138532554,
+        "bootstrap95Ci": [
+          4.073967979339055,
+          5.438384584331462
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 5.763524058039185,
+        "bootstrap95Ci": [
+          4.0608674267945055,
+          7.665259411045566
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 13.077288387605199,
+        "bootstrap95Ci": [
+          7.025728069444401,
+          19.625033132436588
+        ]
+      }
+    },
+    "active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "mean": 12.646904496762922,
+        "bootstrap95Ci": [
+          11.05486237633431,
+          14.209136912307208
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 4.573827388252305,
+        "bootstrap95Ci": [
+          3.9388959174970184,
+          5.264220755632284
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 5.42661393478355,
+        "bootstrap95Ci": [
+          3.908130799986283,
+          7.025709828575083
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 12.60568239928265,
+        "bootstrap95Ci": [
+          6.54837368618195,
+          19.235896524001905
+        ]
+      }
+    },
+    "random": {
+      "wholeFaceRmseMm": {
+        "mean": 12.028974511353546,
+        "bootstrap95Ci": [
+          10.80858184558778,
+          13.24289211779623
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 4.122562337905591,
+        "bootstrap95Ci": [
+          3.7419784515449677,
+          4.534505439100063
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 9.038380538662603,
+        "bootstrap95Ci": [
+          7.435802511248754,
+          10.653075045585368
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 14.546429204516324,
+        "bootstrap95Ci": [
+          8.348223086877624,
+          21.39209031487702
+        ]
+      }
+    },
+    "max_yaw_spread": {
+      "wholeFaceRmseMm": {
+        "mean": 11.87453919230843,
+        "bootstrap95Ci": [
+          10.716876620266294,
+          13.05205643651891
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 4.5801425345272495,
+        "bootstrap95Ci": [
+          3.946369637907418,
+          5.300000870477407
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 4.98759470185951,
+        "bootstrap95Ci": [
+          3.4202901935947363,
+          6.528208486758587
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 13.970841543975666,
+        "bootstrap95Ci": [
+          7.738465604951887,
+          20.86182967073938
+        ]
+      }
+    },
+    "oracle_geometry": {
+      "wholeFaceRmseMm": {
+        "mean": 10.916163391867487,
+        "bootstrap95Ci": [
+          9.731068160525822,
+          12.043351543334925
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 4.112243296188336,
+        "bootstrap95Ci": [
+          3.677978879859606,
+          4.583952474622242
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 7.3049940549735615,
+        "bootstrap95Ci": [
+          5.395490378658045,
+          9.098123706581806
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 14.36498494396024,
+        "bootstrap95Ci": [
+          8.02437254935582,
+          21.200195594915893
+        ]
+      }
+    }
+  },
+  "pairedComparisonsSecondMinusFirst": {
+    "active_regional_gain_to_active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "meanDelta": -0.06792497621510468,
+        "bootstrap95Ci": [
+          -0.3651966991661879,
+          0.25296022167888826
+        ]
+      },
+      "noseRmseMm": {
+        "meanDelta": -0.15923475028025055,
+        "bootstrap95Ci": [
+          -0.36747440648971813,
+          0.0
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "meanDelta": -0.3369101232556359,
+        "bootstrap95Ci": [
+          -2.0465327437399647,
+          1.0744772364535613
+        ]
+      },
+      "baryRefMapePercent": {
+        "meanDelta": -0.4716059883225492,
+        "bootstrap95Ci": [
+          -1.060554664565843,
+          0.0
+        ]
+      }
+    },
+    "random_to_active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "meanDelta": 0.6179299854093732,
+        "bootstrap95Ci": [
+          0.02165195046738083,
+          1.152462263949781
+        ]
+      },
+      "noseRmseMm": {
+        "meanDelta": 0.451265050346713,
+        "bootstrap95Ci": [
+          0.04136792480054449,
+          0.9224024582129661
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "meanDelta": -3.611766603879056,
+        "bootstrap95Ci": [
+          -5.099472826343636,
+          -2.103209973561608
+        ]
+      },
+      "baryRefMapePercent": {
+        "meanDelta": -1.9407468052336763,
+        "bootstrap95Ci": [
+          -3.4315718097770342,
+          -0.5344946270220376
+        ]
+      }
+    },
+    "max_yaw_spread_to_active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "meanDelta": 0.7723653044544904,
+        "bootstrap95Ci": [
+          0.017533523909047458,
+          1.4953672221658618
+        ]
+      },
+      "noseRmseMm": {
+        "meanDelta": -0.006315146274946348,
+        "bootstrap95Ci": [
+          -0.11809359282049561,
+          0.12468370419802795
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "meanDelta": 0.4390192329240399,
+        "bootstrap95Ci": [
+          -0.8832020653097149,
+          1.9106889633532957
+        ]
+      },
+      "baryRefMapePercent": {
+        "meanDelta": -1.3651591446930167,
+        "bootstrap95Ci": [
+          -2.4718256926370663,
+          -0.39822616672386785
+        ]
+      }
+    },
+    "oracle_geometry_to_active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "meanDelta": 1.7307411048954326,
+        "bootstrap95Ci": [
+          1.124962820204395,
+          2.327969914618407
+        ]
+      },
+      "noseRmseMm": {
+        "meanDelta": 0.46158409206396717,
+        "bootstrap95Ci": [
+          0.11706546809889216,
+          0.8720783955565047
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "meanDelta": -1.8783801201900125,
+        "bootstrap95Ci": [
+          -3.0753883162365945,
+          -0.6942572000192073
+        ]
+      },
+      "baryRefMapePercent": {
+        "meanDelta": -1.759302544677591,
+        "bootstrap95Ci": [
+          -3.010310231197147,
+          -0.5882581002469682
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Triangulation uses detector 2D landmarks and calibrated cameras; it does not run the FaceStudio neural fusion model.",
+    "The learned utility score uses a frozen train-only CGF-v3-Full encoder; the DLT reconstruction remains a geometry proxy.",
+    "The ground-truth oracle is an upper bound selected by scan-aligned whole-face RMSE.",
+    "The 24-camera validation manifest has 13 source identities; subjects 3 and 4 lack cached five-view replay targets/predictions. The source-identity audit confirms no train/validation identity overlap, and the 11 available locked-validation targets are scored."
+  ]
+}

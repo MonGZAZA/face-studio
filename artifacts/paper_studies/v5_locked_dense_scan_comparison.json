@@ -1,0 +1,87 @@
+{
+  "cohort": "11 locked validation subjects",
+  "subjectIds": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "2",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "surfaceMetric": "mean exact closest-point-to-registered-triangle distance, pre-ICP",
+  "bootstrapResamples": 10000,
+  "contrasts": {
+    "CGF-v5-Full_minus_B0": {
+      "pointToSurfaceMeanMm": {
+        "meanDeltaMm": -3.0899866711009634,
+        "subjectBootstrap95CiMm": [
+          -3.5519000123847615,
+          -2.6652839186516677
+        ],
+        "subjects": 11
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": {
+        "meanDeltaMm": -2.3839406208558516,
+        "subjectBootstrap95CiMm": [
+          -3.572820214791731,
+          -1.075385664538904
+        ],
+        "subjects": 11
+      },
+      "meanDeltaMm": -3.0899866711009634,
+      "subjectBootstrap95CiMm": [
+        -3.5519000123847615,
+        -2.6652839186516677
+      ],
+      "subjects": 11
+    },
+    "CGF-v5-Full_minus_CGF-v5-E3-Control": {
+      "pointToSurfaceMeanMm": {
+        "meanDeltaMm": 0.04286197098818692,
+        "subjectBootstrap95CiMm": [
+          -0.11670750000260093,
+          0.1600529288703745
+        ],
+        "subjects": 11
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": {
+        "meanDeltaMm": 0.10014230554754083,
+        "subjectBootstrap95CiMm": [
+          -0.20257864648645574,
+          0.4850480513139205
+        ],
+        "subjects": 11
+      },
+      "meanDeltaMm": 0.04286197098818692,
+      "subjectBootstrap95CiMm": [
+        -0.11670750000260093,
+        0.1600529288703745
+      ],
+      "subjects": 11
+    }
+  },
+  "methods": {
+    "B0": {
+      "meanMm": 5.718128854578191,
+      "icpMeanMm": 5.414114280180498
+    },
+    "CGF-v5-Stage1": {
+      "meanMm": 5.205087640068748,
+      "icpMeanMm": 5.576044256036932
+    },
+    "CGF-v5-E3-Control": {
+      "meanMm": 2.5852802124890415,
+      "icpMeanMm": 2.930031353777105
+    },
+    "CGF-v5-Full": {
+      "meanMm": 2.6281421834772285,
+      "icpMeanMm": 3.030173659324646
+    }
+  },
+  "protocol": "Frozen v5 checkpoints. Same four-anchor alignment and registered scans. No validation fitting/calibration. B0 uses cached m_full baseline mesh."
+}

@@ -1,0 +1,97 @@
+{
+  "study": "Exact five-photo RealDenseFace MICA transfer with frozen CGF-v5 regional utilities",
+  "protocol": "All five per-photo MICA metric anchor sets are fused directly in their released millimeter coordinate frame. Uniform fusion is the arithmetic mean, matching the existing five-mesh MICA benchmark protocol. Frozen Stage1 and Full utility encoders receive exact production fuseShape five-view and five exact four-view LOO meshes built from hash-matched Face Studio detections and calibrated camera manifest identities. Per-anchor weights are normalized softplus frozen utility: both alare use nose utility, right inner eye uses right_eye, and left inner eye uses left_eye. Four fused anchors are similarity-aligned to the direct registered scan anchors for landmark RMSE; ratios are computed before alignment. No weights or thresholds are fit on these 13 evaluation subjects.",
+  "subjects": 13,
+  "photos": 5,
+  "anchorsInOrder": [
+    "alar right",
+    "alar left",
+    "inner eye right",
+    "inner eye left"
+  ],
+  "bootstrapResamples": 10000,
+  "excludedSubjects": [],
+  "summary": {
+    "uniformRatioApePercent": {
+      "mean": 12.047806197257188,
+      "ci95": [
+        8.444047586014689,
+        15.522210778830816
+      ]
+    },
+    "uniformAlignedAnchorRmseMm": {
+      "mean": 1.8299556171374962,
+      "ci95": [
+        1.5827456248260912,
+        2.0851597839880025
+      ]
+    },
+    "CGF-v5-Stage1.ratioApePercent": {
+      "mean": 12.00973955314231,
+      "ci95": [
+        8.474475118692174,
+        15.488544352026004
+      ]
+    },
+    "CGF-v5-Stage1.alignedAnchorRmseMm": {
+      "mean": 1.7995171616007382,
+      "ci95": [
+        1.5594372753095282,
+        2.0414256073981054
+      ]
+    },
+    "CGF-v5-Full.ratioApePercent": {
+      "mean": 12.00973955314231,
+      "ci95": [
+        8.542120324579027,
+        15.36172690322573
+      ]
+    },
+    "CGF-v5-Full.alignedAnchorRmseMm": {
+      "mean": 1.7995171616007382,
+      "ci95": [
+        1.5580766515120519,
+        2.040420820899115
+      ]
+    }
+  },
+  "pairedCandidateMinusUniform": {
+    "CGF-v5-Stage1.ratioApePercent.candidateMinusUniform": {
+      "meanDelta": -0.038066644114880734,
+      "ci95": [
+        -0.34144040356506894,
+        0.24942062289598968
+      ],
+      "improvementIfNegative": true
+    },
+    "CGF-v5-Stage1.alignedAnchorRmseMm.candidateMinusUniform": {
+      "meanDelta": -0.030438455536757614,
+      "ci95": [
+        -0.06596619271453269,
+        0.0011236332179378468
+      ],
+      "improvementIfNegative": true
+    },
+    "CGF-v5-Full.ratioApePercent.candidateMinusUniform": {
+      "meanDelta": -0.038066644114880734,
+      "ci95": [
+        -0.34144040356506894,
+        0.24942062289598968
+      ],
+      "improvementIfNegative": true
+    },
+    "CGF-v5-Full.alignedAnchorRmseMm.candidateMinusUniform": {
+      "meanDelta": -0.030438455536757614,
+      "ci95": [
+        -0.06596619271453269,
+        0.0011236332179378468
+      ],
+      "improvementIfNegative": true
+    }
+  },
+  "peakCudaAllocatedMiB": 20.09521484375,
+  "limitations": [
+    "For subjects 3 and 4, each one missing extreme-view detection was recovered with the same frozen MediaPipe task on the manifest bbox expanded by 15%; the other four views use matching cached detections. This is a documented detector preprocessing fallback, not a missing-data imputation.",
+    "Similarity-aligned four-anchor RMSE is not a dense surface metric."
+  ]
+}

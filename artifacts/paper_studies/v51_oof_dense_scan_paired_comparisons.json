@@ -1,0 +1,221 @@
+{
+  "cohort": "strict subject-held-out RealDenseFace OOF",
+  "bootstrapResamples": 10000,
+  "differenceConvention": "candidate model minus B0; negative is lower distance",
+  "contrasts": {
+    "CGF-v5.1 E3-Control": {
+      "minusB0": {
+        "preIcp": {
+          "meanDeltaMm": -3.3015510886907578,
+          "ci95Mm": [
+            -3.399224434626,
+            -3.2015806598396135
+          ],
+          "firstLowerErrorSubjects": 232,
+          "n": 232
+        },
+        "postIcp": {
+          "meanDeltaMm": -2.643378145735839,
+          "ci95Mm": [
+            -2.914012962579727,
+            -2.3725971940904858
+          ],
+          "firstLowerErrorSubjects": 212,
+          "n": 232
+        }
+      }
+    },
+    "CGF-v5.1 Stage1": {
+      "minusB0": {
+        "preIcp": {
+          "meanDeltaMm": -0.6015389027266667,
+          "ci95Mm": [
+            -0.6603040522542493,
+            -0.5423429574945877
+          ],
+          "firstLowerErrorSubjects": 208,
+          "n": 232
+        },
+        "postIcp": {
+          "meanDeltaMm": 0.41978039515429527,
+          "ci95Mm": [
+            0.28472723883801493,
+            0.5512617835967705
+          ],
+          "firstLowerErrorSubjects": 73,
+          "n": 232
+        }
+      }
+    },
+    "CGF-v5.1 Full": {
+      "minusB0": {
+        "preIcp": {
+          "meanDeltaMm": -3.3631304471657195,
+          "ci95Mm": [
+            -3.4633665487555594,
+            -3.2668097182209124
+          ],
+          "subjectsImproved": 232,
+          "n": 232,
+          "regions": {
+            "forehead": {
+              "meanDeltaMm": -3.0308457052913207,
+              "ci95Mm": [
+                -3.0983978095881897,
+                -2.96161468777934
+              ],
+              "subjectsImproved": 232,
+              "n": 232
+            },
+            "left_eye": {
+              "meanDeltaMm": -0.9855113008926655,
+              "ci95Mm": [
+                -1.0636332665313162,
+                -0.9061481815152641
+              ],
+              "subjectsImproved": 214,
+              "n": 232
+            },
+            "right_eye": {
+              "meanDeltaMm": -0.2822884066865362,
+              "ci95Mm": [
+                -0.30874258796202725,
+                -0.25655029598495055
+              ],
+              "subjectsImproved": 214,
+              "n": 232
+            },
+            "nose": {
+              "meanDeltaMm": -1.4948762740040649,
+              "ci95Mm": [
+                -1.5563928946435195,
+                -1.4317131058184493
+              ],
+              "subjectsImproved": 231,
+              "n": 232
+            },
+            "left_cheek": {
+              "meanDeltaMm": -2.377663182030464,
+              "ci95Mm": [
+                -2.484209299858274,
+                -2.266930413978367
+              ],
+              "subjectsImproved": 230,
+              "n": 232
+            },
+            "right_cheek": {
+              "meanDeltaMm": -2.9037185046693375,
+              "ci95Mm": [
+                -3.0089177133772393,
+                -2.7965569003774173
+              ],
+              "subjectsImproved": 231,
+              "n": 232
+            },
+            "mouth": {
+              "meanDeltaMm": -5.424000711276613,
+              "ci95Mm": [
+                -5.682173771758018,
+                -5.155318578936416
+              ],
+              "subjectsImproved": 232,
+              "n": 232
+            },
+            "jaw_chin": {
+              "meanDeltaMm": -9.649985165431582,
+              "ci95Mm": [
+                -10.02082456869298,
+                -9.29281080250853
+              ],
+              "subjectsImproved": 232,
+              "n": 232
+            }
+          }
+        },
+        "postIcp": {
+          "meanDeltaMm": -2.6601112135525407,
+          "ci95Mm": [
+            -2.9348779452900433,
+            -2.386538508958344
+          ],
+          "subjectsImproved": 208,
+          "n": 232,
+          "regions": {
+            "forehead": {
+              "meanDeltaMm": -1.1495419067555461,
+              "ci95Mm": [
+                -1.2828584650852557,
+                -1.0193368805893537
+              ],
+              "subjectsImproved": 206,
+              "n": 232
+            },
+            "left_eye": {
+              "meanDeltaMm": -0.6278894085051685,
+              "ci95Mm": [
+                -0.6816314987260206,
+                -0.5731620035359057
+              ],
+              "subjectsImproved": 215,
+              "n": 232
+            },
+            "right_eye": {
+              "meanDeltaMm": -0.4015652169955188,
+              "ci95Mm": [
+                -0.4529865860104047,
+                -0.3498930249941246
+              ],
+              "subjectsImproved": 194,
+              "n": 232
+            },
+            "nose": {
+              "meanDeltaMm": -1.0001436267690411,
+              "ci95Mm": [
+                -1.2265797765347466,
+                -0.7648175498823926
+              ],
+              "subjectsImproved": 184,
+              "n": 232
+            },
+            "left_cheek": {
+              "meanDeltaMm": -4.455473990789775,
+              "ci95Mm": [
+                -4.714777148784748,
+                -4.197131523053194
+              ],
+              "subjectsImproved": 230,
+              "n": 232
+            },
+            "right_cheek": {
+              "meanDeltaMm": -4.070096664901437,
+              "ci95Mm": [
+                -4.3303567531936125,
+                -3.805153833303986
+              ],
+              "subjectsImproved": 227,
+              "n": 232
+            },
+            "mouth": {
+              "meanDeltaMm": -2.6425251940201067,
+              "ci95Mm": [
+                -3.312400288366038,
+                -1.9721298176281412
+              ],
+              "subjectsImproved": 157,
+              "n": 232
+            },
+            "jaw_chin": {
+              "meanDeltaMm": -8.455821623062265,
+              "ci95Mm": [
+                -9.25513610737077,
+                -7.661359560374042
+              ],
+              "subjectsImproved": 215,
+              "n": 232
+            }
+          }
+        }
+      }
+    }
+  }
+}

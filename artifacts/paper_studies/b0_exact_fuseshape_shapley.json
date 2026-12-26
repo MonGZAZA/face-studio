@@ -1,0 +1,580 @@
+{
+  "study": "Exact production fuseShape B0 31-coalition Shapley and OOF-trained utility transfer",
+  "protocol": "Every nonempty coalition is fused by src/reconstruct/fusion.ts::fuseShape with the production photo-mode prior and view weights. Exact full-context leave-one-out utilities drop each view and rerun fuseShape. The empty coalition is the canonical template. OOF Uhat uses fixed Ridge(alpha=1) trained on exact B0 LOO targets in four subject-disjoint folds; locked Uhat is fit on all 232 training subjects and evaluated on the 11 locked subjects only.",
+  "bootstrapResamples": 10000,
+  "splitIdentityAudit": [],
+  "train_oof": {
+    "subjects": 232,
+    "coalitionsPerSubject": 31,
+    "emptyCoalitionBaseline": "registered canonical template; nonempty coalitions are exact production fuseShape",
+    "exactB0LooVsShapley": {
+      "spearman": 0.7553470919324579,
+      "pearson": 0.8829788484816348,
+      "signAccuracy": 0.925,
+      "pairwiseAccuracy": 0.78125
+    },
+    "exactB0LooVsShapleyPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.7120075046904316,
+        0.801125703564728
+      ],
+      "pearson": [
+        0.8554617845305021,
+        0.9021281078159017
+      ],
+      "signAccuracy": [
+        0.875,
+        0.975
+      ],
+      "pairwiseAccuracy": [
+        0.75875,
+        0.80125
+      ]
+    },
+    "foldTrainedRidgeUhatVsExactShapley": {
+      "spearman": 0.7208255159474674,
+      "pearson": 0.8862002402365674,
+      "signAccuracy": 0.9,
+      "pairwiseAccuracy": 0.7675
+    },
+    "foldTrainedRidgeUhatVsExactShapleyPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.6855534709193247,
+        0.7694183864915572
+      ],
+      "pearson": [
+        0.8647138972410527,
+        0.8968162148915814
+      ],
+      "signAccuracy": [
+        0.85,
+        0.95
+      ],
+      "pairwiseAccuracy": [
+        0.74875,
+        0.7875
+      ]
+    },
+    "stereoValidTruncatedAddedCoalitionSizes": [
+      3,
+      4,
+      5
+    ],
+    "stereoValidTruncatedVsFull": {
+      "spearman": 0.9129455909943717,
+      "pearson": 0.9582057247597797,
+      "signAccuracy": 0.925,
+      "pairwiseAccuracy": 0.86625
+    },
+    "stereoValidTruncatedVsFullPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.8968058161350844,
+        0.9384615384615386
+      ],
+      "pearson": [
+        0.9459251093657527,
+        0.9661870710919778
+      ],
+      "signAccuracy": [
+        0.875,
+        0.975
+      ],
+      "pairwiseAccuracy": [
+        0.85125,
+        0.88375
+      ]
+    },
+    "exactB0LooVsStereoValidTruncated": {
+      "spearman": 0.9033771106941839,
+      "pearson": 0.9675882346670435,
+      "signAccuracy": 1.0,
+      "pairwiseAccuracy": 0.8625
+    },
+    "exactB0LooVsStereoValidTruncatedPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.85234521575985,
+        0.9249577861163227
+      ],
+      "pearson": [
+        0.9618976775431283,
+        0.9710691327111273
+      ],
+      "signAccuracy": [
+        0.925,
+        1.0
+      ],
+      "pairwiseAccuracy": [
+        0.8325,
+        0.8775
+      ]
+    },
+    "foldTrainedRidgeUhatVsStereoValidTruncated": {
+      "spearman": 0.8677298311444656,
+      "pearson": 0.9649757869180404,
+      "signAccuracy": 0.975,
+      "pairwiseAccuracy": 0.84125
+    },
+    "foldTrainedRidgeUhatVsStereoValidTruncatedPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.8262664165103191,
+        0.8932457786116323
+      ],
+      "pearson": [
+        0.9535610862121029,
+        0.9681994965571461
+      ],
+      "signAccuracy": [
+        0.95,
+        0.975
+      ],
+      "pairwiseAccuracy": [
+        0.8175,
+        0.855
+      ]
+    },
+    "cardinalityMarginals": {
+      "1": {
+        "addedCoalitionSize": 1,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.8634146341463416,
+          "pearson": 0.8989068435050682,
+          "signAccuracy": 0.65,
+          "pairwiseAccuracy": 0.8375
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.8262664165103191,
+            0.8928705440900564
+          ],
+          "pearson": [
+            0.8681184829348373,
+            0.919092446461185
+          ],
+          "signAccuracy": [
+            0.6,
+            0.725
+          ],
+          "pairwiseAccuracy": [
+            0.81125,
+            0.85125
+          ]
+        }
+      },
+      "2": {
+        "addedCoalitionSize": 2,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.928705440900563,
+          "pearson": 0.9700046669961787,
+          "signAccuracy": 0.9,
+          "pairwiseAccuracy": 0.8675
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.9001876172607881,
+            0.9472795497185741
+          ],
+          "pearson": [
+            0.9585949770332762,
+            0.9774796070256966
+          ],
+          "signAccuracy": [
+            0.85,
+            0.95
+          ],
+          "pairwiseAccuracy": [
+            0.845,
+            0.8875
+          ]
+        }
+      },
+      "3": {
+        "addedCoalitionSize": 3,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.907317073170732,
+          "pearson": 0.9723673173667722,
+          "signAccuracy": 0.9,
+          "pairwiseAccuracy": 0.85
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.8941838649155724,
+            0.932082551594747
+          ],
+          "pearson": [
+            0.9634259002550931,
+            0.9772994182880927
+          ],
+          "signAccuracy": [
+            0.85,
+            0.95
+          ],
+          "pairwiseAccuracy": [
+            0.84,
+            0.87125
+          ]
+        }
+      },
+      "4": {
+        "addedCoalitionSize": 4,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.905065666041276,
+          "pearson": 0.9469951095257769,
+          "signAccuracy": 0.925,
+          "pairwiseAccuracy": 0.85875
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.877485928705441,
+            0.9279549718574109
+          ],
+          "pearson": [
+            0.9297543230230848,
+            0.9581147053292476
+          ],
+          "signAccuracy": [
+            0.875,
+            0.975
+          ],
+          "pairwiseAccuracy": [
+            0.83875,
+            0.875
+          ]
+        }
+      },
+      "5": {
+        "addedCoalitionSize": 5,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.7553470919324579,
+          "pearson": 0.8829788484816348,
+          "signAccuracy": 0.925,
+          "pairwiseAccuracy": 0.78125
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.7118151969981239,
+            0.8003752345215761
+          ],
+          "pearson": [
+            0.8557444301034772,
+            0.9019361258831947
+          ],
+          "signAccuracy": [
+            0.875,
+            0.975
+          ],
+          "pairwiseAccuracy": [
+            0.7575,
+            0.8
+          ]
+        }
+      }
+    },
+    "shapleyAdditivityErrorMaxMm": 3.552713678800501e-15,
+    "subjectsPerFold": [
+      {
+        "fold": 0,
+        "trainSubjects": 185,
+        "heldOutSubjects": 47
+      },
+      {
+        "fold": 1,
+        "trainSubjects": 185,
+        "heldOutSubjects": 47
+      },
+      {
+        "fold": 2,
+        "trainSubjects": 186,
+        "heldOutSubjects": 46
+      },
+      {
+        "fold": 3,
+        "trainSubjects": 186,
+        "heldOutSubjects": 46
+      },
+      {
+        "fold": 4,
+        "trainSubjects": 186,
+        "heldOutSubjects": 46
+      }
+    ]
+  },
+  "locked_validation": {
+    "subjects": 11,
+    "coalitionsPerSubject": 31,
+    "emptyCoalitionBaseline": "registered canonical template; nonempty coalitions are exact production fuseShape",
+    "exactB0LooVsShapley": {
+      "spearman": 0.6930581613508443,
+      "pearson": 0.8409757173922003,
+      "signAccuracy": 0.85,
+      "pairwiseAccuracy": 0.7475
+    },
+    "exactB0LooVsShapleyPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.5928705440900564,
+        0.7889352720450282
+      ],
+      "pearson": [
+        0.7312072541264151,
+        0.8974714743053459
+      ],
+      "signAccuracy": [
+        0.775,
+        0.975
+      ],
+      "pairwiseAccuracy": [
+        0.705,
+        0.79
+      ]
+    },
+    "foldTrainedRidgeUhatVsExactShapley": {
+      "spearman": 0.5583489681050657,
+      "pearson": 0.8009470854373697,
+      "signAccuracy": 0.825,
+      "pairwiseAccuracy": 0.69125
+    },
+    "foldTrainedRidgeUhatVsExactShapleyPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.477673545966229,
+        0.6677298311444654
+      ],
+      "pearson": [
+        0.6651543396652887,
+        0.8500684416693314
+      ],
+      "signAccuracy": [
+        0.75,
+        0.9
+      ],
+      "pairwiseAccuracy": [
+        0.6575,
+        0.73375
+      ]
+    },
+    "stereoValidTruncatedAddedCoalitionSizes": [
+      3,
+      4,
+      5
+    ],
+    "stereoValidTruncatedVsFull": {
+      "spearman": 0.8902439024390245,
+      "pearson": 0.9347876859575239,
+      "signAccuracy": 0.85,
+      "pairwiseAccuracy": 0.84625
+    },
+    "stereoValidTruncatedVsFullPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.7945544090056287,
+        0.9022514071294561
+      ],
+      "pearson": [
+        0.8809302682772632,
+        0.9594833781466254
+      ],
+      "signAccuracy": [
+        0.825,
+        0.975
+      ],
+      "pairwiseAccuracy": [
+        0.79125,
+        0.8575
+      ]
+    },
+    "exactB0LooVsStereoValidTruncated": {
+      "spearman": 0.8968105065666041,
+      "pearson": 0.9661718422899651,
+      "signAccuracy": 1.0,
+      "pairwiseAccuracy": 0.86875
+    },
+    "exactB0LooVsStereoValidTruncatedPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.8217589118198876,
+        0.9615384615384617
+      ],
+      "pearson": [
+        0.9259801059995981,
+        0.979244851245662
+      ],
+      "signAccuracy": [
+        0.825,
+        1.0
+      ],
+      "pairwiseAccuracy": [
+        0.81875,
+        0.905
+      ]
+    },
+    "foldTrainedRidgeUhatVsStereoValidTruncated": {
+      "spearman": 0.7793621013133208,
+      "pearson": 0.9325007595685101,
+      "signAccuracy": 0.925,
+      "pairwiseAccuracy": 0.795
+    },
+    "foldTrainedRidgeUhatVsStereoValidTruncatedPairedSubjectBootstrap95Ci": {
+      "spearman": [
+        0.6911819887429644,
+        0.8606003752345217
+      ],
+      "pearson": [
+        0.821843332630872,
+        0.9441997665774798
+      ],
+      "signAccuracy": [
+        0.775,
+        0.95
+      ],
+      "pairwiseAccuracy": [
+        0.7475,
+        0.8325
+      ]
+    },
+    "cardinalityMarginals": {
+      "1": {
+        "addedCoalitionSize": 1,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.80093808630394,
+          "pearson": 0.862528261552014,
+          "signAccuracy": 0.8,
+          "pairwiseAccuracy": 0.7925
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.6855440900562854,
+            0.8619183864915573
+          ],
+          "pearson": [
+            0.6906104655379975,
+            0.915195361883387
+          ],
+          "signAccuracy": [
+            0.65,
+            0.9
+          ],
+          "pairwiseAccuracy": [
+            0.74,
+            0.8325
+          ]
+        }
+      },
+      "2": {
+        "addedCoalitionSize": 2,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.9424015009380865,
+          "pearson": 0.9703051248916565,
+          "signAccuracy": 0.95,
+          "pairwiseAccuracy": 0.885
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.8121904315196999,
+            0.9589118198874297
+          ],
+          "pearson": [
+            0.9030159332772878,
+            0.9831800432804032
+          ],
+          "signAccuracy": [
+            0.8,
+            1.0
+          ],
+          "pairwiseAccuracy": [
+            0.80125,
+            0.9
+          ]
+        }
+      },
+      "3": {
+        "addedCoalitionSize": 3,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.8885553470919326,
+          "pearson": 0.9577074034613142,
+          "signAccuracy": 0.825,
+          "pairwiseAccuracy": 0.84375
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.677861163227017,
+            0.9382739212007506
+          ],
+          "pearson": [
+            0.8293693042858072,
+            0.9706692309982393
+          ],
+          "signAccuracy": [
+            0.8,
+            0.975
+          ],
+          "pairwiseAccuracy": [
+            0.73625,
+            0.88125
+          ]
+        }
+      },
+      "4": {
+        "addedCoalitionSize": 4,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.9007504690431521,
+          "pearson": 0.943593030665173,
+          "signAccuracy": 0.925,
+          "pairwiseAccuracy": 0.8625
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.7893011257035648,
+            0.9133208255159476
+          ],
+          "pearson": [
+            0.8672369384027184,
+            0.9621594012937045
+          ],
+          "signAccuracy": [
+            0.85,
+            1.0
+          ],
+          "pairwiseAccuracy": [
+            0.7875,
+            0.865
+          ]
+        }
+      },
+      "5": {
+        "addedCoalitionSize": 5,
+        "rankAgreementVsExactFullShapley": {
+          "spearman": 0.6930581613508443,
+          "pearson": 0.8409757173922003,
+          "signAccuracy": 0.85,
+          "pairwiseAccuracy": 0.7475
+        },
+        "subjectBootstrap95Ci": {
+          "spearman": [
+            0.5906144465290807,
+            0.7868667917448406
+          ],
+          "pearson": [
+            0.7329761836312425,
+            0.8971576813572499
+          ],
+          "signAccuracy": [
+            0.775,
+            0.975
+          ],
+          "pairwiseAccuracy": [
+            0.705,
+            0.78875
+          ]
+        }
+      }
+    },
+    "shapleyAdditivityErrorMaxMm": 1.7763568394002505e-15,
+    "subjectsPerFold": null
+  },
+  "inputArtifacts": [
+    "artifacts\\paper_studies\\b0_exact_fuseshape_input.json",
+    "artifacts\\paper_studies\\b0_exact_fuseshape_runner.mjs",
+    "artifacts\\paper_studies\\b0_exact_fuseshape_coalitions.f32"
+  ],
+  "limitations": [
+    "This resolves exact B0 operator attribution; it does not establish exact CGF-v5 Stage1 attribution.",
+    "The ridge Uhat is a transparent fold-trained linear predictor of exact B0 LOO utility, not CGF-Net's trained utility encoder.",
+    "The 11 locked identities are evaluated only; no readout, hyperparameter or policy was fit on them."
+  ]
+}

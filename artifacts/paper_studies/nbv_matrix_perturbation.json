@@ -1,0 +1,918 @@
+{
+  "subjects": 11,
+  "regions": [
+    "forehead",
+    "left_eye",
+    "right_eye",
+    "nose",
+    "left_cheek",
+    "right_cheek",
+    "mouth",
+    "jaw_chin"
+  ],
+  "regionSubjectCases": 88,
+  "ridge": 1e-06,
+  "identity": "A=sum_i P_i + ridge*I; E=P_candidate; H=A^(-1/2) E A^(-1/2). (A+E)^(-1)=A^(-1)-A^(-1)E A^(-1)+R.",
+  "bound": "For PSD E, ||R||_2 <= ||A^(-1)||_2 * ||H||_2^2/(1+||H||_2). This follows from (I+H)^(-1)-I+H = H^2(I+H)^(-1) and the eigenvalue map h^2/(1+h).",
+  "verifiedCases": 88,
+  "allBoundsVerified": true,
+  "remainderSpectralNorm": {
+    "max": 0.11380855743402102,
+    "median": 0.02999004494224055
+  },
+  "boundSpectralNorm": {
+    "max": 0.11759302166361656,
+    "median": 0.03505142564494919
+  },
+  "remainderToBoundRatio": {
+    "max": 0.9999965522342921,
+    "median": 0.9685339774022481
+  },
+  "whitenedPerturbationNorm": {
+    "max": 0.5532584653573437,
+    "median": 0.3408677726335789
+  },
+  "protocol": "Evaluate the four-view baseline and chosen active fifth ray from the calibrated capture simulation. Each regional tangent plane is based on cached template normals. The ridge only regularizes inversion. This verifies the linear-algebra remainder bound; it does not show that the active policy improves reconstruction accuracy.",
+  "records": [
+    {
+      "subject": 1,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.550300662234998,
+      "conditionNumber": 1.0749924327722387,
+      "whitenedPerturbationNorm": 0.28105030997399627,
+      "firstOrderRemainderSpectralNorm": 0.01733217245551581,
+      "rigorousRemainderUpperBound": 0.01736748041884786,
+      "boundVerified": true
+    },
+    {
+      "subject": 1,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.89126829608863,
+      "conditionNumber": 1.2599329210999115,
+      "whitenedPerturbationNorm": 0.2905631737568951,
+      "firstOrderRemainderSpectralNorm": 0.01922485318752402,
+      "rigorousRemainderUpperBound": 0.022626296752612286,
+      "boundVerified": true
+    },
+    {
+      "subject": 1,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 2.861645792890983,
+      "conditionNumber": 1.3220319555475162,
+      "whitenedPerturbationNorm": 0.3486079682469031,
+      "firstOrderRemainderSpectralNorm": 0.03143531499543884,
+      "rigorousRemainderUpperBound": 0.03149002613799193,
+      "boundVerified": true
+    },
+    {
+      "subject": 1,
+      "region": "nose",
+      "baselineMinEigenvalue": 2.8388823111720405,
+      "conditionNumber": 1.339765155355121,
+      "whitenedPerturbationNorm": 0.337199413300187,
+      "firstOrderRemainderSpectralNorm": 0.028954477514124277,
+      "rigorousRemainderUpperBound": 0.029952291554911026,
+      "boundVerified": true
+    },
+    {
+      "subject": 1,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.041788826698708,
+      "conditionNumber": 1.7617559405263516,
+      "whitenedPerturbationNorm": 0.31547153902780667,
+      "firstOrderRemainderSpectralNorm": 0.026656569684702622,
+      "rigorousRemainderUpperBound": 0.03705340213422645,
+      "boundVerified": true
+    },
+    {
+      "subject": 1,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 2.154272706554768,
+      "conditionNumber": 1.6782223567456092,
+      "whitenedPerturbationNorm": 0.40901731830237836,
+      "firstOrderRemainderSpectralNorm": 0.05305975186204887,
+      "rigorousRemainderUpperBound": 0.055114564951106546,
+      "boundVerified": true
+    },
+    {
+      "subject": 1,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.3161285899773723,
+      "conditionNumber": 1.1479608691040384,
+      "whitenedPerturbationNorm": 0.2971055906472886,
+      "firstOrderRemainderSpectralNorm": 0.02025440840894157,
+      "rigorousRemainderUpperBound": 0.020521776523089185,
+      "boundVerified": true
+    },
+    {
+      "subject": 1,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.636607307607866,
+      "conditionNumber": 1.4424010705399222,
+      "whitenedPerturbationNorm": 0.3587155919604402,
+      "firstOrderRemainderSpectralNorm": 0.034491944202587554,
+      "rigorousRemainderUpperBound": 0.03591918695783153,
+      "boundVerified": true
+    },
+    {
+      "subject": 2,
+      "region": "forehead",
+      "baselineMinEigenvalue": 2.682486533427164,
+      "conditionNumber": 1.45935089095767,
+      "whitenedPerturbationNorm": 0.36639191388775866,
+      "firstOrderRemainderSpectralNorm": 0.03621029938490893,
+      "rigorousRemainderUpperBound": 0.03662510910828332,
+      "boundVerified": true
+    },
+    {
+      "subject": 2,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.0611039351867646,
+      "conditionNumber": 1.8026107213749147,
+      "whitenedPerturbationNorm": 0.4817137117608334,
+      "firstOrderRemainderSpectralNorm": 0.07575577013179349,
+      "rigorousRemainderUpperBound": 0.07598254301974043,
+      "boundVerified": true
+    },
+    {
+      "subject": 2,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 1.9674148950555084,
+      "conditionNumber": 1.9279372391233427,
+      "whitenedPerturbationNorm": 0.4444466124507417,
+      "firstOrderRemainderSpectralNorm": 0.0643329283276845,
+      "rigorousRemainderUpperBound": 0.06950911371062145,
+      "boundVerified": true
+    },
+    {
+      "subject": 2,
+      "region": "nose",
+      "baselineMinEigenvalue": 1.8317263997270374,
+      "conditionNumber": 2.1357132302733883,
+      "whitenedPerturbationNorm": 0.5121554150896269,
+      "firstOrderRemainderSpectralNorm": 0.091915040910111,
+      "rigorousRemainderUpperBound": 0.09469924228686319,
+      "boundVerified": true
+    },
+    {
+      "subject": 2,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.1489193179240886,
+      "conditionNumber": 1.493940669816906,
+      "whitenedPerturbationNorm": 0.4525488972177736,
+      "firstOrderRemainderSpectralNorm": 0.06532187383274729,
+      "rigorousRemainderUpperBound": 0.06561152782952696,
+      "boundVerified": true
+    },
+    {
+      "subject": 2,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 1.9576025575404077,
+      "conditionNumber": 1.689494719181139,
+      "whitenedPerturbationNorm": 0.36256017942385477,
+      "firstOrderRemainderSpectralNorm": 0.038024682901258385,
+      "rigorousRemainderUpperBound": 0.04928105424133456,
+      "boundVerified": true
+    },
+    {
+      "subject": 2,
+      "region": "mouth",
+      "baselineMinEigenvalue": 2.2972728895746735,
+      "conditionNumber": 1.7035278887902912,
+      "whitenedPerturbationNorm": 0.4203110283882064,
+      "firstOrderRemainderSpectralNorm": 0.05307180730220011,
+      "rigorousRemainderUpperBound": 0.054143399982811105,
+      "boundVerified": true
+    },
+    {
+      "subject": 2,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 1.6758334553115304,
+      "conditionNumber": 2.3341113039727555,
+      "whitenedPerturbationNorm": 0.5532584653573437,
+      "firstOrderRemainderSpectralNorm": 0.11380855743402102,
+      "rigorousRemainderUpperBound": 0.11759302166361656,
+      "boundVerified": true
+    },
+    {
+      "subject": 5,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.4830394477637587,
+      "conditionNumber": 1.081934820239218,
+      "whitenedPerturbationNorm": 0.28648956995028246,
+      "firstOrderRemainderSpectralNorm": 0.018281953716114692,
+      "rigorousRemainderUpperBound": 0.018316941916574483,
+      "boundVerified": true
+    },
+    {
+      "subject": 5,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.5588369509434274,
+      "conditionNumber": 1.4859893822965764,
+      "whitenedPerturbationNorm": 0.373893582412123,
+      "firstOrderRemainderSpectralNorm": 0.03859030796886625,
+      "rigorousRemainderUpperBound": 0.03976493833907394,
+      "boundVerified": true
+    },
+    {
+      "subject": 5,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 2.5840649597808363,
+      "conditionNumber": 1.4198497826794598,
+      "whitenedPerturbationNorm": 0.3517339434803026,
+      "firstOrderRemainderSpectralNorm": 0.03432894413611757,
+      "rigorousRemainderUpperBound": 0.03541880593312555,
+      "boundVerified": true
+    },
+    {
+      "subject": 5,
+      "region": "nose",
+      "baselineMinEigenvalue": 2.484854610809561,
+      "conditionNumber": 1.5124976433103232,
+      "whitenedPerturbationNorm": 0.4021791828392029,
+      "firstOrderRemainderSpectralNorm": 0.046407413690665804,
+      "rigorousRemainderUpperBound": 0.04642315754826067,
+      "boundVerified": true
+    },
+    {
+      "subject": 5,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.032779377402596,
+      "conditionNumber": 1.8325105228801453,
+      "whitenedPerturbationNorm": 0.3524114693764857,
+      "firstOrderRemainderSpectralNorm": 0.03555416865476778,
+      "rigorousRemainderUpperBound": 0.045175292912190475,
+      "boundVerified": true
+    },
+    {
+      "subject": 5,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 1.9553008980432316,
+      "conditionNumber": 1.8780179283725669,
+      "whitenedPerturbationNorm": 0.4883129550717342,
+      "firstOrderRemainderSpectralNorm": 0.08164591809726064,
+      "rigorousRemainderUpperBound": 0.08193861727945434,
+      "boundVerified": true
+    },
+    {
+      "subject": 5,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.0906353820544905,
+      "conditionNumber": 1.2166675895295949,
+      "whitenedPerturbationNorm": 0.32200924357298516,
+      "firstOrderRemainderSpectralNorm": 0.025288355148314384,
+      "rigorousRemainderUpperBound": 0.02537782588860863,
+      "boundVerified": true
+    },
+    {
+      "subject": 5,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.253799529114115,
+      "conditionNumber": 1.6674609593044458,
+      "whitenedPerturbationNorm": 0.443691893150179,
+      "firstOrderRemainderSpectralNorm": 0.06050227264638644,
+      "rigorousRemainderUpperBound": 0.06050248124476652,
+      "boundVerified": true
+    },
+    {
+      "subject": 6,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.6306010319738373,
+      "conditionNumber": 1.0350198396734454,
+      "whitenedPerturbationNorm": 0.273691029226867,
+      "firstOrderRemainderSpectralNorm": 0.01609912930135881,
+      "rigorousRemainderUpperBound": 0.016198638322586858,
+      "boundVerified": true
+    },
+    {
+      "subject": 6,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.7861956940683235,
+      "conditionNumber": 1.3585532498300674,
+      "whitenedPerturbationNorm": 0.35064898874899236,
+      "firstOrderRemainderSpectralNorm": 0.032106531635378965,
+      "rigorousRemainderUpperBound": 0.03267315454910868,
+      "boundVerified": true
+    },
+    {
+      "subject": 6,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 2.616177904464654,
+      "conditionNumber": 1.4308433858118887,
+      "whitenedPerturbationNorm": 0.3115408565419031,
+      "firstOrderRemainderSpectralNorm": 0.024757741152386804,
+      "rigorousRemainderUpperBound": 0.028286611239462005,
+      "boundVerified": true
+    },
+    {
+      "subject": 6,
+      "region": "nose",
+      "baselineMinEigenvalue": 2.6644034541469934,
+      "conditionNumber": 1.4120149899232022,
+      "whitenedPerturbationNorm": 0.36799320005014646,
+      "firstOrderRemainderSpectralNorm": 0.036659952261778796,
+      "rigorousRemainderUpperBound": 0.03715315168608722,
+      "boundVerified": true
+    },
+    {
+      "subject": 6,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.148947851750719,
+      "conditionNumber": 1.754778422924222,
+      "whitenedPerturbationNorm": 0.3406930519800242,
+      "firstOrderRemainderSpectralNorm": 0.03271370346524444,
+      "rigorousRemainderUpperBound": 0.04028759273193788,
+      "boundVerified": true
+    },
+    {
+      "subject": 6,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 1.8258612886994172,
+      "conditionNumber": 2.0585465152743265,
+      "whitenedPerturbationNorm": 0.4390855978903175,
+      "firstOrderRemainderSpectralNorm": 0.07176116782164434,
+      "rigorousRemainderUpperBound": 0.07337430099435037,
+      "boundVerified": true
+    },
+    {
+      "subject": 6,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.264048977784546,
+      "conditionNumber": 1.1521346842739104,
+      "whitenedPerturbationNorm": 0.301025648119029,
+      "firstOrderRemainderSpectralNorm": 0.021016150908745795,
+      "rigorousRemainderUpperBound": 0.021338528889155352,
+      "boundVerified": true
+    },
+    {
+      "subject": 6,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.4281454281002834,
+      "conditionNumber": 1.5495534251626815,
+      "whitenedPerturbationNorm": 0.40469676436977886,
+      "firstOrderRemainderSpectralNorm": 0.04751216272209231,
+      "rigorousRemainderUpperBound": 0.04801779221517522,
+      "boundVerified": true
+    },
+    {
+      "subject": 7,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.4714333868984077,
+      "conditionNumber": 1.1445331343268348,
+      "whitenedPerturbationNorm": 0.2776640481941404,
+      "firstOrderRemainderSpectralNorm": 0.016823515774559896,
+      "rigorousRemainderUpperBound": 0.01738256218801645,
+      "boundVerified": true
+    },
+    {
+      "subject": 7,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.6639052606502003,
+      "conditionNumber": 1.4801852609139168,
+      "whitenedPerturbationNorm": 0.3750203041889353,
+      "firstOrderRemainderSpectralNorm": 0.03837060742348441,
+      "rigorousRemainderUpperBound": 0.0383956192907412,
+      "boundVerified": true
+    },
+    {
+      "subject": 7,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 2.644027258377713,
+      "conditionNumber": 1.4150472171019812,
+      "whitenedPerturbationNorm": 0.28302930357393397,
+      "firstOrderRemainderSpectralNorm": 0.019440556613968336,
+      "rigorousRemainderUpperBound": 0.023613496667663172,
+      "boundVerified": true
+    },
+    {
+      "subject": 7,
+      "region": "nose",
+      "baselineMinEigenvalue": 2.536947202383922,
+      "conditionNumber": 1.5629656644778014,
+      "whitenedPerturbationNorm": 0.3649056040817743,
+      "firstOrderRemainderSpectralNorm": 0.03682106402423918,
+      "rigorousRemainderUpperBound": 0.03845448685167656,
+      "boundVerified": true
+    },
+    {
+      "subject": 7,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.160778371553179,
+      "conditionNumber": 1.6924822817434275,
+      "whitenedPerturbationNorm": 0.406286219884595,
+      "firstOrderRemainderSpectralNorm": 0.05000807753082585,
+      "rigorousRemainderUpperBound": 0.05432256143308033,
+      "boundVerified": true
+    },
+    {
+      "subject": 7,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 1.9234981236958026,
+      "conditionNumber": 1.8691591198305022,
+      "whitenedPerturbationNorm": 0.4745276217991937,
+      "firstOrderRemainderSpectralNorm": 0.07717655430479524,
+      "rigorousRemainderUpperBound": 0.07939228749857727,
+      "boundVerified": true
+    },
+    {
+      "subject": 7,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.120238865064893,
+      "conditionNumber": 1.2711680700528207,
+      "whitenedPerturbationNorm": 0.3006412854770938,
+      "firstOrderRemainderSpectralNorm": 0.021183173529295347,
+      "rigorousRemainderUpperBound": 0.02227162276490524,
+      "boundVerified": true
+    },
+    {
+      "subject": 7,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.306988965924586,
+      "conditionNumber": 1.7188233521893492,
+      "whitenedPerturbationNorm": 0.4031364866627813,
+      "firstOrderRemainderSpectralNorm": 0.048499037034938235,
+      "rigorousRemainderUpperBound": 0.05020636485933617,
+      "boundVerified": true
+    },
+    {
+      "subject": 8,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.3722286951228666,
+      "conditionNumber": 1.144185625599549,
+      "whitenedPerturbationNorm": 0.2719017552007942,
+      "firstOrderRemainderSpectralNorm": 0.01589897262841246,
+      "rigorousRemainderUpperBound": 0.017236672734773237,
+      "boundVerified": true
+    },
+    {
+      "subject": 8,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 3.038473434094052,
+      "conditionNumber": 1.2245788199658318,
+      "whitenedPerturbationNorm": 0.2995247480562201,
+      "firstOrderRemainderSpectralNorm": 0.020921050505773874,
+      "rigorousRemainderUpperBound": 0.022720894487240576,
+      "boundVerified": true
+    },
+    {
+      "subject": 8,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 3.095122010253644,
+      "conditionNumber": 1.1290555033105563,
+      "whitenedPerturbationNorm": 0.2869197751030581,
+      "firstOrderRemainderSpectralNorm": 0.018360174066799233,
+      "rigorousRemainderUpperBound": 0.020667679369315524,
+      "boundVerified": true
+    },
+    {
+      "subject": 8,
+      "region": "nose",
+      "baselineMinEigenvalue": 3.006413768813338,
+      "conditionNumber": 1.2778178227136001,
+      "whitenedPerturbationNorm": 0.2721215550463977,
+      "firstOrderRemainderSpectralNorm": 0.015996008806988628,
+      "rigorousRemainderUpperBound": 0.019361924619373496,
+      "boundVerified": true
+    },
+    {
+      "subject": 8,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.3180390669883795,
+      "conditionNumber": 1.459869624900407,
+      "whitenedPerturbationNorm": 0.42971401395265985,
+      "firstOrderRemainderSpectralNorm": 0.055595125783209576,
+      "rigorousRemainderUpperBound": 0.05571717767154007,
+      "boundVerified": true
+    },
+    {
+      "subject": 8,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 2.0939918526562775,
+      "conditionNumber": 1.6288783115894583,
+      "whitenedPerturbationNorm": 0.43177689562524346,
+      "firstOrderRemainderSpectralNorm": 0.058151083312851605,
+      "rigorousRemainderUpperBound": 0.062182540512248356,
+      "boundVerified": true
+    },
+    {
+      "subject": 8,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.302018969837529,
+      "conditionNumber": 1.1656649007704898,
+      "whitenedPerturbationNorm": 0.2703404104263184,
+      "firstOrderRemainderSpectralNorm": 0.01563610615997999,
+      "rigorousRemainderUpperBound": 0.017422972861298246,
+      "boundVerified": true
+    },
+    {
+      "subject": 8,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.859697064736854,
+      "conditionNumber": 1.3429575785624315,
+      "whitenedPerturbationNorm": 0.2735983070243688,
+      "firstOrderRemainderSpectralNorm": 0.016297571181248124,
+      "rigorousRemainderUpperBound": 0.020552956769073972,
+      "boundVerified": true
+    },
+    {
+      "subject": 9,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.750857377519664,
+      "conditionNumber": 1.0386928800895983,
+      "whitenedPerturbationNorm": 0.25942542854094597,
+      "firstOrderRemainderSpectralNorm": 0.013869062324799005,
+      "rigorousRemainderUpperBound": 0.014246955803282165,
+      "boundVerified": true
+    },
+    {
+      "subject": 9,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.9472250326163185,
+      "conditionNumber": 1.3123427213982723,
+      "whitenedPerturbationNorm": 0.307788462662805,
+      "firstOrderRemainderSpectralNorm": 0.022683487959908755,
+      "rigorousRemainderUpperBound": 0.02457841505725903,
+      "boundVerified": true
+    },
+    {
+      "subject": 9,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 3.0387317858062417,
+      "conditionNumber": 1.2584537258773754,
+      "whitenedPerturbationNorm": 0.279704952615931,
+      "firstOrderRemainderSpectralNorm": 0.01820637981423094,
+      "rigorousRemainderUpperBound": 0.02011861561886569,
+      "boundVerified": true
+    },
+    {
+      "subject": 9,
+      "region": "nose",
+      "baselineMinEigenvalue": 3.132406136350102,
+      "conditionNumber": 1.1994683966352064,
+      "whitenedPerturbationNorm": 0.31907499457920524,
+      "firstOrderRemainderSpectralNorm": 0.024630067315392433,
+      "rigorousRemainderUpperBound": 0.024639845900896327,
+      "boundVerified": true
+    },
+    {
+      "subject": 9,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 1.9009726880328865,
+      "conditionNumber": 2.0574762440110903,
+      "whitenedPerturbationNorm": 0.3005107584175996,
+      "firstOrderRemainderSpectralNorm": 0.023478405383363436,
+      "rigorousRemainderUpperBound": 0.036528364065522,
+      "boundVerified": true
+    },
+    {
+      "subject": 9,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 1.9925525372100905,
+      "conditionNumber": 1.9620132886151196,
+      "whitenedPerturbationNorm": 0.48291864244454985,
+      "firstOrderRemainderSpectralNorm": 0.07860394585223916,
+      "rigorousRemainderUpperBound": 0.07892613501793865,
+      "boundVerified": true
+    },
+    {
+      "subject": 9,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.649438894765177,
+      "conditionNumber": 1.0314611916347356,
+      "whitenedPerturbationNorm": 0.27401096016629417,
+      "firstOrderRemainderSpectralNorm": 0.016148452540469056,
+      "rigorousRemainderUpperBound": 0.016148664375205343,
+      "boundVerified": true
+    },
+    {
+      "subject": 9,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.902949893086161,
+      "conditionNumber": 1.2941200283845693,
+      "whitenedPerturbationNorm": 0.3444532404712195,
+      "firstOrderRemainderSpectralNorm": 0.03039870083595645,
+      "rigorousRemainderUpperBound": 0.03040012067863846,
+      "boundVerified": true
+    },
+    {
+      "subject": 10,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.8283687929117707,
+      "conditionNumber": 1.0291419066896075,
+      "whitenedPerturbationNorm": 0.25827852539403195,
+      "firstOrderRemainderSpectralNorm": 0.01369548789915464,
+      "rigorousRemainderUpperBound": 0.013847967776072728,
+      "boundVerified": true
+    },
+    {
+      "subject": 10,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 3.183483928009983,
+      "conditionNumber": 1.2118602035330839,
+      "whitenedPerturbationNorm": 0.2644657755112777,
+      "firstOrderRemainderSpectralNorm": 0.014687343943191591,
+      "rigorousRemainderUpperBound": 0.01737517611475734,
+      "boundVerified": true
+    },
+    {
+      "subject": 10,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 2.927397490651334,
+      "conditionNumber": 1.345012390105934,
+      "whitenedPerturbationNorm": 0.33053129373976575,
+      "firstOrderRemainderSpectralNorm": 0.02738641987261159,
+      "rigorousRemainderUpperBound": 0.028049064252211223,
+      "boundVerified": true
+    },
+    {
+      "subject": 10,
+      "region": "nose",
+      "baselineMinEigenvalue": 3.169859085238156,
+      "conditionNumber": 1.2197992622492635,
+      "whitenedPerturbationNorm": 0.3099484739271944,
+      "firstOrderRemainderSpectralNorm": 0.022797916076237153,
+      "rigorousRemainderUpperBound": 0.0231358167228745,
+      "boundVerified": true
+    },
+    {
+      "subject": 10,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.085292052367441,
+      "conditionNumber": 1.8829528873558792,
+      "whitenedPerturbationNorm": 0.30997942788826893,
+      "firstOrderRemainderSpectralNorm": 0.02626186594769454,
+      "rigorousRemainderUpperBound": 0.03517502228559316,
+      "boundVerified": true
+    },
+    {
+      "subject": 10,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 1.781537041628082,
+      "conditionNumber": 2.2042609749013122,
+      "whitenedPerturbationNorm": 0.4697551536291767,
+      "firstOrderRemainderSpectralNorm": 0.08179990045049848,
+      "rigorousRemainderUpperBound": 0.08427587270440247,
+      "boundVerified": true
+    },
+    {
+      "subject": 10,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.6731956733304063,
+      "conditionNumber": 1.0568157194353303,
+      "whitenedPerturbationNorm": 0.27219521128757973,
+      "firstOrderRemainderSpectralNorm": 0.015852281918106535,
+      "rigorousRemainderUpperBound": 0.01585488660406139,
+      "boundVerified": true
+    },
+    {
+      "subject": 10,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.939402371144302,
+      "conditionNumber": 1.3148117856827284,
+      "whitenedPerturbationNorm": 0.33083744739570253,
+      "firstOrderRemainderSpectralNorm": 0.027377279069330688,
+      "rigorousRemainderUpperBound": 0.027979842780115675,
+      "boundVerified": true
+    },
+    {
+      "subject": 11,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.2730358330099905,
+      "conditionNumber": 1.1823801641386515,
+      "whitenedPerturbationNorm": 0.3050549647596014,
+      "firstOrderRemainderSpectralNorm": 0.021760076035676666,
+      "rigorousRemainderUpperBound": 0.02178595648803116,
+      "boundVerified": true
+    },
+    {
+      "subject": 11,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.629690307260231,
+      "conditionNumber": 1.3182722841869319,
+      "whitenedPerturbationNorm": 0.3596049500138371,
+      "firstOrderRemainderSpectralNorm": 0.0354636544074131,
+      "rigorousRemainderUpperBound": 0.03616878997976612,
+      "boundVerified": true
+    },
+    {
+      "subject": 11,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 2.3625800946491156,
+      "conditionNumber": 1.6748586862739734,
+      "whitenedPerturbationNorm": 0.39923982226771715,
+      "firstOrderRemainderSpectralNorm": 0.046570068040597115,
+      "rigorousRemainderUpperBound": 0.04821575924630336,
+      "boundVerified": true
+    },
+    {
+      "subject": 11,
+      "region": "nose",
+      "baselineMinEigenvalue": 2.3683258981993873,
+      "conditionNumber": 1.5901390566190534,
+      "whitenedPerturbationNorm": 0.421370746737736,
+      "firstOrderRemainderSpectralNorm": 0.052693716019097,
+      "rigorousRemainderUpperBound": 0.05274483360399299,
+      "boundVerified": true
+    },
+    {
+      "subject": 11,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.01592480998781,
+      "conditionNumber": 1.759930636698153,
+      "whitenedPerturbationNorm": 0.4837211967062428,
+      "firstOrderRemainderSpectralNorm": 0.07804330624646853,
+      "rigorousRemainderUpperBound": 0.07822824844540965,
+      "boundVerified": true
+    },
+    {
+      "subject": 11,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 1.966776695622223,
+      "conditionNumber": 1.919130612291587,
+      "whitenedPerturbationNorm": 0.38068158405160124,
+      "firstOrderRemainderSpectralNorm": 0.04412412849825112,
+      "rigorousRemainderUpperBound": 0.05336728999104349,
+      "boundVerified": true
+    },
+    {
+      "subject": 11,
+      "region": "mouth",
+      "baselineMinEigenvalue": 2.9315041518207945,
+      "conditionNumber": 1.296794347659309,
+      "whitenedPerturbationNorm": 0.3410424932871337,
+      "firstOrderRemainderSpectralNorm": 0.029581389048524646,
+      "rigorousRemainderUpperBound": 0.02958584218337438,
+      "boundVerified": true
+    },
+    {
+      "subject": 11,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.151280278649439,
+      "conditionNumber": 1.7474725952150367,
+      "whitenedPerturbationNorm": 0.46259346723248695,
+      "firstOrderRemainderSpectralNorm": 0.06787436937703079,
+      "rigorousRemainderUpperBound": 0.06801087548966311,
+      "boundVerified": true
+    },
+    {
+      "subject": 12,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.6221617569334525,
+      "conditionNumber": 1.055768817065383,
+      "whitenedPerturbationNorm": 0.26577294267700274,
+      "firstOrderRemainderSpectralNorm": 0.014841454357611972,
+      "rigorousRemainderUpperBound": 0.015406283352846174,
+      "boundVerified": true
+    },
+    {
+      "subject": 12,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.824050195045745,
+      "conditionNumber": 1.3817542292451892,
+      "whitenedPerturbationNorm": 0.27512950302165773,
+      "firstOrderRemainderSpectralNorm": 0.01666474306866768,
+      "rigorousRemainderUpperBound": 0.0210207216498213,
+      "boundVerified": true
+    },
+    {
+      "subject": 12,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 2.7230799450481933,
+      "conditionNumber": 1.3417748025602414,
+      "whitenedPerturbationNorm": 0.3666051241736128,
+      "firstOrderRemainderSpectralNorm": 0.03607253078143505,
+      "rigorousRemainderUpperBound": 0.036115499469380315,
+      "boundVerified": true
+    },
+    {
+      "subject": 12,
+      "region": "nose",
+      "baselineMinEigenvalue": 2.760518606767173,
+      "conditionNumber": 1.3690810716232327,
+      "whitenedPerturbationNorm": 0.3351693493972874,
+      "firstOrderRemainderSpectralNorm": 0.028683147204022954,
+      "rigorousRemainderUpperBound": 0.030479059377142254,
+      "boundVerified": true
+    },
+    {
+      "subject": 12,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.2069158582978248,
+      "conditionNumber": 1.7206421462989405,
+      "whitenedPerturbationNorm": 0.2793015008502904,
+      "firstOrderRemainderSpectralNorm": 0.01789116192664923,
+      "rigorousRemainderUpperBound": 0.02763044338316325,
+      "boundVerified": true
+    },
+    {
+      "subject": 12,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 1.7835654209049137,
+      "conditionNumber": 2.0962896819781816,
+      "whitenedPerturbationNorm": 0.5229538748079287,
+      "firstOrderRemainderSpectralNorm": 0.09933212119162659,
+      "rigorousRemainderUpperBound": 0.10068180119047107,
+      "boundVerified": true
+    },
+    {
+      "subject": 12,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.334210319327835,
+      "conditionNumber": 1.134184014961078,
+      "whitenedPerturbationNorm": 0.28772858806277385,
+      "firstOrderRemainderSpectralNorm": 0.018564024563695318,
+      "rigorousRemainderUpperBound": 0.01928185002139331,
+      "boundVerified": true
+    },
+    {
+      "subject": 12,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.5271551801944816,
+      "conditionNumber": 1.4958482316306723,
+      "whitenedPerturbationNorm": 0.3601647557905515,
+      "firstOrderRemainderSpectralNorm": 0.03525006332976869,
+      "rigorousRemainderUpperBound": 0.03773801012733368,
+      "boundVerified": true
+    },
+    {
+      "subject": 13,
+      "region": "forehead",
+      "baselineMinEigenvalue": 3.420011108197455,
+      "conditionNumber": 1.160262714568751,
+      "whitenedPerturbationNorm": 0.2808018683482574,
+      "firstOrderRemainderSpectralNorm": 0.017369179554523446,
+      "rigorousRemainderUpperBound": 0.01800074655089486,
+      "boundVerified": true
+    },
+    {
+      "subject": 13,
+      "region": "left_eye",
+      "baselineMinEigenvalue": 2.5843712311950826,
+      "conditionNumber": 1.5384791963269182,
+      "whitenedPerturbationNorm": 0.35797346791776363,
+      "firstOrderRemainderSpectralNorm": 0.03466482457130259,
+      "rigorousRemainderUpperBound": 0.036513670771450304,
+      "boundVerified": true
+    },
+    {
+      "subject": 13,
+      "region": "right_eye",
+      "baselineMinEigenvalue": 2.739896063543818,
+      "conditionNumber": 1.3257405804279634,
+      "whitenedPerturbationNorm": 0.27864546012591135,
+      "firstOrderRemainderSpectralNorm": 0.01698425372843965,
+      "rigorousRemainderUpperBound": 0.02216254925862631,
+      "boundVerified": true
+    },
+    {
+      "subject": 13,
+      "region": "nose",
+      "baselineMinEigenvalue": 2.545115645562219,
+      "conditionNumber": 1.5416444209105487,
+      "whitenedPerturbationNorm": 0.31487341886688514,
+      "firstOrderRemainderSpectralNorm": 0.02486384113949723,
+      "rigorousRemainderUpperBound": 0.029626512605436493,
+      "boundVerified": true
+    },
+    {
+      "subject": 13,
+      "region": "left_cheek",
+      "baselineMinEigenvalue": 2.0805104719448346,
+      "conditionNumber": 1.7673331083617,
+      "whitenedPerturbationNorm": 0.47880921727696346,
+      "firstOrderRemainderSpectralNorm": 0.07440236553169713,
+      "rigorousRemainderUpperBound": 0.07451487022308795,
+      "boundVerified": true
+    },
+    {
+      "subject": 13,
+      "region": "right_cheek",
+      "baselineMinEigenvalue": 2.0142683418870235,
+      "conditionNumber": 1.7690239018467453,
+      "whitenedPerturbationNorm": 0.362586439252526,
+      "firstOrderRemainderSpectralNorm": 0.0380188808129625,
+      "rigorousRemainderUpperBound": 0.0479006851505857,
+      "boundVerified": true
+    },
+    {
+      "subject": 13,
+      "region": "mouth",
+      "baselineMinEigenvalue": 3.1003342199737958,
+      "conditionNumber": 1.270502164586938,
+      "whitenedPerturbationNorm": 0.29089656822930504,
+      "firstOrderRemainderSpectralNorm": 0.019341617145689834,
+      "rigorousRemainderUpperBound": 0.021143517303833764,
+      "boundVerified": true
+    },
+    {
+      "subject": 13,
+      "region": "jaw_chin",
+      "baselineMinEigenvalue": 2.3233532315038743,
+      "conditionNumber": 1.6876092826126503,
+      "whitenedPerturbationNorm": 0.328317786860181,
+      "firstOrderRemainderSpectralNorm": 0.02849723721003531,
+      "rigorousRemainderUpperBound": 0.034927829004305216,
+      "boundVerified": true
+    }
+  ]
+}

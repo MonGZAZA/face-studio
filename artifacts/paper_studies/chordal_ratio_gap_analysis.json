@@ -1,0 +1,46 @@
+{
+  "subjects": 232,
+  "bootstrapResamples": 10000,
+  "pairedSamePredictionRatioApe": {
+    "directScanMeanPercent": 11.24423403914551,
+    "mapped468MeanPercent": 5.046198705527003,
+    "meanDirectMinusMappedPp": 6.198035333618507,
+    "ci95Pp": [
+      5.474234493844512,
+      6.9292154655356315
+    ]
+  },
+  "anchorTransferDiagnostics": {
+    "endpointOrder": [
+      "alarRight",
+      "alarLeft",
+      "innerEyeRight",
+      "innerEyeLeft"
+    ],
+    "pooledMeanEndpointDisplacementMm": 1.5265644100565612,
+    "maximumSingleEndpointDisplacementMm": 4.340417948953937,
+    "meanAlarWidthMappedMinusScanMm": 0.3140984808774114,
+    "meanInnerCanthalMappedMinusScanMm": -1.6559840309377876,
+    "meanRatioMappedMinusScan": 0.06921300885199182,
+    "mappedTargetRatioApeAgainstScanAnchorPercent": 7.186458393417054,
+    "subjectBootstrapCIs": {
+      "endpointMeanMm": [
+        1.4674236683267137,
+        1.5883508520587908
+      ],
+      "alarWidthDeltaMm": [
+        0.2316655220069988,
+        0.392079525019811
+      ],
+      "innerCanthalDeltaMm": [
+        -1.820309018991595,
+        -1.493412325887544
+      ],
+      "samePredictionApeDeltaPp": [
+        5.463976387948876,
+        6.930672802115102
+      ]
+    }
+  },
+  "interpretation": "The paired 6.198 pp score change is exactly the observed effect of changing the target definition while holding each OOF prediction fixed (direct scan anchors versus mapped 468 targets). The endpoint and width/ICD shifts document the mapping path. This does not isolate coarse-mesh chordal inset from the remaining continuous-surface projection error, and detached baryRef closure is not available because per-fold readout predictions are not stored."
+}

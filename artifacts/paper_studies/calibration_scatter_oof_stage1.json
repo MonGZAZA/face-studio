@@ -1,0 +1,20 @@
+{
+  "dataset": "RealDenseFace train out-of-fold",
+  "subjects": 232,
+  "prediction": "CGF-v3 Stage 1 full five-view fusion; five GroupKFold subject-disjoint folds",
+  "bootstrapResamples": 10000,
+  "tipProjectionMm": {
+    "slope": 0.46659715648381006,
+    "subjectBootstrap95Ci": [
+      0.37969373051483774,
+      0.5608025660747711
+    ]
+  },
+  "alarWidthMm": {
+    "slope": 0.6112191672934859,
+    "subjectBootstrap95Ci": [
+      0.5733291439974968,
+      0.6483563992880146
+    ]
+  }
+}

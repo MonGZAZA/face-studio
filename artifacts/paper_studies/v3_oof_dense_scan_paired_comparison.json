@@ -1,0 +1,24 @@
+{
+  "comparison": "CGF-v3-Full minus B0",
+  "subjects": 232,
+  "paired": true,
+  "bootstrapResamples": 10000,
+  "metrics": {
+    "preIcp": {
+      "meanDeltaMm": -3.2222880438483994,
+      "ci95Mm": [
+        -3.316990256168205,
+        -3.1280527983888473
+      ],
+      "nImproved": 232
+    },
+    "postIcp": {
+      "meanDeltaMm": -2.674188403220012,
+      "ci95Mm": [
+        -2.944409803313942,
+        -2.4075461350381375
+      ],
+      "nImproved": 212
+    }
+  }
+}

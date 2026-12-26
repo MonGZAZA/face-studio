@@ -1,0 +1,1037 @@
+{
+  "study": "Frozen CGF-v3-Full neural five-view fusion under selected fifth-view policies",
+  "checkpoint": "artifacts\\cgf_v3_checkpoints\\CGF-v3-Full.pt",
+  "checkpointUse": "frozen; no parameters or OOD gate were fitted on validation subjects",
+  "subjects": 11,
+  "subjectIds": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "policies": [
+    "active_regional_gain",
+    "active_learned_utility",
+    "random",
+    "max_yaw_spread",
+    "oracle_geometry"
+  ],
+  "bootstrapResamples": 10000,
+  "summary": {
+    "active_regional_gain": {
+      "wholeFaceRmseMm": {
+        "mean": 7.791917349744682,
+        "bootstrap95Ci": [
+          7.117445640039179,
+          8.480591863474011
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 3.5454524168233066,
+        "bootstrap95Ci": [
+          2.958510411469315,
+          4.161090426362187
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 4.801433529658973,
+        "bootstrap95Ci": [
+          3.1953517669170255,
+          6.84487156320156
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 9.208797626446007,
+        "bootstrap95Ci": [
+          4.844624264103172,
+          14.004296433581258
+        ]
+      }
+    },
+    "active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "mean": 7.791876077665856,
+        "bootstrap95Ci": [
+          7.118766279952383,
+          8.497034620939942
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 3.6224450196972837,
+        "bootstrap95Ci": [
+          3.0246705495060313,
+          4.2204312354360445
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 3.7648764398229435,
+        "bootstrap95Ci": [
+          1.9545622060853238,
+          6.111323538352653
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 9.481119151068162,
+        "bootstrap95Ci": [
+          5.364961275567745,
+          14.0894575050207
+        ]
+      }
+    },
+    "random": {
+      "wholeFaceRmseMm": {
+        "mean": 8.15492128597205,
+        "bootstrap95Ci": [
+          7.355725877590165,
+          8.975769920622552
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 3.430360554552381,
+        "bootstrap95Ci": [
+          2.9561606808735896,
+          3.9113391339383794
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 5.777292905778707,
+        "bootstrap95Ci": [
+          3.7005405392231747,
+          8.029197242468408
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 11.813713166918378,
+        "bootstrap95Ci": [
+          6.289069735087671,
+          17.68186551480424
+        ]
+      }
+    },
+    "max_yaw_spread": {
+      "wholeFaceRmseMm": {
+        "mean": 7.781839588974887,
+        "bootstrap95Ci": [
+          7.05623494741959,
+          8.512966948255244
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 3.6514635685526926,
+        "bootstrap95Ci": [
+          3.034642846182238,
+          4.2812608545070985
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 4.116662298838413,
+        "bootstrap95Ci": [
+          2.6809656442287864,
+          5.934385450945425
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 9.82876689139387,
+        "bootstrap95Ci": [
+          5.36612411340081,
+          14.652579525642171
+        ]
+      }
+    },
+    "oracle_geometry": {
+      "wholeFaceRmseMm": {
+        "mean": 7.994008451160733,
+        "bootstrap95Ci": [
+          7.232026110848856,
+          8.776493079793251
+        ]
+      },
+      "noseRmseMm": {
+        "mean": 3.716180373477063,
+        "bootstrap95Ci": [
+          3.100624653269519,
+          4.3284069989557565
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "mean": 4.938377285239451,
+        "bootstrap95Ci": [
+          2.7774858142687773,
+          7.527465813630006
+        ]
+      },
+      "baryRefMapePercent": {
+        "mean": 11.205804726582569,
+        "bootstrap95Ci": [
+          6.586638330055387,
+          16.175184789612505
+        ]
+      }
+    }
+  },
+  "pairedContrastsSecondMinusFirst": {
+    "active_regional_gain_to_active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "meanDelta": -4.127207882500337e-05,
+        "bootstrap95Ci": [
+          -0.19333484193918823,
+          0.21156532619819862
+        ]
+      },
+      "noseRmseMm": {
+        "meanDelta": 0.07699260287397713,
+        "bootstrap95Ci": [
+          -0.013629216254684474,
+          0.18480276288317468
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "meanDelta": -1.0365570898360288,
+        "bootstrap95Ci": [
+          -2.2271634122397703,
+          -0.14208060088910396
+        ]
+      },
+      "baryRefMapePercent": {
+        "meanDelta": 0.2723215246221554,
+        "bootstrap95Ci": [
+          -0.03402301005775079,
+          0.6596987344005106
+        ]
+      }
+    },
+    "random_to_active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "meanDelta": -0.3630452083061923,
+        "bootstrap95Ci": [
+          -0.7375053678817848,
+          -0.006501999689252647
+        ]
+      },
+      "noseRmseMm": {
+        "meanDelta": 0.1920844651449025,
+        "bootstrap95Ci": [
+          -0.02934445837167243,
+          0.3950852008184113
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "meanDelta": -2.0124164659557624,
+        "bootstrap95Ci": [
+          -3.252372100227367,
+          -0.8442180336217184
+        ]
+      },
+      "baryRefMapePercent": {
+        "meanDelta": -2.3325940158502165,
+        "bootstrap95Ci": [
+          -4.130378087107551,
+          -0.7071982790355834
+        ]
+      }
+    },
+    "max_yaw_spread_to_active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "meanDelta": 0.010036488690969443,
+        "bootstrap95Ci": [
+          -0.21301189470263673,
+          0.25537989000706945
+        ]
+      },
+      "noseRmseMm": {
+        "meanDelta": -0.02901854885540921,
+        "bootstrap95Ci": [
+          -0.30325341600725464,
+          0.1824083073355629
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "meanDelta": -0.3517858590154694,
+        "bootstrap95Ci": [
+          -1.2166453866233604,
+          0.4078844887499034
+        ]
+      },
+      "baryRefMapePercent": {
+        "meanDelta": -0.34764774032570706,
+        "bootstrap95Ci": [
+          -1.0490896306272197,
+          0.3710337353260167
+        ]
+      }
+    },
+    "oracle_geometry_to_active_learned_utility": {
+      "wholeFaceRmseMm": {
+        "meanDelta": -0.20213237349487584,
+        "bootstrap95Ci": [
+          -0.6929056207051978,
+          0.2485391751034905
+        ]
+      },
+      "noseRmseMm": {
+        "meanDelta": -0.09373535377977969,
+        "bootstrap95Ci": [
+          -0.3681693399532719,
+          0.13904339964925655
+        ]
+      },
+      "tipProjectionErrorMm": {
+        "meanDelta": -1.1735008454165068,
+        "bootstrap95Ci": [
+          -1.8038917830006918,
+          -0.5577199653953355
+        ]
+      },
+      "baryRefMapePercent": {
+        "meanDelta": -1.7246855755144082,
+        "bootstrap95Ci": [
+          -2.7694905764166493,
+          -0.5971322838198457
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "subject": 1,
+      "initialViews": [
+        0,
+        8,
+        16,
+        17
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 9.129359748761113,
+          "noseRmseMm": 3.7931180449109334,
+          "tipProjectionErrorMm": 6.490018334523448,
+          "baryRefMapePercent": 17.28734296025769,
+          "selectedFifthView": 1,
+          "anchorRmseCm": 0.3570087066939747,
+          "displacementRetention": 0.8153895735740662,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 9.129359748761113,
+          "noseRmseMm": 3.7931180449109334,
+          "tipProjectionErrorMm": 6.490018334523448,
+          "baryRefMapePercent": 17.28734296025769,
+          "selectedFifthView": 1,
+          "anchorRmseCm": 0.3570087066939747,
+          "displacementRetention": 0.8153895735740662,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 9.799810928704371,
+          "noseRmseMm": 4.153483099979416,
+          "tipProjectionErrorMm": 8.736903704496306,
+          "baryRefMapePercent": 18.491446007757894,
+          "selectedFifthView": 13,
+          "anchorRmseCm": 0.31299647785867085,
+          "displacementRetention": 0.8303865790367126,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 9.129359748761113,
+          "noseRmseMm": 3.7931180449109334,
+          "tipProjectionErrorMm": 6.490018334523448,
+          "baryRefMapePercent": 17.28734296025769,
+          "selectedFifthView": 1,
+          "anchorRmseCm": 0.3570087066939747,
+          "displacementRetention": 0.8153895735740662,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 9.799810928704371,
+          "noseRmseMm": 4.153483099979416,
+          "tipProjectionErrorMm": 8.736903704496306,
+          "baryRefMapePercent": 18.491446007757894,
+          "selectedFifthView": 13,
+          "anchorRmseCm": 0.31299647785867085,
+          "displacementRetention": 0.8303865790367126,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 2,
+      "initialViews": [
+        8,
+        9,
+        18,
+        19
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 7.46026047248927,
+          "noseRmseMm": 1.9930249140317433,
+          "tipProjectionErrorMm": 3.171856050239935,
+          "baryRefMapePercent": 23.00629122124329,
+          "selectedFifthView": 22,
+          "anchorRmseCm": 0.2598924972440035,
+          "displacementRetention": 0.9122936129570007,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 7.46026047248927,
+          "noseRmseMm": 1.9930249140317433,
+          "tipProjectionErrorMm": 3.171856050239935,
+          "baryRefMapePercent": 23.00629122124329,
+          "selectedFifthView": 22,
+          "anchorRmseCm": 0.2598924972440035,
+          "displacementRetention": 0.9122936129570007,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 8.082076736267762,
+          "noseRmseMm": 2.2846405895272883,
+          "tipProjectionErrorMm": 9.597010010762668,
+          "baryRefMapePercent": 28.626835587827372,
+          "selectedFifthView": 15,
+          "anchorRmseCm": 0.2209458350079983,
+          "displacementRetention": 0.8615606427192688,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 7.46026047248927,
+          "noseRmseMm": 1.9930249140317433,
+          "tipProjectionErrorMm": 3.171856050239935,
+          "baryRefMapePercent": 23.00629122124329,
+          "selectedFifthView": 22,
+          "anchorRmseCm": 0.2598924972440035,
+          "displacementRetention": 0.9122936129570007,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 7.821048897561283,
+          "noseRmseMm": 2.1125924946907277,
+          "tipProjectionErrorMm": 6.182137542697188,
+          "baryRefMapePercent": 24.93795751298331,
+          "selectedFifthView": 2,
+          "anchorRmseCm": 0.28097703886015113,
+          "displacementRetention": 0.9269824624061584,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 5,
+      "initialViews": [
+        8,
+        13,
+        18,
+        21
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 7.958231854806605,
+          "noseRmseMm": 5.520121652458193,
+          "tipProjectionErrorMm": 2.011469006191696,
+          "baryRefMapePercent": 1.7916302516659433,
+          "selectedFifthView": 17,
+          "anchorRmseCm": 0.33330176725618293,
+          "displacementRetention": 0.8991096019744873,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 7.958231854806605,
+          "noseRmseMm": 5.520121652458193,
+          "tipProjectionErrorMm": 2.011469006191696,
+          "baryRefMapePercent": 1.7916302516659433,
+          "selectedFifthView": 17,
+          "anchorRmseCm": 0.33330176725618293,
+          "displacementRetention": 0.8991096019744873,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 8.369134295667736,
+          "noseRmseMm": 4.878279342277947,
+          "tipProjectionErrorMm": 0.437208208917653,
+          "baryRefMapePercent": 1.059330911953782,
+          "selectedFifthView": 22,
+          "anchorRmseCm": 0.31447375651419623,
+          "displacementRetention": 0.8536636233329773,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 7.958231854806605,
+          "noseRmseMm": 5.520121652458193,
+          "tipProjectionErrorMm": 2.011469006191696,
+          "baryRefMapePercent": 1.7916302516659433,
+          "selectedFifthView": 17,
+          "anchorRmseCm": 0.33330176725618293,
+          "displacementRetention": 0.8991096019744873,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 7.5509151956250555,
+          "noseRmseMm": 5.388281313707951,
+          "tipProjectionErrorMm": 3.481893983131304,
+          "baryRefMapePercent": 3.4587437348698735,
+          "selectedFifthView": 15,
+          "anchorRmseCm": 0.2513415086723156,
+          "displacementRetention": 0.915080189704895,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 6,
+      "initialViews": [
+        0,
+        6,
+        8,
+        17
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 9.388159704908874,
+          "noseRmseMm": 4.875974855670307,
+          "tipProjectionErrorMm": 13.258917312637916,
+          "baryRefMapePercent": 2.5427686456380827,
+          "selectedFifthView": 12,
+          "anchorRmseCm": 0.3173800486455976,
+          "displacementRetention": 0.8937535881996155,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 9.388159704908874,
+          "noseRmseMm": 4.875974855670307,
+          "tipProjectionErrorMm": 13.258917312637916,
+          "baryRefMapePercent": 2.5427686456380827,
+          "selectedFifthView": 12,
+          "anchorRmseCm": 0.3173800486455976,
+          "displacementRetention": 0.8937535881996155,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 10.864382688215343,
+          "noseRmseMm": 4.26490548142351,
+          "tipProjectionErrorMm": 13.715440364498246,
+          "baryRefMapePercent": 1.439896101325111,
+          "selectedFifthView": 7,
+          "anchorRmseCm": 0.23092592838176307,
+          "displacementRetention": 0.8303757905960083,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 9.976485982603212,
+          "noseRmseMm": 4.647217903791542,
+          "tipProjectionErrorMm": 11.413667346678448,
+          "baryRefMapePercent": 1.7410287747586572,
+          "selectedFifthView": 1,
+          "anchorRmseCm": 0.32454261734251794,
+          "displacementRetention": 0.8444421291351318,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 9.970317466713874,
+          "noseRmseMm": 4.699769009192422,
+          "tipProjectionErrorMm": 15.063466480260757,
+          "baryRefMapePercent": 2.627331831945956,
+          "selectedFifthView": 5,
+          "anchorRmseCm": 0.2663126806064846,
+          "displacementRetention": 0.849445641040802,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 7,
+      "initialViews": [
+        1,
+        2,
+        7,
+        14
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 8.495361354232433,
+          "noseRmseMm": 3.968360497574382,
+          "tipProjectionErrorMm": 1.6212441346801931,
+          "baryRefMapePercent": 8.895399082863786,
+          "selectedFifthView": 16,
+          "anchorRmseCm": 0.38351255259506817,
+          "displacementRetention": 0.8589658737182617,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 8.495361354232433,
+          "noseRmseMm": 3.968360497574382,
+          "tipProjectionErrorMm": 1.6212441346801931,
+          "baryRefMapePercent": 8.895399082863786,
+          "selectedFifthView": 16,
+          "anchorRmseCm": 0.38351255259506817,
+          "displacementRetention": 0.8589658737182617,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 8.308133511156177,
+          "noseRmseMm": 3.5801342372127305,
+          "tipProjectionErrorMm": 3.989731784474209,
+          "baryRefMapePercent": 10.673061075493361,
+          "selectedFifthView": 0,
+          "anchorRmseCm": 0.36654400428548206,
+          "displacementRetention": 0.8551916480064392,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 9.090899126155707,
+          "noseRmseMm": 5.1367443130408486,
+          "tipProjectionErrorMm": 2.6226664951493355,
+          "baryRefMapePercent": 6.8322127337922645,
+          "selectedFifthView": 5,
+          "anchorRmseCm": 0.376803892963517,
+          "displacementRetention": 0.8499139547348022,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 9.090899126155707,
+          "noseRmseMm": 5.1367443130408486,
+          "tipProjectionErrorMm": 2.6226664951493355,
+          "baryRefMapePercent": 6.8322127337922645,
+          "selectedFifthView": 5,
+          "anchorRmseCm": 0.376803892963517,
+          "displacementRetention": 0.8499139547348022,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 8,
+      "initialViews": [
+        5,
+        8,
+        16,
+        17
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 9.623139655015864,
+          "noseRmseMm": 4.184808503182048,
+          "tipProjectionErrorMm": 4.378466129408331,
+          "baryRefMapePercent": 20.00231646851034,
+          "selectedFifthView": 0,
+          "anchorRmseCm": 0.42391000841235604,
+          "displacementRetention": 0.8708038926124573,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 9.623139655015864,
+          "noseRmseMm": 4.184808503182048,
+          "tipProjectionErrorMm": 4.378466129408331,
+          "baryRefMapePercent": 20.00231646851034,
+          "selectedFifthView": 0,
+          "anchorRmseCm": 0.42391000841235604,
+          "displacementRetention": 0.8708038926124573,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 9.252999394365064,
+          "noseRmseMm": 4.1261501671136696,
+          "tipProjectionErrorMm": 4.741790810258713,
+          "baryRefMapePercent": 27.937807569886708,
+          "selectedFifthView": 23,
+          "anchorRmseCm": 0.2844198300553541,
+          "displacementRetention": 0.8679314255714417,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 8.629353284772098,
+          "noseRmseMm": 3.707312808285188,
+          "tipProjectionErrorMm": 4.268009240329615,
+          "baryRefMapePercent": 22.473875740048843,
+          "selectedFifthView": 18,
+          "anchorRmseCm": 0.3148085762003404,
+          "displacementRetention": 0.8498570919036865,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 8.411754928340706,
+          "noseRmseMm": 3.5740470580067676,
+          "tipProjectionErrorMm": 3.9621111352606277,
+          "baryRefMapePercent": 23.953337804351648,
+          "selectedFifthView": 7,
+          "anchorRmseCm": 0.28198157733112916,
+          "displacementRetention": 0.8682360053062439,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 9,
+      "initialViews": [
+        8,
+        20,
+        21,
+        23
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 6.036844431426577,
+          "noseRmseMm": 3.548623618586981,
+          "tipProjectionErrorMm": 6.551228230819429,
+          "baryRefMapePercent": 0.25473831112755585,
+          "selectedFifthView": 16,
+          "anchorRmseCm": 0.22713163625106217,
+          "displacementRetention": 0.9153187274932861,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 6.32384120887595,
+          "noseRmseMm": 3.9459253862044816,
+          "tipProjectionErrorMm": 0.8782716855700983,
+          "baryRefMapePercent": 1.5922283688984074,
+          "selectedFifthView": 2,
+          "anchorRmseCm": 0.22828618682278856,
+          "displacementRetention": 0.9262961745262146,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 5.8790066425228105,
+          "noseRmseMm": 3.3555963455900746,
+          "tipProjectionErrorMm": 3.854305896236635,
+          "baryRefMapePercent": 4.3671273268205635,
+          "selectedFifthView": 4,
+          "anchorRmseCm": 0.2494047106250739,
+          "displacementRetention": 0.9162901043891907,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 6.04795941140766,
+          "noseRmseMm": 3.4948664303458803,
+          "tipProjectionErrorMm": 4.657122133489338,
+          "baryRefMapePercent": 2.8997926313858224,
+          "selectedFifthView": 3,
+          "anchorRmseCm": 0.2441763421633815,
+          "displacementRetention": 0.9199252724647522,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 6.32384120887595,
+          "noseRmseMm": 3.9459253862044816,
+          "tipProjectionErrorMm": 0.8782716855700983,
+          "baryRefMapePercent": 1.5922283688984074,
+          "selectedFifthView": 2,
+          "anchorRmseCm": 0.22828618682278856,
+          "displacementRetention": 0.9262961745262146,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 10,
+      "initialViews": [
+        13,
+        17,
+        21,
+        22
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 6.907423599586952,
+          "noseRmseMm": 2.810527281061642,
+          "tipProjectionErrorMm": 3.327204478235789,
+          "baryRefMapePercent": 2.1972737839896617,
+          "selectedFifthView": 0,
+          "anchorRmseCm": 0.2742682024543889,
+          "displacementRetention": 1.0,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 6.907423599586952,
+          "noseRmseMm": 2.810527281061642,
+          "tipProjectionErrorMm": 3.327204478235789,
+          "baryRefMapePercent": 2.1972737839896617,
+          "selectedFifthView": 0,
+          "anchorRmseCm": 0.2742682024543889,
+          "displacementRetention": 1.0,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 8.182921788584517,
+          "noseRmseMm": 2.901874050163835,
+          "tipProjectionErrorMm": 6.277594700603018,
+          "baryRefMapePercent": 2.826453413444119,
+          "selectedFifthView": 1,
+          "anchorRmseCm": 0.2519793515448056,
+          "displacementRetention": 0.9168713092803955,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 6.907423599586952,
+          "noseRmseMm": 2.810527281061642,
+          "tipProjectionErrorMm": 3.327204478235789,
+          "baryRefMapePercent": 2.1972737839896617,
+          "selectedFifthView": 0,
+          "anchorRmseCm": 0.2742682024543889,
+          "displacementRetention": 1.0,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 8.972440275644066,
+          "noseRmseMm": 3.1320559435690183,
+          "tipProjectionErrorMm": 4.208503174001088,
+          "baryRefMapePercent": 5.230517577149052,
+          "selectedFifthView": 7,
+          "anchorRmseCm": 0.19546076485950706,
+          "displacementRetention": 0.8635895252227783,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 11,
+      "initialViews": [
+        4,
+        5,
+        16,
+        17
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 6.926774651338682,
+          "noseRmseMm": 2.563685540327521,
+          "tipProjectionErrorMm": 3.8181534576525813,
+          "baryRefMapePercent": 7.303714000840156,
+          "selectedFifthView": 21,
+          "anchorRmseCm": 0.3534308748182692,
+          "displacementRetention": 0.9520552158355713,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 6.526348335117422,
+          "noseRmseMm": 2.980562493387205,
+          "tipProjectionErrorMm": 0.5045103919299443,
+          "baryRefMapePercent": 7.739970609053581,
+          "selectedFifthView": 0,
+          "anchorRmseCm": 0.29374526498361037,
+          "displacementRetention": 0.9131170511245728,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 6.926774651338682,
+          "noseRmseMm": 2.563685540327521,
+          "tipProjectionErrorMm": 3.8181534576525813,
+          "baryRefMapePercent": 7.303714000840156,
+          "selectedFifthView": 21,
+          "anchorRmseCm": 0.3534308748182692,
+          "displacementRetention": 0.9520552158355713,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 6.519493581387551,
+          "noseRmseMm": 3.054070641231192,
+          "tipProjectionErrorMm": 2.2823982313164386,
+          "baryRefMapePercent": 8.791430838652925,
+          "selectedFifthView": 7,
+          "anchorRmseCm": 0.30732044683756526,
+          "displacementRetention": 0.9624808430671692,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 6.173114373358799,
+          "noseRmseMm": 2.7041332670337144,
+          "tipProjectionErrorMm": 0.6695584585084013,
+          "baryRefMapePercent": 11.472787766972248,
+          "selectedFifthView": 6,
+          "anchorRmseCm": 0.279182205761973,
+          "displacementRetention": 0.9550924897193909,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 12,
+      "initialViews": [
+        5,
+        7,
+        16,
+        23
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 6.895161325351725,
+          "noseRmseMm": 3.3964307893898833,
+          "tipProjectionErrorMm": 2.261341183316638,
+          "baryRefMapePercent": 4.218820546008217,
+          "selectedFifthView": 15,
+          "anchorRmseCm": 0.34922468201590495,
+          "displacementRetention": 0.9093427658081055,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 6.232246010907449,
+          "noseRmseMm": 3.5790920791279763,
+          "tipProjectionErrorMm": 0.6984545735364946,
+          "baryRefMapePercent": 5.814863761502909,
+          "selectedFifthView": 20,
+          "anchorRmseCm": 0.315367540208516,
+          "displacementRetention": 0.927738606929779,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 6.615123686086315,
+          "noseRmseMm": 3.243759921366598,
+          "tipProjectionErrorMm": 0.8010138001401756,
+          "baryRefMapePercent": 7.694194672285559,
+          "selectedFifthView": 13,
+          "anchorRmseCm": 0.27544410543775866,
+          "displacementRetention": 0.9327484369277954,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 6.232246010907449,
+          "noseRmseMm": 3.5790920791279763,
+          "tipProjectionErrorMm": 0.6984545735364946,
+          "baryRefMapePercent": 5.814863761502909,
+          "selectedFifthView": 20,
+          "anchorRmseCm": 0.315367540208516,
+          "displacementRetention": 0.927738606929779,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 6.43498545921263,
+          "noseRmseMm": 3.690417043109762,
+          "tipProjectionErrorMm": 1.0269603451503393,
+          "baryRefMapePercent": 7.017841115422896,
+          "selectedFifthView": 1,
+          "anchorRmseCm": 0.3191779350148659,
+          "displacementRetention": 0.9149953722953796,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    },
+    {
+      "subject": 13,
+      "initialViews": [
+        2,
+        8,
+        11,
+        23
+      ],
+      "policies": {
+        "active_regional_gain": {
+          "wholeFaceRmseMm": 6.890374049273415,
+          "noseRmseMm": 2.3453008878627393,
+          "tipProjectionErrorMm": 5.925870508542744,
+          "baryRefMapePercent": 13.796478618761343,
+          "selectedFifthView": 18,
+          "anchorRmseCm": 0.32150746200487124,
+          "displacementRetention": 0.9041567444801331,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "active_learned_utility": {
+          "wholeFaceRmseMm": 7.666264909622502,
+          "noseRmseMm": 2.19537950906121,
+          "tipProjectionErrorMm": 5.073228741098539,
+          "baryRefMapePercent": 13.422225508126084,
+          "selectedFifthView": 1,
+          "anchorRmseCm": 0.3125037378865761,
+          "displacementRetention": 0.8701913952827454,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "random": {
+          "wholeFaceRmseMm": 7.42376982278377,
+          "noseRmseMm": 2.381457325093604,
+          "tipProjectionErrorMm": 7.581069225525564,
+          "baryRefMapePercent": 19.530978168467538,
+          "selectedFifthView": 3,
+          "anchorRmseCm": 0.2787894931655899,
+          "displacementRetention": 0.8835827112197876,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "max_yaw_spread": {
+          "wholeFaceRmseMm": 7.648522405846155,
+          "noseRmseMm": 2.430003185794484,
+          "tipProjectionErrorMm": 4.34041939753201,
+          "baryRefMapePercent": 15.280693108034548,
+          "selectedFifthView": 22,
+          "anchorRmseCm": 0.37102319416223273,
+          "displacementRetention": 0.8739779591560364,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        },
+        "oracle_geometry": {
+          "wholeFaceRmseMm": 7.3849651025756256,
+          "noseRmseMm": 2.340535179712589,
+          "tipProjectionErrorMm": 7.489677133408513,
+          "baryRefMapePercent": 17.649447538264717,
+          "selectedFifthView": 10,
+          "anchorRmseCm": 0.28851583471825626,
+          "displacementRetention": 0.8753520250320435,
+          "topologyFlips": 0,
+          "oodConfidence": 1.0
+        }
+      }
+    }
+  ],
+  "inputProtocol": "Use the five selected detector-valid 24-camera views. Transform normalized MediaPipe 468 landmarks to canonical handed coordinates; estimate m_full from the five views aligned to the saved canonical template; derive X_views, rays and visibility with the existing geometric-cache alignment; set m_loo to the four-view means; rebuild the frozen 20D features; run the exact saved CGF-v3-Full encoder, Stage 1 fusion, Stage 2 refiner with RDF domain and saved OOD gate, and topology guard. Target scans are used only for scoring.",
+  "scoringProtocol": "For comparability with the DLT fifth-view benchmark, similarity-align the neural prediction to the same four upper-face anchors before computing whole-face/nose RMSE, nasal-tip projection error, and scan-reference bary ratio APE.",
+  "limitations": [
+    "The reconstructed m_full/m_loo inputs are means of selected per-view MediaPipe 3D landmarks, not a replay of the original FaceStudio baseline mesh generator; this is an explicit input-distribution approximation.",
+    "The cameras are the staged calibrated 24-camera pool, not user phone captures.",
+    "The 24-camera validation manifest has 13 held-out source identities; subjects 3 and 4 lack cached five-view replay targets/predictions. The source-identity audit confirms no overlap with the official training manifest, and the 11 available locked-validation targets are scored.",
+    "The per-subject ground-truth-oracle fifth view is target-selected and remains non-deployable."
+  ]
+}

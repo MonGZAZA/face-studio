@@ -1,0 +1,108 @@
+% Requires \usepackage{booktabs}; tables are intentionally explicit about unavailable analyses.
+\begin{table}[ht]
+\centering\small\resizebox{\textwidth}{!}{\begin{tabular}{llrllllll}\toprule
+Model & Split & n & Dense pre-ICP mm [CI] & Dense post-ICP mm [CI] & 468 RMSE mm [CI] & refRatio APE [CI] & baryRef APE & tgtRatio APE [CI] \\ \midrule
+B0 & oof & 232 & 5.815 [5.686,5.945] & 5.365 [5.154,5.579] & 10.546 [10.306,10.784] & 12.12\% [11.11,13.16] & 12.12\% [11.10,13.17] & 5.46\% [4.91,6.02] \\
+CGF-v3 Full & oof & 232 & 2.593 [2.492,2.699] & 2.691 [2.573,2.814] & 5.913 [5.758,6.075] & 10.07\% [9.16,11.00] & 9.59\% & 4.69\% [4.23,5.16] \\
+CGF-v5 Stage 1 & oof & 232 & 5.194 [5.051,5.340] & 5.801 [5.576,6.026] & 8.934 [8.722,9.149] & 11.09\% [10.14,12.09] & 11.02\% & 5.00\% [4.49,5.53] \\
+CGF-v5 E3-Control & oof & 232 & 2.495 [2.395,2.600] & 2.710 [2.585,2.839] & 5.729 [5.581,5.885] & 9.99\% [9.06,10.92] & 9.49\% & 4.68\% [4.24,5.14] \\
+CGF-v5 Full & oof & 232 & 2.427 [2.330,2.527] & 2.689 [2.560,2.822] & 5.557 [5.407,5.709] & 10.03\% [9.08,10.97] & 9.48\% & 4.58\% [4.10,5.08] \\
+B0 & locked & 11 & 5.718 [5.185,6.304] & 5.414 [4.594,6.179] & 10.937 [9.648,12.167] & 14.95\% [9.34,21.34] & 15.00\% [9.54,21.14] & 7.18\% [3.68,11.21] \\
+CGF-v3 Full & locked & 11 & 2.669 [2.263,3.118] & 2.513 [2.065,3.026] & 6.126 [5.473,6.697] & 12.46\% [6.80,18.75] & 11.84\% & 6.61\% [3.59,9.95] \\
+CGF-v5 Stage 1 & locked & 11 & 5.205 [4.526,5.924] & 5.576 [4.677,6.319] & 9.127 [8.018,10.246] & 13.29\% [7.55,19.60] & 13.02\% & 6.95\% [3.72,10.73] \\
+CGF-v5 E3-Control & locked & 11 & 2.585 [2.179,3.035] & 2.930 [2.338,3.615] & 5.933 [5.314,6.520] & 12.78\% [7.23,18.92] & 11.97\% & 6.55\% [3.16,10.43] \\
+CGF-v5 Full & locked & 11 & 2.628 [2.219,3.080] & 3.030 [2.292,3.875] & 5.947 [5.440,6.464] & 12.26\% [6.75,18.34] & 11.49\% & 6.35\% [3.14,9.92] \\
+CGF-v5.1 Stage 1 & oof & 232 & 5.214 [5.071,5.359] & 5.785 [5.563,6.009] & 8.937 [8.727,9.151] & 10.98\% [10.02,11.94] & 10.93\% & 4.95\% [4.45,5.47] \\
+CGF-v5.1 E3-Control & oof & 232 & 2.514 [2.412,2.622] & 2.722 [2.595,2.851] & 5.761 [5.607,5.914] & 10.01\% [9.09,10.95] & 9.49\% & 4.70\% [4.26,5.17] \\
+CGF-v5.1 Full & oof & 232 & 2.452 [2.354,2.554] & 2.705 [2.576,2.836] & 5.591 [5.443,5.739] & 9.97\% [9.03,10.93] & 9.44\% & 4.59\% [4.12,5.08] \\
+CGF-v5.1 Stage 1 & locked & 11 & 5.175 [4.496,5.876] & 5.776 [5.130,6.393] & 9.082 [8.015,10.186] & 13.40\% [7.96,19.37] & 13.13\% & 6.66\% [3.48,10.46] \\
+CGF-v5.1 E3-Control & locked & 11 & 2.597 [2.195,3.037] & 2.943 [2.352,3.632] & 5.952 [5.312,6.587] & 12.55\% [6.92,18.83] & 11.76\% & 6.36\% [2.92,10.21] \\
+CGF-v5.1 Full & locked & 11 & 2.645 [2.251,3.091] & 3.153 [2.371,4.048] & 6.043 [5.542,6.573] & 12.30\% [7.14,17.93] & 11.49\% & 5.98\% [3.00,9.48] \\
+\bottomrule\end{tabular}}
+\medskip
+\resizebox{\textwidth}{!}{\begin{tabular}{llrr}\toprule
+Split & Paired contrast & Pre-ICP delta [95\% CI] mm & Post-ICP delta [95\% CI] mm \\ \midrule
+oof & CGF-v3 Full - B0 & -3.222 [-3.318,-3.130] & -2.674 [-2.936,-2.415] \\
+oof & CGF-v5 Full - B0 & -3.388 [-3.487,-3.290] & -2.676 [-2.949,-2.396] \\
+oof & CGF-v5 Full - CGF-v5 E3-Control & -0.067 [-0.125,-0.010] & -0.021 [-0.101,0.062] \\
+oof & CGF-v5.1 Full - B0 & -3.363 [-3.462,-3.266] & -2.660 [-2.930,-2.396] \\
+oof & CGF-v5.1 Full - CGF-v5.1 E3-Control & -0.062 [-0.122,0.000] & -0.017 [-0.092,0.063] \\
+locked & CGF-v3 Full - B0 & -3.049 [-3.410,-2.692] & -2.901 [-3.991,-1.688] \\
+locked & CGF-v5 Full - B0 & -3.090 [-3.537,-2.664] & -2.384 [-3.564,-1.086] \\
+locked & CGF-v5 Full - CGF-v5 E3-Control & 0.043 [-0.118,0.164] & 0.100 [-0.208,0.489] \\
+locked & CGF-v5.1 Full - B0 & -3.073 [-3.519,-2.635] & -2.261 [-3.533,-0.884] \\
+locked & CGF-v5.1 Full - CGF-v5.1 E3-Control & 0.048 [-0.101,0.195] & 0.210 [-0.020,0.553] \\
+\bottomrule\end{tabular}}
+\medskip
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrr}\toprule
+Split & Paired contrast & 468 RMSE delta mm [95\% CI] & refRatio APE delta pp [95\% CI] & tgtRatio APE delta pp [95\% CI] \\ \midrule
+oof & CGF-v3 Full - B0 & -4.633 [-4.837,-4.421] & -2.051 [-2.419,-1.671] & -0.772 [-1.160,-0.378] \\
+oof & CGF-v5 Full - B0 & -4.989 [-5.183,-4.793] & -2.095 [-2.463,-1.715] & -0.876 [-1.257,-0.493] \\
+oof & CGF-v5 Full - CGF-v5 E3-Control & -0.172 [-0.256,-0.088] & 0.035 [-0.194,0.263] & -0.100 [-0.290,0.092] \\
+oof & CGF-v5.1 Full - B0 & -4.955 [-5.150,-4.755] & -2.150 [-2.526,-1.783] & -0.866 [-1.258,-0.479] \\
+oof & CGF-v5.1 Full - CGF-v5.1 E3-Control & -0.169 [-0.257,-0.084] & -0.036 [-0.261,0.191] & -0.111 [-0.304,0.076] \\
+locked & CGF-v3 Full - B0 & -4.811 [-5.799,-3.822] & -2.491 [-4.022,-0.606] & -0.563 [-2.533,1.519] \\
+locked & CGF-v5 Full - B0 & -4.991 [-5.938,-4.071] & -2.686 [-4.257,-0.797] & -0.828 [-2.900,1.272] \\
+locked & CGF-v5 Full - CGF-v5 E3-Control & 0.013 [-0.172,0.219] & -0.512 [-1.096,0.103] & -0.206 [-0.800,0.419] \\
+locked & CGF-v5.1 Full - B0 & -4.895 [-5.861,-3.965] & -2.648 [-4.194,-0.790] & -1.198 [-3.179,0.830] \\
+locked & CGF-v5.1 Full - CGF-v5.1 E3-Control & 0.090 [-0.267,0.479] & -0.247 [-1.062,0.686] & -0.383 [-1.165,0.509] \\
+\bottomrule\end{tabular}}\caption{Means and 10,000-resample subject-bootstrap CIs for dense scan distances, 468 RMSE, and direct/mapped ratio APE where prediction rows are available. BaryRef values are point estimates except B0, which has a subject-bootstrap CI. Dense and 468/ratio paired contrasts use matched subjects; regional paired dense CIs are in dense\_scan\_all\_model\_paired\_comparisons.json.}
+\end{table}
+
+\begin{table}[ht]
+\centering\small\resizebox{\textwidth}{!}{\begin{tabular}{llrrrr}\toprule
+Analysis & Protocol & Spearman [95\% CI] & Pearson & Sign acc. & Pairwise acc. \\ \midrule
+CGF LOO vs full & subset-mean proxy & 0.240 [0.125,0.411] & 0.428 & 77.5\% & 58.8\% \\
+CGF truncated vs full & subset-mean proxy & 0.152 [0.045,0.312] & 0.392 & 85.0\% & 55.8\% \\
+E3 LOO vs full & subset-mean proxy & 0.260 [0.144,0.406] & 0.505 & 82.5\% & 59.1\% \\
+E3 truncated vs full & subset-mean proxy & 0.156 [0.050,0.282] & 0.463 & 85.0\% & 55.4\% \\
+B0 LOO vs full & exact fuseShape & 0.755 [0.712,0.801] & 0.883 & 92.5\% & 78.1\% \\
+B0 Ridge u\_hat vs full & exact fuseShape & 0.721 [0.686,0.769] & 0.886 & 90.0\% & 76.8\% \\
+B0 LOO vs truncated & exact fuseShape & 0.903 [0.852,0.925] & 0.968 & 100.0\% & 86.2\% \\
+B0 truncated vs full & exact fuseShape & 0.913 [0.897,0.938] & 0.958 & 92.5\% & 86.6\% \\
+v5 Stage1 LOO vs full & exact fuseShape & 0.716 [0.652,0.761] & 0.859 & 95.0\% & 76.9\% \\
+v5 U\_aniso vs full & exact fuseShape & 0.224 [0.145,0.340] & 0.306 & 85.0\% & 56.2\% \\
+v5 truncated vs full & exact fuseShape & 0.862 [0.811,0.912] & 0.953 & 95.0\% & 83.1\% \\
+Saved Agent1 v5 LOO vs full & frozen checkpoint, locked n=11 & 0.550 [0.376,0.664] & 0.527 & 85.0\% & 68.4\% \\
+Saved Agent1 v5 U\_aniso vs full & frozen checkpoint, locked n=11 & 0.073 [-0.140,0.271] & 0.061 & 77.5\% & 50.7\% \\
+Saved Agent1 v5 truncated vs full & frozen checkpoint, locked n=11 & 0.805 [0.637,0.824] & 0.667 & 80.0\% & 79.5\% \\
+\bottomrule\end{tabular}}
+\medskip\textbf{Five-photo MICA transfer (n=13; paired candidate-minus-uniform CIs)}\par
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+Fusion & Direct scan ratio MAPE \% [95\% CI] & Aligned 4-anchor RMSE mm [95\% CI] & Paired delta MAPE / RMSE \\ \midrule
+Uniform & 12.05 [8.44,15.52] & 1.830 [1.583,2.085] & reference \\
+Frozen v5 Stage1 U & 12.01 [8.47,15.49] & 1.800 [1.559,2.041] & -0.038 [-0.341,+0.249] pp / -0.030 [-0.066,+0.001] mm \\
+Frozen v5 Full U & 12.01 [8.54,15.36] & 1.800 [1.558,2.040] & -0.038 [-0.341,+0.249] pp / -0.030 [-0.066,+0.001] mm \\
+\bottomrule\end{tabular}}\caption{Shapley rows use subject-paired bootstrap intervals. Exact B0 and fold-isolated v5 Stage1 rows use production fuseShape; stereo-valid truncation averages added coalition sizes three to five. MICA uses five hash-matched metric anchor predictions per subject and frozen utility weights without MICA-set fitting. One missing extreme-view detection for each of subjects 3 and 4 is recovered by the same frozen MediaPipe task on a manifest bbox expanded by 15 percent.}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize\resizebox{\textwidth}{!}{\begin{tabular}{lllrrrrr}\toprule
+Regime & Model & Policy & Whole RMSE mm & Nose RMSE mm & Dense surface RMSE mm & Tip error mm & baryRef APE \% \\ \midrule
+Clean frontal cluster & v5 Stage1 & Random & 9.740 & 5.267 & 6.301 & 5.936 & 12.657 \\
+Clean frontal cluster & v5 Stage1 & Max yaw & 10.064 & 4.924 & 6.814 & 4.071 & 12.733 \\
+Clean frontal cluster & v5 Stage1 & Eigenvalue gain & 9.738 & 4.953 & 6.317 & 4.407 & 12.545 \\
+Clean frontal cluster & v5 Stage1 & Combined v5 & 9.666 & 5.344 & 6.144 & 5.554 & 13.393 \\
+Clean frontal cluster & v5 Stage1 & Neural oracle Stage1 & 9.243 & 4.979 & 6.136 & 4.027 & 12.148 \\
+Clean frontal cluster & v5 Stage1 & Neural oracle Full & 9.926 & 4.962 & 6.810 & 3.853 & 12.799 \\
+Clean frontal cluster & v5 Full & Random & 7.260 & 3.219 & 3.353 & 3.363 & 11.494 \\
+Clean frontal cluster & v5 Full & Max yaw & 6.546 & 2.428 & 3.328 & 1.595 & 11.380 \\
+Clean frontal cluster & v5 Full & Eigenvalue gain & 7.204 & 3.031 & 3.571 & 2.589 & 11.840 \\
+Clean frontal cluster & v5 Full & Combined v5 & 7.177 & 3.009 & 3.372 & 3.289 & 12.302 \\
+Clean frontal cluster & v5 Full & Neural oracle Stage1 & 6.569 & 2.879 & 3.281 & 2.734 & 11.428 \\
+Clean frontal cluster & v5 Full & Neural oracle Full & 5.949 & 2.406 & 2.970 & 2.568 & 11.674 \\
+Quality heterogeneous & v5 Stage1 & Random & 9.908 & 5.162 & 6.565 & 5.091 & 13.229 \\
+Quality heterogeneous & v5 Stage1 & Max yaw & 9.749 & 4.971 & 6.477 & 4.771 & 13.220 \\
+Quality heterogeneous & v5 Stage1 & Eigenvalue gain & 9.666 & 5.003 & 6.181 & 5.693 & 12.384 \\
+Quality heterogeneous & v5 Stage1 & Combined v5 & 9.666 & 5.344 & 6.144 & 5.554 & 13.393 \\
+Quality heterogeneous & v5 Stage1 & Neural oracle Stage1 & 9.282 & 5.160 & 6.072 & 4.975 & 12.884 \\
+Quality heterogeneous & v5 Stage1 & Neural oracle Full & 9.707 & 4.913 & 6.603 & 3.361 & 12.932 \\
+Quality heterogeneous & v5 Full & Random & 7.279 & 3.189 & 3.693 & 2.246 & 12.140 \\
+Quality heterogeneous & v5 Full & Max yaw & 6.813 & 2.690 & 3.449 & 2.540 & 11.760 \\
+Quality heterogeneous & v5 Full & Eigenvalue gain & 7.284 & 3.045 & 3.528 & 2.570 & 11.717 \\
+Quality heterogeneous & v5 Full & Combined v5 & 7.177 & 3.009 & 3.372 & 3.289 & 12.302 \\
+Quality heterogeneous & v5 Full & Neural oracle Stage1 & 6.815 & 3.075 & 3.307 & 2.694 & 12.048 \\
+Quality heterogeneous & v5 Full & Neural oracle Full & 6.014 & 2.673 & 2.985 & 2.293 & 12.116 \\
+\bottomrule\end{tabular}}\caption{Exact production fuseShape replay on 11 locked subjects. Candidate selection is target-free except for the explicitly evaluation-only neural oracles. Ten-thousand-resample subject-bootstrap intervals are in REPORT.md and the JSON artifact; quality degradation is synthetic.}
+\end{table}

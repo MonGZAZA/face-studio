@@ -1,0 +1,1777 @@
+{
+  "dataset": "RealDenseFace-Ava256 locked validation",
+  "subjects": 11,
+  "methods": [
+    "B0",
+    "CGF-v3-E3-Control",
+    "CGF-v3-Full"
+  ],
+  "protocol": "For each subject and k, choose k of five views without replacement and add independent N(0, 0.8 cm) noise to their 468x3 aligned meshes. Add the existing +2.5 feature perturbation to feature indices 15, 17, and 18 for those views. One corruption realization per subject/k is shared by all methods. B0, E3, and Full are evaluated on each identical realization. Subject bootstrap uses 10,000 paired resamples.",
+  "seed": 20261226,
+  "bootstrapResamples": 10000,
+  "rows": [
+    {
+      "subject": 1,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 11.645944834568901,
+      "noseRmseMm": 3.996361967283142,
+      "refRatioApePercent": 28.052875773683784,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.034991337891437,
+      "noseRmseMm": 2.7317433012378114,
+      "refRatioApePercent": 26.07252177537036,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.062636121245573,
+      "noseRmseMm": 1.8995928644559648,
+      "refRatioApePercent": 27.382789633281448,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 11.664972232837643,
+      "noseRmseMm": 4.08241055112145,
+      "refRatioApePercent": 26.98607970799747,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.1422963118524905,
+      "noseRmseMm": 2.417187870588275,
+      "refRatioApePercent": 23.452839758192923,
+      "oodConfidence": 0.9225100874900818,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.0375947153693215,
+      "noseRmseMm": 1.5114917943581705,
+      "refRatioApePercent": 26.211249715354157,
+      "oodConfidence": 0.9511374831199646,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 11.674044929013558,
+      "noseRmseMm": 4.11076931322353,
+      "refRatioApePercent": 28.15153868766158,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.819553252472396,
+      "noseRmseMm": 1.835222155592545,
+      "refRatioApePercent": 25.588948183867586,
+      "oodConfidence": 0.38989076018333435,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.837350667225744,
+      "noseRmseMm": 1.8474547142871263,
+      "refRatioApePercent": 25.18725020380328,
+      "oodConfidence": 0.3992823362350464,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 11.700940376917224,
+      "noseRmseMm": 4.1124137639982985,
+      "refRatioApePercent": 26.267955074322245,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.338603413405292,
+      "noseRmseMm": 2.624439889900762,
+      "refRatioApePercent": 26.950024820481346,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 1,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.5733044033080965,
+      "noseRmseMm": 1.637195495590986,
+      "refRatioApePercent": 25.953829857922962,
+      "oodConfidence": 0.0505787692964077,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 13.203888760959684,
+      "noseRmseMm": 3.939282585430308,
+      "refRatioApePercent": 29.22486235014916,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.0350302765012644,
+      "noseRmseMm": 1.7541967666817797,
+      "refRatioApePercent": 24.370097679808424,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.102250503507421,
+      "noseRmseMm": 1.5014883146073976,
+      "refRatioApePercent": 25.607700914418572,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 13.22257828756774,
+      "noseRmseMm": 4.014350277858822,
+      "refRatioApePercent": 30.070135006287902,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.065658217528949,
+      "noseRmseMm": 1.7842469509971093,
+      "refRatioApePercent": 25.277538688196977,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.010122104196212,
+      "noseRmseMm": 1.4898631469629742,
+      "refRatioApePercent": 25.14977697277829,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 13.226971579723582,
+      "noseRmseMm": 4.086667307833076,
+      "refRatioApePercent": 29.128871178405813,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 8.60135031440817,
+      "noseRmseMm": 2.114684674423003,
+      "refRatioApePercent": 21.91549532991932,
+      "oodConfidence": 0.12127825617790222,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 8.436897629505388,
+      "noseRmseMm": 1.816504311709389,
+      "refRatioApePercent": 23.78810704924299,
+      "oodConfidence": 0.1407375931739807,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 13.239981790220938,
+      "noseRmseMm": 3.989740077987441,
+      "refRatioApePercent": 27.983086965482173,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 9.075226131211998,
+      "noseRmseMm": 1.9396538737010185,
+      "refRatioApePercent": 23.412223641442374,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 2,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.766069262349001,
+      "noseRmseMm": 1.7793487893902469,
+      "refRatioApePercent": 23.965905454974013,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 9.427385108847826,
+      "noseRmseMm": 5.273876927794637,
+      "refRatioApePercent": 6.324385210573924,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.3956109631978055,
+      "noseRmseMm": 2.0496888802858337,
+      "refRatioApePercent": 3.296675850784614,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.357708630057014,
+      "noseRmseMm": 1.9831628585050634,
+      "refRatioApePercent": 3.933477435855637,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 9.416794775960282,
+      "noseRmseMm": 5.270379619732829,
+      "refRatioApePercent": 5.748703330560256,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.967436384353543,
+      "noseRmseMm": 2.0798605762132585,
+      "refRatioApePercent": 3.179815215800841,
+      "oodConfidence": 0.750785231590271,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.386504129915471,
+      "noseRmseMm": 2.123839121608463,
+      "refRatioApePercent": 2.8576236864132687,
+      "oodConfidence": 0.7648239135742188,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 9.467109300525658,
+      "noseRmseMm": 5.347421304952532,
+      "refRatioApePercent": 8.54532901431484,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.660421169885372,
+      "noseRmseMm": 2.851477269669191,
+      "refRatioApePercent": 2.425483453944488,
+      "oodConfidence": 0.08825673907995224,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.101630214579842,
+      "noseRmseMm": 3.470000675898243,
+      "refRatioApePercent": 5.4379807609607145,
+      "oodConfidence": 0.08279109001159668,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 9.480105720403987,
+      "noseRmseMm": 5.406919935539888,
+      "refRatioApePercent": 7.597629660000127,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.689564396991036,
+      "noseRmseMm": 3.0224105585596615,
+      "refRatioApePercent": 3.3135238946038426,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 5,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.239719824948771,
+      "noseRmseMm": 3.365682621928677,
+      "refRatioApePercent": 2.4194981632565726,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 14.345827558708544,
+      "noseRmseMm": 5.9982310437313195,
+      "refRatioApePercent": 3.1784700245984787,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 9.401453378933462,
+      "noseRmseMm": 2.577244909861298,
+      "refRatioApePercent": 1.0931450213019223,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.604738689130447,
+      "noseRmseMm": 1.958869052269085,
+      "refRatioApePercent": 0.3826443970258553,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 14.358702326334651,
+      "noseRmseMm": 6.02042348897316,
+      "refRatioApePercent": 2.1028553991771393,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 9.694282245377245,
+      "noseRmseMm": 2.792632771196901,
+      "refRatioApePercent": 1.240102501062712,
+      "oodConfidence": 0.9444764256477356,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 9.343928671294819,
+      "noseRmseMm": 2.050492417153393,
+      "refRatioApePercent": 0.1541600246631858,
+      "oodConfidence": 0.9545193314552307,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 14.31963648290062,
+      "noseRmseMm": 5.988309632285029,
+      "refRatioApePercent": 4.04983539691095,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 9.374580091547523,
+      "noseRmseMm": 2.2013058275049033,
+      "refRatioApePercent": 0.20665395714221102,
+      "oodConfidence": 0.2879730463027954,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 8.519242111816858,
+      "noseRmseMm": 2.256311549549603,
+      "refRatioApePercent": 0.1912470129000532,
+      "oodConfidence": 0.27440518140792847,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 14.39256073854801,
+      "noseRmseMm": 6.1263824886802976,
+      "refRatioApePercent": 0.04158638688787075,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 10.060570793157314,
+      "noseRmseMm": 2.354191891697729,
+      "refRatioApePercent": 1.6878815278156933,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 6,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 10.041604169605272,
+      "noseRmseMm": 1.9155777507598781,
+      "refRatioApePercent": 0.8100625273170348,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 11.726838264430892,
+      "noseRmseMm": 4.777525176429702,
+      "refRatioApePercent": 8.786139479155008,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.905710044139592,
+      "noseRmseMm": 2.579300114371053,
+      "refRatioApePercent": 13.067531551682487,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.261474231700149,
+      "noseRmseMm": 1.9157634798530863,
+      "refRatioApePercent": 13.836062053448273,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 11.74379427232048,
+      "noseRmseMm": 4.818700531097321,
+      "refRatioApePercent": 8.716026444082935,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 8.110690248552764,
+      "noseRmseMm": 2.4424663743420068,
+      "refRatioApePercent": 12.815410512678827,
+      "oodConfidence": 0.8863420486450195,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.0245663369704765,
+      "noseRmseMm": 1.7322789798485534,
+      "refRatioApePercent": 13.449705974127802,
+      "oodConfidence": 0.8547849059104919,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 11.72334597504098,
+      "noseRmseMm": 4.864313178082197,
+      "refRatioApePercent": 8.579168366852697,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.6336465943592655,
+      "noseRmseMm": 1.9090956072017127,
+      "refRatioApePercent": 10.532685972710553,
+      "oodConfidence": 0.4548269212245941,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.247127002763756,
+      "noseRmseMm": 1.7831797170477326,
+      "refRatioApePercent": 11.567001042384339,
+      "oodConfidence": 0.44651347398757935,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 11.77193015411433,
+      "noseRmseMm": 4.78605620602572,
+      "refRatioApePercent": 9.001796624973801,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.804800886538342,
+      "noseRmseMm": 2.31708512799683,
+      "refRatioApePercent": 13.122709383279851,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 7,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.803174889388584,
+      "noseRmseMm": 1.9119715323520639,
+      "refRatioApePercent": 13.111738250615012,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 10.956588839496344,
+      "noseRmseMm": 4.713489647899892,
+      "refRatioApePercent": 32.95709288550404,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.079274376334101,
+      "noseRmseMm": 3.0553401141937404,
+      "refRatioApePercent": 27.947915683535918,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.871860419188069,
+      "noseRmseMm": 2.3252146886867506,
+      "refRatioApePercent": 29.544179739758402,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 10.994414282270032,
+      "noseRmseMm": 4.743452348686505,
+      "refRatioApePercent": 29.947078207738187,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.292017387348421,
+      "noseRmseMm": 2.8926708605912714,
+      "refRatioApePercent": 30.807203602582376,
+      "oodConfidence": 0.6440175771713257,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.946530235903344,
+      "noseRmseMm": 2.201130691313752,
+      "refRatioApePercent": 29.031028062876008,
+      "oodConfidence": 0.728471577167511,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 11.03490396407907,
+      "noseRmseMm": 4.714714118669475,
+      "refRatioApePercent": 31.512364383808023,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.786423960569369,
+      "noseRmseMm": 2.27724935759918,
+      "refRatioApePercent": 30.97426090813149,
+      "oodConfidence": 0.08910733461380005,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.776335545241539,
+      "noseRmseMm": 2.074298301932154,
+      "refRatioApePercent": 28.8509092047333,
+      "oodConfidence": 0.09847964346408844,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 11.065960772548795,
+      "noseRmseMm": 4.875877338416786,
+      "refRatioApePercent": 32.954385433160404,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.537360057252838,
+      "noseRmseMm": 2.7285674686189934,
+      "refRatioApePercent": 29.52559054309272,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 8,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.003700391260665,
+      "noseRmseMm": 1.9523774402451672,
+      "refRatioApePercent": 30.878448830332417,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 8.424007396503082,
+      "noseRmseMm": 5.565682949164348,
+      "refRatioApePercent": 4.473717549229161,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.648058635446014,
+      "noseRmseMm": 2.1136534050677893,
+      "refRatioApePercent": 2.2051558575092,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.583478927390307,
+      "noseRmseMm": 2.3223519656256655,
+      "refRatioApePercent": 0.11350671207300822,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 8.444250227066469,
+      "noseRmseMm": 5.612607268907803,
+      "refRatioApePercent": 2.5234671668742603,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.444582622877659,
+      "noseRmseMm": 1.923089614272815,
+      "refRatioApePercent": 3.836142788313146,
+      "oodConfidence": 0.9140629768371582,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.2073999774554345,
+      "noseRmseMm": 2.2733542256099053,
+      "refRatioApePercent": 0.20508530567326932,
+      "oodConfidence": 0.8473938703536987,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 8.432259855581073,
+      "noseRmseMm": 5.595944207666985,
+      "refRatioApePercent": 4.531596791519976,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.961774128535465,
+      "noseRmseMm": 2.183126751986973,
+      "refRatioApePercent": 2.3533374630595016,
+      "oodConfidence": 0.7577165961265564,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.719113994038615,
+      "noseRmseMm": 2.813895686061638,
+      "refRatioApePercent": 0.25025897979322753,
+      "oodConfidence": 0.7456779479980469,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 8.452526736739637,
+      "noseRmseMm": 5.649126242142995,
+      "refRatioApePercent": 5.101283750018593,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.339687135737661,
+      "noseRmseMm": 2.2519527385753784,
+      "refRatioApePercent": 2.1711510814351076,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 9,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.051740821779763,
+      "noseRmseMm": 3.1149201170943837,
+      "refRatioApePercent": 1.159355288998687,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 12.901083473675213,
+      "noseRmseMm": 4.513475711796509,
+      "refRatioApePercent": 11.02794121787345,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.457485194701643,
+      "noseRmseMm": 2.133094150275825,
+      "refRatioApePercent": 5.458398917615637,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.6743101051837606,
+      "noseRmseMm": 2.0115703478346663,
+      "refRatioApePercent": 5.958138511747668,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 12.914927538708351,
+      "noseRmseMm": 4.524954390741968,
+      "refRatioApePercent": 12.320051656216503,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.5869614463058515,
+      "noseRmseMm": 2.069589163692713,
+      "refRatioApePercent": 5.3765845453837,
+      "oodConfidence": 0.9952133893966675,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 7.08818147227851,
+      "noseRmseMm": 1.9337814590870304,
+      "refRatioApePercent": 7.337793799543291,
+      "oodConfidence": 0.9999226331710815,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 12.90862848785447,
+      "noseRmseMm": 4.531529171822368,
+      "refRatioApePercent": 13.124791044812811,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.560123852384631,
+      "noseRmseMm": 2.1703712805351687,
+      "refRatioApePercent": 7.866269654895142,
+      "oodConfidence": 0.23651571571826935,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.264588051538242,
+      "noseRmseMm": 2.338140802556201,
+      "refRatioApePercent": 6.732637812786546,
+      "oodConfidence": 0.25435879826545715,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 12.968316586277513,
+      "noseRmseMm": 4.597425525597195,
+      "refRatioApePercent": 12.776545221324852,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 7.1144228037071535,
+      "noseRmseMm": 2.2229165954946626,
+      "refRatioApePercent": 8.954941837122643,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 10,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.882275078527926,
+      "noseRmseMm": 2.182875791261005,
+      "refRatioApePercent": 9.192601220559226,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 8.78616648007171,
+      "noseRmseMm": 4.06791500488305,
+      "refRatioApePercent": 15.282057155506035,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.90320469062509,
+      "noseRmseMm": 2.1244640326745974,
+      "refRatioApePercent": 10.875070341982628,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.036169492541553,
+      "noseRmseMm": 1.1713096398228264,
+      "refRatioApePercent": 11.187515918370528,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 8.79777089771571,
+      "noseRmseMm": 4.08574740579785,
+      "refRatioApePercent": 15.230616012805175,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.490039199329818,
+      "noseRmseMm": 2.1682768741482534,
+      "refRatioApePercent": 10.53612216743469,
+      "oodConfidence": 0.6896686553955078,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.032354777897274,
+      "noseRmseMm": 1.1379124946506405,
+      "refRatioApePercent": 10.417918527165115,
+      "oodConfidence": 0.6077806949615479,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 8.790296402694066,
+      "noseRmseMm": 4.150110600760076,
+      "refRatioApePercent": 15.443056775685605,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.51256300259939,
+      "noseRmseMm": 1.9341780078701798,
+      "refRatioApePercent": 12.268388353049463,
+      "oodConfidence": 0.15057262778282166,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.9728740539454,
+      "noseRmseMm": 1.4428591384097653,
+      "refRatioApePercent": 12.31699302329632,
+      "oodConfidence": 0.13593044877052307,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 8.87261132033982,
+      "noseRmseMm": 4.199047185346229,
+      "refRatioApePercent": 14.340248703688241,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.574186231424175,
+      "noseRmseMm": 1.9114618625530988,
+      "refRatioApePercent": 13.651402557525373,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 11,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.413933952373497,
+      "noseRmseMm": 1.66905364817573,
+      "refRatioApePercent": 13.969388724725086,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 7.152438818505198,
+      "noseRmseMm": 4.459763038086061,
+      "refRatioApePercent": 9.951313305569155,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 4.513222466126116,
+      "noseRmseMm": 1.6101800893896923,
+      "refRatioApePercent": 9.924723990075712,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 3.6743860495597565,
+      "noseRmseMm": 1.4364165876994115,
+      "refRatioApePercent": 9.986923533114943,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 7.164124014390768,
+      "noseRmseMm": 4.4619295872358835,
+      "refRatioApePercent": 7.385038349908357,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.927881331703456,
+      "noseRmseMm": 2.566993727539746,
+      "refRatioApePercent": 5.538557823074086,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.7866989290451745,
+      "noseRmseMm": 3.132786149029081,
+      "refRatioApePercent": 6.005750238734575,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 7.191013441039409,
+      "noseRmseMm": 4.550972167702946,
+      "refRatioApePercent": 8.685977170153958,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.095384644405291,
+      "noseRmseMm": 2.030633218569206,
+      "refRatioApePercent": 9.066333733491195,
+      "oodConfidence": 0.3371241092681885,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 4.65988682539651,
+      "noseRmseMm": 2.0227761981948653,
+      "refRatioApePercent": 6.834637047275138,
+      "oodConfidence": 0.32132118940353394,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 7.210372204796268,
+      "noseRmseMm": 4.504959551198737,
+      "refRatioApePercent": 13.306521554041062,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 5.412725953270047,
+      "noseRmseMm": 2.6573299557138625,
+      "refRatioApePercent": 7.077084385782739,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 12,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.573802383370041,
+      "noseRmseMm": 2.9947460940459116,
+      "refRatioApePercent": 7.682695393751526,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 0,
+      "method": "B0",
+      "wholeRmseMm": 11.740429959949166,
+      "noseRmseMm": 4.401228645844927,
+      "refRatioApePercent": 15.19558275588102,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 0,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.855655129324008,
+      "noseRmseMm": 3.8252429905873457,
+      "refRatioApePercent": 7.416371954775558,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 0,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.159648519956958,
+      "noseRmseMm": 4.259480778782176,
+      "refRatioApePercent": 9.119876745712418,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 1,
+      "method": "B0",
+      "wholeRmseMm": 11.74978802716126,
+      "noseRmseMm": 4.475624637518171,
+      "refRatioApePercent": 13.897343069675827,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 1,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.9795032407265065,
+      "noseRmseMm": 3.5546782658992844,
+      "refRatioApePercent": 8.334270612795812,
+      "oodConfidence": 0.6348205804824829,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 1,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.252416393551178,
+      "noseRmseMm": 4.512444898325524,
+      "refRatioApePercent": 9.174764627054067,
+      "oodConfidence": 0.5539202094078064,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 2,
+      "method": "B0",
+      "wholeRmseMm": 11.783793394316259,
+      "noseRmseMm": 4.427825447171157,
+      "refRatioApePercent": 15.034449707908859,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 2,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 8.230335688343317,
+      "noseRmseMm": 4.674609757074252,
+      "refRatioApePercent": 10.390046248984985,
+      "oodConfidence": 0.14783567190170288,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 2,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 5.997760995044189,
+      "noseRmseMm": 3.594493214092849,
+      "refRatioApePercent": 8.673035892988267,
+      "oodConfidence": 0.17789235711097717,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 3,
+      "method": "B0",
+      "wholeRmseMm": 11.786262036186656,
+      "noseRmseMm": 4.512100359003692,
+      "refRatioApePercent": 14.116597632621165,
+      "oodConfidence": 1.0,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 3,
+      "method": "CGF-v3-E3-Control",
+      "wholeRmseMm": 6.917517946545964,
+      "noseRmseMm": 2.7766512009758744,
+      "refRatioApePercent": 11.29416223894344,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    },
+    {
+      "subject": 13,
+      "k": 3,
+      "method": "CGF-v3-Full",
+      "wholeRmseMm": 6.793768956642925,
+      "noseRmseMm": 3.880864220287808,
+      "refRatioApePercent": 12.845941649181603,
+      "oodConfidence": 0.05000000074505806,
+      "topologyFlips": 0
+    }
+  ],
+  "summary": {
+    "B0": {
+      "0": {
+        "wholeRmseMm": {
+          "mean": 10.937327226883324,
+          "bootstrap95Ci": [
+            9.65658045799938,
+            12.171495353220555
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 4.700621154394899,
+          "bootstrap95Ci": [
+            4.348658808530925,
+            5.086980177240343
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 14.95040342797484,
+          "bootstrap95Ci": [
+            9.426958822242904,
+            21.30204096644309
+          ]
+        },
+        "meanOodConfidence": 1.0,
+        "totalTopologyFlips": 0
+      },
+      "1": {
+        "wholeRmseMm": {
+          "mean": 10.952010625666672,
+          "bootstrap95Ci": [
+            9.669942662074353,
+            12.211858607003379
+          ],
+          "deltaFromK0": 0.01468339878334786,
+          "pairedDeltaBootstrap95Ci": [
+            0.008148746212101087,
+            0.020986572794297626
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 4.737325464333797,
+          "bootstrap95Ci": [
+            4.390378056856951,
+            5.125253068241067
+          ],
+          "deltaFromK0": 0.03670430993889706,
+          "pairedDeltaBootstrap95Ci": [
+            0.01988010208374828,
+            0.05455426178472237
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 14.084308577393092,
+          "bootstrap95Ci": [
+            8.363813078988256,
+            20.273909506460296
+          ],
+          "deltaFromK0": -0.8660948505817455,
+          "pairedDeltaBootstrap95Ci": [
+            -1.6259305990935173,
+            -0.11734213824382565
+          ]
+        },
+        "meanOodConfidence": 1.0,
+        "totalTopologyFlips": 0
+      },
+      "2": {
+        "wholeRmseMm": {
+          "mean": 10.959273073888067,
+          "bootstrap95Ci": [
+            9.687071963204922,
+            12.182360517224941
+          ],
+          "deltaFromK0": 0.02194584700474406,
+          "pairedDeltaBootstrap95Ci": [
+            0.006151784703332414,
+            0.03807336052923579
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 4.760779677288124,
+          "bootstrap95Ci": [
+            4.427838791830983,
+            5.137839523364935
+          ],
+          "deltaFromK0": 0.06015852289322518,
+          "pairedDeltaBootstrap95Ci": [
+            0.03195233861888563,
+            0.08910416968206984
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 15.162452592548647,
+          "bootstrap95Ci": [
+            9.646390002515055,
+            21.034864952928398
+          ],
+          "deltaFromK0": 0.21204916457380918,
+          "pairedDeltaBootstrap95Ci": [
+            -0.4146751928374422,
+            0.8910817194596008
+          ]
+        },
+        "meanOodConfidence": 1.0,
+        "totalTopologyFlips": 0
+      },
+      "3": {
+        "wholeRmseMm": {
+          "mean": 10.994688039735742,
+          "bootstrap95Ci": [
+            9.712759371936516,
+            12.218170304162918
+          ],
+          "deltaFromK0": 0.057360812852419715,
+          "pairedDeltaBootstrap95Ci": [
+            0.045523731799596595,
+            0.07179629856804985
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 4.796368061267025,
+          "bootstrap95Ci": [
+            4.441685106870275,
+            5.198912866367918
+          ],
+          "deltaFromK0": 0.09574690687212586,
+          "pairedDeltaBootstrap95Ci": [
+            0.06942136513019107,
+            0.12124302020208644
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 14.862512455138232,
+          "bootstrap95Ci": [
+            9.228034386176047,
+            20.675957450576597
+          ],
+          "deltaFromK0": -0.08789097283660728,
+          "pairedDeltaBootstrap95Ci": [
+            -1.1045547806341678,
+            0.9437185834840232
+          ]
+        },
+        "meanOodConfidence": 1.0,
+        "totalTopologyFlips": 0
+      }
+    },
+    "CGF-v3-E3-Control": {
+      "0": {
+        "wholeRmseMm": {
+          "mean": 6.475426953929139,
+          "bootstrap95Ci": [
+            5.755888315771398,
+            7.285584493125459
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.414013523147888,
+          "bootstrap95Ci": [
+            2.07987238646372,
+            2.803911381696549
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 11.975237147676587,
+          "bootstrap95Ci": [
+            6.736174083224153,
+            17.65994986806796
+          ]
+        },
+        "meanOodConfidence": 1.0,
+        "totalTopologyFlips": 0
+      },
+      "1": {
+        "wholeRmseMm": {
+          "mean": 6.700122603268792,
+          "bootstrap95Ci": [
+            6.02392469971693,
+            7.517405287067234
+          ],
+          "deltaFromK0": 0.22469564933965175,
+          "pairedDeltaBootstrap95Ci": [
+            -0.008251407411404848,
+            0.517941386065007
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.426517549952876,
+          "bootstrap95Ci": [
+            2.153708676027268,
+            2.726124957564068
+          ],
+          "deltaFromK0": 0.012504026804987937,
+          "pairedDeltaBootstrap95Ci": [
+            -0.1477022270125448,
+            0.23061305014586805
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 11.854053474137826,
+          "bootstrap95Ci": [
+            6.499287791393085,
+            17.826622847329304
+          ],
+          "deltaFromK0": -0.12118367353876094,
+          "pairedDeltaBootstrap95Ci": [
+            -1.2450507107688682,
+            0.9241081524643566
+          ]
+        },
+        "meanOodConfidence": 0.8528997247869318,
+        "totalTopologyFlips": 0
+      },
+      "2": {
+        "wholeRmseMm": {
+          "mean": 7.203286972682744,
+          "bootstrap95Ci": [
+            6.445914935169749,
+            7.944823064977871
+          ],
+          "deltaFromK0": 0.7278600187536051,
+          "pairedDeltaBootstrap95Ci": [
+            0.18525607816792988,
+            1.3139633191133735
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.3801776280023925,
+          "bootstrap95Ci": [
+            2.0389630754662447,
+            2.891007775556217
+          ],
+          "deltaFromK0": -0.033835895145495586,
+          "pairedDeltaBootstrap95Ci": [
+            -0.37952199614536614,
+            0.30265775242524134
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 12.144354841745086,
+          "bootstrap95Ci": [
+            6.86413300770479,
+            18.035412903400566
+          ],
+          "deltaFromK0": 0.16911769406849766,
+          "pairedDeltaBootstrap95Ci": [
+            -0.9372649145302505,
+            1.3153979493815446
+          ]
+        },
+        "meanOodConfidence": 0.2782816162163561,
+        "totalTopologyFlips": 0
+      },
+      "3": {
+        "wholeRmseMm": {
+          "mean": 7.260424159021984,
+          "bootstrap95Ci": [
+            6.514484668302683,
+            8.083145833246544
+          ],
+          "deltaFromK0": 0.7849972050928442,
+          "pairedDeltaBootstrap95Ci": [
+            0.18425052361649957,
+            1.4412385976421014
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.4369691967079885,
+          "bootstrap95Ci": [
+            2.2374297905667198,
+            2.636548629688414
+          ],
+          "deltaFromK0": 0.02295567356010048,
+          "pairedDeltaBootstrap95Ci": [
+            -0.2979427108792972,
+            0.3500051057828524
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 12.832790537411375,
+          "bootstrap95Ci": [
+            7.608014255919755,
+            18.528388298954685
+          ],
+          "deltaFromK0": 0.8575533897347877,
+          "pairedDeltaBootstrap95Ci": [
+            -0.28962939654110553,
+            1.9623423707239762
+          ]
+        },
+        "meanOodConfidence": 0.05000000074505806,
+        "totalTopologyFlips": 0
+      }
+    },
+    "CGF-v3-Full": {
+      "0": {
+        "wholeRmseMm": {
+          "mean": 6.126241971769182,
+          "bootstrap95Ci": [
+            5.4715315911918285,
+            6.702457321360493
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.0713836889220083,
+          "bootstrap95Ci": [
+            1.6873362546101391,
+            2.5824682075363303
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 12.45934687225516,
+          "bootstrap95Ci": [
+            6.760973995459729,
+            18.558837428894176
+          ]
+        },
+        "meanOodConfidence": 1.0,
+        "totalTopologyFlips": 0
+      },
+      "1": {
+        "wholeRmseMm": {
+          "mean": 6.646936158534292,
+          "bootstrap95Ci": [
+            6.095392724004156,
+            7.325658832632957
+          ],
+          "deltaFromK0": 0.5206941867651096,
+          "pairedDeltaBootstrap95Ci": [
+            0.050526166233228184,
+            1.0355896910892508
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.190852307086135,
+          "bootstrap95Ci": [
+            1.735134723867885,
+            2.7676714774399196
+          ],
+          "deltaFromK0": 0.11946861816412672,
+          "pairedDeltaBootstrap95Ci": [
+            -0.11447288363657772,
+            0.4770849990018325
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 11.817714266762094,
+          "bootstrap95Ci": [
+            6.260950064980595,
+            17.90879358909041
+          ],
+          "deltaFromK0": -0.6416326054930657,
+          "pairedDeltaBootstrap95Ci": [
+            -1.4645525074942096,
+            0.013424400751874191
+          ]
+        },
+        "meanOodConfidence": 0.8420686017383229,
+        "totalTopologyFlips": 0
+      },
+      "2": {
+        "wholeRmseMm": {
+          "mean": 6.684800644645099,
+          "bootstrap95Ci": [
+            6.046399227062711,
+            7.3387387435388245
+          ],
+          "deltaFromK0": 0.5585586728759158,
+          "pairedDeltaBootstrap95Ci": [
+            0.17555663529317186,
+            1.0223424200201614
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.314537664521779,
+          "bootstrap95Ci": [
+            1.9546721219380618,
+            2.7300566472044916
+          ],
+          "deltaFromK0": 0.24315397559977042,
+          "pairedDeltaBootstrap95Ci": [
+            -0.04935007639152394,
+            0.5704919471888487
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 11.802732548196746,
+          "bootstrap95Ci": [
+            6.418056035815922,
+            17.485889094893793
+          ],
+          "deltaFromK0": -0.6566143240584164,
+          "pairedDeltaBootstrap95Ci": [
+            -1.5156313182146577,
+            0.18292493449470584
+          ]
+        },
+        "meanOodConfidence": 0.2797627327117053,
+        "totalTopologyFlips": 0
+      },
+      "3": {
+        "wholeRmseMm": {
+          "mean": 7.103917648504957,
+          "bootstrap95Ci": [
+            6.43741526221634,
+            7.875091649147152
+          ],
+          "deltaFromK0": 0.9776756767357756,
+          "pairedDeltaBootstrap95Ci": [
+            0.4929933670116539,
+            1.4700819198251278
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.4004194091938054,
+          "bootstrap95Ci": [
+            1.9788007314240288,
+            2.865505806394577
+          ],
+          "deltaFromK0": 0.3290357202717968,
+          "pairedDeltaBootstrap95Ci": [
+            -0.02211391875256986,
+            0.7275538293153639
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": 12.908133214694011,
+          "bootstrap95Ci": [
+            7.363082592978666,
+            18.88968310093983
+          ],
+          "deltaFromK0": 0.44878634243885335,
+          "pairedDeltaBootstrap95Ci": [
+            -0.7139791330310267,
+            1.6867819327178493
+          ]
+        },
+        "meanOodConfidence": 0.05005261606790803,
+        "totalTopologyFlips": 0
+      }
+    }
+  }
+}

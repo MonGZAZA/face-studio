@@ -1,0 +1,2516 @@
+{
+  "model": "CGF-v5.1-Full",
+  "protocol": "Ratio values are computed directly from indexed endpoints of the strictly OOF or frozen locked mesh and mapped target mesh. Direct scan reference is the four-anchor scan ratio. No ratio/readout fitting is used.",
+  "splitSummary": {
+    "train_oof": {
+      "n": 232,
+      "directScanRefRatioMapePercent": 9.971170761827135,
+      "mapped468TargetRatioMapePercent": 4.591233113362566,
+      "directMinusMappedMapePp": 5.379937648464569,
+      "pairedSubjectBootstrap95CiPp": [
+        4.592673875837322,
+        6.171444295183139
+      ],
+      "mappedTargetRatioApeAgainstScanPercent": 7.1864583934170545
+    },
+    "locked_validation": {
+      "n": 11,
+      "directScanRefRatioMapePercent": 12.302849270028505,
+      "mapped468TargetRatioMapePercent": 5.977779183986697,
+      "directMinusMappedMapePp": 6.325070086041808,
+      "pairedSubjectBootstrap95CiPp": [
+        3.106353151960343,
+        9.692372744597703
+      ],
+      "mappedTargetRatioApeAgainstScanPercent": 8.513615622631876
+    },
+    "combined_243": {
+      "n": 243,
+      "directScanRefRatioMapePercent": 10.076719994708679,
+      "mapped468TargetRatioMapePercent": 4.653998573349667,
+      "directMinusMappedMapePp": 5.422721421359013,
+      "pairedSubjectBootstrap95CiPp": [
+        4.674145644367611,
+        6.184545372264037
+      ],
+      "mappedTargetRatioApeAgainstScanPercent": 7.2465354696366555
+    }
+  },
+  "rows": [
+    {
+      "split": "train",
+      "subject": 1,
+      "predictionRatio": 1.074805289773788,
+      "directScanRatio": 1.0152683794196513,
+      "mappedTargetRatio": 1.0695633503726503,
+      "directScanApePercent": 5.864154893523743,
+      "mappedTargetApePercent": 0.49010088082312997,
+      "mappedTargetRatioApeAgainstScanPercent": 5.347844181263195
+    },
+    {
+      "split": "train",
+      "subject": 2,
+      "predictionRatio": 1.1165039874079121,
+      "directScanRatio": 1.1215884950434662,
+      "mappedTargetRatio": 1.1547105488183822,
+      "directScanApePercent": 0.45333093715062,
+      "mappedTargetApePercent": 3.308756592686102,
+      "mappedTargetRatioApeAgainstScanPercent": 2.9531377970877237
+    },
+    {
+      "split": "train",
+      "subject": 3,
+      "predictionRatio": 1.106960904767172,
+      "directScanRatio": 0.8787412946275193,
+      "mappedTargetRatio": 1.0127778754890766,
+      "directScanApePercent": 25.97119442718241,
+      "mappedTargetApePercent": 9.299475389172951,
+      "mappedTargetRatioApeAgainstScanPercent": 15.253247079775933
+    },
+    {
+      "split": "train",
+      "subject": 4,
+      "predictionRatio": 1.2442854751935675,
+      "directScanRatio": 1.3368841331377024,
+      "mappedTargetRatio": 1.3350575433662666,
+      "directScanApePercent": 6.92645350848794,
+      "mappedTargetApePercent": 6.799112789087946,
+      "mappedTargetRatioApeAgainstScanPercent": 0.13663037253264232
+    },
+    {
+      "split": "train",
+      "subject": 5,
+      "predictionRatio": 1.1216759676991872,
+      "directScanRatio": 1.1967259515964748,
+      "mappedTargetRatio": 1.1721946289525944,
+      "directScanApePercent": 6.271275708291291,
+      "mappedTargetApePercent": 4.309750275732604,
+      "mappedTargetRatioApeAgainstScanPercent": 2.0498696974988073
+    },
+    {
+      "split": "train",
+      "subject": 6,
+      "predictionRatio": 1.035752536662355,
+      "directScanRatio": 0.8104804386060204,
+      "mappedTargetRatio": 0.8990427969946693,
+      "directScanApePercent": 27.794884037397583,
+      "mappedTargetApePercent": 15.206143703579045,
+      "mappedTargetRatioApeAgainstScanPercent": 10.927143231361768
+    },
+    {
+      "split": "train",
+      "subject": 7,
+      "predictionRatio": 1.092666562543162,
+      "directScanRatio": 0.9925588664370161,
+      "mappedTargetRatio": 1.0494082007630188,
+      "directScanApePercent": 10.085819540910656,
+      "mappedTargetApePercent": 4.12216730807804,
+      "mappedTargetRatioApeAgainstScanPercent": 5.727552918858558
+    },
+    {
+      "split": "train",
+      "subject": 8,
+      "predictionRatio": 1.0296528874227389,
+      "directScanRatio": 0.8263043490562215,
+      "mappedTargetRatio": 0.8993235706648715,
+      "directScanApePercent": 24.60939950258951,
+      "mappedTargetApePercent": 14.491927156041818,
+      "mappedTargetRatioApeAgainstScanPercent": 8.836843433300356
+    },
+    {
+      "split": "train",
+      "subject": 9,
+      "predictionRatio": 1.084362186218915,
+      "directScanRatio": 0.9748168171404622,
+      "mappedTargetRatio": 1.0898947800579344,
+      "directScanApePercent": 11.23753377581178,
+      "mappedTargetApePercent": 0.5076264186461454,
+      "mappedTargetRatioApeAgainstScanPercent": 11.805085929379345
+    },
+    {
+      "split": "train",
+      "subject": 10,
+      "predictionRatio": 1.0641992585892066,
+      "directScanRatio": 0.9878423055085186,
+      "mappedTargetRatio": 1.0351718921675053,
+      "directScanApePercent": 7.729670277826495,
+      "mappedTargetApePercent": 2.80411076086331,
+      "mappedTargetRatioApeAgainstScanPercent": 4.791208717733797
+    },
+    {
+      "split": "train",
+      "subject": 11,
+      "predictionRatio": 1.1368875460097416,
+      "directScanRatio": 1.0236233703241358,
+      "mappedTargetRatio": 1.091547682986323,
+      "directScanApePercent": 11.065024399525015,
+      "mappedTargetApePercent": 4.153722620653166,
+      "mappedTargetRatioApeAgainstScanPercent": 6.6356742754592135
+    },
+    {
+      "split": "train",
+      "subject": 12,
+      "predictionRatio": 1.145957183459459,
+      "directScanRatio": 1.0420081375191432,
+      "mappedTargetRatio": 1.1330684592457805,
+      "directScanApePercent": 9.9758382106115,
+      "mappedTargetApePercent": 1.1375062211384623,
+      "mappedTargetRatioApeAgainstScanPercent": 8.738926160733973
+    },
+    {
+      "split": "train",
+      "subject": 13,
+      "predictionRatio": 1.0608845768084911,
+      "directScanRatio": 0.9415608070463862,
+      "mappedTargetRatio": 0.9974034064372488,
+      "directScanApePercent": 12.672975432825794,
+      "mappedTargetApePercent": 6.364643429281913,
+      "mappedTargetRatioApeAgainstScanPercent": 5.9308542765322825
+    },
+    {
+      "split": "train",
+      "subject": 15,
+      "predictionRatio": 1.1405547216783982,
+      "directScanRatio": 1.1147128496797474,
+      "mappedTargetRatio": 1.1940044306444615,
+      "directScanApePercent": 2.3182537104578183,
+      "mappedTargetApePercent": 4.476508427796533,
+      "mappedTargetRatioApeAgainstScanPercent": 7.11318443915796
+    },
+    {
+      "split": "train",
+      "subject": 16,
+      "predictionRatio": 1.0898882646279229,
+      "directScanRatio": 1.023905758669825,
+      "mappedTargetRatio": 1.0734373220042777,
+      "directScanApePercent": 6.44419717336262,
+      "mappedTargetApePercent": 1.5325480385691037,
+      "mappedTargetRatioApeAgainstScanPercent": 4.837511940434824
+    },
+    {
+      "split": "train",
+      "subject": 17,
+      "predictionRatio": 1.1704324458444773,
+      "directScanRatio": 1.1179148067126154,
+      "mappedTargetRatio": 1.1925786905410027,
+      "directScanApePercent": 4.697821230787458,
+      "mappedTargetApePercent": 1.85700489805658,
+      "mappedTargetRatioApeAgainstScanPercent": 6.67885275157476
+    },
+    {
+      "split": "train",
+      "subject": 18,
+      "predictionRatio": 1.1260283048022275,
+      "directScanRatio": 0.9948466473130972,
+      "mappedTargetRatio": 1.06779544306585,
+      "directScanApePercent": 13.186118467949658,
+      "mappedTargetApePercent": 5.45355967891934,
+      "mappedTargetRatioApeAgainstScanPercent": 7.332667396505221
+    },
+    {
+      "split": "train",
+      "subject": 19,
+      "predictionRatio": 1.136139662780658,
+      "directScanRatio": 1.015107467820289,
+      "mappedTargetRatio": 1.1237374600971337,
+      "directScanApePercent": 11.923091770791316,
+      "mappedTargetApePercent": 1.1036566034251516,
+      "mappedTargetRatioApeAgainstScanPercent": 10.701329240548564
+    },
+    {
+      "split": "train",
+      "subject": 20,
+      "predictionRatio": 1.1210488371871885,
+      "directScanRatio": 0.8385070943062619,
+      "mappedTargetRatio": 1.0296817761313282,
+      "directScanApePercent": 33.695808276337516,
+      "mappedTargetApePercent": 8.873329913552542,
+      "mappedTargetRatioApeAgainstScanPercent": 22.799411373285338
+    },
+    {
+      "split": "train",
+      "subject": 21,
+      "predictionRatio": 1.0641971508399732,
+      "directScanRatio": 1.0824651585077447,
+      "mappedTargetRatio": 1.1328870410100538,
+      "directScanApePercent": 1.687630084367353,
+      "mappedTargetApePercent": 6.063260297234785,
+      "mappedTargetRatioApeAgainstScanPercent": 4.6580605487403615
+    },
+    {
+      "split": "train",
+      "subject": 22,
+      "predictionRatio": 1.1189703566199132,
+      "directScanRatio": 1.0600735970354214,
+      "mappedTargetRatio": 1.1460782426429068,
+      "directScanApePercent": 5.555912320540868,
+      "mappedTargetApePercent": 2.365273592532535,
+      "mappedTargetRatioApeAgainstScanPercent": 8.113082511252445
+    },
+    {
+      "split": "train",
+      "subject": 23,
+      "predictionRatio": 1.214807245481704,
+      "directScanRatio": 1.237315151004554,
+      "mappedTargetRatio": 1.2834656745238344,
+      "directScanApePercent": 1.8190923714605844,
+      "mappedTargetApePercent": 5.349455805867398,
+      "mappedTargetRatioApeAgainstScanPercent": 3.7298923788180893
+    },
+    {
+      "split": "train",
+      "subject": 24,
+      "predictionRatio": 1.1274151256922809,
+      "directScanRatio": 0.9575693417129093,
+      "mappedTargetRatio": 1.0967707371670643,
+      "directScanApePercent": 17.73717856041106,
+      "mappedTargetApePercent": 2.794055994270095,
+      "mappedTargetRatioApeAgainstScanPercent": 14.536951987743274
+    },
+    {
+      "split": "train",
+      "subject": 25,
+      "predictionRatio": 1.2273032102431716,
+      "directScanRatio": 1.093212559500046,
+      "mappedTargetRatio": 1.2141449613139073,
+      "directScanApePercent": 12.265743709022958,
+      "mappedTargetApePercent": 1.0837461216348432,
+      "mappedTargetRatioApeAgainstScanPercent": 11.062112373568667
+    },
+    {
+      "split": "train",
+      "subject": 26,
+      "predictionRatio": 1.175593059324572,
+      "directScanRatio": 0.9667053246144897,
+      "mappedTargetRatio": 1.0964113957945663,
+      "directScanApePercent": 21.608211870911575,
+      "mappedTargetApePercent": 7.221893518593259,
+      "mappedTargetRatioApeAgainstScanPercent": 13.417332860124853
+    },
+    {
+      "split": "train",
+      "subject": 27,
+      "predictionRatio": 1.138774558191141,
+      "directScanRatio": 0.9387657634530998,
+      "mappedTargetRatio": 1.0510794470980012,
+      "directScanApePercent": 21.305505859346717,
+      "mappedTargetApePercent": 8.34333801648044,
+      "mappedTargetRatioApeAgainstScanPercent": 11.963973124858484
+    },
+    {
+      "split": "train",
+      "subject": 28,
+      "predictionRatio": 1.1022766038933733,
+      "directScanRatio": 0.9718100453033129,
+      "mappedTargetRatio": 1.0594306948504018,
+      "directScanApePercent": 13.425109075646603,
+      "mappedTargetApePercent": 4.044238972047309,
+      "mappedTargetRatioApeAgainstScanPercent": 9.016232129988055
+    },
+    {
+      "split": "train",
+      "subject": 29,
+      "predictionRatio": 1.0508495571822478,
+      "directScanRatio": 1.0218250890320206,
+      "mappedTargetRatio": 1.0926115501945353,
+      "directScanApePercent": 2.840453660980491,
+      "mappedTargetApePercent": 3.822217786811044,
+      "mappedTargetRatioApeAgainstScanPercent": 6.927453819867635
+    },
+    {
+      "split": "train",
+      "subject": 30,
+      "predictionRatio": 1.128170100807757,
+      "directScanRatio": 0.9032670857947219,
+      "mappedTargetRatio": 1.0041334870938703,
+      "directScanApePercent": 24.898838732196072,
+      "mappedTargetApePercent": 12.352602050238293,
+      "mappedTargetRatioApeAgainstScanPercent": 11.16684122397784
+    },
+    {
+      "split": "train",
+      "subject": 31,
+      "predictionRatio": 1.1030933865930208,
+      "directScanRatio": 0.9656114380488532,
+      "mappedTargetRatio": 1.0759046477828975,
+      "directScanApePercent": 14.23781276058289,
+      "mappedTargetApePercent": 2.5270584030054,
+      "mappedTargetRatioApeAgainstScanPercent": 11.422110943187104
+    },
+    {
+      "split": "train",
+      "subject": 32,
+      "predictionRatio": 1.2138717175241955,
+      "directScanRatio": 1.0622811491971382,
+      "mappedTargetRatio": 1.2043828573813862,
+      "directScanApePercent": 14.270286961378154,
+      "mappedTargetApePercent": 0.7878607773810664,
+      "mappedTargetRatioApeAgainstScanPercent": 13.377033781654424
+    },
+    {
+      "split": "train",
+      "subject": 34,
+      "predictionRatio": 1.1553630058793602,
+      "directScanRatio": 1.0024120583357063,
+      "mappedTargetRatio": 1.1613906661163116,
+      "directScanApePercent": 15.258290866691748,
+      "mappedTargetApePercent": 0.5190036748881299,
+      "mappedTargetRatioApeAgainstScanPercent": 15.859606482044498
+    },
+    {
+      "split": "train",
+      "subject": 35,
+      "predictionRatio": 1.109656554610716,
+      "directScanRatio": 1.0452674762131993,
+      "mappedTargetRatio": 1.1342322133111953,
+      "directScanApePercent": 6.1600575797867485,
+      "mappedTargetApePercent": 2.16672198268244,
+      "mappedTargetRatioApeAgainstScanPercent": 8.51119346220337
+    },
+    {
+      "split": "train",
+      "subject": 36,
+      "predictionRatio": 1.1486778547591876,
+      "directScanRatio": 1.0443511234068046,
+      "mappedTargetRatio": 1.1264087199644364,
+      "directScanApePercent": 9.989622169606726,
+      "mappedTargetApePercent": 1.9770030540472217,
+      "mappedTargetRatioApeAgainstScanPercent": 7.85728044127052
+    },
+    {
+      "split": "train",
+      "subject": 37,
+      "predictionRatio": 1.0738335898668143,
+      "directScanRatio": 0.9562735827162706,
+      "mappedTargetRatio": 1.064046387771758,
+      "directScanApePercent": 12.29355377742607,
+      "mappedTargetApePercent": 0.9198097195322275,
+      "mappedTargetRatioApeAgainstScanPercent": 11.27008075966729
+    },
+    {
+      "split": "train",
+      "subject": 38,
+      "predictionRatio": 1.100463755595118,
+      "directScanRatio": 1.0942866401986324,
+      "mappedTargetRatio": 1.1618344287129863,
+      "directScanApePercent": 0.5644878745265869,
+      "mappedTargetApePercent": 5.282221941542153,
+      "mappedTargetRatioApeAgainstScanPercent": 6.172769184323834
+    },
+    {
+      "split": "train",
+      "subject": 39,
+      "predictionRatio": 1.1100442755063498,
+      "directScanRatio": 1.0167917830770292,
+      "mappedTargetRatio": 1.0802969447479072,
+      "directScanApePercent": 9.171247641982184,
+      "mappedTargetApePercent": 2.7536253715300774,
+      "mappedTargetRatioApeAgainstScanPercent": 6.245640722891932
+    },
+    {
+      "split": "train",
+      "subject": 40,
+      "predictionRatio": 1.106722160372322,
+      "directScanRatio": 1.0877611028238903,
+      "mappedTargetRatio": 1.1077830233405845,
+      "directScanApePercent": 1.7431270063994475,
+      "mappedTargetApePercent": 0.0957645085644443,
+      "mappedTargetRatioApeAgainstScanPercent": 1.8406542084209665
+    },
+    {
+      "split": "train",
+      "subject": 41,
+      "predictionRatio": 1.1589750368472667,
+      "directScanRatio": 1.0229627505835444,
+      "mappedTargetRatio": 1.1259866817569248,
+      "directScanApePercent": 13.29591778255217,
+      "mappedTargetApePercent": 2.929728710367052,
+      "mappedTargetRatioApeAgainstScanPercent": 10.071132220074585
+    },
+    {
+      "split": "train",
+      "subject": 42,
+      "predictionRatio": 1.1527663856345778,
+      "directScanRatio": 0.9698640874437323,
+      "mappedTargetRatio": 1.0643662796346862,
+      "directScanApePercent": 18.858549415199043,
+      "mappedTargetApePercent": 8.305421516193888,
+      "mappedTargetRatioApeAgainstScanPercent": 9.743859311260096
+    },
+    {
+      "split": "train",
+      "subject": 43,
+      "predictionRatio": 1.187550642098789,
+      "directScanRatio": 0.9577524897662631,
+      "mappedTargetRatio": 1.1104901604604875,
+      "directScanApePercent": 23.99348002620252,
+      "mappedTargetApePercent": 6.939321425986034,
+      "mappedTargetRatioApeAgainstScanPercent": 15.94750964641185
+    },
+    {
+      "split": "train",
+      "subject": 44,
+      "predictionRatio": 1.0854967544644132,
+      "directScanRatio": 0.9667886149231982,
+      "mappedTargetRatio": 1.0705502129715463,
+      "directScanApePercent": 12.278603379151832,
+      "mappedTargetApePercent": 1.3961551090050595,
+      "mappedTargetRatioApeAgainstScanPercent": 10.73260446458515
+    },
+    {
+      "split": "train",
+      "subject": 45,
+      "predictionRatio": 1.158248137694302,
+      "directScanRatio": 1.094624183943164,
+      "mappedTargetRatio": 1.1649590132693812,
+      "directScanApePercent": 5.812401615497409,
+      "mappedTargetApePercent": 0.5760610887284079,
+      "mappedTargetRatioApeAgainstScanPercent": 6.425477379172273
+    },
+    {
+      "split": "train",
+      "subject": 46,
+      "predictionRatio": 1.0702360020293198,
+      "directScanRatio": 0.9951507803600546,
+      "mappedTargetRatio": 1.0591551501541674,
+      "directScanApePercent": 7.5451100628287415,
+      "mappedTargetApePercent": 1.04619723310031,
+      "mappedTargetRatioApeAgainstScanPercent": 6.431625343342984
+    },
+    {
+      "split": "train",
+      "subject": 47,
+      "predictionRatio": 1.1122081550420404,
+      "directScanRatio": 1.2629698151621243,
+      "mappedTargetRatio": 1.2476363259432734,
+      "directScanApePercent": 11.937075479569636,
+      "mappedTargetApePercent": 10.85477940046694,
+      "mappedTargetRatioApeAgainstScanPercent": 1.2140820021801169
+    },
+    {
+      "split": "train",
+      "subject": 48,
+      "predictionRatio": 1.1468596311043737,
+      "directScanRatio": 1.1486673377676162,
+      "mappedTargetRatio": 1.213204942813907,
+      "directScanApePercent": 0.15737425482609257,
+      "mappedTargetApePercent": 5.468598863078478,
+      "mappedTargetRatioApeAgainstScanPercent": 5.618476553160878
+    },
+    {
+      "split": "train",
+      "subject": 49,
+      "predictionRatio": 1.087759733939812,
+      "directScanRatio": 1.048552976925101,
+      "mappedTargetRatio": 1.1183432212868736,
+      "directScanApePercent": 3.7391298177117838,
+      "mappedTargetApePercent": 2.7347138843359153,
+      "mappedTargetRatioApeAgainstScanPercent": 6.655862497900067
+    },
+    {
+      "split": "train",
+      "subject": 50,
+      "predictionRatio": 1.141141356565502,
+      "directScanRatio": 1.1386179725912913,
+      "mappedTargetRatio": 1.169793197348613,
+      "directScanApePercent": 0.22161814014474146,
+      "mappedTargetApePercent": 2.449308206617351,
+      "mappedTargetRatioApeAgainstScanPercent": 2.7379881143429152
+    },
+    {
+      "split": "train",
+      "subject": 51,
+      "predictionRatio": 1.213975497655531,
+      "directScanRatio": 1.0810011215258686,
+      "mappedTargetRatio": 1.2148067822722983,
+      "directScanApePercent": 12.30103960872535,
+      "mappedTargetApePercent": 0.06842936908966202,
+      "mappedTargetRatioApeAgainstScanPercent": 12.377939123463499
+    },
+    {
+      "split": "train",
+      "subject": 52,
+      "predictionRatio": 1.202769735908767,
+      "directScanRatio": 1.0963103688574594,
+      "mappedTargetRatio": 1.2294225902038725,
+      "directScanApePercent": 9.710695992254115,
+      "mappedTargetApePercent": 2.167916427392602,
+      "mappedTargetRatioApeAgainstScanPercent": 12.141837305172842
+    },
+    {
+      "split": "train",
+      "subject": 53,
+      "predictionRatio": 1.1144925268608326,
+      "directScanRatio": 1.1067697289379206,
+      "mappedTargetRatio": 1.1679152588404873,
+      "directScanApePercent": 0.6977782027272283,
+      "mappedTargetApePercent": 4.574195908074108,
+      "mappedTargetRatioApeAgainstScanPercent": 5.524683979317291
+    },
+    {
+      "split": "train",
+      "subject": 54,
+      "predictionRatio": 1.1049874530596275,
+      "directScanRatio": 0.9883180468673366,
+      "mappedTargetRatio": 1.0632262918434736,
+      "directScanApePercent": 11.804844256572778,
+      "mappedTargetApePercent": 3.9277773260992577,
+      "mappedTargetRatioApeAgainstScanPercent": 7.579366299499757
+    },
+    {
+      "split": "train",
+      "subject": 55,
+      "predictionRatio": 1.1754733762009941,
+      "directScanRatio": 1.1127498788321502,
+      "mappedTargetRatio": 1.169609236728069,
+      "directScanApePercent": 5.63680109627811,
+      "mappedTargetApePercent": 0.5013759543597507,
+      "mappedTargetRatioApeAgainstScanPercent": 5.109805804301115
+    },
+    {
+      "split": "train",
+      "subject": 56,
+      "predictionRatio": 1.0529172843372385,
+      "directScanRatio": 0.8738260552493875,
+      "mappedTargetRatio": 0.9428069428316466,
+      "directScanApePercent": 20.495066267706896,
+      "mappedTargetApePercent": 11.678991371752545,
+      "mappedTargetRatioApeAgainstScanPercent": 7.894121166090895
+    },
+    {
+      "split": "train",
+      "subject": 57,
+      "predictionRatio": 1.0379652444102803,
+      "directScanRatio": 0.9440914044050922,
+      "mappedTargetRatio": 0.9715339047142513,
+      "directScanApePercent": 9.943299935491057,
+      "mappedTargetApePercent": 6.837778833417851,
+      "mappedTargetRatioApeAgainstScanPercent": 2.906763071998486
+    },
+    {
+      "split": "train",
+      "subject": 58,
+      "predictionRatio": 1.1083450564293464,
+      "directScanRatio": 1.0757807793070333,
+      "mappedTargetRatio": 1.1333790260490275,
+      "directScanApePercent": 3.02703652534948,
+      "mappedTargetApePercent": 2.2087906202878815,
+      "mappedTargetRatioApeAgainstScanPercent": 5.354087733292312
+    },
+    {
+      "split": "train",
+      "subject": 59,
+      "predictionRatio": 1.0614494973922275,
+      "directScanRatio": 1.010351186685205,
+      "mappedTargetRatio": 1.060290026991728,
+      "directScanApePercent": 5.057480149517857,
+      "mappedTargetApePercent": 0.10935407963699184,
+      "mappedTargetRatioApeAgainstScanPercent": 4.942721002819228
+    },
+    {
+      "split": "train",
+      "subject": 60,
+      "predictionRatio": 1.1358649311010052,
+      "directScanRatio": 0.9413229704103575,
+      "mappedTargetRatio": 1.0673063051702083,
+      "directScanApePercent": 20.666866400364125,
+      "mappedTargetApePercent": 6.423519246413845,
+      "mappedTargetRatioApeAgainstScanPercent": 13.383646072604606
+    },
+    {
+      "split": "train",
+      "subject": 61,
+      "predictionRatio": 1.1472699011440737,
+      "directScanRatio": 1.1576490506495511,
+      "mappedTargetRatio": 1.146463390070174,
+      "directScanApePercent": 0.8965713313247914,
+      "mappedTargetApePercent": 0.07034773904559533,
+      "mappedTargetRatioApeAgainstScanPercent": 0.9662393428389149
+    },
+    {
+      "split": "train",
+      "subject": 62,
+      "predictionRatio": 1.1192298260540523,
+      "directScanRatio": 0.9871856541974651,
+      "mappedTargetRatio": 1.0983546433981881,
+      "directScanApePercent": 13.375819562930435,
+      "mappedTargetApePercent": 1.9005867350165406,
+      "mappedTargetRatioApeAgainstScanPercent": 11.261203880753111
+    },
+    {
+      "split": "train",
+      "subject": 63,
+      "predictionRatio": 1.1482723037594462,
+      "directScanRatio": 1.1053774810163748,
+      "mappedTargetRatio": 1.1651129426476516,
+      "directScanApePercent": 3.8805587665518892,
+      "mappedTargetApePercent": 1.4454082751785502,
+      "mappedTargetRatioApeAgainstScanPercent": 5.404078032813842
+    },
+    {
+      "split": "train",
+      "subject": 64,
+      "predictionRatio": 1.0764573219745825,
+      "directScanRatio": 0.9676107865224681,
+      "mappedTargetRatio": 1.0076546866097091,
+      "directScanApePercent": 11.248999801180592,
+      "mappedTargetApePercent": 6.827997356551019,
+      "mappedTargetRatioApeAgainstScanPercent": 4.138430518241343
+    },
+    {
+      "split": "train",
+      "subject": 65,
+      "predictionRatio": 1.1039761042226164,
+      "directScanRatio": 1.0408168002564506,
+      "mappedTargetRatio": 1.1409268199133125,
+      "directScanApePercent": 6.0682440896999035,
+      "mappedTargetApePercent": 3.2386578214984585,
+      "mappedTargetRatioApeAgainstScanPercent": 9.61840927550317
+    },
+    {
+      "split": "train",
+      "subject": 66,
+      "predictionRatio": 1.1191189009628304,
+      "directScanRatio": 1.0311351191102782,
+      "mappedTargetRatio": 1.1137073349125857,
+      "directScanApePercent": 8.532711205537202,
+      "mappedTargetApePercent": 0.4859055768605014,
+      "mappedTargetRatioApeAgainstScanPercent": 8.007894821151606
+    },
+    {
+      "split": "train",
+      "subject": 67,
+      "predictionRatio": 1.1226183957753655,
+      "directScanRatio": 0.9289853658674403,
+      "mappedTargetRatio": 1.035375091933229,
+      "directScanApePercent": 20.843496251108352,
+      "mappedTargetApePercent": 8.42625098110461,
+      "mappedTargetRatioApeAgainstScanPercent": 11.452249946526049
+    },
+    {
+      "split": "train",
+      "subject": 68,
+      "predictionRatio": 1.138496045554404,
+      "directScanRatio": 1.165249751288322,
+      "mappedTargetRatio": 1.21943224612142,
+      "directScanApePercent": 2.2959632219907045,
+      "mappedTargetApePercent": 6.637203569484507,
+      "mappedTargetRatioApeAgainstScanPercent": 4.6498610940008955
+    },
+    {
+      "split": "train",
+      "subject": 69,
+      "predictionRatio": 1.1332800810001717,
+      "directScanRatio": 1.1968859145796467,
+      "mappedTargetRatio": 1.2144841792239707,
+      "directScanApePercent": 5.314277058880224,
+      "mappedTargetApePercent": 6.686303503408874,
+      "mappedTargetRatioApeAgainstScanPercent": 1.4703376846493033
+    },
+    {
+      "split": "train",
+      "subject": 70,
+      "predictionRatio": 1.166504307287262,
+      "directScanRatio": 1.034056479473158,
+      "mappedTargetRatio": 1.1152267389927075,
+      "directScanApePercent": 12.80856804664916,
+      "mappedTargetApePercent": 4.597950040264398,
+      "mappedTargetRatioApeAgainstScanPercent": 7.849693041999517
+    },
+    {
+      "split": "train",
+      "subject": 71,
+      "predictionRatio": 1.0752427983737811,
+      "directScanRatio": 0.9944244344065819,
+      "mappedTargetRatio": 1.037317580588875,
+      "directScanApePercent": 8.127149853817418,
+      "mappedTargetApePercent": 3.656085512729512,
+      "mappedTargetRatioApeAgainstScanPercent": 4.313364062488012
+    },
+    {
+      "split": "train",
+      "subject": 72,
+      "predictionRatio": 1.0901822804088364,
+      "directScanRatio": 1.2128119724955753,
+      "mappedTargetRatio": 1.226518054225736,
+      "directScanApePercent": 10.111187460856497,
+      "mappedTargetApePercent": 11.115676067480651,
+      "mappedTargetRatioApeAgainstScanPercent": 1.1301077199920684
+    },
+    {
+      "split": "train",
+      "subject": 73,
+      "predictionRatio": 1.1870207892477074,
+      "directScanRatio": 1.2786569738281883,
+      "mappedTargetRatio": 1.317168310768407,
+      "directScanApePercent": 7.166596394193991,
+      "mappedTargetApePercent": 9.88085732527032,
+      "mappedTargetRatioApeAgainstScanPercent": 3.011858358299091
+    },
+    {
+      "split": "train",
+      "subject": 74,
+      "predictionRatio": 1.0797226706770748,
+      "directScanRatio": 1.0581171620994838,
+      "mappedTargetRatio": 1.0907376573534526,
+      "directScanApePercent": 2.0418824447306028,
+      "mappedTargetApePercent": 1.0098658098139146,
+      "mappedTargetRatioApeAgainstScanPercent": 3.082881217921485
+    },
+    {
+      "split": "train",
+      "subject": 75,
+      "predictionRatio": 1.0280570997296279,
+      "directScanRatio": 0.8793725854131997,
+      "mappedTargetRatio": 0.9782158879748941,
+      "directScanApePercent": 16.908022467696583,
+      "mappedTargetApePercent": 5.095113703163756,
+      "mappedTargetRatioApeAgainstScanPercent": 11.240207416205706
+    },
+    {
+      "split": "train",
+      "subject": 76,
+      "predictionRatio": 1.1006834454686971,
+      "directScanRatio": 1.0623862878228323,
+      "mappedTargetRatio": 1.1242314841053969,
+      "directScanApePercent": 3.6048241665795455,
+      "mappedTargetApePercent": 2.0945898571269828,
+      "mappedTargetRatioApeAgainstScanPercent": 5.82134737537936
+    },
+    {
+      "split": "train",
+      "subject": 77,
+      "predictionRatio": 0.9809186230185798,
+      "directScanRatio": 1.1294613483100142,
+      "mappedTargetRatio": 1.089919755666629,
+      "directScanApePercent": 13.15164308311173,
+      "mappedTargetApePercent": 10.000840161061275,
+      "mappedTargetRatioApeAgainstScanPercent": 3.500924817175055
+    },
+    {
+      "split": "train",
+      "subject": 78,
+      "predictionRatio": 1.1587850997677347,
+      "directScanRatio": 1.2560893027930569,
+      "mappedTargetRatio": 1.242297649822905,
+      "directScanApePercent": 7.746599131841602,
+      "mappedTargetApePercent": 6.722426792570635,
+      "mappedTargetRatioApeAgainstScanPercent": 1.0979834745415418
+    },
+    {
+      "split": "train",
+      "subject": 79,
+      "predictionRatio": 1.0352747551847084,
+      "directScanRatio": 0.9606587315574897,
+      "mappedTargetRatio": 1.0248894299427296,
+      "directScanApePercent": 7.76717279259469,
+      "mappedTargetApePercent": 1.0133117718424511,
+      "mappedTargetRatioApeAgainstScanPercent": 6.686109882237212
+    },
+    {
+      "split": "train",
+      "subject": 80,
+      "predictionRatio": 1.1836174477252814,
+      "directScanRatio": 1.0041366464705224,
+      "mappedTargetRatio": 1.0756245419096364,
+      "directScanApePercent": 17.874141122687128,
+      "mappedTargetApePercent": 10.040018761929437,
+      "mappedTargetRatioApeAgainstScanPercent": 7.119339353900633
+    },
+    {
+      "split": "train",
+      "subject": 81,
+      "predictionRatio": 1.0176420513271711,
+      "directScanRatio": 1.046169778992385,
+      "mappedTargetRatio": 1.0798604346854774,
+      "directScanApePercent": 2.7268736144041794,
+      "mappedTargetApePercent": 5.761705990869848,
+      "mappedTargetRatioApeAgainstScanPercent": 3.2203812774578067
+    },
+    {
+      "split": "train",
+      "subject": 82,
+      "predictionRatio": 1.1040420636551769,
+      "directScanRatio": 1.2382503591259728,
+      "mappedTargetRatio": 1.2220201535461206,
+      "directScanApePercent": 10.838542826309194,
+      "mappedTargetApePercent": 9.654348952313828,
+      "mappedTargetRatioApeAgainstScanPercent": 1.3107369975897565
+    },
+    {
+      "split": "train",
+      "subject": 83,
+      "predictionRatio": 1.1786761907351677,
+      "directScanRatio": 1.2450043696187467,
+      "mappedTargetRatio": 1.2653631782349657,
+      "directScanApePercent": 5.327545870693651,
+      "mappedTargetApePercent": 6.850759449213328,
+      "mappedTargetRatioApeAgainstScanPercent": 1.6352399327283829
+    },
+    {
+      "split": "train",
+      "subject": 84,
+      "predictionRatio": 1.0509917529000432,
+      "directScanRatio": 1.0832639959612456,
+      "mappedTargetRatio": 1.1073070870303443,
+      "directScanApePercent": 2.9791669603645654,
+      "mappedTargetApePercent": 5.0857918990956374,
+      "mappedTargetRatioApeAgainstScanPercent": 2.219504309082465
+    },
+    {
+      "split": "train",
+      "subject": 85,
+      "predictionRatio": 1.1484768263605707,
+      "directScanRatio": 1.0964825304572918,
+      "mappedTargetRatio": 1.165187951026887,
+      "directScanApePercent": 4.7419174003250575,
+      "mappedTargetApePercent": 1.4341999204153022,
+      "mappedTargetRatioApeAgainstScanPercent": 6.265984059129637
+    },
+    {
+      "split": "train",
+      "subject": 86,
+      "predictionRatio": 1.1103625593690325,
+      "directScanRatio": 1.1414671550251416,
+      "mappedTargetRatio": 1.1941969501490748,
+      "directScanApePercent": 2.724966331197154,
+      "mappedTargetApePercent": 7.020147787982289,
+      "mappedTargetRatioApeAgainstScanPercent": 4.619475461190281
+    },
+    {
+      "split": "train",
+      "subject": 87,
+      "predictionRatio": 1.1096130950969971,
+      "directScanRatio": 1.004840070205989,
+      "mappedTargetRatio": 1.0650385344094222,
+      "directScanApePercent": 10.42683587145663,
+      "mappedTargetApePercent": 4.185253326283833,
+      "mappedTargetRatioApeAgainstScanPercent": 5.9908502843733835
+    },
+    {
+      "split": "train",
+      "subject": 88,
+      "predictionRatio": 1.1533711362178156,
+      "directScanRatio": 1.1841764083438893,
+      "mappedTargetRatio": 1.2139379182227907,
+      "directScanApePercent": 2.60140903914442,
+      "mappedTargetApePercent": 4.989281667191436,
+      "mappedTargetRatioApeAgainstScanPercent": 2.5132665766010254
+    },
+    {
+      "split": "train",
+      "subject": 89,
+      "predictionRatio": 1.1735046122753834,
+      "directScanRatio": 1.0173612037528283,
+      "mappedTargetRatio": 1.1012872502684414,
+      "directScanApePercent": 15.347883126128202,
+      "mappedTargetApePercent": 6.557540913085003,
+      "mappedTargetRatioApeAgainstScanPercent": 8.249385390953368
+    },
+    {
+      "split": "train",
+      "subject": 90,
+      "predictionRatio": 1.1160033266308476,
+      "directScanRatio": 1.0952132239448384,
+      "mappedTargetRatio": 1.1389156425058367,
+      "directScanApePercent": 1.8982698739817394,
+      "mappedTargetApePercent": 2.011765842865898,
+      "mappedTargetRatioApeAgainstScanPercent": 3.990311439409666
+    },
+    {
+      "split": "train",
+      "subject": 91,
+      "predictionRatio": 1.0513850935045657,
+      "directScanRatio": 0.9557702632595794,
+      "mappedTargetRatio": 1.0136077403548398,
+      "directScanApePercent": 10.003955335343818,
+      "mappedTargetApePercent": 3.7270190080139765,
+      "mappedTargetRatioApeAgainstScanPercent": 6.051399517077494
+    },
+    {
+      "split": "train",
+      "subject": 92,
+      "predictionRatio": 1.0902356105230417,
+      "directScanRatio": 1.057386411458782,
+      "mappedTargetRatio": 1.1113302554817015,
+      "directScanApePercent": 3.1066409316666377,
+      "mappedTargetApePercent": 1.8981436755284187,
+      "mappedTargetRatioApeAgainstScanPercent": 5.101620697820186
+    },
+    {
+      "split": "train",
+      "subject": 93,
+      "predictionRatio": 1.0599050139964463,
+      "directScanRatio": 0.9808639544462731,
+      "mappedTargetRatio": 1.0664992808361566,
+      "directScanApePercent": 8.05831014503886,
+      "mappedTargetApePercent": 0.6183095439633357,
+      "mappedTargetRatioApeAgainstScanPercent": 8.730601833383433
+    },
+    {
+      "split": "train",
+      "subject": 94,
+      "predictionRatio": 1.1670617535737444,
+      "directScanRatio": 1.1405877525248893,
+      "mappedTargetRatio": 1.2211860772999081,
+      "directScanApePercent": 2.3210841068782573,
+      "mappedTargetApePercent": 4.432111103480219,
+      "mappedTargetRatioApeAgainstScanPercent": 7.06638525589991
+    },
+    {
+      "split": "train",
+      "subject": 95,
+      "predictionRatio": 1.0130226230433532,
+      "directScanRatio": 0.9998715418221107,
+      "mappedTargetRatio": 1.0519204285460595,
+      "directScanApePercent": 1.3152770802213887,
+      "mappedTargetApePercent": 3.697789723170408,
+      "mappedTargetRatioApeAgainstScanPercent": 5.205557368809366
+    },
+    {
+      "split": "train",
+      "subject": 96,
+      "predictionRatio": 1.0201210928110607,
+      "directScanRatio": 0.84517308179661,
+      "mappedTargetRatio": 0.9201036545004573,
+      "directScanApePercent": 20.69966670525738,
+      "mappedTargetApePercent": 10.87023595889367,
+      "mappedTargetRatioApeAgainstScanPercent": 8.86570742936643
+    },
+    {
+      "split": "train",
+      "subject": 98,
+      "predictionRatio": 1.099653842540447,
+      "directScanRatio": 1.0530862282578217,
+      "mappedTargetRatio": 1.0885746735627704,
+      "directScanApePercent": 4.422013414767045,
+      "mappedTargetApePercent": 1.0177683944653904,
+      "mappedTargetRatioApeAgainstScanPercent": 3.3699467671948424
+    },
+    {
+      "split": "train",
+      "subject": 99,
+      "predictionRatio": 1.2427154658037363,
+      "directScanRatio": 1.2172594309607168,
+      "mappedTargetRatio": 1.2912620679870184,
+      "directScanApePercent": 2.0912579681496846,
+      "mappedTargetApePercent": 3.759624276655371,
+      "mappedTargetRatioApeAgainstScanPercent": 6.079446594872162
+    },
+    {
+      "split": "train",
+      "subject": 101,
+      "predictionRatio": 1.0176372079481564,
+      "directScanRatio": 1.0199996834945737,
+      "mappedTargetRatio": 1.044427129120977,
+      "directScanApePercent": 0.23161532151886322,
+      "mappedTargetApePercent": 2.565034977152292,
+      "mappedTargetRatioApeAgainstScanPercent": 2.394848353551793
+    },
+    {
+      "split": "train",
+      "subject": 102,
+      "predictionRatio": 1.0613664911875316,
+      "directScanRatio": 1.1068481153212477,
+      "mappedTargetRatio": 1.0949646118909877,
+      "directScanApePercent": 4.109111584882241,
+      "mappedTargetApePercent": 3.068420690366669,
+      "mappedTargetRatioApeAgainstScanPercent": 1.073634518211286
+    },
+    {
+      "split": "train",
+      "subject": 103,
+      "predictionRatio": 1.1249135157283596,
+      "directScanRatio": 1.0239410920805223,
+      "mappedTargetRatio": 1.0757852049427128,
+      "directScanApePercent": 9.861155532167754,
+      "mappedTargetApePercent": 4.566739769233297,
+      "mappedTargetRatioApeAgainstScanPercent": 5.063192918339632
+    },
+    {
+      "split": "train",
+      "subject": 104,
+      "predictionRatio": 1.1234577420497416,
+      "directScanRatio": 0.9440522132687584,
+      "mappedTargetRatio": 1.0350166622013814,
+      "directScanApePercent": 19.003771852808416,
+      "mappedTargetApePercent": 8.544894307329741,
+      "mappedTargetRatioApeAgainstScanPercent": 9.635531557906173
+    },
+    {
+      "split": "train",
+      "subject": 105,
+      "predictionRatio": 1.0936903872511183,
+      "directScanRatio": 1.0273324391352885,
+      "mappedTargetRatio": 1.096770270119808,
+      "directScanApePercent": 6.459247813851143,
+      "mappedTargetApePercent": 0.2808138543318961,
+      "mappedTargetRatioApeAgainstScanPercent": 6.759041994523773
+    },
+    {
+      "split": "train",
+      "subject": 106,
+      "predictionRatio": 0.976144431953211,
+      "directScanRatio": 0.8612478621573514,
+      "mappedTargetRatio": 0.9319642843536998,
+      "directScanApePercent": 13.340708853320526,
+      "mappedTargetApePercent": 4.740540849175279,
+      "mappedTargetRatioApeAgainstScanPercent": 8.21092571646098
+    },
+    {
+      "split": "train",
+      "subject": 107,
+      "predictionRatio": 1.0808845953580715,
+      "directScanRatio": 1.1004697121310938,
+      "mappedTargetRatio": 1.152086371513871,
+      "directScanApePercent": 1.7797052074332131,
+      "mappedTargetApePercent": 6.1802463700910355,
+      "mappedTargetRatioApeAgainstScanPercent": 4.690420718878285
+    },
+    {
+      "split": "train",
+      "subject": 108,
+      "predictionRatio": 1.0782850253225158,
+      "directScanRatio": 1.0967187168908312,
+      "mappedTargetRatio": 1.101230535931823,
+      "directScanApePercent": 1.6808039549625287,
+      "mappedTargetApePercent": 2.0836246236026867,
+      "mappedTargetRatioApeAgainstScanPercent": 0.4113925450075939
+    },
+    {
+      "split": "train",
+      "subject": 109,
+      "predictionRatio": 0.9870757707040653,
+      "directScanRatio": 0.9744244285587016,
+      "mappedTargetRatio": 1.0234763938267348,
+      "directScanApePercent": 1.2983400020129432,
+      "mappedTargetApePercent": 3.5565669459721616,
+      "mappedTargetRatioApeAgainstScanPercent": 5.03394248239315
+    },
+    {
+      "split": "train",
+      "subject": 110,
+      "predictionRatio": 1.086740584087771,
+      "directScanRatio": 1.0120120923394562,
+      "mappedTargetRatio": 1.1014001719896827,
+      "directScanApePercent": 7.384150082195751,
+      "mappedTargetApePercent": 1.3309956067492745,
+      "mappedTargetRatioApeAgainstScanPercent": 8.832708653074395
+    },
+    {
+      "split": "train",
+      "subject": 111,
+      "predictionRatio": 1.0954510526049144,
+      "directScanRatio": 1.1373027456075622,
+      "mappedTargetRatio": 1.1589474114148919,
+      "directScanApePercent": 3.6799078490125425,
+      "mappedTargetApePercent": 5.478795516050072,
+      "mappedTargetRatioApeAgainstScanPercent": 1.903157790739951
+    },
+    {
+      "split": "train",
+      "subject": 112,
+      "predictionRatio": 1.0461389592530512,
+      "directScanRatio": 0.9132820445677899,
+      "mappedTargetRatio": 1.0104463610321222,
+      "directScanApePercent": 14.547194426463928,
+      "mappedTargetApePercent": 3.532359519259476,
+      "mappedTargetRatioApeAgainstScanPercent": 10.639026250681983
+    },
+    {
+      "split": "train",
+      "subject": 113,
+      "predictionRatio": 1.0388575829755162,
+      "directScanRatio": 1.0166925417424388,
+      "mappedTargetRatio": 1.029528289582713,
+      "directScanApePercent": 2.1801125043260594,
+      "mappedTargetApePercent": 0.9061716406631781,
+      "mappedTargetRatioApeAgainstScanPercent": 1.262500442687986
+    },
+    {
+      "split": "train",
+      "subject": 114,
+      "predictionRatio": 1.175202662666363,
+      "directScanRatio": 1.1266998807921533,
+      "mappedTargetRatio": 1.2291528790027315,
+      "directScanApePercent": 4.304853732664693,
+      "mappedTargetApePercent": 4.389219376855779,
+      "mappedTargetRatioApeAgainstScanPercent": 9.093193312361603
+    },
+    {
+      "split": "train",
+      "subject": 115,
+      "predictionRatio": 1.1838888998111632,
+      "directScanRatio": 1.1026503292847538,
+      "mappedTargetRatio": 1.1776120392070846,
+      "directScanApePercent": 7.367573234128155,
+      "mappedTargetApePercent": 0.5330160014587637,
+      "mappedTargetRatioApeAgainstScanPercent": 6.798321093410964
+    },
+    {
+      "split": "train",
+      "subject": 116,
+      "predictionRatio": 1.0548655023875098,
+      "directScanRatio": 0.9647841398327363,
+      "mappedTargetRatio": 1.0452649442486746,
+      "directScanApePercent": 9.33694479786855,
+      "mappedTargetApePercent": 0.9184808303062342,
+      "mappedTargetRatioApeAgainstScanPercent": 8.341845713787466
+    },
+    {
+      "split": "train",
+      "subject": 117,
+      "predictionRatio": 1.0056845859960541,
+      "directScanRatio": 0.7872484861040561,
+      "mappedTargetRatio": 0.869909574816699,
+      "directScanApePercent": 27.746779288582314,
+      "mappedTargetApePercent": 15.60794536696124,
+      "mappedTargetRatioApeAgainstScanPercent": 10.499999704250552
+    },
+    {
+      "split": "train",
+      "subject": 118,
+      "predictionRatio": 1.1891196365863523,
+      "directScanRatio": 1.0200506618488057,
+      "mappedTargetRatio": 1.1932375613032293,
+      "directScanApePercent": 16.57456644664248,
+      "mappedTargetApePercent": 0.3451051869654109,
+      "mappedTargetRatioApeAgainstScanPercent": 16.978264505071607
+    },
+    {
+      "split": "train",
+      "subject": 119,
+      "predictionRatio": 1.1549942624680476,
+      "directScanRatio": 1.2435417687826538,
+      "mappedTargetRatio": 1.2508048047359368,
+      "directScanApePercent": 7.120589636590047,
+      "mappedTargetApePercent": 7.659911594928371,
+      "mappedTargetRatioApeAgainstScanPercent": 0.5840604743331701
+    },
+    {
+      "split": "train",
+      "subject": 120,
+      "predictionRatio": 1.1800829626267735,
+      "directScanRatio": 1.1291681788351235,
+      "mappedTargetRatio": 1.2060965947650086,
+      "directScanApePercent": 4.509052304695205,
+      "mappedTargetApePercent": 2.1568448373990745,
+      "mappedTargetRatioApeAgainstScanPercent": 6.8128395195520275
+    },
+    {
+      "split": "train",
+      "subject": 121,
+      "predictionRatio": 1.194983996687947,
+      "directScanRatio": 1.2599954753564446,
+      "mappedTargetRatio": 1.2735686023957924,
+      "directScanApePercent": 5.15965969243709,
+      "mappedTargetApePercent": 6.170425806667568,
+      "mappedTargetRatioApeAgainstScanPercent": 1.077236173051177
+    },
+    {
+      "split": "train",
+      "subject": 122,
+      "predictionRatio": 1.1505774444979011,
+      "directScanRatio": 1.0873777174660904,
+      "mappedTargetRatio": 1.1812582033636003,
+      "directScanApePercent": 5.812122688984722,
+      "mappedTargetApePercent": 2.597294882552903,
+      "mappedTargetRatioApeAgainstScanPercent": 8.633659159052765
+    },
+    {
+      "split": "train",
+      "subject": 123,
+      "predictionRatio": 1.0778105367845596,
+      "directScanRatio": 0.8942346974317353,
+      "mappedTargetRatio": 0.9827339822593929,
+      "directScanApePercent": 20.52882088785626,
+      "mappedTargetApePercent": 9.674698976683116,
+      "mappedTargetRatioApeAgainstScanPercent": 9.896650743012959
+    },
+    {
+      "split": "train",
+      "subject": 124,
+      "predictionRatio": 1.095234097327843,
+      "directScanRatio": 1.017569499365584,
+      "mappedTargetRatio": 1.0952204711834825,
+      "directScanApePercent": 7.632362999350906,
+      "mappedTargetApePercent": 0.0012441462444279239,
+      "mappedTargetRatioApeAgainstScanPercent": 7.6310239120090495
+    },
+    {
+      "split": "train",
+      "subject": 125,
+      "predictionRatio": 1.0420056701023501,
+      "directScanRatio": 0.9852528048808118,
+      "mappedTargetRatio": 1.0444328284975417,
+      "directScanApePercent": 5.760233814143145,
+      "mappedTargetApePercent": 0.23239009048414694,
+      "mappedTargetRatioApeAgainstScanPercent": 6.006582607383604
+    },
+    {
+      "split": "train",
+      "subject": 126,
+      "predictionRatio": 1.0286153839082677,
+      "directScanRatio": 0.9737409441907465,
+      "mappedTargetRatio": 1.0154812693751434,
+      "directScanApePercent": 5.635424908944953,
+      "mappedTargetApePercent": 1.2933881627581467,
+      "mappedTargetRatioApeAgainstScanPercent": 4.286594441100178
+    },
+    {
+      "split": "train",
+      "subject": 127,
+      "predictionRatio": 1.0778812516670448,
+      "directScanRatio": 1.1434221347983864,
+      "mappedTargetRatio": 1.179519589567735,
+      "directScanApePercent": 5.731993560094761,
+      "mappedTargetApePercent": 8.616926653836943,
+      "mappedTargetRatioApeAgainstScanPercent": 3.1569665892215326
+    },
+    {
+      "split": "train",
+      "subject": 128,
+      "predictionRatio": 1.0537349726712428,
+      "directScanRatio": 0.928396324077298,
+      "mappedTargetRatio": 0.9922215397073619,
+      "directScanApePercent": 13.500554164571344,
+      "mappedTargetApePercent": 6.1995663772853815,
+      "mappedTargetRatioApeAgainstScanPercent": 6.874781165629629
+    },
+    {
+      "split": "train",
+      "subject": 129,
+      "predictionRatio": 1.023104006258972,
+      "directScanRatio": 0.9512284537459271,
+      "mappedTargetRatio": 1.052188676178246,
+      "directScanApePercent": 7.55607680047834,
+      "mappedTargetApePercent": 2.764206703394212,
+      "mappedTargetRatioApeAgainstScanPercent": 10.613667204207221
+    },
+    {
+      "split": "train",
+      "subject": 130,
+      "predictionRatio": 1.1969188354609888,
+      "directScanRatio": 1.1207845825415743,
+      "mappedTargetRatio": 1.2032238837488558,
+      "directScanApePercent": 6.792942560537973,
+      "mappedTargetApePercent": 0.524012893446113,
+      "mappedTargetRatioApeAgainstScanPercent": 7.355499218265127
+    },
+    {
+      "split": "train",
+      "subject": 131,
+      "predictionRatio": 1.0680029404435416,
+      "directScanRatio": 0.9059494972810486,
+      "mappedTargetRatio": 1.0137325750911932,
+      "directScanApePercent": 17.887690610663242,
+      "mappedTargetApePercent": 5.353518934465185,
+      "mappedTargetRatioApeAgainstScanPercent": 11.897250137411097
+    },
+    {
+      "split": "train",
+      "subject": 132,
+      "predictionRatio": 1.0297906418884815,
+      "directScanRatio": 1.0800270011614685,
+      "mappedTargetRatio": 1.1139225802568882,
+      "directScanApePercent": 4.651398457535095,
+      "mappedTargetApePercent": 7.5527635276954825,
+      "mappedTargetRatioApeAgainstScanPercent": 3.138401082469988
+    },
+    {
+      "split": "train",
+      "subject": 134,
+      "predictionRatio": 1.1075394949833977,
+      "directScanRatio": 0.9353937857729486,
+      "mappedTargetRatio": 1.0038590835902124,
+      "directScanApePercent": 18.403554933626065,
+      "mappedTargetApePercent": 10.328183814642756,
+      "mappedTargetRatioApeAgainstScanPercent": 7.319409093645879
+    },
+    {
+      "split": "train",
+      "subject": 135,
+      "predictionRatio": 1.1059570172539737,
+      "directScanRatio": 0.9725300699283197,
+      "mappedTargetRatio": 1.0712479634737855,
+      "directScanApePercent": 13.71957037127789,
+      "mappedTargetApePercent": 3.2400578543585246,
+      "mappedTargetRatioApeAgainstScanPercent": 10.150626350580794
+    },
+    {
+      "split": "train",
+      "subject": 136,
+      "predictionRatio": 1.1558701186236857,
+      "directScanRatio": 1.0345579272297727,
+      "mappedTargetRatio": 1.1690365728323018,
+      "directScanApePercent": 11.72599312237157,
+      "mappedTargetApePercent": 1.1262653807927347,
+      "mappedTargetRatioApeAgainstScanPercent": 12.99865788691228
+    },
+    {
+      "split": "train",
+      "subject": 137,
+      "predictionRatio": 1.097195689423872,
+      "directScanRatio": 1.0686732531947971,
+      "mappedTargetRatio": 1.0917179917709023,
+      "directScanApePercent": 2.668957620470702,
+      "mappedTargetApePercent": 0.5017502408368291,
+      "mappedTargetRatioApeAgainstScanPercent": 2.156387699159956
+    },
+    {
+      "split": "train",
+      "subject": 138,
+      "predictionRatio": 1.1494324488200574,
+      "directScanRatio": 1.0751694852205065,
+      "mappedTargetRatio": 1.109262714352572,
+      "directScanApePercent": 6.907093683403809,
+      "mappedTargetApePercent": 3.6213003419059975,
+      "mappedTargetRatioApeAgainstScanPercent": 3.170963238886304
+    },
+    {
+      "split": "train",
+      "subject": 139,
+      "predictionRatio": 1.1626525442623534,
+      "directScanRatio": 0.9986497617311828,
+      "mappedTargetRatio": 1.1276637021266813,
+      "directScanApePercent": 16.422452476919226,
+      "mappedTargetApePercent": 3.102772756601646,
+      "mappedTargetRatioApeAgainstScanPercent": 12.918837548396333
+    },
+    {
+      "split": "train",
+      "subject": 140,
+      "predictionRatio": 1.1033776390056527,
+      "directScanRatio": 0.9632071078455383,
+      "mappedTargetRatio": 1.018919473167811,
+      "directScanApePercent": 14.55248097926125,
+      "mappedTargetApePercent": 8.288993199360695,
+      "mappedTargetRatioApeAgainstScanPercent": 5.784048401271447
+    },
+    {
+      "split": "train",
+      "subject": 141,
+      "predictionRatio": 1.110185024185525,
+      "directScanRatio": 1.113344878317329,
+      "mappedTargetRatio": 1.1593461597902779,
+      "directScanApePercent": 0.2838162902927044,
+      "mappedTargetApePercent": 4.24041906635082,
+      "mappedTargetRatioApeAgainstScanPercent": 4.131808783498747
+    },
+    {
+      "split": "train",
+      "subject": 142,
+      "predictionRatio": 1.1319673986145455,
+      "directScanRatio": 1.1425171884661123,
+      "mappedTargetRatio": 1.1421690933647957,
+      "directScanApePercent": 0.9233812810930497,
+      "mappedTargetApePercent": 0.8931860273154735,
+      "mappedTargetRatioApeAgainstScanPercent": 0.03046738419610895
+    },
+    {
+      "split": "train",
+      "subject": 144,
+      "predictionRatio": 1.1111854747892542,
+      "directScanRatio": 1.004518393148094,
+      "mappedTargetRatio": 1.1180634802130602,
+      "directScanApePercent": 10.618728573687196,
+      "mappedTargetApePercent": 0.6151712801222509,
+      "mappedTargetRatioApeAgainstScanPercent": 11.303435341698753
+    },
+    {
+      "split": "train",
+      "subject": 145,
+      "predictionRatio": 1.0029950175047386,
+      "directScanRatio": 0.8552033159359504,
+      "mappedTargetRatio": 0.9097858078303299,
+      "directScanApePercent": 17.281469659298754,
+      "mappedTargetApePercent": 10.245181763902789,
+      "mappedTargetRatioApeAgainstScanPercent": 6.382399468907973
+    },
+    {
+      "split": "train",
+      "subject": 146,
+      "predictionRatio": 1.0101509211310722,
+      "directScanRatio": 0.9867306226314834,
+      "mappedTargetRatio": 1.0326808273988215,
+      "directScanApePercent": 2.373525049534786,
+      "mappedTargetApePercent": 2.181691154710308,
+      "mappedTargetRatioApeAgainstScanPercent": 4.656813492297918
+    },
+    {
+      "split": "train",
+      "subject": 148,
+      "predictionRatio": 1.1178110235949905,
+      "directScanRatio": 0.9623563106686089,
+      "mappedTargetRatio": 1.070320602229828,
+      "directScanApePercent": 16.153550530403592,
+      "mappedTargetApePercent": 4.43702767808305,
+      "mappedTargetRatioApeAgainstScanPercent": 11.21874407268233
+    },
+    {
+      "split": "train",
+      "subject": 149,
+      "predictionRatio": 1.1021393533562043,
+      "directScanRatio": 0.8187031775937043,
+      "mappedTargetRatio": 0.9862036953085278,
+      "directScanApePercent": 34.62013871688674,
+      "mappedTargetApePercent": 11.755751737617114,
+      "mappedTargetRatioApeAgainstScanPercent": 20.45924851631009
+    },
+    {
+      "split": "train",
+      "subject": 150,
+      "predictionRatio": 1.109445098853274,
+      "directScanRatio": 1.2310553473673147,
+      "mappedTargetRatio": 1.2032931294076221,
+      "directScanApePercent": 9.878536231056668,
+      "mappedTargetApePercent": 7.799265886322249,
+      "mappedTargetRatioApeAgainstScanPercent": 2.2551559537159482
+    },
+    {
+      "split": "train",
+      "subject": 151,
+      "predictionRatio": 1.0790026209414012,
+      "directScanRatio": 0.9128475079506252,
+      "mappedTargetRatio": 1.0759548355738684,
+      "directScanApePercent": 18.201847684702564,
+      "mappedTargetApePercent": 0.283263318009741,
+      "mappedTargetRatioApeAgainstScanPercent": 17.867970959292514
+    },
+    {
+      "split": "train",
+      "subject": 152,
+      "predictionRatio": 1.1133484984401978,
+      "directScanRatio": 0.9733550509958633,
+      "mappedTargetRatio": 1.0328912857039194,
+      "directScanApePercent": 14.382567522622281,
+      "mappedTargetApePercent": 7.789514138600406,
+      "mappedTargetRatioApeAgainstScanPercent": 6.11659996495042
+    },
+    {
+      "split": "train",
+      "subject": 153,
+      "predictionRatio": 1.111518188933987,
+      "directScanRatio": 1.0697035381854776,
+      "mappedTargetRatio": 1.122804106193988,
+      "directScanApePercent": 3.9089943386967585,
+      "mappedTargetApePercent": 1.0051546122553212,
+      "mappedTargetRatioApeAgainstScanPercent": 4.96404528104899
+    },
+    {
+      "split": "train",
+      "subject": 154,
+      "predictionRatio": 1.1261538702338443,
+      "directScanRatio": 0.9265559630275962,
+      "mappedTargetRatio": 1.0279700966559866,
+      "directScanApePercent": 21.54191599545112,
+      "mappedTargetApePercent": 9.551228571458648,
+      "mappedTargetRatioApeAgainstScanPercent": 10.945278825578054
+    },
+    {
+      "split": "train",
+      "subject": 155,
+      "predictionRatio": 1.0361021829621122,
+      "directScanRatio": 0.914222196995771,
+      "mappedTargetRatio": 1.0274531800566429,
+      "directScanApePercent": 13.33154963496308,
+      "mappedTargetApePercent": 0.8417904653321928,
+      "mappedTargetRatioApeAgainstScanPercent": 12.385499218128881
+    },
+    {
+      "split": "train",
+      "subject": 156,
+      "predictionRatio": 1.0004680872802472,
+      "directScanRatio": 1.2273648533702788,
+      "mappedTargetRatio": 1.1880952086843592,
+      "directScanApePercent": 18.4864969423709,
+      "mappedTargetApePercent": 15.7922631143241,
+      "mappedTargetRatioApeAgainstScanPercent": 3.199508652874261
+    },
+    {
+      "split": "train",
+      "subject": 157,
+      "predictionRatio": 1.0608682324629304,
+      "directScanRatio": 1.0622295125960775,
+      "mappedTargetRatio": 1.0872966481948925,
+      "directScanApePercent": 0.12815310787402945,
+      "mappedTargetApePercent": 2.4306536560963377,
+      "mappedTargetRatioApeAgainstScanPercent": 2.3598605858305755
+    },
+    {
+      "split": "train",
+      "subject": 158,
+      "predictionRatio": 1.143161259666965,
+      "directScanRatio": 1.1216598831882403,
+      "mappedTargetRatio": 1.1725429032984476,
+      "directScanApePercent": 1.9169248005561634,
+      "mappedTargetApePercent": 2.5058054207509173,
+      "mappedTargetRatioApeAgainstScanPercent": 4.536403670386768
+    },
+    {
+      "split": "train",
+      "subject": 159,
+      "predictionRatio": 1.1155778734948145,
+      "directScanRatio": 1.049804712041271,
+      "mappedTargetRatio": 1.1447858530598367,
+      "directScanApePercent": 6.265275884088206,
+      "mappedTargetApePercent": 2.551392427409349,
+      "mappedTargetRatioApeAgainstScanPercent": 9.047505686451117
+    },
+    {
+      "split": "train",
+      "subject": 160,
+      "predictionRatio": 1.0956290440637155,
+      "directScanRatio": 1.0412856906713,
+      "mappedTargetRatio": 1.0452976580385616,
+      "directScanApePercent": 5.218870659538344,
+      "mappedTargetApePercent": 4.815029062592346,
+      "mappedTargetRatioApeAgainstScanPercent": 0.3852897819689671
+    },
+    {
+      "split": "train",
+      "subject": 162,
+      "predictionRatio": 1.099774257609598,
+      "directScanRatio": 0.9930508499314801,
+      "mappedTargetRatio": 1.0532941639420097,
+      "directScanApePercent": 10.747023446531623,
+      "mappedTargetApePercent": 4.412831216460367,
+      "mappedTargetRatioApeAgainstScanPercent": 6.066488338908971
+    },
+    {
+      "split": "train",
+      "subject": 163,
+      "predictionRatio": 1.180606775211284,
+      "directScanRatio": 0.911081471075118,
+      "mappedTargetRatio": 1.0140129639645468,
+      "directScanApePercent": 29.58300796284594,
+      "mappedTargetApePercent": 16.4291598990407,
+      "mappedTargetRatioApeAgainstScanPercent": 11.297726510447493
+    },
+    {
+      "split": "train",
+      "subject": 164,
+      "predictionRatio": 1.1607041148718829,
+      "directScanRatio": 1.1462424939241556,
+      "mappedTargetRatio": 1.2164308434054976,
+      "directScanApePercent": 1.261654582200844,
+      "mappedTargetApePercent": 4.581167012964182,
+      "mappedTargetRatioApeAgainstScanPercent": 6.123342124671405
+    },
+    {
+      "split": "train",
+      "subject": 165,
+      "predictionRatio": 1.093040542563367,
+      "directScanRatio": 1.097273551784893,
+      "mappedTargetRatio": 1.1367314324218267,
+      "directScanApePercent": 0.38577519841250796,
+      "mappedTargetApePercent": 3.8435543007177664,
+      "mappedTargetRatioApeAgainstScanPercent": 3.5959930477453828
+    },
+    {
+      "split": "train",
+      "subject": 166,
+      "predictionRatio": 1.1471034929666901,
+      "directScanRatio": 1.1876059333549616,
+      "mappedTargetRatio": 1.237947127025001,
+      "directScanApePercent": 3.410427588034437,
+      "mappedTargetApePercent": 7.33824830440245,
+      "mappedTargetRatioApeAgainstScanPercent": 4.238880276374735
+    },
+    {
+      "split": "train",
+      "subject": 167,
+      "predictionRatio": 1.131878199559895,
+      "directScanRatio": 1.0557948128573182,
+      "mappedTargetRatio": 1.1898950396162313,
+      "directScanApePercent": 7.206266385858706,
+      "mappedTargetApePercent": 4.875794765481844,
+      "mappedTargetRatioApeAgainstScanPercent": 12.701353058933385
+    },
+    {
+      "split": "train",
+      "subject": 168,
+      "predictionRatio": 1.0500969909409934,
+      "directScanRatio": 1.015782415599823,
+      "mappedTargetRatio": 1.084455623911409,
+      "directScanApePercent": 3.3781422885635903,
+      "mappedTargetApePercent": 3.168283903263003,
+      "mappedTargetRatioApeAgainstScanPercent": 6.760621886827423
+    },
+    {
+      "split": "train",
+      "subject": 169,
+      "predictionRatio": 1.0886190963161173,
+      "directScanRatio": 1.0581797346369948,
+      "mappedTargetRatio": 1.0883536622010674,
+      "directScanApePercent": 2.876577643925926,
+      "mappedTargetApePercent": 0.024388590241253283,
+      "mappedTargetRatioApeAgainstScanPercent": 2.8514936145912717
+    },
+    {
+      "split": "train",
+      "subject": 170,
+      "predictionRatio": 1.0903911878158226,
+      "directScanRatio": 0.9660733410537495,
+      "mappedTargetRatio": 1.0766056639688908,
+      "directScanApePercent": 12.868365317530927,
+      "mappedTargetApePercent": 1.2804617612832914,
+      "mappedTargetRatioApeAgainstScanPercent": 11.441400794123723
+    },
+    {
+      "split": "train",
+      "subject": 171,
+      "predictionRatio": 1.113196314645803,
+      "directScanRatio": 0.9808505913647831,
+      "mappedTargetRatio": 1.0839074382876783,
+      "directScanApePercent": 13.49295442610381,
+      "mappedTargetApePercent": 2.702156597835903,
+      "mappedTargetRatioApeAgainstScanPercent": 10.506885333014782
+    },
+    {
+      "split": "train",
+      "subject": 172,
+      "predictionRatio": 1.1676340161097007,
+      "directScanRatio": 0.9493059676482526,
+      "mappedTargetRatio": 1.0936443850075697,
+      "directScanApePercent": 22.99870177813372,
+      "mappedTargetApePercent": 6.76541955652421,
+      "mappedTargetRatioApeAgainstScanPercent": 15.204625513615122
+    },
+    {
+      "split": "train",
+      "subject": 173,
+      "predictionRatio": 1.1243041987526878,
+      "directScanRatio": 1.2025300273052253,
+      "mappedTargetRatio": 1.2477797420382597,
+      "directScanApePercent": 6.5051039704875695,
+      "mappedTargetApePercent": 9.89562012634324,
+      "mappedTargetRatioApeAgainstScanPercent": 3.762876078399091
+    },
+    {
+      "split": "train",
+      "subject": 174,
+      "predictionRatio": 1.1796611777985446,
+      "directScanRatio": 1.1101296128517055,
+      "mappedTargetRatio": 1.1792465841200597,
+      "directScanApePercent": 6.263373586461318,
+      "mappedTargetApePercent": 0.03515750514506699,
+      "mappedTargetRatioApeAgainstScanPercent": 6.226027165495229
+    },
+    {
+      "split": "train",
+      "subject": 176,
+      "predictionRatio": 1.0833581216193953,
+      "directScanRatio": 1.0142302112246862,
+      "mappedTargetRatio": 1.0937275573414222,
+      "directScanApePercent": 6.815800755061008,
+      "mappedTargetApePercent": 0.9480821482849455,
+      "mappedTargetRatioApeAgainstScanPercent": 7.838195435013007
+    },
+    {
+      "split": "train",
+      "subject": 177,
+      "predictionRatio": 1.0795082335366672,
+      "directScanRatio": 0.8945301163256133,
+      "mappedTargetRatio": 1.016592157960939,
+      "directScanApePercent": 20.678802628901206,
+      "mappedTargetApePercent": 6.188920019009814,
+      "mappedTargetRatioApeAgainstScanPercent": 13.645380899718585
+    },
+    {
+      "split": "train",
+      "subject": 178,
+      "predictionRatio": 1.1508888322493873,
+      "directScanRatio": 1.117973882267707,
+      "mappedTargetRatio": 1.1467527887942737,
+      "directScanApePercent": 2.944160906059401,
+      "mappedTargetApePercent": 0.36067437511639877,
+      "mappedTargetRatioApeAgainstScanPercent": 2.57420204380725
+    },
+    {
+      "split": "train",
+      "subject": 179,
+      "predictionRatio": 1.20167091021099,
+      "directScanRatio": 0.944551886568819,
+      "mappedTargetRatio": 1.0504889163973423,
+      "directScanApePercent": 27.221270456214096,
+      "mappedTargetApePercent": 14.391583904771421,
+      "mappedTargetRatioApeAgainstScanPercent": 11.215586071544493
+    },
+    {
+      "split": "train",
+      "subject": 180,
+      "predictionRatio": 1.0798562950096067,
+      "directScanRatio": 0.9813578926117499,
+      "mappedTargetRatio": 1.0053347669009132,
+      "directScanApePercent": 10.03695014218684,
+      "mappedTargetApePercent": 7.412608273601906,
+      "mappedTargetRatioApeAgainstScanPercent": 2.443234468248079
+    },
+    {
+      "split": "train",
+      "subject": 181,
+      "predictionRatio": 1.031758821664643,
+      "directScanRatio": 0.9099107342693934,
+      "mappedTargetRatio": 0.9834004728312482,
+      "directScanApePercent": 13.39121331424742,
+      "mappedTargetApePercent": 4.917462434624342,
+      "mappedTargetRatioApeAgainstScanPercent": 8.076587712844475
+    },
+    {
+      "split": "train",
+      "subject": 182,
+      "predictionRatio": 1.099471944764593,
+      "directScanRatio": 0.9335280685950867,
+      "mappedTargetRatio": 1.0242061543697265,
+      "directScanApePercent": 17.77599214764305,
+      "mappedTargetApePercent": 7.348695384591153,
+      "mappedTargetRatioApeAgainstScanPercent": 9.713482521324268
+    },
+    {
+      "split": "train",
+      "subject": 183,
+      "predictionRatio": 1.1202508564799571,
+      "directScanRatio": 0.9165208993590707,
+      "mappedTargetRatio": 1.117727792511097,
+      "directScanApePercent": 22.228621001807625,
+      "mappedTargetApePercent": 0.22573152298484,
+      "mappedTargetRatioApeAgainstScanPercent": 21.953333883900726
+    },
+    {
+      "split": "train",
+      "subject": 184,
+      "predictionRatio": 1.1040228443249251,
+      "directScanRatio": 0.9469502492642662,
+      "mappedTargetRatio": 1.0511760796156269,
+      "directScanApePercent": 16.587206686169264,
+      "mappedTargetApePercent": 5.027394147764697,
+      "mappedTargetRatioApeAgainstScanPercent": 11.006473722599374
+    },
+    {
+      "split": "train",
+      "subject": 185,
+      "predictionRatio": 1.041546003398948,
+      "directScanRatio": 0.9118055687544092,
+      "mappedTargetRatio": 0.9920644580965441,
+      "directScanApePercent": 14.228958353673304,
+      "mappedTargetApePercent": 4.987734909619013,
+      "mappedTargetRatioApeAgainstScanPercent": 8.802193372406597
+    },
+    {
+      "split": "train",
+      "subject": 186,
+      "predictionRatio": 1.10683959182361,
+      "directScanRatio": 0.9964913520296801,
+      "mappedTargetRatio": 1.0972499640555675,
+      "directScanApePercent": 11.073677615883938,
+      "mappedTargetApePercent": 0.8739692943436683,
+      "mappedTargetRatioApeAgainstScanPercent": 10.11133832929505
+    },
+    {
+      "split": "train",
+      "subject": 187,
+      "predictionRatio": 1.044586246243901,
+      "directScanRatio": 0.8953551960937256,
+      "mappedTargetRatio": 0.9815561067182782,
+      "directScanApePercent": 16.667245669790475,
+      "mappedTargetApePercent": 6.421450500303738,
+      "mappedTargetRatioApeAgainstScanPercent": 9.627565797421145
+    },
+    {
+      "split": "train",
+      "subject": 188,
+      "predictionRatio": 1.1200980095371578,
+      "directScanRatio": 1.0224245104669647,
+      "mappedTargetRatio": 1.1025072705180492,
+      "directScanApePercent": 9.553125738895218,
+      "mappedTargetApePercent": 1.5955213620353792,
+      "mappedTargetRatioApeAgainstScanPercent": 7.832633043441883
+    },
+    {
+      "split": "train",
+      "subject": 189,
+      "predictionRatio": 1.0522279412146143,
+      "directScanRatio": 0.8502120490118097,
+      "mappedTargetRatio": 0.9371654997414515,
+      "directScanApePercent": 23.760647998061767,
+      "mappedTargetApePercent": 12.27770777999262,
+      "mappedTargetRatioApeAgainstScanPercent": 10.227266342638487
+    },
+    {
+      "split": "train",
+      "subject": 190,
+      "predictionRatio": 1.0030293961486656,
+      "directScanRatio": 1.0476574642060776,
+      "mappedTargetRatio": 1.0737923816841464,
+      "directScanApePercent": 4.259795742612448,
+      "mappedTargetApePercent": 6.590006293814021,
+      "mappedTargetRatioApeAgainstScanPercent": 2.494605190244492
+    },
+    {
+      "split": "train",
+      "subject": 191,
+      "predictionRatio": 1.0682765708017834,
+      "directScanRatio": 1.014922277635263,
+      "mappedTargetRatio": 1.081503595948967,
+      "directScanApePercent": 5.256983154496719,
+      "mappedTargetApePercent": 1.223021837072813,
+      "mappedTargetRatioApeAgainstScanPercent": 6.56023813654345
+    },
+    {
+      "split": "train",
+      "subject": 192,
+      "predictionRatio": 1.1013108559954703,
+      "directScanRatio": 1.1020582178623508,
+      "mappedTargetRatio": 1.1185242206231008,
+      "directScanApePercent": 0.06781509858255763,
+      "mappedTargetApePercent": 1.5389353498345693,
+      "mappedTargetRatioApeAgainstScanPercent": 1.4941136950721967
+    },
+    {
+      "split": "train",
+      "subject": 193,
+      "predictionRatio": 1.1528063323110596,
+      "directScanRatio": 1.024938595979072,
+      "mappedTargetRatio": 1.1177135306956976,
+      "directScanApePercent": 12.475648476272072,
+      "mappedTargetApePercent": 3.139695516929031,
+      "mappedTargetRatioApeAgainstScanPercent": 9.051755400820127
+    },
+    {
+      "split": "train",
+      "subject": 194,
+      "predictionRatio": 1.0929914078285956,
+      "directScanRatio": 1.0004994878358646,
+      "mappedTargetRatio": 1.0445760607200745,
+      "directScanApePercent": 9.244574446789189,
+      "mappedTargetApePercent": 4.634927884059126,
+      "mappedTargetRatioApeAgainstScanPercent": 4.4054568163298
+    },
+    {
+      "split": "train",
+      "subject": 195,
+      "predictionRatio": 1.1309710075613066,
+      "directScanRatio": 1.078460601389979,
+      "mappedTargetRatio": 1.1348308655967283,
+      "directScanApePercent": 4.869014788639414,
+      "mappedTargetApePercent": 0.34012628246519183,
+      "mappedTargetRatioApeAgainstScanPercent": 5.226919197057023
+    },
+    {
+      "split": "train",
+      "subject": 196,
+      "predictionRatio": 1.213175299042079,
+      "directScanRatio": 1.1617018977121165,
+      "mappedTargetRatio": 1.2049824065944623,
+      "directScanApePercent": 4.430861431089639,
+      "mappedTargetApePercent": 0.6799180139709815,
+      "mappedTargetRatioApeAgainstScanPercent": 3.7256123079064896
+    },
+    {
+      "split": "train",
+      "subject": 197,
+      "predictionRatio": 1.137297992259105,
+      "directScanRatio": 0.9561253044782576,
+      "mappedTargetRatio": 1.000815958640836,
+      "directScanApePercent": 18.94863434031908,
+      "mappedTargetApePercent": 13.637076071770405,
+      "mappedTargetRatioApeAgainstScanPercent": 4.674141972109558
+    },
+    {
+      "split": "train",
+      "subject": 198,
+      "predictionRatio": 1.1790431461631967,
+      "directScanRatio": 0.9529755845510148,
+      "mappedTargetRatio": 1.0671040294144163,
+      "directScanApePercent": 23.722282635256754,
+      "mappedTargetApePercent": 10.489991009612076,
+      "mappedTargetRatioApeAgainstScanPercent": 11.976009324223336
+    },
+    {
+      "split": "train",
+      "subject": 199,
+      "predictionRatio": 1.0891938280044682,
+      "directScanRatio": 0.863445916194165,
+      "mappedTargetRatio": 1.0055812649719564,
+      "directScanApePercent": 26.14499733872604,
+      "mappedTargetApePercent": 8.314848928181217,
+      "mappedTargetRatioApeAgainstScanPercent": 16.461407265006866
+    },
+    {
+      "split": "train",
+      "subject": 200,
+      "predictionRatio": 1.0603386370358405,
+      "directScanRatio": 0.9803782143983115,
+      "mappedTargetRatio": 1.0832602593812986,
+      "directScanApePercent": 8.156079099187563,
+      "mappedTargetApePercent": 2.1159847919233754,
+      "mappedTargetRatioApeAgainstScanPercent": 10.494117828406546
+    },
+    {
+      "split": "train",
+      "subject": 201,
+      "predictionRatio": 1.1302752111913728,
+      "directScanRatio": 1.040385586202327,
+      "mappedTargetRatio": 1.0614825462310897,
+      "directScanApePercent": 8.640029829437168,
+      "mappedTargetApePercent": 6.480809807428201,
+      "mappedTargetRatioApeAgainstScanPercent": 2.027802029223791
+    },
+    {
+      "split": "train",
+      "subject": 202,
+      "predictionRatio": 1.0058209468727817,
+      "directScanRatio": 0.9553660822147878,
+      "mappedTargetRatio": 0.9993383682939522,
+      "directScanApePercent": 5.281207444692448,
+      "mappedTargetApePercent": 0.64868704980241,
+      "mappedTargetRatioApeAgainstScanPercent": 4.602663512736926
+    },
+    {
+      "split": "train",
+      "subject": 203,
+      "predictionRatio": 1.06480224147072,
+      "directScanRatio": 1.1274875843500833,
+      "mappedTargetRatio": 1.1654520687989718,
+      "directScanApePercent": 5.5597368653506845,
+      "mappedTargetApePercent": 8.636118981021168,
+      "mappedTargetRatioApeAgainstScanPercent": 3.3671753885230027
+    },
+    {
+      "split": "train",
+      "subject": 204,
+      "predictionRatio": 1.1893478661750123,
+      "directScanRatio": 1.1052905714685712,
+      "mappedTargetRatio": 1.140269636594607,
+      "directScanApePercent": 7.604995181923635,
+      "mappedTargetApePercent": 4.304089840274661,
+      "mappedTargetRatioApeAgainstScanPercent": 3.164694065883511
+    },
+    {
+      "split": "train",
+      "subject": 205,
+      "predictionRatio": 1.061987886157128,
+      "directScanRatio": 0.8449280082493332,
+      "mappedTargetRatio": 0.9393137780612909,
+      "directScanApePercent": 25.689748213878794,
+      "mappedTargetApePercent": 13.05997111519346,
+      "mappedTargetRatioApeAgainstScanPercent": 11.170865315202683
+    },
+    {
+      "split": "train",
+      "subject": 206,
+      "predictionRatio": 1.1604982963152297,
+      "directScanRatio": 1.0607562264256223,
+      "mappedTargetRatio": 1.1250872113231651,
+      "directScanApePercent": 9.402920992102338,
+      "mappedTargetApePercent": 3.1474080085239997,
+      "mappedTargetRatioApeAgainstScanPercent": 6.064634201046903
+    },
+    {
+      "split": "train",
+      "subject": 207,
+      "predictionRatio": 1.0400644867623228,
+      "directScanRatio": 0.9694677851431143,
+      "mappedTargetRatio": 1.0101602255694202,
+      "directScanApePercent": 7.282005931614011,
+      "mappedTargetApePercent": 2.960348312669492,
+      "mappedTargetRatioApeAgainstScanPercent": 4.197399960051151
+    },
+    {
+      "split": "train",
+      "subject": 208,
+      "predictionRatio": 1.1351466872251121,
+      "directScanRatio": 1.0271361599971822,
+      "mappedTargetRatio": 1.102505593333022,
+      "directScanApePercent": 10.515697084233345,
+      "mappedTargetApePercent": 2.96062841671505,
+      "mappedTargetRatioApeAgainstScanPercent": 7.337822994766974
+    },
+    {
+      "split": "train",
+      "subject": 209,
+      "predictionRatio": 1.066570151665974,
+      "directScanRatio": 1.161874103020349,
+      "mappedTargetRatio": 1.1726923628336519,
+      "directScanApePercent": 8.202605695972364,
+      "mappedTargetApePercent": 9.049450182420216,
+      "mappedTargetRatioApeAgainstScanPercent": 0.9311043068418678
+    },
+    {
+      "split": "train",
+      "subject": 210,
+      "predictionRatio": 1.101487130768203,
+      "directScanRatio": 1.0876023643840567,
+      "mappedTargetRatio": 1.178101883381688,
+      "directScanApePercent": 1.2766399594956512,
+      "mappedTargetApePercent": 6.503236578619653,
+      "mappedTargetRatioApeAgainstScanPercent": 8.321011608767881
+    },
+    {
+      "split": "train",
+      "subject": 211,
+      "predictionRatio": 1.0794246025810037,
+      "directScanRatio": 1.0091378908169917,
+      "mappedTargetRatio": 1.1320782918172025,
+      "directScanApePercent": 6.965025533538172,
+      "mappedTargetApePercent": 4.65106429624046,
+      "mappedTargetRatioApeAgainstScanPercent": 12.182715773429042
+    },
+    {
+      "split": "train",
+      "subject": 212,
+      "predictionRatio": 1.0898797930370359,
+      "directScanRatio": 0.9249370234082659,
+      "mappedTargetRatio": 0.99829695785535,
+      "directScanApePercent": 17.832864882084465,
+      "mappedTargetApePercent": 9.173907068537401,
+      "mappedTargetRatioApeAgainstScanPercent": 7.931343712111638
+    },
+    {
+      "split": "train",
+      "subject": 213,
+      "predictionRatio": 1.1185808398769626,
+      "directScanRatio": 1.1551980091931866,
+      "mappedTargetRatio": 1.1883424554450268,
+      "directScanApePercent": 3.1697742746110036,
+      "mappedTargetApePercent": 5.870497620312564,
+      "mappedTargetRatioApeAgainstScanPercent": 2.8691571477853284
+    },
+    {
+      "split": "train",
+      "subject": 215,
+      "predictionRatio": 1.0697265925760728,
+      "directScanRatio": 1.1787789789702028,
+      "mappedTargetRatio": 1.1952004894812662,
+      "directScanApePercent": 9.25130056945871,
+      "mappedTargetApePercent": 10.498146378742767,
+      "mappedTargetRatioApeAgainstScanPercent": 1.393094957072405
+    },
+    {
+      "split": "train",
+      "subject": 216,
+      "predictionRatio": 1.1643504141235892,
+      "directScanRatio": 1.01926650789182,
+      "mappedTargetRatio": 1.1670128923597038,
+      "directScanApePercent": 14.234148292761105,
+      "mappedTargetApePercent": 0.22814471489951416,
+      "mappedTargetRatioApeAgainstScanPercent": 14.495363413193306
+    },
+    {
+      "split": "train",
+      "subject": 217,
+      "predictionRatio": 1.073500212891804,
+      "directScanRatio": 0.8252664396885536,
+      "mappedTargetRatio": 0.9364898255817803,
+      "directScanApePercent": 30.07922790328552,
+      "mappedTargetApePercent": 14.630205643174833,
+      "mappedTargetRatioApeAgainstScanPercent": 13.477269951168868
+    },
+    {
+      "split": "train",
+      "subject": 218,
+      "predictionRatio": 1.1417774463973827,
+      "directScanRatio": 1.0453447993591958,
+      "mappedTargetRatio": 1.1151476568223917,
+      "directScanApePercent": 9.224960711269702,
+      "mappedTargetApePercent": 2.388005697009876,
+      "mappedTargetRatioApeAgainstScanPercent": 6.677496028677399
+    },
+    {
+      "split": "train",
+      "subject": 219,
+      "predictionRatio": 1.0844923371678614,
+      "directScanRatio": 1.141731711957582,
+      "mappedTargetRatio": 1.1548851331476946,
+      "directScanApePercent": 5.013382232466812,
+      "mappedTargetApePercent": 6.095220551326541,
+      "mappedTargetRatioApeAgainstScanPercent": 1.152058846430748
+    },
+    {
+      "split": "train",
+      "subject": 220,
+      "predictionRatio": 1.0283521351655527,
+      "directScanRatio": 0.9483453343840272,
+      "mappedTargetRatio": 1.0169835408887669,
+      "directScanApePercent": 8.436462739967165,
+      "mappedTargetApePercent": 1.11787396941061,
+      "mappedTargetRatioApeAgainstScanPercent": 7.237680622884257
+    },
+    {
+      "split": "train",
+      "subject": 221,
+      "predictionRatio": 1.0584621703347834,
+      "directScanRatio": 0.8807650452690979,
+      "mappedTargetRatio": 0.9889144334651894,
+      "directScanApePercent": 20.175315314811805,
+      "mappedTargetApePercent": 7.032735544762603,
+      "mappedTargetRatioApeAgainstScanPercent": 12.27902818998099
+    },
+    {
+      "split": "train",
+      "subject": 222,
+      "predictionRatio": 1.2594651937591232,
+      "directScanRatio": 1.0700676231039232,
+      "mappedTargetRatio": 1.2078656934747452,
+      "directScanApePercent": 17.69958893867085,
+      "mappedTargetApePercent": 4.271956771612451,
+      "mappedTargetRatioApeAgainstScanPercent": 12.877510485843313
+    },
+    {
+      "split": "train",
+      "subject": 223,
+      "predictionRatio": 1.0889296487634252,
+      "directScanRatio": 1.0008533672931597,
+      "mappedTargetRatio": 1.173138776943226,
+      "directScanApePercent": 8.800118413796287,
+      "mappedTargetApePercent": 7.178104571670474,
+      "mappedTargetRatioApeAgainstScanPercent": 17.213851227379863
+    },
+    {
+      "split": "train",
+      "subject": 224,
+      "predictionRatio": 1.1461769339675019,
+      "directScanRatio": 1.129108641385563,
+      "mappedTargetRatio": 1.159587199001287,
+      "directScanApePercent": 1.511660787662894,
+      "mappedTargetApePercent": 1.1564688749009067,
+      "mappedTargetRatioApeAgainstScanPercent": 2.699346767758559
+    },
+    {
+      "split": "train",
+      "subject": 225,
+      "predictionRatio": 1.0845976013058514,
+      "directScanRatio": 1.0668201341057602,
+      "mappedTargetRatio": 1.1206680342897484,
+      "directScanApePercent": 1.6663977958189635,
+      "mappedTargetApePercent": 3.218654577468838,
+      "mappedTargetRatioApeAgainstScanPercent": 5.0475144274554795
+    },
+    {
+      "split": "train",
+      "subject": 227,
+      "predictionRatio": 1.0798744494615304,
+      "directScanRatio": 1.0194073496587954,
+      "mappedTargetRatio": 1.09439931488819,
+      "directScanApePercent": 5.9315934717337315,
+      "mappedTargetApePercent": 1.327199791617517,
+      "mappedTargetRatioApeAgainstScanPercent": 7.356427757215522
+    },
+    {
+      "split": "train",
+      "subject": 228,
+      "predictionRatio": 1.126098148214575,
+      "directScanRatio": 1.0316940468996962,
+      "mappedTargetRatio": 1.1248195847699118,
+      "directScanApePercent": 9.150397019210189,
+      "mappedTargetApePercent": 0.11366831285435364,
+      "mappedTargetRatioApeAgainstScanPercent": 9.02646847193347
+    },
+    {
+      "split": "train",
+      "subject": 229,
+      "predictionRatio": 1.1319348499685316,
+      "directScanRatio": 1.1074144428263109,
+      "mappedTargetRatio": 1.184279621999346,
+      "directScanApePercent": 2.2142033004048933,
+      "mappedTargetApePercent": 4.4199672998209705,
+      "mappedTargetRatioApeAgainstScanPercent": 6.9409587052939425
+    },
+    {
+      "split": "train",
+      "subject": 230,
+      "predictionRatio": 1.1251259357714913,
+      "directScanRatio": 0.9549855479081845,
+      "mappedTargetRatio": 1.123493563122667,
+      "directScanApePercent": 17.81601703146032,
+      "mappedTargetApePercent": 0.14529434813024267,
+      "mappedTargetRatioApeAgainstScanPercent": 17.64508537156244
+    },
+    {
+      "split": "train",
+      "subject": 231,
+      "predictionRatio": 1.1923031863030513,
+      "directScanRatio": 1.294208613741498,
+      "mappedTargetRatio": 1.2915008108395158,
+      "directScanApePercent": 7.8739568224509675,
+      "mappedTargetApePercent": 7.680802342817183,
+      "mappedTargetRatioApeAgainstScanPercent": 0.2092246082456617
+    },
+    {
+      "split": "train",
+      "subject": 232,
+      "predictionRatio": 1.1812992615761766,
+      "directScanRatio": 1.062352210479784,
+      "mappedTargetRatio": 1.1259374371434372,
+      "directScanApePercent": 11.196573972644464,
+      "mappedTargetApePercent": 4.916953873848917,
+      "mappedTargetRatioApeAgainstScanPercent": 5.985324456089436
+    },
+    {
+      "split": "train",
+      "subject": 233,
+      "predictionRatio": 1.0729305759088614,
+      "directScanRatio": 1.013758903418244,
+      "mappedTargetRatio": 1.038524545696915,
+      "directScanApePercent": 5.836858477010609,
+      "mappedTargetApePercent": 3.312972269601766,
+      "mappedTargetRatioApeAgainstScanPercent": 2.4429518887740587
+    },
+    {
+      "split": "train",
+      "subject": 234,
+      "predictionRatio": 1.1485149139195951,
+      "directScanRatio": 0.9964386586890904,
+      "mappedTargetRatio": 1.1450064029302267,
+      "directScanApePercent": 15.261978638060425,
+      "mappedTargetApePercent": 0.3064184602277864,
+      "mappedTargetRatioApeAgainstScanPercent": 14.909873572808907
+    },
+    {
+      "split": "train",
+      "subject": 235,
+      "predictionRatio": 1.2472087034416983,
+      "directScanRatio": 1.0665497983237768,
+      "mappedTargetRatio": 1.2144593952486944,
+      "directScanApePercent": 16.938628219877838,
+      "mappedTargetApePercent": 2.6966161504557773,
+      "mappedTargetRatioApeAgainstScanPercent": 13.868044151091397
+    },
+    {
+      "split": "train",
+      "subject": 236,
+      "predictionRatio": 1.262623733278236,
+      "directScanRatio": 1.3412757169359537,
+      "mappedTargetRatio": 1.3199278534816377,
+      "directScanApePercent": 5.863968359718941,
+      "mappedTargetApePercent": 4.341458516255104,
+      "mappedTargetRatioApeAgainstScanPercent": 1.5916088828539787
+    },
+    {
+      "split": "train",
+      "subject": 237,
+      "predictionRatio": 1.1179814982330567,
+      "directScanRatio": 1.0045618000176033,
+      "mappedTargetRatio": 1.1199560374814759,
+      "directScanApePercent": 11.290464978209002,
+      "mappedTargetApePercent": 0.17630506755064168,
+      "mappedTargetRatioApeAgainstScanPercent": 11.487022248093703
+    },
+    {
+      "split": "train",
+      "subject": 238,
+      "predictionRatio": 1.05338642603741,
+      "directScanRatio": 1.0261806522891446,
+      "mappedTargetRatio": 1.0913972609493323,
+      "directScanApePercent": 2.6511680655424863,
+      "mappedTargetApePercent": 3.48276803249985,
+      "mappedTargetRatioApeAgainstScanPercent": 6.355275605197419
+    },
+    {
+      "split": "train",
+      "subject": 239,
+      "predictionRatio": 1.1204358898116331,
+      "directScanRatio": 1.271446055337707,
+      "mappedTargetRatio": 1.2546904246859822,
+      "directScanApePercent": 11.877040704331277,
+      "mappedTargetApePercent": 10.700211959292638,
+      "mappedTargetRatioApeAgainstScanPercent": 1.317840468447895
+    },
+    {
+      "split": "train",
+      "subject": 240,
+      "predictionRatio": 1.0697464867295177,
+      "directScanRatio": 1.0677411153192427,
+      "mappedTargetRatio": 1.1124198591094483,
+      "directScanApePercent": 0.18781438510733217,
+      "mappedTargetApePercent": 3.8360850923762735,
+      "mappedTargetRatioApeAgainstScanPercent": 4.184417285162545
+    },
+    {
+      "split": "train",
+      "subject": 241,
+      "predictionRatio": 1.1377461169789016,
+      "directScanRatio": 1.0806929825630736,
+      "mappedTargetRatio": 1.109449234190058,
+      "directScanApePercent": 5.279310158979245,
+      "mappedTargetApePercent": 2.550534257613113,
+      "mappedTargetRatioApeAgainstScanPercent": 2.6609085180495207
+    },
+    {
+      "split": "train",
+      "subject": 242,
+      "predictionRatio": 1.1324903482835882,
+      "directScanRatio": 1.231224357222096,
+      "mappedTargetRatio": 1.2030575977701876,
+      "directScanApePercent": 8.01917281439044,
+      "mappedTargetApePercent": 5.8656584370850195,
+      "mappedTargetRatioApeAgainstScanPercent": 2.2877032351324322
+    },
+    {
+      "split": "train",
+      "subject": 243,
+      "predictionRatio": 1.1974263759380217,
+      "directScanRatio": 1.1571976997201512,
+      "mappedTargetRatio": 1.2113745285005153,
+      "directScanApePercent": 3.4763875029823366,
+      "mappedTargetApePercent": 1.151431884551768,
+      "mappedTargetRatioApeAgainstScanPercent": 4.681726276630682
+    },
+    {
+      "split": "validation",
+      "subject": 1,
+      "predictionRatio": 1.1050272724358077,
+      "directScanRatio": 0.9034749863523753,
+      "mappedTargetRatio": 1.0380058057196526,
+      "directScanApePercent": 22.30856295171657,
+      "mappedTargetApePercent": 6.4567525872062825,
+      "mappedTargetRatioApeAgainstScanPercent": 14.890375649515475
+    },
+    {
+      "split": "validation",
+      "subject": 2,
+      "predictionRatio": 1.1837143548896387,
+      "directScanRatio": 0.933651851870351,
+      "mappedTargetRatio": 1.0103946438154787,
+      "directScanApePercent": 26.78327071470448,
+      "mappedTargetApePercent": 17.153664870952355,
+      "mappedTargetRatioApeAgainstScanPercent": 8.219636879784641
+    },
+    {
+      "split": "validation",
+      "subject": 5,
+      "predictionRatio": 1.1351808552344362,
+      "directScanRatio": 1.0900580652344265,
+      "mappedTargetRatio": 1.2047640667619568,
+      "directScanApePercent": 4.139484990673936,
+      "mappedTargetApePercent": 5.775671224536049,
+      "mappedTargetRatioApeAgainstScanPercent": 10.522925813393424
+    },
+    {
+      "split": "validation",
+      "subject": 6,
+      "predictionRatio": 1.152217029810962,
+      "directScanRatio": 1.14478546853711,
+      "mappedTargetRatio": 1.172265317330969,
+      "directScanApePercent": 0.6491662829498202,
+      "mappedTargetApePercent": 1.7102175781889772,
+      "mappedTargetRatioApeAgainstScanPercent": 2.400436548952256
+    },
+    {
+      "split": "validation",
+      "subject": 7,
+      "predictionRatio": 1.0621630176595898,
+      "directScanRatio": 1.230777594410835,
+      "mappedTargetRatio": 1.174435261642568,
+      "directScanApePercent": 13.699841264331747,
+      "mappedTargetApePercent": 9.559679247535025,
+      "mappedTargetRatioApeAgainstScanPercent": 4.577783429282989
+    },
+    {
+      "split": "validation",
+      "subject": 8,
+      "predictionRatio": 1.1380088072330636,
+      "directScanRatio": 0.885861550505901,
+      "mappedTargetRatio": 0.9888330304452388,
+      "directScanApePercent": 28.463506129503592,
+      "mappedTargetApePercent": 15.086043062361698,
+      "mappedTargetRatioApeAgainstScanPercent": 11.623879587112974
+    },
+    {
+      "split": "validation",
+      "subject": 9,
+      "predictionRatio": 1.1032531126478173,
+      "directScanRatio": 1.0768870540495816,
+      "mappedTargetRatio": 1.1264479790420563,
+      "directScanApePercent": 2.4483587669744455,
+      "mappedTargetApePercent": 2.0591156294642365,
+      "mappedTargetRatioApeAgainstScanPercent": 4.60223983621153
+    },
+    {
+      "split": "validation",
+      "subject": 10,
+      "predictionRatio": 1.1680420334897748,
+      "directScanRatio": 1.0884638886848232,
+      "mappedTargetRatio": 1.130541900238487,
+      "directScanApePercent": 7.311050521033335,
+      "mappedTargetApePercent": 3.31700516746678,
+      "mappedTargetRatioApeAgainstScanPercent": 3.8658160358912896
+    },
+    {
+      "split": "validation",
+      "subject": 11,
+      "predictionRatio": 1.1113874719743195,
+      "directScanRatio": 0.9918292388371771,
+      "mappedTargetRatio": 1.1094854702719565,
+      "directScanApePercent": 12.054316252796982,
+      "mappedTargetApePercent": 0.17143096987983775,
+      "mappedTargetRatioApeAgainstScanPercent": 11.862549199771522
+    },
+    {
+      "split": "validation",
+      "subject": 12,
+      "predictionRatio": 1.1629529791173854,
+      "directScanRatio": 1.0666773947556825,
+      "mappedTargetRatio": 1.2090092700081323,
+      "directScanApePercent": 9.025745256723505,
+      "mappedTargetApePercent": 3.8094241320777544,
+      "mappedTargetRatioApeAgainstScanPercent": 13.343479101762568
+    },
+    {
+      "split": "validation",
+      "subject": 13,
+      "predictionRatio": 1.1406468063561166,
+      "directScanRatio": 1.0517910868360636,
+      "mappedTargetRatio": 1.1332065511514267,
+      "directScanApePercent": 8.448038838905125,
+      "mappedTargetApePercent": 0.6565665541846677,
+      "mappedTargetRatioApeAgainstScanPercent": 7.740649767271979
+    }
+  ],
+  "anchorMappingErrors": {
+    "train_oof": {
+      "nSubjects": 232,
+      "anchorErrorsMmMean": 1.1978190760023877,
+      "anchorErrorMmMaximum": 2.718147622414102,
+      "meanByAnchorMm": [
+        0.12974015280968434,
+        0.4437748866240497,
+        2.035927832284931,
+        2.1818334322908868
+      ],
+      "maximumByAnchorMm": [
+        0.15266236089571036,
+        0.6560521604869052,
+        2.471907476833163,
+        2.718147622414102
+      ]
+    },
+    "locked_validation": {
+      "nSubjects": 11,
+      "anchorErrorsMmMean": 1.182921442493979,
+      "anchorErrorMmMaximum": 2.489594540263226,
+      "meanByAnchorMm": [
+        0.1304405809352067,
+        0.4537771329114003,
+        1.9828434858452204,
+        2.1646245702840874
+      ],
+      "maximumByAnchorMm": [
+        0.14813440545099088,
+        0.5462273423934216,
+        2.346827425029954,
+        2.489594540263226
+      ]
+    }
+  },
+  "detachedBaryRefAggregateOnly": {
+    "oofDirectRefRatioMapePercent": 9.971170761827135,
+    "oofDetachedBaryRefMapePercent": 9.444447820915185,
+    "meanReductionDirectRefApePp": 0.5267229409119505,
+    "oofDirectMinusMappedTargetGapPp": 5.379937648464569,
+    "fractionOfGapClosedByMeanApeReduction": 0.09790502703358968,
+    "perSubjectBootstrapUnavailable": true,
+    "reason": "v5.1 fold readout predictions are not stored in the aggregate summary; do not estimate a paired CI from aggregate means."
+  }
+}

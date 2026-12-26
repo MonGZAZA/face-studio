@@ -1,0 +1,87 @@
+{
+  "cohort": "232 strict subject-held-out RealDenseFace OOF subjects",
+  "bootstrapResamples": 10000,
+  "differenceConvention": "candidate minus comparator; negative means candidate has lower distance",
+  "contrasts": {
+    "CGF-v5-Stage1_minus_B0": {
+      "preIcp": {
+        "meanDeltaMm": -0.621111259378236,
+        "ci95Mm": [
+          -0.6777888527718083,
+          -0.5622891071541556
+        ],
+        "subjectsImproved": 211,
+        "n": 232
+      },
+      "postIcp": {
+        "meanDeltaMm": 0.4359925091266632,
+        "ci95Mm": [
+          0.3032511105054412,
+          0.5718208765932198
+        ],
+        "subjectsImproved": 68,
+        "n": 232
+      }
+    },
+    "CGF-v5-E3-Control_minus_B0": {
+      "preIcp": {
+        "meanDeltaMm": -3.3204399511731904,
+        "ci95Mm": [
+          -3.420370405103112,
+          -3.218793436062747
+        ],
+        "subjectsImproved": 232,
+        "n": 232
+      },
+      "postIcp": {
+        "meanDeltaMm": -2.6548002300591302,
+        "ci95Mm": [
+          -2.924733946279719,
+          -2.3802236383331232
+        ],
+        "subjectsImproved": 213,
+        "n": 232
+      }
+    },
+    "CGF-v5-Full_minus_B0": {
+      "preIcp": {
+        "meanDeltaMm": -3.387776045963682,
+        "ci95Mm": [
+          -3.4863127838691756,
+          -3.2918652756460784
+        ],
+        "subjectsImproved": 232,
+        "n": 232
+      },
+      "postIcp": {
+        "meanDeltaMm": -2.675611361861229,
+        "ci95Mm": [
+          -2.9496470076128327,
+          -2.398978853379858
+        ],
+        "subjectsImproved": 209,
+        "n": 232
+      }
+    },
+    "CGF-v5-Full_minus_CGF-v5-E3-Control": {
+      "preIcp": {
+        "meanDeltaMm": -0.06733609479049156,
+        "ci95Mm": [
+          -0.12509483444536554,
+          -0.008912824569591185
+        ],
+        "subjectsImproved": 134,
+        "n": 232
+      },
+      "postIcp": {
+        "meanDeltaMm": -0.020811131802098506,
+        "ci95Mm": [
+          -0.10055400637973999,
+          0.06090195376811354
+        ],
+        "subjectsImproved": 125,
+        "n": 232
+      }
+    }
+  }
+}

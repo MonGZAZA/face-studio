@@ -1,0 +1,1116 @@
+{
+  "dataset": "RealDenseFace-Ava256",
+  "subjects": 13,
+  "protocol": "Four deterministic initial views selected from the 24 calibrated cameras. Candidate pose selection and regional visibility are camera-geometry proxies using registered scan centers. Selected-view detector success is measured from the separate staged MediaPipe candidate replay.",
+  "results": [
+    {
+      "subject": 1,
+      "initialViews": [
+        14,
+        16,
+        11,
+        6
+      ],
+      "initialYawPitchDeg": [
+        [
+          -0.9473748250228357,
+          -11.223065272089741
+        ],
+        [
+          17.559845935576142,
+          18.604412892145337
+        ],
+        [
+          46.10348874473959,
+          16.66168999133152
+        ],
+        [
+          -60.95446736502686,
+          -34.01046812032711
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 19,
+          "cameraId": "401394",
+          "yawDeg": 59.89166243445874,
+          "pitchDeg": -35.6662942591417,
+          "detectorFoundFace": false
+        },
+        "random": {
+          "view": 5,
+          "cameraId": "400983",
+          "yawDeg": -78.30067532606502,
+          "pitchDeg": -2.769373720257236,
+          "detectorFoundFace": false
+        },
+        "max_yaw_spread": {
+          "view": 1,
+          "cameraId": "400948",
+          "yawDeg": 79.10134990781617,
+          "pitchDeg": 23.595147841148922,
+          "detectorFoundFace": true
+        },
+        "oracle_geometry": {
+          "view": 19,
+          "cameraId": "401394",
+          "yawDeg": 59.89166243445874,
+          "pitchDeg": -35.6662942591417,
+          "detectorFoundFace": false
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "400981",
+          "actualYawDeg": -44.32856402374776,
+          "actualPitchDeg": 1.5799638772441358
+        },
+        "turn_right_30": {
+          "cameraId": "401459",
+          "actualYawDeg": 12.976172720421069,
+          "actualPitchDeg": 1.0066377393471575
+        },
+        "chin_up_15": {
+          "cameraId": "401410",
+          "actualYawDeg": -6.69250371722546,
+          "actualPitchDeg": 18.532698496886333
+        },
+        "chin_down_15": {
+          "cameraId": "401166",
+          "actualYawDeg": -0.9473748250228357,
+          "actualPitchDeg": -11.223065272089741
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": 0.9237628278600282,
+          "actualPitchDeg": -1.1210473038768842
+        }
+      }
+    },
+    {
+      "subject": 2,
+      "initialViews": [
+        12,
+        14,
+        20,
+        5
+      ],
+      "initialYawPitchDeg": [
+        [
+          -4.546749682449698,
+          -13.494367865399958
+        ],
+        [
+          -12.963679852855499,
+          -0.3477853286768134
+        ],
+        [
+          -59.85333355287105,
+          43.63900254686522
+        ],
+        [
+          72.5096404853252,
+          -21.21659402088041
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 9,
+          "cameraId": "401078",
+          "yawDeg": 12.356495689276631,
+          "pitchDeg": 32.87310106833279,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 8,
+          "cameraId": "401067",
+          "yawDeg": -24.852322739203437,
+          "pitchDeg": 32.83394700011752,
+          "detectorFoundFace": true
+        },
+        "max_yaw_spread": {
+          "view": 0,
+          "cameraId": "400942",
+          "yawDeg": 33.52078702665914,
+          "pitchDeg": -19.520403607896263,
+          "detectorFoundFace": true
+        },
+        "oracle_geometry": {
+          "view": 1,
+          "cameraId": "400952",
+          "yawDeg": 61.414848568553595,
+          "pitchDeg": 43.980127442373956,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401172",
+          "actualYawDeg": -12.963679852855499,
+          "actualPitchDeg": -0.3477853286768134
+        },
+        "turn_right_30": {
+          "cameraId": "401292",
+          "actualYawDeg": 26.437516651394624,
+          "actualPitchDeg": -0.40805183156972785
+        },
+        "chin_up_15": {
+          "cameraId": "401172",
+          "actualYawDeg": -12.963679852855499,
+          "actualPitchDeg": -0.3477853286768134
+        },
+        "chin_down_15": {
+          "cameraId": "401166",
+          "actualYawDeg": -4.546749682449698,
+          "actualPitchDeg": -13.494367865399958
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -2.9964798162145545,
+          "actualPitchDeg": -3.7452064331283688
+        }
+      }
+    },
+    {
+      "subject": 3,
+      "initialViews": [
+        6,
+        8,
+        15,
+        2
+      ],
+      "initialYawPitchDeg": [
+        [
+          4.89111648947345,
+          19.371639440061678
+        ],
+        [
+          15.733688963122374,
+          33.19025797804002
+        ],
+        [
+          -56.13992106195488,
+          45.82613616037906
+        ],
+        [
+          -77.13520699848083,
+          -3.898797987908081
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 12,
+          "cameraId": "401169",
+          "yawDeg": -33.412215936280575,
+          "pitchDeg": 0.5614809993693689,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 11,
+          "cameraId": "401168",
+          "yawDeg": 0.3145496284610757,
+          "pitchDeg": -2.3554685348942748,
+          "detectorFoundFace": true
+        },
+        "max_yaw_spread": {
+          "view": 21,
+          "cameraId": "401457",
+          "yawDeg": 82.60219864128192,
+          "pitchDeg": -5.917319797608054,
+          "detectorFoundFace": false
+        },
+        "oracle_geometry": {
+          "view": 16,
+          "cameraId": "401394",
+          "yawDeg": 58.32345440803974,
+          "pitchDeg": -36.521164222882256,
+          "detectorFoundFace": false
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401169",
+          "actualYawDeg": -33.412215936280575,
+          "actualPitchDeg": 0.5614809993693689
+        },
+        "turn_right_30": {
+          "cameraId": "401459",
+          "actualYawDeg": 12.335097781253957,
+          "actualPitchDeg": -0.2899838854346354
+        },
+        "chin_up_15": {
+          "cameraId": "401045",
+          "actualYawDeg": 4.89111648947345,
+          "actualPitchDeg": 19.371639440061678
+        },
+        "chin_down_15": {
+          "cameraId": "401303",
+          "actualYawDeg": 14.870361031995643,
+          "actualPitchDeg": -13.126000965303922
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": 0.3145496284610757,
+          "actualPitchDeg": -2.3554685348942748
+        }
+      }
+    },
+    {
+      "subject": 4,
+      "initialViews": [
+        11,
+        13,
+        17,
+        19
+      ],
+      "initialYawPitchDeg": [
+        [
+          -4.049711376866584,
+          -9.80873530423007
+        ],
+        [
+          -12.493822077448163,
+          3.262939384036683
+        ],
+        [
+          55.495454535510355,
+          -36.11426559963645
+        ],
+        [
+          71.90669914628188,
+          26.378960314219476
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 15,
+          "cameraId": "401292",
+          "yawDeg": 26.4178600397549,
+          "pitchDeg": 2.9516204351134396,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 23,
+          "cameraId": "401466",
+          "yawDeg": 70.84299791870966,
+          "pitchDeg": 10.529145078084511,
+          "detectorFoundFace": false
+        },
+        "max_yaw_spread": {
+          "view": 10,
+          "cameraId": "401162",
+          "yawDeg": -73.22659798991909,
+          "pitchDeg": -5.138552661352877,
+          "detectorFoundFace": true
+        },
+        "oracle_geometry": {
+          "view": 7,
+          "cameraId": "401126",
+          "yawDeg": -12.282677621799658,
+          "pitchDeg": 69.82498082605824,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401316",
+          "actualYawDeg": -29.586163167250877,
+          "actualPitchDeg": 3.0164637601136848
+        },
+        "turn_right_30": {
+          "cameraId": "401292",
+          "actualYawDeg": 26.4178600397549,
+          "actualPitchDeg": 2.9516204351134396
+        },
+        "chin_up_15": {
+          "cameraId": "401045",
+          "actualYawDeg": 2.1292056182810817,
+          "actualPitchDeg": 22.10059522725263
+        },
+        "chin_down_15": {
+          "cameraId": "401166",
+          "actualYawDeg": -4.049711376866584,
+          "actualPitchDeg": -9.80873530423007
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -2.412079051466391,
+          "actualPitchDeg": 0.05280692850603327
+        }
+      }
+    },
+    {
+      "subject": 5,
+      "initialViews": [
+        13,
+        21,
+        11,
+        2
+      ],
+      "initialYawPitchDeg": [
+        [
+          -2.2286850754111662,
+          -8.875029151951038
+        ],
+        [
+          -25.92127545977135,
+          19.646752030203604
+        ],
+        [
+          -49.072595083640074,
+          0.4030270644874653
+        ],
+        [
+          -65.9506319123547,
+          12.975477450182465
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 8,
+          "cameraId": "401078",
+          "yawDeg": 14.948813751872326,
+          "pitchDeg": 35.239162252466556,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 12,
+          "cameraId": "401163",
+          "yawDeg": 29.072646899073895,
+          "pitchDeg": -10.643537682314145,
+          "detectorFoundFace": true
+        },
+        "max_yaw_spread": {
+          "view": 5,
+          "cameraId": "401036",
+          "yawDeg": 80.2411875360583,
+          "pitchDeg": 8.425845685791082,
+          "detectorFoundFace": false
+        },
+        "oracle_geometry": {
+          "view": 0,
+          "cameraId": "400943",
+          "yawDeg": 49.39033808993495,
+          "pitchDeg": 45.728037335103785,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401458",
+          "actualYawDeg": -33.45449702540623,
+          "actualPitchDeg": -11.930941269079874
+        },
+        "turn_right_30": {
+          "cameraId": "401292",
+          "actualYawDeg": 27.144497285946397,
+          "actualPitchDeg": 3.4929434940627595
+        },
+        "chin_up_15": {
+          "cameraId": "401031",
+          "actualYawDeg": 10.127871706092273,
+          "actualPitchDeg": 21.71795574888044
+        },
+        "chin_down_15": {
+          "cameraId": "401166",
+          "actualYawDeg": -2.2286850754111662,
+          "actualPitchDeg": -8.875029151951038
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -0.4687900355241259,
+          "actualPitchDeg": 0.7950378255625814
+        }
+      }
+    },
+    {
+      "subject": 6,
+      "initialViews": [
+        23,
+        6,
+        14,
+        1
+      ],
+      "initialYawPitchDeg": [
+        [
+          -5.268611723599471,
+          3.9688189611303537
+        ],
+        [
+          15.168251858391468,
+          35.514865379129155
+        ],
+        [
+          54.736208667995705,
+          -15.928245476129772
+        ],
+        [
+          77.52777830508172,
+          23.575128137695774
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 5,
+          "cameraId": "401076",
+          "yawDeg": 44.27855711150446,
+          "pitchDeg": 17.457084933033304,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 2,
+          "cameraId": "400951",
+          "yawDeg": 29.66034548245778,
+          "pitchDeg": 34.772116846094875,
+          "detectorFoundFace": true
+        },
+        "max_yaw_spread": {
+          "view": 9,
+          "cameraId": "401299",
+          "yawDeg": -96.23739956359837,
+          "pitchDeg": 23.44941304720093,
+          "detectorFoundFace": false
+        },
+        "oracle_geometry": {
+          "view": 12,
+          "cameraId": "401314",
+          "yawDeg": -59.03791073211604,
+          "pitchDeg": 47.48766577913301,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401316",
+          "actualYawDeg": -27.757922678626596,
+          "actualPitchDeg": 3.3295926327819987
+        },
+        "turn_right_30": {
+          "cameraId": "401452",
+          "actualYawDeg": 21.869801640351167,
+          "actualPitchDeg": 2.7627318705532904
+        },
+        "chin_up_15": {
+          "cameraId": "401410",
+          "actualYawDeg": -8.157188358545655,
+          "actualPitchDeg": 19.59129899657674
+        },
+        "chin_down_15": {
+          "cameraId": "400944",
+          "actualYawDeg": -7.846379580128406,
+          "actualPitchDeg": -10.331975803753286
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -0.5878143940017952,
+          "actualPitchDeg": 0.388793049781623
+        }
+      }
+    },
+    {
+      "subject": 7,
+      "initialViews": [
+        10,
+        14,
+        19,
+        22
+      ],
+      "initialYawPitchDeg": [
+        [
+          -1.2435488423921932,
+          56.68533865617045
+        ],
+        [
+          -29.71368235895837,
+          5.005986456257539
+        ],
+        [
+          -53.7034220549586,
+          -14.36054563446727
+        ],
+        [
+          74.74480585578164,
+          12.062564713873288
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 7,
+          "cameraId": "401045",
+          "yawDeg": 4.669006263282307,
+          "pitchDeg": 25.330914983452747,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 4,
+          "cameraId": "401036",
+          "yawDeg": 85.4424058438765,
+          "pitchDeg": 9.513440040456508,
+          "detectorFoundFace": false
+        },
+        "max_yaw_spread": {
+          "view": 0,
+          "cameraId": "400939",
+          "yawDeg": 38.442394989674916,
+          "pitchDeg": -31.300746541971673,
+          "detectorFoundFace": true
+        },
+        "oracle_geometry": {
+          "view": 0,
+          "cameraId": "400939",
+          "yawDeg": 38.442394989674916,
+          "pitchDeg": -31.300746541971673,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401316",
+          "actualYawDeg": -29.71368235895837,
+          "actualPitchDeg": 5.005986456257539
+        },
+        "turn_right_30": {
+          "cameraId": "400953",
+          "actualYawDeg": 52.1667280870011,
+          "actualPitchDeg": 2.2748001464169794
+        },
+        "chin_up_15": {
+          "cameraId": "401469",
+          "actualYawDeg": -5.509098669611203,
+          "actualPitchDeg": 5.886632964130941
+        },
+        "chin_down_15": {
+          "cameraId": "401166",
+          "actualYawDeg": -2.3501534287277974,
+          "actualPitchDeg": -8.741815869497067
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -0.4193245678657767,
+          "actualPitchDeg": 2.0003452209501056
+        }
+      }
+    },
+    {
+      "subject": 8,
+      "initialViews": [
+        9,
+        15,
+        11,
+        0
+      ],
+      "initialYawPitchDeg": [
+        [
+          -1.1969614668635427,
+          56.233650190807
+        ],
+        [
+          7.496929459439974,
+          -0.8477785901395034
+        ],
+        [
+          27.556060771543045,
+          55.60828295494539
+        ],
+        [
+          39.5202999126303,
+          -34.25043391992888
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 18,
+          "cameraId": "401384",
+          "yawDeg": -55.07312831535499,
+          "pitchDeg": 15.877909114687602,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 18,
+          "cameraId": "401384",
+          "yawDeg": -55.07312831535499,
+          "pitchDeg": 15.877909114687602,
+          "detectorFoundFace": true
+        },
+        "max_yaw_spread": {
+          "view": 18,
+          "cameraId": "401384",
+          "yawDeg": -55.07312831535499,
+          "pitchDeg": 15.877909114687602,
+          "detectorFoundFace": true
+        },
+        "oracle_geometry": {
+          "view": 6,
+          "cameraId": "401071",
+          "yawDeg": -34.13603978038301,
+          "pitchDeg": -34.77842189725833,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401463",
+          "actualYawDeg": -16.921072709284136,
+          "actualPitchDeg": 0.7393916716316524
+        },
+        "turn_right_30": {
+          "cameraId": "401459",
+          "actualYawDeg": 12.957911321171359,
+          "actualPitchDeg": 1.0752607070153666
+        },
+        "chin_up_15": {
+          "cameraId": "401045",
+          "actualYawDeg": 4.858771980985303,
+          "actualPitchDeg": 23.054212175456353
+        },
+        "chin_down_15": {
+          "cameraId": "401166",
+          "actualYawDeg": -2.3643345053617133,
+          "actualPitchDeg": -11.772274704326716
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -0.37030762668470113,
+          "actualPitchDeg": -1.1776424998283241
+        }
+      }
+    },
+    {
+      "subject": 9,
+      "initialViews": [
+        8,
+        7,
+        2,
+        1
+      ],
+      "initialYawPitchDeg": [
+        [
+          3.9955396074429324,
+          22.405380293952938
+        ],
+        [
+          28.1548735832991,
+          18.521575001779446
+        ],
+        [
+          56.64689170530725,
+          14.212731315477182
+        ],
+        [
+          -69.76291144185711,
+          12.065441648482738
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 12,
+          "cameraId": "401166",
+          "yawDeg": -2.7312425230856063,
+          "pitchDeg": -10.690282828597452,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 16,
+          "cameraId": "401383",
+          "yawDeg": 57.074283589228,
+          "pitchDeg": -17.234970561032554,
+          "detectorFoundFace": true
+        },
+        "max_yaw_spread": {
+          "view": 15,
+          "cameraId": "401316",
+          "yawDeg": -29.350954721946454,
+          "pitchDeg": 2.608494259302545,
+          "detectorFoundFace": true
+        },
+        "oracle_geometry": {
+          "view": 17,
+          "cameraId": "401394",
+          "yawDeg": 58.57060143897451,
+          "pitchDeg": -36.46046413712933,
+          "detectorFoundFace": false
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401316",
+          "actualYawDeg": -29.350954721946454,
+          "actualPitchDeg": 2.608494259302545
+        },
+        "turn_right_30": {
+          "cameraId": "401452",
+          "actualYawDeg": 22.779850723299806,
+          "actualPitchDeg": 2.000963605690582
+        },
+        "chin_up_15": {
+          "cameraId": "401045",
+          "actualYawDeg": 3.9955396074429324,
+          "actualPitchDeg": 22.405380293952938
+        },
+        "chin_down_15": {
+          "cameraId": "401166",
+          "actualYawDeg": -2.7312425230856063,
+          "actualPitchDeg": -10.690282828597452
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -0.8890607959416146,
+          "actualPitchDeg": -0.5188292544245677
+        }
+      }
+    },
+    {
+      "subject": 10,
+      "initialViews": [
+        13,
+        7,
+        1,
+        18
+      ],
+      "initialYawPitchDeg": [
+        [
+          5.414771073466812,
+          0.7142557450675101
+        ],
+        [
+          32.54365357054887,
+          18.688559993564922
+        ],
+        [
+          -68.0069448803735,
+          12.519266054805943
+        ],
+        [
+          72.14946819892748,
+          26.4622164387202
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 15,
+          "cameraId": "401399",
+          "yawDeg": -0.6080348180039006,
+          "pitchDeg": 35.15026765384715,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 8,
+          "cameraId": "401072",
+          "yawDeg": 43.65933796382073,
+          "pitchDeg": 31.04216888185746,
+          "detectorFoundFace": true
+        },
+        "max_yaw_spread": {
+          "view": 20,
+          "cameraId": "401458",
+          "yawDeg": -35.51227707166545,
+          "pitchDeg": -12.462592764273905,
+          "detectorFoundFace": true
+        },
+        "oracle_geometry": {
+          "view": 5,
+          "cameraId": "401042",
+          "yawDeg": 48.86486740296116,
+          "pitchDeg": -15.53431092510572,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401463",
+          "actualYawDeg": -16.738813495926877,
+          "actualPitchDeg": 2.0827184324544494
+        },
+        "turn_right_30": {
+          "cameraId": "401459",
+          "actualYawDeg": 10.453798980552655,
+          "actualPitchDeg": 2.45011035174231
+        },
+        "chin_up_15": {
+          "cameraId": "401410",
+          "actualYawDeg": -9.465540130211366,
+          "actualPitchDeg": 19.804856367835246
+        },
+        "chin_down_15": {
+          "cameraId": "401168",
+          "actualYawDeg": -1.7396012995209227,
+          "actualPitchDeg": 0.4081957878362739
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -1.7396012995209227,
+          "actualPitchDeg": 0.4081957878362739
+        }
+      }
+    },
+    {
+      "subject": 11,
+      "initialViews": [
+        12,
+        22,
+        8,
+        7
+      ],
+      "initialYawPitchDeg": [
+        [
+          5.827414691665093,
+          0.4159754614307914
+        ],
+        [
+          21.46717809695702,
+          2.530941188096298
+        ],
+        [
+          -50.850890755728706,
+          -0.22978269824923633
+        ],
+        [
+          -68.79450191399899,
+          29.573161721014397
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 17,
+          "cameraId": "401313",
+          "yawDeg": -8.0100451706748,
+          "pitchDeg": 36.20784213616631,
+          "detectorFoundFace": true
+        },
+        "random": {
+          "view": 15,
+          "cameraId": "401299",
+          "yawDeg": -96.77831325063637,
+          "pitchDeg": 22.89507442672789,
+          "detectorFoundFace": false
+        },
+        "max_yaw_spread": {
+          "view": 2,
+          "cameraId": "401036",
+          "yawDeg": 81.84873629413734,
+          "pitchDeg": 7.9378529223088865,
+          "detectorFoundFace": false
+        },
+        "oracle_geometry": {
+          "view": 0,
+          "cameraId": "400943",
+          "yawDeg": 50.53222769723348,
+          "pitchDeg": 46.453846280178766,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401158",
+          "actualYawDeg": -50.850890755728706,
+          "actualPitchDeg": -0.22978269824923633
+        },
+        "turn_right_30": {
+          "cameraId": "401292",
+          "actualYawDeg": 27.240657957870653,
+          "actualPitchDeg": 2.986729022619427
+        },
+        "chin_up_15": {
+          "cameraId": "401045",
+          "actualYawDeg": 3.304441330326223,
+          "actualPitchDeg": 22.088900719176863
+        },
+        "chin_down_15": {
+          "cameraId": "401303",
+          "actualYawDeg": 13.308425133958567,
+          "actualPitchDeg": -10.886655520162934
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -1.3192399151500107,
+          "actualPitchDeg": 0.11337972335248148
+        }
+      }
+    },
+    {
+      "subject": 12,
+      "initialViews": [
+        3,
+        23,
+        1,
+        20
+      ],
+      "initialYawPitchDeg": [
+        [
+          2.5799418519268142,
+          24.8735277959713
+        ],
+        [
+          -6.787364345687408,
+          6.617312800822224
+        ],
+        [
+          48.73873244644889,
+          3.236398462558195
+        ],
+        [
+          72.32550457406506,
+          28.706108644926033
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 10,
+          "cameraId": "401162",
+          "yawDeg": -73.35645858331861,
+          "pitchDeg": -2.49576003970634,
+          "detectorFoundFace": false
+        },
+        "random": {
+          "view": 6,
+          "cameraId": "401070",
+          "yawDeg": 32.464681484856236,
+          "pitchDeg": 21.082216702950692,
+          "detectorFoundFace": true
+        },
+        "max_yaw_spread": {
+          "view": 4,
+          "cameraId": "401046",
+          "yawDeg": -85.74184654718799,
+          "pitchDeg": 12.798724345075462,
+          "detectorFoundFace": false
+        },
+        "oracle_geometry": {
+          "view": 15,
+          "cameraId": "401294",
+          "yawDeg": -67.119514429186,
+          "pitchDeg": -17.320662493924637,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "401316",
+          "actualYawDeg": -29.389369864550297,
+          "actualPitchDeg": 5.716815946121828
+        },
+        "turn_right_30": {
+          "cameraId": "400953",
+          "actualYawDeg": 48.73873244644889,
+          "actualPitchDeg": 3.236398462558195
+        },
+        "chin_up_15": {
+          "cameraId": "401469",
+          "actualYawDeg": -6.787364345687408,
+          "actualPitchDeg": 6.617312800822224
+        },
+        "chin_down_15": {
+          "cameraId": "401166",
+          "actualYawDeg": -3.7109228070508085,
+          "actualPitchDeg": -7.214199970151087
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -2.018986936712095,
+          "actualPitchDeg": 2.980622077123743
+        }
+      }
+    },
+    {
+      "subject": 13,
+      "initialViews": [
+        14,
+        16,
+        10,
+        18
+      ],
+      "initialYawPitchDeg": [
+        [
+          -2.2870781557277335,
+          1.7903625071135305
+        ],
+        [
+          13.25600518051084,
+          -9.974642049925665
+        ],
+        [
+          45.90324896587585,
+          19.74591623877159
+        ],
+        [
+          -64.54158668263892,
+          48.57343255013663
+        ]
+      ],
+      "selectedFifth": {
+        "active_regional_gain": {
+          "view": 7,
+          "cameraId": "401037",
+          "yawDeg": 73.57641635615941,
+          "pitchDeg": -17.544561041002435,
+          "detectorFoundFace": false
+        },
+        "random": {
+          "view": 7,
+          "cameraId": "401037",
+          "yawDeg": 73.57641635615941,
+          "pitchDeg": -17.544561041002435,
+          "detectorFoundFace": false
+        },
+        "max_yaw_spread": {
+          "view": 22,
+          "cameraId": "401466",
+          "yawDeg": 73.77802122724175,
+          "pitchDeg": 12.262311895897028,
+          "detectorFoundFace": true
+        },
+        "oracle_geometry": {
+          "view": 12,
+          "cameraId": "401139",
+          "yawDeg": 23.251874904288062,
+          "pitchDeg": 56.21372297757543,
+          "detectorFoundFace": true
+        }
+      },
+      "poseBucketNearestCameras": {
+        "turn_left_30": {
+          "cameraId": "400944",
+          "actualYawDeg": -9.988199321655033,
+          "actualPitchDeg": -9.722216908331646
+        },
+        "turn_right_30": {
+          "cameraId": "401292",
+          "actualYawDeg": 27.954033111014677,
+          "actualPitchDeg": 4.602547113715713
+        },
+        "chin_up_15": {
+          "cameraId": "401045",
+          "actualYawDeg": 2.5453967994697715,
+          "actualPitchDeg": 24.929350276351602
+        },
+        "chin_down_15": {
+          "cameraId": "401312",
+          "actualYawDeg": 1.492954778148608,
+          "actualPitchDeg": -10.454186913311782
+        },
+        "frontal_steady": {
+          "cameraId": "401168",
+          "actualYawDeg": -2.2870781557277335,
+          "actualPitchDeg": 1.7903625071135305
+        }
+      }
+    }
+  ],
+  "selectedFifthViewDetectionCoverage": {
+    "active_regional_gain": 0.7692307692307693,
+    "random": 0.6153846153846154,
+    "max_yaw_spread": 0.6153846153846154,
+    "oracle_geometry": 0.7692307692307693
+  },
+  "reconstructionMetrics": {
+    "wholeFaceRmseMm": null,
+    "noseRmseMm": null,
+    "tipProjectionErrorMm": null,
+    "baryRefMapePercent": null
+  },
+  "limitations": [
+    "Regional visibility is a hand-defined yaw/pitch proxy, not measured landmark confidence.",
+    "The geometry oracle is not a reconstruction-error oracle.",
+    "Metric canonical meshes are not reconstructed for all candidate views, so mesh error comparisons remain unavailable."
+  ]
+}

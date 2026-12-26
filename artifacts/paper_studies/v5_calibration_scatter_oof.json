@@ -1,0 +1,44 @@
+{
+  "dataset": "RealDenseFace train out-of-fold",
+  "subjects": 232,
+  "protocol": "Subject-level predicted-versus-mapped-scan tip projection and alar width; five strict GroupKFold-held-out prediction exports.",
+  "bootstrapResamples": 10000,
+  "models": {
+    "CGF-v5-Stage1": {
+      "subjects": 232,
+      "predictionFile": "cgf-v5-stage1_oof_predictions.json",
+      "tipProjectionMm": {
+        "slope": 0.4636948401361851,
+        "subjectBootstrap95Ci": [
+          0.3776963078158596,
+          0.5589674949782532
+        ]
+      },
+      "alarWidthMm": {
+        "slope": 0.6137310771755509,
+        "subjectBootstrap95Ci": [
+          0.576082554803217,
+          0.6513069357629906
+        ]
+      }
+    },
+    "CGF-v5-Full": {
+      "subjects": 232,
+      "predictionFile": "cgf-v5-full_oof_predictions.json",
+      "tipProjectionMm": {
+        "slope": 0.4051155338315275,
+        "subjectBootstrap95Ci": [
+          0.34259889289562667,
+          0.47410287957705677
+        ]
+      },
+      "alarWidthMm": {
+        "slope": 0.6563200280567355,
+        "subjectBootstrap95Ci": [
+          0.6155261404673125,
+          0.6979793945773947
+        ]
+      }
+    }
+  }
+}

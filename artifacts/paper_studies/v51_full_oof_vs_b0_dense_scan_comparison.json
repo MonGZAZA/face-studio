@@ -1,0 +1,208 @@
+{
+  "cohort": "232 strict fold-held-out RealDenseFace OOF subjects",
+  "models": [
+    "B0",
+    "CGF-v5.1-Full"
+  ],
+  "pairedSubjectCount": 232,
+  "bootstrapResamples": 10000,
+  "estimand": "Difference in each subject mean predicted-vertex distance to the continuous registered 5,023-vertex scan surface; v5.1 Full prediction is from the subject-held-out fold model.",
+  "contrasts": {
+    "preIcp": {
+      "meanDeltaMm": -3.3631304471657195,
+      "ci95Mm": [
+        -3.4633665487555594,
+        -3.2668097182209124
+      ],
+      "subjectsImproved": 232,
+      "n": 232,
+      "regions": {
+        "forehead": {
+          "meanDeltaMm": -3.0308457052913207,
+          "ci95Mm": [
+            -3.0983978095881897,
+            -2.96161468777934
+          ],
+          "subjectsImproved": 232,
+          "n": 232
+        },
+        "left_eye": {
+          "meanDeltaMm": -0.9855113008926655,
+          "ci95Mm": [
+            -1.0636332665313162,
+            -0.9061481815152641
+          ],
+          "subjectsImproved": 214,
+          "n": 232
+        },
+        "right_eye": {
+          "meanDeltaMm": -0.2822884066865362,
+          "ci95Mm": [
+            -0.30874258796202725,
+            -0.25655029598495055
+          ],
+          "subjectsImproved": 214,
+          "n": 232
+        },
+        "nose": {
+          "meanDeltaMm": -1.4948762740040649,
+          "ci95Mm": [
+            -1.5563928946435195,
+            -1.4317131058184493
+          ],
+          "subjectsImproved": 231,
+          "n": 232
+        },
+        "left_cheek": {
+          "meanDeltaMm": -2.377663182030464,
+          "ci95Mm": [
+            -2.484209299858274,
+            -2.266930413978367
+          ],
+          "subjectsImproved": 230,
+          "n": 232
+        },
+        "right_cheek": {
+          "meanDeltaMm": -2.9037185046693375,
+          "ci95Mm": [
+            -3.0089177133772393,
+            -2.7965569003774173
+          ],
+          "subjectsImproved": 231,
+          "n": 232
+        },
+        "mouth": {
+          "meanDeltaMm": -5.424000711276613,
+          "ci95Mm": [
+            -5.682173771758018,
+            -5.155318578936416
+          ],
+          "subjectsImproved": 232,
+          "n": 232
+        },
+        "jaw_chin": {
+          "meanDeltaMm": -9.649985165431582,
+          "ci95Mm": [
+            -10.02082456869298,
+            -9.29281080250853
+          ],
+          "subjectsImproved": 232,
+          "n": 232
+        }
+      }
+    },
+    "postIcp": {
+      "meanDeltaMm": -2.6601112135525407,
+      "ci95Mm": [
+        -2.9348779452900433,
+        -2.386538508958344
+      ],
+      "subjectsImproved": 208,
+      "n": 232,
+      "regions": {
+        "forehead": {
+          "meanDeltaMm": -1.1495419067555461,
+          "ci95Mm": [
+            -1.2828584650852557,
+            -1.0193368805893537
+          ],
+          "subjectsImproved": 206,
+          "n": 232
+        },
+        "left_eye": {
+          "meanDeltaMm": -0.6278894085051685,
+          "ci95Mm": [
+            -0.6816314987260206,
+            -0.5731620035359057
+          ],
+          "subjectsImproved": 215,
+          "n": 232
+        },
+        "right_eye": {
+          "meanDeltaMm": -0.4015652169955188,
+          "ci95Mm": [
+            -0.4529865860104047,
+            -0.3498930249941246
+          ],
+          "subjectsImproved": 194,
+          "n": 232
+        },
+        "nose": {
+          "meanDeltaMm": -1.0001436267690411,
+          "ci95Mm": [
+            -1.2265797765347466,
+            -0.7648175498823926
+          ],
+          "subjectsImproved": 184,
+          "n": 232
+        },
+        "left_cheek": {
+          "meanDeltaMm": -4.455473990789775,
+          "ci95Mm": [
+            -4.714777148784748,
+            -4.197131523053194
+          ],
+          "subjectsImproved": 230,
+          "n": 232
+        },
+        "right_cheek": {
+          "meanDeltaMm": -4.070096664901437,
+          "ci95Mm": [
+            -4.3303567531936125,
+            -3.805153833303986
+          ],
+          "subjectsImproved": 227,
+          "n": 232
+        },
+        "mouth": {
+          "meanDeltaMm": -2.6425251940201067,
+          "ci95Mm": [
+            -3.312400288366038,
+            -1.9721298176281412
+          ],
+          "subjectsImproved": 157,
+          "n": 232
+        },
+        "jaw_chin": {
+          "meanDeltaMm": -8.455821623062265,
+          "ci95Mm": [
+            -9.25513610737077,
+            -7.661359560374042
+          ],
+          "subjectsImproved": 215,
+          "n": 232
+        }
+      }
+    }
+  },
+  "methodSummaries": {
+    "B0": {
+      "preIcpMeanMm": 5.81513462292737,
+      "preIcpCi95Mm": [
+        5.686475792655657,
+        5.945404970774362
+      ],
+      "postIcpMeanMm": 5.364890985447785,
+      "postIcpCi95Mm": [
+        5.153804250421195,
+        5.578768083273337
+      ]
+    },
+    "CGF-v5.1-Full": {
+      "preIcpMeanMm": 2.45200417576165,
+      "preIcpCi95Mm": [
+        2.354342863426126,
+        2.5539303383051317
+      ],
+      "postIcpMeanMm": 2.704779771895244,
+      "postIcpCi95Mm": [
+        2.575855109275415,
+        2.835908821649079
+      ]
+    }
+  },
+  "peakCudaAllocatedMiB": {
+    "B0": 30.08935546875,
+    "CGF-v5.1-Full": 30.08935546875
+  }
+}

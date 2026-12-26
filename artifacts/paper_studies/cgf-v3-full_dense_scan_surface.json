@@ -1,0 +1,496 @@
+{
+  "dataset": "RealDenseFace-Ava256",
+  "executionDevice": "cuda",
+  "peakCudaAllocatedMiB": 30.08935546875,
+  "protocol": "Scan-derived four-anchor similarity initialization, followed by rigid upper-face ICP using canonical forehead and eye regions. Exact closest-point-to-triangle algorithm in chunked float32 Torch CUDA (or CPU fallback) from each predicted 468 vertex to registered 5,023-vertex FLAME triangles. Region-face result uses the provided key_region_faces topology. Local normal/tangent decomposition uses the closest triangle's normal.",
+  "predictionMethod": "depth4",
+  "subjects": [
+    {
+      "subject": 1,
+      "pointToSurfaceMeanMm": 2.410568952560425,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 3.6484174728393555,
+        "left_eye": 0.7504793405532837,
+        "right_eye": 1.1064249277114868,
+        "nose": 0.8319542407989502,
+        "left_cheek": 1.3749006986618042,
+        "right_cheek": 1.8269068002700806,
+        "mouth": 4.351044654846191,
+        "jaw_chin": 4.281426429748535
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 1.7967082262039185,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 2.2906999588012695,
+        "left_eye": 1.0504356622695923,
+        "right_eye": 1.3003743886947632,
+        "nose": 1.6769949197769165,
+        "left_cheek": 2.2495059967041016,
+        "right_cheek": 1.519187569618225,
+        "mouth": 1.9371278285980225,
+        "jaw_chin": 2.167762279510498
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 2.9410696029663086,
+      "normalRmseMm": 3.311143833560167,
+      "tangentRmseMm": 0.34663945609023944,
+      "normalMeanSquaredMm2": 10.963673486523518,
+      "tangentMeanSquaredMm2": 0.12015891251853705,
+      "normalSquaredFraction": 0.98915908250932,
+      "meanDistanceMm": 2.410568952560425
+    },
+    {
+      "subject": 2,
+      "pointToSurfaceMeanMm": 1.9790955781936646,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 2.7202017307281494,
+        "left_eye": 0.5801765322685242,
+        "right_eye": 0.8548591136932373,
+        "nose": 0.6745473146438599,
+        "left_cheek": 1.8165466785430908,
+        "right_cheek": 1.7807698249816895,
+        "mouth": 3.1823008060455322,
+        "jaw_chin": 3.781083583831787
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 1.5978333950042725,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 2.1428825855255127,
+        "left_eye": 1.0322414636611938,
+        "right_eye": 0.9201251864433289,
+        "nose": 1.1249496936798096,
+        "left_cheek": 2.3335940837860107,
+        "right_cheek": 2.1844265460968018,
+        "mouth": 1.5144469738006592,
+        "jaw_chin": 1.8589316606521606
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 2.3612723350524902,
+      "normalRmseMm": 2.677709259630526,
+      "tangentRmseMm": 0.3722872277272713,
+      "normalMeanSquaredMm2": 7.170126879111061,
+      "tangentMeanSquaredMm2": 0.13859777992885716,
+      "normalSquaredFraction": 0.9810366669433316,
+      "meanDistanceMm": 1.9790955781936646
+    },
+    {
+      "subject": 5,
+      "pointToSurfaceMeanMm": 2.1732513904571533,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 3.2364346981048584,
+        "left_eye": 1.0139575004577637,
+        "right_eye": 1.0296244621276855,
+        "nose": 0.9871787428855896,
+        "left_cheek": 1.9066362380981445,
+        "right_cheek": 3.7407031059265137,
+        "mouth": 2.9292235374450684,
+        "jaw_chin": 2.32889461517334
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 3.4804587364196777,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 2.884119987487793,
+        "left_eye": 1.020231008529663,
+        "right_eye": 0.8191853761672974,
+        "nose": 3.493481397628784,
+        "left_cheek": 1.6637420654296875,
+        "right_cheek": 2.9306600093841553,
+        "mouth": 6.7552971839904785,
+        "jaw_chin": 4.0452141761779785
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 2.684199333190918,
+      "normalRmseMm": 2.9833787525814492,
+      "tangentRmseMm": 0.29848634502181615,
+      "normalMeanSquaredMm2": 8.900548781354445,
+      "tangentMeanSquaredMm2": 0.08909409816448266,
+      "normalSquaredFraction": 0.9900892505566081,
+      "meanDistanceMm": 2.1732513904571533
+    },
+    {
+      "subject": 6,
+      "pointToSurfaceMeanMm": 4.3151092529296875,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 4.301015377044678,
+        "left_eye": 1.7483595609664917,
+        "right_eye": 1.0640631914138794,
+        "nose": 1.8691129684448242,
+        "left_cheek": 3.7253241539001465,
+        "right_cheek": 3.926649808883667,
+        "mouth": 7.270850658416748,
+        "jaw_chin": 9.064139366149902
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 2.432687759399414,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 3.217251777648926,
+        "left_eye": 1.0327568054199219,
+        "right_eye": 0.9653581380844116,
+        "nose": 1.4947726726531982,
+        "left_cheek": 2.5668110847473145,
+        "right_cheek": 3.910771608352661,
+        "mouth": 3.2592084407806396,
+        "jaw_chin": 2.4491121768951416
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 4.515576362609863,
+      "normalRmseMm": 5.563052659544768,
+      "tangentRmseMm": 0.7362180217983086,
+      "normalMeanSquaredMm2": 30.947554892868112,
+      "tangentMeanSquaredMm2": 0.5420169756206149,
+      "normalSquaredFraction": 0.9827874136274616,
+      "meanDistanceMm": 4.3151092529296875
+    },
+    {
+      "subject": 7,
+      "pointToSurfaceMeanMm": 3.402855396270752,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 2.8425188064575195,
+        "left_eye": 0.9570792317390442,
+        "right_eye": 1.3890156745910645,
+        "nose": 1.0837637186050415,
+        "left_cheek": 2.013063669204712,
+        "right_cheek": 2.0461292266845703,
+        "mouth": 9.401713371276855,
+        "jaw_chin": 1.8270277976989746
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 4.404434680938721,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 2.3643088340759277,
+        "left_eye": 1.1115047931671143,
+        "right_eye": 1.2640177011489868,
+        "nose": 2.1095025539398193,
+        "left_cheek": 1.9735312461853027,
+        "right_cheek": 1.689693570137024,
+        "mouth": 12.309797286987305,
+        "jaw_chin": 4.596953868865967
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 3.752253532409668,
+      "normalRmseMm": 5.252097085821209,
+      "tangentRmseMm": 0.8285416098691955,
+      "normalMeanSquaredMm2": 27.584523798891635,
+      "tangentMeanSquaredMm2": 0.686481199284638,
+      "normalSquaredFraction": 0.9757178353111633,
+      "meanDistanceMm": 3.402855396270752
+    },
+    {
+      "subject": 8,
+      "pointToSurfaceMeanMm": 2.949633836746216,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 2.250447988510132,
+        "left_eye": 1.3143842220306396,
+        "right_eye": 0.753409743309021,
+        "nose": 0.9793146848678589,
+        "left_cheek": 1.3336490392684937,
+        "right_cheek": 1.657884120941162,
+        "mouth": 7.030711650848389,
+        "jaw_chin": 5.023524284362793
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 1.9863545894622803,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 1.6684128046035767,
+        "left_eye": 0.7539892196655273,
+        "right_eye": 0.8220243453979492,
+        "nose": 2.2799439430236816,
+        "left_cheek": 2.1419754028320312,
+        "right_cheek": 1.206128478050232,
+        "mouth": 2.3905558586120605,
+        "jaw_chin": 3.892901659011841
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 3.2404911518096924,
+      "normalRmseMm": 4.213942149170929,
+      "tangentRmseMm": 0.7492804121292063,
+      "normalMeanSquaredMm2": 17.75730843655931,
+      "tangentMeanSquaredMm2": 0.5614211360005132,
+      "normalSquaredFraction": 0.9693526161966228,
+      "meanDistanceMm": 2.949633836746216
+    },
+    {
+      "subject": 9,
+      "pointToSurfaceMeanMm": 2.5511772632598877,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 4.049635410308838,
+        "left_eye": 1.9856828451156616,
+        "right_eye": 1.4347022771835327,
+        "nose": 1.8536945581436157,
+        "left_cheek": 3.3713510036468506,
+        "right_cheek": 1.8708276748657227,
+        "mouth": 2.6119041442871094,
+        "jaw_chin": 3.595729112625122
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 3.260737895965576,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 3.3271844387054443,
+        "left_eye": 1.9009037017822266,
+        "right_eye": 0.983187198638916,
+        "nose": 4.896206378936768,
+        "left_cheek": 2.9225311279296875,
+        "right_cheek": 1.9415771961212158,
+        "mouth": 4.156266212463379,
+        "jaw_chin": 3.234588384628296
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 2.9269392490386963,
+      "normalRmseMm": 3.144494125753964,
+      "tangentRmseMm": 0.2793021463232698,
+      "normalMeanSquaredMm2": 9.887843306901186,
+      "tangentMeanSquaredMm2": 0.07800968894078521,
+      "normalSquaredFraction": 0.9921723018618342,
+      "meanDistanceMm": 2.5511772632598877
+    },
+    {
+      "subject": 10,
+      "pointToSurfaceMeanMm": 2.9097185134887695,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 2.7684519290924072,
+        "left_eye": 1.5014288425445557,
+        "right_eye": 0.8505480289459229,
+        "nose": 0.9811287522315979,
+        "left_cheek": 3.012425422668457,
+        "right_cheek": 2.628103733062744,
+        "mouth": 5.022660255432129,
+        "jaw_chin": 5.53697395324707
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 2.2297613620758057,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 2.0969839096069336,
+        "left_eye": 0.7072963118553162,
+        "right_eye": 0.9725876450538635,
+        "nose": 1.9076545238494873,
+        "left_cheek": 1.4665945768356323,
+        "right_cheek": 2.2011711597442627,
+        "mouth": 3.6736323833465576,
+        "jaw_chin": 3.2255780696868896
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 3.2194900512695312,
+      "normalRmseMm": 3.7427837487081934,
+      "tangentRmseMm": 0.6015052440421369,
+      "normalMeanSquaredMm2": 14.008430189594158,
+      "tangentMeanSquaredMm2": 0.3618085586101906,
+      "normalSquaredFraction": 0.9748223696940732,
+      "meanDistanceMm": 2.9097185134887695
+    },
+    {
+      "subject": 11,
+      "pointToSurfaceMeanMm": 2.065140962600708,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 3.6302247047424316,
+        "left_eye": 1.4317173957824707,
+        "right_eye": 1.4934971332550049,
+        "nose": 0.8582905530929565,
+        "left_cheek": 2.6784303188323975,
+        "right_cheek": 1.4764063358306885,
+        "mouth": 2.6646687984466553,
+        "jaw_chin": 2.4141087532043457
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 2.185678482055664,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 3.057717800140381,
+        "left_eye": 1.3804618120193481,
+        "right_eye": 0.9495575428009033,
+        "nose": 1.7176114320755005,
+        "left_cheek": 2.2415850162506104,
+        "right_cheek": 1.1759308576583862,
+        "mouth": 3.510117769241333,
+        "jaw_chin": 2.0436766147613525
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 2.5327210426330566,
+      "normalRmseMm": 2.911446560244981,
+      "tangentRmseMm": 0.3612913607503841,
+      "normalMeanSquaredMm2": 8.47652107316233,
+      "tangentMeanSquaredMm2": 0.13053144735286418,
+      "normalSquaredFraction": 0.9848343614679078,
+      "meanDistanceMm": 2.065140962600708
+    },
+    {
+      "subject": 12,
+      "pointToSurfaceMeanMm": 1.6015876531600952,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 2.1683051586151123,
+        "left_eye": 1.0059213638305664,
+        "right_eye": 1.2991446256637573,
+        "nose": 0.4991251528263092,
+        "left_cheek": 2.2785704135894775,
+        "right_cheek": 1.9431676864624023,
+        "mouth": 1.6556669473648071,
+        "jaw_chin": 2.7798027992248535
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 1.8901633024215698,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 1.9257334470748901,
+        "left_eye": 0.6656070947647095,
+        "right_eye": 0.7232882380485535,
+        "nose": 2.31526780128479,
+        "left_cheek": 0.9648775458335876,
+        "right_cheek": 0.8441495299339294,
+        "mouth": 3.617039680480957,
+        "jaw_chin": 1.4498724937438965
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 2.2296743392944336,
+      "normalRmseMm": 2.215582486012216,
+      "tangentRmseMm": 0.13091710637125578,
+      "normalMeanSquaredMm2": 4.908805752324072,
+      "tangentMeanSquaredMm2": 0.017139288740622705,
+      "normalSquaredFraction": 0.996520609020656,
+      "meanDistanceMm": 1.6015876531600952
+    },
+    {
+      "subject": 13,
+      "pointToSurfaceMeanMm": 2.9967801570892334,
+      "regionsPointToSurfaceBeforeIcpMm": {
+        "forehead": 2.8299026489257812,
+        "left_eye": 1.687699556350708,
+        "right_eye": 0.7522218227386475,
+        "nose": 1.0268223285675049,
+        "left_cheek": 2.087812662124634,
+        "right_cheek": 1.6513383388519287,
+        "mouth": 6.978331565856934,
+        "jaw_chin": 3.6693711280822754
+      },
+      "upperFaceIcpPointToSurfaceMeanMm": 2.381904363632202,
+      "upperFaceIcpRegionsMm": {
+        "forehead": 2.527423143386841,
+        "left_eye": 1.179553508758545,
+        "right_eye": 1.0573735237121582,
+        "nose": 2.576737403869629,
+        "left_cheek": 2.1665878295898438,
+        "right_cheek": 0.9194623827934265,
+        "mouth": 3.410243034362793,
+        "jaw_chin": 3.7700979709625244
+      },
+      "upperFaceIcpIterations": 30,
+      "regionFacePointToSurfaceMeanMm": 3.226875066757202,
+      "normalRmseMm": 4.294715348154368,
+      "tangentRmseMm": 0.7769298218597298,
+      "normalMeanSquaredMm2": 18.444579921672688,
+      "tangentMeanSquaredMm2": 0.6036199480949915,
+      "normalSquaredFraction": 0.9683109190253181,
+      "meanDistanceMm": 2.9967801570892334
+    }
+  ],
+  "subjectMeanPointToSurfaceMm": 2.6686289960687812,
+  "subjectBootstrap95CiMm": [
+    2.2634252000938764,
+    3.118199593370611
+  ],
+  "upperFaceIcpSubjectMeanPointToSurfaceMm": 2.5133384357799184,
+  "upperFaceIcpSubjectBootstrap95CiMm": [
+    2.064585923335769,
+    3.0261266196315937
+  ],
+  "bootstrapResamples": 10000,
+  "normalTangentDecomposition": {
+    "estimand": "subject-paired bootstrap of mean per-subject squared displacement energies; reported share is normal energy divided by normal plus tangent energy",
+    "meanNormalRmseMm": 3.6645769099257066,
+    "meanTangentRmseMm": 0.498308977452983,
+    "meanNormalSquaredFraction": 0.9822548569285726,
+    "pooledNormalSquaredFraction": 0.9794992996349295,
+    "pooledNormalSquaredFractionBootstrap95Ci": [
+      0.9750315665830332,
+      0.984853632815087
+    ]
+  },
+  "regionPointToSurface": {
+    "forehead": {
+      "beforeIcpMeanMm": 3.1314141750335693,
+      "beforeIcpBootstrap95CiMm": [
+        2.749438497695056,
+        3.543597330830314
+      ],
+      "afterIcpMeanMm": 2.5002471533688633,
+      "afterIcpBootstrap95CiMm": [
+        2.192861716584726,
+        2.810686639493162
+      ]
+    },
+    "left_eye": {
+      "beforeIcpMeanMm": 1.2706260356036099,
+      "beforeIcpBootstrap95CiMm": [
+        1.0135739566250281,
+        1.52094996815378
+      ],
+      "afterIcpMeanMm": 1.0759073983539233,
+      "afterIcpBootstrap95CiMm": [
+        0.8971488720991394,
+        1.2830335455861959
+      ]
+    },
+    "right_eye": {
+      "beforeIcpMeanMm": 1.0934100909666582,
+      "beforeIcpBootstrap95CiMm": [
+        0.9433789524165067,
+        1.2482502368363466
+      ],
+      "afterIcpMeanMm": 0.979734480381012,
+      "afterIcpBootstrap95CiMm": [
+        0.8871824692596089,
+        1.0839463863860477
+      ]
+    },
+    "nose": {
+      "beforeIcpMeanMm": 1.0586302741007372,
+      "beforeIcpBootstrap95CiMm": [
+        0.8345286607064984,
+        1.319503066688776
+      ],
+      "afterIcpMeanMm": 2.3266475200653076,
+      "afterIcpBootstrap95CiMm": [
+        1.7934401002797213,
+        2.985621468858285
+      ]
+    },
+    "left_cheek": {
+      "beforeIcpMeanMm": 2.3271554816852915,
+      "beforeIcpBootstrap95CiMm": [
+        1.9101476631381296,
+        2.779149127277461
+      ],
+      "afterIcpMeanMm": 2.0628487251021643,
+      "afterIcpBootstrap95CiMm": [
+        1.7500294295224277,
+        2.351281579516151
+      ]
+    },
+    "right_cheek": {
+      "beforeIcpMeanMm": 2.2317169687964697,
+      "beforeIcpBootstrap95CiMm": [
+        1.8026620851321655,
+        2.753758615797216
+      ],
+      "afterIcpMeanMm": 1.8657417188991199,
+      "afterIcpBootstrap95CiMm": [
+        1.3879409118132158,
+        2.4293536083264784
+      ]
+    },
+    "mouth": {
+      "beforeIcpMeanMm": 4.827188762751493,
+      "beforeIcpBootstrap95CiMm": [
+        3.4729431469332086,
+        6.2374790340662
+      ],
+      "afterIcpMeanMm": 4.230339332060381,
+      "afterIcpBootstrap95CiMm": [
+        2.8309323863549665,
+        6.139455846764823
+      ]
+    },
+    "jaw_chin": {
+      "beforeIcpMeanMm": 4.027461983940818,
+      "beforeIcpBootstrap95CiMm": [
+        3.011168427358974,
+        5.293955429033799
+      ],
+      "afterIcpMeanMm": 2.9758808504451406,
+      "afterIcpBootstrap95CiMm": [
+        2.3951931232755834,
+        3.554228489236398
+      ]
+    }
+  },
+  "limitations": [
+    "The supplied five-view prediction artifact covers 11 of 13 held-out validation identities. Subjects 3 and 4 have missing five-view FaceStudio replay rows, although their separate 24-camera candidate detector rows are available. The source-identity audit confirms the 13 validation identities are disjoint from the official training manifest.",
+    "Upper-face ICP is a rigid refinement initialized by the four scan anchors. Its region mask is canonical forehead and eyes."
+  ]
+}
