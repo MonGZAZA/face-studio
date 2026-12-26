@@ -1,0 +1,124 @@
+{
+  "model": "CGF-Net v8",
+  "elapsedSec": 151.03,
+  "peakVramMb": 444.03,
+  "lockedHyperparams": {
+    "k_modes": 40,
+    "drop_p": 0.28,
+    "shrink_tau": 0.05,
+    "lam_vrex": 1.0,
+    "eiv_strength": 1.15,
+    "polish_alpha": 0.5
+  },
+  "nestedCV_3x5": {
+    "wholeRmseMeanMm": 5.921350747518155,
+    "wholeRmseStdMm": 0.04504239324722364,
+    "noseRmseMeanMm": 2.395463883234509,
+    "noseRmseStdMm": 0.007374766512633981,
+    "tgtRatioMeanPct": 4.586700990732585,
+    "baryRefMeanPct": 9.140597356140967,
+    "refRatioMeanPct": 9.626585874583109,
+    "meshTipSlopeMean": 0.4838533825884754,
+    "meshAlarSlopeMean": 0.746816276533281,
+    "totalFlips": 0
+  },
+  "trainOofGapMeanMm": -0.02332565171280117,
+  "lockedVal_5seed_n11": {
+    "wholeRmseMeanMm": 5.968181973153895,
+    "wholeRmseStdMm": 0.04705097580103436,
+    "noseRmseMeanMm": 2.3711002130400054,
+    "noseRmseStdMm": 0.03523807280061056,
+    "totalFlips": 0
+  },
+  "corruptionStress_RDF11": {
+    "k=0": {
+      "wholeRmseMm": 5.972755659710277,
+      "noseRmseMm": 2.3810612748969686,
+      "alphaObs": 0.99994295835495,
+      "alphaNull": 1.0,
+      "totalFlips": 0
+    },
+    "k=1": {
+      "wholeRmseMm": 7.959117239171809,
+      "noseRmseMm": 5.253313725644892,
+      "alphaObs": 0.9780464172363281,
+      "alphaNull": 0.9707285165786743,
+      "totalFlips": 0
+    },
+    "k=2": {
+      "wholeRmseMm": 8.664004911075939,
+      "noseRmseMm": 4.770346040075475,
+      "alphaObs": 0.9266006946563721,
+      "alphaNull": 0.9025289416313171,
+      "totalFlips": 0
+    },
+    "k=3": {
+      "wholeRmseMm": 12.295403697273947,
+      "noseRmseMm": 7.148473479531028,
+      "alphaObs": 0.2649998366832733,
+      "alphaNull": 0.019999997690320015,
+      "totalFlips": 0
+    }
+  },
+  "blindExternalZeroShot": {
+    "multiface_n8": {
+      "CGF-v8-Stage1": {
+        "refRatioMape": 12.75620055999711,
+        "baryRefMape": 12.159420718712314,
+        "alphaNull": 0.9853517040610313,
+        "totalFlips": 0
+      },
+      "CGF-v8-Full": {
+        "refRatioMape": 12.661478193049755,
+        "baryRefMape": 12.045068095439499,
+        "alphaNull": 0.9853517040610313,
+        "totalFlips": 0
+      }
+    },
+    "ibug3dmdlab_8scans": {
+      "CGF-v8-Stage1": {
+        "ratioMape": 6.82378332285497,
+        "nasalSurfaceIwd": 6.868840900678553,
+        "alphaNull": 0.019999999552965164,
+        "totalFlips": 0
+      },
+      "CGF-v8-Full": {
+        "ratioMape": 6.814924175302868,
+        "nasalSurfaceIwd": 6.866903619224891,
+        "alphaNull": 0.019999999552965164,
+        "totalFlips": 0
+      }
+    },
+    "panshot_n15": {
+      "CGF-v8-Stage1": {
+        "ratioMape": 14.536550065482553,
+        "alphaNull": 0.019999999552965164,
+        "totalFlips": 0
+      },
+      "CGF-v8-Full": {
+        "ratioMape": 14.559730990779364,
+        "alphaNull": 0.019999999552965164,
+        "totalFlips": 0
+      }
+    },
+    "astFace_n96": {
+      "CGF-v8-Stage1": {
+        "wholeRmseMm": 3.1830867450719693,
+        "noseRmseMm": 1.9159313907030964,
+        "alphaNull": 0.5035105840458224,
+        "totalFlips": 0
+      },
+      "CGF-v8-Full": {
+        "wholeRmseMm": 3.2997406502137103,
+        "noseRmseMm": 1.8997768874615242,
+        "alphaNull": 0.5035105840458224,
+        "totalFlips": 0
+      }
+    }
+  },
+  "conformalQ90Scale": 18.900096893310547,
+  "checkpoints": {
+    "CGF-v8-Stage1": "artifacts/cgf_v8_checkpoints/CGF-v8-Stage1.pt",
+    "CGF-v8-Full": "artifacts/cgf_v8_checkpoints/CGF-v8-Full.pt"
+  }
+}

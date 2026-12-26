@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input } from './cgfNet';
+import { runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, runCgfNetV6, runCgfNetV7, runCgfNetV8, runCgfNetV9, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input, type CgfV6Export, type CgfV6Input, type CgfV7Export, type CgfV7Input, type CgfV8Export, type CgfV8Input, type CgfV9Export, type CgfV9Input } from './cgfNet';
 
 const dataDir = resolve('research-data');
 const modelPath = resolve(dataDir, 'cgf-v2-model-export.json');
@@ -12,6 +12,14 @@ const v4ModelPath = resolve(dataDir, 'cgf-v4-model-export.json');
 const v4FixturePath = resolve(dataDir, 'cgf-v4-ts-fixture.json');
 const v5ModelPath = resolve(dataDir, 'cgf-v5-model-export.json');
 const v5FixturePath = resolve(dataDir, 'cgf-v5-ts-fixture.json');
+const v6ModelPath = resolve(dataDir, 'cgf-v6-model-export.json');
+const v6FixturePath = resolve(dataDir, 'cgf-v6-ts-fixture.json');
+const v7ModelPath = resolve(dataDir, 'cgf-v7-model-export.json');
+const v7FixturePath = resolve(dataDir, 'cgf-v7-ts-fixture.json');
+const v8ModelPath = resolve(dataDir, 'cgf-v8-model-export.json');
+const v8FixturePath = resolve(dataDir, 'cgf-v8-ts-fixture.json');
+const v9ModelPath = resolve(dataDir, 'cgf-v9-model-export.json');
+const v9FixturePath = resolve(dataDir, 'cgf-v9-ts-fixture.json');
 
 describe('CGF-Net v2 browser-safe TypeScript port', () => {
   it.skipIf(!existsSync(modelPath) || !existsSync(fixturePath))(
@@ -211,6 +219,237 @@ describe('CGF-Net v5 browser-safe TypeScript port', () => {
           }
         }
         expect(maxU).toBeLessThan(1e-3);
+        expect(maxS1).toBeLessThan(5e-3);
+        expect(maxRdf).toBeLessThan(5e-3);
+        expect(maxCan).toBeLessThan(5e-3);
+      }
+    },
+  );
+});
+
+describe('CGF-Net v6 browser-safe TypeScript port', () => {
+  it.skipIf(!existsSync(v6ModelPath) || !existsSync(v6FixturePath))(
+    'matches PyTorch v6 forward pass (ray-nullspace gate + PI90 uncertainty) with 0 flips in <75 ms',
+    () => {
+      const model = JSON.parse(readFileSync(v6ModelPath, 'utf-8')) as CgfV6Export;
+      const fxDoc = JSON.parse(readFileSync(v6FixturePath, 'utf-8')) as {
+        subjects: (CgfV6Input & {
+          subjectIndex: number;
+          expected: {
+            u_hat: number[][];
+            x_stage1: number[][];
+            pi90Mm: number[];
+            rdf: { x_safe: number[][]; retention: number; flips: number; alphaObs: number; alphaNull: number };
+            canonical: { x_safe: number[][]; retention: number; flips: number; alphaObs: number; alphaNull: number };
+          };
+        })[];
+      };
+
+      for (const s of fxDoc.subjects) {
+        const t0 = performance.now();
+        const outRdf = runCgfNetV6({ ...s, domain: 'rdf' }, model);
+        const ms = performance.now() - t0;
+        const outCan = runCgfNetV6({ ...s, domain: 'canonical' }, model);
+
+        expect(ms).toBeLessThan(75);
+        expect(outRdf.flips).toBe(0);
+        expect(outCan.flips).toBe(0);
+        expect(Number.isFinite(outRdf.baryRatio)).toBe(true);
+        expect(Math.abs(outRdf.alphaObs - s.expected.rdf.alphaObs)).toBeLessThan(1e-3);
+        expect(Math.abs(outRdf.alphaNull - s.expected.rdf.alphaNull)).toBeLessThan(1e-3);
+        expect(Math.abs(outCan.alphaObs - s.expected.canonical.alphaObs)).toBeLessThan(1e-3);
+        expect(Math.abs(outCan.alphaNull - s.expected.canonical.alphaNull)).toBeLessThan(1e-3);
+
+        let maxU = 0, maxS1 = 0, maxRdf = 0, maxCan = 0, maxPi = 0, maxPiRel = 0;
+        for (let v = 0; v < outRdf.uHat.length; v++) {
+          for (let r = 0; r < outRdf.uHat[v].length; r++) {
+            maxU = Math.max(maxU, Math.abs(outRdf.uHat[v][r] - s.expected.u_hat[v][r]));
+          }
+        }
+        for (let i = 0; i < outRdf.positions.length; i++) {
+          const piErr = Math.abs(outRdf.pi90HalfWidthMm[i] - s.expected.pi90Mm[i]);
+          maxPi = Math.max(maxPi, piErr);
+          if (s.expected.pi90Mm[i] > 1.0) maxPiRel = Math.max(maxPiRel, piErr / s.expected.pi90Mm[i]);
+          for (let c = 0; c < 3; c++) {
+            maxS1 = Math.max(maxS1, Math.abs(outRdf.xStage1[i][c] - s.expected.x_stage1[i][c]));
+            maxRdf = Math.max(maxRdf, Math.abs(outRdf.positions[i][c] - s.expected.rdf.x_safe[i][c]));
+            maxCan = Math.max(maxCan, Math.abs(outCan.positions[i][c] - s.expected.canonical.x_safe[i][c]));
+          }
+        }
+        expect(maxU).toBeLessThan(1e-3);
+        expect(maxS1).toBeLessThan(5e-3);
+        expect(maxRdf).toBeLessThan(5e-3);
+        expect(maxCan).toBeLessThan(5e-3);
+        expect(maxPi).toBeLessThan(0.5);
+        expect(maxPiRel).toBeLessThan(5e-3);
+      }
+    },
+  );
+});
+
+describe('CGF-Net v7 browser-safe TypeScript port', () => {
+  it.skipIf(!existsSync(v7ModelPath) || !existsSync(v7FixturePath))(
+    'matches PyTorch v7 forward pass (DecoupledDualGate + RGB plug-in + LM fallback) with 0 flips in <90 ms',
+    () => {
+      const model = JSON.parse(readFileSync(v7ModelPath, 'utf-8')) as CgfV7Export;
+      const fxDoc = JSON.parse(readFileSync(v7FixturePath, 'utf-8')) as {
+        subjects: (CgfV7Input & {
+          subjectIndex: number;
+          expected: {
+            u_hat: number[][];
+            x_stage1: number[][];
+            alphaPhys: number;
+            alphaGauge: number;
+            pi90Mm: number[];
+            lm_rdf: { x_safe: number[][]; flips: number };
+            rgb_rdf: { x_safe: number[][]; flips: number };
+            lm_can: { x_safe: number[][]; flips: number };
+            rgb_can: { x_safe: number[][]; flips: number };
+          };
+        })[];
+      };
+
+      for (const s of fxDoc.subjects) {
+        const baseIn = { X: s.X, X_views: s.X_views, d_rays: s.d_rays, vis: s.vis, m_full: s.m_full, m_loo: s.m_loo };
+        const t0 = performance.now();
+        const outRgbRdf = runCgfNetV7({ ...s, domain: 'rdf' }, model);
+        const ms = performance.now() - t0;
+        const outLmRdf = runCgfNetV7({ ...baseIn, domain: 'rdf' }, model);
+        const outRgbCan = runCgfNetV7({ ...s, domain: 'canonical' }, model);
+        const outLmCan = runCgfNetV7({ ...baseIn, domain: 'canonical' }, model);
+
+        expect(ms).toBeLessThan(90);
+        expect(outRgbRdf.usedRgb).toBe(true);
+        expect(outLmRdf.usedRgb).toBe(false);
+        expect(outRgbRdf.flips).toBe(0);
+        expect(outLmRdf.flips).toBe(0);
+        expect(outRgbCan.flips).toBe(0);
+        expect(outLmCan.flips).toBe(0);
+        expect(Math.abs(outRgbRdf.alphaPhys - s.expected.alphaPhys)).toBeLessThan(1e-3);
+        expect(Math.abs(outRgbRdf.alphaGauge - s.expected.alphaGauge)).toBeLessThan(1e-3);
+
+        let maxLr = 0, maxRr = 0, maxLc = 0, maxRc = 0;
+        for (let i = 0; i < outRgbRdf.positions.length; i++) {
+          for (let c = 0; c < 3; c++) {
+            maxLr = Math.max(maxLr, Math.abs(outLmRdf.positions[i][c] - s.expected.lm_rdf.x_safe[i][c]));
+            maxRr = Math.max(maxRr, Math.abs(outRgbRdf.positions[i][c] - s.expected.rgb_rdf.x_safe[i][c]));
+            maxLc = Math.max(maxLc, Math.abs(outLmCan.positions[i][c] - s.expected.lm_can.x_safe[i][c]));
+            maxRc = Math.max(maxRc, Math.abs(outRgbCan.positions[i][c] - s.expected.rgb_can.x_safe[i][c]));
+          }
+        }
+        expect(maxLr).toBeLessThan(5e-3);
+        expect(maxRr).toBeLessThan(5e-3);
+        expect(maxLc).toBeLessThan(5e-3);
+        expect(maxRc).toBeLessThan(5e-3);
+      }
+    },
+  );
+});
+
+describe('CGF-Net v8 browser-safe TypeScript port', () => {
+  it.skipIf(!existsSync(v8ModelPath) || !existsSync(v8FixturePath))(
+    'matches PyTorch v8 forward pass (noIRLS + OutlierMask + Spectral Shrinkage + RayNullspace) with 0 flips in <90 ms',
+    () => {
+      const model = JSON.parse(readFileSync(v8ModelPath, 'utf-8')) as CgfV8Export;
+      const fxDoc = JSON.parse(readFileSync(v8FixturePath, 'utf-8')) as {
+        subjects: (CgfV8Input & {
+          subjectIndex: number;
+          expected: {
+            u_hat: number[][];
+            cleanMask: number[];
+            x_stage1: number[][];
+            pi90Mm: number[];
+            rdf: { x_safe: number[][]; retention: number; flips: number; alphaObs: number; alphaNull: number };
+            canonical: { x_safe: number[][]; retention: number; flips: number; alphaObs: number; alphaNull: number };
+          };
+        })[];
+      };
+
+      for (const s of fxDoc.subjects) {
+        const t0 = performance.now();
+        const outRdf = runCgfNetV8({ ...s, domain: 'rdf' }, model);
+        const ms = performance.now() - t0;
+        const outCan = runCgfNetV8({ ...s, domain: 'canonical' }, model);
+
+        expect(ms).toBeLessThan(90);
+        expect(outRdf.flips).toBe(0);
+        expect(outCan.flips).toBe(0);
+        expect(Number.isFinite(outRdf.baryRatio)).toBe(true);
+        expect(outRdf.cleanMask).toEqual(s.expected.cleanMask);
+        expect(Math.abs(outRdf.alphaObs - s.expected.rdf.alphaObs)).toBeLessThan(1e-3);
+        expect(Math.abs(outRdf.alphaNull - s.expected.rdf.alphaNull)).toBeLessThan(1e-3);
+        expect(Math.abs(outCan.alphaObs - s.expected.canonical.alphaObs)).toBeLessThan(1e-3);
+        expect(Math.abs(outCan.alphaNull - s.expected.canonical.alphaNull)).toBeLessThan(1e-3);
+
+        let maxU = 0, maxS1 = 0, maxRdf = 0, maxCan = 0, maxPi = 0, maxPiRel = 0;
+        for (let v = 0; v < outRdf.uHat.length; v++) {
+          for (let r = 0; r < outRdf.uHat[v].length; r++) {
+            maxU = Math.max(maxU, Math.abs(outRdf.uHat[v][r] - s.expected.u_hat[v][r]));
+          }
+        }
+        for (let i = 0; i < outRdf.positions.length; i++) {
+          const piErr = Math.abs(outRdf.pi90HalfWidthMm[i] - s.expected.pi90Mm[i]);
+          maxPi = Math.max(maxPi, piErr);
+          if (s.expected.pi90Mm[i] > 1.0) maxPiRel = Math.max(maxPiRel, piErr / s.expected.pi90Mm[i]);
+          for (let c = 0; c < 3; c++) {
+            maxS1 = Math.max(maxS1, Math.abs(outRdf.xStage1[i][c] - s.expected.x_stage1[i][c]));
+            maxRdf = Math.max(maxRdf, Math.abs(outRdf.positions[i][c] - s.expected.rdf.x_safe[i][c]));
+            maxCan = Math.max(maxCan, Math.abs(outCan.positions[i][c] - s.expected.canonical.x_safe[i][c]));
+          }
+        }
+        expect(maxU).toBeLessThan(1e-3);
+        expect(maxS1).toBeLessThan(5e-3);
+        expect(maxRdf).toBeLessThan(5e-3);
+        expect(maxCan).toBeLessThan(5e-3);
+        expect(maxPi).toBeLessThan(0.5);
+        expect(maxPiRel).toBeLessThan(5e-3);
+      }
+    },
+  );
+});
+
+describe('CGF-Net v9 browser-safe TypeScript port', () => {
+  it.skipIf(!existsSync(v9ModelPath) || !existsSync(v9FixturePath))(
+    'matches PyTorch v9 forward pass (Best-3-of-5 LTS + PN-Triangle readout + RayNullspace) with 0 flips in <90 ms',
+    () => {
+      const model = JSON.parse(readFileSync(v9ModelPath, 'utf-8')) as CgfV9Export;
+      const fxDoc = JSON.parse(readFileSync(v9FixturePath, 'utf-8')) as {
+        subjects: (CgfV9Input & {
+          subjectIndex: number;
+          expected: {
+            u_hat: number[][];
+            cleanMask: number[];
+            x_stage1: number[][];
+            pi90Mm: number[];
+            rdf: { x_safe: number[][]; retention: number; flips: number; alphaObs: number; alphaNull: number; pnCurvedRatio: number };
+            canonical: { x_safe: number[][]; retention: number; flips: number; alphaObs: number; alphaNull: number; pnCurvedRatio: number };
+          };
+        })[];
+      };
+
+      for (const s of fxDoc.subjects) {
+        const t0 = performance.now();
+        const outRdf = runCgfNetV9({ ...s, domain: 'rdf' }, model);
+        const ms = performance.now() - t0;
+        const outCan = runCgfNetV9({ ...s, domain: 'canonical' }, model);
+
+        expect(ms).toBeLessThan(90);
+        expect(outRdf.flips).toBe(0);
+        expect(outCan.flips).toBe(0);
+        expect(outRdf.cleanMask).toEqual(s.expected.cleanMask);
+        expect(Math.abs(outRdf.alphaObs - s.expected.rdf.alphaObs)).toBeLessThan(1e-3);
+        expect(Math.abs(outRdf.alphaNull - s.expected.rdf.alphaNull)).toBeLessThan(1e-3);
+        expect(Math.abs(outRdf.pnCurvedRatio - s.expected.rdf.pnCurvedRatio)).toBeLessThan(1e-3);
+        expect(Math.abs(outCan.pnCurvedRatio - s.expected.canonical.pnCurvedRatio)).toBeLessThan(1e-3);
+
+        let maxS1 = 0, maxRdf = 0, maxCan = 0;
+        for (let i = 0; i < outRdf.positions.length; i++) {
+          for (let c = 0; c < 3; c++) {
+            maxS1 = Math.max(maxS1, Math.abs(outRdf.xStage1[i][c] - s.expected.x_stage1[i][c]));
+            maxRdf = Math.max(maxRdf, Math.abs(outRdf.positions[i][c] - s.expected.rdf.x_safe[i][c]));
+            maxCan = Math.max(maxCan, Math.abs(outCan.positions[i][c] - s.expected.canonical.x_safe[i][c]));
+          }
+        }
         expect(maxS1).toBeLessThan(5e-3);
         expect(maxRdf).toBeLessThan(5e-3);
         expect(maxCan).toBeLessThan(5e-3);

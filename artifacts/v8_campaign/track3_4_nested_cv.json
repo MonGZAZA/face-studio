@@ -1,0 +1,82 @@
+{
+  "track": "Tracks 3 & 4 \u2014 3x5 Nested GroupKFold (Blind Vault Intact)",
+  "elapsedSec": 290.85,
+  "peakVramMb": 447.49,
+  "zeroExternalLeakage": true,
+  "clean3x5": {
+    "wholeRmseMeanMm": 5.921350747518155,
+    "wholeRmseStdMm": 0.04504239324722364,
+    "noseRmseMeanMm": 2.395463883234509,
+    "noseRmseStdMm": 0.007374766512633981,
+    "tgtRatioMeanPct": 4.586700990732585,
+    "baryRefMeanPct": 9.140597356140967,
+    "refRatioMeanPct": 9.626585874583109,
+    "meshTipSlopeMean": 0.4838533825884754,
+    "meshAlarSlopeMean": 0.746816276533281,
+    "totalFlips": 0
+  },
+  "trainOofGapMeanMm": -0.02332565171280117,
+  "cleanAlphaNullMean": 0.9872027856950787,
+  "oodAlphaNullMeans": {
+    "Env-Selfie": 0.07020810469985007,
+    "Env-Narrow2V": 0.040212407335639,
+    "Env-Canonical": 0.019999998807907104
+  },
+  "k2CorruptionWholeMeanMm": 8.847132086753845,
+  "cleanUnchangedPctMean": 99.56829865773518,
+  "detachedCalibrator3x5": {
+    "det_lm": {
+      "tipSlope": 0.7193679012803355,
+      "tipR": 0.5798133649365583,
+      "tipMaeMm": 4.545665733268293,
+      "alarSlope": 0.9360165587561838,
+      "alarR": 0.8773192972856282
+    },
+    "det_rgb_clean": {
+      "tipSlope": 0.7281949550953585,
+      "tipR": 0.5817324015595252,
+      "tipMaeMm": 4.600801309762256,
+      "alarSlope": 0.9395406791525946,
+      "alarR": 0.8740722230412432
+    },
+    "det_rgb_hl": {
+      "tipSlope": 0.7275685063005873,
+      "tipR": 0.5849760479114342,
+      "tipMaeMm": 4.579191429332539,
+      "alarSlope": 0.9429887125582975,
+      "alarR": 0.8768857379637952
+    }
+  },
+  "pcaModeEnergyTop10": [
+    12.216667,
+    12.886452,
+    15.927404,
+    4.761712,
+    5.894076,
+    3.264945,
+    6.012867,
+    1.587578,
+    2.495338,
+    2.317219
+  ],
+  "pcaModeEnergyTail10": [
+    0.605747,
+    0.744453,
+    0.590274,
+    0.550337,
+    0.708672,
+    0.731228,
+    0.514844,
+    0.564023,
+    0.385888,
+    0.757237
+  ],
+  "lockedHyperparams": {
+    "k_modes": 40,
+    "drop_p": 0.28,
+    "shrink_tau": 0.05,
+    "lam_vrex": 1.0,
+    "eiv_strength": 1.15,
+    "polish_alpha": 0.5
+  }
+}
