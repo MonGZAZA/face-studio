@@ -9,9 +9,17 @@ import torch
 
 from cgf_net import (
     BarycentricAnthropometricReadout,
+    ConformalOodGate,
     CounterfactualUtilityEncoder,
     DiffAnisoCounterfactualFusion,
+    DiffAnisoCounterfactualFusionV3,
+    DiffAnisoCounterfactualFusionV4,
+    build_biharmonic_right_inverse,
+    compute_measurement_jacobian,
+    compute_parallax_features,
     local_jacobian_topology_guard,
+    pairwise_metric_loss,
+    pcgrad_backward,
 )
 from build_cgf_geometric_cache import compute_adj_1ring, compute_cotangent_laplacian
 
@@ -99,16 +107,90 @@ def test_utility_encoder_permutation_invariance():
 
 
 def test_phase_jsons_zero_flips():
-    for name in ("cgf-phase1-stage1-results.json", "cgf-phase2-full-results.json", "cgf-phase3-external-transfer.json"):
+    for name in (
+        "cgf-phase1-stage1-results.json",
+        "cgf-phase2-full-results.json",
+        "cgf-phase3-external-transfer.json",
+        "cgf-v3-results.json",
+        "cgf-v3-external-results.json",
+    ):
         p = DATA / name
         if not p.exists():
             continue
         doc = json.loads(p.read_text(encoding="utf-8"))
-        for section in ("fiveFoldCV_n232", "lockedValidation_n11"):
+        for section in ("fiveFoldCV_n232", "lockedValidation_n11", "multiface_n8", "ibug3dmdlab_8scans", "panshot_n15_full", "astFace_n96_zeroShot"):
             if section in doc:
                 for k, v in doc[section].items():
                     if isinstance(v, dict) and "totalTopologyFlips" in v:
                         assert int(v["totalTopologyFlips"]) == 0, f"{name}:{section}:{k} had flips={v['totalTopologyFlips']}"
+                    if isinstance(v, dict) and "totalFlips" in v:
+                        assert int(v["totalFlips"]) == 0, f"{name}:{section}:{k} had flips={v['totalFlips']}"
+
+
+def test_v3_stereo_fusion_and_parallax():
+    tmpl, faces = _load_template()
+    L_cot = torch.from_numpy(compute_cotangent_laplacian(tmpl, faces))
+    fusion = DiffAnisoCounterfactualFusionV3(468, 8, L_cot=L_cot, use_coalition=True)
+    B = 2
+    x_base = torch.from_numpy(tmpl).unsqueeze(0).expand(B, -1, -1).clone()
+    X_views = x_base.unsqueeze(1).expand(B, 5, -1, -1).clone() + 0.05 * torch.randn(B, 5, 468, 3)
+    d_rays = torch.tensor([[0.0, 0.0, 1.0], [0.5, 0.0, 0.866], [-0.5, 0.0, 0.866], [0.8, 0.0, 0.6], [-0.8, 0.0, 0.6]]).unsqueeze(0).expand(B, -1, -1)
+    vis = torch.ones(B, 5, 468)
+    m_loo = x_base.unsqueeze(1).expand(B, 5, -1, -1).clone()
+    alpha = torch.full((468, 8), 1.0 / 8.0)
+    u_hat = torch.zeros(B, 5, 8, requires_grad=True)
+    xa, xc, xs, lmin = fusion(X_views, d_rays, vis, x_base, m_loo, u_hat, alpha)
+    assert xa.shape == (B, 468, 3) and xs.shape == (B, 468, 3) and lmin.shape == (B, 468)
+    assert (lmin >= 0.0).all()
+    assert torch.isfinite(xa).all() and torch.isfinite(xs).all()
+    p = compute_parallax_features(xa, xs, lmin, d_rays, alpha)
+    assert p.shape == (B, 19) and torch.isfinite(p).all()
+    (xa.mean() + 0.1 * xs.mean()).backward()
+    assert u_hat.grad is not None and torch.isfinite(u_hat.grad).all()
+
+
+def test_conformal_ood_gate_calibration():
+    rng = np.random.default_rng(42)
+    e_clean = rng.normal(0.20, 0.03, size=200).clip(0.05)
+    e_corrupt = rng.normal(0.85, 0.08, size=200).clip(0.4)
+    gate = ConformalOodGate().fit(e_clean, e_corrupt, target_corrupt_conf=0.25, min_clean_conf=0.985)
+    assert float(gate.score_np(e_clean).mean()) >= 0.985
+    assert float(gate.score_np(e_corrupt).mean()) <= 0.25
+
+
+def test_pcgrad_pairwise_orthogonal_projection():
+    w = torch.nn.Parameter(torch.tensor([1.0, 0.0]))
+    # Conflicting gradients: g_surf = [1, 0], g_pair = [-1, 2] -> projected g_pair = [0, 2], sum = [1, 2]
+    loss_surf = w[0]
+    loss_pair = -w[0] + 2.0 * w[1]
+    pcgrad_backward(loss_surf, loss_pair, [w])
+    assert torch.allclose(w.grad, torch.tensor([1.0, 2.0]), atol=1e-5), f"Unexpected PCGrad: {w.grad}"
+
+
+def test_v4_rational_and_nullspace_orthogonality():
+    tmpl, faces = _load_template()
+    L_cot = torch.from_numpy(compute_cotangent_laplacian(tmpl, faces))
+    fus = DiffAnisoCounterfactualFusionV4(468, 8, L_cot=L_cot, use_coalition=True, filter_mode="rational")
+    B = 2
+    x_base = torch.from_numpy(tmpl).unsqueeze(0).expand(B, -1, -1).clone()
+    X_views = x_base.unsqueeze(1).expand(B, 5, -1, -1).clone() + 0.05 * torch.randn(B, 5, 468, 3)
+    d_rays = torch.tensor([[0.0, 0.0, 1.0], [0.5, 0.0, 0.866], [-0.5, 0.0, 0.866], [0.8, 0.0, 0.6], [-0.8, 0.0, 0.6]]).unsqueeze(0).expand(B, -1, -1)
+    vis = torch.ones(B, 5, 468)
+    m_loo = x_base.unsqueeze(1).expand(B, 5, -1, -1).clone()
+    alpha = torch.full((468, 8), 1.0 / 8.0)
+    u_hat = torch.zeros(B, 5, 8, requires_grad=True)
+    xs1, _, xst, lmin, uc, sj = fus(X_views, d_rays, vis, x_base, m_loo, u_hat, alpha)
+    assert xs1.shape == (B, 468, 3) and torch.isfinite(xs1).all()
+    assert (lmin >= 0.0).all() and (lmin <= 2.0 / 3.0 + 1e-5).all()
+    assert (uc >= 0.0).all() and (uc <= 1.0 + 1e-5).all() and torch.isfinite(sj).all()
+
+    # Check exact right-inverse J_M V_M ≈ I_5
+    J = compute_measurement_jacobian(x_base)
+    inv1 = torch.linalg.inv(torch.eye(468) + 3.0 * L_cot)
+    S = inv1 @ inv1
+    VM = build_biharmonic_right_inverse(J, S, eps=1e-6)
+    eye5 = torch.bmm(J, VM)
+    assert torch.allclose(eye5, torch.eye(5).unsqueeze(0).expand(B, -1, -1), atol=1e-3), f"J V_M != I_5: {eye5}"
 
 
 def main():
@@ -116,6 +198,10 @@ def main():
     test_diff_aniso_fusion_spd_and_monotonic()
     test_barycentric_readout_zero_vertex_mutation()
     test_utility_encoder_permutation_invariance()
+    test_v3_stereo_fusion_and_parallax()
+    test_conformal_ood_gate_calibration()
+    test_pcgrad_pairwise_orthogonal_projection()
+    test_v4_rational_and_nullspace_orthogonality()
     test_phase_jsons_zero_flips()
     print("ALL CGF-NET UNIT TESTS PASSED")
 

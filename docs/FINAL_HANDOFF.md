@@ -240,3 +240,45 @@ See `docs/CGF_NET_EXPERIMENTAL_RESULTS.md`,
 See `docs/CGF_NET_V2_RESULTS.md`, `research-data/cgf-v2-results.json`,
 `research-data/cgf-v2-external-results.json`, and
 `research-output/cgf-v2-summary-comparison.png`.
+
+### CGF-Net v3: Stereo-Conditioned Stage 1B, Zero-Mean Stage 2, PCGrad & Conformal OOD (26 Dec 2026)
+
+- **All-time best nose accuracy & zero-flip guarantee:** `CGF-v3-Full` achieved
+  **`2.281 mm`** CV nose RMSE (**`−0.152 mm`** vs `E3`, 95% CI `[−0.232, −0.072]`,
+  `228/232` improved vs `B0`), **`2.071 mm`** locked val nose (`2.183 ± 0.104 mm`
+  5-seed), **`5.913 mm`** CV whole (`−4.633 mm` vs `B0`, `232/232`), **`0.963`**
+  retention, and **exact `0` triangle flips** across every split, cohort, scan, and stress test.
+- **Post-hoc conformal OOD gate:** Fixed clean `c_conf` from `0.515` (v2) to
+  **`0.994` CV / `1.000` Val**, decaying to **`0.883` (`k=1`)** and **`0.232` (`k=2`)**.
+- **Domain-decoupled external cure (`eta_perp = 0.0`):** Cut AST-Face `n=96` from
+  `8.615 mm` (v2) to **`3.523 mm` whole / `1.839 mm` nose** (beats `B0` `1.949 mm` nose;
+  `CGF-v3-Stage1` `3.141 mm` whole) and set a new best 3dMDLab 3D nasal surface
+  (**`6.768 %IWD`**, beating `B0` `6.906` and `v1` `6.793`).
+- **Artifacts & TS parity:** `artifacts/cgf_v3_summary.json`,
+  `artifacts/cgf_v3_checkpoints/`, `artifacts/cgf_v3_model_export.json`, and
+  `runCgfNetV3` in `src/research/cgfNet.ts` (Vitest parity passes on `rdf` &
+  `canonical` domains, `0` flips, `< 60 ms`; `npm run typecheck` clean).
+
+See `docs/CGF_NET_V3_RESULTS.md`, `research-data/cgf-v3-results.json`, and
+`research-data/cgf-v3-external-results.json`.
+
+### CGF-Net v4 Autonomous 6-Phase Research Campaign (26 Dec 2026)
+
+- **Three verified diagnostic theorems (Phase 0):** Confirmed Stage-1B isotropic depth
+  attenuation (`4.77% → 66.70%` nasal-tip Wiener weight with trace normalization),
+  tangent sheet-sliding (`32.63%` of v3's 40 PCA variance), and PCGrad subspace dilution
+  (`cos = +0.597` in 5-D clinical subspace vs `+0.001` in 1399-D complement).
+- **Decisive `CGF-v4-Full < CGF-v4-E3-Control` win (Phase 4, 242 MB VRAM, `0` flips):**
+  On `RDF-232` 5-fold CV, `A7` beats `A6 (E3-Control)` by **`−0.214 mm` whole**
+  (95% CI `[−0.292, −0.137]`) and **`−0.281 mm` nose** (`[−0.382, −0.180]`), with
+  **5-seed stability** `6.246 ± 0.028 mm` whole / `2.888 ± 0.031 mm` nose /
+  **`alarSlope = 0.816 ± 0.012`** (CV) and **`tipProjSlope = 0.780 ± 0.093`** (Val).
+- **Zero-shot domain invariance & real-phone Pan Shot:** `CGF-v4-Stage1` set a new
+  best on real handheld **Pan Shot `n=15` (`13.645%`, `−0.858 pp` vs `B0`)**, and
+  `CGF-v4` Stage 2's fiber-bundle `B_phys` moved `AST-Face (n=96)` by only **`+0.003 mm`**
+  (`4.986 → 4.989 mm`).
+- **Artifacts & TS parity:** `research/V4_RESEARCH_JOURNAL.md`,
+  `artifacts/cgf_v4_monograph.md`, `artifacts/cgf_v4_summary.json`,
+  `artifacts/cgf_v4_checkpoints/`, `artifacts/v4_campaign/plots/*.svg`, and
+  `runCgfNetV4` in `src/research/cgfNet.ts` (3/3 Vitest parity tests pass, `< 60 ms`,
+  `0` flips, `npm run typecheck` clean).

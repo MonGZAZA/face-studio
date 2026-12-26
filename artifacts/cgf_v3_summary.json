@@ -1,0 +1,745 @@
+{
+  "model": "CGF-Net v3",
+  "checkpoints": {
+    "stage1": "artifacts/cgf_v3_checkpoints/CGF-v3-Stage1.pt",
+    "e3_control": "artifacts/cgf_v3_checkpoints/CGF-v3-E3-Control.pt",
+    "full": "artifacts/cgf_v3_checkpoints/CGF-v3-Full.pt"
+  },
+  "inDomain": {
+    "phase": "CGF-Net v3: Stereo-Conditioned Stage 1B + Domain-Decoupled Zero-Mean Stage 2 + Parallax + PCGrad + Conformal OOD",
+    "hyperparams": {
+      "w_pair": 1.0,
+      "s2_epochs": 150,
+      "l_reg": 0.012,
+      "lambda_u": 0.25
+    },
+    "fiveFoldCV_n232": {
+      "B0": {
+        "subjects": 232,
+        "wholeRmseMm": 10.546079306253072,
+        "noseRmseMm": 4.412987460864001,
+        "meanRegionRmseMm": 8.833896139684807,
+        "regionsMm": {
+          "forehead": 10.987461522735398,
+          "left_eye": 3.3517841262550188,
+          "right_eye": 2.1963217359935414,
+          "nose": 4.412987460864001,
+          "left_cheek": 7.679832720294081,
+          "right_cheek": 8.598419335381738,
+          "mouth": 13.492863034379893,
+          "jaw_chin": 19.95149918157479
+        },
+        "refRatioMapePercent": 12.120970388683885,
+        "targetRatioMapePercent": 5.457345505394979,
+        "tipProjSlope": 0.4967496251492089,
+        "tipProjPearsonR": 0.5498331817550642,
+        "tipProjMaeMm": 4.323208547871689,
+        "alarSlope": 0.6938232329080066,
+        "alarPearsonR": 0.8922267446743928,
+        "alarMaeMm": 2.0367810849485726,
+        "meanDisplacementRetention": 1.0,
+        "totalTopologyFlips": 0
+      },
+      "CGF-v3-Stage1": {
+        "subjects": 232,
+        "wholeRmseMm": 9.196996604060304,
+        "noseRmseMm": 4.145609363913536,
+        "meanRegionRmseMm": 7.930057211417769,
+        "regionsMm": {
+          "forehead": 10.966143253548392,
+          "left_eye": 3.270413414093441,
+          "right_eye": 2.2873691649272523,
+          "nose": 4.145609363913536,
+          "left_cheek": 7.296068719748793,
+          "right_cheek": 8.301371550508614,
+          "mouth": 11.364952008528956,
+          "jaw_chin": 15.808530216073168
+        },
+        "refRatioMapePercent": 11.244233841253033,
+        "targetRatioMapePercent": 5.046198770931413,
+        "tipProjSlope": 0.46659715606282914,
+        "tipProjPearsonR": 0.5206068579731057,
+        "tipProjMaeMm": 4.398986024075541,
+        "alarSlope": 0.6112192042855733,
+        "alarPearsonR": 0.8927377343214601,
+        "alarMaeMm": 1.9491566049641575,
+        "meanDisplacementRetention": 0.9928418878337433,
+        "totalTopologyFlips": 0,
+        "barycentricRefRatioMapePercent": 11.121127177972191,
+        "utilitySpearman": 0.4416929097245079,
+        "utilityPairAcc": 0.6917497391210256,
+        "meanOodConf": 1.0
+      },
+      "CGF-v3-E3-Control": {
+        "subjects": 232,
+        "wholeRmseMm": 5.982996342254096,
+        "noseRmseMm": 2.432639536223021,
+        "meanRegionRmseMm": 5.0206840433308795,
+        "regionsMm": {
+          "forehead": 7.141223842727727,
+          "left_eye": 2.41740847167013,
+          "right_eye": 1.9729794818779518,
+          "nose": 2.432639536223021,
+          "left_cheek": 4.221910980754886,
+          "right_cheek": 4.301197065104699,
+          "mouth": 8.122094001235633,
+          "jaw_chin": 9.556018967052985
+        },
+        "refRatioMapePercent": 9.95734402512432,
+        "targetRatioMapePercent": 4.983911119259676,
+        "tipProjSlope": 0.40295211459847047,
+        "tipProjPearsonR": 0.5794646637434888,
+        "tipProjMaeMm": 3.655529392176661,
+        "alarSlope": 0.6855746422760913,
+        "alarPearsonR": 0.8796426106444555,
+        "alarMaeMm": 1.871601271218267,
+        "meanDisplacementRetention": 0.9591207339845854,
+        "totalTopologyFlips": 0,
+        "barycentricRefRatioMapePercent": 9.510507261899063,
+        "utilitySpearman": 0.14729458415328,
+        "utilityPairAcc": 0.5788893352775448,
+        "meanOodConf": 0.9869638606424218
+      },
+      "CGF-v3-Full": {
+        "subjects": 232,
+        "wholeRmseMm": 5.913104539544418,
+        "noseRmseMm": 2.281068493130392,
+        "meanRegionRmseMm": 4.9621826832198765,
+        "regionsMm": {
+          "forehead": 7.098798799360621,
+          "left_eye": 2.321509603603647,
+          "right_eye": 1.9227332901209593,
+          "nose": 2.281068493130392,
+          "left_cheek": 4.216386804935233,
+          "right_cheek": 4.268075798092218,
+          "mouth": 7.872525433014179,
+          "jaw_chin": 9.716363243501762
+        },
+        "refRatioMapePercent": 10.06961511740055,
+        "targetRatioMapePercent": 4.685032344762417,
+        "tipProjSlope": 0.4213772280517396,
+        "tipProjPearsonR": 0.5801143206636754,
+        "tipProjMaeMm": 3.7050380891767043,
+        "alarSlope": 0.6700696219548353,
+        "alarPearsonR": 0.8869600793850645,
+        "alarMaeMm": 1.856345637091275,
+        "meanDisplacementRetention": 0.9626336519060463,
+        "totalTopologyFlips": 0,
+        "barycentricRefRatioMapePercent": 9.586399568105756,
+        "utilitySpearman": 0.4416929097245079,
+        "utilityPairAcc": 0.6917497391210256,
+        "meanOodConf": 0.9935416786064362
+      }
+    },
+    "lockedValidation_n11": {
+      "B0": {
+        "subjects": 11,
+        "wholeRmseMm": 10.937327254902232,
+        "noseRmseMm": 4.700621149756691,
+        "meanRegionRmseMm": 9.175095360048793,
+        "regionsMm": {
+          "forehead": 11.624649383805014,
+          "left_eye": 3.375442908568816,
+          "right_eye": 2.4658422849395056,
+          "nose": 4.700621149756691,
+          "left_cheek": 7.648881673812866,
+          "right_cheek": 9.204057400876826,
+          "mouth": 14.153485785831105,
+          "jaw_chin": 20.227782292799517
+        },
+        "refRatioMapePercent": 14.950403144672071,
+        "targetRatioMapePercent": 7.175856049426499,
+        "tipProjSlope": 0.7155307330730007,
+        "tipProjPearsonR": 0.6653470240788651,
+        "tipProjMaeMm": 3.5048747062683105,
+        "alarSlope": 0.5171563566100491,
+        "alarPearsonR": 0.7471711740825365,
+        "alarMaeMm": 2.619487155567516,
+        "meanDisplacementRetention": 1.0,
+        "totalTopologyFlips": 0
+      },
+      "CGF-v3-Stage1": {
+        "subjects": 11,
+        "wholeRmseMm": 9.285667755387045,
+        "noseRmseMm": 4.159151424061168,
+        "meanRegionRmseMm": 8.013592635027386,
+        "regionsMm": {
+          "forehead": 11.555414633317428,
+          "left_eye": 3.257502154870467,
+          "right_eye": 2.509896985509179,
+          "nose": 4.159151424061168,
+          "left_cheek": 7.184098037806424,
+          "right_cheek": 8.929140188477255,
+          "mouth": 11.631889343261719,
+          "jaw_chin": 14.881648312915456
+        },
+        "refRatioMapePercent": 13.665609778926838,
+        "targetRatioMapePercent": 7.002886222821189,
+        "tipProjSlope": 0.6279882160910976,
+        "tipProjPearsonR": 0.625146683878166,
+        "tipProjMaeMm": 3.446851535276933,
+        "alarSlope": 0.42359144842176016,
+        "alarPearsonR": 0.6821386040471249,
+        "alarMaeMm": 2.4383440884676846,
+        "meanDisplacementRetention": 0.9835891127586365,
+        "totalTopologyFlips": 0,
+        "barycentricRefRatioMapePercent": 13.384657766081618,
+        "meanOodConf": 1.0,
+        "utilitySpearman": 0.45279675328849334,
+        "utilityPairAcc": 0.7018056289907878
+      },
+      "CGF-v3-E3-Control": {
+        "subjects": 11,
+        "wholeRmseMm": 6.475426771424034,
+        "noseRmseMm": 2.4140138111331244,
+        "meanRegionRmseMm": 5.3757158649916,
+        "regionsMm": {
+          "forehead": 7.643780220638622,
+          "left_eye": 2.513589709997177,
+          "right_eye": 2.039740749380805,
+          "nose": 2.4140138111331244,
+          "left_cheek": 4.625599384307861,
+          "right_cheek": 4.968148415738886,
+          "mouth": 9.19418530030684,
+          "jaw_chin": 9.606669328429483
+        },
+        "refRatioMapePercent": 11.975234489215683,
+        "targetRatioMapePercent": 6.013885544556948,
+        "tipProjSlope": 0.7252838615412889,
+        "tipProjPearsonR": 0.8426148255250783,
+        "tipProjMaeMm": 2.393260218880393,
+        "alarSlope": 0.45848127358951457,
+        "alarPearsonR": 0.7409069851595029,
+        "alarMaeMm": 2.1521494605324487,
+        "meanDisplacementRetention": 0.9451293349266052,
+        "totalTopologyFlips": 0,
+        "barycentricRefRatioMapePercent": 11.219026669925684,
+        "meanOodConf": 1.0,
+        "utilitySpearman": 0.15511170066675625,
+        "utilityPairAcc": 0.5858794517368884
+      },
+      "CGF-v3-Full": {
+        "subjects": 11,
+        "wholeRmseMm": 6.126241765239022,
+        "noseRmseMm": 2.0713844895362854,
+        "meanRegionRmseMm": 5.128526916219429,
+        "regionsMm": {
+          "forehead": 7.483647790822116,
+          "left_eye": 2.4771096760576423,
+          "right_eye": 2.0090569013899024,
+          "nose": 2.0713844895362854,
+          "left_cheek": 4.4303699786012825,
+          "right_cheek": 4.57880212502046,
+          "mouth": 8.515503352338618,
+          "jaw_chin": 9.46234101598913
+        },
+        "refRatioMapePercent": 12.459348223642884,
+        "targetRatioMapePercent": 6.613178195080152,
+        "tipProjSlope": 0.4494167937159937,
+        "tipProjPearsonR": 0.5712139513249902,
+        "tipProjMaeMm": 3.592658368023959,
+        "alarSlope": 0.4186971331366941,
+        "alarPearsonR": 0.7262038157659282,
+        "alarMaeMm": 2.302016344937411,
+        "meanDisplacementRetention": 0.9631649255752563,
+        "totalTopologyFlips": 0,
+        "barycentricRefRatioMapePercent": 11.838438811402737,
+        "meanOodConf": 1.0,
+        "utilitySpearman": 0.45279675328849334,
+        "utilityPairAcc": 0.7018056289907878
+      }
+    },
+    "finalistSeedStability_n11": {
+      "CGF-v3-E3-Control": {
+        "runs": [
+          {
+            "seed": 20261226,
+            "wholeRmseMm": 6.916235306046226,
+            "noseRmseMm": 2.4334449659694326,
+            "tipSlope": 0.5844920475377039,
+            "alarSlope": 0.43734271279350523,
+            "meanOodConf": 1.0,
+            "flips": 0
+          },
+          {
+            "seed": 101,
+            "wholeRmseMm": 6.324956525455821,
+            "noseRmseMm": 2.575311904603785,
+            "tipSlope": 0.5488174607518792,
+            "alarSlope": 0.5093823333208318,
+            "meanOodConf": 1.0,
+            "flips": 0
+          },
+          {
+            "seed": 202,
+            "wholeRmseMm": 6.519058265469291,
+            "noseRmseMm": 2.4319677325812252,
+            "tipSlope": 0.7062517580172476,
+            "alarSlope": 0.4398866592680948,
+            "meanOodConf": 1.0,
+            "flips": 0
+          },
+          {
+            "seed": 303,
+            "wholeRmseMm": 5.714657577601346,
+            "noseRmseMm": 2.0593593472784217,
+            "tipSlope": 0.570612483884456,
+            "alarSlope": 0.5384662782596182,
+            "meanOodConf": 1.0,
+            "flips": 0
+          },
+          {
+            "seed": 404,
+            "wholeRmseMm": 5.892474786801771,
+            "noseRmseMm": 2.394276898015629,
+            "tipSlope": 0.4429001057365005,
+            "alarSlope": 0.5018988007920824,
+            "meanOodConf": 1.0,
+            "flips": 0
+          }
+        ],
+        "summary": {
+          "wholeRmseMm": {
+            "mean": 6.273476492274891,
+            "std": 0.4830994651189064
+          },
+          "noseRmseMm": {
+            "mean": 2.3788721696896986,
+            "std": 0.19151478251409848
+          },
+          "tipSlope": {
+            "mean": 0.5706147711855574,
+            "std": 0.09404271571189386
+          },
+          "alarSlope": {
+            "mean": 0.4853953568868265,
+            "std": 0.04484517688071109
+          },
+          "meanOodConf": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        }
+      },
+      "CGF-v3-Full": {
+        "runs": [
+          {
+            "seed": 20261226,
+            "wholeRmseMm": 6.404710303653371,
+            "noseRmseMm": 2.2756093604998155,
+            "tipSlope": 0.5286923305923984,
+            "alarSlope": 0.42801116841577386,
+            "meanOodConf": 1.0,
+            "flips": 0
+          },
+          {
+            "seed": 101,
+            "wholeRmseMm": 6.037802262739702,
+            "noseRmseMm": 2.104921428994699,
+            "tipSlope": 0.5080417160082173,
+            "alarSlope": 0.4690657320137017,
+            "meanOodConf": 1.0,
+            "flips": 0
+          },
+          {
+            "seed": 202,
+            "wholeRmseMm": 6.051455763253299,
+            "noseRmseMm": 2.058430551127954,
+            "tipSlope": 0.42449164691765584,
+            "alarSlope": 0.4542547938199573,
+            "meanOodConf": 1.0,
+            "flips": 0
+          },
+          {
+            "seed": 303,
+            "wholeRmseMm": 6.136896339329806,
+            "noseRmseMm": 2.1781087937680157,
+            "tipSlope": 0.43504092574329145,
+            "alarSlope": 0.46891843154677,
+            "meanOodConf": 1.0,
+            "flips": 0
+          },
+          {
+            "seed": 404,
+            "wholeRmseMm": 6.472783197056163,
+            "noseRmseMm": 2.297468971122395,
+            "tipSlope": 0.5310831157070945,
+            "alarSlope": 0.4231902975712994,
+            "meanOodConf": 1.0,
+            "flips": 0
+          }
+        ],
+        "summary": {
+          "wholeRmseMm": {
+            "mean": 6.220729573206468,
+            "std": 0.20403674498998017
+          },
+          "noseRmseMm": {
+            "mean": 2.182907821102576,
+            "std": 0.10406408032815374
+          },
+          "tipSlope": {
+            "mean": 0.4854699469937316,
+            "std": 0.051767894550852164
+          },
+          "alarSlope": {
+            "mean": 0.4486880846735005,
+            "std": 0.021983947038088234
+          },
+          "meanOodConf": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "pairedBootstrapCV_n232": {
+      "CGF-v3-Full_minus_B0": {
+        "whole": {
+          "meanDelta": -4.632974766708654,
+          "ci95": [
+            -4.836065197363496,
+            -4.421297098220936
+          ],
+          "improved": 232,
+          "n": 232
+        },
+        "nose": {
+          "meanDelta": -2.1319189677336094,
+          "ci95": [
+            -2.252181747245827,
+            -2.0142713062754223
+          ],
+          "improved": 228,
+          "n": 232
+        },
+        "refApe": {
+          "meanDelta": -2.0513552712833323,
+          "ci95": [
+            -2.431414478352967,
+            -1.6683050065072083
+          ],
+          "improved": 187,
+          "n": 232
+        },
+        "tgtApe": {
+          "meanDelta": -0.7723131606325633,
+          "ci95": [
+            -1.1711234766444272,
+            -0.37547816251639543
+          ],
+          "improved": 147,
+          "n": 232
+        }
+      },
+      "CGF-v3-Full_minus_CGF-v3-E3-Control": {
+        "whole": {
+          "meanDelta": -0.06989180270967812,
+          "ci95": [
+            -0.16304389348831672,
+            0.025060268440123244
+          ],
+          "improved": 127,
+          "n": 232
+        },
+        "nose": {
+          "meanDelta": -0.151571043092629,
+          "ci95": [
+            -0.23245095406209343,
+            -0.0718075419487111
+          ],
+          "improved": 155,
+          "n": 232
+        },
+        "refApe": {
+          "meanDelta": 0.11227109227623282,
+          "ci95": [
+            -0.20115108359754708,
+            0.42542304565902656
+          ],
+          "improved": 102,
+          "n": 232
+        },
+        "tgtApe": {
+          "meanDelta": -0.29887877449725864,
+          "ci95": [
+            -0.5644831952090419,
+            -0.031149004215896236
+          ],
+          "improved": 119,
+          "n": 232
+        }
+      },
+      "CGF-v3-Full_minus_CGF-v3-Stage1": {
+        "whole": {
+          "meanDelta": -3.2838920645158867,
+          "ci95": [
+            -3.4717817679047585,
+            -3.093799778934697
+          ],
+          "improved": 229,
+          "n": 232
+        },
+        "nose": {
+          "meanDelta": -1.8645408707831441,
+          "ci95": [
+            -1.9356017903392684,
+            -1.7950810969823263
+          ],
+          "improved": 232,
+          "n": 232
+        },
+        "refApe": {
+          "meanDelta": -1.1746187238524828,
+          "ci95": [
+            -1.4203523843411985,
+            -0.9271977127746653
+          ],
+          "improved": 175,
+          "n": 232
+        },
+        "tgtApe": {
+          "meanDelta": -0.3611664261689966,
+          "ci95": [
+            -0.6156198477975546,
+            -0.10559615589100817
+          ],
+          "improved": 134,
+          "n": 232
+        }
+      }
+    },
+    "checkpointDir": "artifacts/cgf_v3_checkpoints",
+    "runtimeSeconds": 238.8526222705841
+  },
+  "externalZeroShot": {
+    "phase": "CGF-Net v3: Full 4-Cohort Zero-Shot External Evaluation + Stress Test",
+    "multiface_n8": {
+      "B0": {
+        "subjects": 8,
+        "pooledRefRatioMapePercent": 12.516245646180288,
+        "pooledBaryRefRatioMapePercent": null,
+        "meanRetention": 1.0,
+        "meanOodConf": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-Stage1": {
+        "subjects": 8,
+        "pooledRefRatioMapePercent": 12.643175698916538,
+        "pooledBaryRefRatioMapePercent": 12.055992929910225,
+        "meanRetention": 1.0,
+        "meanOodConf": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-E3-Control": {
+        "subjects": 8,
+        "pooledRefRatioMapePercent": 11.414715673555232,
+        "pooledBaryRefRatioMapePercent": 11.053047796427158,
+        "meanRetention": 1.0,
+        "meanOodConf": 0.9618452116847038,
+        "totalFlips": 0
+      },
+      "CGF-v3-Full-eta0.0": {
+        "subjects": 8,
+        "pooledRefRatioMapePercent": 11.949139024264236,
+        "pooledBaryRefRatioMapePercent": 11.257699803790178,
+        "meanRetention": 1.0,
+        "meanOodConf": 0.9500581324100494,
+        "totalFlips": 0
+      },
+      "CGF-v3-Full-eta0.5": {
+        "subjects": 8,
+        "pooledRefRatioMapePercent": 11.909770771709685,
+        "pooledBaryRefRatioMapePercent": 11.146580697620138,
+        "meanRetention": 0.9293757751584053,
+        "meanOodConf": 0.9500581324100494,
+        "totalFlips": 0
+      }
+    },
+    "ibug3dmdlab_8scans": {
+      "B0": {
+        "scansScored": 8,
+        "ratioMapePercent": 6.824445185136923,
+        "nasalSurfaceIwdPercent": 6.905914741021238,
+        "meanOodConf": 1.0,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-Stage1": {
+        "scansScored": 8,
+        "ratioMapePercent": 6.852874612363641,
+        "nasalSurfaceIwdPercent": 6.9058447400053105,
+        "meanOodConf": 1.0,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-E3-Control": {
+        "scansScored": 8,
+        "ratioMapePercent": 6.366344451383172,
+        "nasalSurfaceIwdPercent": 7.3395932861426,
+        "meanOodConf": 1.0,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-Full-eta0.0": {
+        "scansScored": 8,
+        "ratioMapePercent": 6.889729918229083,
+        "nasalSurfaceIwdPercent": 6.767776935616526,
+        "meanOodConf": 1.0,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-Full-eta0.5": {
+        "scansScored": 8,
+        "ratioMapePercent": 6.821490061239616,
+        "nasalSurfaceIwdPercent": 6.7467991584020615,
+        "meanOodConf": 1.0,
+        "meanRetention": 0.9700266420841217,
+        "totalFlips": 0
+      }
+    },
+    "panshot_n15_full": {
+      "B0": {
+        "subjects": 15,
+        "ratioMapePercent": 14.503419489448044,
+        "baryRatioMapePercent": null,
+        "meanOodConf": 1.0,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-Stage1": {
+        "subjects": 15,
+        "ratioMapePercent": 14.49565249129208,
+        "baryRatioMapePercent": 14.909363542474374,
+        "meanOodConf": 1.0,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-E3-Control": {
+        "subjects": 15,
+        "ratioMapePercent": 14.187242734755225,
+        "baryRatioMapePercent": 14.740290515714575,
+        "meanOodConf": 0.9962774634361267,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-Full-eta0.0": {
+        "subjects": 15,
+        "ratioMapePercent": 14.913615402014866,
+        "baryRatioMapePercent": 15.40023708217527,
+        "meanOodConf": 0.9585131446520487,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-Full-eta0.5": {
+        "subjects": 15,
+        "ratioMapePercent": 14.969167879619723,
+        "baryRatioMapePercent": 15.522690977644881,
+        "meanOodConf": 0.9585131446520487,
+        "meanRetention": 0.9466529488563538,
+        "totalFlips": 0
+      }
+    },
+    "astFace_n96_zeroShot": {
+      "B0": {
+        "subjects": 96,
+        "wholeRmseMm": 3.3259425701768968,
+        "noseRmseMm": 1.9487328499903038,
+        "ratioMapePercent": 1.215477733875156,
+        "meanOodConf": 1.0,
+        "meanRetention": 1.0,
+        "totalFlips": 0
+      },
+      "CGF-v3-Stage1": {
+        "subjects": 96,
+        "wholeRmseMm": 3.1414530535297835,
+        "noseRmseMm": 1.8795564165486949,
+        "ratioMapePercent": 1.3200612556507394,
+        "meanOodConf": 1.0,
+        "meanRetention": 0.9957891541222731,
+        "totalFlips": 0
+      },
+      "CGF-v3-E3-Control": {
+        "subjects": 96,
+        "wholeRmseMm": 4.073674974466041,
+        "noseRmseMm": 2.8538110104280583,
+        "ratioMapePercent": 3.357943347172043,
+        "meanOodConf": 0.8755256067961454,
+        "meanRetention": 0.9648649841547012,
+        "totalFlips": 0
+      },
+      "CGF-v3-Full-eta0.0": {
+        "subjects": 96,
+        "wholeRmseMm": 3.522523239503975,
+        "noseRmseMm": 1.8393023456802704,
+        "ratioMapePercent": 1.3973535980114509,
+        "meanOodConf": 0.8109895138380429,
+        "meanRetention": 0.9943009416262308,
+        "totalFlips": 0
+      },
+      "CGF-v3-Full-eta0.5": {
+        "subjects": 96,
+        "wholeRmseMm": 4.690101957692193,
+        "noseRmseMm": 2.418039523212237,
+        "ratioMapePercent": 1.3992772173213999,
+        "meanOodConf": 0.8109895138380429,
+        "meanRetention": 0.927415561551849,
+        "totalFlips": 0
+      }
+    },
+    "corruptionStress_RDF11": {
+      "0": {
+        "B0": {
+          "wholeRmseMm": 10.937327226883324,
+          "meanOodConf": 1.0,
+          "totalFlips": 0
+        },
+        "CGF-v3-E3-Control": {
+          "wholeRmseMm": 6.475426953929139,
+          "meanOodConf": 1.0,
+          "totalFlips": 0
+        },
+        "CGF-v3-Full": {
+          "wholeRmseMm": 6.126241971769182,
+          "meanOodConf": 1.0,
+          "totalFlips": 0
+        }
+      },
+      "1": {
+        "B0": {
+          "wholeRmseMm": 10.946382037127783,
+          "meanOodConf": 1.0,
+          "totalFlips": 0
+        },
+        "CGF-v3-E3-Control": {
+          "wholeRmseMm": 6.52323778751961,
+          "meanOodConf": 0.8619251305406744,
+          "totalFlips": 0
+        },
+        "CGF-v3-Full": {
+          "wholeRmseMm": 6.398087462882551,
+          "meanOodConf": 0.8826472109014337,
+          "totalFlips": 0
+        }
+      },
+      "2": {
+        "B0": {
+          "wholeRmseMm": 10.95703926250543,
+          "meanOodConf": 1.0,
+          "totalFlips": 0
+        },
+        "CGF-v3-E3-Control": {
+          "wholeRmseMm": 7.107850562817174,
+          "meanOodConf": 0.21692597595128146,
+          "totalFlips": 0
+        },
+        "CGF-v3-Full": {
+          "wholeRmseMm": 6.768422378406782,
+          "meanOodConf": 0.23205801607532936,
+          "totalFlips": 0
+        }
+      }
+    },
+    "runtimeSeconds": 12.900734901428223
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "phase": "Phase 4 Supplementary \u2014 Isolated Multi-Domain Co-Training Study (RDF-232 + AST-Face 5-Fold)",
+  "note": "Isolated study: zero-shot CGF-v4 checkpoints are NOT overwritten.",
+  "n_ast_subjects": 96,
+  "B0": {
+    "wholeRmseMm": 3.32594258710742,
+    "noseRmseMm": 1.948732848589619
+  },
+  "v4_Stage1_zeroShot": {
+    "wholeRmseMm": 5.282558997472127,
+    "noseRmseMm": 2.727985739863167
+  },
+  "v4_Full_coTrained_5fold": {
+    "wholeRmseMm": 4.95793198235333,
+    "noseRmseMm": 2.659568601908783,
+    "totalFlips": 0
+  },
+  "runtimeSeconds": 25.948081970214844
+}

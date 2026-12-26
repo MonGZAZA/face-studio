@@ -1,0 +1,471 @@
+{
+  "phase": "Phase 1 \u2014 Trace-Normalized Rayleigh-Wiener Spectral Stereo Fusion",
+  "fiveFoldCV_n232": {
+    "B0": {
+      "subjects": 232,
+      "wholeRmseMm": 10.546079306253072,
+      "noseRmseMm": 4.412987460864001,
+      "meanRegionRmseMm": 8.833896139684807,
+      "regionsMm": {
+        "forehead": 10.987461522735398,
+        "left_eye": 3.3517841262550188,
+        "right_eye": 2.1963217359935414,
+        "nose": 4.412987460864001,
+        "left_cheek": 7.679832720294081,
+        "right_cheek": 8.598419335381738,
+        "mouth": 13.492863034379893,
+        "jaw_chin": 19.95149918157479
+      },
+      "refRatioMapePercent": 12.120970388683885,
+      "targetRatioMapePercent": 5.457345505394979,
+      "tipProjSlope": 0.4967496251492089,
+      "tipProjPearsonR": 0.5498331817550642,
+      "tipProjMaeMm": 4.323208547871689,
+      "alarSlope": 0.6938232329080066,
+      "alarPearsonR": 0.8922267446743928,
+      "alarMaeMm": 2.0367810849485726,
+      "meanDisplacementRetention": 1.0,
+      "totalTopologyFlips": 0
+    },
+    "v3-Stage1": {
+      "subjects": 232,
+      "wholeRmseMm": 9.196996604060304,
+      "noseRmseMm": 4.145609363913536,
+      "meanRegionRmseMm": 7.930057211417769,
+      "regionsMm": {
+        "forehead": 10.966143253548392,
+        "left_eye": 3.270413414093441,
+        "right_eye": 2.2873691649272523,
+        "nose": 4.145609363913536,
+        "left_cheek": 7.296068719748793,
+        "right_cheek": 8.301371550508614,
+        "mouth": 11.364952008528956,
+        "jaw_chin": 15.808530216073168
+      },
+      "refRatioMapePercent": 11.244233841253033,
+      "targetRatioMapePercent": 5.046198770931413,
+      "tipProjSlope": 0.46659715606282914,
+      "tipProjPearsonR": 0.5206068579731057,
+      "tipProjMaeMm": 4.398986024075541,
+      "alarSlope": 0.6112192042855733,
+      "alarPearsonR": 0.8927377343214601,
+      "alarMaeMm": 1.9491566049641575,
+      "meanDisplacementRetention": 0.9928418878337433,
+      "totalTopologyFlips": 0,
+      "utilitySpearman": 0.4416929097245079
+    },
+    "v4-S1-E3-Control": {
+      "subjects": 232,
+      "wholeRmseMm": 9.236476855545208,
+      "noseRmseMm": 4.786939506643805,
+      "meanRegionRmseMm": 8.091857822306839,
+      "regionsMm": {
+        "forehead": 11.129890616083967,
+        "left_eye": 3.5132951167379987,
+        "right_eye": 2.7129347378323816,
+        "nose": 4.786939506643805,
+        "left_cheek": 7.371708108433362,
+        "right_cheek": 8.620252398581341,
+        "mouth": 11.246222779154778,
+        "jaw_chin": 15.353619314987084
+      },
+      "refRatioMapePercent": 11.051255540044433,
+      "targetRatioMapePercent": 5.275114508314367,
+      "tipProjSlope": 0.5153782258647094,
+      "tipProjPearsonR": 0.5029244001622653,
+      "tipProjMaeMm": 4.754298421843298,
+      "alarSlope": 0.6659904649473193,
+      "alarPearsonR": 0.8654713200884772,
+      "alarMaeMm": 2.2619886850488595,
+      "meanDisplacementRetention": 0.9855984171916699,
+      "totalTopologyFlips": 0,
+      "utilitySpearman": 0.09713646044002602
+    },
+    "v4-Stage1-Rational": {
+      "subjects": 232,
+      "wholeRmseMm": 9.286605109428537,
+      "noseRmseMm": 4.332270877885407,
+      "meanRegionRmseMm": 8.023720945167387,
+      "regionsMm": {
+        "forehead": 10.98721815851228,
+        "left_eye": 3.347493773005132,
+        "right_eye": 2.4952393275653493,
+        "nose": 4.332270877885407,
+        "left_cheek": 7.364660062152764,
+        "right_cheek": 8.345148928206543,
+        "mouth": 11.61415016085937,
+        "jaw_chin": 15.703586273152252
+      },
+      "refRatioMapePercent": 11.27954733018711,
+      "targetRatioMapePercent": 5.165812167856526,
+      "tipProjSlope": 0.4794400173590361,
+      "tipProjPearsonR": 0.5001225236812679,
+      "tipProjMaeMm": 4.445500399531989,
+      "alarSlope": 0.622738339953586,
+      "alarPearsonR": 0.8816976751386649,
+      "alarMaeMm": 2.0687243958999373,
+      "meanDisplacementRetention": 0.9877605088825884,
+      "totalTopologyFlips": 0,
+      "utilitySpearman": 0.4345287979044473
+    },
+    "v4-Stage1-Spectral": {
+      "subjects": 232,
+      "wholeRmseMm": 9.286603945596465,
+      "noseRmseMm": 4.3322704115818285,
+      "meanRegionRmseMm": 8.023719648862707,
+      "regionsMm": {
+        "forehead": 10.987217559896667,
+        "left_eye": 3.3474936856534976,
+        "right_eye": 2.495234801979928,
+        "nose": 4.3322704115818285,
+        "left_cheek": 7.364659422430499,
+        "right_cheek": 8.345147615362858,
+        "mouth": 11.614148507601229,
+        "jaw_chin": 15.703585186395152
+      },
+      "refRatioMapePercent": 11.279567635991713,
+      "targetRatioMapePercent": 5.165830460717424,
+      "tipProjSlope": 0.4794404163807826,
+      "tipProjPearsonR": 0.5001226795392458,
+      "tipProjMaeMm": 4.445503801107407,
+      "alarSlope": 0.6227383769148858,
+      "alarPearsonR": 0.8816977710642013,
+      "alarMaeMm": 2.068723748470175,
+      "meanDisplacementRetention": 0.9877605088825884,
+      "totalTopologyFlips": 0,
+      "utilitySpearman": 0.43452956062907405
+    }
+  },
+  "lockedValidation_n11": {
+    "B0": {
+      "subjects": 11,
+      "wholeRmseMm": 10.937327254902232,
+      "noseRmseMm": 4.700621149756691,
+      "meanRegionRmseMm": 9.175095360048793,
+      "regionsMm": {
+        "forehead": 11.624649383805014,
+        "left_eye": 3.375442908568816,
+        "right_eye": 2.4658422849395056,
+        "nose": 4.700621149756691,
+        "left_cheek": 7.648881673812866,
+        "right_cheek": 9.204057400876826,
+        "mouth": 14.153485785831105,
+        "jaw_chin": 20.227782292799517
+      },
+      "refRatioMapePercent": 14.950403144672071,
+      "targetRatioMapePercent": 7.175856049426499,
+      "tipProjSlope": 0.7155307330730007,
+      "tipProjPearsonR": 0.6653470240788651,
+      "tipProjMaeMm": 3.5048747062683105,
+      "alarSlope": 0.5171563566100491,
+      "alarPearsonR": 0.7471711740825365,
+      "alarMaeMm": 2.619487155567516,
+      "meanDisplacementRetention": 1.0,
+      "totalTopologyFlips": 0
+    },
+    "v3-Stage1": {
+      "subjects": 11,
+      "wholeRmseMm": 9.285667755387045,
+      "noseRmseMm": 4.159151424061168,
+      "meanRegionRmseMm": 8.013592635027386,
+      "regionsMm": {
+        "forehead": 11.555414633317428,
+        "left_eye": 3.257502154870467,
+        "right_eye": 2.509896985509179,
+        "nose": 4.159151424061168,
+        "left_cheek": 7.184098037806424,
+        "right_cheek": 8.929140188477255,
+        "mouth": 11.631889343261719,
+        "jaw_chin": 14.881648312915456
+      },
+      "refRatioMapePercent": 13.665609778926838,
+      "targetRatioMapePercent": 7.002886222821189,
+      "tipProjSlope": 0.6279882160910976,
+      "tipProjPearsonR": 0.625146683878166,
+      "tipProjMaeMm": 3.446851535276933,
+      "alarSlope": 0.42359144842176016,
+      "alarPearsonR": 0.6821386040471249,
+      "alarMaeMm": 2.4383440884676846,
+      "meanDisplacementRetention": 0.9835891127586365,
+      "totalTopologyFlips": 0,
+      "utilitySpearman": 0.45279675328849334
+    },
+    "v4-S1-E3-Control": {
+      "subjects": 11,
+      "wholeRmseMm": 9.722830165516246,
+      "noseRmseMm": 4.8119721900333055,
+      "meanRegionRmseMm": 8.529536033218557,
+      "regionsMm": {
+        "forehead": 11.676379333842885,
+        "left_eye": 3.7247276577082546,
+        "right_eye": 3.103909357027574,
+        "nose": 4.8119721900333055,
+        "left_cheek": 7.5871927900747815,
+        "right_cheek": 9.415376132184809,
+        "mouth": 11.782026778567921,
+        "jaw_chin": 16.134704026308928
+      },
+      "refRatioMapePercent": 12.946018507777687,
+      "targetRatioMapePercent": 6.623013938327551,
+      "tipProjSlope": 0.8961953885207968,
+      "tipProjPearsonR": 0.7035501940050946,
+      "tipProjMaeMm": 3.644719123840332,
+      "alarSlope": 0.48936759679130815,
+      "alarPearsonR": 0.7402046653488796,
+      "alarMaeMm": 2.6620041240345347,
+      "meanDisplacementRetention": 0.985826849937439,
+      "totalTopologyFlips": 0,
+      "utilitySpearman": 0.09424111916880445
+    },
+    "v4-Stage1-Rational": {
+      "subjects": 11,
+      "wholeRmseMm": 9.429488669742238,
+      "noseRmseMm": 4.274220304055647,
+      "meanRegionRmseMm": 8.138181382620877,
+      "regionsMm": {
+        "forehead": 11.601982929489829,
+        "left_eye": 3.318429223515771,
+        "right_eye": 2.6957798275080593,
+        "nose": 4.274220304055647,
+        "left_cheek": 7.205127748576078,
+        "right_cheek": 9.008624770424582,
+        "mouth": 11.894981156695973,
+        "jaw_chin": 15.106305100701071
+      },
+      "refRatioMapePercent": 14.176639781079357,
+      "targetRatioMapePercent": 7.476389114891148,
+      "tipProjSlope": 0.5672189930960507,
+      "tipProjPearsonR": 0.5722449349071239,
+      "tipProjMaeMm": 4.169428782029585,
+      "alarSlope": 0.39349457572462065,
+      "alarPearsonR": 0.6092915311855531,
+      "alarMaeMm": 2.7810686284845527,
+      "meanDisplacementRetention": 0.9837993383407593,
+      "totalTopologyFlips": 0,
+      "utilitySpearman": 0.45203491308460125
+    },
+    "v4-Stage1-Spectral": {
+      "subjects": 11,
+      "wholeRmseMm": 9.4294888864864,
+      "noseRmseMm": 4.274220385334709,
+      "meanRegionRmseMm": 8.138181555338882,
+      "regionsMm": {
+        "forehead": 11.601982604373585,
+        "left_eye": 3.3184292099692603,
+        "right_eye": 2.6957797326824884,
+        "nose": 4.274220385334709,
+        "left_cheek": 7.205127477645874,
+        "right_cheek": 9.00862536647103,
+        "mouth": 11.89498164437034,
+        "jaw_chin": 15.106306021863764
+      },
+      "refRatioMapePercent": 14.176633312796524,
+      "targetRatioMapePercent": 7.47638446258789,
+      "tipProjSlope": 0.567218828492658,
+      "tipProjPearsonR": 0.5722449866167008,
+      "tipProjMaeMm": 4.1694278066808526,
+      "alarSlope": 0.3934944867076902,
+      "alarPearsonR": 0.6092914883903698,
+      "alarMaeMm": 2.7810686284845527,
+      "meanDisplacementRetention": 0.9837993383407593,
+      "totalTopologyFlips": 0,
+      "utilitySpearman": 0.45203491308460125
+    }
+  },
+  "externalZeroShot": {
+    "multiface_n8": {
+      "B0": {
+        "refRatioMape": 12.516245646180288,
+        "totalFlips": 0
+      },
+      "v3-Stage1": {
+        "refRatioMape": 12.643175698916538,
+        "totalFlips": 0
+      },
+      "v4-S1-E3-Control": {
+        "refRatioMape": 12.545608967399197,
+        "totalFlips": 0
+      },
+      "v4-Stage1-Rational": {
+        "refRatioMape": 12.590994754030381,
+        "totalFlips": 0
+      },
+      "v4-Stage1-Spectral": {
+        "refRatioMape": 12.590998316459277,
+        "totalFlips": 0
+      }
+    },
+    "ibug3dmdlab_8scans": {
+      "B0": {
+        "ratioMape": 6.824445185136923,
+        "nasalSurfaceIwd": 6.905914741021238,
+        "totalFlips": 0
+      },
+      "v3-Stage1": {
+        "ratioMape": 6.852874612363641,
+        "nasalSurfaceIwd": 6.9058447400053105,
+        "totalFlips": 0
+      },
+      "v4-S1-E3-Control": {
+        "ratioMape": 8.556516676941214,
+        "nasalSurfaceIwd": 7.027280545952818,
+        "totalFlips": 0
+      },
+      "v4-Stage1-Rational": {
+        "ratioMape": 7.7367798805282835,
+        "nasalSurfaceIwd": 6.937755340860654,
+        "totalFlips": 0
+      },
+      "v4-Stage1-Spectral": {
+        "ratioMape": 7.736779744312825,
+        "nasalSurfaceIwd": 6.937755478641389,
+        "totalFlips": 0
+      }
+    },
+    "panshot_n15": {
+      "B0": {
+        "ratioMape": 14.503419489448044,
+        "totalFlips": 0
+      },
+      "v3-Stage1": {
+        "ratioMape": 14.49565249129208,
+        "totalFlips": 0
+      },
+      "v4-S1-E3-Control": {
+        "ratioMape": 13.066151779520457,
+        "totalFlips": 0
+      },
+      "v4-Stage1-Rational": {
+        "ratioMape": 13.645029185615275,
+        "totalFlips": 0
+      },
+      "v4-Stage1-Spectral": {
+        "ratioMape": 13.645029009733395,
+        "totalFlips": 0
+      }
+    },
+    "astFace_n96": {
+      "B0": {
+        "wholeRmseMm": 3.3259425701768968,
+        "noseRmseMm": 1.9487328499903038,
+        "totalFlips": 0
+      },
+      "v3-Stage1": {
+        "wholeRmseMm": 3.1414530535297835,
+        "noseRmseMm": 1.8795564165486949,
+        "totalFlips": 0
+      },
+      "v4-S1-E3-Control": {
+        "wholeRmseMm": 5.4889999091331445,
+        "noseRmseMm": 4.385542652523891,
+        "totalFlips": 0
+      },
+      "v4-Stage1-Rational": {
+        "wholeRmseMm": 4.985860137302334,
+        "noseRmseMm": 2.6823604177402998,
+        "totalFlips": 0
+      },
+      "v4-Stage1-Spectral": {
+        "wholeRmseMm": 4.985860122053338,
+        "noseRmseMm": 2.6823604591063224,
+        "totalFlips": 0
+      }
+    }
+  },
+  "viewCountBaselineScaling_RDF11": {
+    "N=2_wide": {
+      "wholeRmseMm": 11.231152200282818,
+      "noseRmseMm": 5.322996148821648,
+      "tipSlope": 0.6090854590133623,
+      "alarSlope": 0.4632203512418993
+    },
+    "N=3_wide": {
+      "wholeRmseMm": 10.607410378335226,
+      "noseRmseMm": 4.909579967593151,
+      "tipSlope": 0.46800220828495903,
+      "alarSlope": 0.4547228007006329
+    },
+    "N=4_wide": {
+      "wholeRmseMm": 9.652441315557281,
+      "noseRmseMm": 4.871452060454835,
+      "tipSlope": 0.5741775520211575,
+      "alarSlope": 0.503199360403723
+    },
+    "N=5_wide": {
+      "wholeRmseMm": 9.56528607036809,
+      "noseRmseMm": 4.852843396223169,
+      "tipSlope": 0.5820578229376454,
+      "alarSlope": 0.4811359980917349
+    },
+    "N=3_narrow": {
+      "wholeRmseMm": 10.720577787577922,
+      "noseRmseMm": 4.864624513923352,
+      "tipSlope": 0.4680844700060158,
+      "alarSlope": 0.5536566690833346
+    }
+  },
+  "pairedBootstrapCV_n232": {
+    "v4_Rational_minus_v3": {
+      "whole": {
+        "meanDelta": 0.08960850536823273,
+        "ci95": [
+          0.031791121538343105,
+          0.14637956363630705
+        ],
+        "improved": 91,
+        "n": 232
+      },
+      "nose": {
+        "meanDelta": 0.18666151397187133,
+        "ci95": [
+          0.13910088328451944,
+          0.23558275751641086
+        ],
+        "improved": 54,
+        "n": 232
+      }
+    },
+    "v4_Rational_minus_E3": {
+      "whole": {
+        "meanDelta": 0.05012825388332893,
+        "ci95": [
+          -0.019175822364872898,
+          0.12188192264273248
+        ],
+        "improved": 120,
+        "n": 232
+      },
+      "nose": {
+        "meanDelta": -0.4546686287583976,
+        "ci95": [
+          -0.5108034411637948,
+          -0.39856169787074985
+        ],
+        "improved": 206,
+        "n": 232
+      }
+    },
+    "v4_Spectral_minus_v4_Rational": {
+      "whole": {
+        "meanDelta": -1.1638320725539634e-06,
+        "ci95": [
+          -2.5306282372310242e-06,
+          4.624498301538928e-08
+        ],
+        "improved": 92,
+        "n": 232
+      },
+      "nose": {
+        "meanDelta": -4.6630357873850854e-07,
+        "ci95": [
+          -1.1754254328793493e-06,
+          1.015141606330867e-07
+        ],
+        "improved": 107,
+        "n": 232
+      }
+    }
+  },
+  "peakVramMb": 4420.05712890625,
+  "runtimeSeconds": 201.28111934661865
+}

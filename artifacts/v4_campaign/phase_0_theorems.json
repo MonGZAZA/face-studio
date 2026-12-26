@@ -1,0 +1,68 @@
+{
+  "phase": "Phase 0 \u2014 Empirical Falsification & Mathematical Verification of v3 Bottlenecks",
+  "theorem1_stage1b_isotropic_attenuation": {
+    "allVerts": {
+      "lambdaMinRaw_mean": 0.03593109920620918,
+      "lambdaMinRaw_p50": 0.02314779907464981,
+      "lambdaMinRaw_p95": 0.1067456603050232,
+      "lambdaMinNorm_mean": 0.1689223200082779,
+      "lambdaMinNorm_p50": 0.16336432099342346,
+      "lambdaMinNorm_p95": 0.3398449420928955,
+      "muK_mean": 0.5028584599494934,
+      "expNegTauLambda_mean": 0.976533055305481,
+      "wienerAttenRaw_mean": 0.09205115586519241,
+      "wienerAttenSpec_k015_mean": 0.4815669655799866
+    },
+    "noseTipVerts": {
+      "lambdaMinRaw_mean": 0.026958143338561058,
+      "lambdaMinRaw_p95": 0.04812998324632645,
+      "lambdaMinNorm_mean": 0.23327699303627014,
+      "lambdaMinNorm_p95": 0.3446441888809204,
+      "muK_mean": 0.5304017066955566,
+      "wienerAttenRaw_mean": 0.0477013885974884,
+      "wienerAttenSpec_k015_mean": 0.6669630408287048
+    },
+    "traceScale_mean": 0.3638496696949005,
+    "verdict": "CONFIRMED"
+  },
+  "theorem2_tangent_sheet_sliding": {
+    "n_ridge_verts": 164,
+    "n_sheet_verts": 304,
+    "rdf232_zeroMeanResidual": {
+      "ridge_normal_pct": 10.243662003769675,
+      "ridge_tangent_pct": 12.590550050166097,
+      "sheet_normal_pct": 42.5155130260898,
+      "sheet_tangent_pct": 34.650274919974464,
+      "rms_mm_total": 6.0024748610191425,
+      "rms_mm_sheet_tangent": 4.383992746839169,
+      "rms_mm_ridge_total": 4.845341229455285
+    },
+    "v3_pca40_varianceBreakdown": {
+      "k_modes": 40,
+      "normal_all_pct": 55.41526840407294,
+      "ridge_tangent_pct": 11.957348859214493,
+      "sheet_tangent_pct": 32.627382736712576
+    },
+    "astFace_n96_residual": {
+      "ridge_normal_pct": 9.625793455767303,
+      "ridge_tangent_pct": 11.744020003859344,
+      "sheet_normal_pct": 42.978843866717014,
+      "sheet_tangent_pct": 35.65134267365633,
+      "rms_mm_total": 3.2265230254009025,
+      "rms_mm_sheet_tangent": 2.390335429992954,
+      "rms_mm_ridge_total": 2.5196263226590503
+    },
+    "verdict": "CONFIRMED"
+  },
+  "theorem3_pcgrad_radial_slope_cancellation": {
+    "samplesMeasured": 768,
+    "cos_full_1404D_mean": 0.007536210662995775,
+    "cos_measurement_5D_mean": 0.5966465224822363,
+    "cos_orthogonal_1399D_mean": 0.0011801450067044545,
+    "frac_negative_full": 0.006510416666666667,
+    "frac_negative_measurement_5D": 0.044270833333333336,
+    "frac_negative_orthogonal_1399D": 0.2513020833333333,
+    "verdict": "PARTIAL"
+  },
+  "runtimeSeconds": 2.0105433464050293
+}
