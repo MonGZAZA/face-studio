@@ -1342,3 +1342,303 @@ class CGFNetV4Refiner(nn.Module):
             delta_total = c_conf.view(bsz, 1, 1) * d_phys
         return delta_total, d_phys, delta_m, c_conf
 
+
+# --- CGF-Net v5: Grazing-Rim 3-Axis Precision, N_eff/Skew Gating,
+#     Harmonic Ridge-to-Sheet Coupling, Bilateral Mirror Map & Dual-Space OOD ---
+
+
+class DiffAnisoCounterfactualFusionV5(nn.Module):
+    """CGF-Net v5 Stage 1 built cleanly on v3-Stage1's rock-solid anchor.
+
+    Adds:
+      - 3-axis silhouette-march suppression: binormal b = normalize(d x n) (full weight),
+        grazing contour-normal t = d x b weighted by |d . n|^gamma_rim_r, ray d weighted by lambda_r.
+      - Per-vertex effective view multiplicity N_eff and ray-skew spectral damping gate
+        relaxing anchor stiffness ONLY on well-supported multi-view intersections.
+      - Optional 1-step perspective ray fan d_{i,k} = normalize(c_cam_i - X_{i,k}).
+    """
+
+    def __init__(
+        self,
+        n_verts: int = 468,
+        n_regions: int = 8,
+        L_cot: torch.Tensor | None = None,
+        vertex_normals: torch.Tensor | None = None,
+        use_coalition: bool = True,
+        use_rim: bool = True,
+        use_neff_gate: bool = True,
+        use_persp_rays: bool = True,
+    ):
+        super().__init__()
+        self.use_coalition = use_coalition
+        self.use_rim = use_rim
+        self.use_neff_gate = use_neff_gate
+        self.use_persp_rays = use_persp_rays
+
+        self.log_gamma = nn.Parameter(torch.zeros(n_regions))             # LOO rejection sharpness
+        self.theta = nn.Parameter(torch.full((n_regions,), 0.02))         # Harmful-view margin
+        self.beta = nn.Parameter(torch.full((n_regions,), 0.15))          # Positive utility offset
+        self.logit_ray = nn.Parameter(torch.full((n_regions,), -2.2))     # Ray depth trust ~0.02-0.25
+        self.log_mu = nn.Parameter(torch.full((n_regions,), -0.5))        # Base anchor stiffness
+        self.log_tau = nn.Parameter(torch.full((n_regions,), -1.0))       # Stereo-conditioned stiffness decay
+        self.logit_rim = nn.Parameter(torch.full((n_regions,), -1.0))     # Rim suppression exponent gamma_rim in [0, 2.0]
+        self.log_alpha_mult = nn.Parameter(torch.tensor(-0.5))            # N_eff damping sensitivity
+        self.log_alpha_skew = nn.Parameter(torch.tensor(-0.5))            # Ray-skew damping sensitivity
+        self.logit_kappa_cam = nn.Parameter(torch.tensor(-2.0))           # Inverse camera distance Z/d_cam in [0.005, 0.18]
+
+        eye = torch.eye(n_verts)
+        smoother = torch.linalg.inv(eye + 2.0 * L_cot.float()) if L_cot is not None else eye
+        self.register_buffer("poisson_inv", smoother)
+        if vertex_normals is not None:
+            self.register_buffer("v_normals", F.normalize(vertex_normals.float(), dim=-1))
+        else:
+            self.register_buffer("v_normals", torch.tensor([[0.0, 0.0, 1.0]]).expand(n_verts, 3).clone())
+
+    def forward(
+        self,
+        X_views: torch.Tensor,
+        d_rays: torch.Tensor,
+        vis: torch.Tensor,
+        m_full: torch.Tensor,
+        m_loo: torch.Tensor | None,
+        u_hat: torch.Tensor,
+        alpha_vr: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return (x_stage1, x_coal, x_stereo, lmin_norm, n_eff_reg, sigma_jack)."""
+        bsz, n_views, n_verts, _ = X_views.shape
+        if self.use_coalition and m_loo is not None:
+            gamma = F.softplus(self.log_gamma).view(1, 1, -1)
+            harm = F.relu(-u_hat - F.relu(self.theta).view(1, 1, -1))
+            logits_m = torch.cat([torch.zeros_like(harm[:, :1, :]), gamma * harm], dim=1)
+            q_m = F.softmax(logits_m, dim=1)
+            meshes = torch.cat([m_full.unsqueeze(1), m_loo], dim=1)
+            reg_coal = torch.einsum("bmr,bmvc->brvc", q_m, meshes)
+            x_coal = torch.einsum("vr,brvc->bvc", alpha_vr, reg_coal)
+            q_loo = q_m[:, 1:, :]
+            q_loo_v = torch.einsum("bvr,kr->bvk", q_loo, alpha_vr)
+            sq_diff = ((m_loo - x_coal.unsqueeze(1)) ** 2).sum(dim=-1)
+            sigma_jack = torch.sqrt((q_loo_v * sq_diff).sum(dim=1) + 1e-8)
+        else:
+            x_coal = m_full
+            sigma_jack = torch.zeros((bsz, n_verts), device=X_views.device, dtype=X_views.dtype)
+
+        g_pos = F.relu(u_hat + self.beta.view(1, 1, -1)) + 1e-2           # [B, V, 8]
+        w_tan = vis * torch.einsum("bir,vr->biv", g_pos, alpha_vr)        # [B, V, 468]
+        lam_v = (0.02 + 0.23 * torch.sigmoid(self.logit_ray)) @ alpha_vr.T
+        w_ray = w_tan * lam_v.view(1, 1, -1)
+
+        # Effective view multiplicity N_eff_r in [1, V]
+        w_sum = g_pos.sum(dim=1).clamp_min(1e-6)                          # [B, 8]
+        n_eff_reg = (w_sum ** 2) / (g_pos ** 2).sum(dim=1).clamp_min(1e-6)
+
+        d_view = F.normalize(d_rays, dim=-1)                              # [B, V, 3]
+        if self.use_persp_rays:
+            # Self-calibrated perspective ray fan: d_{i,k} = normalize(c_i - X_{i,k})
+            kappa_cam = 0.005 + 0.175 * torch.sigmoid(self.logit_kappa_cam)
+            d_cam = 10.0 / kappa_cam                                      # cm scale
+            xc_mean = x_coal.mean(dim=1, keepdim=True)                    # [B, 1, 3]
+            c_cam = xc_mean.unsqueeze(1) + d_cam * d_view.unsqueeze(2)    # [B, V, 1, 3]
+            d = F.normalize(c_cam - X_views, dim=-1)                      # [B, V, 468, 3]
+        else:
+            d = d_view.unsqueeze(2).expand(bsz, n_views, n_verts, 3)
+
+        ddT = torch.einsum("bivc,bivd->bivcd", d, d)                      # [B, V, 468, 3, 3]
+        I3 = torch.eye(3, device=X_views.device, dtype=X_views.dtype).view(1, 1, 1, 3, 3)
+
+        if self.use_rim:
+            # 3-axis silhouette-march suppression: b = d x n (full), t = d x b (grazing damped)
+            n_v = self.v_normals.view(1, 1, n_verts, 3).expand(bsz, n_views, n_verts, 3)
+            cos_inc = (d * n_v).abs().sum(dim=-1).clamp(0.05, 1.0)        # [B, V, 468]
+            gamma_rim = (2.0 * torch.sigmoid(self.logit_rim)) @ alpha_vr.T
+            w_rim = w_tan * (cos_inc ** gamma_rim.view(1, 1, -1))         # damped at grazing angle
+            b_raw = torch.cross(d, n_v, dim=-1)
+            b_norm = b_raw.norm(dim=-1, keepdim=True)
+            b_hat = torch.where(b_norm > 1e-4, b_raw / b_norm.clamp_min(1e-4), torch.zeros_like(b_raw))
+            t_hat = torch.cross(d, b_hat, dim=-1)
+            bbT = torch.einsum("bivc,bivd->bivcd", b_hat, b_hat)
+            ttT = torch.einsum("bivc,bivd->bivcd", t_hat, t_hat)
+            # Fall back smoothly to isotropic tangent when d || n (b_norm ~ 0)
+            valid_b = (b_norm > 1e-4).to(X_views.dtype).unsqueeze(-1)
+            proj_tan = valid_b * (w_tan[..., None, None] * bbT + w_rim[..., None, None] * ttT) + (1.0 - valid_b) * w_tan[..., None, None] * (I3 - ddT)
+        else:
+            proj_tan = w_tan[..., None, None] * (I3 - ddT)
+
+        P_tan_sum = proj_tan.sum(dim=1)                                   # [B, 468, 3, 3]
+        P = proj_tan + w_ray[..., None, None] * ddT                       # [B, V, 468, 3, 3]
+
+        tr_p = P_tan_sum[..., 0, 0] + P_tan_sum[..., 1, 1] + P_tan_sum[..., 2, 2]
+        scale = (0.5 * tr_p + 1e-6).clamp_min(1e-6)
+        lmin_raw = _min_eigval_sym3x3(P_tan_sum.float()).clamp_min(0.0).to(X_views.dtype)
+        lmin_norm = (lmin_raw / scale).clamp(0.0, 2.0 / 3.0)
+
+        # Ray-skew proxy (mean tangent disagreement relative to x_coal)
+        diff_c = X_views - x_coal.unsqueeze(1)
+        dot_dc = (diff_c * d).sum(dim=-1, keepdim=True) * d
+        e_skew2 = ((diff_c - dot_dc) ** 2).sum(dim=-1).mean(dim=1)        # [B, 468]
+
+        mu0_v = ((0.05 + F.softplus(self.log_mu)) @ alpha_vr.T).view(1, -1)
+        tau_v = (F.softplus(self.log_tau) @ alpha_vr.T).view(1, -1)
+        mu_base = mu0_v * torch.exp(-tau_v * lmin_raw)
+        if self.use_neff_gate:
+            n_eff_v = n_eff_reg @ alpha_vr.T                              # [B, 468]
+            mult_pen = F.relu(3.5 - n_eff_v) ** 2
+            gate_mult = 1.0 + F.softplus(self.log_alpha_mult) * mult_pen + F.softplus(self.log_alpha_skew) * e_skew2
+            mu_v = (mu_base * gate_mult).clamp_min(1e-3)
+        else:
+            mu_v = mu_base.clamp_min(1e-3)
+
+        I3_b = torch.eye(3, device=X_views.device, dtype=X_views.dtype).view(1, 1, 3, 3)
+        A = P.sum(dim=1) + mu_v[..., None, None] * I3_b
+        b = torch.einsum("bivcd,bivd->bivc", P, X_views).sum(dim=1) + mu_v.unsqueeze(-1) * x_coal
+        x_raw = torch.linalg.solve(A, b.unsqueeze(-1)).squeeze(-1)
+        x_stage1 = x_coal + torch.einsum("ij,bjc->bic", self.poisson_inv, x_raw - x_coal)
+
+        ridge = 1e-3 * I3_b
+        b_stereo = torch.einsum("bivcd,bivd->bivc", proj_tan, diff_c).sum(dim=1)
+        d_stereo = torch.linalg.solve(P_tan_sum + ridge, b_stereo.unsqueeze(-1)).squeeze(-1)
+        d_len = d_stereo.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+        x_stereo = x_coal + d_stereo * torch.clamp(2.5 / d_len, max=1.0)
+        return x_stage1, x_coal, x_stereo, lmin_norm, n_eff_reg, sigma_jack
+
+
+def compute_harmonic_coupling_Hsr(L_cot: np.ndarray, ridge_mask: np.ndarray) -> np.ndarray:
+    """Parameter-free Dirichlet harmonic coupling H_sr = -L_ss^-1 L_sr [N_sheet, N_ridge]."""
+    s_idx = np.flatnonzero(~ridge_mask)
+    r_idx = np.flatnonzero(ridge_mask)
+    L_ss = L_cot[np.ix_(s_idx, s_idx)].astype(np.float64) + 1e-6 * np.eye(len(s_idx))
+    L_sr = L_cot[np.ix_(s_idx, r_idx)].astype(np.float64)
+    H_sr = -np.linalg.solve(L_ss, L_sr)
+    return H_sr.astype(np.float32)
+
+
+def build_sagittal_mirror_map(template: np.ndarray) -> np.ndarray:
+    """Exact nearest-neighbor bilateral mirror permutation across R_x = diag(-1, 1, 1)."""
+    from scipy.spatial import cKDTree
+    mirrored = template.copy()
+    mirrored[:, 0] = -mirrored[:, 0]
+    tree = cKDTree(template)
+    _, idx = tree.query(mirrored)
+    return idx.astype(np.int64)
+
+
+def compute_profile_and_frontal_chords(
+    X_views: torch.Tensor,
+    d_rays: torch.Tensor,
+    vis: torch.Tensor,
+) -> torch.Tensor:
+    """Direct multi-view geometric observables [B, 4]:
+      [0] oblique profile nasal projection ratio weighted by |sin(yaw)| * vis_nose
+      [1] frontal alar/ICD ratio weighted by cos^2(yaw)
+      [2] frontal nose_height/ICD ratio weighted by cos^2(yaw)
+      [3] oblique nose_len/ICD ratio weighted by |sin(yaw)|
+    """
+    dn = F.normalize(d_rays, dim=-1)
+    sin_y = dn[..., 0].abs()                                               # [B, V]
+    cos_y2 = (dn[..., 2] ** 2).clamp_min(1e-4)                             # [B, V]
+    vis_n = vis[:, :, [LM_TIP, LM_NASION, LM_SUBNASALE]].mean(dim=-1)      # [B, V]
+
+    w_obl = (sin_y * vis_n) + 1e-4
+    w_obl = w_obl / w_obl.sum(dim=-1, keepdim=True)
+    w_fr = cos_y2 + 1e-4
+    w_fr = w_fr / w_fr.sum(dim=-1, keepdim=True)
+
+    # Profile nasal tip distance to nasion-subnasale line / nose_len
+    tip = X_views[:, :, LM_TIP, :]
+    nas = X_views[:, :, LM_NASION, :]
+    sub = X_views[:, :, LM_SUBNASALE, :]
+    axis = sub - nas
+    axis_hat = axis / axis.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+    v_tn = tip - nas
+    proj = (v_tn * axis_hat).sum(dim=-1, keepdim=True) * axis_hat
+    perp_dist = (v_tn - proj).norm(dim=-1)                                 # [B, V]
+    nose_len = (tip - nas).norm(dim=-1).clamp_min(1e-4)                    # [B, V]
+    prof_ratio = (perp_dist / nose_len) / (sin_y + 0.15)
+    prof_obs = (w_obl * prof_ratio).sum(dim=-1)
+
+    alar = (X_views[:, :, LM_ALA_R, :] - X_views[:, :, LM_ALA_L, :]).norm(dim=-1)
+    icd = (X_views[:, :, LM_EYE_IN_R, :] - X_views[:, :, LM_EYE_IN_L, :]).norm(dim=-1).clamp_min(1e-4)
+    nh = (sub - nas).norm(dim=-1)
+
+    fr_alar_icd = (w_fr * (alar / icd)).sum(dim=-1)
+    fr_nh_icd = (w_fr * (nh / icd)).sum(dim=-1)
+    obl_nl_icd = (w_obl * (nose_len / icd)).sum(dim=-1)
+    return torch.stack([prof_obs, fr_alar_icd, fr_nh_icd, obl_nl_icd], dim=-1)
+
+
+def newton_levelset_project(
+    x_init: torch.Tensor,
+    m_target: torch.Tensor,
+    S_ap: torch.Tensor,
+    n_steps: int = 2,
+) -> torch.Tensor:
+    """Exact 2-step nonlinear Gauss-Newton level-set projection onto m(X) = m_target."""
+    x = x_init
+    bsz = x.shape[0]
+    for _ in range(n_steps):
+        m_cur = anatomical_metrics_batch(x)
+        err = (m_target - m_cur).unsqueeze(-1)                             # [B, 5, 1]
+        J = compute_measurement_jacobian(x)                                # [B, 5, 1404]
+        V_M = build_biharmonic_right_inverse(J, S_ap, eps=1e-6)            # [B, 1404, 5]
+        step = torch.bmm(V_M, err).squeeze(-1).view(bsz, 468, 3)
+        x = x + step
+    return x
+
+
+class DualSpaceConformalOodGate:
+    """Dual-space conformal OOD gate: c_conf = c_epi(e_rigid) * c_feat(d_Mahal(z_s2))."""
+
+    def __init__(self):
+        self.e_q95 = 0.2; self.e_iqr = 0.05; self.e_gamma = 0.0
+        self.f_mu: np.ndarray | None = None
+        self.f_prec: np.ndarray | None = None
+        self.f_q95 = 3.0; self.f_iqr = 1.0; self.f_gamma = 0.0
+
+    def fit(self, e_clean: np.ndarray, e_corrupt: np.ndarray, z_clean: np.ndarray, z_corrupt: np.ndarray, target_corrupt: float = 0.25, min_clean: float = 0.980):
+        # 1. Epipolar gate
+        eg = ConformalOodGate().fit(e_clean, e_corrupt, target_corrupt_conf=target_corrupt, min_clean_conf=max(min_clean, 0.990))
+        self.e_q95, self.e_iqr, self.e_gamma = eg.q95, eg.iqr, eg.gamma_ood
+        # 2. Shrunk-covariance Mahalanobis feature gate
+        self.f_mu = z_clean.mean(axis=0).astype(np.float64)
+        zc = z_clean - self.f_mu[None]
+        cov = (zc.T @ zc) / max(len(zc) - 1, 1)
+        # Ledoit-Wolf-style diagonal shrinkage for small N=232
+        diag = np.diag(np.diag(cov))
+        cov_s = 0.75 * cov + 0.25 * diag + 1e-4 * np.eye(cov.shape[0])
+        self.f_prec = np.linalg.inv(cov_s)
+        dc = np.sqrt(np.maximum(np.sum((zc @ self.f_prec) * zc, axis=1), 0.0))
+        zk = z_corrupt - self.f_mu[None]
+        dk = np.sqrt(np.maximum(np.sum((zk @ self.f_prec) * zk, axis=1), 0.0))
+        fg = ConformalOodGate().fit(dc, dk, target_corrupt_conf=0.50, min_clean_conf=0.990)
+        self.f_q95, self.f_iqr, self.f_gamma = fg.q95, fg.iqr, fg.gamma_ood
+        return self
+
+    def score_torch(self, e_rigid: torch.Tensor, z_feat: torch.Tensor) -> torch.Tensor:
+        ze = F.relu((e_rigid - self.e_q95) / (self.e_iqr + 1e-6))
+        ce = torch.exp(-self.e_gamma * (ze ** 2)).clamp(0.05, 1.0)
+        if self.f_mu is None or self.f_prec is None or self.f_gamma <= 0.0:
+            return ce
+        mu = torch.from_numpy(self.f_mu.astype(np.float32)).to(z_feat.device)
+        prec = torch.from_numpy(self.f_prec.astype(np.float32)).to(z_feat.device)
+        zf = z_feat - mu.unsqueeze(0)
+        df = torch.sqrt(((zf @ prec) * zf).sum(dim=-1).clamp_min(0.0))
+        zd = F.relu((df - self.f_q95) / (self.f_iqr + 1e-6))
+        cf = torch.exp(-self.f_gamma * (zd ** 2)).clamp(0.10, 1.0)
+        return (ce * cf).clamp(0.05, 1.0)
+
+    def to_dict(self) -> dict:
+        return {
+            "e_q95": self.e_q95, "e_iqr": self.e_iqr, "e_gamma": self.e_gamma,
+            "f_mu": self.f_mu.tolist() if self.f_mu is not None else None,
+            "f_prec": self.f_prec.tolist() if self.f_prec is not None else None,
+            "f_q95": self.f_q95, "f_iqr": self.f_iqr, "f_gamma": self.f_gamma,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "DualSpaceConformalOodGate":
+        g = cls()
+        g.e_q95 = float(d["e_q95"]); g.e_iqr = float(d["e_iqr"]); g.e_gamma = float(d["e_gamma"])
+        g.f_mu = np.asarray(d["f_mu"], dtype=np.float64) if d.get("f_mu") is not None else None
+        g.f_prec = np.asarray(d["f_prec"], dtype=np.float64) if d.get("f_prec") is not None else None
+        g.f_q95 = float(d["f_q95"]); g.f_iqr = float(d["f_iqr"]); g.f_gamma = float(d["f_gamma"])
+        return g
+

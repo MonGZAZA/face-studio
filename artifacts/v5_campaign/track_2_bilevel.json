@@ -1,0 +1,130 @@
+{
+  "track": "Track 2 \u2014 Bilevel Operator-Consistent Counterfactual Supervision (U_aniso Refresh)",
+  "fiveFoldCV_n232": {
+    "U_B0_only": {
+      "subjects": 232,
+      "wholeRmseMm": 9.064622950451128,
+      "noseRmseMm": 4.165071992781655,
+      "meanRegionRmseMm": 7.8359633224117085,
+      "regionsMm": {
+        "forehead": 10.926226166815594,
+        "left_eye": 3.2682178721859536,
+        "right_eye": 2.2844860683484325,
+        "nose": 4.165071992781655,
+        "left_cheek": 7.2295909734635515,
+        "right_cheek": 8.11382060806299,
+        "mouth": 11.172640377591396,
+        "jaw_chin": 15.527652520044096
+      },
+      "refRatioMapePercent": 11.04384447011442,
+      "targetRatioMapePercent": 4.999428402645509,
+      "tipProjSlope": 0.4651148452807074,
+      "tipProjPearsonR": 0.5212416875094807,
+      "tipProjMaeMm": 4.394087364961361,
+      "alarSlope": 0.6157916566454792,
+      "alarPearsonR": 0.892635547199603,
+      "alarMaeMm": 1.9136203054724068,
+      "meanDisplacementRetention": 0.9889605980494927,
+      "totalTopologyFlips": 0,
+      "utilitySpearman_B0": 0.43251229951906806
+    },
+    "U_aniso_only": {
+      "subjects": 232,
+      "wholeRmseMm": 9.046229157468368,
+      "noseRmseMm": 4.116920004117078,
+      "meanRegionRmseMm": 7.83722472184434,
+      "regionsMm": {
+        "forehead": 10.978260626052988,
+        "left_eye": 3.2874614597651464,
+        "right_eye": 2.268724613020132,
+        "nose": 4.116920004117078,
+        "left_cheek": 7.249304909130623,
+        "right_cheek": 8.35730892060132,
+        "mouth": 11.126488406082679,
+        "jaw_chin": 15.313328835984755
+      },
+      "refRatioMapePercent": 11.546738767197482,
+      "targetRatioMapePercent": 5.168880712502965,
+      "tipProjSlope": 0.48604703462027576,
+      "tipProjPearsonR": 0.5392758331540213,
+      "tipProjMaeMm": 4.370050872194356,
+      "alarSlope": 0.6153306014558212,
+      "alarPearsonR": 0.8860959998670622,
+      "alarMaeMm": 1.9748376772321503,
+      "meanDisplacementRetention": 0.9874576178604159,
+      "totalTopologyFlips": 0,
+      "utilitySpearman_B0": 0.23924874606523674
+    },
+    "Bilevel_Curriculum": {
+      "subjects": 232,
+      "wholeRmseMm": 9.031901279913969,
+      "noseRmseMm": 4.171012194249137,
+      "meanRegionRmseMm": 7.820044001122808,
+      "regionsMm": {
+        "forehead": 10.93588040563567,
+        "left_eye": 3.297913907224248,
+        "right_eye": 2.2851920037947853,
+        "nose": 4.171012194249137,
+        "left_cheek": 7.208107554450117,
+        "right_cheek": 8.143020071860018,
+        "mouth": 11.12649810725245,
+        "jaw_chin": 15.39272776451604
+      },
+      "refRatioMapePercent": 11.116776191689109,
+      "targetRatioMapePercent": 4.978891907006222,
+      "tipProjSlope": 0.46052409208017103,
+      "tipProjPearsonR": 0.517365674777533,
+      "tipProjMaeMm": 4.38287647633717,
+      "alarSlope": 0.6197505359433982,
+      "alarPearsonR": 0.8892137598298411,
+      "alarMaeMm": 1.9305031772317558,
+      "meanDisplacementRetention": 0.98746402304748,
+      "totalTopologyFlips": 0,
+      "utilitySpearman_B0": 0.37940314309257817
+    }
+  },
+  "pairedBootstrapCV_n232": {
+    "Bilevel_minus_UB0": {
+      "whole": {
+        "meanDelta": -0.03272167053715936,
+        "ci95": [
+          -0.06206277173397869,
+          -0.004858657653475642
+        ],
+        "improved": 128,
+        "n": 232
+      },
+      "nose": {
+        "meanDelta": 0.005940201467481153,
+        "ci95": [
+          -0.014763374299067876,
+          0.026468748869053246
+        ],
+        "improved": 104,
+        "n": 232
+      }
+    },
+    "Uaniso_minus_UB0": {
+      "whole": {
+        "meanDelta": -0.018393792982759147,
+        "ci95": [
+          -0.06151352797088951,
+          0.023510129158866803
+        ],
+        "improved": 111,
+        "n": 232
+      },
+      "nose": {
+        "meanDelta": -0.04815198866457775,
+        "ci95": [
+          -0.09240976037007981,
+          -0.004667296331247384
+        ],
+        "improved": 131,
+        "n": 232
+      }
+    }
+  },
+  "peakVramMb": 146.0341796875,
+  "runtimeSeconds": 84.25948548316956
+}

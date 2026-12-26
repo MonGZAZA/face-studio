@@ -282,3 +282,21 @@ See `docs/CGF_NET_V3_RESULTS.md`, `research-data/cgf-v3-results.json`, and
   `artifacts/cgf_v4_checkpoints/`, `artifacts/v4_campaign/plots/*.svg`, and
   `runCgfNetV4` in `src/research/cgfNet.ts` (3/3 Vitest parity tests pass, `< 60 ms`,
   `0` flips, `npm run typecheck` clean).
+
+### CGF-Net v5 Autonomous 9-Track Tournament (26 Dec 2026)
+
+- **New all-time records (`291.8 MB` peak VRAM, exact `0` flips everywhere):**
+  - **`CGF-v5-Stage1`:** **`8.934 mm`** CV whole (first Stage 1 under `9.0 mm`) and the
+    **first Stage 1 to beat `B0` on all 4 zero-shot external cohorts simultaneously**
+    (`AST 3.202/1.902 mm`, `3dMDLab 6.822%/6.906 %IWD`, `Multiface 12.404%`, `Pan Shot 14.481%`).
+  - **`CGF-v5-Full`:** **`5.557 mm`** CV whole (`−4.989 mm` vs `B0`, beats `v1` `5.590 mm`),
+    **`2.158 mm`** CV nose (`−2.255 mm` vs `B0`, beats `v3` `2.281 mm`), **`4.581%`** `tgtRatio`,
+    beating `CGF-v5-E3-Control` by **`−0.172 mm` whole** (`[−0.256, −0.086]`) and
+    **`−0.122 mm` nose** (`[−0.186, −0.058]`).
+  - **Zero-shot externals:** `3dMDLab 6.775 %IWD` (beats `B0` `6.906`), `Multiface 11.650%`
+    (`10.961%` bary), `k=2` stress `6.887 mm` vs `E3` `7.471 mm` (`c_conf = 0.191`).
+- **Artifacts & TS parity:** `research/V5_TOURNAMENT_JOURNAL.md`,
+  `artifacts/cgf_v5_paper_ready.md`, `artifacts/cgf_v5_summary.json`,
+  `artifacts/cgf_v5_checkpoints/`, `artifacts/v5_campaign/plots/*.svg`, and
+  `runCgfNetV5` (`7.41 MB` export, `4/4` Vitest parity tests pass, `< 65 ms`, `0` flips,
+  `npm run typecheck` clean).

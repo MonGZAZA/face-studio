@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { runCgfNetV2, runCgfNetV3, runCgfNetV4, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input } from './cgfNet';
+import { runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input } from './cgfNet';
 
 const dataDir = resolve('research-data');
 const modelPath = resolve(dataDir, 'cgf-v2-model-export.json');
@@ -10,6 +10,8 @@ const v3ModelPath = resolve(dataDir, 'cgf-v3-model-export.json');
 const v3FixturePath = resolve(dataDir, 'cgf-v3-ts-fixture.json');
 const v4ModelPath = resolve(dataDir, 'cgf-v4-model-export.json');
 const v4FixturePath = resolve(dataDir, 'cgf-v4-ts-fixture.json');
+const v5ModelPath = resolve(dataDir, 'cgf-v5-model-export.json');
+const v5FixturePath = resolve(dataDir, 'cgf-v5-ts-fixture.json');
 
 describe('CGF-Net v2 browser-safe TypeScript port', () => {
   it.skipIf(!existsSync(modelPath) || !existsSync(fixturePath))(
@@ -159,6 +161,59 @@ describe('CGF-Net v4 browser-safe TypeScript port', () => {
         }
         expect(maxRdf).toBeLessThan(1e-3);
         expect(maxCan).toBeLessThan(1e-3);
+      }
+    },
+  );
+});
+
+describe('CGF-Net v5 browser-safe TypeScript port', () => {
+  it.skipIf(!existsSync(v5ModelPath) || !existsSync(v5FixturePath))(
+    'matches PyTorch v5 forward pass across multiple subjects on rdf & canonical with 0 flips in <65 ms',
+    () => {
+      const model = JSON.parse(readFileSync(v5ModelPath, 'utf-8')) as CgfV5Export;
+      const fxDoc = JSON.parse(readFileSync(v5FixturePath, 'utf-8')) as {
+        subjects: (CgfV5Input & {
+          subjectIndex: number;
+          expected: {
+            u_hat: number[][];
+            x_stage1: number[][];
+            e_rigid: number;
+            rdf: { x_safe: number[][]; retention: number; flips: number; confGate: number };
+            canonical: { x_safe: number[][]; retention: number; flips: number; confGate: number };
+          };
+        })[];
+      };
+
+      for (const s of fxDoc.subjects) {
+        const t0 = performance.now();
+        const outRdf = runCgfNetV5({ ...s, domain: 'rdf' }, model);
+        const ms = performance.now() - t0;
+        const outCan = runCgfNetV5({ ...s, domain: 'canonical' }, model);
+
+        expect(ms).toBeLessThan(65);
+        expect(outRdf.flips).toBe(0);
+        expect(outCan.flips).toBe(0);
+        expect(Math.abs(outRdf.confGate - s.expected.rdf.confGate)).toBeLessThan(1e-3);
+        expect(Math.abs(outCan.confGate - s.expected.canonical.confGate)).toBeLessThan(1e-3);
+        expect(Math.abs(outRdf.eRigid - s.expected.e_rigid)).toBeLessThan(1e-3);
+
+        let maxU = 0, maxS1 = 0, maxRdf = 0, maxCan = 0;
+        for (let v = 0; v < outRdf.uHat.length; v++) {
+          for (let r = 0; r < outRdf.uHat[v].length; r++) {
+            maxU = Math.max(maxU, Math.abs(outRdf.uHat[v][r] - s.expected.u_hat[v][r]));
+          }
+        }
+        for (let i = 0; i < outRdf.positions.length; i++) {
+          for (let c = 0; c < 3; c++) {
+            maxS1 = Math.max(maxS1, Math.abs(outRdf.xStage1[i][c] - s.expected.x_stage1[i][c]));
+            maxRdf = Math.max(maxRdf, Math.abs(outRdf.positions[i][c] - s.expected.rdf.x_safe[i][c]));
+            maxCan = Math.max(maxCan, Math.abs(outCan.positions[i][c] - s.expected.canonical.x_safe[i][c]));
+          }
+        }
+        expect(maxU).toBeLessThan(1e-3);
+        expect(maxS1).toBeLessThan(5e-3);
+        expect(maxRdf).toBeLessThan(5e-3);
+        expect(maxCan).toBeLessThan(5e-3);
       }
     },
   );

@@ -1,0 +1,79 @@
+{
+  "track": "Track 4 \u2014 Oblique Profile-Chord Observables & Exact 2-Step Nonlinear Level-Set Projection",
+  "gn2_max_abs_err_mm": 0.5000019073486328,
+  "fiveFoldCV_n232": {
+    "Linear_1step_Base": {
+      "subjects": 232,
+      "wholeRmseMm": 6.242555194887622,
+      "noseRmseMm": 3.5386534876607616,
+      "meanRegionRmseMm": 5.30450906098724,
+      "regionsMm": {
+        "forehead": 7.1870825169929144,
+        "left_eye": 2.436389177395352,
+        "right_eye": 2.0057650109560323,
+        "nose": 3.5386534876607616,
+        "left_cheek": 4.544639795504767,
+        "right_cheek": 4.406161273604837,
+        "mouth": 8.117561702584398,
+        "jaw_chin": 10.199819523198851
+      },
+      "refRatioMapePercent": 11.22527816470609,
+      "targetRatioMapePercent": 6.553151687991638,
+      "tipProjSlope": 0.4227474786440423,
+      "tipProjPearsonR": 0.41760138866229113,
+      "tipProjMaeMm": 4.77286909674776,
+      "alarSlope": 0.7629587845681284,
+      "alarPearsonR": 0.746774909685292,
+      "alarMaeMm": 2.6210885006805946,
+      "meanDisplacementRetention": 0.9547178678471466,
+      "totalTopologyFlips": 0
+    },
+    "Newton_2step_Chords": {
+      "subjects": 232,
+      "wholeRmseMm": 6.243717157892112,
+      "noseRmseMm": 3.472484620930306,
+      "meanRegionRmseMm": 5.30020093886535,
+      "regionsMm": {
+        "forehead": 7.19122799177622,
+        "left_eye": 2.4386393079726862,
+        "right_eye": 2.0040697341078313,
+        "nose": 3.472484620930306,
+        "left_cheek": 4.552040504098966,
+        "right_cheek": 4.407859546100271,
+        "mouth": 8.156704393954113,
+        "jaw_chin": 10.178581411982405
+      },
+      "refRatioMapePercent": 11.05131551398197,
+      "targetRatioMapePercent": 6.702041498024414,
+      "tipProjSlope": 0.5660843350327154,
+      "tipProjPearsonR": 0.4994446216282831,
+      "tipProjMaeMm": 4.694671746471832,
+      "alarSlope": 0.8701394357777552,
+      "alarPearsonR": 0.7813008507256166,
+      "alarMaeMm": 2.6863601495479714,
+      "meanDisplacementRetention": 0.9552415172601568,
+      "totalTopologyFlips": 0
+    }
+  },
+  "pairedBootstrapCV_n232": {
+    "whole": {
+      "meanDelta": 0.0011619630044904248,
+      "ci95": [
+        -0.041097464361067475,
+        0.04158033260369094
+      ],
+      "improved": 106,
+      "n": 232
+    },
+    "nose": {
+      "meanDelta": -0.06616886673045569,
+      "ci95": [
+        -0.2356490804171511,
+        0.09710714657758832
+      ],
+      "improved": 117,
+      "n": 232
+    }
+  },
+  "runtimeSeconds": 36.98297071456909
+}

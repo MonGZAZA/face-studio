@@ -1,0 +1,176 @@
+{
+  "track": "Track 3 \u2014 Harmonic Elasticity, Multi-Scale Dictionary & Scale Corrector",
+  "fiveFoldCV_n232": {
+    "T3_0_v3_ref": {
+      "subjects": 232,
+      "wholeRmseMm": 5.974923698552724,
+      "noseRmseMm": 2.39722263421221,
+      "meanRegionRmseMm": 5.025972820224305,
+      "regionsMm": {
+        "forehead": 7.149113044142723,
+        "left_eye": 2.3788897240341735,
+        "right_eye": 1.9410464430934395,
+        "nose": 2.39722263421221,
+        "left_cheek": 4.347777567675402,
+        "right_cheek": 4.272096986914503,
+        "mouth": 7.950947472247584,
+        "jaw_chin": 9.770688689474401
+      },
+      "refRatioMapePercent": 9.92096270013783,
+      "targetRatioMapePercent": 4.726389588835994,
+      "tipProjSlope": 0.3921309734576635,
+      "tipProjPearsonR": 0.5346771125286224,
+      "tipProjMaeMm": 3.9417648623729575,
+      "alarSlope": 0.6095517243242232,
+      "alarPearsonR": 0.8905593218496668,
+      "alarMaeMm": 1.9167370837310265,
+      "meanDisplacementRetention": 0.9647294860975496,
+      "totalTopologyFlips": 0,
+      "baryRefMape": 9.433364532121264
+    },
+    "T3_1_Harmonic": {
+      "subjects": 232,
+      "wholeRmseMm": 5.842744609148338,
+      "noseRmseMm": 2.338484260735327,
+      "meanRegionRmseMm": 4.915642164254176,
+      "regionsMm": {
+        "forehead": 7.132923385963358,
+        "left_eye": 2.36073753411143,
+        "right_eye": 1.9334871678388323,
+        "nose": 2.338484260735327,
+        "left_cheek": 4.240603070577671,
+        "right_cheek": 4.245504632206826,
+        "mouth": 7.821281485516449,
+        "jaw_chin": 9.252115777083512
+      },
+      "refRatioMapePercent": 9.988266526093808,
+      "targetRatioMapePercent": 4.665601713626707,
+      "tipProjSlope": 0.39177942026138823,
+      "tipProjPearsonR": 0.5389626400434168,
+      "tipProjMaeMm": 3.915407184896798,
+      "alarSlope": 0.6187905946355244,
+      "alarPearsonR": 0.8933113313218939,
+      "alarMaeMm": 1.872365063634412,
+      "meanDisplacementRetention": 0.9635467256965309,
+      "totalTopologyFlips": 0,
+      "baryRefMape": 9.459126177697822
+    },
+    "T3_2_MultiScale": {
+      "subjects": 232,
+      "wholeRmseMm": 5.866000015160133,
+      "noseRmseMm": 2.3469839640090178,
+      "meanRegionRmseMm": 4.944046999303753,
+      "regionsMm": {
+        "forehead": 7.132976491903436,
+        "left_eye": 2.35784319004622,
+        "right_eye": 1.932602971792221,
+        "nose": 2.3469839640090178,
+        "left_cheek": 4.30210388875727,
+        "right_cheek": 4.252222245237951,
+        "mouth": 7.837378201556617,
+        "jaw_chin": 9.390265041127288
+      },
+      "refRatioMapePercent": 9.910605354361682,
+      "targetRatioMapePercent": 4.699056006354087,
+      "tipProjSlope": 0.3932990669579265,
+      "tipProjPearsonR": 0.5401138166684131,
+      "tipProjMaeMm": 3.9541010250305306,
+      "alarSlope": 0.6197654585207796,
+      "alarPearsonR": 0.8887399136065994,
+      "alarMaeMm": 1.907391578986727,
+      "meanDisplacementRetention": 0.9635551939236706,
+      "totalTopologyFlips": 0,
+      "baryRefMape": 9.377016348575443
+    },
+    "T3_3_ScaleCorr": {
+      "subjects": 232,
+      "wholeRmseMm": 5.827659932446891,
+      "noseRmseMm": 2.344135054676183,
+      "meanRegionRmseMm": 4.9121508394881825,
+      "regionsMm": {
+        "forehead": 7.1365321157821295,
+        "left_eye": 2.356628144224142,
+        "right_eye": 1.935830550139834,
+        "nose": 2.344135054676183,
+        "left_cheek": 4.260271091399522,
+        "right_cheek": 4.234957406618472,
+        "mouth": 7.809767425060272,
+        "jaw_chin": 9.219084928004905
+      },
+      "refRatioMapePercent": 9.972258141392926,
+      "targetRatioMapePercent": 4.678852072965929,
+      "tipProjSlope": 0.38834306784386563,
+      "tipProjPearsonR": 0.5387674698492491,
+      "tipProjMaeMm": 3.9284799479205033,
+      "alarSlope": 0.6229262597114,
+      "alarPearsonR": 0.8912029506041359,
+      "alarMaeMm": 1.8859183171699787,
+      "meanDisplacementRetention": 0.9652013891729815,
+      "totalTopologyFlips": 0,
+      "baryRefMape": 9.423972767135275
+    }
+  },
+  "pairedBootstrapCV_n232": {
+    "T3_1_Harmonic_minus_ref": {
+      "whole": {
+        "meanDelta": -0.13217908940438566,
+        "ci95": [
+          -0.19998252449621412,
+          -0.07321221596593488
+        ],
+        "improved": 146,
+        "n": 232
+      },
+      "nose": {
+        "meanDelta": -0.05873837347688346,
+        "ci95": [
+          -0.09570608245497891,
+          -0.024374943282776357
+        ],
+        "improved": 140,
+        "n": 232
+      }
+    },
+    "T3_2_MultiScale_minus_ref": {
+      "whole": {
+        "meanDelta": -0.1089236833925905,
+        "ci95": [
+          -0.1822370322870797,
+          -0.039881343760624015
+        ],
+        "improved": 153,
+        "n": 232
+      },
+      "nose": {
+        "meanDelta": -0.05023867020319248,
+        "ci95": [
+          -0.09058735961222956,
+          -0.01278761566359679
+        ],
+        "improved": 141,
+        "n": 232
+      }
+    },
+    "T3_3_ScaleCorr_minus_ref": {
+      "whole": {
+        "meanDelta": -0.14726376610583272,
+        "ci95": [
+          -0.21959451936056903,
+          -0.07957196739855514
+        ],
+        "improved": 152,
+        "n": 232
+      },
+      "nose": {
+        "meanDelta": -0.05308757953602692,
+        "ci95": [
+          -0.10351677744745694,
+          -0.005759820342063918
+        ],
+        "improved": 136,
+        "n": 232
+      }
+    }
+  },
+  "runtimeSeconds": 99.03241014480591
+}

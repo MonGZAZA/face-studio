@@ -1,0 +1,118 @@
+{
+  "track": "Track 0 \u2014 Data-Representation Forensics & Worst-Subject Audit",
+  "cohort_input_audit": {
+    "RDF-232": {
+      "views": 5,
+      "yaw_spread_mean_deg": 83.84297522183122,
+      "n_eff_mean": 4.925915360295997
+    },
+    "AST-Face_n96": {
+      "views": 5,
+      "yaw_spread_mean_deg": 111.55391909950657,
+      "n_eff_mean": 4.954421678687947
+    },
+    "3dMDLab": {
+      "views": 2,
+      "yaw_spread_mean_deg": 2.1936588287353516,
+      "n_eff_mean": 2.0000000549644046
+    },
+    "Multiface_n8": {
+      "views": 5,
+      "yaw_spread_mean_deg": 103.26272487640381,
+      "n_eff_mean": 4.934932924603686
+    },
+    "has_dense_5023_obj_in_Ava256": false,
+    "sample_ava256_objs": []
+  },
+  "worst_subject_forensics_v3": {
+    "all_n232_mean_rmse_mm": 5.778354287237289,
+    "all_n232_mean_scale_component_mm": 0.3235273010475275,
+    "all_n232_mean_rigid_component_mm": 0.19280972929875437,
+    "top15_mean_rmse_mm": 8.136540913332235,
+    "top15_mean_scale_component_mm": 0.6660745909171799,
+    "top15_mean_rigid_component_mm": 0.33377085616128616,
+    "top15_mean_cheek_jaw_rmse_mm": 8.950873937825582,
+    "top15_mean_tip_err_mm": 0.2717976643299165,
+    "top15_rows": [
+      {
+        "idx": 28,
+        "subject": 30,
+        "tip_err_mm": -3.1876849417566646,
+        "cheek_jaw_rmse_mm": 12.614243076336189,
+        "nose_rmse_mm": 4.19534042903795,
+        "s_star": 0.9987031131276249,
+        "scale_err_pct": -0.12968868723750582,
+        "rmse_raw_mm": 9.601712623479939,
+        "rmse_scaled_mm": 9.258885953423718,
+        "scale_component_mm": 0.3428266700562208,
+        "rmse_umeyama_mm": 8.298330259417732,
+        "rigid_component_mm": 0.9605556940059863
+      },
+      {
+        "idx": 1,
+        "subject": 2,
+        "tip_err_mm": 8.63700392865254,
+        "cheek_jaw_rmse_mm": 11.402393814641709,
+        "nose_rmse_mm": 1.8887978003424823,
+        "s_star": 0.9517067262929795,
+        "scale_err_pct": -4.829327370702052,
+        "rmse_raw_mm": 8.74380118079649,
+        "rmse_scaled_mm": 7.877733415297357,
+        "scale_component_mm": 0.8660677654991336,
+        "rmse_umeyama_mm": 7.622642603248709,
+        "rigid_component_mm": 0.2550908120486479
+      },
+      {
+        "idx": 9,
+        "subject": 10,
+        "tip_err_mm": -4.967242469373396,
+        "cheek_jaw_rmse_mm": 9.94928079066975,
+        "nose_rmse_mm": 3.2504174739804528,
+        "s_star": 0.9647244765068014,
+        "scale_err_pct": -3.5275523493198624,
+        "rmse_raw_mm": 8.449081577037619,
+        "rmse_scaled_mm": 7.986926784774786,
+        "scale_component_mm": 0.46215479226283307,
+        "rmse_umeyama_mm": 7.86560681308353,
+        "rigid_component_mm": 0.12131997169125608
+      },
+      {
+        "idx": 94,
+        "subject": 98,
+        "tip_err_mm": 1.6821964738849928,
+        "cheek_jaw_rmse_mm": 11.882028404161142,
+        "nose_rmse_mm": 2.333614443985036,
+        "s_star": 0.9611402797603481,
+        "scale_err_pct": -3.8859720239651896,
+        "rmse_raw_mm": 8.444165888611346,
+        "rmse_scaled_mm": 7.336707155165668,
+        "scale_component_mm": 1.1074587334456778,
+        "rmse_umeyama_mm": 6.660042341568704,
+        "rigid_component_mm": 0.6766648135969646
+      },
+      {
+        "idx": 182,
+        "subject": 192,
+        "tip_err_mm": 2.5058410515602034,
+        "cheek_jaw_rmse_mm": 10.064811512266001,
+        "nose_rmse_mm": 2.975115401268206,
+        "s_star": 0.9598768325894012,
+        "scale_err_pct": -4.012316741059885,
+        "rmse_raw_mm": 8.334195427108195,
+        "rmse_scaled_mm": 7.822745523463956,
+        "scale_component_mm": 0.5114499036442393,
+        "rmse_umeyama_mm": 7.6326883385301505,
+        "rigid_component_mm": 0.19005718493380552
+      }
+    ]
+  },
+  "counterfactual_target_discrepancy": {
+    "n_pairs": 9280,
+    "pearson_all": 0.6360269784927368,
+    "spearman_all": 0.7695915872599836,
+    "sign_flip_rate_all": 0.17521551724137932,
+    "nose_spearman": 0.8582021681870639,
+    "nose_sign_flip_rate": 0.21637931034482757
+  },
+  "runtimeSeconds": 1.3219857215881348
+}

@@ -1,0 +1,78 @@
+{
+  "track": "Track 6 \u2014 Dual-Space Conformal OOD Gate & 3-Head Shared-Basis Sub-Ensemble",
+  "singleHead_CV": {
+    "subjects": 232,
+    "wholeRmseMm": 5.930608174410359,
+    "noseRmseMm": 2.3662877265877764,
+    "meanRegionRmseMm": 4.936275301452983,
+    "regionsMm": {
+      "forehead": 7.135453114992585,
+      "left_eye": 2.3471959330270002,
+      "right_eye": 1.9254453525204083,
+      "nose": 2.3662877265877764,
+      "left_cheek": 4.169330458831171,
+      "right_cheek": 4.215305110375429,
+      "mouth": 8.16674354903657,
+      "jaw_chin": 9.164441166252926
+    },
+    "refRatioMapePercent": 9.528488929861243,
+    "targetRatioMapePercent": 4.606014312235141,
+    "tipProjSlope": 0.4101793689556786,
+    "tipProjPearsonR": 0.5627801174455676,
+    "tipProjMaeMm": 3.7909996304018745,
+    "alarSlope": 0.631003926614025,
+    "alarPearsonR": 0.8952065701966297,
+    "alarMaeMm": 1.8232983453520413,
+    "meanDisplacementRetention": 1.0,
+    "totalTopologyFlips": 0
+  },
+  "threeHeadEns_CV": {
+    "subjects": 232,
+    "wholeRmseMm": 5.787246856710007,
+    "noseRmseMm": 2.271009189044607,
+    "meanRegionRmseMm": 4.81272374753487,
+    "regionsMm": {
+      "forehead": 7.056467210681274,
+      "left_eye": 2.3246190138161182,
+      "right_eye": 1.9146836728885257,
+      "nose": 2.271009189044607,
+      "left_cheek": 4.06500119715929,
+      "right_cheek": 4.143244906746108,
+      "mouth": 8.051786056623376,
+      "jaw_chin": 8.67497873331966
+    },
+    "refRatioMapePercent": 9.588233863556892,
+    "targetRatioMapePercent": 4.562204066746937,
+    "tipProjSlope": 0.4033375514701094,
+    "tipProjPearsonR": 0.5657208311686657,
+    "tipProjMaeMm": 3.7854801632207016,
+    "alarSlope": 0.6396743279540392,
+    "alarPearsonR": 0.8957339150687911,
+    "alarMaeMm": 1.8020285820138866,
+    "meanDisplacementRetention": 1.0,
+    "totalTopologyFlips": 0
+  },
+  "pairedBootstrap": {
+    "whole": {
+      "meanDelta": -0.14336131770035315,
+      "ci95": [
+        -0.211813821939045,
+        -0.07570632762307752
+      ],
+      "improved": 150,
+      "n": 232
+    },
+    "nose": {
+      "meanDelta": -0.09527853754316938,
+      "ci95": [
+        -0.12708600926020278,
+        -0.0641728247162597
+      ],
+      "improved": 145,
+      "n": 232
+    }
+  },
+  "dualOod_meanCleanConf": 0.9922131776809693,
+  "dualOod_meanK2CorruptConf": 0.12049814015626907,
+  "runtimeSeconds": 37.7506582736969
+}

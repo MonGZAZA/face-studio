@@ -1430,3 +1430,433 @@ export function runCgfNetV4(input: CgfV4Input, model: CgfV4Export): CgfV4Output 
     baryRatio: barycentricRatio(guarded.positions, model.baryReadout),
   };
 }
+
+// --- CGF-Net v5 browser-safe forward pass (7.41 MB export, <65 ms, 0 flips) ---
+
+export interface CgfV5Head {
+  m0: LinearLayer;
+  m3: LinearLayer;
+  pcaH: LinearLayer;
+  scaleH: LinearLayer;
+  logVar: LinearLayer;
+}
+
+export interface CgfV5Export {
+  format: string;
+  vertexCount: number;
+  nRegions: number;
+  inFeatures: number;
+  embedDim: number;
+  kModes: number;
+  featDim: number;
+  rigidIdx: number[];
+  ridgeIdx: number[];
+  sheetIdx: number[];
+  vertexNormals: number[][];
+  HSr: number[][];
+  enc: {
+    regEmb: number[][];
+    view0: LinearLayer;
+    view2: LinearLayer;
+    util0: LinearLayer;
+    util2: LinearLayer;
+  };
+  fusion: {
+    logGamma: number[];
+    theta: number[];
+    beta: number[];
+    logitRay: number[];
+    logMu: number[];
+    logTau: number[];
+    logitRim: number[];
+    logAlphaMult: number;
+    logAlphaSkew: number;
+    logitKappaCam: number;
+  };
+  refiner: {
+    basis: number[][];
+    scales: number[];
+    bReg: number[][];
+    deltaIdMean: number[][];
+    pMean: number[];
+    pStd: number[];
+    heads: CgfV5Head[];
+    oodGate: {
+      e_q95: number; e_iqr: number; e_gamma: number;
+      f_mu: number[] | null; f_prec: number[][] | null;
+      f_q95: number; f_iqr: number; f_gamma: number;
+    };
+  };
+  baryReadout: { tri_ids: number[][]; bary: number[][] };
+  regionAlpha: number[][];
+  triangles: number[][];
+  poissonInv: number[][];
+  adj1Ring: number[][];
+}
+
+export interface CgfV5Input extends CgfV2Input {
+  domain?: 'canonical' | 'rdf';
+}
+
+export interface CgfV5Output {
+  positions: number[][];
+  xStage1: number[][];
+  eRigid: number;
+  uHat: number[][];
+  retention: number;
+  flips: number;
+  confGate: number;
+  baryRatio: number;
+}
+
+function jacobiSym3x3Eig(A: number[][]): { vals: [number, number, number]; vecs: number[][] } {
+  const M = [[A[0][0], A[0][1], A[0][2]], [A[1][0], A[1][1], A[1][2]], [A[2][0], A[2][1], A[2][2]]];
+  const V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let it = 0; it < 20; it++) {
+    let p = 0, q = 1, mx = Math.abs(M[0][1]);
+    if (Math.abs(M[0][2]) > mx) { mx = Math.abs(M[0][2]); p = 0; q = 2; }
+    if (Math.abs(M[1][2]) > mx) { mx = Math.abs(M[1][2]); p = 1; q = 2; }
+    if (mx < 1e-12) break;
+    const app = M[p][p], aqq = M[q][q], apq = M[p][q];
+    const phi = 0.5 * Math.atan2(2 * apq, aqq - app);
+    const c = Math.cos(phi), s = Math.sin(phi);
+    for (let i = 0; i < 3; i++) {
+      const mip = M[i][p], miq = M[i][q];
+      M[i][p] = c * mip - s * miq; M[i][q] = s * mip + c * miq;
+    }
+    for (let j = 0; j < 3; j++) {
+      const mpj = M[p][j], mqj = M[q][j];
+      M[p][j] = c * mpj - s * mqj; M[q][j] = s * mpj + c * mqj;
+    }
+    for (let i = 0; i < 3; i++) {
+      const vip = V[i][p], viq = V[i][q];
+      V[i][p] = c * vip - s * viq; V[i][q] = s * vip + c * viq;
+    }
+  }
+  return { vals: [M[0][0], M[1][1], M[2][2]], vecs: V };
+}
+
+function irlsRigidRealign(
+  XViews: number[][][], mRef: number[][], uHat: number[][], alpha: number[][], rigidIdx: number[],
+): number[][][] {
+  const V = XViews.length;
+  const R = rigidIdx.length;
+  const out: number[][][] = new Array(V);
+  for (let v = 0; v < V; v++) {
+    const w = new Float64Array(R);
+    let wSum = 0;
+    for (let ri = 0; ri < R; ri++) {
+      const k = rigidIdx[ri];
+      let wv = 0;
+      for (let r = 0; r < 8; r++) wv += (sigmoid(uHat[v][r]) + 0.1) * alpha[k][r];
+      w[ri] = wv; wSum += wv;
+    }
+    for (let ri = 0; ri < R; ri++) w[ri] /= Math.max(wSum, 1e-6);
+    let px = 0, py = 0, pz = 0, qx = 0, qy = 0, qz = 0;
+    for (let ri = 0; ri < R; ri++) {
+      const k = rigidIdx[ri], wk = w[ri];
+      px += wk * XViews[v][k][0]; py += wk * XViews[v][k][1]; pz += wk * XViews[v][k][2];
+      qx += wk * mRef[k][0]; qy += wk * mRef[k][1]; qz += wk * mRef[k][2];
+    }
+    // H = sum w_i Q0_i P0_i^T -> compute R via polar decomposition (U from H H^T, V from H^T H)
+    const H = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    let den = 0;
+    for (let ri = 0; ri < R; ri++) {
+      const k = rigidIdx[ri], wk = w[ri];
+      const p0 = [XViews[v][k][0] - px, XViews[v][k][1] - py, XViews[v][k][2] - pz];
+      const q0 = [mRef[k][0] - qx, mRef[k][1] - qy, mRef[k][2] - qz];
+      den += wk * (p0[0] * p0[0] + p0[1] * p0[1] + p0[2] * p0[2]);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) H[r][c] += wk * q0[r] * p0[c];
+    }
+    // Compute symmetric H^T H eigendecomp -> V, S -> U = H V S^-1 -> R = U D V^T
+    const HtH = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) for (let k = 0; k < 3; k++) HtH[r][c] += H[k][r] * H[k][c];
+    const eig = jacobiSym3x3Eig(HtH);
+    const sig = eig.vals.map((val) => Math.sqrt(Math.max(val, 1e-18)));
+    const Vm = eig.vecs;
+    const Um = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (let c = 0; c < 3; c++) {
+      for (let r = 0; r < 3; r++) {
+        Um[r][c] = (H[r][0] * Vm[0][c] + H[r][1] * Vm[1][c] + H[r][2] * Vm[2][c]) / sig[c];
+      }
+    }
+    const Rm = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) for (let k = 0; k < 3; k++) Rm[r][c] += Um[r][k] * Vm[c][k];
+    const detR = Rm[0][0] * (Rm[1][1] * Rm[2][2] - Rm[1][2] * Rm[2][1]) - Rm[0][1] * (Rm[1][0] * Rm[2][2] - Rm[1][2] * Rm[2][0]) + Rm[0][2] * (Rm[1][0] * Rm[2][1] - Rm[1][1] * Rm[2][0]);
+    let sNum = sig[0] + sig[1] + sig[2];
+    if (detR < 0) {
+      let minI = 0; if (sig[1] < sig[minI]) minI = 1; if (sig[2] < sig[minI]) minI = 2;
+      sNum -= 2 * sig[minI];
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) Rm[r][c] -= 2 * Um[r][minI] * Vm[c][minI];
+    }
+    const sc = Math.max(0.7, Math.min(1.4, sNum / Math.max(den, 1e-8)));
+    out[v] = XViews[v].map((p) => {
+      const dx = p[0] - px, dy = p[1] - py, dz = p[2] - pz;
+      return [
+        sc * (Rm[0][0] * dx + Rm[0][1] * dy + Rm[0][2] * dz) + qx,
+        sc * (Rm[1][0] * dx + Rm[1][1] * dy + Rm[1][2] * dz) + qy,
+        sc * (Rm[2][0] * dx + Rm[2][1] * dy + Rm[2][2] * dz) + qz,
+      ];
+    });
+  }
+  return out;
+}
+
+export function runCgfNetV5(input: CgfV5Input, model: CgfV5Export): CgfV5Output {
+  const V = input.X.length, R = model.nRegions, D = model.embedDim, N = model.vertexCount;
+  // 1. Utility Encoder
+  const h: Float64Array[][] = Array.from({ length: V }, () => new Array(R));
+  for (let v = 0; v < V; v++) for (let r = 0; r < R; r++) {
+    const inp = new Float64Array(model.inFeatures + 16);
+    for (let f = 0; f < model.inFeatures; f++) inp[f] = input.X[v][r][f];
+    for (let e = 0; e < 16; e++) inp[model.inFeatures + e] = model.enc.regEmb[r][e];
+    h[v][r] = linear(linear(inp, model.enc.view0).map(gelu), model.enc.view2).map(gelu);
+  }
+  const uHat: number[][] = Array.from({ length: V }, () => new Array(R).fill(0));
+  for (let v = 0; v < V; v++) for (let r = 0; r < R; r++) {
+    const ctxIn = new Float64Array(D * 3);
+    for (let d = 0; d < D; d++) {
+      ctxIn[d] = h[v][r][d];
+      if (V > 1) {
+        let sum = 0, mx = -Infinity;
+        for (let j = 0; j < V; j++) if (j !== v) { const val = h[j][r][d]; sum += val; if (val > mx) mx = val; }
+        ctxIn[D + d] = sum / (V - 1); ctxIn[D * 2 + d] = mx;
+      } else { ctxIn[D + d] = h[v][r][d]; ctxIn[D * 2 + d] = h[v][r][d]; }
+    }
+    uHat[v][r] = linear(linear(ctxIn, model.enc.util0).map(gelu), model.enc.util2)[0];
+  }
+
+  // 2. 1-step IRLS rigid re-alignment
+  const xvAligned = irlsRigidRealign(input.X_views, input.m_full, uHat, model.regionAlpha, model.rigidIdx);
+
+  // 3. Stage 1A LOO Coalition
+  let xCoal: number[][];
+  if (input.m_loo && input.m_loo.length === V) {
+    const qm: number[][] = Array.from({ length: R }, () => new Array(V + 1).fill(0));
+    for (let r = 0; r < R; r++) {
+      const g = softplus(model.fusion.logGamma[r]), th = relu(model.fusion.theta[r]);
+      const logits = [0]; for (let v = 0; v < V; v++) logits.push(g * relu(-uHat[v][r] - th));
+      const probs = softmax1D(logits); for (let m = 0; m <= V; m++) qm[r][m] = probs[m];
+    }
+    xCoal = Array.from({ length: N }, (_, k) => {
+      let ox = 0, oy = 0, oz = 0;
+      for (let r = 0; r < R; r++) {
+        const a = model.regionAlpha[k][r];
+        let rx = qm[r][0] * input.m_full[k][0], ry = qm[r][0] * input.m_full[k][1], rz = qm[r][0] * input.m_full[k][2];
+        for (let v = 0; v < V; v++) {
+          rx += qm[r][v + 1] * input.m_loo![v][k][0]; ry += qm[r][v + 1] * input.m_loo![v][k][1]; rz += qm[r][v + 1] * input.m_loo![v][k][2];
+        }
+        ox += a * rx; oy += a * ry; oz += a * rz;
+      }
+      return [ox, oy, oz];
+    });
+  } else { xCoal = input.m_full.map((p) => [p[0], p[1], p[2]]); }
+
+  // 4. Stage 1B Grazing-Rim + N_eff/Skew + Perspective Ray Fans
+  const gPos: number[][] = Array.from({ length: V }, (_, v) => Array.from({ length: R }, (_, r) => relu(uHat[v][r] + model.fusion.beta[r]) + 1e-2));
+  const nEffReg = new Array(R).fill(1);
+  for (let r = 0; r < R; r++) {
+    let s1 = 0, s2 = 0; for (let v = 0; v < V; v++) { s1 += gPos[v][r]; s2 += gPos[v][r] * gPos[v][r]; }
+    nEffReg[r] = (s1 * s1) / Math.max(s2, 1e-6);
+  }
+  const lamR = model.fusion.logitRay.map((x) => 0.02 + 0.23 * sigmoid(x));
+  const mu0R = model.fusion.logMu.map((x) => 0.05 + softplus(x));
+  const tauR = model.fusion.logTau.map((x) => softplus(x));
+  const rimR = model.fusion.logitRim.map((x) => 2.0 * sigmoid(x));
+  const alphaMult = softplus(model.fusion.logAlphaMult), alphaSkew = softplus(model.fusion.logAlphaSkew);
+  const dCam = 10.0 / (0.005 + 0.175 * sigmoid(model.fusion.logitKappaCam));
+  const dView = input.d_rays.map((d) => { const l = Math.max(Math.hypot(d[0], d[1], d[2]), 1e-8); return [d[0] / l, d[1] / l, d[2] / l]; });
+  let xcm = 0, ycm = 0, zcm = 0; for (let k = 0; k < N; k++) { xcm += xCoal[k][0]; ycm += xCoal[k][1]; zcm += xCoal[k][2]; }
+  xcm /= N; ycm /= N; zcm /= N;
+
+  const xRaw: number[][] = new Array(N), xStereo: number[][] = new Array(N), lminNorm: number[] = new Array(N);
+  for (let k = 0; k < N; k++) {
+    let lamV = 0, mu0V = 0, tauV = 0, rimV = 0, nEffV = 0;
+    for (let r = 0; r < R; r++) {
+      const a = model.regionAlpha[k][r];
+      lamV += lamR[r] * a; mu0V += mu0R[r] * a; tauV += tauR[r] * a; rimV += rimR[r] * a; nEffV += nEffReg[r] * a;
+    }
+    const nv = model.vertexNormals[k];
+    const nLen = Math.max(Math.hypot(nv[0], nv[1], nv[2]), 1e-8);
+    const nrm = [nv[0] / nLen, nv[1] / nLen, nv[2] / nLen];
+    const PT = new Float64Array(9), PR = new Float64Array(9), bP = new Float64Array(3), bSt = new Float64Array(3);
+    const xcK = xCoal[k];
+    let skewSum = 0;
+
+    for (let v = 0; v < V; v++) {
+      const xv = xvAligned[v][k];
+      const cx = xcm + dCam * dView[v][0] - xv[0], cy = ycm + dCam * dView[v][1] - xv[1], cz = zcm + dCam * dView[v][2] - xv[2];
+      const cl = Math.max(Math.hypot(cx, cy, cz), 1e-8);
+      const d = [cx / cl, cy / cl, cz / cl];
+      let gAgg = 0; for (let r = 0; r < R; r++) gAgg += gPos[v][r] * model.regionAlpha[k][r];
+      const wTan = input.vis[v][k] * gAgg, wRay = wTan * lamV;
+      const cosInc = Math.max(0.05, Math.min(1, Math.abs(d[0] * nrm[0]) + Math.abs(d[1] * nrm[1]) + Math.abs(d[2] * nrm[2])));
+      const wRim = wTan * Math.pow(cosInc, rimV);
+      const br = cross3(d, nrm); const bn = Math.hypot(br[0], br[1], br[2]);
+      const dx = xv[0] - xcK[0], dy = xv[1] - xcK[1], dz = xv[2] - xcK[2];
+      const dotD = dx * d[0] + dy * d[1] + dz * d[2];
+      const sx = dx - dotD * d[0], sy = dy - dotD * d[1], sz = dz - dotD * d[2];
+      skewSum += sx * sx + sy * sy + sz * sz;
+
+      if (bn > 1e-4) {
+        const bh = [br[0] / bn, br[1] / bn, br[2] / bn];
+        const th = cross3(d, bh);
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const tVal = wTan * bh[r] * bh[c] + wRim * th[r] * th[c];
+            const pVal = tVal + wRay * d[r] * d[c];
+            PT[r * 3 + c] += tVal; PR[r * 3 + c] += pVal; bP[r] += pVal * xv[c];
+          }
+          bSt[r] += (wTan * bh[r] * bh[0] + wRim * th[r] * th[0]) * dx + (wTan * bh[r] * bh[1] + wRim * th[r] * th[1]) * dy + (wTan * bh[r] * bh[2] + wRim * th[r] * th[2]) * dz;
+        }
+      } else {
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const dd = d[r] * d[c]; const tVal = wTan * ((r === c ? 1 : 0) - dd);
+            const pVal = tVal + wRay * dd; PT[r * 3 + c] += tVal; PR[r * 3 + c] += pVal; bP[r] += pVal * xv[c];
+          }
+          bSt[r] += wTan * ((r === 0 ? 1 : 0) - d[r] * d[0]) * dx + wTan * ((r === 1 ? 1 : 0) - d[r] * d[1]) * dy + wTan * ((r === 2 ? 1 : 0) - d[r] * d[2]) * dz;
+        }
+      }
+    }
+
+    const scale = Math.max(0.5 * (PT[0] + PT[4] + PT[8]) + 1e-6, 1e-6);
+    const lminRaw = Math.max(0, minEigenvalue3x3(PT[0], PT[1], PT[2], PT[4], PT[5], PT[8]));
+    lminNorm[k] = Math.max(0, Math.min(2 / 3, lminRaw / scale));
+    const muEff = Math.max(1e-3, mu0V * Math.exp(-tauV * lminRaw) * (1 + alphaMult * Math.pow(relu(3.5 - nEffV), 2) + alphaSkew * (skewSum / V)));
+    const A = new Float64Array(PR); A[0] += muEff; A[4] += muEff; A[8] += muEff;
+    bP[0] += muEff * xcK[0]; bP[1] += muEff * xcK[1]; bP[2] += muEff * xcK[2];
+    xRaw[k] = solve3x3(A, bP);
+    const ASt = new Float64Array(PT); ASt[0] += 1e-3; ASt[4] += 1e-3; ASt[8] += 1e-3;
+    const dSt = solve3x3(ASt, bSt); const dCap = Math.min(1, 2.5 / Math.max(Math.hypot(dSt[0], dSt[1], dSt[2]), 1e-6));
+    xStereo[k] = [xcK[0] + dSt[0] * dCap, xcK[1] + dSt[1] * dCap, xcK[2] + dSt[2] * dCap];
+  }
+
+  const diffRaw = xRaw.map((p, k) => [p[0] - xCoal[k][0], p[1] - xCoal[k][1], p[2] - xCoal[k][2]]);
+  const xStage1: number[][] = Array.from({ length: N }, (_, i) => {
+    let ox = xCoal[i][0], oy = xCoal[i][1], oz = xCoal[i][2];
+    const row = model.poissonInv[i]; for (let j = 0; j < N; j++) { const w = row[j]; ox += w * diffRaw[j][0]; oy += w * diffRaw[j][1]; oz += w * diffRaw[j][2]; }
+    return [ox, oy, oz];
+  });
+
+  // 5. 23-D Parallax + Profile/Frontal Chords
+  const parallax = computeParallaxFeatures(xStage1, xStereo, lminNorm, dView, model.regionAlpha);
+  const wObl: number[] = [], wFr: number[] = [];
+  let sObl = 0, sFr = 0;
+  for (let v = 0; v < V; v++) {
+    const sy = Math.abs(dView[v][0]), cy2 = Math.max(dView[v][2] * dView[v][2], 1e-4);
+    const vn = (input.vis[v][LM_TIP] + input.vis[v][LM_NASION] + input.vis[v][LM_SUBNASALE]) / 3;
+    wObl.push(sy * vn + 1e-4); sObl += wObl[v]; wFr.push(cy2 + 1e-4); sFr += wFr[v];
+  }
+  let profObs = 0, frAlar = 0, frNh = 0, oblNl = 0;
+  for (let v = 0; v < V; v++) {
+    const tip = xvAligned[v][LM_TIP], nas = xvAligned[v][LM_NASION], sub = xvAligned[v][LM_SUBNASALE];
+    const ax = sub3(sub, nas), al = Math.max(Math.hypot(ax[0], ax[1], ax[2]), 1e-6);
+    const ah = [ax[0] / al, ax[1] / al, ax[2] / al], vtn = sub3(tip, nas);
+    const pr = vtn[0] * ah[0] + vtn[1] * ah[1] + vtn[2] * ah[2];
+    const perp = Math.hypot(vtn[0] - pr * ah[0], vtn[1] - pr * ah[1], vtn[2] - pr * ah[2]);
+    const nl = Math.max(dist3(tip, nas), 1e-4), icd = Math.max(dist3(xvAligned[v][LM_EYE_IN_R], xvAligned[v][LM_EYE_IN_L]), 1e-4);
+    profObs += (wObl[v] / sObl) * ((perp / nl) / (Math.abs(dView[v][0]) + 0.15));
+    frAlar += (wFr[v] / sFr) * (dist3(xvAligned[v][LM_ALA_R], xvAligned[v][LM_ALA_L]) / icd);
+    frNh += (wFr[v] / sFr) * (dist3(sub, nas) / icd);
+    oblNl += (wObl[v] / sObl) * (nl / icd);
+  }
+  const pch = [...parallax, profObs, frAlar, frNh, oblNl];
+  const eRigid = computeRigidEpipolarResidual(xvAligned, dView, xStage1, model.rigidIdx);
+
+  // 6. Stage 2 3-Head Shared-Basis Heteroscedastic Sub-Ensemble + Harmonic H_sr + Scale Corrector
+  const zFlat = new Float64Array(R * (D + 1) + N * 3 + 23);
+  for (let r = 0; r < R; r++) {
+    const probs = softmax1D(uHat.map((row) => row[r]));
+    for (let d = 0; d < D; d++) { let s = 0; for (let v = 0; v < V; v++) s += probs[v] * h[v][r][d]; zFlat[r * D + d] = s; }
+    let us = 0; for (let v = 0; v < V; v++) us += uHat[v][r]; zFlat[R * D + r] = us / V;
+  }
+  let mx = 0, my = 0, mz = 0; for (let k = 0; k < N; k++) { mx += xStage1[k][0]; my += xStage1[k][1]; mz += xStage1[k][2]; }
+  mx /= N; my /= N; mz /= N;
+  const off = R * (D + 1);
+  for (let k = 0; k < N; k++) { zFlat[off + k * 3] = xStage1[k][0] - mx; zFlat[off + k * 3 + 1] = xStage1[k][1] - my; zFlat[off + k * 3 + 2] = xStage1[k][2] - mz; }
+  const pn = new Float64Array(23);
+  for (let p = 0; p < 23; p++) { pn[p] = (pch[p] - model.refiner.pMean[p]) / Math.max(model.refiner.pStd[p], 1e-4); zFlat[off + N * 3 + p] = pn[p]; }
+
+  const nHeads = model.refiner.heads.length;
+  const dEns = new Float64Array(N * 3);
+  let wTotal = 0;
+  for (let hi = 0; hi < nHeads; hi++) {
+    const hd = model.refiner.heads[hi];
+    const g = linear(linear(zFlat, hd.m0).map(gelu), hd.m3).map(gelu);
+    const zc = linear(g, hd.pcaH);
+    const sc = 0.06 * Math.tanh(linear(g, hd.scaleH)[0]);
+    const lv = Math.max(-4, Math.min(2, linear(g, hd.logVar)[0]));
+    const wh = Math.exp(-lv); wTotal += wh;
+    const c = new Float64Array(model.kModes);
+    for (let m = 0; m < model.kModes; m++) c[m] = 3 * model.refiner.scales[m] * Math.tanh(zc[m]);
+    const dh = new Float64Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      let dx = 0, dy = 0, dz = 0;
+      for (let m = 0; m < model.kModes; m++) {
+        dx += model.refiner.basis[i * 3][m] * c[m]; dy += model.refiner.basis[i * 3 + 1][m] * c[m]; dz += model.refiner.basis[i * 3 + 2][m] * c[m];
+      }
+      dh[i * 3] = dx; dh[i * 3 + 1] = dy; dh[i * 3 + 2] = dz;
+    }
+    // Harmonic ridge -> sheet elasticity H_sr
+    for (let si = 0; si < model.sheetIdx.length; si++) {
+      const sv = model.sheetIdx[si];
+      let px = 0, py = 0, pz = 0;
+      const hRow = model.HSr[si];
+      for (let ri = 0; ri < model.ridgeIdx.length; ri++) {
+        const rv = model.ridgeIdx[ri], hw = hRow[ri];
+        px += hw * dh[rv * 3]; py += hw * dh[rv * 3 + 1]; pz += hw * dh[rv * 3 + 2];
+      }
+      const nrm = model.vertexNormals[sv];
+      const dotC = dh[sv * 3] * nrm[0] + dh[sv * 3 + 1] * nrm[1] + dh[sv * 3 + 2] * nrm[2];
+      const dotP = px * nrm[0] + py * nrm[1] + pz * nrm[2];
+      dh[sv * 3] = dotC * nrm[0] + (px - dotP * nrm[0]);
+      dh[sv * 3 + 1] = dotC * nrm[1] + (py - dotP * nrm[1]);
+      dh[sv * 3 + 2] = dotC * nrm[2] + (pz - dotP * nrm[2]);
+    }
+    for (let i = 0; i < N; i++) {
+      dEns[i * 3] += wh * (dh[i * 3] + sc * (xStage1[i][0] - mx));
+      dEns[i * 3 + 1] += wh * (dh[i * 3 + 1] + sc * (xStage1[i][1] - my));
+      dEns[i * 3 + 2] += wh * (dh[i * 3 + 2] + sc * (xStage1[i][2] - mz));
+    }
+  }
+  for (let i = 0; i < N * 3; i++) dEns[i] /= Math.max(wTotal, 1e-6);
+
+  // Dual-Space Conformal OOD Gate
+  let confGate = 1.0;
+  if (input.useOodGate !== false) {
+    const og = model.refiner.oodGate;
+    const ze = relu((eRigid - og.e_q95) / (og.e_iqr + 1e-6));
+    const ce = Math.max(0.05, Math.min(1, Math.exp(-og.e_gamma * ze * ze)));
+    let cf = 1.0;
+    if (og.f_mu && og.f_prec && og.f_gamma > 0) {
+      let mah2 = 0;
+      for (let i = 0; i < 23; i++) {
+        let s = 0; for (let j = 0; j < 23; j++) s += og.f_prec[i][j] * (pn[j] - og.f_mu[j]);
+        mah2 += (pn[i] - og.f_mu[i]) * s;
+      }
+      const zd = relu((Math.sqrt(Math.max(mah2, 0)) - og.f_q95) / (og.f_iqr + 1e-6));
+      cf = Math.max(0.1, Math.min(1, Math.exp(-og.f_gamma * zd * zd)));
+    }
+    confGate = Math.max(0.05, Math.min(1, ce * cf));
+  }
+
+  const domain = input.domain ?? 'canonical';
+  const deltaTotal: number[][] = Array.from({ length: N }, (_, i) => {
+    const bx = domain === 'rdf' ? model.refiner.bReg[i][0] : 0;
+    const by = domain === 'rdf' ? model.refiner.bReg[i][1] : 0;
+    const bz = domain === 'rdf' ? model.refiner.bReg[i][2] : 0;
+    return [
+      (xStage1[i][0] - input.m_full[i][0]) + bx + confGate * (dEns[i * 3] - model.refiner.deltaIdMean[i][0]),
+      (xStage1[i][1] - input.m_full[i][1]) + by + confGate * (dEns[i * 3 + 1] - model.refiner.deltaIdMean[i][1]),
+      (xStage1[i][2] - input.m_full[i][2]) + bz + confGate * (dEns[i * 3 + 2] - model.refiner.deltaIdMean[i][2]),
+    ];
+  });
+
+  const guarded = localJacobianTopologyGuard(input.m_full, deltaTotal, model.triangles, model.adj1Ring, 0.1, 12);
+  return {
+    positions: guarded.positions, xStage1, eRigid, uHat,
+    retention: guarded.retention, flips: guarded.flips, confGate,
+    baryRatio: barycentricRatio(guarded.positions, model.baryReadout),
+  };
+}
