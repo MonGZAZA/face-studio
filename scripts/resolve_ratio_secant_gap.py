@@ -26,6 +26,65 @@ def cross_faces(mesh, faces):
     return np.cross(b - a, c - a)
 
 
+def loop_once(mesh, faces, operator, edge_opposites):
+    """One Loop subdivision step; return the refined mesh after flip checks."""
+    old = operator @ mesh
+    edge_points = {}
+    for edge, opposite in edge_opposites.items():
+        a, b = edge
+        if len(opposite) == 1:
+            edge_points[edge] = (mesh[a] + mesh[b]) * 0.5
+        else:
+            edge_points[edge] = (3 * (mesh[a] + mesh[b]) + mesh[opposite[0]] + mesh[opposite[1]]) / 8
+    refined = np.vstack([old, np.asarray(list(edge_points.values()))])
+    edge_ids = {edge: len(mesh) + i for i, edge in enumerate(edge_points)}
+    refined_faces = []
+    for a, b, c in faces:
+        ab, bc, ca = (edge_ids[tuple(sorted(e))] for e in ((a, b), (b, c), (c, a)))
+        refined_faces.extend(((a, ab, ca), (b, bc, ab), (c, ca, bc), (ab, bc, ca)))
+    refined_faces = np.asarray(refined_faces, dtype=np.int64)
+    parent_normals = cross_faces(mesh, faces)
+    refined_normals = cross_faces(refined, refined_faces)
+    parent_for_child = np.repeat(parent_normals, 4, axis=0)
+    flips = int(np.count_nonzero(np.einsum("ij,ij->i", parent_for_child, refined_normals) <= 0))
+    return refined, flips
+
+
+def loop_operator(vertex_count, faces):
+    edge_opposites = {}
+    neighbors = [set() for _ in range(vertex_count)]
+    for tri in faces:
+        a, b, c = map(int, tri)
+        for x, y, opposite in ((a, b, c), (b, c, a), (c, a, b)):
+            edge = tuple(sorted((x, y)))
+            edge_opposites.setdefault(edge, []).append(opposite)
+            neighbors[x].add(y)
+            neighbors[y].add(x)
+    boundary_neighbors = [set() for _ in range(vertex_count)]
+    for (a, b), opposite in edge_opposites.items():
+        if len(opposite) == 1:
+            boundary_neighbors[a].add(b)
+            boundary_neighbors[b].add(a)
+        elif len(opposite) != 2:
+            raise AssertionError("Loop topology is nonmanifold")
+    operator = np.zeros((vertex_count, vertex_count), dtype=np.float64)
+    for v, adjacent in enumerate(neighbors):
+        boundary = boundary_neighbors[v]
+        if boundary:
+            if len(boundary) != 2:
+                raise AssertionError("Loop boundary vertex does not have two boundary neighbors")
+            operator[v, v] = 0.75
+            for n in boundary:
+                operator[v, n] += 0.125
+        else:
+            valence = len(adjacent)
+            beta = 3 / 16 if valence == 3 else 3 / (8 * valence)
+            operator[v, v] = 1 - valence * beta
+            for n in adjacent:
+                operator[v, n] += beta
+    return operator, edge_opposites
+
+
 def anchor_charts(template, faces):
     charts = []
     for anchor, direction in zip(ANCHORS, (-1, 1, 1, -1), strict=True):
@@ -95,8 +154,12 @@ def ledger(scan, target_vertex, target_flat, target_pn, pred_vertex, pred_flat, 
 
 def main():
     rows = {}
+    loop_target_cache = {}
+    loop_flip_audit = {"targetChildFaceFlips": 0, "predictionChildFaceFlips": 0,
+                       "evaluatedTargetMeshes": 0, "evaluatedPredictionMeshes": 0}
     with np.load(ROOT / "research-data/cgf-geometric-cache.npz", allow_pickle=False) as cache:
         faces = cache["triangles"].astype(np.int64)
+        loop_w, loop_edges = loop_operator(len(cache["template"]), faces)
         charts = anchor_charts(cache["template"], faces)
         for split, (prefix, expected) in SPLITS.items():
             b0 = json.loads((PAPER / f"b0_{split}_predictions.json").read_text(encoding="utf-8"))["rows"]
@@ -118,14 +181,33 @@ def main():
                     target = cache[f"{prefix}_b_target"][i].astype(float)
                     tf, tp = pn_anchors(target, faces, charts)
                     pf, pp = pn_anchors(pred, faces, charts)
+                    pred_loop, pred_flips = loop_once(pred, faces, loop_w, loop_edges)
+                    target_key = (split, sid)
+                    if target_key not in loop_target_cache:
+                        loop_target_cache[target_key] = loop_once(target, faces, loop_w, loop_edges)
+                        loop_target, target_flips = loop_target_cache[target_key]
+                        loop_flip_audit["targetChildFaceFlips"] += target_flips
+                        loop_flip_audit["evaluatedTargetMeshes"] += 1
+                    else:
+                        target_loop, target_flips = loop_target_cache[target_key]
+                    loop_flip_audit["predictionChildFaceFlips"] += pred_flips
+                    loop_flip_audit["evaluatedPredictionMeshes"] += 1
                     scan = float(cache[f"{prefix}_b_ref_ratio"][i])
                     sample = ledger(scan, ratio(target[ANCHORS]), ratio(tf), ratio(tp),
                                     ratio(pred[ANCHORS]), ratio(pf), ratio(pp))
+                    if target_flips == 0 and pred_flips == 0:
+                        sample["targetLoopOnceRatioApe"] = float(ape(ratio(target_loop[ANCHORS]), scan))
+                        sample["targetLoopOnceRecoveryPp"] = float(
+                            ape(ratio(target[ANCHORS]), scan) - sample["targetLoopOnceRatioApe"])
+                        sample["predictionLoopOnceRatioApe"] = float(ape(ratio(pred_loop[ANCHORS]), scan))
+                        sample["predictionLoopOnceRecoveryPp"] = float(
+                            ape(ratio(pred[ANCHORS]), scan) - sample["predictionLoopOnceRatioApe"])
                     samples.append({"subject": sid, **sample})
                 rng = np.random.default_rng(1713)
                 ids = rng.integers(expected, size=(10_000, expected))
                 summary = {}
-                for key in samples[0].keys() - {"subject"}:
+                common_keys = set.intersection(*(set(sample) for sample in samples)) - {"subject"}
+                for key in common_keys:
                     values = np.array([row[key] for row in samples])
                     summary[key] = {"mean": float(values.mean()),
                                     "ci95": np.quantile(values[ids].mean(axis=1), [.025, .975]).tolist()}
@@ -135,9 +217,12 @@ def main():
     OUT.write_text(json.dumps({"bootstrapResamples": 10_000, "endpointCharts": charts.tolist(),
         "chartWeights": [.8, .1, .1], "triangleFlipsInEvaluatedPredictions": 0,
         "pnOrientationCheck": "At evaluated points in each of the four endpoint patches",
+        "loopSubdivision": {"method": "One standard Loop step; original vertex anchors use Loop-updated positions. All four child faces per parent are checked against parent orientation for every target and prediction.",
+                            "flipAudit": loop_flip_audit,
+                            "scoringStatus": "reported only for rows where both target and prediction have zero child-face flips; missing for any split/model with a flip"},
         "additiveLedger": "Observed gap = coarse target discrepancy + curvature and chart term + curved reconstruction interaction.",
         "interpretation": "The chart is fixed without scan fitting. Vertex-interpolating PN preserves the original endpoint vertices exactly. Interior samples are a changed readout; the flat control isolates cubic curvature. The accounting is path-dependent and is not a unique causal allocation.",
-        "splits": rows}, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        "loopFlipAudit": loop_flip_audit, "splits": rows}, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(OUT)
 
 
