@@ -515,10 +515,78 @@
 .scan-distance-warn {
   display: inline-block;
   margin-top: 4px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(246, 201, 106, 0.18);
-  color: #f6c96a;
-  font-size: 11px;
-  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(180, 83, 9, 0.92);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
 }
+
+/* Calm Clinical Studio — 5-segment checklist & 5-slot retake filmstrip */
+.scan-checklist {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(22, 22, 21, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.scan-check-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.scan-check-seg.is-done {
+  background: #15803D;
+  color: #FFFFFF;
+}
+
+.scan-filmstrip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--safe-b) + 12px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(22, 22, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.scan-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: default;
+  padding: 0;
+}
+.scan-slot.is-done { cursor: pointer; color: #FFFFFF; }
+.scan-slot__thumb {
+  width: 38px;
+  height: 48px;
+  border-radius: 7px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+.scan-slot.is-done .scan-slot__thumb { border-color: #15803D; }
+.scan-slot__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan-slot__empty { width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, 0.35); }
+.scan-slot__label { font-size: 10.5px; font-weight: 500; white-space: nowrap; }
+.scan-root--scanning .scan-prompt { bottom: calc(var(--safe-b) + 106px); }

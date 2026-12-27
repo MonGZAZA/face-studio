@@ -291,6 +291,18 @@ export class CaptureController {
   /** The best view per bin first, then the shape-only extras. */
   result(): ScanResult | null { return makeScanResult([...this.views(), ...this.extraViews()], 'scan', this.pitchRef ?? 0); }
 
+  /** Clear all captured views for a single angle bucket (used for 1-tap retake in the filmstrip). */
+  clearSide(side: BinSide): void {
+    for (const b of BINS) {
+      if (b.side !== side) continue;
+      this.bins.set(b.id, { view: null, score: 0, lastGrab: -Infinity, extras: [] });
+      this.skipped.delete(b.id);
+    }
+    this.doneReason = null;
+    this.phase = side === 'center' ? 'frontal' : side;
+    this.phaseActiveMs = 0;
+  }
+
   /** Finish early (UI "Finish now"). Returns the result, or null when nothing was captured. */
   finish(): ScanResult | null {
     if (!this.views().length) return null;

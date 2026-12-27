@@ -13,7 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ScanLogger, downloadScanLog, isDebugEnabled } from './scanLog';
 import type { ScanResult } from '../core/types';
 import { getLang, tr, useLang } from '../i18n';
-import { CaptureController, scanDetail, type ScanStatus, type TurnDirection } from './captureController';
+import { CaptureController, scanDetail, type BinSide, type ScanStatus, type TurnDirection } from './captureController';
 import { BurstMedianBuffer } from './burstMedian';
 import { MIN_RECOMMENDED_DISTANCE_CM } from './liveGuidanceBridge';
 import { playCue, playDone, playProblem, playTick, setScanVoice, speak, stopSpeaking, unlockScanSounds } from './scanSounds';
@@ -80,6 +80,7 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
   const [trackerStalled, setTrackerStalled] = useState(false);
   useEffect(() => subscribeDetectorProgress(setLoad), []);
   const [status, setStatus] = useState<ScanStatus | null>(null);
+  const [slotThumbs, setSlotThumbs] = useState<Partial<Record<BinSide, string>>>({});
   const [tooCloseWarn, setTooCloseWarn] = useState(false);
   const [pulseBin, setPulseBin] = useState(0);
   const [alertPulse, setAlertPulse] = useState(0); // bumps whenever the user should look back at the screen (flashes the frame)
@@ -387,7 +388,23 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
       }
       drawMesh(landmarks, vw, vh);
       movePointer(st);
-      if (st.capturedBin) { haptic(12); playTick(); setPulseBin((n) => n + 1); }
+      if (st.capturedBin) {
+        haptic(12); playTick(); setPulseBin((n) => n + 1);
+        const side = st.bins.find((b) => b.id === st.capturedBin)?.side;
+        if (side) {
+          try {
+            const c = document.createElement('canvas');
+            c.width = 72; c.height = 96;
+            const ctx = c.getContext('2d');
+            if (ctx) {
+              ctx.translate(72, 0); ctx.scale(-1, 1);
+              ctx.drawImage(video, 0, 0, 72, 96);
+              const url = c.toDataURL('image/jpeg', 0.65);
+              setSlotThumbs((prev) => ({ ...prev, [side]: url }));
+            }
+          } catch { /* thumbnail optional */ }
+        }
+      }
       if (import.meta.env.DEV && location.protocol === 'https:' && now - lastDevLog > 1000) {
         lastDevLog = now;
         const p = st.pose;
@@ -426,6 +443,17 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
     const result = ctrl.finish();
     if (result) complete(result, 'manual');
   }, [complete]);
+
+  const retakeSlot = useCallback((side: BinSide) => {
+    const ctrl = ctrlRef.current;
+    if (!ctrl) return;
+    ctrl.clearSide(side);
+    setSlotThumbs((prev) => {
+      const next = { ...prev };
+      delete next[side];
+      return next;
+    });
+  }, []);
 
   const cancel = useCallback(() => {
     loggerRef.current?.end(null, 'cancel', lastElapsed.current);
@@ -492,14 +520,32 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
               <CloseIcon />
             </button>
             <div className="scan-top__progress" aria-label={tr('Scan progress')}>
-              {stage.kind === 'scanning' && status ? `${Math.round(status.progress * 100)}%` : ''}
+              {stage.kind === 'scanning' && status ? (
+                <div className="scan-checklist" role="list" aria-label={getLang() === 'th' ? 'มุมที่บันทึกแล้ว' : 'Captured angles'}>
+                  {([
+                    ['center', getLang() === 'th' ? 'ตรง' : 'Center'],
+                    ['left', getLang() === 'th' ? 'ซ้าย' : 'Left'],
+                    ['right', getLang() === 'th' ? 'ขวา' : 'Right'],
+                    ['up', getLang() === 'th' ? 'เงย' : 'Up'],
+                    ['down', getLang() === 'th' ? 'ก้ม' : 'Down'],
+                  ] as const).map(([side, label]) => {
+                    const done = status.bins.some((b) => b.side === side && b.filled);
+                    return (
+                      <span key={side} role="listitem" className={`scan-check-seg${done ? ' is-done' : ''}`}>
+                        {done && <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" /></svg>}
+                        <span>{label}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              ) : ''}
               {stage.kind === 'scanning' && status && (() => {
                 const d = scanDetail(status);
                 return <span className={`scan-detail scan-detail--${d.level}`}>{d.en}<small>{d.th}</small></span>;
               })()}
               {stage.kind === 'scanning' && tooCloseWarn && (
                 <span className="scan-distance-warn" role="status">
-                  {getLang() === 'th' ? 'ขยับออกห่างจากกล้องเล็กน้อย (< 35 ซม.)' : 'Move slightly farther back (< 35 cm)'}
+                  {getLang() === 'th' ? 'ขยับโทรศัพท์ออกห่างอีกเล็กน้อย (ประมาณช่วงแขน)' : "Move the phone slightly further back (arm's length)"}
                 </span>
               )}
             </div>
@@ -558,6 +604,37 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
               </>
             )}
           </div>
+
+          {stage.kind === 'scanning' && status && (
+            <div className="scan-filmstrip" role="group" aria-label={getLang() === 'th' ? 'ภาพที่ถ่ายไว้ (แตะเพื่อถ่ายใหม่)' : 'Captured angles (tap to retake)'}>
+              {([
+                ['center', getLang() === 'th' ? 'หน้าตรง' : 'Center'],
+                ['left', getLang() === 'th' ? 'ซ้าย' : 'Left'],
+                ['right', getLang() === 'th' ? 'ขวา' : 'Right'],
+                ['up', getLang() === 'th' ? 'เงยขึ้น' : 'Chin Up'],
+                ['down', getLang() === 'th' ? 'ก้มลง' : 'Chin Down'],
+              ] as const).map(([side, label]) => {
+                const done = status.bins.some((b) => b.side === side && b.filled);
+                const thumb = slotThumbs[side];
+                return (
+                  <button
+                    key={side}
+                    type="button"
+                    className={`scan-slot${done ? ' is-done' : ''}`}
+                    disabled={!done}
+                    onClick={() => retakeSlot(side)}
+                    aria-label={done ? (getLang() === 'th' ? `ถ่ายมุม${label}ใหม่` : `Retake ${label}`) : label}
+                    title={done ? (getLang() === 'th' ? 'แตะเพื่อถ่ายมุมนี้ใหม่' : 'Tap to retake this angle') : label}
+                  >
+                    <span className="scan-slot__thumb">
+                      {thumb ? <img src={thumb} alt="" /> : <span className="scan-slot__empty" aria-hidden="true" />}
+                    </span>
+                    <span className="scan-slot__label">{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </>
       )}
 

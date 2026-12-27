@@ -70,6 +70,7 @@ import {
 export interface StudioScreenProps {
   model: FaceModel;
   onExit(): void;
+  onRetake?(): void;
   /**
    * Lets the app route the system Back gesture / browser Back to the studio's own Back (which
    * confirms before discarding edits). Called with null on unmount.
@@ -108,7 +109,7 @@ function safeApply(engine: EditEngine, params: EditParams, natural: boolean, mod
   }
 }
 
-export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
+export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreenProps) {
   const reduced = useReducedMotion();
   const lang = useLang();
 
@@ -1459,9 +1460,9 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
           </div>
 
           <div className="view-row" role="toolbar" aria-label={tr('Display')}>
-            {([['photo', 'Photo'], ['clay', 'Clay'], ['heat', 'Change map']] as const).map(([m, label]) => (
+            {([['photo', 'Photo'], ['clay', 'Smooth Clay'], ['heat', 'Change Map']] as const).map(([m, label]) => (
               <button key={m} type="button" className={`hair-chip${displayMode === m ? ' is-on' : ''}`} aria-pressed={displayMode === m}
-                onClick={() => setDisplayMode(m)}>{tr(label)}</button>
+                onClick={() => setDisplayMode(m)}>{label === 'Photo' ? tr('Photo') : label}</button>
             ))}
             <button type="button" className={`hair-chip${sideBySide ? ' is-on' : ''}`} aria-pressed={sideBySide}
               onClick={() => { const on = !sideBySide; setSideBySide(on); if (on) setSplit(false); }}>
@@ -1472,8 +1473,8 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               {tr('Measure')}
             </button>
             <span className="view-row__sep" aria-hidden="true" />
-            {([['front', 'Front'], ['right', '¾ R'], ['left', '¾ L'], ['profileRight', 'Profile R'], ['profile', 'Profile L'], ['base', 'Below']] as const).map(([v, label]) => (
-              <button key={v} type="button" className="hair-chip" onClick={() => { viewer.current?.setView(v); setViewOpen(false); }}>{tr(label)}</button>
+            {([['front', 'Front'], ['left', 'Left 45°'], ['right', 'Right 45°'], ['profile', 'Profile'], ['base', 'Base']] as const).map(([v, label]) => (
+              <button key={v} type="button" className="hair-chip" onClick={() => { viewer.current?.setView(v); setViewOpen(false); }}>{label}</button>
             ))}
           </div>
           </div>
@@ -1631,6 +1632,8 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
               before={metricsBefore}
               after={metricsAfter}
               stats={model.stats}
+              onRetake={onRetake}
+              onHighlightMeasurement={(verts) => viewer.current?.setHighlight(verts)}
               depthNote={depthEvidenceText(depthEvidence(model), getLang() === 'th')}
               recovery={{
                 idx: recoveryIdx,

@@ -40,8 +40,8 @@ describe('stylesheets', () => {
     }
     expect(bad).toEqual([]);
   });
-  it('declares the dark colour scheme so native controls (select, scrollbars) match', () => {
-    expect(main).toContain('color-scheme: dark;');
+  it('declares the light daylight colour scheme so native controls (select, scrollbars) match', () => {
+    expect(main).toContain('color-scheme: light;');
   });
   it('has a forced-colors (high contrast) block that gives the custom controls borders and keeps the slider and meter marks visible', () => {
     const at = main.indexOf('@media (forced-colors: active) {');

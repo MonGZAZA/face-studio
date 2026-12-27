@@ -65,16 +65,11 @@ const EDGE_FADE_CM = 2.2;
 
 /** Background used both by CSS (styles.css .viewer) and the snapshot compositor. */
 export function paintViewerBackground(ctx: CanvasRenderingContext2D, w: number, h: number): void {
-  const g = ctx.createRadialGradient(w * 0.5, h * 0.42, 0, w * 0.5, h * 0.42, Math.hypot(w, h) * 0.62);
-  g.addColorStop(0, '#2B303E');
-  g.addColorStop(0.5, '#1A1E28');
-  g.addColorStop(1, '#0D1016');
+  const g = ctx.createRadialGradient(w * 0.5, h * 0.42, 0, w * 0.5, h * 0.42, Math.hypot(w, h) * 0.65);
+  g.addColorStop(0, '#F2F0EA');
+  g.addColorStop(0.65, '#EBE8E0');
+  g.addColorStop(1, '#E2DFD6');
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  const glow = ctx.createRadialGradient(w * 0.5, h * 0.95, 0, w * 0.5, h * 0.95, w * 0.7);
-  glow.addColorStop(0, 'rgba(192,110,100,0.16)');
-  glow.addColorStop(1, 'rgba(192,110,100,0)');
-  ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 }
 

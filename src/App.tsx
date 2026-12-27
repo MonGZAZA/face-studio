@@ -225,19 +225,40 @@ export default function App() {
     void runReconstruct(result, id);
   }, [runReconstruct]);
 
-  const handleUpload = useCallback(async (file: File) => {
+  const handleUpload = useCallback(async (files: File[]) => {
     const id = ++job.current;
-    setPhase({ kind: 'processing', title: 'Reading your photo', stage: 'Finding your face', fraction: null });
+    const list = files.slice(0, 5);
+    if (list.length === 0) return;
+    setPhase({ kind: 'processing', title: list.length > 1 ? 'Reading your photos' : 'Reading your photo', stage: 'Finding your face', fraction: null });
     try {
       const { detectPhoto } = await loadScan();
-      const result = await detectPhoto(file);
+      const collected: ScanResult['views'] = [];
+      let baseRef: ScanResult | null = null;
+      for (let i = 0; i < list.length; i++) {
+        if (job.current !== id) return;
+        const r = await detectPhoto(list[i]);
+        if (r && r.views.length > 0) {
+          collected.push(...r.views);
+          if (!baseRef) baseRef = r;
+        }
+        setPhase({
+          kind: 'processing',
+          title: list.length > 1 ? 'Reading your photos' : 'Reading your photo',
+          stage: 'Finding your face',
+          fraction: (i + 1) / list.length,
+        });
+      }
       if (job.current !== id) return;
-      if (!result || result.views.length === 0) { track('photo_no_face'); goWelcome(MSG_NO_FACE); return; }
+      if (collected.length === 0 || !baseRef) { track('photo_no_face'); goWelcome(MSG_NO_FACE); return; }
       track('photo_upload');
-      await runReconstruct(result, id);
+      const combined: ScanResult = {
+        ...baseRef,
+        views: collected,
+        source: collected.length >= 5 ? 'scan' : 'photo',
+      };
+      await runReconstruct(combined, id);
     } catch (err) {
       console.error(err);
-      // A file that cannot be read is not "no face in the photo"; a tracker that could not load is a connection problem.
       if (job.current === id) goWelcome((err as Error)?.name === 'PhotoDecodeError' ? MSG_BAD_FILE : MSG_NO_FACE);
     }
   }, [goWelcome, runReconstruct]);
@@ -306,7 +327,7 @@ export default function App() {
         <WelcomeScreen
           error={phase.error}
           onScan={() => withConsent(() => { job.current++; track('scan_start'); setPhase({ kind: 'scan' }); })}
-          onUpload={(f) => withConsent(() => void handleUpload(f))}
+          onUpload={(files) => withConsent(() => void handleUpload(files))}
           onSample={() => void handleSample()}
           onDismissError={() => setPhase({ kind: 'welcome' })}
         />
@@ -328,7 +349,13 @@ export default function App() {
       return (
         <ErrorBoundary onReset={() => goWelcome()}>
           <Suspense fallback={fallback}>
-            <StudioScreen key={phase.key} model={phase.model} onExit={() => goWelcome()} bindBack={bindStudioBack} />
+            <StudioScreen
+              key={phase.key}
+              model={phase.model}
+              onExit={() => goWelcome()}
+              onRetake={() => { job.current++; track('scan_start'); setPhase({ kind: 'scan' }); }}
+              bindBack={bindStudioBack}
+            />
           </Suspense>
         </ErrorBoundary>
       );

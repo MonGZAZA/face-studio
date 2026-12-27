@@ -1,6 +1,6 @@
-/** First screen: brand, one-line promise, one obvious primary action. */
+/** First screen: calm editorial clarity, two unmistakable actions, local privacy guarantee. */
 import { useRef } from 'react';
-import { ChomMark, IconCamera, IconClose, IconLock, IconUpload } from '../ui/icons';
+import { IconCamera, IconClose, IconLock, IconUpload } from '../ui/icons';
 import { tr, useLang } from '../i18n';
 import { LangSwitch } from '../ui/LangSwitch';
 import { publicUrl } from '../basePath';
@@ -9,7 +9,7 @@ import { forgetEverythingSaved } from '../chom/forget';
 export interface WelcomeScreenProps {
   error?: string;
   onScan(): void;
-  onUpload(file: File): void;
+  onUpload(files: File[]): void;
   onSample(): void;
   onDismissError(): void;
 }
@@ -17,37 +17,41 @@ export interface WelcomeScreenProps {
 export function WelcomeScreen({ error, onScan, onUpload, onSample, onDismissError }: WelcomeScreenProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const lang = useLang();
-  const sub = (th: string) => (lang === 'th' ? null : <small lang="th">{th}</small>);
+  const th = lang === 'th';
+
   return (
     <main className="welcome screen-enter">
-      <div className="welcome-glow" aria-hidden="true" />
       <LangSwitch className="welcome-lang" />
-      {/* Desktop hero visual (hidden on phones): the demo face with a scanning sweep. */}
+
       <button type="button" className="welcome-visual" onClick={onSample} aria-label={tr('Try with a sample face')}>
         <img src={publicUrl('demo/demo-face-2.jpg')} alt="" />
-        <span className="wv-sweep" aria-hidden="true" />
-        <span className="wv-chip wv-chip-a">{lang === 'th' ? 'ความเป็นธรรมชาติ 97' : 'Naturalness 97'}</span>
-        <span className="wv-chip wv-chip-b">{lang === 'th' ? 'เสริมจมูก · Open Recon' : 'Rhinoplasty · Open Recon'}</span>
-        <span className="wv-chip wv-chip-c">{lang === 'th' ? 'ดูการฟื้นตัว · สัปดาห์ที่ 1' : 'Recovery · Week 1'}</span>
-        <span className="wv-caption">{lang === 'th' ? 'ใบหน้าตัวอย่างที่สร้างด้วย AI · แตะเพื่อลอง' : 'AI-generated sample face · tap to try'}</span>
+        <span className="wv-caption">
+          {th ? 'ใบหน้าตัวอย่าง · แตะเพื่อลอง' : 'Sample studio portrait · tap to preview'}
+        </span>
       </button>
+
       <header className="welcome-brand">
-        <ChomMark size={60} />
+        <span className="welcome-eyebrow">{th ? 'โฉม · สตูดิโอใบหน้า' : 'CHOM Face Studio'}</span>
         <h1 className="welcome-title">
-          CHOM <span>Face Studio</span>
+          {th ? 'วิเคราะห์ใบหน้า 3 มิติ' : '3D Face Studio'}
         </h1>
-        <p className="welcome-th" lang="th">โฉม · สตูดิโอใบหน้า</p>
       </header>
 
       <section className="welcome-hero">
-        <p className="welcome-lede">{tr('See your refined look in 3D before you decide.')}</p>
-        <p className="welcome-sub">{tr('A 20-second scan builds a 3D model of your face. Then fine-tune nose, eyes, lips and jaw with natural-looking limits.')}</p>
+        <p className="welcome-lede">
+          {th ? 'สร้างโมเดลใบหน้า 3 มิติจากภาพ 5 มุม' : 'Create your 3D face model in 5 photos'}
+        </p>
+        <p className="welcome-sub">
+          {th
+            ? 'ถ่ายจากกล้องหรืออัปโหลดภาพถ่าย 5 มุมเพื่อสร้างโมเดล 3 มิติที่แม่นยำและดูค่าการวัดได้ทันที'
+            : 'Processed 100% privately on your device—photos never leave your browser.'}
+        </p>
         <ol className="welcome-steps" aria-label={tr('How it works')}>
-          <li><span className="step-num">1</span><span>{tr('Scan')}</span>{sub('สแกน')}</li>
+          <li><span className="step-num">1</span><span>{th ? 'ถ่าย 5 มุม' : '5 Angles'}</span></li>
           <li aria-hidden="true" className="step-line" />
-          <li><span className="step-num">2</span><span>{tr('Refine')}</span>{sub('ปรับ')}</li>
+          <li><span className="step-num">2</span><span>{th ? 'ดูโมเดล 3D' : '3D Model'}</span></li>
           <li aria-hidden="true" className="step-line" />
-          <li><span className="step-num">3</span><span>{tr('Compare')}</span>{sub('เปรียบเทียบ')}</li>
+          <li><span className="step-num">3</span><span>{th ? 'วัดสัดส่วน' : 'Measurements'}</span></li>
         </ol>
       </section>
 
@@ -62,35 +66,46 @@ export function WelcomeScreen({ error, onScan, onUpload, onSample, onDismissErro
 
       <section className="welcome-actions">
         <button className="btn btn-primary btn-xl" onClick={onScan} autoFocus>
-          <IconCamera size={22} />
-          {tr('Scan my face')}
+          <IconCamera size={20} />
+          {th ? 'ใช้กล้องถ่าย' : 'Use Camera'}
         </button>
         <button className="btn btn-secondary btn-lg" onClick={() => fileRef.current?.click()}>
-          <IconUpload size={20} />
-          {tr('Upload a photo')}
+          <IconUpload size={19} />
+          {th ? 'อัปโหลด 5 ภาพ' : 'Upload 5 Photos'}
         </button>
         <input
           ref={fileRef}
           type="file"
           accept="image/*"
+          multiple
           hidden
           onChange={(e) => {
-            const f = e.target.files?.[0];
+            const list = e.target.files ? Array.from(e.target.files).slice(0, 5) : [];
             e.target.value = '';
-            if (f) onUpload(f);
+            if (list.length > 0) onUpload(list);
           }}
         />
-        <button className="btn-link" onClick={onSample}>{tr('Try with a sample face')}</button>
+        <button className="btn-link" onClick={onSample}>
+          {th ? 'ลองใช้ใบหน้าตัวอย่าง' : 'Try with a sample face'}
+        </button>
         <p className="privacy-note">
-          <IconLock size={15} />
-          {tr('Your face never leaves your phone')}
+          <IconLock size={14} />
+          {th ? 'ประมวลผลบนเครื่องของคุณเท่านั้น ไม่มีการอัปโหลดภาพ' : '100% local in your browser. Zero uploads.'}
         </p>
-        <button type="button" className="btn-link" onClick={() => {
-          if (!window.confirm(tr('Delete everything this app saved on this device (your consent, saved looks and settings)? Your face is never stored. The page will reload.'))) return;
-          forgetEverythingSaved();
-          window.location.reload();
-        }}>{tr('Delete my saved data from this device')}</button>
-        <p className="disclaimer-note">{tr('A visual simulation, not a medical prediction. Real results depend on your anatomy. Always consult a licensed surgeon.')}</p>
+        <button
+          type="button"
+          className="btn-link"
+          onClick={() => {
+            if (!window.confirm(tr('Delete everything this app saved on this device (your consent, saved looks and settings)? Your face is never stored. The page will reload.'))) return;
+            forgetEverythingSaved();
+            window.location.reload();
+          }}
+        >
+          {th ? 'ลบข้อมูลที่บันทึกไว้บนเครื่องนี้' : 'Delete saved data'}
+        </button>
+        <p className="disclaimer-note">
+          {tr('A visual simulation, not a medical prediction. Real results depend on your anatomy. Always consult a licensed surgeon.')}
+        </p>
       </section>
     </main>
   );
