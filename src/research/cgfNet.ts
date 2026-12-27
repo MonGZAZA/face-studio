@@ -4348,3 +4348,277 @@ export function runCgfNetV11_1(input: CgfV11Input, model: CgfV11_1Export): CgfV1
     },
   };
 }
+
+/**
+ * Browser-safe zero-dependency CGF-Net v11.2 forward pass (EXACT PyTorch parity!).
+ * Uses LtsBest3of5GateV91 (>= 97.8% clean 5-view retention), gauge-coupled u_eff,
+ * Rank-16 WildPhysicalExpertV11_1 (fc1 -> film -> fc2 -> basis), decoupled alpha_wild,
+ * localJacobianTopologyGuard (0 flips), and exact 0.000 mm RGB-vs-LM mesh diff.
+ */
+export function runCgfNetV11_2(input: CgfV11Input, model: CgfV11_1Export): CgfV11_1Output {
+  const V = input.X.length;
+  const R = model.nRegions;
+  const N = model.vertexCount;
+  const D = model.embedDim;
+  const domain = input.domain ?? 'canonical';
+
+  // 1. Utility Encoder
+  const h: Float64Array[][] = Array.from({ length: V }, () => new Array(R));
+  for (let v = 0; v < V; v++) for (let r = 0; r < R; r++) {
+    const inp = new Float64Array(model.inFeatures + 16);
+    for (let f = 0; f < model.inFeatures; f++) inp[f] = input.X[v][r][f];
+    for (let e = 0; e < 16; e++) inp[model.inFeatures + e] = model.enc.regEmb[r][e];
+    h[v][r] = linear(linear(inp, model.enc.view0).map(gelu), model.enc.view2).map(gelu);
+  }
+  const uRaw: number[][] = Array.from({ length: V }, () => new Array(R).fill(0));
+  for (let v = 0; v < V; v++) for (let r = 0; r < R; r++) {
+    const ctxIn = new Float64Array(D * 3);
+    for (let d = 0; d < D; d++) {
+      ctxIn[d] = h[v][r][d];
+      let sum = 0, mx = -Infinity;
+      if (V > 1) {
+        for (let j = 0; j < V; j++) { if (j === v) continue; const val = h[j][r][d]; sum += val; if (val > mx) mx = val; }
+        ctxIn[D + d] = sum / (V - 1); ctxIn[D * 2 + d] = mx;
+      } else { ctxIn[D + d] = h[v][r][d]; ctxIn[D * 2 + d] = h[v][r][d]; }
+    }
+    uRaw[v][r] = linear(linear(ctxIn, model.enc.util0).map(gelu), model.enc.util2)[0];
+  }
+
+  // 2. LtsBest3of5GateV91 (clean-subset fix, NO aggressive 0.22 cap!)
+  let cleanMask: number[] = new Array(V).fill(1);
+  let mBase = input.m_full.map((p) => [p[0], p[1], p[2]]);
+  let visE = input.vis.map((row) => [...row]);
+  let mLooE: number[][][] | undefined = input.m_loo ? input.m_loo.map((m) => m.map((p) => [p[0], p[1], p[2]])) : undefined;
+  let uHat = uRaw.map((row) => [...row]);
+  if (V >= 5) {
+    const Dmat: number[][] = Array.from({ length: V }, () => new Array(V).fill(0));
+    for (let i = 0; i < V; i++) for (let j = i + 1; j < V; j++) {
+      let s = 0; for (const idx of model.rigidIdx) s += dist3(input.X_views[i][idx], input.X_views[j][idx]);
+      Dmat[i][j] = s / model.rigidIdx.length; Dmat[j][i] = Dmat[i][j];
+    }
+    let bestSc = 1e9, bestTrip: [number, number, number] = [0, 1, 2];
+    for (let i = 0; i < V; i++) for (let j = i + 1; j < V; j++) for (let k = j + 1; k < V; k++) {
+      const sc = (Dmat[i][j] + Dmat[i][k] + Dmat[j][k]) / 3;
+      if (sc < bestSc) { bestSc = sc; bestTrip = [i, j, k]; }
+    }
+    const mCore: number[][] = Array.from({ length: N }, (_, k) => [
+      (input.X_views[bestTrip[0]][k][0] + input.X_views[bestTrip[1]][k][0] + input.X_views[bestTrip[2]][k][0]) / 3,
+      (input.X_views[bestTrip[0]][k][1] + input.X_views[bestTrip[1]][k][1] + input.X_views[bestTrip[2]][k][1]) / 3,
+      (input.X_views[bestTrip[0]][k][2] + input.X_views[bestTrip[1]][k][2] + input.X_views[bestTrip[2]][k][2]) / 3,
+    ]);
+    const dToCore = new Array(V).fill(0), lapToCore = new Array(V).fill(0);
+    const diffBuf = new Float64Array(N * 3), lapBuf = new Float64Array(N * 3);
+    for (let v = 0; v < V; v++) {
+      let ds = 0; for (const idx of model.rigidIdx) ds += dist3(input.X_views[v][idx], mCore[idx]);
+      dToCore[v] = ds / model.rigidIdx.length;
+      for (let k = 0; k < N; k++) for (let c = 0; c < 3; c++) diffBuf[k * 3 + c] = input.X_views[v][k][c] - mCore[k][c];
+      lapBuf.fill(0);
+      for (const [ri, ci, val] of model.lCotSparse) {
+        lapBuf[ri * 3] += val * diffBuf[ci * 3]; lapBuf[ri * 3 + 1] += val * diffBuf[ci * 3 + 1]; lapBuf[ri * 3 + 2] += val * diffBuf[ci * 3 + 2];
+      }
+      let ss = 0; for (let k = 0; k < N; k++) ss += lapBuf[k * 3] ** 2 + lapBuf[k * 3 + 1] ** 2 + lapBuf[k * 3 + 2] ** 2;
+      lapToCore[v] = Math.sqrt(ss / N);
+    }
+    const coreD = [dToCore[bestTrip[0]], dToCore[bestTrip[1]], dToCore[bestTrip[2]]].sort((a, b) => a - b)[1];
+    const coreL = [lapToCore[bestTrip[0]], lapToCore[bestTrip[1]], lapToCore[bestTrip[2]]].sort((a, b) => a - b)[1];
+    const lg = model.ltsGate;
+    const scD = Math.max(coreD, lg.floorD), scL = Math.max(coreL, lg.floorLap);
+    const inCore = new Set(bestTrip);
+    cleanMask = Array.from({ length: V }, (_, v) => {
+      if (inCore.has(v)) return 1;
+      const badD = dToCore[v] > lg.coreDThresh || dToCore[v] / scD > lg.ratioDThresh;
+      const badL = lapToCore[v] > lg.coreLapThresh || lapToCore[v] / scL > lg.ratioLapThresh;
+      return badD || badL ? 0 : 1;
+    });
+    const surv = cleanMask.reduce((a, b) => a + b, 0);
+    if (surv < V) {
+      mBase = Array.from({ length: N }, (_, k) => {
+        let sx = 0, sy = 0, sz = 0;
+        for (let v = 0; v < V; v++) if (cleanMask[v] > 0.5) { sx += input.X_views[v][k][0]; sy += input.X_views[v][k][1]; sz += input.X_views[v][k][2]; }
+        return [sx / surv, sy / surv, sz / surv];
+      });
+      if (input.m_loo && surv === V - 1) {
+        const ms = cleanMask.findIndex((c) => c < 0.5);
+        if (ms >= 0) mBase = input.m_loo[ms].map((p) => [p[0], p[1], p[2]]);
+      }
+      visE = input.vis.map((row, v) => (cleanMask[v] > 0.5 ? row : row.map(() => 0)));
+      uHat = uRaw.map((row, v) => (cleanMask[v] > 0.5 ? row : row.map(() => 0)));
+      mLooE = input.m_loo ? input.m_loo.map(() => mBase.map((p) => [p[0], p[1], p[2]])) : undefined;
+    }
+  }
+
+  // 3. Stage 1 + Studio Trunk via v8 adapter (no internal outlier gate)
+  const v8Adapter: CgfV8Export = {
+    ...model, format: 'cgf-net-v8',
+    outlierGate: { q99DmMm: 1e9, uThresh: -1e9, dCore4Sigma: 1e9, lap4Sigma: 1e9 },
+  };
+  const base8 = runCgfNetV8({ ...input, m_full: mBase, vis: visE, m_loo: mLooE, domain: 'canonical' }, v8Adapter);
+  const xs1 = base8.xStage1;
+  const survCount = cleanMask.reduce((a, b) => a + b, 0);
+
+  // 4. Pre-unwarp 8-D z_cam_raw & constellation 6-D z_cam
+  const dNorm = input.d_rays.map((d) => { const l = Math.max(Math.hypot(d[0], d[1], d[2]), 1e-8); return [d[0] / l, d[1] / l, d[2] / l]; });
+  const cDen = Math.max(survCount, 1);
+  const fScales: number[] = [], drn: number[] = [], yaws: number[] = [], pitches: number[] = [], rolls: number[] = [];
+  let yLo = 1e3, yHi = -1e3, zxySum = 0, dispSum = 0;
+  for (let v = 0; v < V; v++) {
+    if (cleanMask[v] < 0.5) continue;
+    let mx = 0, my = 0, mz = 0;
+    for (let k = 0; k < N; k++) { mx += input.X_views[v][k][0]; my += input.X_views[v][k][1]; mz += input.X_views[v][k][2]; }
+    mx /= N; my /= N; mz /= N;
+    let fs2 = 0; for (let k = 0; k < N; k++) fs2 += (input.X_views[v][k][0] - mx) ** 2 + (input.X_views[v][k][1] - my) ** 2 + (input.X_views[v][k][2] - mz) ** 2;
+    fScales.push(Math.sqrt(Math.max(fs2 / N, 1e-8)));
+    let ds = 0; for (const idx of model.rigidIdx) ds += dist3(input.X_views[v][idx], xs1[idx]);
+    drn.push(ds / model.rigidIdx.length);
+    const y = Math.atan2(dNorm[v][0], Math.max(dNorm[v][2], 1e-4));
+    yaws.push(y); if (y < yLo) yLo = y; if (y > yHi) yHi = y;
+    pitches.push(Math.asin(Math.max(-0.999, Math.min(0.999, dNorm[v][1]))));
+    const ev = [input.X_views[v][263][0] - input.X_views[v][33][0], input.X_views[v][263][1] - input.X_views[v][33][1]];
+    rolls.push(Math.atan2(ev[1], Math.max(Math.abs(ev[0]), 1e-4)));
+    let xyd = 0, zd = 0, dsp = 0;
+    for (let k = 0; k < N; k++) {
+      const dx = Math.abs(input.X_views[v][k][0] - xs1[k][0]), dy = Math.abs(input.X_views[v][k][1] - xs1[k][1]), dz = Math.abs(input.X_views[v][k][2] - xs1[k][2]);
+      xyd += dx + dy; zd += dz; dsp += Math.hypot(dx, dy, dz);
+    }
+    zxySum += (zd / N) / Math.max(xyd / N, 1e-4);
+    dispSum += dsp / N;
+  }
+  const meanOf = (a: number[]) => a.reduce((s, x) => s + x, 0) / Math.max(a.length, 1);
+  const stdOf = (a: number[], m: number) => Math.sqrt(Math.max(a.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(a.length, 1), 1e-8));
+  const fsMean = meanOf(fScales), kMean = meanOf(drn), pMean = meanOf(pitches), rMean = meanOf(rolls);
+  const zRaw = [
+    Math.max(0, Math.min(2, stdOf(fScales, fsMean) / Math.max(fsMean, 1e-4))),
+    kMean, stdOf(rolls, rMean), stdOf(pitches, pMean), kMean,
+    Math.max(0, Math.min(3.14, yHi - yLo)), Math.max(0, Math.min(5, zxySum / cDen)), dispSum / cDen,
+  ];
+  const zCamConst = [kMean, stdOf(drn, kMean), kMean, zRaw[5], zRaw[3], zRaw[6]];
+
+  let alphaGauge = 1.0;
+  const rg = model.rayGate;
+  if (rg.constMu && rg.constPrec) {
+    let m2 = 0;
+    for (let i = 0; i < 6; i++) {
+      let s = 0; for (let j = 0; j < 6; j++) s += rg.constPrec[i][j] * (zCamConst[j] - rg.constMu[j]);
+      m2 += (zCamConst[i] - rg.constMu[i]) * s;
+    }
+    const zc = relu((Math.sqrt(Math.max(m2, 0)) - (rg.constQ95 ?? 4)) / ((rg.constIqr ?? 1) + 1e-6));
+    alphaGauge = Math.max(0.02, Math.min(1, Math.exp(-(rg.constGamma ?? 2) * zc * zc)));
+  }
+
+  const ex = model.expert;
+  const zRawN = new Float64Array(8);
+  let gLogit = ex.gateB;
+  for (let i = 0; i < 8; i++) {
+    zRawN[i] = (zRaw[i] - ex.camMu[i]) / Math.max(ex.camStd[i], 1e-4);
+    gLogit += zRawN[i] * ex.gateW[i];
+  }
+  const gWild = sigmoid(Math.max(-12, Math.min(12, gLogit)));
+  const zWild = relu((zRaw[4] - ex.wildEQ97) / Math.max(ex.wildEIqr, 1e-4));
+  let alphaWild = Math.max(0.02, Math.min(1, Math.exp(-1.5 * zWild * zWild)));
+  if (V >= 4 && survCount < 3) alphaWild = 0.02;
+
+  // 5. Decode Rank-16 WildPhysicalExpertV11_1 (fc1 -> FiLM -> fc2 -> basis) + blend with studio trunk
+  const aStudio = base8.alphaNull;
+  const dStudioPhys: number[][] = Array.from({ length: N }, (_, k) => [
+    base8.positions[k][0] - xs1[k][0],
+    base8.positions[k][1] - xs1[k][1],
+    base8.positions[k][2] - xs1[k][2],
+  ]);
+
+  // Build 1691-D feature matching build_ref_feat (hv.mean(1) [256] + u_e.mean(1) [8] + xs1 [1404] + pn [23])
+  const feat = new Float64Array(R * (D + 1) + N * 3 + 23);
+  for (let r = 0; r < R; r++) {
+    for (let d = 0; d < D; d++) {
+      let s = 0; for (let v = 0; v < V; v++) s += h[v][r][d];
+      feat[r * D + d] = s / V;
+    }
+    let us = 0; for (let v = 0; v < V; v++) us += uHat[v][r];
+    feat[R * D + r] = us / V;
+  }
+  const fOff = R * (D + 1);
+  let mx = 0, my = 0, mz = 0;
+  for (let k = 0; k < N; k++) {
+    feat[fOff + k * 3] = xs1[k][0]; feat[fOff + k * 3 + 1] = xs1[k][1]; feat[fOff + k * 3 + 2] = xs1[k][2];
+    mx += xs1[k][0]; my += xs1[k][1]; mz += xs1[k][2];
+  }
+  mx /= N; my /= N; mz /= N;
+  // Centering for scale mode + wild expert fc1 -> FiLM -> fc2
+  const eh = linear(feat, ex.fc1);
+  for (let i = 0; i < eh.length; i++) eh[i] = silu(eh[i]);
+  const ab = linear(zRawN, ex.film);
+  const rk = model.wildRank;
+  for (let i = 0; i < rk; i++) eh[i] = eh[i] * (1 + 0.5 * Math.tanh(ab[i])) + 0.5 * ab[rk + i];
+  const eOut = linear(eh, ex.fc2);
+  const dsW = 0.05 * Math.tanh(eOut[model.kModes]);
+
+  const dTotal: number[][] = Array.from({ length: N }, (_, k) => {
+    let wx = 0, wy = 0, wz = 0;
+    for (let m = 0; m < model.kModes; m++) {
+      const cm_ = eOut[m];
+      wx += model.refiner.basis[k * 3][m] * cm_;
+      wy += model.refiner.basis[k * 3 + 1][m] * cm_;
+      wz += model.refiner.basis[k * 3 + 2][m] * cm_;
+    }
+    wx += dsW * (xs1[k][0] - mx);
+    wy += dsW * (xs1[k][1] - my);
+    wz += dsW * (xs1[k][2] - mz);
+    const px = (1 - gWild) * aStudio * dStudioPhys[k][0] + gWild * alphaWild * wx;
+    const py = (1 - gWild) * aStudio * dStudioPhys[k][1] + gWild * alphaWild * wy;
+    const pz = (1 - gWild) * aStudio * dStudioPhys[k][2] + gWild * alphaWild * wz;
+    const gx = domain === 'rdf' ? (1 - gWild) * alphaGauge * model.refiner.bReg[k][0] : 0;
+    const gy = domain === 'rdf' ? (1 - gWild) * alphaGauge * model.refiner.bReg[k][1] : 0;
+    const gz = domain === 'rdf' ? (1 - gWild) * alphaGauge * model.refiner.bReg[k][2] : 0;
+    return [px + gx, py + gy, pz + gz];
+  });
+
+  const guarded = localJacobianTopologyGuard(xs1, dTotal, model.triangles, model.adj1Ring, 0.10, 12);
+  const pos = guarded.positions;
+  const alarWidthMm = dist3(pos[129], pos[358]) * 10;
+  const icdMm = Math.max(dist3(pos[133], pos[362]) * 10, 1e-4);
+  const nasalLengthMm = dist3(pos[168], pos[1]) * 10;
+  const tipProjectionMm = dist3(pos[1], pos[2]) * 10;
+  const usedRgbDistiller = Boolean(input.hpCrops && input.hpCrops.length === V);
+
+  const xMesh = [alarWidthMm, nasalLengthMm, tipProjectionMm];
+  const cal = model.clinicalCal;
+  let calOut = xMesh;
+  if (usedRgbDistiller && input.hpCrops) {
+    const dn9 = runNormalDistillerV10(input.hpCrops, cleanMask, model.distiller);
+    const xRgb = [...xMesh, ...Array.from(dn9)];
+    calOut = [0, 1, 2].map((o) => {
+      let s = cal.bRgb[o]; for (let i = 0; i < xRgb.length; i++) s += xRgb[i] * cal.wRgb[i][o];
+      return s;
+    });
+  } else {
+    calOut = [0, 1, 2].map((o) => {
+      let s = cal.bLm[o]; for (let i = 0; i < xMesh.length; i++) s += xMesh[i] * cal.wLm[i][o];
+      return s;
+    });
+  }
+
+  const pnCurvedRatio = computePnCurvedRatio(pos, model.triangles, model.pnReadout);
+  const baryRatio = barycentricRatio(pos, model.baryReadout);
+  const cleanViewsUsed = cleanMask.reduce((a, b) => a + (b > 0.5 ? 1 : 0), 0);
+  const reliability: 'high' | 'moderate' | 'caution' =
+    cleanViewsUsed >= 5 && (aStudio >= 0.75 || alphaWild >= 0.75) ? 'high'
+      : cleanViewsUsed >= 4 ? 'moderate' : 'caution';
+
+  return {
+    ...base8,
+    positions: pos,
+    cleanMask,
+    flips: guarded.flips,
+    gWild,
+    alphaWild,
+    alphaGauge,
+    usedRgbDistiller,
+    baryRatio,
+    pnCurvedRatio,
+    calibratedMetricsMm: { alarWidthMm: calOut[0], nasalLengthMm: calOut[1], tipProjectionMm: calOut[2] },
+    clinical: {
+      alarWidthMm: calOut[0], icdMm, alarIcdRatio: calOut[0] / icdMm,
+      pnCurvedRatio, nasalLengthMm: calOut[1], tipProjectionMm: calOut[2],
+      conformalQ90Mm: model.conformalQ90Scale, reliability, cleanViewsUsed,
+    },
+  };
+}

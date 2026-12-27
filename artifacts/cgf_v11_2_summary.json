@@ -1,0 +1,90 @@
+{
+  "model": "CGF-Net v11.2",
+  "elapsedSec": 2.0,
+  "compositeRankScore": 5.754252454696151,
+  "beatsV11_1": true,
+  "rdf11Val": {
+    "wholeRmseMm": 5.681110923940485,
+    "noseRmseMm": 2.3339598178863525,
+    "scan5023RmsMm": 4.83334790576588,
+    "alphaNull": 0.9965490698814392,
+    "alphaGauge": 1.0,
+    "gWild": 0.038088370114564896,
+    "totalFlips": 0
+  },
+  "corruptionPureRDF11": {
+    "k=0": {
+      "wholeRmseMm": 6.762206034226851,
+      "totalFlips": 0
+    },
+    "k=1": {
+      "wholeRmseMm": 7.136150013316762,
+      "totalFlips": 0
+    },
+    "k=2": {
+      "wholeRmseMm": 9.094889684156938,
+      "totalFlips": 0
+    },
+    "k=3": {
+      "wholeRmseMm": 10.344594218514182,
+      "totalFlips": 0
+    }
+  },
+  "corruptionCompoundRDF11": {
+    "k=0": {
+      "wholeRmseMm": 9.46840186552568,
+      "totalFlips": 0
+    },
+    "k=1": {
+      "wholeRmseMm": 9.07403360713612,
+      "totalFlips": 0
+    },
+    "k=2": {
+      "wholeRmseMm": 8.271534442901611,
+      "totalFlips": 0
+    },
+    "k=3": {
+      "wholeRmseMm": 9.880599932237105,
+      "totalFlips": 0
+    }
+  },
+  "blindExternalZeroShot": {
+    "multiface_n8": {
+      "refRatioMape": 9.96107037527706,
+      "baryRefMape": 9.331949595317331,
+      "pnCurvedMape": 19.22813269488146,
+      "alphaNull": 0.8108050227165222,
+      "alphaGauge": 0.9407243728637695,
+      "gWild": 0.029933497309684753,
+      "alphaWild": 1.0,
+      "totalFlips": 0
+    },
+    "ibug3dmdlab_8scans": {
+      "ratioMape": 6.9230888891053874,
+      "nasalSurfaceIwd": 6.829801120645529,
+      "alphaNull": 0.019999999552965164,
+      "alphaGauge": 0.019999999552965164,
+      "gWild": 0.07724311947822571,
+      "alphaWild": 1.0,
+      "totalFlips": 0
+    },
+    "panshot_n15": {
+      "ratioMape": 14.605279463888987,
+      "alphaNull": 0.020000001415610313,
+      "alphaGauge": 0.8504164814949036,
+      "gWild": 0.033292997628450394,
+      "alphaWild": 1.0,
+      "totalFlips": 0
+    },
+    "astFace_n96": {
+      "wholeRmseMm": 3.3898569035033383,
+      "noseRmseMm": 1.888479232788086,
+      "alphaNull": 0.23525971174240112,
+      "alphaGauge": 0.3243676722049713,
+      "gWild": 0.0699036493897438,
+      "alphaWild": 1.0,
+      "totalFlips": 0
+    }
+  },
+  "conformalQ90Scale": 6.783930397033692
+}

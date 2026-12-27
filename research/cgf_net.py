@@ -5770,11 +5770,14 @@ class WildPhysicalExpertV11_1(nn.Module):
             gw = (X.T @ (p - y)) / len(X) + 0.03 * w
             gb = float(np.mean(p - y))
             w -= 0.5 * gw; b -= 0.5 * gb
-        for _ in range(10):
-            pn_m = float(np.mean(1.0 / (1.0 + np.exp(-np.clip(Xn @ w + b, -15.0, 15.0)))))
-            if pn_m <= 0.020:
-                break
-            b -= 0.4
+        # Exact 1-D bias sweep choosing the HIGHEST bias where mean(p_neg) <= 0.030
+        neg_logits = Xn @ w
+        best_b = b - 6.0
+        for bc in np.linspace(b - 6.0, b + 4.0, 201):
+            pn_m = float(np.mean(1.0 / (1.0 + np.exp(-np.clip(neg_logits + bc, -15.0, 15.0)))))
+            if pn_m <= 0.030:
+                best_b = float(bc)
+        b = best_b
         with torch.no_grad():
             self.cam_mu.copy_(torch.from_numpy(mu.astype(np.float32)).to(self.cam_mu.device).unsqueeze(0))
             self.cam_std.copy_(torch.from_numpy(sd.astype(np.float32)).to(self.cam_std.device).unsqueeze(0))
