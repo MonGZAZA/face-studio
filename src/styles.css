@@ -994,27 +994,9 @@ details.chom-note ul { margin: 0 0 6px; padding-left: 18px; }
 .slider-group + .slider-group { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .slider-group__title { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold, #ECD2A0); opacity: .9; }
 
-/* 3D view options: inline rows on wide screens (the panel wrapper adds no box), a tidy panel behind a "View" button on phones. */
-.view-panel { display: contents; }
-.view-toggle { display: none; align-items: center; gap: 6px; height: 44px; padding: 0 14px; }
-
-/* Phones: the stage row is  meter | View | 3D-Photo  and the options open as a panel, so the face keeps the room. */
+/* Phones: keep stage row compact and adjust secondary overlays. */
 @media (max-width: 600px) {
   .stage-row { gap: 6px; }
-  .view-toggle { display: inline-flex; flex: none; }
-  .view-panel {
-    display: none; position: absolute; z-index: 6; flex-direction: column; gap: 10px;
-    left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px); top: calc(var(--safe-t) + 112px);
-    padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
-    box-shadow: 0 12px 28px -8px rgba(22, 22, 21, 0.16);
-    max-height: calc(100% - 196px); overflow-y: auto;
-  }
-  .view-panel.is-open { display: flex; }
-  .view-panel .hair-row, .view-panel .view-row {
-    position: static; flex-wrap: wrap; overflow: visible; gap: 8px; pointer-events: auto;
-  }
-  .view-panel .view-row__sep { display: none; }
-  .view-panel .hair-chip { height: 34px; padding: 0 14px; font-size: 13.5px; }
   .heat-legend { top: calc(var(--safe-t) + 114px); }
   .sbs-label { top: calc(var(--safe-t) + 122px); }
   .morph-bar { bottom: calc(var(--safe-b) + 68px); }

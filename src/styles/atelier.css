@@ -1301,6 +1301,62 @@
   border-color: var(--obsidian);
   color: var(--paper);
 }
+
+.atelier-stage-chip.view-toggle {
+  display: inline-flex;
+  flex: none;
+}
+
+/* Opt-in 3D Model / Hair Popover (`#view-panel`) */
+.atelier-stage .view-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 12;
+  min-width: 224px;
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(250, 248, 243, 0.98);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--elev-dock);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.view-panel__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.view-panel__section + .view-panel__section {
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+}
+.view-panel__kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.view-panel__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.view-panel__wrap {
+  flex-wrap: wrap;
+}
+.view-panel .dock-btn {
+  border: 1px solid var(--hairline);
+  background: transparent;
+}
+.view-panel .dock-btn.is-on {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--paper);
+}
 .atelier-stage .stage-actions {
   gap: 6px;
 }

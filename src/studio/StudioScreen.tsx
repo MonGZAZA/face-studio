@@ -284,11 +284,15 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
     const v = safeStorage.get('fs.hairStyle') as HairStyle | null;
     return v && HAIR_STYLES.includes(v) ? v : 'short';
   });
-  // Face only (the scan itself, default: cleanest) or the full generated head with hair.
-  const [showHead] = useState<boolean>(() => safeStorage.get('fs.headMode') === 'head');
+  // Face only by default (always open with the clean scanned face, never auto-loading procedural hair).
+  const [showHead, setShowHead] = useState<boolean>(false);
   const showHeadRef = useRef(showHead);
   showHeadRef.current = showHead;
   useEffect(() => { viewer.current?.setHeadVisible(showHead); }, [showHead]);
+  const pickHairStyle = useCallback((style: HairStyle) => {
+    setHairStyle(style);
+    safeStorage.set('fs.hairStyle', style);
+  }, []);
   // Clinic-style viewer: photo / clay / change heat map, standard views, before -> after slider.
   const [displayMode, setDisplayMode] = useState<'photo' | 'clay' | 'wire' | 'points' | 'heat'>('photo');
   useEffect(() => { viewer.current?.setDisplayMode(displayMode); }, [displayMode]);
@@ -305,7 +309,7 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
   const [morph, setMorph] = useState(100);
   useEffect(() => { viewer.current?.setMorph(morph >= 100 ? null : morph / 100); }, [morph]);
   // 'idle' | 'fitting' | 'ready' | 'failed': capturing the real hair from the scan frames.
-  const [, setHairScan] = useState<'idle' | 'fitting' | 'ready' | 'failed'>('idle');
+  const [hairScan, setHairScan] = useState<'idle' | 'fitting' | 'ready' | 'failed'>('idle');
   const hairStyleRef = useRef(hairStyle);
   hairStyleRef.current = hairStyle;
   useEffect(() => {
@@ -1453,6 +1457,47 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
               aria-controls="view-panel" onClick={() => setViewOpen((o) => !o)}>
               <IconCube size={14} /> {tr('View')}
             </button>
+          )}
+          {mode === '3d' && viewOpen && (
+            <div className="view-panel" id="view-panel" role="dialog" aria-label={getLang() === 'th' ? 'ตัวเลือกโมเดล 3 มิติ' : '3D view options'}>
+              <div className="view-panel__section">
+                <span className="view-panel__kicker">{getLang() === 'th' ? 'โมเดล 3 มิติ' : '3D Model'}</span>
+                <div className="view-panel__row" role="group" aria-label={getLang() === 'th' ? 'การแสดงศีรษะ' : 'Head visibility'}>
+                  <button type="button" className={`dock-btn${!showHead ? ' is-on' : ''}`} aria-pressed={!showHead}
+                    onClick={() => setShowHead(false)}>
+                    {getLang() === 'th' ? 'ใบหน้าเท่านั้น' : 'Face only'}
+                  </button>
+                  <button type="button" className={`dock-btn${showHead ? ' is-on' : ''}`} aria-pressed={showHead}
+                    onClick={() => setShowHead(true)}>
+                    {getLang() === 'th' ? 'ศีรษะและผม' : 'Head & hair'}
+                  </button>
+                </div>
+              </div>
+              {showHead && (
+                <div className="view-panel__section">
+                  <span className="view-panel__kicker">{getLang() === 'th' ? 'ทรงผม' : 'Hair'}</span>
+                  <div className="view-panel__row view-panel__wrap" role="group" aria-label={getLang() === 'th' ? 'ทรงผม' : 'Hairstyle'}>
+                    {(hairScan === 'ready' || viewer.current?.hasHairScan()) && (
+                      <button type="button" className={`dock-btn${hairStyle === 'scan' ? ' is-on' : ''}`} aria-pressed={hairStyle === 'scan'}
+                        onClick={() => pickHairStyle('scan')}>
+                        {getLang() === 'th' ? 'ผมของฉัน' : 'My hair'}
+                      </button>
+                    )}
+                    {HAIR_STYLES.map((st) => {
+                      const label = getLang() === 'th'
+                        ? ({ scan: 'ผมของฉัน', short: 'สั้น', bob: 'บ็อบ', long: 'ยาว', tied: 'มัดผม', none: 'ไม่ใส่' }[st])
+                        : ({ scan: 'My hair', short: 'Short', bob: 'Bob', long: 'Long', tied: 'Tied', none: 'None' }[st]);
+                      return (
+                        <button key={st} type="button" className={`dock-btn${hairStyle === st ? ' is-on' : ''}`} aria-pressed={hairStyle === st}
+                          onClick={() => pickHairStyle(st)}>
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           )}
           {photoAvailable && (
             <Segmented<ViewMode>
