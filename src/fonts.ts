@@ -1,8 +1,17 @@
 /**
- * Self-hosted web fonts (SIL OFL 1.1, via @fontsource): the Thai and Latin subsets of Mitr (headings) and Noto Sans Thai (text), weights 400 / 500 / 600.
- * Bundled so the app makes no request to Google Fonts (privacy: a font request tells Google that this IP address opened the app) and the fonts work offline.
- * font-display: swap is set by the packages: text paints in the system font first.
+ * Self-hosted web fonts (SIL OFL 1.1, via @fontsource):
+ *  - Instrument Serif (editorial display headings)
+ *  - Plus Jakarta Sans (UI & body copy)
+ *  - JetBrains Mono (precision millimeter & angle readouts)
+ *  - Mitr & Noto Sans Thai (Thai & Latin subsets, weights 400 / 500 / 600)
+ * Bundled locally so zero requests go to third-party CDNs and fonts work offline.
  */
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/mitr/thai-400.css';
 import '@fontsource/mitr/thai-500.css';
 import '@fontsource/mitr/thai-600.css';

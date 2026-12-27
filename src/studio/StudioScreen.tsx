@@ -79,7 +79,6 @@ export interface StudioScreenProps {
 }
 
 type ViewMode = '3d' | 'photo';
-const HAIR_LABEL: Record<HairStyle, string> = { scan: 'My hair', short: 'Short', bob: 'Bob', long: 'Long', tied: 'Tied back', none: 'No hair' };
 type SkinKey = 'clearBlemishes' | 'smooth' | 'evenTone' | 'wrinkles' | 'pigment';
 
 const AUTO_SKIN = { clearBlemishes: 0.9, smooth: 0.35, evenTone: 0.3, wrinkles: 0.35, pigment: 0.4 };
@@ -275,13 +274,12 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
     return v && HAIR_STYLES.includes(v) ? v : 'short';
   });
   // Face only (the scan itself, default: cleanest) or the full generated head with hair.
-  const [showHead, setShowHead] = useState<boolean>(() => safeStorage.get('fs.headMode') === 'head');
+  const [showHead] = useState<boolean>(() => safeStorage.get('fs.headMode') === 'head');
   const showHeadRef = useRef(showHead);
   showHeadRef.current = showHead;
   useEffect(() => { viewer.current?.setHeadVisible(showHead); }, [showHead]);
-  const pickHeadMode = (on: boolean) => { setShowHead(on); safeStorage.set('fs.headMode', on ? 'head' : 'face'); };
   // Clinic-style viewer: photo / clay / change heat map, standard views, before -> after slider.
-  const [displayMode, setDisplayMode] = useState<'photo' | 'clay' | 'heat'>('photo');
+  const [displayMode, setDisplayMode] = useState<'photo' | 'clay' | 'wire' | 'points' | 'heat'>('photo');
   useEffect(() => { viewer.current?.setDisplayMode(displayMode); }, [displayMode]);
   const [measureOn, setMeasureOn] = useState(false);
   const [sideBySide, setSideBySide] = useState(false);
@@ -296,8 +294,7 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
   const [morph, setMorph] = useState(100);
   useEffect(() => { viewer.current?.setMorph(morph >= 100 ? null : morph / 100); }, [morph]);
   // 'idle' | 'fitting' | 'ready' | 'failed': capturing the real hair from the scan frames.
-  const [hairScan, setHairScan] = useState<'idle' | 'fitting' | 'ready' | 'failed'>('idle');
-  const pickHair = (h: HairStyle) => { setHairStyle(h); safeStorage.set('fs.hairStyle', h); };
+  const [, setHairScan] = useState<'idle' | 'fitting' | 'ready' | 'failed'>('idle');
   const hairStyleRef = useRef(hairStyle);
   hairStyleRef.current = hairStyle;
   useEffect(() => {
@@ -1304,9 +1301,45 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
   const showPhoto = mode === 'photo' && photoAvailable;
 
   return (
-    <div className={`studio screen-enter${sheetCollapsed ? ' is-collapsed' : ''}`} role="main" aria-label={tr('Face studio')}>
+    <div className={`atelier-studio screen-enter${sheetCollapsed ? ' is-collapsed' : ''}`} role="main" aria-label={tr('Face studio')}>
       <h1 className="sr-only">{tr('Face studio')}</h1>
-      <section className="stage" ref={stageRef} aria-label={tr('Preview')}>
+
+      <header className="atelier-bar">
+        <div className="atelier-bar__left">
+          <button type="button" className="atelier-ghost-btn" onClick={requestExit} aria-label={tr('Back to start')}>
+            <IconBack size={16} />
+            <span>{getLang() === 'th' ? 'สแกนใหม่' : 'New Scan'}</span>
+          </button>
+        </div>
+        <div className="atelier-bar__steps" aria-label={getLang() === 'th' ? 'ขั้นตอน' : 'Workflow steps'}>
+          <span className="atelier-bar__step is-done">01 {getLang() === 'th' ? 'บันทึกภาพ' : 'Capture'}</span>
+          <span className="atelier-bar__dash" aria-hidden="true" />
+          <span className="atelier-bar__step is-active">02 {getLang() === 'th' ? 'สตูดิโอ 3 มิติ' : '3D Studio'}</span>
+        </div>
+        <div className="atelier-bar__right">
+          <LangSwitch />
+          {debug && getLastScanLog() && (
+            <button
+              className="atelier-ghost-btn"
+              onClick={() => { const l = getLastScanLog(); if (l) downloadScanLog({ ...l, model: { source: model.source, ...model.stats } } as typeof l); }}
+            >
+              <span>Export log</span>
+            </button>
+          )}
+          <button type="button" className="atelier-ghost-btn" aria-label={tr('Reset all')} onClick={resetAll} disabled={pristine}>
+            <IconReset size={15} /><span className="reset-label">{tr('Reset all')}</span>
+          </button>
+          <button type="button" className="atelier-ghost-btn" onClick={() => setLiveOn(true)} aria-label={tr('See it live')}>
+            <IconCamera size={15} /><span className="reset-label">{tr('See it live')}</span>
+          </button>
+          <button type="button" className="icon-btn icon-btn-accent" onClick={share} disabled={busyShare} aria-label={tr('Save or share image')}>
+            <IconShare />
+          </button>
+        </div>
+      </header>
+
+      <div className="atelier-studio__body">
+      <section className="atelier-stage" ref={stageRef} aria-label={tr('Preview')}>
         <div className={`viewer${showPhoto ? ' is-hidden' : ''}`} ref={viewerHost}>
           {viewerError && <div className="viewer-error">{viewerError}</div>}
         </div>
@@ -1399,29 +1432,6 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
               onPickLook={(id) => { const p = engine.presets.find((x) => x.id === id); if (p) applyPreset({ ...p, label: tr(p.label) }); }} />
           </Suspense>
         )}
-        <header className="topbar">
-          <button className="icon-btn" onClick={requestExit} aria-label={tr('Back to start')}><IconBack /></button>
-          <div className="topbar-spacer" />
-          <button type="button" className="icon-btn help-btn" onClick={() => setShowTour(true)} aria-label={getLang() === 'th' ? 'แนะนำการใช้งาน' : 'Quick tour'}>?</button>
-          <LangSwitch />
-          {debug && getLastScanLog() && (
-            <button
-              className="text-btn"
-              onClick={() => { const l = getLastScanLog(); if (l) downloadScanLog({ ...l, model: { source: model.source, ...model.stats } } as typeof l); }}
-            >
-              <span>Export log</span>
-            </button>
-          )}
-          <button className="text-btn" aria-label={tr('Reset all')} onClick={resetAll} disabled={pristine}>
-            <IconReset size={18} /><span className="reset-label">{tr('Reset all')}</span>
-          </button>
-          <button type="button" className="text-btn live-btn" onClick={() => setLiveOn(true)} aria-label={tr('See it live')}>
-            <IconCamera size={18} /><span className="reset-label">{tr('See it live')}</span>
-          </button>
-          <button className="icon-btn icon-btn-accent" onClick={share} disabled={busyShare} aria-label={tr('Save or share image')}>
-            <IconShare />
-          </button>
-        </header>
 
         <div className="stage-row" ref={stageRowRef}>
           <NaturalnessMeter value={result.naturalness} limitsOn={natural} expanded={meterOpen} onClick={() => setMeterOpen((o) => !o)} />
@@ -1445,38 +1455,23 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
         </div>
 
         {mode === '3d' && (
-          <div id="view-panel" className={`view-panel${viewOpen ? ' is-open' : ''}`}>
-          <div className="hair-row" role="group" aria-label={tr('Hair')}>
-            <button type="button" className={`hair-chip${!showHead ? ' is-on' : ''}`} aria-pressed={!showHead} onClick={() => pickHeadMode(false)}>{tr('Face only')}</button>
-            <button type="button" className={`hair-chip${showHead ? ' is-on' : ''}`} aria-pressed={showHead} onClick={() => pickHeadMode(true)}>{tr('Full head')}</button>
-            {showHead && <span className="hair-row__label" style={{ marginLeft: 8 }}>{tr('Hair')}</span>}
-            {showHead && hairScan === 'fitting' && <span className="hair-chip is-busy" aria-live="polite">{tr('Reading your hair…')}</span>}
-            {showHead && (hairScan === 'ready' ? (['scan', ...HAIR_STYLES] as HairStyle[]) : HAIR_STYLES).map((h) => (
-              <button key={h} type="button" className={`hair-chip${h === hairStyle ? ' is-on' : ''}`}
-                aria-pressed={h === hairStyle} onClick={() => pickHair(h)}>
-                {tr(HAIR_LABEL[h])}
+          <div className="viewport-dock" role="toolbar" aria-label={tr('Display')}>
+            <div className="viewport-dock__group">
+              {([['front', 'Front'], ['left', 'Left ¾'], ['right', 'Right ¾'], ['profile', 'Profile'], ['base', 'Basal']] as const).map(([v, label]) => (
+                <button key={v} type="button" className="dock-btn" onClick={() => viewer.current?.setView(v)}>{label}</button>
+              ))}
+            </div>
+            <span className="viewport-dock__sep" aria-hidden="true" />
+            <div className="viewport-dock__group">
+              {([['photo', 'Photo'], ['clay', 'Sculpted Plaster'], ['wire', 'Wireframe'], ['points', 'Points'], ['heat', 'Change Map']] as const).map(([m, label]) => (
+                <button key={m} type="button" className={`dock-btn${displayMode === m ? ' is-on' : ''}`} aria-pressed={displayMode === m}
+                  onClick={() => setDisplayMode(m)}>{label}</button>
+              ))}
+              <button type="button" className={`dock-btn${measureOn ? ' is-on' : ''}`} aria-pressed={measureOn}
+                onClick={() => { const on = !measureOn; setMeasureOn(on); if (on && viewer.current && Math.abs(viewer.current.getYaw()) < 35) viewer.current.setView('profile'); }}>
+                {tr('Measure')}
               </button>
-            ))}
-          </div>
-
-          <div className="view-row" role="toolbar" aria-label={tr('Display')}>
-            {([['photo', 'Photo'], ['clay', 'Smooth Clay'], ['heat', 'Change Map']] as const).map(([m, label]) => (
-              <button key={m} type="button" className={`hair-chip${displayMode === m ? ' is-on' : ''}`} aria-pressed={displayMode === m}
-                onClick={() => setDisplayMode(m)}>{label === 'Photo' ? tr('Photo') : label}</button>
-            ))}
-            <button type="button" className={`hair-chip${sideBySide ? ' is-on' : ''}`} aria-pressed={sideBySide}
-              onClick={() => { const on = !sideBySide; setSideBySide(on); if (on) setSplit(false); }}>
-              {tr('Side by side')}
-            </button>
-            <button type="button" className={`hair-chip${measureOn ? ' is-on' : ''}`} aria-pressed={measureOn}
-              onClick={() => { const on = !measureOn; setMeasureOn(on); if (on && viewer.current && Math.abs(viewer.current.getYaw()) < 35) viewer.current.setView('profile'); }}>
-              {tr('Measure')}
-            </button>
-            <span className="view-row__sep" aria-hidden="true" />
-            {([['front', 'Front'], ['left', 'Left 45°'], ['right', 'Right 45°'], ['profile', 'Profile'], ['base', 'Base']] as const).map(([v, label]) => (
-              <button key={v} type="button" className="hair-chip" onClick={() => { viewer.current?.setView(v); setViewOpen(false); }}>{label}</button>
-            ))}
-          </div>
+            </div>
           </div>
         )}
         {mode === '3d' && displayMode === 'heat' && (
@@ -1562,7 +1557,7 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
         <Toast toast={toast} onClose={hideToast} />
       </section>
 
-      <section className="sheet" aria-label={tr('Edit tools')}>
+      <section className="atelier-dossier" aria-label={tr('Edit tools')}>
         <button
           className="sheet-grip"
           onClick={() => setSheetCollapsed((c) => !c)}
@@ -1634,6 +1629,8 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
               stats={model.stats}
               onRetake={onRetake}
               onHighlightMeasurement={(verts) => viewer.current?.setHighlight(verts)}
+              onCaliperChange={(span) => viewer.current?.setCaliperSpan(span)}
+              onSelectView={(v) => { setMode('3d'); viewer.current?.setView(v); }}
               depthNote={depthEvidenceText(depthEvidence(model), getLang() === 'th')}
               recovery={{
                 idx: recoveryIdx,
@@ -1708,6 +1705,7 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
           </p>
         )}
       </section>
+      </div>
 
       <Dialog
         open={confirm === 'limits'}

@@ -123,10 +123,17 @@ export class FaceViewer {
   private fadeSrc: { model: FaceModel; dist: Float32Array } | null = null;
   /** Show the generated head (skull, hair, ears, neck) or the scanned face only. */
   private showHead = false;
-  /** Clinic display modes: photo texture, grey clay (shape only), or a heat map of the change in mm. */
-  private displayMode: 'photo' | 'clay' | 'heat' = 'photo';
+  /** Clinic display modes: photo texture, sculpted plaster (clay), fine wireframe, point cloud, or change heat map. */
+  private displayMode: 'photo' | 'clay' | 'wire' | 'points' | 'heat' = 'photo';
   private clayMat: THREE.MeshStandardMaterial | null = null;
+  private wireMat: THREE.MeshBasicMaterial | null = null;
+  private wireMesh: THREE.Mesh | null = null;
+  private savedMeshMat: THREE.Material | THREE.Material[] | null = null;
+  private pointsMat: THREE.PointsMaterial | null = null;
+  private pointsObj: THREE.Points | null = null;
   private heatMat: THREE.MeshStandardMaterial | null = null;
+  private caliperSpan: { a: number; b: number; label: string } | null = null;
+  private caliperSvg: SVGSVGElement | null = null;
   /** Before -> after morph (0 = scan, 1 = edited); null = show the edit as is. */
   private morphT: number | null = null;
   /** Clinic-style measurement overlay drawn over the 3D view (SVG, re-projected every frame). */
@@ -221,12 +228,12 @@ export class FaceViewer {
     this.scene.environment = this.envTarget.texture;
     this.scene.environmentIntensity = 0.42;
 
-    const hemi = new THREE.HemisphereLight(0xfff3ec, 0x2a2128, 0.75);
-    const key = new THREE.DirectionalLight(0xfff6ef, 1.45);
+    const hemi = new THREE.HemisphereLight(0xfffdf7, 0xd9d3c6, 0.88);
+    const key = new THREE.DirectionalLight(0xfffbf2, 1.38);
     key.position.set(-0.55, 0.65, 1).multiplyScalar(60);
-    const fill = new THREE.DirectionalLight(0xf2e9ff, 0.35);
-    fill.position.set(0.8, 0.1, 0.7).multiplyScalar(60);
-    const rim = new THREE.DirectionalLight(0xe4bab5, 0.9);
+    const fill = new THREE.DirectionalLight(0xf0ebe0, 0.52);
+    fill.position.set(0.85, 0.15, 0.65).multiplyScalar(60);
+    const rim = new THREE.DirectionalLight(0xf5f0e6, 0.72);
     rim.position.set(0.3, 0.6, -1).multiplyScalar(60);
     this.scene.add(hemi, key, fill, rim);
 
@@ -485,14 +492,59 @@ export class FaceViewer {
    * clinics judge contours. 'heat': colour = how far each point moved from the scan (mm, along the
    * surface normal): blue = in, red = out, neutral where unchanged.
    */
-  setDisplayMode(mode: 'photo' | 'clay' | 'heat'): void {
+  setDisplayMode(mode: 'photo' | 'clay' | 'wire' | 'points' | 'heat'): void {
     if (mode === this.displayMode) return;
     const leavingHeat = this.displayMode === 'heat';
     this.displayMode = mode;
     if (leavingHeat) this.resetVertexRGB();
+
+    if (this.wireMesh) this.wireMesh.visible = false;
+    if (this.pointsObj) this.pointsObj.visible = false;
+    if (this.mesh) {
+      this.mesh.visible = mode !== 'points';
+      if (this.savedMeshMat) {
+        this.mesh.material = this.savedMeshMat;
+        this.savedMeshMat = null;
+      }
+    }
+
     if (mode === 'clay') {
-      this.clayMat ??= new THREE.MeshStandardMaterial({ color: 0x9d9a96, roughness: 0.62, metalness: 0, vertexColors: true, transparent: true, envMapIntensity: 0.45 });
+      this.clayMat ??= new THREE.MeshStandardMaterial({ color: 0xeae4d8, roughness: 0.74, metalness: 0, vertexColors: true, transparent: true, envMapIntensity: 0.35 });
       this.scene.overrideMaterial = this.clayMat;
+    } else if (mode === 'wire') {
+      // Do NOT use scene.overrideMaterial here — it overrides wireMesh's own wireframe material!
+      this.scene.overrideMaterial = null;
+      this.clayMat ??= new THREE.MeshStandardMaterial({ color: 0xeae4d8, roughness: 0.74, metalness: 0, vertexColors: true, transparent: true, envMapIntensity: 0.35 });
+      if (this.mesh && this.geometry) {
+        this.savedMeshMat = this.mesh.material;
+        this.mesh.material = this.clayMat;
+        if (!this.wireMesh) {
+          this.wireMat = new THREE.MeshBasicMaterial({ color: 0x1d4e3e, wireframe: true, transparent: true, opacity: 0.42, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 });
+          this.wireMesh = new THREE.Mesh(this.geometry, this.wireMat);
+          this.wireMesh.renderOrder = 3;
+          this.scene.add(this.wireMesh);
+        }
+        this.wireMesh.geometry = this.geometry;
+        this.wireMesh.position.copy(this.mesh.position);
+        this.wireMesh.rotation.copy(this.mesh.rotation);
+        this.wireMesh.scale.copy(this.mesh.scale);
+        this.wireMesh.visible = true;
+      }
+    } else if (mode === 'points') {
+      this.scene.overrideMaterial = null;
+      if (this.mesh && this.geometry) {
+        if (!this.pointsObj) {
+          this.pointsMat = new THREE.PointsMaterial({ color: 0x181816, size: 0.22, sizeAttenuation: true, transparent: true, opacity: 0.85 });
+          this.pointsObj = new THREE.Points(this.geometry, this.pointsMat);
+          this.pointsObj.renderOrder = 4;
+          this.scene.add(this.pointsObj);
+        }
+        this.pointsObj.geometry = this.geometry;
+        this.pointsObj.position.copy(this.mesh.position);
+        this.pointsObj.rotation.copy(this.mesh.rotation);
+        this.pointsObj.scale.copy(this.mesh.scale);
+        this.pointsObj.visible = true;
+      }
     } else if (mode === 'heat') {
       this.heatMat ??= new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, metalness: 0, vertexColors: true, transparent: true, envMapIntensity: 0.35, toneMapped: false });
       this.scene.overrideMaterial = this.heatMat;
@@ -500,13 +552,64 @@ export class FaceViewer {
     } else {
       this.scene.overrideMaterial = null;
     }
-    // Clinic views show the face itself; hair would turn into grey/heat lumps.
     if (this.head) this.head.visible = this.showHead && mode === 'photo';
     if (this.overlay) this.overlay.visible = mode === 'photo';
     this.dirty = true;
   }
 
-  getDisplayMode(): 'photo' | 'clay' | 'heat' { return this.displayMode; }
+  getDisplayMode(): 'photo' | 'clay' | 'wire' | 'points' | 'heat' { return this.displayMode; }
+
+  /** Interactive 3D CAD caliper span between two canonical vertex indices with monospace label. */
+  setCaliperSpan(span: { a: number; b: number; label: string } | null): void {
+    this.caliperSpan = span;
+    if (span && !this.caliperSvg) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'caliper-overlay');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible';
+      this.container.appendChild(svg);
+      this.caliperSvg = svg;
+    }
+    if (this.caliperSvg) {
+      this.caliperSvg.style.display = span ? 'block' : 'none';
+      if (!span) this.caliperSvg.innerHTML = '';
+    }
+    this.dirty = true;
+  }
+
+  private drawCaliper(): void {
+    const svg = this.caliperSvg;
+    const span = this.caliperSpan;
+    if (!svg || !span || !this.basePositions.length || this.sideBySide) {
+      if (svg) svg.innerHTML = '';
+      return;
+    }
+    const proj = (idx: number): [number, number] | null => {
+      if (idx < 0 || idx * 3 + 2 >= this.basePositions.length) return null;
+      const v = new THREE.Vector3(this.basePositions[idx * 3], this.basePositions[idx * 3 + 1], this.basePositions[idx * 3 + 2]);
+      v.project(this.camera);
+      if (v.z < -1 || v.z > 1) return null;
+      return [(v.x * 0.5 + 0.5) * this.width, (-v.y * 0.5 + 0.5) * this.height];
+    };
+    const p1 = proj(span.a);
+    const p2 = proj(span.b);
+    if (!p1 || !p2) { svg.innerHTML = ''; return; }
+    const [x1, y1] = p1, [x2, y2] = p2;
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.max(Math.hypot(dx, dy), 1e-4);
+    const nx = (-dy / len) * 6, ny = (dx / len) * 6;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    const lx = mx + nx * 2.2, ly = my + ny * 2.2 - 14;
+    const labelW = Math.max(54, span.label.length * 7.6 + 16);
+    svg.innerHTML =
+      `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1D4E3E" stroke-width="1.8" />` +
+      `<line x1="${(x1 - nx).toFixed(1)}" y1="${(y1 - ny).toFixed(1)}" x2="${(x1 + nx).toFixed(1)}" y2="${(y1 + ny).toFixed(1)}" stroke="#1D4E3E" stroke-width="1.5" />` +
+      `<line x1="${(x2 - nx).toFixed(1)}" y1="${(y2 - ny).toFixed(1)}" x2="${(x2 + nx).toFixed(1)}" y2="${(y2 + ny).toFixed(1)}" stroke="#1D4E3E" stroke-width="1.5" />` +
+      `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4.2" fill="#1D4E3E" stroke="#FAF8F3" stroke-width="1.6" />` +
+      `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4.2" fill="#1D4E3E" stroke="#FAF8F3" stroke-width="1.6" />` +
+      `<rect x="${(lx - labelW / 2).toFixed(1)}" y="${(ly - 12).toFixed(1)}" width="${labelW.toFixed(1)}" height="22" rx="11" fill="#181816" />` +
+      `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" fill="#FAF8F3" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500">${span.label}</text>`;
+  }
 
   /**
    * Measurement overlay: in profile, nasolabial and nasofrontal angles as wedges with values and
@@ -1234,6 +1337,7 @@ export class FaceViewer {
     }
     this.layoutInset();
     this.drawMeasure();
+    this.drawCaliper();
     if (this.insetOn && this.split == null && this.mesh) {
       const { x, y, s } = this.insetRect();
       // True side view from the subject's left, framed on the face (ignores user pan / zoom).
@@ -1451,6 +1555,11 @@ export class FaceViewer {
     for (const m of this.originalMaterials) m.dispose();
     this.insetLabel?.remove();
     this.measureSvg?.remove();
+    this.caliperSvg?.remove();
+    this.wireMat?.dispose();
+    this.pointsMat?.dispose();
+    if (this.wireMesh) this.scene.remove(this.wireMesh);
+    if (this.pointsObj) this.scene.remove(this.pointsObj);
     for (const l of this.sbsLabels) l.remove();
     this.overlayMaterial.dispose();
     this.hairTex?.dispose();

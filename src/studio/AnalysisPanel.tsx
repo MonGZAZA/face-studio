@@ -1,7 +1,8 @@
 /**
- * "Analysis" tab: calm, plain-language consultation sheet with interactive 3D
- * measurement highlighting and a collapsed-by-default "Technical & model details"
- * drawer containing all raw research diagnostics.
+ * Stage 03 — Architectural Proportion & Anatomy Dossier.
+ * Open editorial typography with crisp 1px horizontal hairlines (zero box soup).
+ * Clicking or hovering any measurement row highlights the exact 3D CAD caliper
+ * span on the sculpture and rotates the camera to the optimal viewing angle.
  */
 import { useState } from 'react';
 import type { FaceModel } from '../core/types';
@@ -10,6 +11,7 @@ import { metricStatus } from '../analysis/metrics';
 import { getLang } from '../i18n';
 import { RECOVERY_STAGES } from '../chom/recovery';
 import { getPreferredEngine, setPreferredEngine } from '../reconstruct/cgfProduction';
+import type { ViewName } from './featureViews';
 
 const fmt = (m: Metric, x: number) => (m.unit === '' ? x.toFixed(2) : m.unit === '°' ? `${Math.round(x)}°` : `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(1)} mm`);
 
@@ -20,71 +22,90 @@ export type ClinicalMeasureId = 'balance' | 'baseWidth' | 'eyeSpacing' | 'bridge
 
 export interface ClinicalMeasureDef {
   id: ClinicalMeasureId;
+  index: string;
   nameEn: string;
   nameTh: string;
   descEn: string;
   descTh: string;
   unit: 'ratio' | 'mm';
+  optimalView: ViewName;
   /** Exact 468-vertex mesh indices highlighted when hovered/tapped. */
   vertices: number[];
+  /** Primary 3D CAD caliper pair [a, b] projected directly over the sculpture. */
+  caliper: [number, number];
 }
 
 export const CLINICAL_MEASUREMENT_DEFS: readonly ClinicalMeasureDef[] = [
   {
     id: 'balance',
+    index: '00',
     nameEn: 'Nose-to-Eye Balance',
     nameTh: 'สัดส่วนปีกจมูกต่อหัวตา',
-    descEn: 'Nose base width compared to eye spacing',
-    descTh: 'ความกว้างปีกจมูกเทียบกับระยะห่างระหว่างหัวตา',
+    descEn: 'Nose base width compared to inner eye spacing',
+    descTh: 'ความกว้างฐานจมูกเทียบกับระยะห่างระหว่างหัวตา',
     unit: 'ratio',
+    optimalView: 'front',
     vertices: [129, 358, 133, 362],
+    caliper: [129, 358],
   },
   {
     id: 'baseWidth',
+    index: '01',
     nameEn: 'Nose Base Width',
     nameTh: 'ความกว้างฐานจมูก',
-    descEn: 'Outer edge to outer edge of nostrils',
+    descEn: 'Outer nostril flare to flare',
     descTh: 'ระยะจากขอบนอกปีกจมูกซ้ายถึงขวา',
     unit: 'mm',
+    optimalView: 'front',
     vertices: [129, 358],
+    caliper: [129, 358],
   },
   {
     id: 'eyeSpacing',
-    nameEn: 'Eye Inner Spacing',
+    index: '02',
+    nameEn: 'Inner Eye Spacing',
     nameTh: 'ระยะห่างหัวตา',
-    descEn: 'Corner-to-corner distance between eyes',
+    descEn: 'Inner corner to inner corner',
     descTh: 'ระยะจากหัวตาซ้ายถึงหัวตาขวา',
     unit: 'mm',
+    optimalView: 'front',
     vertices: [133, 362],
+    caliper: [133, 362],
   },
   {
     id: 'bridgeLength',
+    index: '03',
     nameEn: 'Nose Bridge Length',
     nameTh: 'ความยาวสันจมูก',
-    descEn: 'Root between eyes down to nasal tip',
-    descTh: 'ระยะจากหว่างคิ้วลงมาถึงปลายจมูก',
+    descEn: 'Nasal root down to tip',
+    descTh: 'ระยะจากโคนสันจมูกถึงปลายจมูก',
     unit: 'mm',
+    optimalView: 'profile',
     vertices: [168, 4],
+    caliper: [168, 4],
   },
   {
     id: 'tipProjection',
-    nameEn: 'Tip Projection',
+    index: '04',
+    nameEn: 'Nasal Tip Projection',
     nameTh: 'ความโด่งปลายจมูก',
-    descEn: 'How far the nasal tip extends forward',
+    descEn: 'Forward extension of tip',
     descTh: 'ระยะที่ปลายจมูกยื่นออกจากฐานจมูก',
     unit: 'mm',
+    optimalView: 'profile',
     vertices: [4, 2],
+    caliper: [4, 2],
   },
 ];
 
 export type ClinicalMetricsPayload = NonNullable<FaceModel['stats']['clinicalMetrics']>;
 
 export function buildPlainMeasurements(cm: ClinicalMetricsPayload): Array<ClinicalMeasureDef & { value: string; precision: string }> {
-  const bound = `± ${cm.conformalQ90Mm.toFixed(1)} mm`;
+  const bound = `±${cm.conformalQ90Mm.toFixed(1)} mm`;
   return CLINICAL_MEASUREMENT_DEFS.map((def) => {
     switch (def.id) {
       case 'balance':
-        return { ...def, value: (cm.baryRatio ?? cm.alarIcdRatio).toFixed(2), precision: 'ratio' };
+        return { ...def, value: `${(cm.baryRatio ?? cm.alarIcdRatio).toFixed(2)}×`, precision: 'ratio' };
       case 'baseWidth':
         return { ...def, value: `${cm.alarWidthMm.toFixed(1)} mm`, precision: bound };
       case 'eyeSpacing':
@@ -109,51 +130,26 @@ export function buildClaritySummary(stats: FaceModel['stats'] | undefined, th: b
   if (level === 'high') {
     return {
       level,
-      title: th ? `ความคมชัดการสแกน: สูง · ภาพชัดเจน ${n} จาก 5 มุม` : `Scan clarity: High · ${n} of 5 photos clear`,
-      sub: th ? 'มุมมองและแสงเหมาะสมสำหรับการวัดระดับมิลลิเมตร' : 'Lighting and angles are well balanced for reliable measurements.',
+      title: th ? `ความคมชัดสูง · ยืนยัน ${n}/5 มุม` : `High scan clarity · ${n}/5 angles verified`,
+      sub: th ? 'มุมมองและแสงเหมาะสมสำหรับการวัดระดับมิลลิเมตร' : 'Balanced lighting and posture across captured angles.',
     };
   }
   if (level === 'moderate') {
     return {
       level,
-      title: th ? `ความคมชัดการสแกน: ปานกลาง · ภาพชัดเจน ${n} จาก 5 มุม` : `Scan clarity: Moderate · ${n} of 5 photos clear`,
-      sub: th ? 'สามารถถ่ายมุมที่เบลอหรือใกล้เกินไปใหม่เพื่อความแม่นยำยิ่งขึ้น' : 'Retake closer or blurry angles for tighter millimeter precision.',
+      title: th ? `ความคมชัดปานกลาง · ยืนยัน ${n}/5 มุม` : `Moderate clarity · ${n}/5 angles verified`,
+      sub: th ? 'ถ่ายมุมที่เบลอหรือใกล้เกินไปใหม่เพื่อความแม่นยำยิ่งขึ้น' : 'Retake closer or soft-focus angles for tighter precision.',
     };
   }
   return {
     level,
-    title: th ? `ความคมชัดการสแกน: ควรสแกนซ้ำ · ภาพชัดเจน ${n} จาก 5 มุม` : `Scan clarity: Low · ${n} of 5 photos clear`,
-    sub: th ? 'แนะนำให้ถ่ายใหม่ในที่มีแสงสม่ำเสมอและถือโทรศัพท์ห่างประมาณช่วงแขน' : 'Retake photos in even light at arm’s length for reliable readings.',
+    title: th ? `ควรสแกนซ้ำ · ยืนยัน ${n}/5 มุม` : `Low clarity · ${n}/5 angles verified`,
+    sub: th ? 'แนะนำให้ถ่ายใหม่ในที่มีแสงสม่ำเสมอระยะช่วงแขน' : 'Retake in soft, even light at arm’s length.',
   };
 }
 
-function FaceMeasureDiagram({ activeId }: { activeId: ClinicalMeasureId | null }) {
-  const accent = 'var(--accent)';
-  const muted = 'rgba(99, 97, 91, 0.35)';
-  const show = (id: ClinicalMeasureId) => activeId === id;
-  return (
-    <svg viewBox="0 0 80 94" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <ellipse cx="40" cy="47" rx="28" ry="37" stroke={muted} />
-      <path d="M23 39 Q29 35 34 39" stroke={muted} />
-      <path d="M46 39 Q51 35 57 39" stroke={muted} />
-      <path d="M40 38 L40 56" stroke={show('bridgeLength') ? accent : muted} strokeWidth={show('bridgeLength') ? 2.4 : 1.5} />
-      <path d="M32 58 Q40 62 48 58" stroke={muted} />
-      {/* Eye inner spacing */}
-      <line x1="34" y1="39" x2="46" y2="39" stroke={show('eyeSpacing') || show('balance') ? accent : 'transparent'} strokeWidth="2.2" />
-      { (show('eyeSpacing') || show('balance')) && (<><circle cx="34" cy="39" r="2.2" fill={accent} stroke="none" /><circle cx="46" cy="39" r="2.2" fill={accent} stroke="none" /></>) }
-      {/* Nose base width */}
-      <line x1="31" y1="58" x2="49" y2="58" stroke={show('baseWidth') || show('balance') ? accent : 'transparent'} strokeWidth="2.2" />
-      { (show('baseWidth') || show('balance')) && (<><circle cx="31" cy="58" r="2.2" fill={accent} stroke="none" /><circle cx="49" cy="58" r="2.2" fill={accent} stroke="none" /></>) }
-      {/* Bridge length endpoints */}
-      { show('bridgeLength') && (<><circle cx="40" cy="38" r="2.2" fill={accent} stroke="none" /><circle cx="40" cy="56" r="2.2" fill={accent} stroke="none" /></>) }
-      {/* Tip projection */}
-      { show('tipProjection') && (<><line x1="40" y1="56" x2="40" y2="63" stroke={accent} strokeWidth="2.4" /><circle cx="40" cy="56" r="2.2" fill={accent} stroke="none" /><circle cx="40" cy="63" r="2.2" fill={accent} stroke="none" /></>) }
-    </svg>
-  );
-}
-
 export function AnalysisPanel({
-  before, after, recovery, guides, depthNote, stats, onRetake, onHighlightMeasurement,
+  before, after, recovery, guides, depthNote, stats, onRetake, onHighlightMeasurement, onCaliperChange, onSelectView,
 }: {
   before: Metric[];
   after: Metric[];
@@ -163,82 +159,104 @@ export function AnalysisPanel({
   stats?: FaceModel['stats'];
   onRetake?(): void;
   onHighlightMeasurement?(vertices: number[] | null): void;
+  onCaliperChange?(span: { a: number; b: number; label: string } | null): void;
+  onSelectView?(view: ViewName): void;
 }) {
   const th = getLang() === 'th';
   const cm = stats?.clinicalMetrics;
   const [activeId, setActiveId] = useState<ClinicalMeasureId | null>(null);
-  const activeDef = CLINICAL_MEASUREMENT_DEFS.find((d) => d.id === activeId) ?? null;
   const clarity = buildClaritySummary(stats, th);
-  const plainRows = cm ? buildPlainMeasurements(cm) : [];
+  const allRows = cm ? buildPlainMeasurements(cm) : [];
+  const heroBalance = allRows.find((r) => r.id === 'balance') ?? null;
+  const anatomyRows = allRows.filter((r) => r.id !== 'balance');
   const preferredEngine = getPreferredEngine();
 
-  const selectMeasure = (def: ClinicalMeasureDef | null) => {
-    setActiveId(def ? def.id : null);
-    onHighlightMeasurement?.(def ? def.vertices : null);
+  const rawBalance = cm ? (cm.baryRatio ?? cm.alarIcdRatio) : 1;
+  const scalePct = Math.max(4, Math.min(96, ((rawBalance - 0.65) / (1.45 - 0.65)) * 100));
+
+  const previewMeasure = (row: (ClinicalMeasureDef & { value: string }) | null) => {
+    setActiveId(row ? row.id : null);
+    onHighlightMeasurement?.(row ? row.vertices : null);
+    onCaliperChange?.(row ? { a: row.caliper[0], b: row.caliper[1], label: row.value } : null);
+  };
+
+  const lockMeasure = (row: ClinicalMeasureDef & { value: string }) => {
+    const next = activeId === row.id ? null : row;
+    previewMeasure(next);
+    if (next) onSelectView?.(next.optimalView);
   };
 
   return (
-    <div className="analysis">
+    <div className="dossier">
       {clarity && (
-        <section className={`clarity-banner is-${clarity.level}`} aria-label={th ? 'ความคมชัดของการสแกน' : 'Scan clarity'}>
-          <div className="clarity-banner__body">
-            <span className="clarity-banner__title">
-              <span className="clarity-dot" aria-hidden="true" />
+        <div className={`dossier-clarity is-${clarity.level}`}>
+          <div>
+            <span className="dossier-clarity__status">
+              <span className="dossier-clarity__dot" aria-hidden="true" />
               {clarity.title}
             </span>
-            <span className="clarity-banner__sub">{clarity.sub}</span>
+            <span className="dossier-clarity__sub">{clarity.sub}</span>
           </div>
           {onRetake && (
-            <button type="button" className="clarity-retake" onClick={onRetake}>
-              {th ? 'ถ่ายใหม่' : 'Retake photos'}
+            <button type="button" className="atelier-link" onClick={onRetake}>
+              {th ? 'ถ่ายใหม่' : 'Retake'}
             </button>
           )}
+        </div>
+      )}
+
+      {heroBalance && (
+        <section className="hero-proportion" aria-label={th ? 'สัดส่วนหลัก' : 'Primary proportion'}>
+          <div className="hero-proportion__head">
+            <div>
+              <span className="hero-proportion__kicker">{th ? 'สัดส่วนหลัก' : 'Primary proportion'}</span>
+              <h2 className="hero-proportion__title">{th ? heroBalance.nameTh : heroBalance.nameEn}</h2>
+            </div>
+            <span className="hero-proportion__val">{heroBalance.value}</span>
+          </div>
+          <p className="hero-proportion__desc">{th ? heroBalance.descTh : heroBalance.descEn}</p>
+          <div className="ratio-scale" aria-hidden="true">
+            <span className="ratio-scale__zone" />
+            <span className="ratio-scale__mark" style={{ left: `${scalePct}%` }} />
+          </div>
+          <div className="ratio-scale__ticks" aria-hidden="true">
+            <span>0.65×</span>
+            <span>{th ? 'สมดุล 0.9–1.2×' : 'Balanced 0.9–1.2×'}</span>
+            <span>1.45×</span>
+          </div>
         </section>
       )}
 
-      {plainRows.length > 0 && (
-        <>
-          <div className="measure-diagram">
-            <FaceMeasureDiagram activeId={activeId} />
-            <div className="measure-diagram__copy">
-              <strong>{activeDef ? (th ? activeDef.nameTh : activeDef.nameEn) : (th ? 'การวัดใบหน้า 3 มิติ' : '3D Face Measurements')}</strong>
-              <span>
-                {activeDef
-                  ? (th ? activeDef.descTh : activeDef.descEn)
-                  : (th ? 'แตะหรือชี้แต่ละรายการเพื่อไฮไลต์ตำแหน่งบนใบหน้า 3 มิติ' : 'Hover or tap any row to highlight those points on your 3D face.')}
-              </span>
-            </div>
-          </div>
-
-          <ul className="clinical-list" aria-label={th ? 'ค่าการวัดหลัก' : 'Key measurements'}>
-            {plainRows.map((row) => {
-              const isOn = activeId === row.id;
-              return (
-                <li key={row.id}>
-                  <button
-                    type="button"
-                    className={`clinical-row${isOn ? ' is-active' : ''}`}
-                    aria-pressed={isOn}
-                    onMouseEnter={() => selectMeasure(row)}
-                    onMouseLeave={() => selectMeasure(null)}
-                    onFocus={() => selectMeasure(row)}
-                    onBlur={() => selectMeasure(null)}
-                    onClick={() => selectMeasure(isOn ? null : row)}
-                  >
-                    <span className="clinical-row__info">
-                      <span className="clinical-row__name">{th ? row.nameTh : row.nameEn}</span>
-                      <span className="clinical-row__desc">{th ? row.descTh : row.descEn}</span>
-                    </span>
-                    <span className="clinical-row__val">
-                      <strong>{row.value}</strong>
-                      <small>{row.precision}</small>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </>
+      {anatomyRows.length > 0 && (
+        <ul className="anatomy-list" aria-label={th ? 'การวัดระยะมิลลิเมตร' : 'Millimeter anatomy measurements'}>
+          {anatomyRows.map((row) => {
+            const isOn = activeId === row.id;
+            return (
+              <li key={row.id}>
+                <button
+                  type="button"
+                  className={`anatomy-row${isOn ? ' is-active' : ''}`}
+                  aria-pressed={isOn}
+                  onMouseEnter={() => previewMeasure(row)}
+                  onMouseLeave={() => previewMeasure(null)}
+                  onFocus={() => previewMeasure(row)}
+                  onBlur={() => previewMeasure(null)}
+                  onClick={() => lockMeasure(row)}
+                >
+                  <span className="anatomy-row__idx">{row.index}</span>
+                  <span className="anatomy-row__meta">
+                    <span className="anatomy-row__name">{th ? row.nameTh : row.nameEn}</span>
+                    <span className="anatomy-row__desc">{th ? row.descTh : row.descEn}</span>
+                  </span>
+                  <span className="anatomy-row__num">
+                    <strong>{row.value}</strong>
+                    <small>{row.precision}</small>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       )}
 
       <button type="button" className={`guides-toggle${guides.on ? ' is-on' : ''}`} onClick={guides.toggle} disabled={!guides.available} aria-pressed={guides.on}>
@@ -260,12 +278,6 @@ export function AnalysisPanel({
         <p className="metric-note">{th ? 'ภาพจำลองอาการบวมโดยทั่วไป การฟื้นตัวจริงแตกต่างตามบุคคล เทคนิค และการดูแลหลังทำ' : 'Typical swelling, for illustration. Real recovery varies with the person, technique and aftercare.'}</p>
       </section>
 
-      <p className="panel-intro">
-        {th
-          ? 'สัดส่วนใบหน้าเทียบกับช่วงอ้างอิงที่ใช้ในการปรึกษาศัลยกรรม ค่าอ้างอิงแตกต่างตามเชื้อชาติและเพศ ใช้เป็นแนวทาง ไม่ใช่เป้าหมาย'
-          : 'Your proportions compared with reference ranges used in aesthetic consultations. References vary by ethnicity and sex: a guide, not a target.'}
-      </p>
-
       {depthNote && (
         <details className="chom-note depth-note">
           <summary><strong>{th ? 'ค่าด้านข้างและความกว้างเป็นค่าประมาณ แตะเพื่อดูเหตุผล' : 'Side-profile and width values are estimates. Tap to see why.'}</strong></summary>
@@ -284,7 +296,7 @@ export function AnalysisPanel({
           return (
             <li key={m.id} className={`metric is-${st}`}>
               <div className="metric-head">
-                <span className="metric-name">{th ? m.th : m.en}{m.approx && <small> · {th ? 'โดยประมาณ เทียบกับใบหน้าเฉลี่ย' : 'approx., calibrated to an average face'}</small>}</span>
+                <span className="metric-name">{th ? m.th : m.en}{m.approx && <small> · {th ? 'โดยประมาณ' : 'approx.'}</small>}</span>
                 <span className="metric-value">
                   {changed && <span className="metric-before">{fmt(m, b.value)} → </span>}
                   {fmt(m, m.value)}
@@ -297,7 +309,7 @@ export function AnalysisPanel({
               </div>
               <p className="metric-note">
                 <span className={`metric-chip is-${st}`}>
-                  {st === 'in' ? (th ? 'อยู่ในช่วงทั่วไป' : 'Typical range') : st === 'low' ? (th ? 'ต่ำกว่าช่วงทั่วไป' : 'Below typical') : (th ? 'สูงกว่าช่วงทั่วไป' : 'Above typical')}
+                  {st === 'in' ? (th ? 'อยู่ในช่วงทั่วไป' : 'Typical') : st === 'low' ? (th ? 'ต่ำกว่าช่วงทั่วไป' : 'Below') : (th ? 'สูงกว่าช่วงทั่วไป' : 'Above')}
                 </span>
                 {th ? `ช่วงทั่วไป ${fmt(m, m.range[0])} – ${fmt(m, m.range[1])}` : `Typical ${fmt(m, m.range[0])} – ${fmt(m, m.range[1])}`}
               </p>
@@ -306,43 +318,43 @@ export function AnalysisPanel({
         })}
       </ul>
 
-      {/* Quiet collapsed-by-default drawer holding all raw ML/research diagnostics */}
-      <details className="tech-drawer">
+      {/* Quiet bottom disclosure housing raw engineering diagnostics */}
+      <details className="tech-disclosure">
         <summary>
-          <span>{th ? 'รายละเอียดทางเทคนิคและโมเดล' : 'Technical & model details'}</span>
+          <span>{th ? 'ข้อมูลทางเทคนิคและการวินิจฉัยโมเดล' : 'Technical & model diagnostics'}</span>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 6l4 4 4-4" />
           </svg>
         </summary>
-        <div className="tech-drawer__body">
+        <div className="tech-disclosure__body">
           <div className="tech-kv">
             <span>Engine</span>
             <strong>{stats?.engine === 'cgf-net-v10' ? 'CGF-Net v11.2' : 'Baseline (B0)'}</strong>
           </div>
           {cm && (
             <>
-              <div className="tech-kv"><span>baryRef ratio</span><strong>{(cm.baryRatio ?? cm.alarIcdRatio).toFixed(4)}</strong></div>
-              <div className="tech-kv"><span>PN-Curved studio estimate</span><strong>{cm.pnCurvedRatio.toFixed(4)}</strong></div>
+              <div className="tech-kv"><span>baryRef</span><strong>{(cm.baryRatio ?? cm.alarIcdRatio).toFixed(4)}</strong></div>
+              <div className="tech-kv"><span>PN-Curved</span><strong>{cm.pnCurvedRatio.toFixed(4)}</strong></div>
               <div className="tech-kv"><span>LTS clean views</span><strong>{cm.cleanViewsUsed} / 5</strong></div>
               <div className="tech-kv"><span>alpha_null</span><strong>{cm.alphaNull.toFixed(3)}</strong></div>
-              <div className="tech-kv"><span>90% conformal interval</span><strong>±{cm.conformalQ90Mm.toFixed(2)} mm</strong></div>
+              <div className="tech-kv"><span>PI90 conformal bound</span><strong>±{cm.conformalQ90Mm.toFixed(2)} mm</strong></div>
               <div className="tech-kv"><span>RGB normal cue</span><strong>{cm.usedRgbDistiller ? 'Active' : 'Landmark-only'}</strong></div>
-              <div className="tech-kv"><span>Inference latency</span><strong>{cm.latencyMs.toFixed(1)} ms</strong></div>
+              <div className="tech-kv"><span>Latency</span><strong>{cm.latencyMs.toFixed(1)} ms</strong></div>
             </>
           )}
           <div className="tech-engine-row">
-            <span>{th ? 'เปรียบเทียบโมเดล' : 'Model comparison'}</span>
+            <span>{th ? 'เปรียบเทียบโมเดล' : 'Engine comparison'}</span>
             <button
               type="button"
-              className="clarity-retake"
+              className="atelier-ghost-btn"
               onClick={() => {
                 setPreferredEngine(preferredEngine === 'baseline' ? 'cgf-net-v10' : 'baseline');
                 if (typeof window !== 'undefined') window.location.reload();
               }}
             >
               {preferredEngine === 'baseline'
-                ? (th ? 'สลับเป็น CGF-Net v11.2' : 'Switch to CGF-Net v11.2')
-                : (th ? 'สลับเป็น Baseline' : 'Switch to Legacy Baseline')}
+                ? (th ? 'สลับเป็น CGF-Net v11.2' : 'Use CGF-Net v11.2')
+                : (th ? 'สลับเป็น Baseline' : 'Compare Legacy Baseline')}
             </button>
           </div>
         </div>

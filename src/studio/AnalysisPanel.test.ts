@@ -8,23 +8,27 @@ import { MESH_VERTEX_COUNT } from '../core/types';
 
 const BANNED_JARGON = /CGF-Net|baryRef|PN-Curved|LTS|alpha_null|conformal|Procrustes|PI90/i;
 
-describe('AnalysisPanel plain-language helpers', () => {
-  it('defines 5 measurements with valid 468-vertex indices and zero ML jargon', () => {
+describe('AnalysisPanel — Architectural Atelier dossier helpers', () => {
+  it('defines hero balance + 01..04 anatomy spans with valid caliper pairs, optimal views, and zero ML jargon', () => {
     expect(CLINICAL_MEASUREMENT_DEFS).toHaveLength(5);
+    expect(CLINICAL_MEASUREMENT_DEFS.map((d) => d.index)).toEqual(['00', '01', '02', '03', '04']);
     for (const d of CLINICAL_MEASUREMENT_DEFS) {
       expect(d.nameEn).not.toMatch(BANNED_JARGON);
       expect(d.descEn).not.toMatch(BANNED_JARGON);
       expect(d.nameTh).not.toMatch(BANNED_JARGON);
       expect(d.descTh).not.toMatch(BANNED_JARGON);
-      expect(d.vertices.length).toBeGreaterThanOrEqual(2);
-      for (const v of d.vertices) {
+      expect(['front', 'left', 'right', 'profile', 'profileRight', 'base']).toContain(d.optimalView);
+      expect(d.caliper).toHaveLength(2);
+      for (const v of [...d.vertices, ...d.caliper]) {
         expect(v).toBeGreaterThanOrEqual(0);
         expect(v).toBeLessThan(MESH_VERTEX_COUNT);
       }
     }
+    expect(CLINICAL_MEASUREMENT_DEFS.find((d) => d.id === 'tipProjection')?.optimalView).toBe('profile');
+    expect(CLINICAL_MEASUREMENT_DEFS.find((d) => d.id === 'baseWidth')?.optimalView).toBe('front');
   });
 
-  it('formats plain-language measurement values and precision ranges cleanly', () => {
+  it('formats JetBrains Mono millimeter & ratio readouts cleanly', () => {
     const rows = buildPlainMeasurements({
       alarWidthMm: 34.26,
       icdMm: 31.81,
@@ -39,9 +43,9 @@ describe('AnalysisPanel plain-language helpers', () => {
       alphaNull: 0.99,
       latencyMs: 38.2,
     });
-    expect(rows.find((r) => r.id === 'balance')?.value).toBe('1.06');
+    expect(rows.find((r) => r.id === 'balance')?.value).toBe('1.06×');
     expect(rows.find((r) => r.id === 'baseWidth')?.value).toBe('34.3 mm');
-    expect(rows.find((r) => r.id === 'baseWidth')?.precision).toBe('± 6.8 mm');
+    expect(rows.find((r) => r.id === 'baseWidth')?.precision).toBe('±6.8 mm');
     expect(rows.find((r) => r.id === 'eyeSpacing')?.value).toBe('31.8 mm');
     expect(rows.find((r) => r.id === 'bridgeLength')?.value).toBe('45.4 mm');
     expect(rows.find((r) => r.id === 'tipProjection')?.value).toBe('21.3 mm');
@@ -60,7 +64,7 @@ describe('AnalysisPanel plain-language helpers', () => {
     };
     const hi = buildClaritySummary({ ...baseStats, reliability: 'high' }, false);
     expect(hi?.level).toBe('high');
-    expect(hi?.title).toContain('High');
+    expect(hi?.title).toContain('High scan clarity');
     expect(hi?.title).not.toMatch(BANNED_JARGON);
 
     const mod = buildClaritySummary({ ...baseStats, reliability: 'moderate' }, false);
