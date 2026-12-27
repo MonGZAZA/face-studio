@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4; heartbeat recent at 2026-12-27T19:52:06Z",
+  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4; heartbeat recent at 2026-12-27T20:00:56Z",
   "activeJobId": null,
   "currentWave": 5,
   "currentExperiment": "agent2_w5_render_30_frame_sweeps_on_l4",
-  "experimentStatus": "WAVE6_PARETO_BLEND_COMPLETE_NO_WIN_OVER_DINO; WAVE5_REAL_30_FRAME_SWEEP_OPEN",
+  "experimentStatus": "WAVE7_CONFORMAL_UNCERTAINTY_CALIBRATED_CONSERVATIVE; WAVE5_REAL_30_FRAME_SWEEP_OPEN",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -32,7 +32,8 @@
     "agent2_wave3_shading_residual_cgf_oof: 18 SH9/photo features, nested five-fold RDF-232 ridge and screened mesh Laplacian selection; whole/nose/exact-scan/refRatio improved, baryRef inconclusive; zero retained flips",
     "agent2_wave3_shading_locked_rdf11: RDF-232-selected ridge 0.1, gamma 1, beta 0.05; locked RDF-11 whole/exact-scan/refRatio improved, nose and baryRef inconclusive; zero retained flips",
     "agent2_wave5_cached_quality_heterogeneous_24_camera_replay: exact frozen CGF-v5 Full, 11 locked subjects; active policy chose 0 synthetic degraded candidates and max-yaw chose 11; accuracy did not significantly beat max-yaw; not a 30-frame sweep and GPU identity absent",
-    "agent2_wave6_student_shading_pareto: OOF selected 50/50 DINO student plus SH9; locked whole/scan/refRatio improved versus raw, but exact-scan was significantly worse than DINO student; reject promotion"
+    "agent2_wave6_student_shading_pareto: OOF selected 50/50 DINO student plus SH9; locked whole/scan/refRatio improved versus raw, but exact-scan was significantly worse than DINO student; reject promotion",
+    "agent2_wave7_conformal_surface_uncertainty: five-view LOO spread calibrated on disjoint RDF-232 subjects; 93.1% of OOF and 10/11 locked RDF-11 subjects reached 90% vertex coverage; marginal bound conservative at 13.64mm vs 4.98mm actual error; meshes unchanged, zero flips"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -47,7 +48,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_195028_agent2_wave6_student_shading_pareto",
+  "successfulJobId": "20261227_200028_agent2_wave7_conformal_surface_uncertainty_r2",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -78,7 +79,7 @@
       "crossDatasetIdentityOverlap": "not verifiable from anonymized source IDs"
     }
   },
-  "completionBoundary": "Wave 3 SH9 and Wave 6 blend tests are complete. Wave 5 has prior fixed-camera synthetic quality-stress evidence only; a realistic 30-frame L4 sweep simulation and real MediaPipe detection remain open. The DINO student is still the best compact challenger; actual browser latency is unmeasured. Continue Wave 5, then expand the tournament with additional waves; no production promotion.",
+  "completionBoundary": "Wave 3 SH9 and Wave 6 blend tests are complete; Wave 7 uncertainty calibration works but bounds are conservative. Wave 5 has prior fixed-camera synthetic quality-stress evidence only; the realistic 30-frame L4 sweep simulation and real MediaPipe detection remain open. The DINO student remains the best compact challenger; actual browser latency is unmeasured. Continue the Wave 5 sweep, then further experiments; no production promotion.",
   "wave1Experiments": {
     "agent2_w1_flip_tta_3dwf": {
       "status": "COMPLETE",
@@ -979,6 +980,72 @@
       "result": "artifacts/agent2_colab_explorer/agent2_wave6_student_shading_pareto_result.json",
       "pairedComparison": "artifacts/agent2_colab_explorer/agent2_wave6_student_shading_pareto_locked_comparison.json",
       "claimBoundary": "Locked scan is significantly worse than the standalone DINO student, so the hybrid is not promoted."
+    }
+  },
+  "wave7Experiments": {
+    "agent2_wave7_conformal_surface_uncertainty": {
+      "status": "COMPLETE_CALIBRATED_BUT_CONSERVATIVE",
+      "signal": "Five leave-one-view-out B0 mesh coordinate spread/MAD/max displacement plus B0 coordinates",
+      "model": "Ridge on log1p per-vertex CGF-v9 absolute error; separate proper-training and subject-level calibration split; marginal score is per-subject 90th percentile residual across vertices",
+      "rdf232Subjects": 232,
+      "rdf11LockedSubjects": 11,
+      "rdf11TargetsUsedForTrainingOrCalibration": false,
+      "rdf232OofMeanVertexCoverage": {
+        "mean": 0.9642462,
+        "ci95": [
+          0.9584346,
+          0.9694684
+        ]
+      },
+      "rdf232OofSubjectsAt90PercentCoverage": {
+        "mean": 0.9310345,
+        "ci95": [
+          0.8965517,
+          0.9612069
+        ]
+      },
+      "rdf11LockedMeanVertexCoverage": {
+        "mean": 0.9551282,
+        "ci95": [
+          0.9370629,
+          0.9702797
+        ]
+      },
+      "rdf11LockedSubjectsAt90PercentCoverage": {
+        "mean": 0.9090909,
+        "ci95": [
+          0.7272727,
+          1.0
+        ]
+      },
+      "rdf11MeanMarginalBoundMm": {
+        "mean": 13.64068,
+        "ci95": [
+          13.27229,
+          14.02235
+        ]
+      },
+      "rdf11MeanActualVertexErrorMm": {
+        "mean": 4.97685,
+        "ci95": [
+          4.21487,
+          5.84415
+        ]
+      },
+      "rdf11MeanSimultaneousBoundMm": {
+        "mean": 34.9545,
+        "ci95": [
+          34.58806,
+          35.338
+        ]
+      },
+      "bootstrapResamples": 10000,
+      "retainedTriangleFlipsRdf232": 0,
+      "retainedTriangleFlipsRdf11": 0,
+      "jobId": "20261227_200028_agent2_wave7_conformal_surface_uncertainty_r2",
+      "result": "artifacts/agent2_colab_explorer/agent2_wave7_conformal_surface_uncertainty_result.json",
+      "predictions": "artifacts/agent2_colab_explorer/agent2_wave7_conformal_surface_uncertainty_predictions.npz",
+      "claimBoundary": "Calibration only; no mesh geometry changes. Marginal and simultaneous bounds remain conservative; split conformal assumes subject exchangeability."
     }
   }
 }

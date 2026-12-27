@@ -1,0 +1,208 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave7_conformal_surface_uncertainty",
+  "signal": "Per-vertex spread of five leave-one-view-out B0 meshes plus B0 coordinates",
+  "model": "Ridge on log1p per-vertex CGF-v9 absolute error; subject-level one-sided split conformal offset from max residual across 468 vertices",
+  "targetCoverage": 0.9,
+  "ridge": 10.0,
+  "rdf232Subjects": 232,
+  "rdf11LockedSubjects": 11,
+  "rdf11TargetsUsedForTrainingOrCalibration": false,
+  "outerFoldRecords": [
+    {
+      "fold": 0,
+      "properTrainSubjects": 148,
+      "calibrationSubjects": 37,
+      "heldoutSubjects": 47,
+      "offsetMm": 31.97226333618164,
+      "calibrationMaxResidualMedianMm": 22.465709686279297,
+      "marginalOffsetMm": 10.448716163635254,
+      "calibrationNinetyPercentVertexResidualMedianMm": 4.435555458068848,
+      "heldoutSimultaneousCoverage": 0.9787234042553191,
+      "heldoutMeanVertexCoverage": 0.9622658665211855,
+      "heldoutSubjectsAtNinetyPercentVertexCoverage": 0.9148936170212766,
+      "heldoutMeanSimultaneousBoundMm": 35.5993537902832,
+      "heldoutMeanMarginalBoundMm": 14.075804710388184
+    },
+    {
+      "fold": 1,
+      "properTrainSubjects": 148,
+      "calibrationSubjects": 37,
+      "heldoutSubjects": 47,
+      "offsetMm": 28.19024658203125,
+      "calibrationMaxResidualMedianMm": 20.538108825683594,
+      "marginalOffsetMm": 8.8746337890625,
+      "calibrationNinetyPercentVertexResidualMedianMm": 4.232940673828125,
+      "heldoutSimultaneousCoverage": 0.851063829787234,
+      "heldoutMeanVertexCoverage": 0.9467175850154572,
+      "heldoutSubjectsAtNinetyPercentVertexCoverage": 0.8723404255319149,
+      "heldoutMeanSimultaneousBoundMm": 31.86720848083496,
+      "heldoutMeanMarginalBoundMm": 12.551595687866211
+    },
+    {
+      "fold": 2,
+      "properTrainSubjects": 149,
+      "calibrationSubjects": 37,
+      "heldoutSubjects": 46,
+      "offsetMm": 26.322172164916992,
+      "calibrationMaxResidualMedianMm": 19.7872371673584,
+      "marginalOffsetMm": 11.272147178649902,
+      "calibrationNinetyPercentVertexResidualMedianMm": 4.728097915649414,
+      "heldoutSimultaneousCoverage": 0.782608695652174,
+      "heldoutMeanVertexCoverage": 0.9803976217019696,
+      "heldoutSubjectsAtNinetyPercentVertexCoverage": 1.0,
+      "heldoutMeanSimultaneousBoundMm": 29.970550537109375,
+      "heldoutMeanMarginalBoundMm": 14.920527458190918
+    },
+    {
+      "fold": 3,
+      "properTrainSubjects": 149,
+      "calibrationSubjects": 37,
+      "heldoutSubjects": 46,
+      "offsetMm": 31.203325271606445,
+      "calibrationMaxResidualMedianMm": 21.09343719482422,
+      "marginalOffsetMm": 10.0746431350708,
+      "calibrationNinetyPercentVertexResidualMedianMm": 4.954411506652832,
+      "heldoutSimultaneousCoverage": 0.9347826086956522,
+      "heldoutMeanVertexCoverage": 0.9622352285395764,
+      "heldoutSubjectsAtNinetyPercentVertexCoverage": 0.9130434782608695,
+      "heldoutMeanSimultaneousBoundMm": 34.81486129760742,
+      "heldoutMeanMarginalBoundMm": 13.686182975769043
+    },
+    {
+      "fold": 4,
+      "properTrainSubjects": 149,
+      "calibrationSubjects": 37,
+      "heldoutSubjects": 46,
+      "offsetMm": 34.01995086669922,
+      "calibrationMaxResidualMedianMm": 21.664730072021484,
+      "marginalOffsetMm": 10.033976554870605,
+      "calibrationNinetyPercentVertexResidualMedianMm": 5.214527130126953,
+      "heldoutSimultaneousCoverage": 1.0,
+      "heldoutMeanVertexCoverage": 0.9700390189520626,
+      "heldoutSubjectsAtNinetyPercentVertexCoverage": 0.9565217391304348,
+      "heldoutMeanSimultaneousBoundMm": 38.08231735229492,
+      "heldoutMeanMarginalBoundMm": 14.096341133117676
+    }
+  ],
+  "rdf232OofSimultaneousCoverage": {
+    "mean": 0.9094827586206896,
+    "ci95": [
+      0.8706896551724138,
+      0.9439655172413793
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "rdf232OofMeanVertexCoverage": {
+    "mean": 0.9642462422634835,
+    "ci95": [
+      0.9584346448570585,
+      0.9694683908045977
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "rdf232OofSubjectsAtNinetyPercentVertexCoverage": {
+    "mean": 0.9310344827586207,
+    "ci95": [
+      0.896551724137931,
+      0.9612068965517241
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "rdf232OofMeanSimultaneousBoundMm": {
+    "mean": 34.06398341573518,
+    "ci95": [
+      33.678235288529564,
+      34.44310221733718
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "rdf232OofMeanMarginalBoundMm": {
+    "mean": 13.861328790927756,
+    "ci95": [
+      13.721629328152229,
+      13.997688670713327
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "rdf232OofMeanAbsoluteErrorMm": {
+    "mean": 4.574932651273135,
+    "ci95": [
+      4.429413777692565,
+      4.723276033894769
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "rdf11LockedSimultaneousCoverage": {
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "subjects": 11,
+    "bootstrapResamples": 10000
+  },
+  "rdf11LockedMeanVertexCoverage": {
+    "mean": 0.9551282051282051,
+    "ci95": [
+      0.937062937062937,
+      0.9702797202797201
+    ],
+    "subjects": 11,
+    "bootstrapResamples": 10000
+  },
+  "rdf11LockedSubjectsAtNinetyPercentVertexCoverage": {
+    "mean": 0.9090909090909091,
+    "ci95": [
+      0.7272727272727273,
+      1.0
+    ],
+    "subjects": 11,
+    "bootstrapResamples": 10000
+  },
+  "rdf11LockedMeanSimultaneousBoundMm": {
+    "mean": 34.95449551669034,
+    "ci95": [
+      34.59276694384488,
+      35.33800022818825
+    ],
+    "subjects": 11,
+    "bootstrapResamples": 10000
+  },
+  "rdf11LockedMeanMarginalBoundMm": {
+    "mean": 13.640680139715021,
+    "ci95": [
+      13.272293184020302,
+      14.022351147911765
+    ],
+    "subjects": 11,
+    "bootstrapResamples": 10000
+  },
+  "rdf11LockedMeanAbsoluteErrorMm": {
+    "mean": 4.97685415094549,
+    "ci95": [
+      4.21486650109291,
+      5.844153287193992
+    ],
+    "subjects": 11,
+    "bootstrapResamples": 10000
+  },
+  "lockedCalibrationSubjects": 46,
+  "lockedCalibrationOffsetMm": 30.93749237060547,
+  "lockedCalibrationMarginalOffsetMm": 9.623676300048828,
+  "lockedCalibrationMedianNinetyPercentVertexResidualMm": 5.235315322875977,
+  "retainedTriangleFlipsRdf232": 0,
+  "retainedTriangleFlipsRdf11": 0,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "elapsedSeconds": 0.6883428459987044,
+  "claimBoundary": "Produces uncertainty bounds for the existing mesh; does not modify or improve it. The simultaneous subject-level bound and 90%-of-vertices bound use disjoint subject calibration and assume exchangeability; both are evaluated on RDF-232 outer folds and locked RDF-11."
+}
