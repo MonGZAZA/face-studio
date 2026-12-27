@@ -102,13 +102,16 @@ def main() -> int:
     elif mode=="rdf232":
         payload_manifest="agent2_wave1_rdf232_fuseshape_payload_manifest.json";payload_name="agent2_wave1_rdf232_fuseshape_payload.zip"
         input_name="agent2_wave1_flip_tta_rdf232_landmarks.npz";prefix="agent2_wave1_flip_tta_rdf232"
+    elif mode=="rank4":
+        payload_manifest="agent2_wave1_rdf232_fuseshape_payload_manifest.json";payload_name="agent2_wave1_rdf232_fuseshape_payload.zip"
+        input_name="agent2_wave1_rdf232_rank4_landmarks.npz";prefix="agent2_wave1_rdf232_rank4"
     else: raise ValueError(f"Unknown Wave 1 fusion mode: {mode}")
     unpack_verified(payload_manifest,payload_name)
     in_path = ARTIFACTS / input_name
     with np.load(in_path, allow_pickle=False) as data:
         ids = data["identity"].astype(str).tolist()
         raw = data["raw_l4"].astype(np.float32)
-        tta = data["tta"].astype(np.float32)
+        tta = data["rank4_l4"].astype(np.float32) if mode=="rank4" else data["tta"].astype(np.float32)
         sizes = data["view_sizes"].astype(np.int32)
     n=len(ids)
     if raw.shape != (n,5,478,3) or not np.isfinite(raw).all() or not np.isfinite(tta).all():

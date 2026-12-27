@@ -173,3 +173,21 @@ The five-fold subject-disjoint model comparison is now complete. Within each fol
 The whole and nose RMSE regressions are statistically separated in this fold OOF comparison. Exact scan distance and ratio intervals cross zero. The topology guard left zero retained flips; before the guard, raw predictions had 277 candidate flips over 97 subjects and TTA had 364 over 115 subjects. Fold-weighted mean retained alpha was 0.835 raw and 0.803 TTA. This is a negative TTA result for CGF-v9, even though deterministic B0 showed a small 0.072 mm scan-distance reduction. The stricter learned-model outcome rejects promoting this TTA method for CGF.
 
 Job `20261227_162521_agent2_w1_tta_cgf_oof_rdf232` completed in 226.2 seconds. The scorer saved per-fold prediction checkpoints and then collected the aggregated JSON and NPZ. There were no failed folds. This result does not complete Wave 1: the requested epipolar/rank-4 denoiser and open detector-consensus comparisons are still outstanding. Continue with the active six-wave goal.
+
+### RDF-232 rank-4/Sampson denoising with fold-isolated CGF-v9 OOF
+
+The rank-4 candidate uses per-subject weak-perspective rank-4 reconstruction of the five-view 10×468 landmark matrix, with Huber IRLS and pairwise normalized eight-point/Sampson residual weighting. It uses no camera IDs or calibration and fits no cross-subject denoiser parameters. Its mean centered cross-view residual decreased by 0.000144 normalized units, a consistency diagnostic only. The rank-4 x/y landmarks replaced detector x/y values; z and the 10 iris points were preserved. Production `fuseShape` was replayed on 232 cache-aligned identities for raw and candidate inputs, full five-view fusion and each leave-one-view-out case (2,784 calls).
+
+For the accuracy test, five GroupKFold v9 models were retrained independently using raw fold-training inputs and 5,023-scan Stage 2 targets; rank-4 processing was applied only to held-out inference. RDF-11 remained excluded. All deltas below are rank-4 minus raw, over 232 paired subjects with 10,000 bootstrap resamples. Lower is better.
+
+| Metric | Raw fold model | Guarded rank-4 fold model | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole mapped-468 RMSE, mm | 6.085 | 6.292 | +0.207 [+0.069, +0.346] |
+| Nose mapped-468 RMSE, mm | 2.663 | 2.650 | −0.013 [−0.090, +0.064] |
+| Predicted vertex to exact 5,023-scan triangle RMS, mm | 5.375 | 5.620 | +0.244 [+0.057, +0.433] |
+| `refRatio` APE, % | 10.571 | 10.218 | −0.353 [−0.601, −0.105] |
+| `baryRef` APE, % | 4.695 | 4.675 | −0.019 [−0.234, +0.199] |
+
+`refRatio` is the native scan reference ratio; `baryRef` is measured from the registered mapped target; `tgtRatio` is measured from each predicted mesh at the same four anchors. The two reported ratio errors are APE of `tgtRatio` against `refRatio` and against `baryRef`, kept separate. Native reference-ratio APE improved, while whole-face error and exact scan distance worsened with intervals excluding zero. Nose and mapped-target ratio intervals crossed zero. The guarded result is mixed and does not support promoting rank-4 as a general accuracy improvement. Fold guards handled 277 raw and 352 rank-4 proposal flips; rank-4 triggered the guard on 102 subjects, with fold-weighted mean alpha 0.804 versus 0.835 for raw. Retained flips were zero.
+
+Jobs `20261227_164132_agent2_w1_rank4_epipolar_rdf232_payload2`, `20261227_164310_agent2_w1_rank4_fuseshape_rdf232`, and `20261227_164758_agent2_w1_rank4_cgf_oof_rdf232` ran on Colab Pro NVIDIA L4 (22.03 GiB); CGF/scoring runtime was 212.8 seconds. Results and per-subject metrics: `agent2_wave1_rdf232_rank4_cgf_oof_result.json`; predictions and resumable fold files are in the corresponding `*_predictions.npz` and `*_folds/`. Rank-4 has not yet been evaluated on the locked RDF-11 cohort. Independent detector consensus and Waves 2, 3, 5, and 6 remain active.

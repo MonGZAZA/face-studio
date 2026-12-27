@@ -99,3 +99,19 @@ L4 job `20261227_162521_agent2_w1_tta_cgf_oof_rdf232` completed five independent
 Lower is better. TTA significantly worsened whole and nose mapped-target RMSE in this fold-isolated v9 run. Scan-surface and ratio intervals cross zero. This is the learned-model comparison needed to avoid applying full-RDF checkpoints in-sample; it is a negative/falsification result. The topology guard retained zero flips. Before the guard, raw fold predictions had 277 candidate flips over 97 subjects; TTA had 364 over 115 subjects. Fold-weighted retained alpha was 0.835 raw and 0.803 TTA. The result therefore compares guarded outputs, and the extra guard activity under TTA is relevant to the regression. L4 runtime was 214.7 s; worker job elapsed 226.2 s.
 
 Result and per-subject/fold metrics: `agent2_wave1_rdf232_tta_cgf_oof_result.json`; compact fold predictions: `agent2_wave1_rdf232_tta_cgf_oof_predictions.npz`. Fold checkpoints are separately written for resume under `agent2_wave1_rdf232_tta_cgf_oof_folds/`. No Tier-A change is promoted from TTA. The next Wave 1 opportunities remain the cross-view rank-4/epipolar denoiser and open detector consensus; the six-wave goal stays active.
+
+## Wave 1: fold-isolated rank-4/Sampson denoising on RDF-232
+
+Jobs `20261227_164132_agent2_w1_rank4_epipolar_rdf232_payload2`, `20261227_164310_agent2_w1_rank4_fuseshape_rdf232`, and `20261227_164758_agent2_w1_rank4_cgf_oof_rdf232` completed on the NVIDIA L4. Per-subject rank-4 weak-perspective fitting with Huber IRLS and pairwise normalized eight-point/Sampson weighting used no camera calibration, camera IDs, or fitted cross-subject parameters. Its mean centered cross-view RMS decrease was 0.000144 normalized units, a consistency diagnostic. Production `fuseShape` replay covered all 232 exact cache identities, raw/candidate, full fusion and five leave-one-view-out sets (2,784 calls).
+
+The accuracy comparison retrained v9 Stage 1 and 5,023-scan Stage 2 in each subject-disjoint fold on raw training subjects only; rank-4 was used only at held-out inference. RDF-11 was excluded. Deltas below are rank-4 minus raw; each interval is a 10,000-resample paired subject bootstrap.
+
+| Metric | Raw fold model | Guarded rank-4 fold model | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole mapped-468 RMSE, mm | 6.085 | 6.292 | +0.207 [+0.069, +0.346] |
+| Nose mapped-468 RMSE, mm | 2.663 | 2.650 | −0.013 [−0.090, +0.064] |
+| Predicted vertex to exact 5,023-scan triangle RMS, mm | 5.375 | 5.620 | +0.244 [+0.057, +0.433] |
+| `refRatio` APE, % | 10.571 | 10.218 | −0.353 [−0.601, −0.105] |
+| `baryRef` APE, % | 4.695 | 4.675 | −0.019 [−0.234, +0.199] |
+
+`refRatio` is the native scan reference ratio; `baryRef` is calculated on the registered mapped target; `tgtRatio` is measured on the predicted mesh at the same four anchors. APE versus `refRatio` and `baryRef` is reported separately. Whole RMSE and scan distance worsened with intervals above zero; native reference-ratio APE improved; nose and `baryRef` intervals crossed zero. This is a mixed result and does not support promotion as a general accuracy gain. Rank-4 proposals triggered the topology guard on 102 subjects (352 candidate flips), versus 277 raw candidate flips; fold-weighted alpha was 0.804 for rank-4 and 0.835 for raw. Retained flips were zero. Runtime was 212.8 seconds. The locked RDF-11 rank-4 test, Wave 1 detector consensus, and Waves 2, 3, 5, and 6 remain.
