@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4; last verified after RDF-11 guarded sweep job 2026-12-27T21:16:24Z",
+  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4 22.03 GB; condition-number locked RDF-11 job completed 2026-12-27T21:31:27Z",
   "activeJobId": null,
   "currentWave": 5,
-  "currentExperiment": "agent2_wave5_real_phone_sweep_local_burst_fusion_and_condition_number_selector",
-  "experimentStatus": "RDF232_D_OPTIMAL_SIGNIFICANT_AFTER_ZERO_FLIP_GUARD; LOCKED_RDF11_NOT_SIGNIFICANT; NO_PROMOTION; REAL_PHONE_VIDEO_LOCAL_BURST_AND_5023_SURFACE_DISTANCE_OPEN",
+  "currentExperiment": "agent2_wave5_real_phone_sweep_local_burst_fusion; condition-number comparison completed with no locked replication",
+  "experimentStatus": "RDF232_D_OPTIMAL_AND_CONDITION_NUMBER_SIGNIFICANT_AFTER_ZERO_FLIP_GUARD; LOCKED_RDF11_BOTH_INCONCLUSIVE; NO_PROMOTION; REAL_PHONE_VIDEO_LOCAL_BURST_AND_5023_SURFACE_DISTANCE_OPEN",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -37,7 +37,8 @@
     "Wave 5 partial: synthetic 30-frame temporal resampling of 24 fixed photos for 11 locked RDF-11 subjects; actual MediaPipe detections 326/330; exact production fuseShape; determinant minus uniform whole -0.172 mm [-1.007,+0.628], nose -0.324 mm [-0.918,+0.195], both 10000 paired subject bootstrap CIs cross zero; target-relative reversals 300 vs 302; no promotion; L4 job 20261227_203500_agent2_wave5_30frame_sweep_l4_r6",
     "Wave 5 RDF-232 synthetic 30-frame source-photo sweep: 6901/6960 MediaPipe detections; exact production fuseShape; D-optimal minus uniform raw whole -0.327 mm [-0.465,-0.184], nose -0.441 mm [-0.627,-0.257], 10000 paired subject bootstrap; unguarded topology failed with 6544/6551 target-relative reversals",
     "Wave 5 RDF-232 topology-gated replay: existing B0-relative local Jacobian guard applied to all 464 outputs; zero retained flips; determinant minus uniform whole -0.349 mm [-0.508,-0.194], nose -0.434 mm [-0.625,-0.248], retention 94.57% vs 95.06%",
-    "Wave 5 locked RDF-11 synthetic sweep: 328/330 detections; 22 outputs guarded to zero flips; determinant minus uniform whole +0.337 mm [-0.495,+1.168], nose +0.035 mm [-0.708,+0.574]; not significant and not promoted"
+    "Wave 5 locked RDF-11 synthetic sweep: 328/330 detections; 22 outputs guarded to zero flips; determinant minus uniform whole +0.337 mm [-0.495,+1.168], nose +0.035 mm [-0.708,+0.574]; not significant and not promoted",
+    "agent2_wave5_condition_number_selector_rdf232_rdf11: 232-subject synthetic fixed-camera 30-frame sweep, exact fuseShape, B0-relative topology guard and 10,000 paired bootstrap; condition selector improved whole/nose RMSE with 0 flips across 696 outputs; locked RDF-11 intervals crossed zero with 0 flips across 33 outputs; no promotion"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -52,7 +53,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_200028_agent2_wave7_conformal_surface_uncertainty_r2",
+  "successfulJobId": "20261227_213040_agent2_wave5_rdf11_condition_locked_guard_r2",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -921,6 +922,41 @@
       "existingQualityWeighting": "sharpness, occlusionFree, perspectiveQuality",
       "testCases": 6,
       "productionPromotionFromThisWave": false
+    },
+    "agent2_wave5_condition_number_selector_rdf232_rdf11": {
+      "status": "RDF232_SIGNIFICANT_AFTER_ZERO_FLIP_GUARD; LOCKED_RDF11_INCONCLUSIVE; NO_PROMOTION",
+      "trainSubjects": 232,
+      "lockedSubjects": 11,
+      "trainGuardedPredictions": 696,
+      "lockedGuardedPredictions": 33,
+      "retainedTriangleFlips": 0,
+      "colabGpu": "NVIDIA L4 22.03 GB; MediaPipe CPU accelerator; exact fuseShape in Node",
+      "claimBoundary": "Synthetic resampling of fixed-camera photographs; not captured phone video, local burst fusion, frozen CGF-v5 inference or exact 5023-scan surface distance",
+      "trainConditionMinusUniformWholeMm": [
+        -0.36737042048881796,
+        -0.5255463680316662,
+        -0.20807204267074325
+      ],
+      "trainConditionMinusUniformNoseMm": [
+        -0.3033193791734761,
+        -0.4940319715902723,
+        -0.11555285957352877
+      ],
+      "lockedConditionMinusUniformWholeMm": [
+        -0.23991342024369675,
+        -0.981782434203408,
+        0.5234653407877139
+      ],
+      "lockedConditionMinusUniformNoseMm": [
+        -0.05494284629821777,
+        -0.8468924213539469,
+        0.6216314055702903
+      ],
+      "jobs": [
+        "20261227_212203_agent2_wave5_rdf232_condition_number_selector",
+        "20261227_212818_agent2_wave5_rdf232_condition_topology_guard",
+        "20261227_213040_agent2_wave5_rdf11_condition_locked_guard_r2"
+      ]
     }
   },
   "wave6Experiments": {
@@ -1054,5 +1090,7 @@
   },
   "latestWave5Result": "artifacts/agent2_colab_explorer/agent2_wave5_video_sweep_result.json",
   "latestWave5TrainResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf232_topology_guard_result.json",
-  "latestWave5LockedResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf11_locked_guarded_result.json"
+  "latestWave5LockedResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf11_locked_guarded_result.json",
+  "latestWave5ConditionTrainResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf232_condition_guard_result.json",
+  "latestWave5ConditionLockedResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf11_condition_guarded_result.json"
 }

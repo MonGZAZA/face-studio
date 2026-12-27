@@ -47,6 +47,21 @@ def d_optimal(rows,k=5):
         chosen.append(best)
     return sorted(chosen)
 
+def condition_optimal(rows,k=5):
+    chosen=[]
+    for _ in range(k):
+        best=None; best_score=-1e30
+        for i,row in enumerate(rows):
+            if i in chosen: continue
+            info=np.eye(3)*.12
+            for j in [*chosen,i]:
+                d=rows[j]['ray']; info+=rows[j]['quality']*(np.eye(3)-np.outer(d,d))
+            eig=np.linalg.eigvalsh(info); cond=float(eig[-1]/max(eig[0],1e-9))
+            score=-math.log(cond)+.25*math.log(max(row['quality'],.03))
+            if score>best_score: best,best_score=i,score
+        chosen.append(best)
+    return sorted(chosen)
+
 def main():
     started=time.time(); stage_inputs()
     manifest=json.loads((DATA/'manifest.json').read_text()); paths=json.loads((DATA/'trajectory_paths.json').read_text())
@@ -92,16 +107,18 @@ def main():
         for target_t in targets:
             choice=min((i for i in range(len(frames)) if i not in uniform),key=lambda i:abs(frames[i]['t']-target_t))
             uniform.append(choice)
-        det=d_optimal(frames)
+        det=d_optimal(frames); cond=condition_optimal(frames)
         def views(indices): return [{'landmarks':frames[i]['landmarks'][:468],'width':frames[i]['width'],'height':frames[i]['height'],'weight':1.} for i in indices]
-        payload.append({'subject':sid,'uniform':views(uniform),'det':views(det)})
+        payload.append({'subject':sid,'uniform':views(uniform),'det':views(det),'cond':views(cond)})
         frame_diagnostics.append({'subject':sid,'detected':len(frames),'uniformT':[frames[i]['t'] for i in uniform],
                                   'detT':[frames[i]['t'] for i in det],'uniformYaw':[round(frames[i]['yaw'],2) for i in uniform],
                                   'detYaw':[round(frames[i]['yaw'],2) for i in det],
+                                  'conditionT':[frames[i]['t'] for i in cond],
+                                  'conditionYaw':[round(frames[i]['yaw'],2) for i in cond],
                                   'injectedBlurFrames':5,'injectedEyeOcclusionFrames':3})
         if (si+1)%20==0: print(f'detected subject {si+1}/232',flush=True)
     landmarker.close()
-    inp=OUT/'agent2_wave5_rdf232_fuseshape_input.json'; out=OUT/'agent2_wave5_rdf232_fuseshape_output.json'
+    inp=OUT/'agent2_wave5_rdf232_condition_fuseshape_input.json'; out=OUT/'agent2_wave5_rdf232_condition_fuseshape_output.json'
     inp.write_text(json.dumps(payload,separators=(',',':')))
     if not (ROOT/'node_modules/vite/package.json').exists():
         shutil.copy2(PARTS/'agent2_wave5_package.json',ROOT/'package.json')
@@ -109,8 +126,8 @@ def main():
         subprocess.run(['npm','ci','--no-audit','--no-fund'],cwd=ROOT,check=True)
     if not (ROOT/'src/reconstruct/fusion.ts').exists() or not (ROOT/'src/reconstruct/populationPrior.ts').exists():
         with zipfile.ZipFile(PARTS/'agent2_wave5_fusion_sources.zip') as z: z.extractall(ROOT)
-    runner=OUT/'agent2_wave5_rdf232_fuseshape_runner.mjs'
-    runner.write_text(r'''import{createServer}from'vite';import{readFile,writeFile}from'node:fs/promises';const rows=JSON.parse(await readFile(process.argv[2],'utf8'));const s=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});try{const{fuseShape}=await s.ssrLoadModule('/src/reconstruct/fusion.ts');const{thaiProfilePrior,THIN_PRIOR_DEPTH}=await s.ssrLoadModule('/src/reconstruct/populationPrior.ts');for(const r of rows)for(const k of ['uniform','det']){const v=r[k].map(x=>({...x,landmarks:Float32Array.from(x.landmarks.flat())}));r[k+'Mesh']=Array.from(fuseShape(v,{perspective:false,priorShape:thaiProfilePrior(),priorDepth:THIN_PRIOR_DEPTH}).positions)}await writeFile(process.argv[3],JSON.stringify(rows))}finally{await s.close()}''')
+    runner=OUT/'agent2_wave5_rdf232_condition_fuseshape_runner.mjs'
+    runner.write_text(r'''import{createServer}from'vite';import{readFile,writeFile}from'node:fs/promises';const rows=JSON.parse(await readFile(process.argv[2],'utf8'));const s=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});try{const{fuseShape}=await s.ssrLoadModule('/src/reconstruct/fusion.ts');const{thaiProfilePrior,THIN_PRIOR_DEPTH}=await s.ssrLoadModule('/src/reconstruct/populationPrior.ts');for(const r of rows)for(const k of ['uniform','det','cond']){const v=r[k].map(x=>({...x,landmarks:Float32Array.from(x.landmarks.flat())}));r[k+'Mesh']=Array.from(fuseShape(v,{perspective:false,priorShape:thaiProfilePrior(),priorDepth:THIN_PRIOR_DEPTH}).positions)}await writeFile(process.argv[3],JSON.stringify(rows))}finally{await s.close()}''')
     subprocess.run(['node',str(runner),str(inp),str(out)],cwd=ROOT,check=True)
     fused=json.loads(out.read_text()); target_map={int(s):i for i,s in enumerate(geometric['tr_b_subject'])}
     labels=geometric['region_labels']; names=[x.decode() if isinstance(x,bytes) else str(x) for x in geometric['region_names']]
@@ -118,25 +135,28 @@ def main():
     records=[]
     for row in fused:
         sid=int(row['subject']); target=geometric['tr_b_target'][target_map[sid]]
-        a=np.asarray(row['uniformMesh'],np.float32).reshape(468,3); b=np.asarray(row['detMesh'],np.float32).reshape(468,3)
+        a=np.asarray(row['uniformMesh'],np.float32).reshape(468,3); b=np.asarray(row['detMesh'],np.float32).reshape(468,3); c=np.asarray(row['condMesh'],np.float32).reshape(468,3)
         def flips(mesh):
             p=mesh[tris]; q=target[tris]; pn=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]); qn=np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])
             return int(np.sum(np.einsum('ij,ij->i',pn,qn)<=0))
         records.append({'subject':sid,'uniformWholeMm':float(np.sqrt(np.mean((a-target)**2))*10),
-          'detWholeMm':float(np.sqrt(np.mean((b-target)**2))*10),
+          'detWholeMm':float(np.sqrt(np.mean((b-target)**2))*10),'condWholeMm':float(np.sqrt(np.mean((c-target)**2))*10),
           'uniformNoseMm':float(np.sqrt(np.mean((a[nose]-target[nose])**2))*10),
-          'detNoseMm':float(np.sqrt(np.mean((b[nose]-target[nose])**2))*10),
+          'detNoseMm':float(np.sqrt(np.mean((b[nose]-target[nose])**2))*10),'condNoseMm':float(np.sqrt(np.mean((c[nose]-target[nose])**2))*10),
           'uniformTargetRelativeReversals':flips(a),'detTargetRelativeReversals':flips(b)})
     rng=np.random.default_rng(20261227); d=np.asarray([x['detWholeMm']-x['uniformWholeMm'] for x in records]); dn=np.asarray([x['detNoseMm']-x['uniformNoseMm'] for x in records])
+    dc=np.asarray([x['condWholeMm']-x['uniformWholeMm'] for x in records]); dnc=np.asarray([x['condNoseMm']-x['uniformNoseMm'] for x in records])
     ix=rng.integers(0,len(records),(10000,len(records)))
     result={'protocol':'RDF-232 train-only full photo cohort; synthetic temporal resampling of source captures from 30-step yaw path; scale variation, 5 blur spikes and 3 synthetic eye-line occlusions; actual MediaPipe detections; exact production fuseShape; calibration used only for path construction and absent from selector input',
       'nSubjects':len(records),'nDetectedFrames':sum(x['detected'] for x in frame_diagnostics),'attemptedFrames':len(records)*30,
       'wholeDetMinusUniformMm':{'mean':float(d.mean()),'ci95':[float(x) for x in np.quantile(d[ix].mean(axis=1),[.025,.975])]},
       'noseDetMinusUniformMm':{'mean':float(dn.mean()),'ci95':[float(x) for x in np.quantile(dn[ix].mean(axis=1),[.025,.975])]},
+      'wholeConditionMinusUniformMm':{'mean':float(dc.mean()),'ci95':[float(x) for x in np.quantile(dc[ix].mean(axis=1),[.025,.975])]},
+      'noseConditionMinusUniformMm':{'mean':float(dnc.mean()),'ci95':[float(x) for x in np.quantile(dnc[ix].mean(axis=1),[.025,.975])]},
       'targetRelativeTriangleReversals':{'uniformTotal':sum(x['uniformTargetRelativeReversals'] for x in records),'detTotal':sum(x['detTargetRelativeReversals'] for x in records)},
       'subjects':records,'frameDiagnostics':frame_diagnostics,'runtimeSec':time.time()-started,
       'scopeLimit':'This remains synthetic resampling from fixed multi-camera photographs, not captured smartphone video; frozen CGF-v5 local burst fusion is not included.'}
-    (OUT/'agent2_wave5_rdf232_sweep_result.json').write_text(json.dumps(result,indent=2))
+    (OUT/'agent2_wave5_rdf232_condition_sweep_result.json').write_text(json.dumps(result,indent=2))
     print(json.dumps(result,indent=2),flush=True)
 
 if __name__=='__main__': main()

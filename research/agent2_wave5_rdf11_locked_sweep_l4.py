@@ -28,6 +28,21 @@ def select_d(rows):
         chosen.append(best)
     return sorted(chosen)
 
+def select_condition(rows):
+    chosen=[]
+    for _ in range(5):
+        best=None; value=-1e30
+        for i,row in enumerate(rows):
+            if i in chosen: continue
+            p=np.eye(3)*.12
+            for j in [*chosen,i]:
+                d=np.asarray(rows[j]['ray']); p+=rows[j]['q']*(np.eye(3)-np.outer(d,d))
+            e=np.linalg.eigvalsh(p); cond=float(e[-1]/max(e[0],1e-9))
+            score=-math.log(cond)+.25*math.log(max(row['q'],.03))
+            if score>value: best,value=i,score
+        chosen.append(best)
+    return sorted(chosen)
+
 def main():
     start=time.time(); manifest=json.loads((DATA/'manifest.json').read_text()); paths=json.loads((DATA/'trajectory_paths.json').read_text())
     geom=np.load(ROOT/'research-data/cgf-geometric-cache.npz',allow_pickle=False); rows_by_id={int(x['subject']):x for x in manifest['rows']}
@@ -60,35 +75,39 @@ def main():
         if len(fs)<20: raise RuntimeError(f'locked subject {sid}: {len(fs)}/30 detections')
         uniform=[]
         for t in np.linspace(0,29,5): uniform.append(min((i for i in range(len(fs)) if i not in uniform),key=lambda i:abs(fs[i]['t']-t)))
-        detidx=select_d(fs)
+        detidx=select_d(fs); condidx=select_condition(fs)
         def pack(ix): return [{'landmarks':fs[i]['lm'].tolist(),'width':fs[i]['w'],'height':fs[i]['h'],'weight':1.} for i in ix]
-        inp_rows.append({'subject':sid,'uniform':pack(uniform),'det':pack(detidx)})
-        diagnostics.append({'subject':sid,'detected':len(fs),'uniformT':[fs[i]['t'] for i in uniform],'detT':[fs[i]['t'] for i in detidx]})
-    detector.close(); inp=OUT/'agent2_wave5_rdf11_fuseshape_input.json'; raw=OUT/'agent2_wave5_rdf11_fuseshape_output.json'
+        inp_rows.append({'subject':sid,'uniform':pack(uniform),'det':pack(detidx),'cond':pack(condidx)})
+        diagnostics.append({'subject':sid,'detected':len(fs),'uniformT':[fs[i]['t'] for i in uniform],'detT':[fs[i]['t'] for i in detidx],'conditionT':[fs[i]['t'] for i in condidx]})
+    detector.close(); inp=OUT/'agent2_wave5_rdf11_condition_fuseshape_input.json'; raw=OUT/'agent2_wave5_rdf11_condition_fuseshape_output.json'
     inp.write_text(json.dumps(inp_rows,separators=(',',':')))
     runner=OUT/'agent2_wave5_rdf11_fuseshape_runner.mjs'
-    runner.write_text(r'''import{createServer}from'vite';import{readFile,writeFile}from'node:fs/promises';const rows=JSON.parse(await readFile(process.argv[2],'utf8'));const s=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});try{const{fuseShape}=await s.ssrLoadModule('/src/reconstruct/fusion.ts');const{thaiProfilePrior,THIN_PRIOR_DEPTH}=await s.ssrLoadModule('/src/reconstruct/populationPrior.ts');for(const r of rows)for(const k of ['uniform','det']){const v=r[k].map(x=>({...x,landmarks:Float32Array.from(x.landmarks.flat())}));r[k+'Mesh']=Array.from(fuseShape(v,{perspective:false,priorShape:thaiProfilePrior(),priorDepth:THIN_PRIOR_DEPTH}).positions)}await writeFile(process.argv[3],JSON.stringify(rows))}finally{await s.close()}''')
+    runner.write_text(r'''import{createServer}from'vite';import{readFile,writeFile}from'node:fs/promises';const rows=JSON.parse(await readFile(process.argv[2],'utf8'));const s=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});try{const{fuseShape}=await s.ssrLoadModule('/src/reconstruct/fusion.ts');const{thaiProfilePrior,THIN_PRIOR_DEPTH}=await s.ssrLoadModule('/src/reconstruct/populationPrior.ts');for(const r of rows)for(const k of ['uniform','det','cond']){const v=r[k].map(x=>({...x,landmarks:Float32Array.from(x.landmarks.flat())}));r[k+'Mesh']=Array.from(fuseShape(v,{perspective:false,priorShape:thaiProfilePrior(),priorDepth:THIN_PRIOR_DEPTH}).positions)}await writeFile(process.argv[3],JSON.stringify(rows))}finally{await s.close()}''')
     subprocess.run(['node',str(runner),str(inp),str(raw)],cwd=ROOT,check=True)
     predictions=json.loads(raw.read_text()); index={int(s):i for i,s in enumerate(geom['va_b_subject'])}; device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    base=torch.as_tensor(np.stack([geom['va_b_m_full'][index[int(r['subject'])]] for r in predictions for _ in (0,1)]),device=device,dtype=torch.float32)
-    cand=torch.as_tensor(np.stack([np.asarray(r[k+'Mesh'],np.float32).reshape(468,3) for r in predictions for k in ('uniform','det')]),device=device,dtype=torch.float32)
+    base=torch.as_tensor(np.stack([geom['va_b_m_full'][index[int(r['subject'])]] for r in predictions for _ in (0,1,2)]),device=device,dtype=torch.float32)
+    cand=torch.as_tensor(np.stack([np.asarray(r[k+'Mesh'],np.float32).reshape(468,3) for r in predictions for k in ('uniform','det','cond')]),device=device,dtype=torch.float32)
     faces=torch.as_tensor(geom['triangles'],device=device,dtype=torch.long);adj=torch.as_tensor(geom['adj_1ring'],device=device,dtype=torch.float32)
     safe,ret,flips=local_jacobian_topology_guard(base,cand-base,faces,adj,min_ratio=.10,steps=12)
     if int(flips.sum())!=0: raise AssertionError(f'locked zero-flip gate failed: {int(flips.sum())}')
-    safe=safe.cpu().numpy().reshape(len(predictions),2,468,3);ret=ret.cpu().numpy().reshape(len(predictions),2)
+    safe=safe.cpu().numpy().reshape(len(predictions),3,468,3);ret=ret.cpu().numpy().reshape(len(predictions),3)
     labels=geom['region_labels'];names=[x.decode() if isinstance(x,bytes) else str(x) for x in geom['region_names']];nose=labels==next(i for i,x in enumerate(names) if 'nose' in x.lower())
     subject_results=[]
     for i,row in enumerate(predictions):
-        target=geom['va_b_target'][index[int(row['subject'])]];u,d=safe[i]
+        target=geom['va_b_target'][index[int(row['subject'])]];u,d,c=safe[i]
         subject_results.append({'subject':row['subject'],'uniformWholeMm':float(np.sqrt(np.mean((u-target)**2))*10),
-          'detWholeMm':float(np.sqrt(np.mean((d-target)**2))*10),'uniformNoseMm':float(np.sqrt(np.mean((u[nose]-target[nose])**2))*10),
-          'detNoseMm':float(np.sqrt(np.mean((d[nose]-target[nose])**2))*10),'uniformRetention':float(ret[i,0]),'detRetention':float(ret[i,1])})
+          'detWholeMm':float(np.sqrt(np.mean((d-target)**2))*10),'condWholeMm':float(np.sqrt(np.mean((c-target)**2))*10),
+          'uniformNoseMm':float(np.sqrt(np.mean((u[nose]-target[nose])**2))*10),'detNoseMm':float(np.sqrt(np.mean((d[nose]-target[nose])**2))*10),
+          'condNoseMm':float(np.sqrt(np.mean((c[nose]-target[nose])**2))*10),'uniformRetention':float(ret[i,0]),'detRetention':float(ret[i,1]),'conditionRetention':float(ret[i,2])})
     rng=np.random.default_rng(20261228);dw=np.asarray([r['detWholeMm']-r['uniformWholeMm'] for r in subject_results]);dn=np.asarray([r['detNoseMm']-r['uniformNoseMm'] for r in subject_results]);boot=rng.integers(0,len(subject_results),(10000,len(subject_results)))
-    result={'protocol':'locked RDF-11; synthetic 30-frame resampling of 24 real fixed views, actual MediaPipe detection, scale jitter, five blur spikes, three synthetic eye-line occlusions; exact production fuseShape; frozen selector; existing B0-relative Jacobian guard; all 22 outputs zero-flip',
+    dc=np.asarray([r['condWholeMm']-r['uniformWholeMm'] for r in subject_results]);dnc=np.asarray([r['condNoseMm']-r['uniformNoseMm'] for r in subject_results])
+    result={'protocol':'locked RDF-11; synthetic 30-frame resampling of 24 real fixed views, actual MediaPipe detection, scale jitter, five blur spikes, three synthetic eye-line occlusions; exact production fuseShape; frozen selectors; existing B0-relative Jacobian guard; all 33 outputs zero-flip',
       'nSubjects':len(subject_results),'detectedFrames':sum(x['detected'] for x in diagnostics),'attemptedFrames':len(subject_results)*30,'guardedFlipTotal':int(flips.sum()),
       'detMinusUniformWholeMm':{'mean':float(dw.mean()),'ci95':[float(x) for x in np.quantile(dw[boot].mean(axis=1),[.025,.975])]},
       'detMinusUniformNoseMm':{'mean':float(dn.mean()),'ci95':[float(x) for x in np.quantile(dn[boot].mean(axis=1),[.025,.975])]},
-      'meanRetention':{'uniform':float(ret[:,0].mean()),'determinant':float(ret[:,1].mean())},'subjects':subject_results,'frameDiagnostics':diagnostics,'runtimeSec':time.time()-start}
-    (OUT/'agent2_wave5_rdf11_locked_guarded_result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)
+      'conditionMinusUniformWholeMm':{'mean':float(dc.mean()),'ci95':[float(x) for x in np.quantile(dc[boot].mean(axis=1),[.025,.975])]},
+      'conditionMinusUniformNoseMm':{'mean':float(dnc.mean()),'ci95':[float(x) for x in np.quantile(dnc[boot].mean(axis=1),[.025,.975])]},
+      'meanRetention':{'uniform':float(ret[:,0].mean()),'determinant':float(ret[:,1].mean()),'condition':float(ret[:,2].mean())},'subjects':subject_results,'frameDiagnostics':diagnostics,'runtimeSec':time.time()-start}
+    (OUT/'agent2_wave5_rdf11_condition_guarded_result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)
 
 if __name__=='__main__':main()

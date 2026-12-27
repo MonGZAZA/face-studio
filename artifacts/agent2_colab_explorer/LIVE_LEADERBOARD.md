@@ -1,5 +1,9 @@
 # Agent 2 Colab L4 live leaderboard
 
+## Latest Wave 5 condition-number check (2026-12-27)
+
+Condition-number selection beat uniform on the 232-subject synthetic fixed-camera sweep after the B0-relative topology guard: whole-face RMSE −0.367 mm [−0.526, −0.208], nose RMSE −0.274 mm [−0.414, −0.137], 10,000 paired-subject bootstrap resamples, zero flips across 696 predictions. Locked RDF-11 was inconclusive: whole −0.240 mm [−0.982, +0.523], nose −0.055 mm [−0.847, +0.622], zero flips across 33 predictions. No promotion. Captured phone video, local burst fusion, frozen CGF-v5 inference and exact scan-surface distance remain open. Full details and artifacts are in `AGENT2_FINAL_SUMMARY.md`.
+
 ## Completed: 3DWF auxiliary five-view surface evaluation
 
 Bridge job `20261227_144913_agent2_3dwf_surface_models_bridge2` completed on Colab Pro NVIDIA L4 with exit code 0. Cohort: 92 evaluation-only identities, five RGB views and five native point clouds each. Metric is symmetric sampled-mesh/point-cloud distance as a percentage of source eye-point distance; 10,000 paired subject-bootstrap resamples. This is auxiliary, not the exact RDF triangle metric or clinical ratio validation.
