@@ -361,3 +361,23 @@ On external 3DWF, alpha=0 improved mean symmetric surface distance by −0.353 p
 Selected-alpha JavaScript timing, including iris-distance estimation and one `fuseShape` call, was p50 68.53 ms and p95 69.98 ms on the Colab L4 Node/Vite host (232 RDF-232 subjects). This is not browser/mobile timing. The result supports keeping the Wave 12 per-view distances as-is; it does not justify added shrinkage logic or a product change.
 
 Result: `agent2_wave15_distance_shrinkage_result.json`; code: `research/agent2_wave15_distance_shrinkage_l4.py`; successful L4 job `20261227_233017_agent2_wave15_nested_distance_shrinkage` (210.94 s).
+
+## Wave 16: Nested MAD winsorization of iris-distance outliers (2026-12-27)
+
+Tested whether clipping only outlying per-view iris-distance estimates helps more than Wave 15 median shrinkage. For each five-view subject, computed the median distance and median absolute deviation (MAD), then evaluated `d_i` clipped to `median(d) ± k*MAD(d)` at `k ∈ {1, 1.5, 2, 3}`, plus an unmodified per-view control. Each value was doubled before the one-pass perspective lift. Five RDF-232 subject-group folds selected `k` using only their training subjects and a strict paired-bootstrap upper-CI gate below zero for whole, nose, and exact scan error.
+
+All five folds selected **no clipping** (`k=none`). The unmodified candidate remains the best training whole-face error; winsorization slightly attenuated the improvement. All candidate meshes were topology guarded with zero retained flips.
+
+| MAD cap | Whole RMSE | Nose RMSE | Exact scan | `refRatio` APE | `baryRef` APE |
+|---:|---:|---:|---:|---:|---:|
+| 1.0 | -0.788 [-0.838, -0.737] | -0.538 [-0.676, -0.400] | -0.988 [-1.049, -0.928] | -1.006 [-1.149, -0.858] | -0.436 [-0.602, -0.263] |
+| 1.5 | -0.793 [-0.843, -0.742] | -0.540 [-0.678, -0.401] | -0.993 [-1.054, -0.932] | -1.029 [-1.176, -0.876] | -0.446 [-0.616, -0.274] |
+| 2.0 | -0.795 [-0.847, -0.745] | -0.541 [-0.677, -0.406] | -0.995 [-1.057, -0.934] | -1.038 [-1.187, -0.885] | -0.449 [-0.619, -0.275] |
+| 3.0 | -0.797 [-0.848, -0.746] | -0.540 [-0.675, -0.401] | -0.997 [-1.058, -0.936] | -1.048 [-1.198, -0.896] | -0.456 [-0.627, -0.281] |
+| none | -0.799 [-0.851, -0.746] | -0.538 [-0.675, -0.399] | -0.998 [-1.061, -0.937] | -1.059 [-1.207, -0.907] | -0.461 [-0.636, -0.281] |
+
+The selected no-clipping rule was evaluated once on locked RDF-11: whole RMSE −0.842 mm [−0.944, −0.735], nose −0.718 [−1.279, −0.154], exact scan −1.056 [−1.181, −0.924], `refRatio` APE −1.240 pp [−1.798, −0.725], and `baryRef` APE −0.509 pp [−1.290, +0.245] (inconclusive). Mean predicted `tgtRatio` was 1.15934 versus 1.17253 for B0. External evaluation-only 3DWF also supported the unmodified per-view estimate: no clipping improved surface distance −0.353 pp IOD [−0.392, −0.314]; all clipped settings were similarly close, with no clear additional gain. Final flips were zero on RDF-232, RDF-11, and 3DWF.
+
+No-clipping one-pass JavaScript timing, including iris-distance estimation, measured p50 68.50 ms and p95 70.17 ms across RDF-232 on the Colab L4 Node/Vite host. This is not browser/mobile timing. No added clipping rule or product change is justified.
+
+Result: `agent2_wave16_mad_distance_result.json`; code: `research/agent2_wave16_mad_distance_l4.py`; successful L4 job `20261227_233848_agent2_wave16_nested_mad_distance_winsorization` (211.67 s).

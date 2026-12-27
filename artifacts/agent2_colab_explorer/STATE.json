@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4 22.03 GB; Wave 15 nested iris-distance shrinkage completed 2026-12-27T23:34:09Z",
+  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4 22.03 GB; Wave 16 MAD distance winsorization completed 2026-12-27T23:42:39Z",
   "activeJobId": null,
-  "currentWave": 16,
-  "currentExperiment": "nested RDF-232 evaluation of robust MAD winsorization of per-view iris-distance outliers for the fixed one-pass correction; locked RDF-11 and external 3DWF evaluation using the train-selected rule",
-  "experimentStatus": "WAVE15_ALL_FIVE_FOLDS_SELECTED_UNSHRUNK_PER_VIEW_DISTANCE; NO_SHRINKAGE_GAIN; LOCKED_RDF11_AND_EXTERNAL_3DWF_SUPPORT_ALPHA0; ZERO_FINAL_FLIPS; RESEARCH_ONLY",
+  "currentWave": 17,
+  "currentExperiment": "nested RDF-232 test of bilateral iris-diameter disagreement as a per-view confidence signal for perspective distance; compare symmetric two-eye estimate with robust one-eye fallback, then evaluate selected rule on locked RDF-11 and external 3DWF",
+  "experimentStatus": "WAVE16_ALL_FOLDS_SELECTED_NO_DISTANCE_CLIPPING; MAD_WINSORIZATION_DID_NOT_IMPROVE; ZERO_FINAL_FLIPS; RESEARCH_ONLY",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -46,7 +46,8 @@
     "agent2_wave12_singlepass_half_strength_perspective: exact default-prior fuseShape with iris-only distance doubled to halve perspective lift; matched production B0; RDF-232 and RDF-11 whole/nose/exact scan/refRatio gains significant with 10000 paired bootstraps; 143 train and 13 locked pre-guard flips, zero final; external validation and latency pending",
     "agent2_wave13_3dwf_singlepass_half_strength_external_and_runtime: 92 external evaluation-only subjects; symmetric surface distance improved -0.353 pp IOD [-0.392,-0.314] with 10000 paired bootstrap; 18 pre-guard flips, zero final, 99.74% retention; Node/Vite L4 host p50/p95/max 69.09/81.44/109.75 ms; not browser/mobile; no product integration",
     "agent2_wave14_singlepass_viewcount_and_quality_robustness: all 10/10/5/1 subsets of 2/3/4/5 views on RDF-232, locked RDF-11 and 92-subject external 3DWF; fixed half-strength candidate; 0.5/1/2px controlled landmark jitter; paired 10000 bootstrap; RDF-232 whole/nose/refRatio gains all counts and stable gains under jitter; locked whole/refRatio gains all counts, nose supports 3-5, exact scan gains; external every fixed subset and jitter condition improved; all final meshes zero flips; Node pair timing p50/p95 83.42/137.75ms (two fusions), not candidate latency",
-    "agent2_wave15_nested_iris_distance_shrinkage: five RDF-232 outer subject folds selected alpha=0 of {0,.25,.5,.75,1} using train-only strict whole/nose/scan upper-CI gate; OOF alpha0 whole/nose/scan/refRatio/baryRef improved; locked RDF-11 whole/nose/scan/refRatio improved and baryRef inconclusive; 3DWF external alpha0 improved surface by -0.353 pp IOD, shrinkage monotonically weakened gain; 0 final flips; p95 69.98ms Node/Vite L4 host, not browser/mobile"
+    "agent2_wave15_nested_iris_distance_shrinkage: five RDF-232 outer subject folds selected alpha=0 of {0,.25,.5,.75,1} using train-only strict whole/nose/scan upper-CI gate; OOF alpha0 whole/nose/scan/refRatio/baryRef improved; locked RDF-11 whole/nose/scan/refRatio improved and baryRef inconclusive; 3DWF external alpha0 improved surface by -0.353 pp IOD, shrinkage monotonically weakened gain; 0 final flips; p95 69.98ms Node/Vite L4 host, not browser/mobile",
+    "agent2_wave16_nested_mad_distance_winsorization: five RDF-232 subject folds selected no clipping from MAD caps 1,1.5,2,3,none under train-only strict whole/nose/scan CI gate; clipped variants slightly attenuated train improvement; locked RDF-11 and external 3DWF evaluated at no clipping; zero final flips; Node/Vite L4 host p95 70.17ms, not browser/mobile"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -61,7 +62,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_233017_agent2_wave15_nested_distance_shrinkage",
+  "successfulJobId": "20261227_233848_agent2_wave16_nested_mad_distance_winsorization",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -4615,6 +4616,229 @@
       },
       "result": "artifacts/agent2_colab_explorer/agent2_wave15_distance_shrinkage_result.json",
       "successfulJobId": "20261227_233017_agent2_wave15_nested_distance_shrinkage"
+    }
+  },
+  "wave16Experiments": {
+    "agent2_wave16_nested_mad_distance_winsorization": {
+      "status": "COMPLETED; ALL_FIVE_FOLDS_SELECTED_NO_CLIPPING; MAD_WINSORIZATION_NOT_JUSTIFIED; LOCKED_AND_EXTERNAL_SUPPORT_UNMODIFIED_ESTIMATE; ZERO_FINAL_FLIPS; RESEARCH_ONLY",
+      "kappas": [
+        1,
+        1.5,
+        2,
+        3,
+        null
+      ],
+      "foldSelections": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "modalFinalKappa": null,
+      "rdf232Oof": {
+        "whole": {
+          "meanCandidateMinusB0": -0.7989490648795818,
+          "ci95": [
+            -0.8503375328306494,
+            -0.7475807018321136
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.5376871700944572,
+          "ci95": [
+            -0.6728615247226994,
+            -0.4007608297569999
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -0.9980967332576883,
+          "ci95": [
+            -1.05943297676999,
+            -0.9360202044762415
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.0586490918850076,
+          "ci95": [
+            -1.205896209540038,
+            -0.9028616074344208
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.4612346240158739,
+          "ci95": [
+            -0.6303419347724011,
+            -0.28383739320882456
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "lockedRdf11": {
+        "selectedKappa": null,
+        "selectedOnlyFromRDF232": true,
+        "vsB0": {
+          "whole": {
+            "meanCandidateMinusB0": -0.8420841477134011,
+            "ci95": [
+              -0.9437812415036289,
+              -0.7351665215058761
+            ],
+            "subjects": 11,
+            "bootstrapResamples": 10000
+          },
+          "nose": {
+            "meanCandidateMinusB0": -0.7183110280470415,
+            "ci95": [
+              -1.279284851659428,
+              -0.15406536568294893
+            ],
+            "subjects": 11,
+            "bootstrapResamples": 10000
+          },
+          "scan": {
+            "meanCandidateMinusB0": -1.0555905862288042,
+            "ci95": [
+              -1.181287139112299,
+              -0.924032455140894
+            ],
+            "subjects": 11,
+            "bootstrapResamples": 10000
+          },
+          "ref": {
+            "meanCandidateMinusB0": -1.2401497147300027,
+            "ci95": [
+              -1.7975762085481122,
+              -0.7252855658531189
+            ],
+            "subjects": 11,
+            "bootstrapResamples": 10000
+          },
+          "bary": {
+            "meanCandidateMinusB0": -0.508501876484264,
+            "ci95": [
+              -1.2899029943076048,
+              0.24547334042462432
+            ],
+            "subjects": 11,
+            "bootstrapResamples": 10000
+          }
+        },
+        "meanTgtRatio": 1.1593433293429287,
+        "meanB0TgtRatio": 1.172533306208524
+      },
+      "external3dwf": {
+        "kappa": null,
+        "subjects": 92,
+        "meanSymmetricChamferPercentIod": 11.145849435907659,
+        "meanSurfaceToPointCloudPercentIod": 9.507276481453802,
+        "meanPointCloudToSurfacePercentIod": 12.784422390361515,
+        "pairedDeltaVsB0PercentIod": -0.35324322012528797,
+        "pairedDeltaVsB0Ci95PercentIod": [
+          -0.3921635406166244,
+          -0.3140441586758402
+        ],
+        "bootstrapResamples": 10000
+      },
+      "topologyByCohort": {
+        "rdf232": {
+          "preGuardFlipsByModel": [
+            0,
+            143,
+            142,
+            143,
+            143,
+            143
+          ],
+          "retainedFlipsByModel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "meanDisplacementRetentionByModel": [
+            1.0,
+            0.9931463545252537,
+            0.9932263036226404,
+            0.9932178451583303,
+            0.9931577603364813,
+            0.9932208063787428
+          ]
+        },
+        "rdf11": {
+          "preGuardFlipsByModel": [
+            0,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "retainedFlipsByModel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "meanDisplacementRetentionByModel": [
+            1.0,
+            0.9886423566124656,
+            0.9888801737265154,
+            0.9882065437056802,
+            0.988671600818634,
+            0.9886529337276112
+          ]
+        },
+        "3dwf": {
+          "preGuardFlipsByModel": [
+            0,
+            22,
+            22,
+            20,
+            19,
+            18
+          ],
+          "retainedFlipsByModel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "meanDisplacementRetentionByModel": [
+            1.0,
+            0.9971352549998657,
+            0.9971352549998657,
+            0.9972356655027556,
+            0.9972519233174946,
+            0.9973678452813107
+          ]
+        }
+      },
+      "onePassJsRuntimeMsRdf232NoClip": {
+        "subjects": 232,
+        "p50": 68.49757100000079,
+        "p95": 70.16662895000044,
+        "max": 86.52945600000385,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "result": "artifacts/agent2_colab_explorer/agent2_wave16_mad_distance_result.json",
+      "successfulJobId": "20261227_233848_agent2_wave16_nested_mad_distance_winsorization"
     }
   }
 }
