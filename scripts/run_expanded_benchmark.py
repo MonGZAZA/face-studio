@@ -75,8 +75,25 @@ def main():
         coverage[model] = {"matchedPredictionExportsFound": exports, "localCheckpointFilesFound": checkpoints,
                            "priorDenseStudy": {name: {k: split[k] for k in ("subjects", "summary", "allTriangleFlips")}
                                                for name, split in prior_splits.items()}}
+    staged_external = []
+    for metadata_path in sorted((ROOT / "data/external_bench").glob("*/test_*_*.json")):
+        try:
+            metadata = load(metadata_path)
+        except (json.JSONDecodeError, OSError):
+            continue
+        if not all(key in metadata for key in ("subjects", "vertexCount", "landmarksPerView")):
+            continue
+        if metadata["vertexCount"] != 5023 or metadata["landmarksPerView"] != 478:
+            continue
+        staged_external.append({"dataset": metadata.get("dataset", metadata_path.parent.name),
+                                "split": metadata.get("split"), "viewRegime": metadata.get("viewRegime"),
+                                "subjects": metadata["subjects"], "excludedIncomplete": metadata.get("excludedIncomplete", []),
+                                "groundTruthStatus": metadata.get("groundTruthStatus", "unspecified"),
+                                "anchorProvenance": metadata.get("anchorProvenance", "unspecified"),
+                                "scoredModels": []})
     output = {"protocol": "Existing exact production B0 replay, 10,000 paired resamples, locked targets for scoring only. Raw fallback on any orientation reversal.",
-              "newExternalCohortsScored": 0, "modelCoverage": coverage, "rdfDenoiserB0": compare_denoising(),
+              "newExternalCohortsScored": 0, "newExternalCohortsStaged": staged_external,
+              "modelCoverage": coverage, "rdfDenoiserB0": compare_denoising(),
               "priorDenseStudy": {"artifact": "artifacts/rnd_signals/m3dfb_dense_metrology.json",
                                   "peakCudaAllocatedMiB": prior["peakCudaAllocatedMiB"]}}
     consensus_artifact = OUT / "rdf_mica_ray_consensus.json"

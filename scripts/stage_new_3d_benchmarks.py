@@ -155,6 +155,8 @@ def stage_registered_manifest(manifest_path):
         "dataset": dataset, "split": doc["split"], "viewRegime": doc["viewRegime"], "evaluationOnly": True,
         "manifestSha256": sha(manifest_path), "detectorSha256": sha(DETECTOR), "subjects": len(retained),
         "excludedIncomplete": excluded, "vertexCount": 5023, "landmarksPerView": 478,
+        "groundTruthStatus": doc.get("groundTruthStatus", "registered source geometry; anchor provenance requires review"),
+        "anchorProvenance": doc.get("anchorProvenance", "unspecified"),
         "anchorOrder": ["alar right", "alar left", "inner eye right", "inner eye left", "nose tip",
                         "outer eye right", "outer eye left"],
         "calibrationPassedToDetectorOrModel": False, "knownTrainingIdentityOverlap": 0,

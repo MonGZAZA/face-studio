@@ -1,0 +1,25 @@
+{
+  "dataset": "cafca_mini",
+  "split": "test",
+  "viewRegime": "synthetic_perspective",
+  "evaluationOnly": true,
+  "manifestSha256": "bb0817ce8c3a1358694cb9c0f872b1306e7d905791151175c08b490df324fc99",
+  "detectorSha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "subjects": 5,
+  "excludedIncomplete": [],
+  "vertexCount": 5023,
+  "landmarksPerView": 478,
+  "groundTruthStatus": "synthetic fitted FLAME surface; model-derived pseudo-ground-truth; not clinical or independently measured",
+  "anchorProvenance": "FLAME2020 full 68-point barycentric embedding on the CAFCA VHAP-fitted FLAME mesh; model-derived pseudo-ground-truth, not clinical measurement",
+  "anchorOrder": [
+    "alar right",
+    "alar left",
+    "inner eye right",
+    "inner eye left",
+    "nose tip",
+    "outer eye right",
+    "outer eye left"
+  ],
+  "calibrationPassedToDetectorOrModel": false,
+  "knownTrainingIdentityOverlap": 0
+}

@@ -1,0 +1,180 @@
+{
+  "dataset": "cafca_mini",
+  "split": "test",
+  "evaluationOnly": true,
+  "viewRegime": "synthetic_perspective",
+  "knownTrainingIdentities": [],
+  "groundTruthStatus": "synthetic fitted FLAME surface; model-derived pseudo-ground-truth; not clinical or independently measured",
+  "anchorProvenance": "FLAME2020 full 68-point barycentric embedding on the CAFCA VHAP-fitted FLAME mesh; model-derived pseudo-ground-truth, not clinical measurement",
+  "source": {
+    "repository": "mcbuehler/cafca-dataset",
+    "revision": "72b9437c40dc39330fc95022f1443a8e2d565292",
+    "license": "CC BY-NC-SA 4.0",
+    "scene": "00000_000",
+    "candidateCameras": [
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C19",
+      "C20",
+      "C21",
+      "C22",
+      "C23",
+      "C24",
+      "C25",
+      "C26",
+      "C27",
+      "C28",
+      "C29"
+    ],
+    "cameraCalibrationWithheldFromEvaluation": true
+  },
+  "rows": [
+    {
+      "identity": "00000",
+      "rgb": [
+        "source/images/00000_C00.png",
+        "source/images/00000_C08.png",
+        "source/images/00000_C12.png",
+        "source/images/00000_C20.png",
+        "source/images/00000_C26.png"
+      ],
+      "rgbSha256": [
+        "23a2061f59138720895eb489b1333d17cc38af5f4e3f96db7c35673061f24c92",
+        "2b3529a264c19249d7b50a5d4e3d348824f09b11245e37cf418a31d872f14c9a",
+        "6ebbf53bcb407662ed6aefb6d460414d21bcc46a2934b8837bab04f8abde5912",
+        "7ea96333fbdb996e68d5cab3f04754b1147eca1465b8afacabe00cadad6df533",
+        "229c87e35bc45374e5608ba6bc9bc49f5ca4529e2d9241a5faffb910372e663b"
+      ],
+      "selectedCameras": [
+        "C00",
+        "C08",
+        "C12",
+        "C20",
+        "C26"
+      ],
+      "scanNpz": "source/geometry/00000.npz",
+      "scanSha256": "4956f03f093af51a8d3507f36729973ddedd601bbfe3b092f885751318e02060"
+    },
+    {
+      "identity": "00001",
+      "rgb": [
+        "source/images/00001_C00.png",
+        "source/images/00001_C07.png",
+        "source/images/00001_C11.png",
+        "source/images/00001_C20.png",
+        "source/images/00001_C29.png"
+      ],
+      "rgbSha256": [
+        "52e006fce5de69d62b6952cc7d69fa1fe262a97f93f2c978099c0e28c455550a",
+        "ef47e5e0b6a127780d9861fe4b1373450bac38ec6cdd4074b200f65e2cc5467f",
+        "7728fbc2a20fd7558a90d1495a9219950d61b06679e1b9acc7cf086dea796f56",
+        "68b7f9d8c1c67742e0b59a0a081e61f9fc6a6609c42f7272cd118a8a605662e9",
+        "41922931ef4e4019fce9b5936c4044d214c702d376fbf6e925585a8eda74bf77"
+      ],
+      "selectedCameras": [
+        "C00",
+        "C07",
+        "C11",
+        "C20",
+        "C29"
+      ],
+      "scanNpz": "source/geometry/00001.npz",
+      "scanSha256": "54f65be8d1d100b4853ff41fadb9dcb7ffdf26dc58598a73088c5d97e9bb371c"
+    },
+    {
+      "identity": "00002",
+      "rgb": [
+        "source/images/00002_C00.png",
+        "source/images/00002_C06.png",
+        "source/images/00002_C12.png",
+        "source/images/00002_C21.png",
+        "source/images/00002_C25.png"
+      ],
+      "rgbSha256": [
+        "a023b71e9ec1a45c31ba4e39fb0ad982472f4b93b21342b439e8af958c4a774d",
+        "299d52842016dba5e93c55e9ed0aaa6238e39d647578f1b1c0f45500061044f6",
+        "d8aeded08169b86ebc76f13d8e7d61f47c89fa9f985da920557ddd365088c558",
+        "d10c512552b408dee7c62ab66aa672ca9fc8b63c5c1e97f1fa01bcb087605761",
+        "011ad751f5c724608549914bf9812a49744661362bd6b4d3694abc4cbe5ac6db"
+      ],
+      "selectedCameras": [
+        "C00",
+        "C06",
+        "C12",
+        "C21",
+        "C25"
+      ],
+      "scanNpz": "source/geometry/00002.npz",
+      "scanSha256": "3b982bf7ed6379f2635470713d55059405da8c7d83f21a5a8f728500ca98c653"
+    },
+    {
+      "identity": "00003",
+      "rgb": [
+        "source/images/00003_C01.png",
+        "source/images/00003_C09.png",
+        "source/images/00003_C16.png",
+        "source/images/00003_C24.png",
+        "source/images/00003_C28.png"
+      ],
+      "rgbSha256": [
+        "55900cbcc5c782edc2e1290f882580580ced5201557f8b3a864a6f4e9318d451",
+        "e27a368544710e467fee99ba58a38e6720e6ba036d05663a1961a7e6c072bbc5",
+        "29a6dad3c7fed075afd6d65101278a1983168fc8b88927286e6d5630b9037dd7",
+        "f76ba303a3137e1bed5e219462b069285b6b290bd79517cc4dbd599b3f0afb26",
+        "5708f7e347a7df902749e1d9b36ecb6ca4d4552e5eb8148f7851d6353511ad0c"
+      ],
+      "selectedCameras": [
+        "C01",
+        "C09",
+        "C16",
+        "C24",
+        "C28"
+      ],
+      "scanNpz": "source/geometry/00003.npz",
+      "scanSha256": "ef37473fb55351e0ef99127610c85be20c73a482721b383972a2261e169fbd3c"
+    },
+    {
+      "identity": "00004",
+      "rgb": [
+        "source/images/00004_C03.png",
+        "source/images/00004_C10.png",
+        "source/images/00004_C17.png",
+        "source/images/00004_C24.png",
+        "source/images/00004_C29.png"
+      ],
+      "rgbSha256": [
+        "90bf2394dc6e361a22b9ecb0726a59db62e8abbecf28f68de98061f0be70865a",
+        "9440776f2ac765790efe5dd9acbde7953ac2547fbd8c1d3341a42d9026e9f454",
+        "c253309578fb265606137594098a86b8e3184d75198bdc4287c49c06a298354f",
+        "f3d32531cf9c6b1ebb3a0536c22c52e46003b76f6e471fad2026a5a9d6a9e5ae",
+        "5fe02b78b6d1ddf185051710c177f4bcd86377b03f575b4f4f07058e65f2460d"
+      ],
+      "selectedCameras": [
+        "C03",
+        "C10",
+        "C17",
+        "C24",
+        "C29"
+      ],
+      "scanNpz": "source/geometry/00004.npz",
+      "scanSha256": "77ad025918377f79b2856ef34223ca95be4d07a23b3e3adcbf1e2238ef03f926"
+    }
+  ]
+}

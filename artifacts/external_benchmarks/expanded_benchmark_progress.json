@@ -1,0 +1,2434 @@
+{
+  "protocol": "Existing exact production B0 replay, 10,000 paired resamples, locked targets for scoring only. Raw fallback on any orientation reversal.",
+  "newExternalCohortsScored": 0,
+  "newExternalCohortsStaged": [
+    {
+      "dataset": "cafca_mini",
+      "split": "test",
+      "viewRegime": "synthetic_perspective",
+      "subjects": 5,
+      "excludedIncomplete": [],
+      "groundTruthStatus": "synthetic fitted FLAME surface; model-derived pseudo-ground-truth; not clinical or independently measured",
+      "anchorProvenance": "FLAME2020 full 68-point barycentric embedding on the CAFCA VHAP-fitted FLAME mesh; model-derived pseudo-ground-truth, not clinical measurement",
+      "scoredModels": []
+    }
+  ],
+  "modelCoverage": {
+    "B0": {
+      "matchedPredictionExportsFound": [
+        "b0_locked_predictions.json",
+        "b0_oof_predictions.json"
+      ],
+      "localCheckpointFilesFound": [],
+      "priorDenseStudy": {
+        "rdf232_oof": {
+          "subjects": 1,
+          "summary": {
+            "upperAnchorPredToScanMm": {
+              "mean": 5.558718204498291,
+              "bootstrap95Ci": [
+                5.558718204498291,
+                5.558718204498291
+              ]
+            },
+            "predToScanMeanMm": {
+              "mean": 5.558718204498291,
+              "bootstrap95Ci": [
+                5.558718204498291,
+                5.558718204498291
+              ]
+            },
+            "scanToPredMeanMm": {
+              "mean": 29.72635269165039,
+              "bootstrap95Ci": [
+                29.72635269165039,
+                29.72635269165039
+              ]
+            },
+            "symmetricMeanMm": {
+              "mean": 17.642536163330078,
+              "bootstrap95Ci": [
+                17.642536163330078,
+                17.642536163330078
+              ]
+            },
+            "centralPredToScanMeanMm": {
+              "mean": 3.398844003677368,
+              "bootstrap95Ci": [
+                3.398844003677368,
+                3.398844003677368
+              ]
+            },
+            "centralScanToPredMeanMm": {
+              "mean": 34.29658889770508,
+              "bootstrap95Ci": [
+                34.29658889770508,
+                34.29658889770508
+              ]
+            },
+            "centralSymmetricMeanMm": {
+              "mean": 18.84771728515625,
+              "bootstrap95Ci": [
+                18.84771728515625,
+                18.84771728515625
+              ]
+            },
+            "centralPredNormalCosineMean": {
+              "mean": 0.8503016037782136,
+              "bootstrap95Ci": [
+                0.8503016037782136,
+                0.8503016037782136
+              ]
+            },
+            "centralScanNormalCosineMean": {
+              "mean": 0.4705886030488478,
+              "bootstrap95Ci": [
+                0.4705886030488478,
+                0.4705886030488478
+              ]
+            },
+            "centralPredNormalConsistentFraction": {
+              "mean": 0.9081081081081082,
+              "bootstrap95Ci": [
+                0.9081081081081082,
+                0.9081081081081082
+              ]
+            },
+            "centralScanNormalConsistentFraction": {
+              "mean": 0.5938628158844765,
+              "bootstrap95Ci": [
+                0.5938628158844765,
+                0.5938628158844765
+              ]
+            },
+            "centralPredNormalConsistentDistanceMm": {
+              "mean": 3.5341928005218506,
+              "bootstrap95Ci": [
+                3.5341928005218506,
+                3.5341928005218506
+              ]
+            },
+            "centralScanNormalConsistentDistanceMm": {
+              "mean": 27.4884090423584,
+              "bootstrap95Ci": [
+                27.4884090423584,
+                27.4884090423584
+              ]
+            },
+            "centralMeanCurvatureAbsErrorPerMm": {
+              "mean": 0.1546505661936777,
+              "bootstrap95Ci": [
+                0.1546505661936777,
+                0.1546505661936777
+              ]
+            },
+            "centralCurvatureP95AbsErrorPerMm": {
+              "mean": 0.6446112891807229,
+              "bootstrap95Ci": [
+                0.6446112891807229,
+                0.6446112891807229
+              ]
+            }
+          },
+          "allTriangleFlips": 0
+        },
+        "rdf11_locked": {
+          "subjects": 1,
+          "summary": {
+            "upperAnchorPredToScanMm": {
+              "mean": 6.129526615142822,
+              "bootstrap95Ci": [
+                6.129526615142822,
+                6.129526615142822
+              ]
+            },
+            "predToScanMeanMm": {
+              "mean": 6.129526615142822,
+              "bootstrap95Ci": [
+                6.129526615142822,
+                6.129526615142822
+              ]
+            },
+            "scanToPredMeanMm": {
+              "mean": 38.447566986083984,
+              "bootstrap95Ci": [
+                38.447566986083984,
+                38.447566986083984
+              ]
+            },
+            "symmetricMeanMm": {
+              "mean": 22.28854751586914,
+              "bootstrap95Ci": [
+                22.28854751586914,
+                22.28854751586914
+              ]
+            },
+            "centralPredToScanMeanMm": {
+              "mean": 3.544715404510498,
+              "bootstrap95Ci": [
+                3.544715404510498,
+                3.544715404510498
+              ]
+            },
+            "centralScanToPredMeanMm": {
+              "mean": 48.14273452758789,
+              "bootstrap95Ci": [
+                48.14273452758789,
+                48.14273452758789
+              ]
+            },
+            "centralSymmetricMeanMm": {
+              "mean": 25.843725204467773,
+              "bootstrap95Ci": [
+                25.843725204467773,
+                25.843725204467773
+              ]
+            },
+            "centralPredNormalCosineMean": {
+              "mean": 0.8422729876427553,
+              "bootstrap95Ci": [
+                0.8422729876427553,
+                0.8422729876427553
+              ]
+            },
+            "centralScanNormalCosineMean": {
+              "mean": 0.5555623944040259,
+              "bootstrap95Ci": [
+                0.5555623944040259,
+                0.5555623944040259
+              ]
+            },
+            "centralPredNormalConsistentFraction": {
+              "mean": 0.9621621621621622,
+              "bootstrap95Ci": [
+                0.9621621621621622,
+                0.9621621621621622
+              ]
+            },
+            "centralScanNormalConsistentFraction": {
+              "mean": 0.6562962962962963,
+              "bootstrap95Ci": [
+                0.6562962962962963,
+                0.6562962962962963
+              ]
+            },
+            "centralPredNormalConsistentDistanceMm": {
+              "mean": 3.6290557384490967,
+              "bootstrap95Ci": [
+                3.6290557384490967,
+                3.6290557384490967
+              ]
+            },
+            "centralScanNormalConsistentDistanceMm": {
+              "mean": 26.916210174560547,
+              "bootstrap95Ci": [
+                26.916210174560547,
+                26.916210174560547
+              ]
+            },
+            "centralMeanCurvatureAbsErrorPerMm": {
+              "mean": 0.17841940761586486,
+              "bootstrap95Ci": [
+                0.17841940761586486,
+                0.17841940761586486
+              ]
+            },
+            "centralCurvatureP95AbsErrorPerMm": {
+              "mean": 0.7065984312791671,
+              "bootstrap95Ci": [
+                0.7065984312791671,
+                0.7065984312791671
+              ]
+            }
+          },
+          "allTriangleFlips": 0
+        }
+      }
+    },
+    "VGGTFace-LapBA": {
+      "matchedPredictionExportsFound": [],
+      "localCheckpointFilesFound": [],
+      "priorDenseStudy": {}
+    },
+    "Wood-Prob3DMM-MV": {
+      "matchedPredictionExportsFound": [],
+      "localCheckpointFilesFound": [],
+      "priorDenseStudy": {}
+    },
+    "UV-GeoMLP-Fusion": {
+      "matchedPredictionExportsFound": [],
+      "localCheckpointFilesFound": [],
+      "priorDenseStudy": {}
+    },
+    "CGF-v6": {
+      "matchedPredictionExportsFound": [],
+      "localCheckpointFilesFound": [
+        "artifacts\\cgf_v6_checkpoints\\CGF-v6-Full.pt",
+        "artifacts\\cgf_v6_checkpoints\\CGF-v6-Stage1.pt"
+      ],
+      "priorDenseStudy": {}
+    },
+    "CGF-v8": {
+      "matchedPredictionExportsFound": [],
+      "localCheckpointFilesFound": [
+        "artifacts\\cgf_v8_checkpoints\\CGF-v8-Full.pt",
+        "artifacts\\cgf_v8_checkpoints\\CGF-v8-Stage1.pt"
+      ],
+      "priorDenseStudy": {}
+    },
+    "CGF-v9": {
+      "matchedPredictionExportsFound": [],
+      "localCheckpointFilesFound": [
+        "artifacts\\cgf_v9_checkpoints\\CGF-v9-Full.pt",
+        "artifacts\\cgf_v9_checkpoints\\CGF-v9-Stage1.pt"
+      ],
+      "priorDenseStudy": {}
+    }
+  },
+  "rdfDenoiserB0": {
+    "rdf232": {
+      "n": 232,
+      "guardFallbackSubjects": 60,
+      "retainedTriangleFlips": 0,
+      "summary": {
+        "wholeRmseMm": {
+          "rawMean": 10.78637020129775,
+          "denoisedMean": 10.815010004207242,
+          "denoisedMinusRaw": 0.028639802909495006,
+          "ci95": [
+            -0.0052687435770862835,
+            0.06334175981765032
+          ]
+        },
+        "noseRmseMm": {
+          "rawMean": 5.919493635042083,
+          "denoisedMean": 5.876370837127473,
+          "denoisedMinusRaw": -0.04312279791461094,
+          "ci95": [
+            -0.08583303522807131,
+            -0.0008655771661911162
+          ]
+        },
+        "directRatioApePercent": {
+          "rawMean": 12.423431256052458,
+          "denoisedMean": 12.45114172009428,
+          "denoisedMinusRaw": 0.027710464041824544,
+          "ci95": [
+            -0.029641562100951577,
+            0.08528214308716608
+          ]
+        }
+      }
+    },
+    "rdf11": {
+      "n": 11,
+      "guardFallbackSubjects": 3,
+      "retainedTriangleFlips": 0,
+      "summary": {
+        "wholeRmseMm": {
+          "rawMean": 11.216410815301474,
+          "denoisedMean": 11.212490633641808,
+          "denoisedMinusRaw": -0.003920181659664285,
+          "ci95": [
+            -0.13341238787395482,
+            0.10695798438480321
+          ]
+        },
+        "noseRmseMm": {
+          "rawMean": 7.434560927368611,
+          "denoisedMean": 7.423437672148358,
+          "denoisedMinusRaw": -0.011123255220253007,
+          "ci95": [
+            -0.25449173912764506,
+            0.21417239341891708
+          ]
+        },
+        "directRatioApePercent": {
+          "rawMean": 15.086683456241207,
+          "denoisedMean": 15.134405665568522,
+          "denoisedMinusRaw": 0.047722209327316474,
+          "ci95": [
+            -0.20311624274974285,
+            0.3080197844812193
+          ]
+        }
+      }
+    }
+  },
+  "priorDenseStudy": {
+    "artifact": "artifacts/rnd_signals/m3dfb_dense_metrology.json",
+    "peakCudaAllocatedMiB": 173.150390625
+  },
+  "rdfMicaConsensus": {
+    "study": "Frozen v5 Full + uniform MICA four-anchor prior",
+    "cohort": "RDF-11 locked, five hash-matched images per subject",
+    "bootstrapResamples": 10000,
+    "topologyFlips": 0,
+    "peakCudaMiB": 173.150390625,
+    "summary": {
+      "wholeRmseMm": {
+        "baseline": 5.946634388867327,
+        "consensus": 5.946568733388341,
+        "pairedDelta": -6.565547898644427e-05,
+        "ci95": [
+          -0.0012079672944132975,
+          0.0014129766189598342
+        ]
+      },
+      "noseRmseMm": {
+        "baseline": 2.0228008734492993,
+        "consensus": 2.0219895598550157,
+        "pairedDelta": -0.0008113135942833856,
+        "ci95": [
+          -0.01401649690584107,
+          0.015611331385240927
+        ]
+      },
+      "directRatioApePercent": {
+        "baseline": 12.26427993484956,
+        "consensus": 12.266230732527037,
+        "pairedDelta": 0.001950797677476372,
+        "ci95": [
+          -0.141476642093217,
+          0.12245990122843685
+        ]
+      },
+      "symmetricDenseMeanMm": {
+        "baseline": 17.440880341963336,
+        "consensus": 17.42537767236883,
+        "pairedDelta": -0.015502669594504616,
+        "ci95": [
+          -0.0301493839784102,
+          -0.001923244649713698
+        ]
+      },
+      "fixedAlignmentSymmetricMeanMm": {
+        "baseline": 17.440880341963336,
+        "consensus": 17.44089820168235,
+        "pairedDelta": 1.7859719016335227e-05,
+        "ci95": [
+          -0.0017490647055886008,
+          0.0018326585943048645
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "baseline": 2.6542558670043945,
+        "consensus": 2.6437938646836714,
+        "pairedDelta": -0.0104620023207231,
+        "ci95": [
+          -0.01939219290559942,
+          -0.0013720967552878745
+        ]
+      }
+    }
+  },
+  "rdfLockedFrozenModels": {
+    "protocol": "Author train-only checkpoint without detached polish. Original local guard is checked against Stage1. Independently check cumulative flips against B0 and apply target-free local repair on failing rows before benchmark scoring. Original checkpoint RMSE and B0-relative flip counts are preserved as diagnostics.",
+    "models": {
+      "B0": {
+        "subjects": 11,
+        "peakCudaMiB": 173.150390625,
+        "summary": {
+          "originalCheckpointWholeRmseMm": {
+            "mean": 10.937327226883324,
+            "ci95": [
+              9.676460799383035,
+              12.187275994174751
+            ]
+          },
+          "directRatioApePercent": {
+            "mean": 14.95040342797484,
+            "ci95": [
+              9.391013122074908,
+              21.106217288945246
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 19.479564666748047,
+            "ci95": [
+              18.75264699242332,
+              20.285457918860697
+            ]
+          },
+          "predToScanMeanMm": {
+            "mean": 5.718128854578191,
+            "ci95": [
+              5.185955618728291,
+              6.3244595159183845
+            ]
+          },
+          "noseRmseMm": {
+            "mean": 4.700621154394899,
+            "ci95": [
+              4.347840903738003,
+              5.088494739351658
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.15751073217139316,
+            "ci95": [
+              0.1452119046132368,
+              0.17010613544590464
+            ]
+          },
+          "originalFlipsRelativeToB0": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 4.167522018606013,
+            "ci95": [
+              3.9556776691566813,
+              4.416331658038226
+            ]
+          },
+          "wholeRmseMm": {
+            "mean": 10.937327226883324,
+            "ci95": [
+              9.676460799383035,
+              12.187275994174751
+            ]
+          }
+        },
+        "rows": [
+          {
+            "subject": 1,
+            "triangleFlips": 0,
+            "wholeRmseMm": 11.645944834568903,
+            "noseRmseMm": 3.996361967283142,
+            "directRatioApePercent": 28.052875773683784,
+            "originalCheckpointWholeRmseMm": 11.645944834568901,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 6.129526615142822,
+            "symmetricMeanMm": 22.28854751586914,
+            "centralSymmetricMeanMm": 4.442077159881592,
+            "centralMeanCurvatureAbsErrorPerMm": 0.17841940761586486
+          },
+          {
+            "subject": 2,
+            "triangleFlips": 0,
+            "wholeRmseMm": 13.203888760959684,
+            "noseRmseMm": 3.939282585430308,
+            "directRatioApePercent": 29.22486235014916,
+            "originalCheckpointWholeRmseMm": 13.203888760959684,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 6.023411273956299,
+            "symmetricMeanMm": 18.684757232666016,
+            "centralSymmetricMeanMm": 3.867521286010742,
+            "centralMeanCurvatureAbsErrorPerMm": 0.19638818375551137
+          },
+          {
+            "subject": 5,
+            "triangleFlips": 0,
+            "wholeRmseMm": 9.427385108847826,
+            "noseRmseMm": 5.273876927794636,
+            "directRatioApePercent": 6.324385210573924,
+            "originalCheckpointWholeRmseMm": 9.427385108847826,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 4.470603942871094,
+            "symmetricMeanMm": 18.596080780029297,
+            "centralSymmetricMeanMm": 3.8577136993408203,
+            "centralMeanCurvatureAbsErrorPerMm": 0.1450710305745837
+          },
+          {
+            "subject": 6,
+            "triangleFlips": 0,
+            "wholeRmseMm": 14.345827558708542,
+            "noseRmseMm": 5.998231043731319,
+            "directRatioApePercent": 3.1784700245984787,
+            "originalCheckpointWholeRmseMm": 14.345827558708544,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 7.92004919052124,
+            "symmetricMeanMm": 20.847442626953125,
+            "centralSymmetricMeanMm": 5.1066412925720215,
+            "centralMeanCurvatureAbsErrorPerMm": 0.14157632782375415
+          },
+          {
+            "subject": 7,
+            "triangleFlips": 0,
+            "wholeRmseMm": 11.72683826443089,
+            "noseRmseMm": 4.777525176429702,
+            "directRatioApePercent": 8.786139479155008,
+            "originalCheckpointWholeRmseMm": 11.726838264430892,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 6.1217827796936035,
+            "symmetricMeanMm": 18.128515243530273,
+            "centralSymmetricMeanMm": 3.7492690086364746,
+            "centralMeanCurvatureAbsErrorPerMm": 0.14808608234938514
+          },
+          {
+            "subject": 8,
+            "triangleFlips": 0,
+            "wholeRmseMm": 10.956588839496343,
+            "noseRmseMm": 4.713489647899891,
+            "directRatioApePercent": 32.95709288550404,
+            "originalCheckpointWholeRmseMm": 10.956588839496344,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 5.370711326599121,
+            "symmetricMeanMm": 18.445459365844727,
+            "centralSymmetricMeanMm": 3.677264928817749,
+            "centralMeanCurvatureAbsErrorPerMm": 0.1782198831439739
+          },
+          {
+            "subject": 9,
+            "triangleFlips": 0,
+            "wholeRmseMm": 8.424007396503082,
+            "noseRmseMm": 5.565682949164349,
+            "directRatioApePercent": 4.473717549229161,
+            "originalCheckpointWholeRmseMm": 8.424007396503082,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 4.7978315353393555,
+            "symmetricMeanMm": 18.39429473876953,
+            "centralSymmetricMeanMm": 4.19115686416626,
+            "centralMeanCurvatureAbsErrorPerMm": 0.1392016411466058
+          },
+          {
+            "subject": 10,
+            "triangleFlips": 0,
+            "wholeRmseMm": 12.901083473675211,
+            "noseRmseMm": 4.513475711796509,
+            "directRatioApePercent": 11.02794121787345,
+            "originalCheckpointWholeRmseMm": 12.901083473675213,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 6.56726598739624,
+            "symmetricMeanMm": 20.49944496154785,
+            "centralSymmetricMeanMm": 4.439141273498535,
+            "centralMeanCurvatureAbsErrorPerMm": 0.17979576096284028
+          },
+          {
+            "subject": 11,
+            "triangleFlips": 0,
+            "wholeRmseMm": 8.786166480071712,
+            "noseRmseMm": 4.067915004883049,
+            "directRatioApePercent": 15.282057155506035,
+            "originalCheckpointWholeRmseMm": 8.78616648007171,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 5.417407035827637,
+            "symmetricMeanMm": 19.42343521118164,
+            "centralSymmetricMeanMm": 4.131383895874023,
+            "centralMeanCurvatureAbsErrorPerMm": 0.1261337121872143
+          },
+          {
+            "subject": 12,
+            "triangleFlips": 0,
+            "wholeRmseMm": 7.152438818505198,
+            "noseRmseMm": 4.45976303808606,
+            "directRatioApePercent": 9.951313305569155,
+            "originalCheckpointWholeRmseMm": 7.152438818505198,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 4.441701889038086,
+            "symmetricMeanMm": 18.279415130615234,
+            "centralSymmetricMeanMm": 4.270026683807373,
+            "centralMeanCurvatureAbsErrorPerMm": 0.13929777523862444
+          },
+          {
+            "subject": 13,
+            "triangleFlips": 0,
+            "wholeRmseMm": 11.740429959949166,
+            "noseRmseMm": 4.401228645844927,
+            "directRatioApePercent": 15.19558275588102,
+            "originalCheckpointWholeRmseMm": 11.740429959949166,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 5.639125823974609,
+            "symmetricMeanMm": 20.68781852722168,
+            "centralSymmetricMeanMm": 4.110546112060547,
+            "centralMeanCurvatureAbsErrorPerMm": 0.16042824908696676
+          }
+        ]
+      },
+      "CGF-v6-Full": {
+        "subjects": 11,
+        "peakCudaMiB": 182.6708984375,
+        "summary": {
+          "originalCheckpointWholeRmseMm": {
+            "mean": 5.405089635666763,
+            "ci95": [
+              4.980992016990052,
+              5.844312524709431
+            ]
+          },
+          "directRatioApePercent": {
+            "mean": 12.080012818068884,
+            "ci95": [
+              6.865446439017346,
+              17.859540644016413
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 17.41333805431019,
+            "ci95": [
+              16.80296717123552,
+              18.12037641351873
+            ]
+          },
+          "predToScanMeanMm": {
+            "mean": 2.573579430580139,
+            "ci95": [
+              2.225848982009021,
+              2.943378780104897
+            ]
+          },
+          "noseRmseMm": {
+            "mean": 2.1690981798592985,
+            "ci95": [
+              1.7610359644547282,
+              2.610138610017701
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.22063979952075383,
+            "ci95": [
+              0.2037486410136429,
+              0.23737109525903027
+            ]
+          },
+          "originalFlipsRelativeToB0": {
+            "mean": 0.8181818181818182,
+            "ci95": [
+              0.18181818181818182,
+              1.6363636363636365
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 2.625892162322998,
+            "ci95": [
+              2.4173477405851536,
+              2.8767306566238404
+            ]
+          },
+          "wholeRmseMm": {
+            "mean": 5.812280034880764,
+            "ci95": [
+              5.2422404154770375,
+              6.3455572083408045
+            ]
+          }
+        },
+        "rows": [
+          {
+            "subject": 1,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.600341692197324,
+            "noseRmseMm": 3.340280783338115,
+            "directRatioApePercent": 22.28380586114107,
+            "originalCheckpointWholeRmseMm": 5.600341692197325,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.5767643451690674,
+            "symmetricMeanMm": 20.101295471191406,
+            "centralSymmetricMeanMm": 2.840163230895996,
+            "centralMeanCurvatureAbsErrorPerMm": 0.24614306527709312
+          },
+          {
+            "subject": 2,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.856094608727945,
+            "noseRmseMm": 1.5175858846434787,
+            "directRatioApePercent": 26.550789879079485,
+            "originalCheckpointWholeRmseMm": 5.856094608727944,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 1.9383087158203125,
+            "symmetricMeanMm": 15.943634033203125,
+            "centralSymmetricMeanMm": 2.1350772380828857,
+            "centralMeanCurvatureAbsErrorPerMm": 0.2581096259057252
+          },
+          {
+            "subject": 5,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.340159548759546,
+            "noseRmseMm": 1.8733372619091309,
+            "directRatioApePercent": 4.4234488753649215,
+            "originalCheckpointWholeRmseMm": 5.1331400586559095,
+            "originalFlipsRelativeToB0": 2,
+            "predToScanMeanMm": 1.870255947113037,
+            "symmetricMeanMm": 16.833715438842773,
+            "centralSymmetricMeanMm": 2.373436450958252,
+            "centralMeanCurvatureAbsErrorPerMm": 0.2606668777736033
+          },
+          {
+            "subject": 6,
+            "triangleFlips": 0,
+            "wholeRmseMm": 7.02103913241027,
+            "noseRmseMm": 2.4024263434749007,
+            "directRatioApePercent": 0.015105733767295515,
+            "originalCheckpointWholeRmseMm": 7.02103913241027,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 3.5524189472198486,
+            "symmetricMeanMm": 17.980926513671875,
+            "centralSymmetricMeanMm": 3.574294090270996,
+            "centralMeanCurvatureAbsErrorPerMm": 0.18003408154955156
+          },
+          {
+            "subject": 7,
+            "triangleFlips": 0,
+            "wholeRmseMm": 7.231949125275791,
+            "noseRmseMm": 1.864686293013033,
+            "directRatioApePercent": 12.622871406703872,
+            "originalCheckpointWholeRmseMm": 5.3093400585533015,
+            "originalFlipsRelativeToB0": 2,
+            "predToScanMeanMm": 3.5317983627319336,
+            "symmetricMeanMm": 16.33388328552246,
+            "centralSymmetricMeanMm": 2.3218026161193848,
+            "centralMeanCurvatureAbsErrorPerMm": 0.21973486828616579
+          },
+          {
+            "subject": 8,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.434572662933951,
+            "noseRmseMm": 2.281194518251174,
+            "directRatioApePercent": 29.172023549582747,
+            "originalCheckpointWholeRmseMm": 5.360572295067291,
+            "originalFlipsRelativeToB0": 1,
+            "predToScanMeanMm": 3.1328296661376953,
+            "symmetricMeanMm": 17.073806762695312,
+            "centralSymmetricMeanMm": 2.2363405227661133,
+            "centralMeanCurvatureAbsErrorPerMm": 0.24775005144741852
+          },
+          {
+            "subject": 9,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.729209685305131,
+            "noseRmseMm": 2.5367969252142246,
+            "directRatioApePercent": 2.303007133538726,
+            "originalCheckpointWholeRmseMm": 5.729209685305131,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.4031364917755127,
+            "symmetricMeanMm": 16.667848587036133,
+            "centralSymmetricMeanMm": 2.8134617805480957,
+            "centralMeanCurvatureAbsErrorPerMm": 0.19165452775289157
+          },
+          {
+            "subject": 10,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.505563737292929,
+            "noseRmseMm": 1.9278972750313954,
+            "directRatioApePercent": 6.506482363736699,
+            "originalCheckpointWholeRmseMm": 5.505563737292929,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.5887231826782227,
+            "symmetricMeanMm": 17.807958602905273,
+            "centralSymmetricMeanMm": 2.6624035835266113,
+            "centralMeanCurvatureAbsErrorPerMm": 0.21824395600569824
+          },
+          {
+            "subject": 11,
+            "triangleFlips": 0,
+            "wholeRmseMm": 4.753163070528255,
+            "noseRmseMm": 1.053320426224395,
+            "directRatioApePercent": 11.655696468648014,
+            "originalCheckpointWholeRmseMm": 4.753163070528255,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.054232120513916,
+            "symmetricMeanMm": 17.241456985473633,
+            "centralSymmetricMeanMm": 2.611220359802246,
+            "centralMeanCurvatureAbsErrorPerMm": 0.17968398173628722
+          },
+          {
+            "subject": 12,
+            "triangleFlips": 0,
+            "wholeRmseMm": 3.8788820676829032,
+            "noseRmseMm": 1.5598086544989678,
+            "directRatioApePercent": 9.464251463299922,
+            "originalCheckpointWholeRmseMm": 3.8788820676829032,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 1.761175274848938,
+            "symmetricMeanMm": 16.888397216796875,
+            "centralSymmetricMeanMm": 2.889631748199463,
+            "centralMeanCurvatureAbsErrorPerMm": 0.22238170698502457
+          },
+          {
+            "subject": 13,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.584105052574365,
+            "noseRmseMm": 3.5027456128534666,
+            "directRatioApePercent": 7.882658263894982,
+            "originalCheckpointWholeRmseMm": 5.308639585913134,
+            "originalFlipsRelativeToB0": 4,
+            "predToScanMeanMm": 2.899730682373047,
+            "symmetricMeanMm": 18.673795700073242,
+            "centralSymmetricMeanMm": 2.4269821643829346,
+            "centralMeanCurvatureAbsErrorPerMm": 0.20263505200883264
+          }
+        ]
+      },
+      "CGF-v8-Full": {
+        "subjects": 11,
+        "peakCudaMiB": 182.6708984375,
+        "summary": {
+          "originalCheckpointWholeRmseMm": {
+            "mean": 5.972755630150843,
+            "ci95": [
+              5.456405893241476,
+              6.556402372040116
+            ]
+          },
+          "directRatioApePercent": {
+            "mean": 12.343762422555402,
+            "ci95": [
+              6.951705690076298,
+              18.23239495144932
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 17.560442837801848,
+            "ci95": [
+              16.884511652859775,
+              18.307780265808105
+            ]
+          },
+          "predToScanMeanMm": {
+            "mean": 2.786045637997714,
+            "ci95": [
+              2.471770828420466,
+              3.1571654547344554
+            ]
+          },
+          "noseRmseMm": {
+            "mean": 2.3810613364371576,
+            "ci95": [
+              1.9252631152741677,
+              2.852145147894916
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.21562916079747765,
+            "ci95": [
+              0.20019022719987878,
+              0.2314772975949295
+            ]
+          },
+          "originalFlipsRelativeToB0": {
+            "mean": 1.0,
+            "ci95": [
+              0.18181818181818182,
+              2.0
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 2.7429277029904453,
+            "ci95": [
+              2.507841874252666,
+              2.9976368421858006
+            ]
+          },
+          "wholeRmseMm": {
+            "mean": 6.295526322215959,
+            "ci95": [
+              5.881862187945852,
+              6.761104894936552
+            ]
+          }
+        },
+        "rows": [
+          {
+            "subject": 1,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.06248926033107,
+            "noseRmseMm": 3.2035603064118456,
+            "directRatioApePercent": 23.598712639134888,
+            "originalCheckpointWholeRmseMm": 6.06248926033107,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.8208231925964355,
+            "symmetricMeanMm": 20.288721084594727,
+            "centralSymmetricMeanMm": 2.9424538612365723,
+            "centralMeanCurvatureAbsErrorPerMm": 0.23869434804384498
+          },
+          {
+            "subject": 2,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.153449041439917,
+            "noseRmseMm": 1.5912283130617553,
+            "directRatioApePercent": 28.02432580642069,
+            "originalCheckpointWholeRmseMm": 6.153449041439918,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.0172877311706543,
+            "symmetricMeanMm": 16.020557403564453,
+            "centralSymmetricMeanMm": 2.1962661743164062,
+            "centralMeanCurvatureAbsErrorPerMm": 0.2651621490371508
+          },
+          {
+            "subject": 5,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.784791246281569,
+            "noseRmseMm": 3.0940970930284006,
+            "directRatioApePercent": 2.99905759009651,
+            "originalCheckpointWholeRmseMm": 6.889379323439162,
+            "originalFlipsRelativeToB0": 1,
+            "predToScanMeanMm": 2.6171858310699463,
+            "symmetricMeanMm": 16.991422653198242,
+            "centralSymmetricMeanMm": 2.9033102989196777,
+            "centralMeanCurvatureAbsErrorPerMm": 0.21072947399215147
+          },
+          {
+            "subject": 6,
+            "triangleFlips": 0,
+            "wholeRmseMm": 8.127362178863715,
+            "noseRmseMm": 1.7418526724971257,
+            "directRatioApePercent": 0.1344845892323865,
+            "originalCheckpointWholeRmseMm": 8.127362178863715,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 4.2120680809021,
+            "symmetricMeanMm": 18.620115280151367,
+            "centralSymmetricMeanMm": 3.543100357055664,
+            "centralMeanCurvatureAbsErrorPerMm": 0.1931077715798745
+          },
+          {
+            "subject": 7,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.516849904774674,
+            "noseRmseMm": 2.162478421889714,
+            "directRatioApePercent": 13.114195025196462,
+            "originalCheckpointWholeRmseMm": 5.504286490275462,
+            "originalFlipsRelativeToB0": 2,
+            "predToScanMeanMm": 3.2321269512176514,
+            "symmetricMeanMm": 16.239885330200195,
+            "centralSymmetricMeanMm": 2.3197669982910156,
+            "centralMeanCurvatureAbsErrorPerMm": 0.22113494333042388
+          },
+          {
+            "subject": 8,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.231813794406241,
+            "noseRmseMm": 2.083017062283375,
+            "directRatioApePercent": 28.35986021231973,
+            "originalCheckpointWholeRmseMm": 5.104107515195873,
+            "originalFlipsRelativeToB0": 5,
+            "predToScanMeanMm": 2.9847068786621094,
+            "symmetricMeanMm": 16.893627166748047,
+            "centralSymmetricMeanMm": 2.2056031227111816,
+            "centralMeanCurvatureAbsErrorPerMm": 0.24977882669541712
+          },
+          {
+            "subject": 9,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.582791004967372,
+            "noseRmseMm": 2.6244844190399976,
+            "directRatioApePercent": 2.045568678752785,
+            "originalCheckpointWholeRmseMm": 6.582791004967373,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.572472095489502,
+            "symmetricMeanMm": 16.723464965820312,
+            "centralSymmetricMeanMm": 2.8904666900634766,
+            "centralMeanCurvatureAbsErrorPerMm": 0.18564058944988676
+          },
+          {
+            "subject": 10,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.081562053756779,
+            "noseRmseMm": 2.0716677146184237,
+            "directRatioApePercent": 8.556397414435967,
+            "originalCheckpointWholeRmseMm": 6.081562053756779,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.852869749069214,
+            "symmetricMeanMm": 18.099613189697266,
+            "centralSymmetricMeanMm": 2.7043380737304688,
+            "centralMeanCurvatureAbsErrorPerMm": 0.2283007728702042
+          },
+          {
+            "subject": 11,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.086771793024885,
+            "noseRmseMm": 1.1602046336150331,
+            "directRatioApePercent": 11.259140923674394,
+            "originalCheckpointWholeRmseMm": 5.086771793024885,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.134486436843872,
+            "symmetricMeanMm": 17.247371673583984,
+            "centralSymmetricMeanMm": 2.6795527935028076,
+            "centralMeanCurvatureAbsErrorPerMm": 0.17641004477219724
+          },
+          {
+            "subject": 12,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.368407356249407,
+            "noseRmseMm": 2.437752947452276,
+            "directRatioApePercent": 7.806088694091962,
+            "originalCheckpointWholeRmseMm": 5.368407356249406,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.23547625541687,
+            "symmetricMeanMm": 17.168655395507812,
+            "centralSymmetricMeanMm": 3.2861928939819336,
+            "centralMeanCurvatureAbsErrorPerMm": 0.192921548160546
+          },
+          {
+            "subject": 13,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.254501910279914,
+            "noseRmseMm": 4.021331116910789,
+            "directRatioApePercent": 9.883555074753648,
+            "originalCheckpointWholeRmseMm": 4.739705914115629,
+            "originalFlipsRelativeToB0": 3,
+            "predToScanMeanMm": 2.966998815536499,
+            "symmetricMeanMm": 18.871437072753906,
+            "centralSymmetricMeanMm": 2.5011534690856934,
+            "centralMeanCurvatureAbsErrorPerMm": 0.2100403008405571
+          }
+        ]
+      },
+      "CGF-v9-Full": {
+        "subjects": 11,
+        "peakCudaMiB": 182.6708984375,
+        "summary": {
+          "predToScanMeanMm": {
+            "mean": 2.599076195196672,
+            "ci95": [
+              2.2295991214838895,
+              3.0026777029037475
+            ]
+          },
+          "flatPatchApePercent": {
+            "mean": 50.305843501107795,
+            "ci95": [
+              41.06414801817272,
+              59.82046863430212
+            ]
+          },
+          "wholeRmseMm": {
+            "mean": 5.964318007386112,
+            "ci95": [
+              5.424844389077698,
+              6.45720090577393
+            ]
+          },
+          "directRatioApePercent": {
+            "mean": 12.682383368535989,
+            "ci95": [
+              7.389548564813971,
+              18.55471221811893
+            ]
+          },
+          "originalCheckpointPnApePercent": {
+            "mean": 8.353446456303374,
+            "ci95": [
+              3.9918863868681074,
+              13.017197397505724
+            ]
+          },
+          "originalCheckpointWholeRmseMm": {
+            "mean": 5.609719274425863,
+            "ci95": [
+              5.162832995342683,
+              6.059269508863661
+            ]
+          },
+          "rawPnReadoutApePercent": {
+            "mean": 50.36022433504468,
+            "ci95": [
+              41.11478172169417,
+              59.883457606962985
+            ]
+          },
+          "pnReadoutApePercent": {
+            "mean": 8.351934807280129,
+            "ci95": [
+              3.99179022832154,
+              13.017159606280144
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 17.455755840648305,
+            "ci95": [
+              16.836473694714634,
+              18.149095754189926
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 2.6556777737357398,
+            "ci95": [
+              2.455097631974654,
+              2.8924741159785876
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.21125402715942967,
+            "ci95": [
+              0.1919627595018175,
+              0.23166238745442072
+            ]
+          },
+          "originalFlipsRelativeToB0": {
+            "mean": 1.0,
+            "ci95": [
+              0.18181818181818182,
+              2.0
+            ]
+          },
+          "noseRmseMm": {
+            "mean": 2.2077939513812774,
+            "ci95": [
+              1.8143369407597159,
+              2.6529556914001127
+            ]
+          }
+        },
+        "rows": [
+          {
+            "subject": 1,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.037676580475622,
+            "noseRmseMm": 3.084163388013368,
+            "directRatioApePercent": 23.5340840516556,
+            "originalCheckpointWholeRmseMm": 6.037676580475622,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.5207812786102295,
+            "symmetricMeanMm": 20.09165382385254,
+            "centralSymmetricMeanMm": 2.876885175704956,
+            "centralMeanCurvatureAbsErrorPerMm": 0.21728856117697007,
+            "originalCheckpointPnApePercent": 14.639707172933258,
+            "pnReadoutApePercent": 14.639707172933258,
+            "rawPnReadoutApePercent": 67.84022674407801,
+            "flatPatchApePercent": 67.75640464513828
+          },
+          {
+            "subject": 2,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.168813858760225,
+            "noseRmseMm": 1.5465567445529067,
+            "directRatioApePercent": 26.882754579611067,
+            "originalCheckpointWholeRmseMm": 6.168813858760225,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 1.9625974893569946,
+            "symmetricMeanMm": 15.947550773620605,
+            "centralSymmetricMeanMm": 2.165287494659424,
+            "centralMeanCurvatureAbsErrorPerMm": 0.24650813896561366,
+            "originalCheckpointPnApePercent": 20.627445546592014,
+            "pnReadoutApePercent": 20.627445546592014,
+            "rawPnReadoutApePercent": 76.60667766324416,
+            "flatPatchApePercent": 76.52646334585344
+          },
+          {
+            "subject": 5,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.508809588978551,
+            "noseRmseMm": 1.77643171759857,
+            "directRatioApePercent": 5.668918904400377,
+            "originalCheckpointWholeRmseMm": 5.302907902954198,
+            "originalFlipsRelativeToB0": 2,
+            "predToScanMeanMm": 1.790725588798523,
+            "symmetricMeanMm": 16.686668395996094,
+            "centralSymmetricMeanMm": 2.432699203491211,
+            "centralMeanCurvatureAbsErrorPerMm": 0.25449380714195896,
+            "originalCheckpointPnApePercent": 0.2989146242752705,
+            "pnReadoutApePercent": 0.2822864850195783,
+            "rawPnReadoutApePercent": 46.8199990834782,
+            "flatPatchApePercent": 46.81335105615059
+          },
+          {
+            "subject": 6,
+            "triangleFlips": 0,
+            "wholeRmseMm": 7.055434714404907,
+            "noseRmseMm": 2.031597695177485,
+            "directRatioApePercent": 1.0552303485437786,
+            "originalCheckpointWholeRmseMm": 7.055434714404907,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 3.807291030883789,
+            "symmetricMeanMm": 18.179908752441406,
+            "centralSymmetricMeanMm": 3.5355472564697266,
+            "centralMeanCurvatureAbsErrorPerMm": 0.17413769993163733,
+            "originalCheckpointPnApePercent": 6.918904685055716,
+            "pnReadoutApePercent": 6.918904685055716,
+            "rawPnReadoutApePercent": 36.276971814665956,
+            "flatPatchApePercent": 36.19539126794522
+          },
+          {
+            "subject": 7,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.9973063647978,
+            "noseRmseMm": 1.915864410582584,
+            "directRatioApePercent": 13.255322892763887,
+            "originalCheckpointWholeRmseMm": 5.189834532967143,
+            "originalFlipsRelativeToB0": 1,
+            "predToScanMeanMm": 3.4455344676971436,
+            "symmetricMeanMm": 16.322519302368164,
+            "centralSymmetricMeanMm": 2.336646556854248,
+            "centralMeanCurvatureAbsErrorPerMm": 0.19626808389369552,
+            "originalCheckpointPnApePercent": 17.69979436237834,
+            "pnReadoutApePercent": 17.69979436237834,
+            "rawPnReadoutApePercent": 20.49302563609494,
+            "flatPatchApePercent": 20.46750701612612
+          },
+          {
+            "subject": 8,
+            "triangleFlips": 0,
+            "wholeRmseMm": 7.0124617815842765,
+            "noseRmseMm": 2.601708068259732,
+            "directRatioApePercent": 30.52423032835543,
+            "originalCheckpointWholeRmseMm": 6.07863962982722,
+            "originalFlipsRelativeToB0": 5,
+            "predToScanMeanMm": 3.379197835922241,
+            "symmetricMeanMm": 17.281911849975586,
+            "centralSymmetricMeanMm": 2.410112142562866,
+            "centralMeanCurvatureAbsErrorPerMm": 0.2749992341730483,
+            "originalCheckpointPnApePercent": 19.305709433399688,
+            "pnReadoutApePercent": 19.305709433399688,
+            "rawPnReadoutApePercent": 74.67156726908213,
+            "flatPatchApePercent": 74.61433943915361
+          },
+          {
+            "subject": 9,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.162650094490791,
+            "noseRmseMm": 2.8339113802612204,
+            "directRatioApePercent": 1.5978522348037538,
+            "originalCheckpointWholeRmseMm": 6.162650094490791,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.543900489807129,
+            "symmetricMeanMm": 16.773033142089844,
+            "centralSymmetricMeanMm": 2.908574342727661,
+            "centralMeanCurvatureAbsErrorPerMm": 0.16692850066198137,
+            "originalCheckpointPnApePercent": 3.5626902577625352,
+            "pnReadoutApePercent": 3.5626902577625352,
+            "rawPnReadoutApePercent": 41.19069502951058,
+            "flatPatchApePercent": 41.13335072997937
+          },
+          {
+            "subject": 10,
+            "triangleFlips": 0,
+            "wholeRmseMm": 5.56995149010312,
+            "noseRmseMm": 1.9245764470944082,
+            "directRatioApePercent": 7.5413581284336395,
+            "originalCheckpointWholeRmseMm": 5.56995149010312,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.6390397548675537,
+            "symmetricMeanMm": 17.897674560546875,
+            "centralSymmetricMeanMm": 2.6219282150268555,
+            "centralMeanCurvatureAbsErrorPerMm": 0.2118266469047916,
+            "originalCheckpointPnApePercent": 1.074259564792568,
+            "pnReadoutApePercent": 1.074259564792568,
+            "rawPnReadoutApePercent": 47.97950083520364,
+            "flatPatchApePercent": 47.91285388948134
+          },
+          {
+            "subject": 11,
+            "triangleFlips": 0,
+            "wholeRmseMm": 4.919576577013257,
+            "noseRmseMm": 1.3038008938599241,
+            "directRatioApePercent": 11.138261211600774,
+            "originalCheckpointWholeRmseMm": 4.919576577013257,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 2.1324901580810547,
+            "symmetricMeanMm": 17.311904907226562,
+            "centralSymmetricMeanMm": 2.698763608932495,
+            "centralMeanCurvatureAbsErrorPerMm": 0.17082099603120868,
+            "originalCheckpointPnApePercent": 3.353114825808512,
+            "pnReadoutApePercent": 3.353114825808512,
+            "rawPnReadoutApePercent": 51.31589791051088,
+            "flatPatchApePercent": 51.29993776243245
+          },
+          {
+            "subject": 12,
+            "triangleFlips": 0,
+            "wholeRmseMm": 4.108897449802237,
+            "noseRmseMm": 1.5893516757717845,
+            "directRatioApePercent": 9.796478001446985,
+            "originalCheckpointWholeRmseMm": 4.108897449802237,
+            "originalFlipsRelativeToB0": 0,
+            "predToScanMeanMm": 1.7409571409225464,
+            "symmetricMeanMm": 16.951936721801758,
+            "centralSymmetricMeanMm": 2.864882469177246,
+            "centralMeanCurvatureAbsErrorPerMm": 0.21108562105793074,
+            "originalCheckpointPnApePercent": 2.902259711112043,
+            "pnReadoutApePercent": 2.902259711112043,
+            "rawPnReadoutApePercent": 42.15760968266233,
+            "flatPatchApePercent": 42.15125152139056
+          },
+          {
+            "subject": 13,
+            "triangleFlips": 0,
+            "wholeRmseMm": 6.065919580836443,
+            "noseRmseMm": 3.6777710440220694,
+            "directRatioApePercent": 8.51172637228057,
+            "originalCheckpointWholeRmseMm": 5.112529187885771,
+            "originalFlipsRelativeToB0": 3,
+            "predToScanMeanMm": 2.6273229122161865,
+            "symmetricMeanMm": 18.568552017211914,
+            "centralSymmetricMeanMm": 2.36112904548645,
+            "centralMeanCurvatureAbsErrorPerMm": 0.19943700881489082,
+            "originalCheckpointPnApePercent": 1.5051108352271747,
+            "pnReadoutApePercent": 1.5051108352271747,
+            "rawPnReadoutApePercent": 48.61029601696061,
+            "flatPatchApePercent": 48.49342783853467
+          }
+        ]
+      }
+    },
+    "pairedDenseMinusB0": {
+      "CGF-v6-Full": {
+        "predToScanMeanMm": {
+          "delta": -3.1445494239980523,
+          "ci95": [
+            -3.5788237842646513,
+            -2.7375952344049104
+          ]
+        },
+        "symmetricMeanMm": {
+          "delta": -2.066226612437855,
+          "ci95": [
+            -2.3633088545365766,
+            -1.7812347412109375
+          ]
+        },
+        "centralSymmetricMeanMm": {
+          "delta": -1.5416298562830144,
+          "ci95": [
+            -1.6222212791442872,
+            -1.4661380139264193
+          ]
+        },
+        "centralMeanCurvatureAbsErrorPerMm": {
+          "delta": 0.06312906734936065,
+          "ci95": [
+            0.05149324787123842,
+            0.0767788989621067
+          ]
+        }
+      },
+      "CGF-v8-Full": {
+        "predToScanMeanMm": {
+          "delta": -2.9320832165804775,
+          "ci95": [
+            -3.3344819914210926,
+            -2.5288875330578198
+          ]
+        },
+        "symmetricMeanMm": {
+          "delta": -1.9191218289462002,
+          "ci95": [
+            -2.1620302763852206,
+            -1.671040357242931
+          ]
+        },
+        "centralSymmetricMeanMm": {
+          "delta": -1.4245943156155674,
+          "ci95": [
+            -1.5594649531624534,
+            -1.270728690515865
+          ]
+        },
+        "centralMeanCurvatureAbsErrorPerMm": {
+          "delta": 0.058118428626084476,
+          "ci95": [
+            0.0527815116764814,
+            0.06393739577538558
+          ]
+        }
+      },
+      "CGF-v9-Full": {
+        "predToScanMeanMm": {
+          "delta": -3.1190526593815195,
+          "ci95": [
+            -3.5302621529860927,
+            -2.711476985974745
+          ]
+        },
+        "symmetricMeanMm": {
+          "delta": -2.0238088260997427,
+          "ci95": [
+            -2.3126016876914286,
+            -1.7289204142310404
+          ]
+        },
+        "centralSymmetricMeanMm": {
+          "delta": -1.5118442448702725,
+          "ci95": [
+            -1.6178787860003385,
+            -1.4103253332051364
+          ]
+        },
+        "centralMeanCurvatureAbsErrorPerMm": {
+          "delta": 0.053743294988036566,
+          "ci95": [
+            0.039537887311754706,
+            0.07005042329193889
+          ]
+        }
+      }
+    },
+    "v9CurvedReadoutMinusVertex": {
+      "subjects": 11,
+      "bootstrapResamples": 10000,
+      "pnMapePercent": 8.351934807280129,
+      "directMapePercent": 12.682383368535989,
+      "pairedDeltaPp": -4.330448561255857,
+      "ci95Pp": [
+        -7.331081031500844,
+        -1.0474458171156609
+      ]
+    }
+  },
+  "rdfLapba": {
+    "oof": {
+      "subjects": 232,
+      "b0Fallbacks": 0,
+      "bootstrapResamples": 10000,
+      "peakCudaMiB": 184.1787109375,
+      "summary": {
+        "noseRmseMm": {
+          "B0": 4.4129874703580745,
+          "model": 5.146266711426192,
+          "pairedDelta": 0.7332792410681177,
+          "ci95": [
+            0.6663543818973644,
+            0.8043933064707478
+          ]
+        },
+        "centralSymmetricMeanMm": {
+          "B0": 4.227898238034084,
+          "model": 4.249684064552702,
+          "pairedDelta": 0.021785826518617827,
+          "ci95": [
+            0.013859403672917136,
+            0.02975200327305958
+          ]
+        },
+        "centralMeanCurvatureAbsErrorPerMm": {
+          "B0": 0.15877010279249124,
+          "model": 0.15795732459692866,
+          "pairedDelta": -0.0008127781955625981,
+          "ci95": [
+            -0.001516802157559086,
+            -0.0001903621321298591
+          ]
+        },
+        "directRatioApePercent": {
+          "B0": 12.12097152953036,
+          "model": 12.285058020517743,
+          "pairedDelta": 0.16408649098738448,
+          "ci95": [
+            0.09149808746654874,
+            0.235973094797388
+          ]
+        },
+        "symmetricMeanMm": {
+          "B0": 19.717045249610113,
+          "model": 19.905560863429102,
+          "pairedDelta": 0.18851561381899076,
+          "ci95": [
+            0.16762530433720554,
+            0.20980536280007198
+          ]
+        },
+        "predToScanMeanMm": {
+          "B0": 5.81513462292737,
+          "model": 5.8333357192319015,
+          "pairedDelta": 0.018201096304531754,
+          "ci95": [
+            0.0036438580730865744,
+            0.03309480671224922
+          ]
+        },
+        "wholeRmseMm": {
+          "B0": 10.546079276663935,
+          "model": 11.243039724128,
+          "pairedDelta": 0.6969604474640655,
+          "ci95": [
+            0.6265063548049549,
+            0.7676324425237906
+          ]
+        }
+      }
+    },
+    "locked": {
+      "subjects": 11,
+      "b0Fallbacks": 0,
+      "bootstrapResamples": 10000,
+      "peakCudaMiB": 183.919921875,
+      "summary": {
+        "noseRmseMm": {
+          "B0": 4.700621154394899,
+          "model": 5.5013601346449414,
+          "pairedDelta": 0.8007389802500423,
+          "ci95": [
+            0.4844825918886862,
+            1.1377061460928375
+          ]
+        },
+        "centralSymmetricMeanMm": {
+          "B0": 4.167522018606013,
+          "model": 4.193501125682484,
+          "pairedDelta": 0.0259791070764715,
+          "ci95": [
+            -0.00020137971097772725,
+            0.05261009714820167
+          ]
+        },
+        "centralMeanCurvatureAbsErrorPerMm": {
+          "B0": 0.15751073217139316,
+          "model": 0.15651530581393527,
+          "pairedDelta": -0.0009954263574578738,
+          "ci95": [
+            -0.003570237485657827,
+            0.0015489940184930883
+          ]
+        },
+        "directRatioApePercent": {
+          "B0": 14.95040342797484,
+          "model": 15.203698114915328,
+          "pairedDelta": 0.25329468694049007,
+          "ci95": [
+            -0.10415735734256164,
+            0.6468644924132322
+          ]
+        },
+        "symmetricMeanMm": {
+          "B0": 19.479564666748047,
+          "model": 19.64948203346946,
+          "pairedDelta": 0.16991736672141336,
+          "ci95": [
+            0.06131413199684837,
+            0.29585186351429327
+          ]
+        },
+        "predToScanMeanMm": {
+          "B0": 5.718128854578191,
+          "model": 5.769162438132546,
+          "pairedDelta": 0.051033583554354583,
+          "ci95": [
+            -0.002307592738758434,
+            0.10350603081963275
+          ]
+        },
+        "wholeRmseMm": {
+          "B0": 10.937327226883324,
+          "model": 11.71650767326355,
+          "pairedDelta": 0.7791804463802261,
+          "ci95": [
+            0.49554110344544533,
+            1.0645890244305563
+          ]
+        }
+      }
+    }
+  },
+  "rdfTrainedComparatorsAndConsensus": {
+    "Wood-Prob3DMM-MV": {
+      "oof": {
+        "study": "Wood-Prob3DMM-MV",
+        "cohort": "oof",
+        "subjects": 232,
+        "trainingProtocol": "Author 90-epoch settings, five strict RDF subject folds. Locked uses frozen fold 0, as in the original comparator.",
+        "bootstrapResamples": 10000,
+        "b0Fallbacks": 0,
+        "peakTrainingCudaMiB": 70.07177734375,
+        "peakScoringCudaMiB": 173.9970703125,
+        "summary": {
+          "symmetricMeanMm": {
+            "B0": 19.717045249610113,
+            "model": 18.16045977329386,
+            "pairedDelta": -1.5565854763162548,
+            "ci95": [
+              -1.6148649129374275,
+              -1.4999594813790815
+            ]
+          },
+          "noseRmseMm": {
+            "B0": 4.4129874703580745,
+            "model": 2.7303093379617964,
+            "pairedDelta": -1.6826781323962783,
+            "ci95": [
+              -1.7973325299782958,
+              -1.5656673928267393
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "B0": 4.227898238034084,
+            "model": 2.840873625771753,
+            "pairedDelta": -1.3870246122623313,
+            "ci95": [
+              -1.4282678375470226,
+              -1.3441824951819306
+            ]
+          },
+          "predToScanMeanMm": {
+            "B0": 5.81513462292737,
+            "model": 3.179932767974919,
+            "pairedDelta": -2.6352018549524505,
+            "ci95": [
+              -2.700091107061197,
+              -2.571550844558354
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "B0": 0.15877010279249124,
+            "model": 0.23154649011572842,
+            "pairedDelta": 0.07277638732323717,
+            "ci95": [
+              0.06988043413532624,
+              0.07575617710572315
+            ]
+          },
+          "wholeRmseMm": {
+            "B0": 10.546079276663935,
+            "model": 7.094102773392364,
+            "pairedDelta": -3.4519765032715704,
+            "ci95": [
+              -3.5435264604525107,
+              -3.3623127274573537
+            ]
+          },
+          "directRatioApePercent": {
+            "B0": 12.12097152953036,
+            "model": 11.382303819853579,
+            "pairedDelta": -0.7386677096767805,
+            "ci95": [
+              -1.382869337641904,
+              -0.09584849134225455
+            ]
+          }
+        }
+      },
+      "locked": {
+        "study": "Wood-Prob3DMM-MV",
+        "cohort": "locked",
+        "subjects": 11,
+        "trainingProtocol": "Author 90-epoch settings, five strict RDF subject folds. Locked uses frozen fold 0, as in the original comparator.",
+        "bootstrapResamples": 10000,
+        "b0Fallbacks": 0,
+        "peakTrainingCudaMiB": 70.07177734375,
+        "peakScoringCudaMiB": 173.150390625,
+        "summary": {
+          "centralSymmetricMeanMm": {
+            "B0": 4.167522018606013,
+            "model": 2.885384949770841,
+            "pairedDelta": -1.2821370688351719,
+            "ci95": [
+              -1.445083962245421,
+              -1.1122706911780618
+            ]
+          },
+          "noseRmseMm": {
+            "B0": 4.700621154394899,
+            "model": 2.9051028982468883,
+            "pairedDelta": -1.7955182561480114,
+            "ci95": [
+              -2.201111235417934,
+              -1.4433460567935974
+            ]
+          },
+          "predToScanMeanMm": {
+            "B0": 5.718128854578191,
+            "model": 3.0947225310585718,
+            "pairedDelta": -2.62340632351962,
+            "ci95": [
+              -2.8718095524744554,
+              -2.364748693596233
+            ]
+          },
+          "wholeRmseMm": {
+            "B0": 10.937327226883324,
+            "model": 7.38731428173164,
+            "pairedDelta": -3.550012945151683,
+            "ci95": [
+              -3.900516153728343,
+              -3.1584266251153483
+            ]
+          },
+          "symmetricMeanMm": {
+            "B0": 19.479564666748047,
+            "model": 18.102134877985176,
+            "pairedDelta": -1.3774297887628728,
+            "ci95": [
+              -1.560193950479681,
+              -1.1791262539950285
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "B0": 0.15751073217139316,
+            "model": 0.2387654590182685,
+            "pairedDelta": 0.08125472684687539,
+            "ci95": [
+              0.06889974832164031,
+              0.09226594808376448
+            ]
+          },
+          "directRatioApePercent": {
+            "B0": 14.95040342797484,
+            "model": 12.455319480450942,
+            "pairedDelta": -2.495083947523894,
+            "ci95": [
+              -4.4129539038523395,
+              -0.6331195975320263
+            ]
+          }
+        }
+      }
+    },
+    "UV-GeoMLP-Fusion": {
+      "oof": {
+        "study": "UV-GeoMLP-Fusion",
+        "cohort": "oof",
+        "subjects": 232,
+        "trainingProtocol": "Author 90-epoch settings, five strict RDF subject folds. Locked uses frozen fold 0, as in the original comparator.",
+        "bootstrapResamples": 10000,
+        "b0Fallbacks": 0,
+        "peakTrainingCudaMiB": 145.7412109375,
+        "peakScoringCudaMiB": 173.9970703125,
+        "summary": {
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "B0": 0.15877010279249124,
+            "model": 0.22387569382924716,
+            "pairedDelta": 0.06510559103675587,
+            "ci95": [
+              0.06263605030235167,
+              0.06766281948404129
+            ]
+          },
+          "directRatioApePercent": {
+            "B0": 12.12097152953036,
+            "model": 9.7598588156097,
+            "pairedDelta": -2.3611127139206585,
+            "ci95": [
+              -2.6567526515285267,
+              -2.0473542744839723
+            ]
+          },
+          "noseRmseMm": {
+            "B0": 4.4129874703580745,
+            "model": 2.2064049945879973,
+            "pairedDelta": -2.2065824757700776,
+            "ci95": [
+              -2.3031227732607578,
+              -2.107045542625012
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "B0": 4.227898238034084,
+            "model": 2.78911170825876,
+            "pairedDelta": -1.4387865297753235,
+            "ci95": [
+              -1.4739059795850311,
+              -1.4034872596890764
+            ]
+          },
+          "symmetricMeanMm": {
+            "B0": 19.717045249610113,
+            "model": 17.953496538359545,
+            "pairedDelta": -1.7635487112505683,
+            "ci95": [
+              -1.8083370881861653,
+              -1.7189712616904027
+            ]
+          },
+          "wholeRmseMm": {
+            "B0": 10.546079276663935,
+            "model": 6.404214840266805,
+            "pairedDelta": -4.14186443639713,
+            "ci95": [
+              -4.289487805421664,
+              -3.990601968404394
+            ]
+          },
+          "predToScanMeanMm": {
+            "B0": 5.81513462292737,
+            "model": 3.1394446409981827,
+            "pairedDelta": -2.675689981929187,
+            "ci95": [
+              -2.7373335411450985,
+              -2.6130746802379345
+            ]
+          }
+        }
+      },
+      "locked": {
+        "study": "UV-GeoMLP-Fusion",
+        "cohort": "locked",
+        "subjects": 11,
+        "trainingProtocol": "Author 90-epoch settings, five strict RDF subject folds. Locked uses frozen fold 0, as in the original comparator.",
+        "bootstrapResamples": 10000,
+        "b0Fallbacks": 0,
+        "peakTrainingCudaMiB": 145.7412109375,
+        "peakScoringCudaMiB": 173.150390625,
+        "summary": {
+          "predToScanMeanMm": {
+            "B0": 5.718128854578191,
+            "model": 3.2146643075076016,
+            "pairedDelta": -2.50346454707059,
+            "ci95": [
+              -2.6763070865110916,
+              -2.3127777576446533
+            ]
+          },
+          "directRatioApePercent": {
+            "B0": 14.95040342797484,
+            "model": 12.403103906302919,
+            "pairedDelta": -2.5472995216719214,
+            "ci95": [
+              -3.2942828232453527,
+              -1.4130565527366825
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "B0": 0.15751073217139316,
+            "model": 0.22137561899655364,
+            "pairedDelta": 0.06386488682516048,
+            "ci95": [
+              0.05694455807235426,
+              0.07029489145159445
+            ]
+          },
+          "noseRmseMm": {
+            "B0": 4.700621154394899,
+            "model": 2.162647083106278,
+            "pairedDelta": -2.5379740712886214,
+            "ci95": [
+              -2.8897174522351143,
+              -2.249383938891979
+            ]
+          },
+          "symmetricMeanMm": {
+            "B0": 19.479564666748047,
+            "model": 17.821528174660422,
+            "pairedDelta": -1.6580364920876243,
+            "ci95": [
+              -1.7816606001420454,
+              -1.5101192691109397
+            ]
+          },
+          "wholeRmseMm": {
+            "B0": 10.937327226883324,
+            "model": 6.909962223707021,
+            "pairedDelta": -4.027365003176303,
+            "ci95": [
+              -4.609811094961872,
+              -3.391030246083714
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "B0": 4.167522018606013,
+            "model": 2.782733917236328,
+            "pairedDelta": -1.3847881013696843,
+            "ci95": [
+              -1.5262467839501122,
+              -1.2294108071110468
+            ]
+          }
+        }
+      }
+    },
+    "CGF-v5 Full + UV-GeoMLP": {
+      "oof": {
+        "study": "CGF-v5 Full + same-view held-out UV-GeoMLP prior",
+        "cohort": "oof",
+        "subjects": 232,
+        "bootstrapResamples": 10000,
+        "topologyFlips": 0,
+        "peakCudaMiB": 44.9521484375,
+        "summary": {
+          "wholeRmseMm": {
+            "baseline": 5.5570776710476215,
+            "consensus": 5.743828599633542,
+            "pairedDelta": 0.1867509285859196,
+            "ci95": [
+              0.14505378871676092,
+              0.22761171940775737
+            ]
+          },
+          "noseRmseMm": {
+            "baseline": 2.1576658897949716,
+            "consensus": 2.0963359415735567,
+            "pairedDelta": -0.06132994822141497,
+            "ci95": [
+              -0.11086313407920864,
+              -0.012677684488818775
+            ]
+          },
+          "directRatioApePercent": {
+            "baseline": 10.025650688573492,
+            "consensus": 10.019316846554219,
+            "pairedDelta": -0.006333842019272822,
+            "ci95": [
+              -0.015494479680271327,
+              0.003090174214937636
+            ]
+          },
+          "fixedAlignmentSymmetricDenseMeanMm": {
+            "baseline": 17.50145742399939,
+            "consensus": 17.643548801027496,
+            "pairedDelta": 0.14209137702810354,
+            "ci95": [
+              0.12143987550817688,
+              0.16324942430545542
+            ]
+          }
+        }
+      },
+      "locked": {
+        "study": "CGF-v5 Full + same-view held-out UV-GeoMLP prior",
+        "cohort": "locked",
+        "subjects": 11,
+        "bootstrapResamples": 10000,
+        "topologyFlips": 0,
+        "peakCudaMiB": 44.9521484375,
+        "summary": {
+          "wholeRmseMm": {
+            "baseline": 5.946634388867329,
+            "consensus": 6.173134771135852,
+            "pairedDelta": 0.22650038226852393,
+            "ci95": [
+              0.07480118267345272,
+              0.4012512099898522
+            ]
+          },
+          "noseRmseMm": {
+            "baseline": 2.0228008734492993,
+            "consensus": 2.0207011685424807,
+            "pairedDelta": -0.0020997049068183023,
+            "ci95": [
+              -0.25734969798504354,
+              0.20582644097635536
+            ]
+          },
+          "directRatioApePercent": {
+            "baseline": 12.264279934849572,
+            "consensus": 12.263279489604605,
+            "pairedDelta": -0.001000445244969995,
+            "ci95": [
+              -0.019498145527449325,
+              0.021185816435577282
+            ]
+          },
+          "fixedAlignmentSymmetricDenseMeanMm": {
+            "baseline": 17.440880341963336,
+            "consensus": 17.616360924460672,
+            "pairedDelta": 0.17548058249733664,
+            "ci95": [
+              0.068822904066606,
+              0.28346215161410243
+            ]
+          }
+        }
+      }
+    },
+    "CGF-v6-Full": {
+      "oof": {
+        "study": "CGF-v6-Full",
+        "cohort": "oof",
+        "subjects": 232,
+        "trainingProtocol": "Author v6 Full GroupKFold training and fold-local polish.",
+        "bootstrapResamples": 10000,
+        "b0Fallbacks": 0,
+        "peakTrainingCudaMiB": 235.4873046875,
+        "peakScoringCudaMiB": 173.9970703125,
+        "summary": {
+          "directRatioApePercent": {
+            "B0": 12.12097152953036,
+            "model": 9.705300559409086,
+            "pairedDelta": -2.4156709701212726,
+            "ci95": [
+              -2.785357598375423,
+              -2.039346136243136
+            ]
+          },
+          "predToScanMeanMm": {
+            "B0": 5.81513462292737,
+            "model": 2.481983038372007,
+            "pairedDelta": -3.3331515845553628,
+            "ci95": [
+              -3.4474214805354335,
+              -3.2167726506061594
+            ]
+          },
+          "wholeRmseMm": {
+            "B0": 10.546079276663935,
+            "model": 5.622402472861074,
+            "pairedDelta": -4.923676803802862,
+            "ci95": [
+              -5.130590907400088,
+              -4.714394109103169
+            ]
+          },
+          "noseRmseMm": {
+            "B0": 4.4129874703580745,
+            "model": 2.251785221197374,
+            "pairedDelta": -2.161202249160701,
+            "ci95": [
+              -2.2819840431199987,
+              -2.039848056493193
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "B0": 4.227898238034084,
+            "model": 2.6381323203958313,
+            "pairedDelta": -1.5897659176382526,
+            "ci95": [
+              -1.637753984987222,
+              -1.5402152529692856
+            ]
+          },
+          "symmetricMeanMm": {
+            "B0": 19.717045249610113,
+            "model": 17.534820359328698,
+            "pairedDelta": -2.182224890281414,
+            "ci95": [
+              -2.267288037209675,
+              -2.096933416970845
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "B0": 0.15877010279249124,
+            "model": 0.2159364757233816,
+            "pairedDelta": 0.057166372930890316,
+            "ci95": [
+              0.05317263635670317,
+              0.06132720197810812
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rdfV8RepeatedOof": {
+    "completedRepeats": 3,
+    "perRepeat": {
+      "rdf_v8_oof_repeat_0.json": {
+        "study": "CGF-v8-Full",
+        "cohort": "oof",
+        "subjects": 232,
+        "trainingProtocol": "Author repeated nested OOF training with train-fold RGB polish. Cumulative B0 topology guard before scoring.",
+        "bootstrapResamples": 10000,
+        "b0Fallbacks": 0,
+        "peakTrainingCudaMiB": 446.62060546875,
+        "peakScoringCudaMiB": 182.517578125,
+        "summary": {
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "B0": 0.15877010279249124,
+            "model": 0.2129189116507222,
+            "pairedDelta": 0.05414880885823093,
+            "ci95": [
+              0.052055688209522825,
+              0.0564440355588116
+            ]
+          },
+          "noseRmseMm": {
+            "B0": 4.4129874703580745,
+            "model": 2.3851747562739707,
+            "pairedDelta": -2.0278127140841034,
+            "ci95": [
+              -2.148897609379914,
+              -1.9041096752660995
+            ]
+          },
+          "wholeRmseMm": {
+            "B0": 10.546079276663935,
+            "model": 6.067554494959117,
+            "pairedDelta": -4.478524781704817,
+            "ci95": [
+              -4.701241715214134,
+              -4.254025794920326
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "B0": 4.227898238034084,
+            "model": 2.6992036551237106,
+            "pairedDelta": -1.5286945829103733,
+            "ci95": [
+              -1.5713383350906702,
+              -1.4858121329468899
+            ]
+          },
+          "directRatioApePercent": {
+            "B0": 12.12097152953036,
+            "model": 9.685324627310639,
+            "pairedDelta": -2.4356469022197205,
+            "ci95": [
+              -2.8105208433743374,
+              -2.063943631521423
+            ]
+          },
+          "symmetricMeanMm": {
+            "B0": 19.717045249610113,
+            "model": 17.64628617105813,
+            "pairedDelta": -2.070759078551983,
+            "ci95": [
+              -2.1407696024097245,
+              -2.0005035901891772
+            ]
+          },
+          "predToScanMeanMm": {
+            "B0": 5.81513462292737,
+            "model": 2.629210995702908,
+            "pairedDelta": -3.185923627224462,
+            "ci95": [
+              -3.289133562545838,
+              -3.0828269446461367
+            ]
+          }
+        }
+      },
+      "rdf_v8_oof_repeat_1.json": {
+        "study": "CGF-v8-Full",
+        "cohort": "oof",
+        "subjects": 232,
+        "trainingProtocol": "Author repeated nested OOF training with train-fold RGB polish. Cumulative B0 topology guard before scoring.",
+        "bootstrapResamples": 10000,
+        "b0Fallbacks": 0,
+        "peakTrainingCudaMiB": 481.0244140625,
+        "peakScoringCudaMiB": 182.517578125,
+        "summary": {
+          "centralSymmetricMeanMm": {
+            "B0": 4.227898238034084,
+            "model": 2.70843668282032,
+            "pairedDelta": -1.5194615552137638,
+            "ci95": [
+              -1.5620031248007356,
+              -1.4771064772174276
+            ]
+          },
+          "directRatioApePercent": {
+            "B0": 12.12097152953036,
+            "model": 9.666848783692256,
+            "pairedDelta": -2.454122745838104,
+            "ci95": [
+              -2.84730156612881,
+              -2.059519942272371
+            ]
+          },
+          "predToScanMeanMm": {
+            "B0": 5.81513462292737,
+            "model": 2.6325754651735567,
+            "pairedDelta": -3.182559157753813,
+            "ci95": [
+              -3.28546873401722,
+              -3.0810773758924213
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "B0": 0.15877010279249124,
+            "model": 0.21137760870259406,
+            "pairedDelta": 0.05260750591010279,
+            "ci95": [
+              0.05070763354291276,
+              0.05463751742891019
+            ]
+          },
+          "symmetricMeanMm": {
+            "B0": 19.717045249610113,
+            "model": 17.644274950027466,
+            "pairedDelta": -2.072770299582646,
+            "ci95": [
+              -2.1422909438610076,
+              -2.004718218692418
+            ]
+          },
+          "wholeRmseMm": {
+            "B0": 10.546079276663935,
+            "model": 6.082194930744916,
+            "pairedDelta": -4.46388434591902,
+            "ci95": [
+              -4.687491106777612,
+              -4.240117540703751
+            ]
+          },
+          "noseRmseMm": {
+            "B0": 4.4129874703580745,
+            "model": 2.3971695704280487,
+            "pairedDelta": -2.015817899930026,
+            "ci95": [
+              -2.1376584991690697,
+              -1.8900734573735758
+            ]
+          }
+        }
+      },
+      "rdf_v8_oof_repeat_2.json": {
+        "study": "CGF-v8-Full",
+        "cohort": "oof",
+        "subjects": 232,
+        "trainingProtocol": "Author repeated nested OOF training with train-fold RGB polish. Cumulative B0 topology guard before scoring.",
+        "bootstrapResamples": 10000,
+        "b0Fallbacks": 0,
+        "peakTrainingCudaMiB": 482.50341796875,
+        "peakScoringCudaMiB": 182.517578125,
+        "summary": {
+          "wholeRmseMm": {
+            "B0": 10.546079276663935,
+            "model": 5.974023706804238,
+            "pairedDelta": -4.572055569859695,
+            "ci95": [
+              -4.789421788703509,
+              -4.355881359272811
+            ]
+          },
+          "noseRmseMm": {
+            "B0": 4.4129874703580745,
+            "model": 2.3938101790844817,
+            "pairedDelta": -2.0191772912735932,
+            "ci95": [
+              -2.149265135048816,
+              -1.8824225906477838
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "B0": 0.15877010279249124,
+            "model": 0.21421505606775562,
+            "pairedDelta": 0.05544495327526437,
+            "ci95": [
+              0.053069612961025685,
+              0.058049871069793646
+            ]
+          },
+          "directRatioApePercent": {
+            "B0": 12.12097152953036,
+            "model": 9.577013274475696,
+            "pairedDelta": -2.5439582550546618,
+            "ci95": [
+              -2.9249279166412925,
+              -2.1532022087519285
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "B0": 4.227898238034084,
+            "model": 2.687736749135215,
+            "pairedDelta": -1.5401614888988693,
+            "ci95": [
+              -1.582189041517418,
+              -1.4980966297074638
+            ]
+          },
+          "symmetricMeanMm": {
+            "B0": 19.717045249610113,
+            "model": 17.62468892541425,
+            "pairedDelta": -2.092356324195862,
+            "ci95": [
+              -2.1623627686295013,
+              -2.0237046299309567
+            ]
+          },
+          "predToScanMeanMm": {
+            "B0": 5.81513462292737,
+            "model": 2.5888178584904504,
+            "pairedDelta": -3.2263167644369193,
+            "ci95": [
+              -3.326136189005498,
+              -3.1265325267767086
+            ]
+          }
+        }
+      }
+    },
+    "pooledBySubject": {
+      "subjects": 232,
+      "repeatsPerSubject": 3,
+      "bootstrapResamples": 10000,
+      "summary": {
+        "centralMeanCurvatureAbsErrorPerMm": {
+          "baseline": 0.15877010279249124,
+          "model": 0.2128371921403573,
+          "pairedDelta": 0.05406708934786603,
+          "ci95": [
+            0.05204226242048999,
+            0.0562552295200437
+          ]
+        },
+        "noseRmseMm": {
+          "baseline": 4.4129874703580745,
+          "model": 2.3920515019288335,
+          "pairedDelta": -2.020935968429241,
+          "ci95": [
+            -2.1435388433148748,
+            -1.8944328410549571
+          ]
+        },
+        "wholeRmseMm": {
+          "baseline": 10.546079276663935,
+          "model": 6.04125771083609,
+          "pairedDelta": -4.504821565827844,
+          "ci95": [
+            -4.713998427443364,
+            -4.289329523393227
+          ]
+        },
+        "centralSymmetricMeanMm": {
+          "baseline": 4.227898238034084,
+          "model": 2.698459029026415,
+          "pairedDelta": -1.529439209007669,
+          "ci95": [
+            -1.5705982045666582,
+            -1.4882112295591623
+          ]
+        },
+        "directRatioApePercent": {
+          "baseline": 12.12097152953036,
+          "model": 9.643062228492864,
+          "pairedDelta": -2.4779093010374953,
+          "ci95": [
+            -2.8534292853315932,
+            -2.1038885754318803
+          ]
+        },
+        "symmetricMeanMm": {
+          "baseline": 19.717045249610113,
+          "model": 17.638416682166614,
+          "pairedDelta": -2.0786285674434968,
+          "ci95": [
+            -2.1447186827659612,
+            -2.013444065020002
+          ]
+        },
+        "predToScanMeanMm": {
+          "baseline": 5.81513462292737,
+          "model": 2.6168681064556383,
+          "pairedDelta": -3.1982665164717314,
+          "ci95": [
+            -3.295007368374145,
+            -3.101879371492856
+          ]
+        }
+      }
+    }
+  },
+  "existingExternalDenoiserRatioOnly": {
+    "B0": {
+      "multiface": {
+        "subjects": 8,
+        "rawMape": 12.516245646180288,
+        "denoisedMape": 12.741475972608946,
+        "pairedDeltaPp": 0.2252303264286576,
+        "ci95Pp": [
+          -0.24975405862857628,
+          0.7303461521700281
+        ],
+        "guardFallbacks": 0
+      },
+      "pan-shot": {
+        "subjects": 16,
+        "rawMape": 14.62570061487738,
+        "denoisedMape": 14.48303065965273,
+        "pairedDeltaPp": -0.1426699552246487,
+        "ci95Pp": [
+          -0.34367834440224787,
+          0.052537999131853225
+        ],
+        "guardFallbacks": 0
+      }
+    },
+    "CGF-v5.1-Full": {
+      "multiface": {
+        "subjects": 8,
+        "rawMape": 11.819642862063631,
+        "denoisedMape": 11.655062019564822,
+        "pairedDeltaPp": -0.164580842498811,
+        "ci95Pp": [
+          -0.5474783244303764,
+          0.3152398621643349
+        ],
+        "rawB0Fallbacks": 0,
+        "denoisedRawFallbacks": 0
+      },
+      "pan-shot": {
+        "subjects": 16,
+        "rawMape": 15.592984592092776,
+        "denoisedMape": 15.35946125761978,
+        "pairedDeltaPp": -0.2335233344729978,
+        "ci95Pp": [
+          -0.44297667367549365,
+          -0.030553258268934305
+        ],
+        "rawB0Fallbacks": 0,
+        "denoisedRawFallbacks": 0
+      }
+    }
+  }
+}
