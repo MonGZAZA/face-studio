@@ -202,6 +202,22 @@ The final student trained on all RDF-232 teacher OOF targets was then evaluated 
 
 Accuracy, parameter-count, artifact-size, and topology gates pass. The pure TypeScript implementation was compared with the L4 locked outputs: max absolute residual error 3.59e-5 and residual RMSE 5.79e-6. A Node CPU run over the same 11 inputs measured 3.56 ms mean and 3.75 ms p95. Browser timing was not obtained because the browser-control runtime failed to initialize; Node timing does not satisfy the browser-specific latency gate. This remains a research student and is not promoted to the production path.
 
+## Wave 3: SH9 photometric cues and screened mesh residual
+
+Existing canonical RGB/SH9 caches provide an 18-value per-vertex signal: photometric-minus-proxy normal, photo-consistency, albedo, mean RGB, visible-view fraction, and mean SH9 lighting coefficients. A region-wise ridge residual mapper and graph-Laplacian screened smoothing were selected inside four inner subject folds of each five outer RDF-232 folds. Per-fold ridge was 0.1, 0.1, 0.01, 0.01, 0.1; all selected gamma 1 and beta 0.05. Residuals were capped at 1.5 mm and passed through the canonical triangle guard.
+
+| RDF-232 outer OOF metric | Raw CGF-v9 | SH9 + screened residual | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole RMSE, mm | 6.085 | 5.941 | −0.144 [−0.175, −0.113] |
+| Nose RMSE, mm | 2.663 | 2.534 | −0.129 [−0.186, −0.071] |
+| Predicted vertex to exact 5,023-scan triangle RMS, mm | 5.376 | 5.035 | −0.340 [−0.368, −0.313] |
+| `refRatio` APE, % | 10.571 | 9.746 | −0.825 [−0.991, −0.660] |
+| `baryRef` APE, % | 4.695 | 4.551 | −0.144 [−0.322, +0.034] |
+
+All intervals use 10,000 paired subject-bootstrap resamples; four metrics improved and `baryRef` remained inconclusive. Mean predicted `tgtRatio` changed 1.12153 to 1.10732; mean `refRatio` was 1.03692 and mean `baryRef` was 1.10613. The final candidate retained zero flips. Locked RDF-11 used fixed modal ridge 0.1, gamma 1 and beta 0.05, fit only on RDF-232. On 11 subjects, whole RMSE changed −0.171 mm [−0.334, −0.009], nose −0.147 [−0.380, +0.112], exact scan −0.371 [−0.497, −0.238], `refRatio` APE −1.153 pp [−1.606, −0.620], and `baryRef` APE +0.059 [−0.722, +0.817]. Mean predicted `tgtRatio` changed 1.15248 to 1.13892; mean `refRatio` was 1.04221 and mean `baryRef` was 1.11794. Retained flips were zero.
+
+This is evidence for an SH9 cue-driven residual mapper with screened graph smoothing, not a full dense Poisson normal integration or a production change. Results: `agent2_wave3_shading_residual_cgf_oof_result.json` and `agent2_wave3_shading_locked_rdf11_result.json`; L4 jobs `20261227_193817_agent2_wave3_shading_residual_oof` (113.6 seconds) and `20261227_194205_agent2_wave3_shading_locked_rdf11` (14.2 seconds).
+
 ## Wave 2: Depth Anything V2 Small aligned ray correction (rejected)
 
 RGB-only relative maps were aligned per view to cached B0 ray geometry with a robust affine scale/shift fit on rigid upper-face points. Five-ray vertex corrections were capped at 1.5 mm and each candidate was passed through the exact orientation-flip guard before fold-training model selection. All five folds selected gamma 0 because every nonzero correction increased training whole RMSE. The OOF candidate therefore equals raw B0: all paired whole/nose/exact-scan/`refRatio`/`baryRef` deltas are 0.000, each 95% CI is `[0, 0]` (10,000 paired subject bootstrap resamples), and retained flips are 0. No depth improvement was demonstrated; do not distill this correction. Result and predictions are `agent2_wave2_depth_align_consensus_oof_result.json` and `agent2_wave2_depth_align_consensus_oof_predictions.npz`. Job `20261227_182646_agent2_w2_depth_align_consensus_oof_rdf232_r8` ran on NVIDIA L4 and completed in 47.6 seconds. Three earlier scorer failures were resolved: repeated NPZ decompression, batched solve shape, and zero-flip-only gamma selection.

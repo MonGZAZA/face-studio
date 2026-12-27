@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4; heartbeat recent at 2026-12-27T19:21:55Z",
+  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4; heartbeat recent at 2026-12-27T19:42:38Z",
   "activeJobId": null,
-  "currentWave": 2,
-  "currentExperiment": "agent2_w2_dinov2_student_browser_latency_gate",
-  "experimentStatus": "STUDENT_OOF_LOCKED_AND_TS_PARITY_POSITIVE; BROWSER_LATENCY_MEASUREMENT_NEXT",
+  "currentWave": 5,
+  "currentExperiment": "agent2_w5_capture_sweep_5_of_30_frame_selection",
+  "experimentStatus": "WAVE3_SHADING_OOF_AND_LOCKED_RDF11_COMPLETE_POSITIVE; WAVE5_SWEEP_SIMULATION_NEXT",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -28,7 +28,9 @@
     "agent2_w2_dinov2_small_feature_extract: frozen facebook/dinov2-small L4 feature extraction for 1160 RDF-232 and 55 RDF-11 views; 64-dimensional fixed-projection patch features sampled at 468 raw landmarks; no scans/camera metadata; staged with SHA-256 verified",
     "agent2_w2_dinov2_small_residual_cgf_oof: five outer RDF-232 subject-group folds and four inner folds for ridge/gamma; all five OOF metrics significantly improved with 0 retained flips",
     "agent2_w2_dinov2_small_locked_rdf11: frozen ridge=3 gamma=1 mapper fit only on RDF-232; locked RDF-11 whole, exact scan, refRatio metrics improved and retained flips were zero",
-    "agent2_w2_dinov2_student_distillation: 50,443 parameters, 64x64 five-view crops, 194,269-byte weights; all five RDF-232 OOF metrics improved with 10,000 paired bootstraps; locked RDF-11 whole/scan/refRatio improved, nose and baryRef inconclusive; zero retained flips"
+    "agent2_w2_dinov2_student_distillation: 50,443 parameters, 64x64 five-view crops, 194,269-byte weights; all five RDF-232 OOF metrics improved with 10,000 paired bootstraps; locked RDF-11 whole/scan/refRatio improved, nose and baryRef inconclusive; zero retained flips",
+    "agent2_wave3_shading_residual_cgf_oof: 18 SH9/photo features, nested five-fold RDF-232 ridge and screened mesh Laplacian selection; whole/nose/exact-scan/refRatio improved, baryRef inconclusive; zero retained flips",
+    "agent2_wave3_shading_locked_rdf11: RDF-232-selected ridge 0.1, gamma 1, beta 0.05; locked RDF-11 whole/exact-scan/refRatio improved, nose and baryRef inconclusive; zero retained flips"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -43,7 +45,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_192126_agent2_w2_dinov2_student_locked_rdf11_r2",
+  "successfulJobId": "20261227_194205_agent2_wave3_shading_locked_rdf11",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -74,7 +76,7 @@
       "crossDatasetIdentityOverlap": "not verifiable from anonymized source IDs"
     }
   },
-  "completionBoundary": "Wave 1 challengers and Wave 2 Depth Anything/SPIGA/DINO teacher/student accuracy evaluations are complete. DINO student passes RDF-232 OOF, locked RDF-11, 100K parameter, 500KB artifact, zero-flip, and TypeScript-to-L4 parity gates. Node CPU was 3.56ms mean and 3.75ms p95; actual browser latency remains unmeasured because browser-control did not initialize. No production promotion. Waves 3, 5, 6 and later R&D remain active.",
+  "completionBoundary": "Waves 1-3 completed their scoped experiments; Wave 4 metadata audit found no newly qualifying open dataset; Wave 5 capture-sweep simulation is next. DINO student passes accuracy, parameter, artifact-size, zero-flip and TypeScript/L4 parity gates; actual browser latency remains unmeasured. Wave 3 SH9 cue residual improved four of five OOF metrics and whole/scan/refRatio on locked RDF-11; nose and baryRef were inconclusive. No production promotion. Continue Waves 5, 6 and generated follow-up research.",
   "wave1Experiments": {
     "agent2_w1_flip_tta_3dwf": {
       "status": "COMPLETE",
@@ -746,6 +748,126 @@
         "status": "NOT_MEASURED",
         "reason": "Browser-control runtime failed to initialize during this session"
       }
+    }
+  },
+  "wave3Experiments": {
+    "agent2_wave3_shading_residual_cgf_oof": {
+      "status": "COMPLETE_OOF_POSITIVE; BARYREF_INCONCLUSIVE",
+      "subjects": 232,
+      "outerSubjectGroupFolds": 5,
+      "innerSubjectFolds": 4,
+      "featureCount": 18,
+      "selectedByFold": [
+        {
+          "ridge": 0.1,
+          "gamma": 1.0,
+          "screenedPoissonBeta": 0.05
+        },
+        {
+          "ridge": 0.1,
+          "gamma": 1.0,
+          "screenedPoissonBeta": 0.05
+        },
+        {
+          "ridge": 0.01,
+          "gamma": 1.0,
+          "screenedPoissonBeta": 0.05
+        },
+        {
+          "ridge": 0.01,
+          "gamma": 1.0,
+          "screenedPoissonBeta": 0.05
+        },
+        {
+          "ridge": 0.1,
+          "gamma": 1.0,
+          "screenedPoissonBeta": 0.05
+        }
+      ],
+      "pairedShadingMinusRaw": {
+        "wholeRmseMm": [
+          -0.1442368,
+          -0.1752978,
+          -0.1129302
+        ],
+        "noseRmseMm": [
+          -0.1285239,
+          -0.1861748,
+          -0.0714508
+        ],
+        "predTo5023TriangleRmseMm": [
+          -0.3404797,
+          -0.3680885,
+          -0.3130281
+        ],
+        "refRatioApePercent": [
+          -0.8250551,
+          -0.9910506,
+          -0.6597399
+        ],
+        "baryRefApePercent": [
+          -0.1438552,
+          -0.3223635,
+          0.0340124
+        ]
+      },
+      "meanTgtRatioRaw": 1.12153,
+      "meanTgtRatioCandidate": 1.10732,
+      "meanRefRatio": 1.03692,
+      "meanBaryRef": 1.10613,
+      "bootstrapResamples": 10000,
+      "retainedTriangleFlips": 0,
+      "elapsedSec": 104.43,
+      "jobId": "20261227_193817_agent2_wave3_shading_residual_oof",
+      "result": "artifacts/agent2_colab_explorer/agent2_wave3_shading_residual_cgf_oof_result.json",
+      "predictions": "artifacts/agent2_colab_explorer/agent2_wave3_shading_residual_cgf_oof_predictions.npz",
+      "claimBoundary": "SH9 cue-driven ridge residual with screened graph-Laplacian smoothing; not full dense Poisson normal integration"
+    },
+    "agent2_wave3_shading_locked_rdf11": {
+      "status": "COMPLETE_LOCKED_EVALUATION_POSITIVE; NOSE_AND_BARYREF_INCONCLUSIVE",
+      "subjects": 11,
+      "trainingUsesRdf11Targets": false,
+      "selectedRidge": 0.1,
+      "selectedGamma": 1.0,
+      "selectedScreenedPoissonBeta": 0.05,
+      "pairedShadingMinusRaw": {
+        "wholeRmseMm": [
+          -0.1712255,
+          -0.3335488,
+          -0.0087674
+        ],
+        "noseRmseMm": [
+          -0.1473639,
+          -0.3795643,
+          0.1118568
+        ],
+        "predTo5023TriangleRmseMm": [
+          -0.3705548,
+          -0.4974127,
+          -0.2381244
+        ],
+        "refRatioApePercent": [
+          -1.1533674,
+          -1.6060593,
+          -0.6201471
+        ],
+        "baryRefApePercent": [
+          0.0593857,
+          -0.722041,
+          0.8174747
+        ]
+      },
+      "meanTgtRatioRaw": 1.15248,
+      "meanTgtRatioCandidate": 1.13892,
+      "meanRefRatio": 1.04221,
+      "meanBaryRef": 1.11794,
+      "bootstrapResamples": 10000,
+      "retainedTriangleFlips": 0,
+      "elapsedSec": 1.11,
+      "jobId": "20261227_194205_agent2_wave3_shading_locked_rdf11",
+      "result": "artifacts/agent2_colab_explorer/agent2_wave3_shading_locked_rdf11_result.json",
+      "predictions": "artifacts/agent2_colab_explorer/agent2_wave3_shading_locked_rdf11_predictions.npz",
+      "claimBoundary": "Locked eval only; no RDF-11 target fitting or tuning; not full dense Poisson normal integration"
     }
   }
 }
