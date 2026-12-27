@@ -1,0 +1,111 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave6_student_shading_pareto_locked_paired_challenger_comparison",
+  "subjects": 11,
+  "selectedLambdaShading": 0.5,
+  "metrics": [
+    "wholeRmseMm",
+    "noseRmseMm",
+    "predTo5023TriangleRmseMm",
+    "refRatioApePercent",
+    "baryRefApePercent"
+  ],
+  "pairedHybridMinusStandalone": {
+    "student": {
+      "wholeRmseMm": {
+        "pairedDeltaFirstMinusSecond": 0.013564543290571733,
+        "ci95": [
+          -0.04499240896918556,
+          0.07117497595873744
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "noseRmseMm": {
+        "pairedDeltaFirstMinusSecond": 0.026789296757091175,
+        "ci95": [
+          -0.033064842224121094,
+          0.08741132129322397
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "predTo5023TriangleRmseMm": {
+        "pairedDeltaFirstMinusSecond": 0.03872061317617243,
+        "ci95": [
+          0.0031941018321297384,
+          0.0916018330238082
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApePercent": {
+        "pairedDeltaFirstMinusSecond": -0.023149034160946803,
+        "ci95": [
+          -0.17690373014465421,
+          0.14026188991802355
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApePercent": {
+        "pairedDeltaFirstMinusSecond": 0.06871858135723231,
+        "ci95": [
+          -0.07486832132741732,
+          0.20563164571272996
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      }
+    },
+    "shading": {
+      "wholeRmseMm": {
+        "pairedDeltaFirstMinusSecond": -0.030040957710959694,
+        "ci95": [
+          -0.08782976757396352,
+          0.025154055248607282
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "noseRmseMm": {
+        "pairedDeltaFirstMinusSecond": -0.0571933388710022,
+        "ci95": [
+          -0.1181030808524652,
+          0.002020763673565592
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "predTo5023TriangleRmseMm": {
+        "pairedDeltaFirstMinusSecond": -0.0409704175862399,
+        "ci95": [
+          -0.09365979785268957,
+          -0.0034267211502248605
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApePercent": {
+        "pairedDeltaFirstMinusSecond": 0.023468812227465188,
+        "ci95": [
+          -0.14472186561465902,
+          0.17677887112825139
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApePercent": {
+        "pairedDeltaFirstMinusSecond": -0.06792661299400903,
+        "ci95": [
+          -0.2082677029529099,
+          0.07767913916946502
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "retainedTriangleFlips": 0,
+  "claimBoundary": "Post-selection locked RDF-11 paired comparison; does not alter the OOF-selected blend weight."
+}
