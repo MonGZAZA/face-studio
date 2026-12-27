@@ -1,0 +1,66 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave1_rdf232_spiga_mapping",
+  "dataset": "RDF-232 subject-disjoint GroupKFold; RDF-11 excluded from mapping fit",
+  "subjects": 232,
+  "viewsPerSubject": 5,
+  "sourceDetector": "SPIGA WFLW pretrained 98-point",
+  "targetIndices": "MediaPipe 468; raw L4 detections are mapping targets for train subjects only",
+  "mapping": "fold-local ridge-linear map from normalized 98x2 coordinates plus intercept to normalized 468x2 coordinates; lambda=1e-3",
+  "heldoutMappingErrorIsDetectorAgreementOnly": true,
+  "inferenceUsesCameraCalibrationOrCameraIds": false,
+  "folds": [
+    {
+      "fold": 0,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.052093854621754546,
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.0035641291178762913,
+      "heldout2dMapMaePxVsMediaPipe": 2.8801190853118896
+    },
+    {
+      "fold": 1,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.052135464302688346,
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.0036574415862560272,
+      "heldout2dMapMaePxVsMediaPipe": 2.9510438442230225
+    },
+    {
+      "fold": 2,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.05259658578544214,
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.0037776604294776917,
+      "heldout2dMapMaePxVsMediaPipe": 3.0456578731536865
+    },
+    {
+      "fold": 3,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.05317822798438739,
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.0035722434986382723,
+      "heldout2dMapMaePxVsMediaPipe": 2.874631881713867
+    },
+    {
+      "fold": 4,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.05225241624703083,
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.003704727627336979,
+      "heldout2dMapMaePxVsMediaPipe": 2.985697031021118
+    }
+  ],
+  "meanHeldout2dMapMaePxVsMediaPipe": 2.9474299430847166,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "elapsedSeconds": 0.2632038619995001,
+  "claimBoundary": "Mapping agreement only; accuracy requires exact production fuseShape plus fold-local registered-scan CGF scoring."
+}

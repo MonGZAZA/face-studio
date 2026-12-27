@@ -13,7 +13,7 @@ ROOT = Path('/content/workspace')
 ART = ROOT / 'artifacts/agent2_colab_explorer'
 sys.path.insert(0, str(ROOT / 'research'))
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build_cgf_geometric_cache import RIGID_UPPER_FACE, compute_view_geometry
+from build_cgf_geometric_cache import RIGID_UPPER_FACE
 from resolve_ratio_secant_gap import ANCHORS, ape, ratio
 from cgf_net import closest_point_on_scan_gpu
 from agent2_wave1_tta_surface_l4 import count_flips, guard_proposal
@@ -37,20 +37,27 @@ def bilinear(depth, x, y):
 
 
 def robust_affine(x, y):
-    design = np.column_stack((x, np.ones(len(x))))
     weights = np.ones(len(x), dtype=np.float64)
-    coef = np.linalg.lstsq(design, y, rcond=None)[0]
+    def fit(w):
+        total = max(float(w.sum()), 1e-12)
+        xmean = float(np.sum(w * x) / total)
+        ymean = float(np.sum(w * y) / total)
+        centered = x - xmean
+        slope = float(np.sum(w * centered * (y - ymean)) /
+                      max(float(np.sum(w * centered * centered)), 1e-12))
+        return np.asarray((slope, ymean - slope * xmean), dtype=np.float64)
+    coef = fit(weights)
     for _ in range(8):
-        residual = design @ coef - y
+        residual = coef[0] * x + coef[1] - y
         scale = max(float(np.median(np.abs(residual)) * 1.4826), 1e-5)
         weights = np.minimum(1.0, 1.5 * scale / np.maximum(np.abs(residual), 1e-12))
-        coef = np.linalg.lstsq(design * np.sqrt(weights[:, None]), y * np.sqrt(weights), rcond=None)[0]
+        coef = fit(weights)
     return coef
 
 
-def make_delta(raw_lm, sizes, b0, depth_stack, faces):
-    views = [(raw_lm[i], float(sizes[i, 0]), float(sizes[i, 1])) for i in range(5)]
-    _, rays, visibility, _ = compute_view_geometry(views, b0.astype(np.float64), faces)
+def make_delta(raw_lm, b0, depth_stack, rays, visibility):
+    rays = np.asarray(rays, dtype=np.float64)
+    visibility = np.asarray(visibility, dtype=np.float64)
     residuals = np.zeros((5, 468), dtype=np.float64)
     for view in range(5):
         points = raw_lm[view, :468, :2].astype(np.float64)
@@ -58,16 +65,10 @@ def make_delta(raw_lm, sizes, b0, depth_stack, faces):
         baseline_depth = b0.astype(np.float64) @ rays[view].astype(np.float64)
         coef = robust_affine(sampled[RIGID_UPPER_FACE], baseline_depth[RIGID_UPPER_FACE])
         residuals[view] = coef[0] * sampled + coef[1] - baseline_depth
-    delta = np.zeros((468, 3), dtype=np.float64)
-    eye = np.eye(3, dtype=np.float64) * 1e-4
-    for vertex in range(468):
-        normal = eye.copy(); rhs = np.zeros(3, dtype=np.float64)
-        for view in range(5):
-            ray = rays[view].astype(np.float64)
-            weight = float(visibility[view, vertex])
-            normal += weight * np.outer(ray, ray)
-            rhs += weight * residuals[view, vertex] * ray
-        delta[vertex] = np.linalg.solve(normal, rhs)
+    normal = np.einsum('vk,vi,vj->kij', visibility, rays, rays)
+    normal += np.eye(3, dtype=np.float64)[None, :, :] * 1e-4
+    rhs = np.einsum('vk,vk,vi->ki', visibility, residuals, rays)
+    delta = np.linalg.solve(normal, rhs[..., None])[..., 0]
     lengths = np.linalg.norm(delta, axis=1)
     delta *= np.minimum(1.0, 0.15 / np.maximum(lengths, 1e-12))[:, None]  # 1.5 mm max displacement
     return delta.astype(np.float32)
@@ -86,6 +87,8 @@ def metrics(meshes, targets, refs, target_ratios, labels, scans, scan_faces):
             scan = torch.as_tensor(scans[index], dtype=torch.float32, device=DEVICE)
             _, _, distance = closest_point_on_scan_gpu(pred, scan, scan_faces_t, chunk=768)
             result['predTo5023TriangleRmseMm'][index] = float(torch.sqrt(torch.mean(distance * distance)).item() * 10)
+            if (index + 1) % 8 == 0 or index + 1 == len(meshes):
+                print(f'Exact 5023-scan scoring {index + 1}/{len(meshes)}', flush=True)
     tgt_ratio = ratio(meshes[:, ANCHORS, :]).astype(np.float64)
     result['refRatioApePercent'] = ape(tgt_ratio, refs)
     result['baryRefApePercent'] = ape(tgt_ratio, target_ratios)
@@ -127,11 +130,25 @@ def main() -> int:
                     if str(cohort) == 'rdf232'}
     if ids != fusion_ids or ids != [f'rdf232_{int(sid):03d}' for sid in cache['tr_b_subject']]:
         raise ValueError('Depth, fuseShape, and RDF-232 cache identity order mismatch')
+    depth_maps = depth_file['depth']
     if not np.array_equal(oof_ids, cache['tr_b_subject'].astype(int)) or np.any(fold < 0):
         raise ValueError('Fold-local raw OOF baseline is not cache aligned')
-    depth_stack = np.stack([[depth_file['depth'][depth_lookup[(identity, view)]] for view in range(5)]
+    depth_stack = np.stack([[depth_maps[depth_lookup[(identity, view)]] for view in range(5)]
                             for identity in ids]).astype(np.float32)
-    delta = np.stack([make_delta(raw_lm[i], sizes[i], b0[i], depth_stack[i], faces) for i in range(len(ids))])
+    print('Loaded and aligned RGB-only depth, B0, fold, and scan caches', flush=True)
+    delta_path = ART / 'agent2_wave2_depth_align_consensus_delta_checkpoint.npz'
+    delta = np.zeros((len(ids), 468, 3), dtype=np.float32)
+    for i in range(len(ids)):
+        delta[i] = make_delta(raw_lm[i], b0[i], depth_stack[i],
+                              cache['tr_b_d_rays'][i], cache['tr_b_vis'][i])
+        if (i + 1) % 16 == 0 or i + 1 == len(ids):
+            print(f'Depth ray geometry {i + 1}/{len(ids)}', flush=True)
+            (ART / 'agent2_wave2_depth_align_consensus_oof_progress.json').write_text(
+                json.dumps({'status': 'BUILDING_DELTAS', 'completedSubjects': i + 1,
+                            'totalSubjects': len(ids)}, indent=2) + '\n', encoding='utf-8')
+    with delta_path.with_suffix('.partial').open('wb') as stream:
+        np.savez_compressed(stream, depth_delta=delta)
+    delta_path.with_suffix('.partial').replace(delta_path)
     target = cache['tr_b_target'].astype(np.float32)
     refs = cache['tr_b_ref_ratio'].astype(np.float64)
     target_ratios = ratio(target[:, ANCHORS, :]).astype(np.float64)
@@ -141,6 +158,15 @@ def main() -> int:
     if set(scan_positions) != set(map(int, cache['tr_b_subject'])):
         raise ValueError('RDF-232 registered scans do not match geometry subjects')
     scans = np.stack([scans_cache['tr_verts'][scan_positions[int(sid)]] for sid in cache['tr_b_subject']]).astype(np.float32)
+    guarded_by_gamma = {}
+    guard_audit_by_gamma = {}
+    for gamma in GAMMAS:
+        guarded_by_gamma[gamma], guard_audit_by_gamma[gamma] = guard_proposal(
+            baseline + gamma * delta, b0, faces)
+        print(f'Guarded all-subject gamma={gamma:.3f}: '
+              f"rawFlips={guard_audit_by_gamma[gamma]['rawProposalFlips']}, "
+              f"guardedSubjects={guard_audit_by_gamma[gamma]['guardedSubjects']}, "
+              f"meanAlpha={guard_audit_by_gamma[gamma]['meanRetainedAlpha']:.4f}", flush=True)
     gamma_by_subject = np.full(len(ids), np.nan, dtype=np.float32)
     candidate = np.full_like(baseline, np.nan)
     fold_results = []
@@ -150,19 +176,15 @@ def main() -> int:
         gamma_scores = []
         train_flips_by_gamma = {}
         for gamma in GAMMAS:
-            proposal = baseline[train] + gamma * delta[train]
-            flips = sum(count_flips(proposal[i], b0[index], faces)
-                        for i, index in enumerate(np.flatnonzero(train)))
-            train_flips_by_gamma[str(gamma)] = int(flips)
-            if flips:
-                gamma_scores.append(float('inf'))
-            else:
-                whole = np.sqrt(np.mean(np.sum(((proposal - target[train]) * 10) ** 2, axis=-1), axis=1))
-                gamma_scores.append(float(whole.mean()))
-        if not np.isfinite(gamma_scores).any():
-            gamma = 0.0
-        else:
-            gamma = GAMMAS[int(np.argmin(gamma_scores))]
+            proposal = guarded_by_gamma[gamma][train]
+            raw_flips = sum(count_flips(baseline[index] + gamma * delta[index], b0[index], faces)
+                            for index in np.flatnonzero(train))
+            train_flips_by_gamma[str(gamma)] = int(raw_flips)
+            whole = np.sqrt(np.mean(np.sum(((proposal - target[train]) * 10) ** 2, axis=-1), axis=1))
+            gamma_scores.append(float(whole.mean()))
+            print(f'Fold {fold_id + 1}/5 gamma={gamma:.3f} guarded training scored; '
+                  f'proposalFlips={raw_flips}', flush=True)
+        gamma = GAMMAS[int(np.argmin(gamma_scores))]
         guarded, guard_audit = guard_proposal(baseline[test] + gamma * delta[test], b0[test], faces)
         candidate[test] = guarded
         gamma_by_subject[test] = gamma
@@ -171,6 +193,8 @@ def main() -> int:
                              'trainWholeRmseByGamma': {str(g): (float(value) if np.isfinite(value) else None)
                                                        for g, value in zip(GAMMAS, gamma_scores)},
                              'trainCandidateFlipsByGamma': train_flips_by_gamma,
+                             'allSubjectsGuardAuditByGamma': {
+                                 str(g): guard_audit_by_gamma[g] for g in GAMMAS},
                              'heldoutTopologyGuard': guard_audit})
         print(f'Depth ray correction fold {fold_id + 1}/5: gamma={gamma:.3f}, heldout={test.sum()}', flush=True)
         (ART / 'agent2_wave2_depth_align_consensus_oof_progress.json').write_text(
@@ -178,7 +202,13 @@ def main() -> int:
                         'folds': fold_results}, indent=2) + '\n', encoding='utf-8')
     if not np.isfinite(candidate).all():
         raise RuntimeError('Depth OOF predictions are incomplete')
-    base_metrics, base_ratio = metrics(baseline, target, refs, target_ratios, labels, scans, scans_cache['faces'])
+    with (ART / 'agent2_wave1_rdf232_tta_cgf_oof_result.json').open(encoding='utf-8') as stream:
+        raw_result = json.load(stream)
+    raw_rows = {int(row['subject']): row['raw'] for row in raw_result['rows']}
+    base_metrics = {key: np.asarray([raw_rows[int(sid)][key] for sid in oof_ids], dtype=np.float64)
+                    for key in ('wholeRmseMm', 'noseRmseMm', 'predTo5023TriangleRmseMm',
+                                'refRatioApePercent', 'baryRefApePercent')}
+    base_ratio = ratio(baseline[:, ANCHORS, :]).astype(np.float64)
     depth_metrics, depth_ratio = metrics(candidate, target, refs, target_ratios, labels, scans, scans_cache['faces'])
     paired = {key: bootstrap(depth_metrics[key], base_metrics[key], 261227)
               for key in ('wholeRmseMm', 'noseRmseMm', 'predTo5023TriangleRmseMm',
@@ -192,7 +222,7 @@ def main() -> int:
     result = {'status': 'COMPLETE', 'experiment': 'agent2_wave2_depth_align_consensus_oof',
               'dataset': 'RDF-232 subject-disjoint GroupKFold; RDF-11 locked and excluded from tuning',
               'subjects': len(ids), 'folds': 5, 'model': 'Depth Anything V2 Small relative depth; frozen Apache-2.0 checkpoint',
-              'protocol': 'sample per-view relative depth at raw 468 image landmarks; robustly affine-align each view to B0 along its uncalibrated ray using RIGID_UPPER_FACE only; solve a per-vertex five-ray weighted correction; cap displacement at 1.5 mm; select shrink gamma from [0,.125,.25,.5,1] by fold-training whole RMSE; guard held-out outputs against raw B0',
+              'protocol': 'sample per-view relative depth at raw 468 image landmarks; robustly affine-align each view to B0 along its uncalibrated ray using RIGID_UPPER_FACE only; solve a per-vertex five-ray weighted correction; cap displacement at 1.5 mm; topology-guard each gamma candidate against raw B0 before selecting gamma by fold-training whole RMSE; guard held-out outputs against raw B0',
               'trainingUsedScanTargets': 'Only RDF-232 fold-training registered targets selected gamma; held-out targets and RDF-11 were not used for selection.',
               'inferenceUsesCameraCalibrationOrCameraIds': False,
               'metricDepthClaim': False,

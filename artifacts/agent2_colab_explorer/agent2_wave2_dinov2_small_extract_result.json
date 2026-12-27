@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETE",
+  "model": "facebook/dinov2-small",
+  "checkpointUse": "frozen inference only",
+  "feature": "per-view DINOv2-Small patch embeddings bilinearly sampled at raw MediaPipe-468 landmarks after a square face crop; fixed seed-261228 random projection 384 to 64 dimensions",
+  "cohorts": {
+    "rdf232": {
+      "subjects": 232,
+      "views": 1160
+    },
+    "rdf11": {
+      "subjects": 11,
+      "views": 55
+    }
+  },
+  "featureShape": [
+    1215,
+    468,
+    64
+  ],
+  "storageDtype": "float16",
+  "cameraCalibrationOrIdsUsed": false,
+  "scanTargetsUsedForExtraction": false,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "elapsedSeconds": 33.84031381599925,
+  "claimBoundary": "Feature extraction only. Any supervised residual mapper must fit and tune within RDF-232 subject-disjoint folds; RDF-11 remains evaluation-only."
+}

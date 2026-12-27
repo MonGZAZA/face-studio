@@ -148,10 +148,60 @@ Per-subject LTS selected four views by minimum robust rank-4 residual, applied H
 | `refRatio` APE, % | 10.571 | 10.772 | +0.202 [−0.247, +0.646] |
 | `baryRef` APE, % | 4.695 | 5.369 | +0.674 [+0.296, +1.060] |
 
-Whole/nose RMSE, scan distance and `baryRef` APE worsened with intervals above zero. Native `refRatio` APE was inconclusive. Guard: 421 candidate flips, 120 subjects, mean alpha 0.769, zero retained flips. Reject this mapped backbone. RDF-11 accuracy scoring and SPIGA remain open. The four L4 job IDs are `20261227_171350_agent2_w1_2dfan_preflight_rdf232_rdf11`, `20261227_172219_agent2_w1_2dfan_fold_mapping_rdf232_r3`, `20261227_172442_agent2_w1_2dfan_fuseshape_rdf232`, and `20261227_172924_agent2_w1_2dfan_cgf_oof_rdf232`.
+Whole/nose RMSE, scan distance and `baryRef` APE worsened with intervals above zero. Native `refRatio` APE was inconclusive. Guard: 421 candidate flips, 120 subjects, mean alpha 0.769, zero retained flips. Reject this mapped backbone. RDF-11 accuracy scoring remains open. The four L4 job IDs are `20261227_171350_agent2_w1_2dfan_preflight_rdf232_rdf11`, `20261227_172219_agent2_w1_2dfan_fold_mapping_rdf232_r3`, `20261227_172442_agent2_w1_2dfan_fuseshape_rdf232`, and `20261227_172924_agent2_w1_2dfan_cgf_oof_rdf232`.
 
 ## Wave 2: Depth Anything V2 Small preflight and extraction
 
 The Apache-2.0 `depth-anything/Depth-Anything-V2-Small-hf` model ([model card](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf)) loaded on L4 in bfloat16. Fifteen-view preflight emitted finite, nonconstant 128×128 relative-depth maps in 7.1 seconds. Full extraction completed all 1,160 RDF-232 and 55 RDF-11 RGB views, preserving subject/view identifiers; no camera metadata or scans entered extraction. The maps are relative monocular estimates, not metric depth.
 
-Depth alignment and scoring remain pending. Initial scorer launch had an import error, retry 2 exited 137 after 377.7 seconds, and retry 3 is stalled with worker heartbeat unchanged at 2026-12-27T17:55:35Z. No score is accepted. SPIGA source is BSD-3-Clause with on-demand weights in the [official repository](https://github.com/andresprados/SPIGA); SPIGA evaluation remains unrun.
+The aligned relative-depth ray correction was evaluated on five subject-disjoint RDF-232 folds. Every fold selected gamma 0 from `[0, .125, .25, .5, 1]`; each nonzero gamma had higher fold-training whole RMSE even after topology guarding. Across 232 OOF subjects, whole/nose/scan/`refRatio`/`baryRef` deltas were all exactly 0.000 with 10,000-resample paired 95% CIs `[0, 0]`, because the selected output equals raw B0. Candidate proposals at gamma 0.125/0.25/0.5/1.0 generated 72/96/176/530 canonical flips globally; the per-subject guard retained zero flips. Reject the depth correction. L4 job `20261227_182646_agent2_w2_depth_align_consensus_oof_rdf232_r8` completed in 47.6 seconds. The depth teacher was not promoted for student distillation.
+
+## Wave 1: SPIGA WFLW mapped to MediaPipe-468
+
+Public SPIGA WFLW weights loaded on NVIDIA L4 and returned finite 98-point detections on all 1,160 RDF-232 and 55 RDF-11 views. A fold-local 98-to-468 ridge map trained only on RDF-232 training subjects had 2.947 px held-out agreement error against MediaPipe; this detector-agreement measure is not ground-truth accuracy. Exact production `fuseShape` replay covered 2,784 raw/candidate cases. Candidate canonical flips fell from 345 on raw input to 249 before CGF correction.
+
+| Metric | Raw fold model | Guarded SPIGA-mapped fold model | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole mapped-468 RMSE, mm | 6.085 | 6.270 | +0.185 [+0.062, +0.311] |
+| Nose mapped-468 RMSE, mm | 2.663 | 2.796 | +0.133 [+0.044, +0.226] |
+| Predicted vertex to exact 5,023-scan triangle RMS, mm | 5.375 | 5.507 | +0.132 [−0.037, +0.302] |
+| `refRatio` APE, % | 10.571 | 10.393 | −0.178 [−0.568, +0.200] |
+| `baryRef` APE, % | 4.695 | 4.718 | +0.023 [−0.307, +0.349] |
+
+The guard retained zero flips and did not need to shrink the final pooled candidate. Whole and nose RMSE significantly worsened; exact scan and both ratio intervals crossed zero. Reject SPIGA mapping as a 3D accuracy improvement despite the lower raw `fuseShape` flip count. RDF-11 was extraction-only and remained excluded from mapping and tuning. Results: `agent2_wave1_rdf232_spiga_cgf_oof_result.json`, `agent2_wave1_rdf232_spiga_mapping_result.json`, and `agent2_wave1_spiga_extract_result.json`. L4 jobs: `20261227_182922_agent2_w1_spiga_extract_rdf232_rdf11`, `20261227_183331_agent2_w1_spiga_mapping_oof_rdf232`, `20261227_183436_agent2_w1_spiga_fuseshape_rdf232`, and `20261227_184002_agent2_w1_spiga_cgf_oof_rdf232` (228.9 seconds). No browser-facing model change is justified.
+
+## Wave 2: DINOv2-Small nested residual teacher
+
+Frozen `facebook/dinov2-small` features were extracted for 1,160 RDF-232 and 55 locked RDF-11 views on NVIDIA L4, sampled at raw MediaPipe-468 landmarks after a square face crop. A fixed-seed 384-to-64 projection kept the compact feature archive to about 67 MB. Each vertex received visibility-weighted five-view features. A per-region ridge mapper predicted the OOF CGF-v9 residual; its ridge and correction scale were selected with four inner subject-group folds inside each of five outer RDF-232 folds. Every candidate passed the topology guard. Selected `(ridge, gamma)` by outer fold: `(3,1), (1,1), (3,1), (3,1), (3,1)`.
+
+| RDF-232 outer OOF metric | Raw CGF-v9 | Guarded DINO residual | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole RMSE, mm | 6.085 | 5.945 | −0.141 [−0.195, −0.078] |
+| Nose RMSE, mm | 2.663 | 2.526 | −0.136 [−0.194, −0.077] |
+| Predicted vertex to exact 5,023-scan triangle RMS, mm | 5.376 | 5.014 | −0.361 [−0.421, −0.290] |
+| `refRatio` APE, % | 10.571 | 9.746 | −0.825 [−0.964, −0.679] |
+| `baryRef` APE, % | 4.695 | 4.474 | −0.221 [−0.377, −0.061] |
+
+All five RDF-232 paired intervals favored the DINO residual and retained flips were zero. Then the final mapper was fit only on the 232 RDF training subjects using the modal OOF ridge 3 and gamma 1, and evaluated once on locked RDF-11. RDF-11 remained excluded from training and all tuning.
+
+| RDF-11 locked metric | Frozen CGF-v9 | Guarded DINO residual | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole RMSE, mm | 6.660 | 6.452 | −0.208 [−0.393, −0.019] |
+| Nose RMSE, mm | 2.845 | 2.581 | −0.264 [−0.498, +0.003] |
+| Predicted vertex to exact 5,023-scan triangle RMS, mm | 6.114 | 5.651 | −0.463 [−0.582, −0.332] |
+| `refRatio` APE, % | 13.397 | 12.272 | −1.125 [−1.482, −0.607] |
+| `baryRef` APE, % | 6.167 | 6.097 | −0.070 [−0.798, +0.655] |
+
+The locked cohort supported the scan and native-ratio gains and whole-face gain; nose narrowly crossed zero and `baryRef` remained inconclusive. Retained flips were zero. This is a positive server-mode teacher result and meets the goal's student-distillation trigger. OOF result/predictions: `agent2_wave2_dinov2_small_residual_cgf_oof_result.json` and `agent2_wave2_dinov2_small_residual_cgf_oof_predictions.npz`. Locked result/predictions: `agent2_wave2_dinov2_small_locked_rdf11_result.json` and `agent2_wave2_dinov2_small_locked_rdf11_predictions.npz`. L4 jobs `20261227_185213_agent2_w2_dinov2_small_feature_extract_rdf232_rdf11_r3`, `20261227_185908_agent2_w2_dinov2_small_residual_cgf_oof_rdf232` (78.5 seconds), and `20261227_190336_agent2_w2_dinov2_small_locked_rdf11` (17.3 seconds). License note: Hugging Face labels the converted checkpoint Apache-2.0, while the official DINOv2 repository states its upstream model weights use the FAIR Noncommercial Research License; this work remains on the noncommercial research branch.
+
+## Wave 2: Distilled 64x64 five-view student
+
+A depthwise-separable student was trained only against cross-fitted DINO residual targets. Each input combines five RGB square face crops resized to 64x64; the network predicts a 468x3 correction, capped at 1.5 mm and passed through the zero-flip guard. It has 50,443 parameters and the saved compressed weights are 194,269 bytes. Five-fold RDF-232 OOF evaluation (232 subjects, 10,000 paired bootstraps) improved all metrics versus raw CGF-v9: whole RMSE −0.151 mm [−0.179, −0.121], nose −0.140 [−0.189, −0.088], exact 5,023-scan distance −0.349 [−0.374, −0.323], `refRatio` APE −0.839 pp [−0.955, −0.714], and `baryRef` APE −0.250 pp [−0.390, −0.107]. Retained flips: zero.
+
+The final student trained on all RDF-232 teacher OOF targets was then evaluated once on locked RDF-11, without using its targets for training or tuning. On 11 subjects, whole RMSE improved −0.215 mm [−0.393, −0.038], nose −0.231 [−0.430, +0.007], exact scan distance −0.450 [−0.574, −0.313], `refRatio` APE −1.107 pp [−1.437, −0.638], and `baryRef` APE −0.077 pp [−0.771, +0.611]. Whole, exact scan, and native ratio intervals excluded zero; nose and `baryRef` were inconclusive. Retained flips were zero. Locked job `20261227_192126_agent2_w2_dinov2_student_locked_rdf11_r2` completed in 14.7 seconds on L4. Results: `agent2_wave2_dinov2_student_distill_cgf_oof_result.json` and `agent2_wave2_dinov2_student_locked_rdf11_result.json`.
+
+Accuracy, parameter-count, artifact-size, and topology gates pass. The pure TypeScript implementation was compared with the L4 locked outputs: max absolute residual error 3.59e-5 and residual RMSE 5.79e-6. A Node CPU run over the same 11 inputs measured 3.56 ms mean and 3.75 ms p95. Browser timing was not obtained because the browser-control runtime failed to initialize; Node timing does not satisfy the browser-specific latency gate. This remains a research student and is not promoted to the production path.
+
+## Wave 2: Depth Anything V2 Small aligned ray correction (rejected)
+
+RGB-only relative maps were aligned per view to cached B0 ray geometry with a robust affine scale/shift fit on rigid upper-face points. Five-ray vertex corrections were capped at 1.5 mm and each candidate was passed through the exact orientation-flip guard before fold-training model selection. All five folds selected gamma 0 because every nonzero correction increased training whole RMSE. The OOF candidate therefore equals raw B0: all paired whole/nose/exact-scan/`refRatio`/`baryRef` deltas are 0.000, each 95% CI is `[0, 0]` (10,000 paired subject bootstrap resamples), and retained flips are 0. No depth improvement was demonstrated; do not distill this correction. Result and predictions are `agent2_wave2_depth_align_consensus_oof_result.json` and `agent2_wave2_depth_align_consensus_oof_predictions.npz`. Job `20261227_182646_agent2_w2_depth_align_consensus_oof_rdf232_r8` ran on NVIDIA L4 and completed in 47.6 seconds. Three earlier scorer failures were resolved: repeated NPZ decompression, batched solve shape, and zero-flip-only gamma selection.

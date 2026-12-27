@@ -111,6 +111,9 @@ def main() -> int:
     elif mode=="fan":
         payload_manifest="agent2_wave1_rdf232_fuseshape_payload_manifest.json";payload_name="agent2_wave1_rdf232_fuseshape_payload.zip"
         input_name="agent2_wave1_rdf232_2dfan_landmarks.npz";prefix="agent2_wave1_rdf232_fan"
+    elif mode=="spiga":
+        payload_manifest="agent2_wave1_rdf232_fuseshape_payload_manifest.json";payload_name="agent2_wave1_rdf232_fuseshape_payload.zip"
+        input_name="agent2_wave1_rdf232_spiga_landmarks.npz";prefix="agent2_wave1_rdf232_spiga"
     else: raise ValueError(f"Unknown Wave 1 fusion mode: {mode}")
     unpack_verified(payload_manifest,payload_name)
     in_path = ARTIFACTS / input_name
@@ -121,6 +124,8 @@ def main() -> int:
             tta = data["rank4_l4"].astype(np.float32)
         elif mode=="fan":
             tta = data["fan_l4"].astype(np.float32)
+        elif mode=="spiga":
+            tta = data["spiga_l4"].astype(np.float32)
         else:
             tta = data["tta"].astype(np.float32)
         sizes = data["view_sizes"].astype(np.int32)

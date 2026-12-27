@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "STALE: worker reports running job 20261227_175515_agent2_w2_depth_align_consensus_oof_rdf232_r3; heartbeat unchanged at 2026-12-27T17:55:35Z",
-  "activeJobId": "20261227_175515_agent2_w2_depth_align_consensus_oof_rdf232_r3",
+  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4; heartbeat recent at 2026-12-27T19:21:55Z",
+  "activeJobId": null,
   "currentWave": 2,
-  "currentExperiment": "agent2_w2_depth_align_consensus_oof_rdf232",
-  "experimentStatus": "RUNNING_HEARTBEAT_STALE",
+  "currentExperiment": "agent2_w2_dinov2_student_browser_latency_gate",
+  "experimentStatus": "STUDENT_OOF_LOCKED_AND_TS_PARITY_POSITIVE; BROWSER_LATENCY_MEASUREMENT_NEXT",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -19,7 +19,16 @@
     "agent2_w1_tta_cgf_oof_rdf232: v9 Stage 1 and 5023-scan Stage 2 retrained within five subject-disjoint folds; TTA worsened whole and nose RMSE with CIs above zero; scan and ratio CIs crossed zero; zero retained flips",
     "agent2_w1_rank4_cgf_oof_rdf232: per-subject rank-4/Sampson denoising, exact fuseShape replay, and fold-local v9 5023-scan retraining on five subject-disjoint folds; whole RMSE and scan distance worsened, native reference-ratio APE improved, other metrics crossed zero; zero retained flips",
     "agent2_w1_rank4_lts_cgf_oof_rdf232: four-of-five per-subject LTS rank-4/Sampson denoising; exact fuseShape had 31,931 candidate canonical flips and fold-guarded CGF v9 worsened every measured metric; zero retained flips",
-    "agent2_w1_2dfan_cgf_oof_rdf232: open 2D-FAN/SFD detections on 1,160 RDF-232 and 55 RDF-11 views; fold-local 68-to-468 mapping and exact fusion; CGF v9 whole/nose/scan errors and baryRef APE worsened; zero retained flips"
+    "agent2_w1_2dfan_cgf_oof_rdf232: open 2D-FAN/SFD detections on 1,160 RDF-232 and 55 RDF-11 views; fold-local 68-to-468 mapping and exact fusion; CGF v9 whole/nose/scan errors and baryRef APE worsened; zero retained flips",
+    "agent2_w2_depth_align_consensus_oof_rdf232: Depth Anything V2 Small aligned per-view relative depth to uncalibrated B0 rays; topology-guarded candidates and fold-local gamma selection across 232 subjects; all folds selected gamma 0, all OOF paired metric deltas 0 with [0,0] CIs from 10000 resamples; zero retained flips; rejected no-gain challenger",
+    "agent2_w1_spiga_extract_rdf232_rdf11: public SPIGA WFLW pretrained model; valid 98-point detections on all 1160 RDF-232 and 55 locked RDF-11 views using L4",
+    "agent2_w1_spiga_mapping_oof_rdf232: fold-local ridge mapping from SPIGA 98 to MediaPipe 468 fit on RDF-232 training identities only; held-out detector agreement 2.947 px, not an accuracy measure",
+    "agent2_w1_spiga_fuseshape_rdf232: exact production fuseShape replay on 232 subjects, 2784 raw/candidate cases; 345 raw canonical flips and 249 SPIGA candidate flips before CGF fold guard",
+    "agent2_w1_spiga_cgf_oof_rdf232: five outer subject-group folds retrained frozen-CGF-v9 models; SPIGA mapping significantly worsened whole and nose RMSE, other scan/ratio intervals crossed zero; zero retained flips; reject challenger",
+    "agent2_w2_dinov2_small_feature_extract: frozen facebook/dinov2-small L4 feature extraction for 1160 RDF-232 and 55 RDF-11 views; 64-dimensional fixed-projection patch features sampled at 468 raw landmarks; no scans/camera metadata; staged with SHA-256 verified",
+    "agent2_w2_dinov2_small_residual_cgf_oof: five outer RDF-232 subject-group folds and four inner folds for ridge/gamma; all five OOF metrics significantly improved with 0 retained flips",
+    "agent2_w2_dinov2_small_locked_rdf11: frozen ridge=3 gamma=1 mapper fit only on RDF-232; locked RDF-11 whole, exact scan, refRatio metrics improved and retained flips were zero",
+    "agent2_w2_dinov2_student_distillation: 50,443 parameters, 64x64 five-view crops, 194,269-byte weights; all five RDF-232 OOF metrics improved with 10,000 paired bootstraps; locked RDF-11 whole/scan/refRatio improved, nose and baryRef inconclusive; zero retained flips"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -34,7 +43,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_172924_agent2_w1_2dfan_cgf_oof_rdf232",
+  "successfulJobId": "20261227_192126_agent2_w2_dinov2_student_locked_rdf11_r2",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -65,7 +74,7 @@
       "crossDatasetIdentityOverlap": "not verifiable from anonymized source IDs"
     }
   },
-  "completionBoundary": "Wave 1 completed TTA, non-LTS rank-4, four-of-five LTS and 2D-FAN OOF experiments; only non-LTS rank-4 native refRatio APE improved while whole/scan worsened, LTS and 2D-FAN were negative. Wave 2 Depth Anything V2 Small preflight and full RDF-232/RDF-11 depth extraction completed. The L4 depth-alignment OOF job is stalled with stale heartbeat; no Wave 2 score is accepted. SPIGA, remaining Waves 2, 3, 5 and 6 remain. Resume only after worker heartbeat recovers.",
+  "completionBoundary": "Wave 1 challengers and Wave 2 Depth Anything/SPIGA/DINO teacher/student accuracy evaluations are complete. DINO student passes RDF-232 OOF, locked RDF-11, 100K parameter, 500KB artifact, zero-flip, and TypeScript-to-L4 parity gates. Node CPU was 3.56ms mean and 3.75ms p95; actual browser latency remains unmeasured because browser-control did not initialize. No production promotion. Waves 3, 5, 6 and later R&D remain active.",
   "wave1Experiments": {
     "agent2_w1_flip_tta_3dwf": {
       "status": "COMPLETE",
@@ -475,31 +484,136 @@
       "meanRetainedAlpha": 0.7693825107,
       "retainedTriangleFlips": 0,
       "result": "artifacts/agent2_colab_explorer/agent2_wave1_rdf232_fan_cgf_oof_result.json"
+    },
+    "agent2_w1_spiga_cgf_oof_rdf232": {
+      "status": "COMPLETE_REJECTED",
+      "extractJobId": "20261227_182922_agent2_w1_spiga_extract_rdf232_rdf11",
+      "mappingJobId": "20261227_183331_agent2_w1_spiga_mapping_oof_rdf232",
+      "fuseShapeJobId": "20261227_183436_agent2_w1_spiga_fuseshape_rdf232",
+      "cgfOofJobId": "20261227_184002_agent2_w1_spiga_cgf_oof_rdf232",
+      "subjects": 232,
+      "viewsPerSubject": 5,
+      "detectorViews": {
+        "rdf232": 1160,
+        "rdf11Locked": 55
+      },
+      "mapping": "fold-local ridge map 98x2 to MediaPipe 468x2; RDF-11 excluded",
+      "meanHeldoutMappingMaePxVsMediaPipe": 2.9474299431,
+      "fuseShapeCalls": 2784,
+      "rawCanonicalFlips": 345,
+      "candidateCanonicalFlips": 249,
+      "retainedTriangleFlips": 0,
+      "pairedSpigaMinusRaw": {
+        "wholeRmseMm": {
+          "mean": 0.185420246,
+          "ci95": [
+            0.0615983863,
+            0.3106558913
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 0.1329721639,
+          "ci95": [
+            0.0438984711,
+            0.2260743708
+          ]
+        },
+        "predTo5023TriangleRmseMm": {
+          "mean": 0.1322070959,
+          "ci95": [
+            -0.0366281293,
+            0.3020379881
+          ]
+        },
+        "refRatioApePercent": {
+          "mean": -0.177718508,
+          "ci95": [
+            -0.5677722261,
+            0.2002890709
+          ]
+        },
+        "baryRefApePercent": {
+          "mean": 0.0226085746,
+          "ci95": [
+            -0.3066066124,
+            0.3486017947
+          ]
+        }
+      },
+      "elapsedSec": 228.91,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave1_rdf232_spiga_cgf_oof_result.json"
     }
   },
-  "lastError": "Wave 2 depth scorer first failed on importing DEVICE from cgf_net; retry 2 exited 137 after 377.7 seconds; retry 3 has stale worker heartbeat at 2026-12-27T17:55:35Z and no streamed log progress. No score result is accepted.",
+  "lastError": "Depth alignment retries exposed repeated NPZ decompression and a batched solve shape mismatch; both were fixed. Fold-isolated guarded scoring completed with all folds selecting gamma 0, demonstrating no depth-correction gain.",
   "lastResult": {
-    "experiment": "agent2_w2_depth_anything_extract",
-    "status": "COMPLETE_EXTRACTION_SCORE_PENDING",
-    "model": "Depth Anything V2 Small relative monocular depth",
-    "views": 1215,
-    "grid": [
-      128,
-      128
+    "experiment": "agent2_w2_depth_align_consensus_oof_rdf232",
+    "status": "COMPLETE_NO_GAIN",
+    "model": "Depth Anything V2 Small relative monocular depth with guarded five-ray fusion",
+    "subjects": 232,
+    "folds": 5,
+    "selectedGammaByFold": [
+      0,
+      0,
+      0,
+      0,
+      0
     ],
-    "cohorts": {
-      "rdf232": 1160,
-      "rdf11": 55
-    },
+    "pairedDelta": "0.000 across whole, nose, exact scan, refRatio APE and baryRef APE; each 95% CI [0,0], 10000 resamples",
+    "retainedTriangleFlips": 0,
     "gpu": "NVIDIA L4 22.03 GiB",
-    "elapsedSec": 46.4,
-    "cameraCalibrationOrIdsUsed": false,
-    "scanTargetsUsedForExtraction": false,
-    "conclusion": "Depth maps extracted successfully; alignment and accuracy scoring remain pending due to stale Colab worker"
+    "elapsedSec": 34.1,
+    "successfulJobId": "20261227_182646_agent2_w2_depth_align_consensus_oof_rdf232_r8",
+    "conclusion": "Nonzero guarded depth corrections increased fold-training whole RMSE; reject and do not distill"
   },
   "wave2Experiments": {
+    "agent2_w2_dinov2_small_feature_extract": {
+      "status": "COMPLETE_OOF_AND_LOCKED_EVALUATION_POSITIVE; DISTILLATION_NEXT",
+      "model": "facebook/dinov2-small frozen; Hugging Face card says Apache-2.0, official upstream weight terms also state FAIR Noncommercial Research License",
+      "jobId": "20261227_185213_agent2_w2_dinov2_small_feature_extract_rdf232_rdf11_r3",
+      "cohorts": {
+        "rdf232": {
+          "subjects": 232,
+          "views": 1160
+        },
+        "rdf11Locked": {
+          "subjects": 11,
+          "views": 55
+        }
+      },
+      "featureShape": [
+        1215,
+        468,
+        64
+      ],
+      "cameraCalibrationOrIdsUsed": false,
+      "scanTargetsUsedForExtraction": false,
+      "elapsedSec": 33.84,
+      "artifact": "artifacts/agent2_colab_explorer/agent2_wave2_dinov2_small_landmark_features.npz",
+      "driveStageSha256Verified": true,
+      "claimBoundary": "Feature extraction only; supervised mapper and hyperparameter selection remain nested within RDF-232 training folds; RDF-11 locked",
+      "residualOofJobId": "20261227_185908_agent2_w2_dinov2_small_residual_cgf_oof_rdf232",
+      "residualOofResult": "artifacts/agent2_colab_explorer/agent2_wave2_dinov2_small_residual_cgf_oof_result.json",
+      "residualOofPredictions": "artifacts/agent2_colab_explorer/agent2_wave2_dinov2_small_residual_cgf_oof_predictions.npz",
+      "lockedRdf11JobId": "20261227_190336_agent2_w2_dinov2_small_locked_rdf11",
+      "lockedRdf11Result": "artifacts/agent2_colab_explorer/agent2_wave2_dinov2_small_locked_rdf11_result.json",
+      "pairedOofGains": {
+        "wholeRmseMm": 0.1407382385,
+        "noseRmseMm": 0.1363543185,
+        "predTo5023TriangleRmseMm": 0.3614798207,
+        "refRatioApePercent": 0.8248928345,
+        "baryRefApePercent": 0.2207430353
+      },
+      "lockedRdf11Gains": {
+        "wholeRmseMm": 0.2078590393,
+        "noseRmseMm": 0.2639778636,
+        "predTo5023TriangleRmseMm": 0.463239388,
+        "refRatioApePercent": 1.124857851,
+        "baryRefApePercent": 0.0699283461
+      },
+      "retainedTriangleFlips": 0
+    },
     "agent2_w2_depth_anything_preflight_extract": {
-      "status": "COMPLETE_EXTRACTION_SCORE_PENDING",
+      "status": "COMPLETE_EXTRACTION_AND_SCORE_NO_GAIN",
       "model": "depth-anything/Depth-Anything-V2-Small-hf",
       "license": "Apache-2.0 model card",
       "preflightJobId": "20261227_173709_agent2_w2_depth_anything_preflight_l4",
@@ -529,10 +643,109 @@
       "alignmentOofJobIds": [
         "20261227_174623_agent2_w2_depth_align_consensus_oof_rdf232",
         "20261227_174712_agent2_w2_depth_align_consensus_oof_rdf232_r2",
-        "20261227_175515_agent2_w2_depth_align_consensus_oof_rdf232_r3"
+        "20261227_175515_agent2_w2_depth_align_consensus_oof_rdf232_r3",
+        "20261227_180710_agent2_w2_depth_align_consensus_oof_rdf232_r4",
+        "20261227_181533_agent2_w2_depth_align_consensus_oof_rdf232_r5",
+        "20261227_182258_agent2_w2_depth_align_consensus_oof_rdf232_r6",
+        "20261227_182416_agent2_w2_depth_align_consensus_oof_rdf232_r7",
+        "20261227_182646_agent2_w2_depth_align_consensus_oof_rdf232_r8"
       ],
-      "alignmentStatus": "No valid result. First attempt import error; second exit 137; third stale running heartbeat, no output.",
+      "alignmentStatus": "COMPLETE_NO_GAIN: all folds selected gamma 0 after topology guarding; OOF metrics unchanged with [0,0] CIs; retained flips 0.",
+      "alignmentResult": "artifacts/agent2_colab_explorer/agent2_wave2_depth_align_consensus_oof_result.json",
+      "alignmentPredictions": "artifacts/agent2_colab_explorer/agent2_wave2_depth_align_consensus_oof_predictions.npz",
+      "alignmentSuccessfulJobId": "20261227_182646_agent2_w2_depth_align_consensus_oof_rdf232_r8",
       "extractResult": "artifacts/agent2_colab_explorer/agent2_wave2_depth_anything_rdf232_rdf11_result.json"
+    },
+    "agent2_w2_dinov2_student_distillation": {
+      "status": "COMPLETE_RDF232_OOF_AND_LOCKED_RDF11_POSITIVE; TYPESCRIPT_PARITY_LATENCY_NEXT",
+      "architecture": "Five RGB face crops at 64x64; depthwise-separable channels 15/24/32/32; output 468x3 correction capped at 1.5mm; topology guarded",
+      "parameterCount": 50443,
+      "parameterLimit": 100000,
+      "weightArtifactBytes": 194269,
+      "weightArtifactLimitBytes": 500000,
+      "rdf232Subjects": 232,
+      "rdf11LockedSubjects": 11,
+      "rdf11TargetsUsedForTraining": false,
+      "bootstrapResamples": 10000,
+      "rdf232PairedStudentMinusRaw": {
+        "wholeRmseMm": [
+          -0.1508856344,
+          -0.1792963608,
+          -0.1210941367
+        ],
+        "noseRmseMm": [
+          -0.1397074944,
+          -0.1894592615,
+          -0.0881162265
+        ],
+        "predTo5023TriangleRmseMm": [
+          -0.3490199727,
+          -0.3738015706,
+          -0.3225379888
+        ],
+        "refRatioApePercent": [
+          -0.838681686,
+          -0.9552556785,
+          -0.7142397331
+        ],
+        "baryRefApePercent": [
+          -0.2499800469,
+          -0.3898224402,
+          -0.1074766526
+        ]
+      },
+      "lockedRdf11PairedStudentMinusRaw": {
+        "wholeRmseMm": [
+          -0.2148310488,
+          -0.3925049738,
+          -0.0381670388
+        ],
+        "noseRmseMm": [
+          -0.2313465422,
+          -0.4299425147,
+          0.0074557808
+        ],
+        "predTo5023TriangleRmseMm": [
+          -0.4502458464,
+          -0.5737249756,
+          -0.312849611
+        ],
+        "refRatioApePercent": [
+          -1.1067495102,
+          -1.4373181236,
+          -0.6377331268
+        ],
+        "baryRefApePercent": [
+          -0.0772598873,
+          -0.7708774729,
+          0.6107446801
+        ]
+      },
+      "retainedTriangleFlips": 0,
+      "oofJobId": "20261227_191356_agent2_w2_dinov2_student_distill_cgf_oof_r4",
+      "lockedJobId": "20261227_192126_agent2_w2_dinov2_student_locked_rdf11_r2",
+      "oofResult": "artifacts/agent2_colab_explorer/agent2_wave2_dinov2_student_distill_cgf_oof_result.json",
+      "lockedResult": "artifacts/agent2_colab_explorer/agent2_wave2_dinov2_student_locked_rdf11_result.json",
+      "weights": "artifacts/agent2_colab_explorer/agent2_wave2_dinov2_student_64x64_weights.npz",
+      "gpu": "NVIDIA L4 22.03 GiB",
+      "claimBoundary": "Accuracy, parameter and archive-size gates plus TypeScript/L4 parity pass. Actual browser latency remains unmeasured; research only.",
+      "typescriptParity": {
+        "status": "PASS",
+        "maxAbsoluteResidualError": 3.588944673538208e-05,
+        "residualRmse": 5.79268492684711e-06,
+        "subjects": 11
+      },
+      "nodeCpuTiming": {
+        "meanMs": 3.5601272727,
+        "p50Ms": 3.557,
+        "p95Ms": 3.7482,
+        "subjects": 11,
+        "note": "Node CPU measurement; does not replace the browser latency gate"
+      },
+      "browserTiming": {
+        "status": "NOT_MEASURED",
+        "reason": "Browser-control runtime failed to initialize during this session"
+      }
     }
   }
 }

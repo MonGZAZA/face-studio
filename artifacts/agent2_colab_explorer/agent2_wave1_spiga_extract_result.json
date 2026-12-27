@@ -1,0 +1,21 @@
+{
+  "status": "COMPLETE",
+  "model": "SPIGA WFLW pretrained 98-point face alignment",
+  "weights": "aprados/spiga:spiga_wflw.pt",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "cohorts": {
+    "rdf232": {
+      "subjects": 232,
+      "views": 1160
+    },
+    "rdf11": {
+      "subjects": 11,
+      "views": 55
+    }
+  },
+  "elapsedSeconds": 122.16075508300128,
+  "claimBoundary": "Detector extraction only. RDF-232 mapping must be fit inside subject-disjoint training folds; RDF-11 is locked evaluation only."
+}
