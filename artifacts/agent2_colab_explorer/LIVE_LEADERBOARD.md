@@ -339,3 +339,25 @@ With all five views, external surface error changed −0.353 pp IOD [−0.392, �
 The JavaScript timing logged here covers both the perspective-off baseline fusion and candidate fusion for each comparison row: p50 83.42 ms and p95 137.75 ms. It is not a single-candidate production latency. Wave 13 measured the one-pass candidate alone at 69.09 ms p50 and 81.44 ms p95 on the same Node/Vite L4 host; browser/mobile timing remains unmeasured.
 
 Result: `agent2_wave14_viewcount_quality_result.json`; code: `research/agent2_wave14_viewcount_quality_l4.py`; successful L4 job `20261227_230422_agent2_wave14_viewcount_quality_robustness_r1` (1,157.89 s). The initial attempt completed the expensive scoring but failed in final aggregation because condition tags were unique per subject; the retry corrected shared tags and included the scorer-required B0 baseline. No product code changed.
+
+## Wave 15: Nested selection of robust iris-distance shrinkage (2026-12-27)
+
+Tested per-view iris-distance shrinkage before the one-pass half-strength perspective correction. For each subject, each estimate `d_i` was blended toward the median of five estimates: `(1−alpha)*d_i + alpha*median(d)`, with alpha in `{0, .25, .5, .75, 1}`. The result was doubled before exact default-prior `fuseShape`. RDF-232 used five subject-group folds; each fold chose alpha using only its training subjects and required paired-bootstrap upper bounds below zero for whole, nose and exact 5,023-scan error.
+
+All five folds selected **alpha=0**, so shrinkage toward a shared distance did not improve on the independent per-view estimates. Fold-specific OOF deltas below are whole/nose/exact scan in mm and reference/barycentric APE in percentage points:
+
+| Alpha | Whole RMSE | Nose RMSE | Exact scan | `refRatio` APE | `baryRef` APE |
+|---:|---:|---:|---:|---:|---:|
+| 0 | -0.799 [-0.851, -0.746] | -0.538 [-0.674, -0.401] | -0.998 [-1.061, -0.937] | -1.059 [-1.209, -0.904] | -0.461 [-0.634, -0.280] |
+| 0.25 | -0.792 [-0.842, -0.741] | -0.539 [-0.676, -0.400] | -0.991 [-1.052, -0.930] | -1.022 [-1.167, -0.870] | -0.446 [-0.617, -0.277] |
+| 0.5 | -0.786 [-0.838, -0.737] | -0.538 [-0.675, -0.401] | -0.987 [-1.048, -0.927] | -0.991 [-1.134, -0.846] | -0.432 [-0.595, -0.266] |
+| 0.75 | -0.782 [-0.832, -0.731] | -0.536 [-0.674, -0.393] | -0.985 [-1.045, -0.926] | -0.964 [-1.104, -0.824] | -0.419 [-0.578, -0.257] |
+| 1 | -0.778 [-0.828, -0.727] | -0.532 [-0.674, -0.387] | -0.984 [-1.045, -0.925] | -0.942 [-1.076, -0.806] | -0.408 [-0.565, -0.245] |
+
+The final modal fold choice (alpha=0) was evaluated once on locked RDF-11 and once on evaluation-only 3DWF. RDF-11 changes were −0.842 mm whole RMSE [−0.947, −0.736], −0.718 mm nose [−1.278, −0.140], −1.056 mm exact scan [−1.187, −0.924], and −1.240 pp `refRatio` APE [−1.798, −0.711]. `baryRef` changed −0.509 pp [−1.288, +0.242] and remains inconclusive. Mean predicted `tgtRatio` changed 1.17253 to 1.15934 (RDF-11) and 1.14669 to 1.13198 (RDF-232); these are separate from reference and barycentric APE.
+
+On external 3DWF, alpha=0 improved mean symmetric surface distance by −0.353 pp IOD [−0.392, −0.314] over 92 identities. Increasing shrinkage monotonically reduced that external gain through alpha=1 (−0.339 pp [−0.378, −0.300]); 3DWF was not used to select alpha. Every alpha had zero retained flips after B0 guarding. At alpha=0, pre-guard flips were 143 RDF-232, 13 RDF-11 and 18 3DWF; mean displacement retention was 99.32%, 98.87% and 99.74%.
+
+Selected-alpha JavaScript timing, including iris-distance estimation and one `fuseShape` call, was p50 68.53 ms and p95 69.98 ms on the Colab L4 Node/Vite host (232 RDF-232 subjects). This is not browser/mobile timing. The result supports keeping the Wave 12 per-view distances as-is; it does not justify added shrinkage logic or a product change.
+
+Result: `agent2_wave15_distance_shrinkage_result.json`; code: `research/agent2_wave15_distance_shrinkage_l4.py`; successful L4 job `20261227_233017_agent2_wave15_nested_distance_shrinkage` (210.94 s).
