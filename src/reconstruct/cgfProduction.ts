@@ -13,8 +13,10 @@ import type { RGBAImage } from '../core/image';
 import {
   runCgfNetV10,
   runCgfNetV11,
+  runCgfNetV11_1,
   type CgfV10Export,
   type CgfV11Export,
+  type CgfV11_1Export,
   type CgfV9Input,
 } from '../research/cgfNet';
 import { fuseShape, type FusionResult, type ViewObservation } from './fusion';
@@ -372,15 +374,18 @@ export async function maybeApplyCgfNetV10(
     }
 
     const input = buildCgfV10Input(obs5, fused5, mLoo5, model);
-    const isV11 = model.format === 'cgf-net-v11' && 'distiller' in model;
+    const isV11_1 = model.format === 'cgf-net-v11.1' && 'expert' in model;
+    const isV11 = !isV11_1 && model.format === 'cgf-net-v11' && 'distiller' in model;
     let hpCrops: number[][][] | undefined;
-    if (isV11 && viewImages) {
+    if ((isV11_1 || isV11) && viewImages) {
       const extracted = pick.map((i) => (viewImages[i] ? extractHighPassNasalCrop(viewImages[i], observations[i].landmarks, 48) : null));
       if (extracted.every((x): x is number[][] => x !== null)) hpCrops = extracted;
     }
-    const out = isV11
-      ? runCgfNetV11({ ...input, hpCrops }, model as CgfV11Export)
-      : runCgfNetV10(input, model);
+    const out = isV11_1
+      ? runCgfNetV11_1({ ...input, hpCrops }, model as CgfV11_1Export)
+      : isV11
+        ? runCgfNetV11({ ...input, hpCrops }, model as CgfV11Export)
+        : runCgfNetV10(input, model);
     if (!out || out.flips !== 0) return baseline;
 
     const flat = triplesToFlat(out.positions);

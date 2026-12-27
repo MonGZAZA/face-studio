@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, runCgfNetV6, runCgfNetV7, runCgfNetV8, runCgfNetV9, runCgfNetV10, runCgfNetV11, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input, type CgfV6Export, type CgfV6Input, type CgfV7Export, type CgfV7Input, type CgfV8Export, type CgfV8Input, type CgfV9Export, type CgfV9Input, type CgfV10Export, type CgfV11Export, type CgfV11Input } from './cgfNet';
+import { runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, runCgfNetV6, runCgfNetV7, runCgfNetV8, runCgfNetV9, runCgfNetV10, runCgfNetV11, runCgfNetV11_1, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input, type CgfV6Export, type CgfV6Input, type CgfV7Export, type CgfV7Input, type CgfV8Export, type CgfV8Input, type CgfV9Export, type CgfV9Input, type CgfV10Export, type CgfV11Export, type CgfV11_1Export, type CgfV11Input } from './cgfNet';
 
 const dataDir = resolve('research-data');
 const modelPath = resolve(dataDir, 'cgf-v2-model-export.json');
@@ -24,6 +24,8 @@ const v10ModelPath = resolve(dataDir, 'cgf-v10-model-export.json');
 const v10FixturePath = resolve(dataDir, 'cgf-v10-ts-fixture.json');
 const v11ModelPath = resolve(dataDir, 'cgf-v11-model-export.json');
 const v11FixturePath = resolve(dataDir, 'cgf-v11-ts-fixture.json');
+const v11_1ModelPath = resolve(dataDir, 'cgf-v11-1-model-export.json');
+const v11_1FixturePath = resolve(dataDir, 'cgf-v11-1-ts-fixture.json');
 
 describe('CGF-Net v2 browser-safe TypeScript port', () => {
   it.skipIf(!existsSync(modelPath) || !existsSync(fixturePath))(
@@ -556,6 +558,49 @@ describe('CGF-Net v11 unified production browser-safe TypeScript port', () => {
         expect(Number.isFinite(outRgb.baryRatio)).toBe(true);
         expect(Number.isFinite(outRgb.pnCurvedRatio)).toBe(true);
         expect(Number.isFinite(outRgb.clinical.alarWidthMm)).toBe(true);
+      }
+    },
+  );
+});
+
+describe('CGF-Net v11.1 Pareto-locked production TypeScript port', () => {
+  it.skipIf(!existsSync(v11_1ModelPath) || !existsSync(v11_1FixturePath))(
+    'guarantees exact 0.000 mm RGB vs LM 3D mesh diff, matches gate scores, and runs in <150 ms with 0 flips',
+    () => {
+      const model = JSON.parse(readFileSync(v11_1ModelPath, 'utf-8')) as CgfV11_1Export;
+      const fxDoc = JSON.parse(readFileSync(v11_1FixturePath, 'utf-8')) as {
+        subjects: (CgfV11Input & {
+          subjectIndex: number;
+          hp_crops: number[][][];
+          expected: { cleanMask: number[]; gWild: number; alphaWild: number; alphaGauge: number; dn9: number[] };
+        })[];
+      };
+
+      for (const s of fxDoc.subjects) {
+        const t0 = performance.now();
+        const outRgb = runCgfNetV11_1({ ...s, hpCrops: s.hp_crops, domain: 'canonical' }, model);
+        const ms = performance.now() - t0;
+        const outLm = runCgfNetV11_1({ ...s, hpCrops: undefined, domain: 'canonical' }, model);
+
+        expect(ms).toBeLessThan(150);
+        expect(outRgb.flips).toBe(0);
+        expect(outLm.flips).toBe(0);
+        expect(outRgb.usedRgbDistiller).toBe(true);
+        expect(outLm.usedRgbDistiller).toBe(false);
+        expect(outRgb.cleanMask).toEqual(s.expected.cleanMask);
+        expect(Math.abs(outRgb.gWild - s.expected.gWild)).toBeLessThan(5e-2);
+        expect(Math.abs(outRgb.alphaWild - s.expected.alphaWild)).toBeLessThan(5e-2);
+        expect(Math.abs(outRgb.alphaGauge - s.expected.alphaGauge)).toBeLessThan(5e-2);
+
+        // Exact 0.000 mm 3D mesh diff between has_rgb=1 and has_rgb=0!
+        let maxMeshDiff = 0;
+        for (let i = 0; i < outRgb.positions.length; i++) {
+          for (let c = 0; c < 3; c++) {
+            maxMeshDiff = Math.max(maxMeshDiff, Math.abs(outRgb.positions[i][c] - outLm.positions[i][c]));
+          }
+        }
+        expect(maxMeshDiff).toBe(0);
+        expect(Number.isFinite(outRgb.calibratedMetricsMm.tipProjectionMm)).toBe(true);
       }
     },
   );

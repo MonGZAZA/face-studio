@@ -5669,3 +5669,210 @@ class AsymmetricRayNullspaceGateV11(TestTimeRayNullspaceGateV91):
         g.const_q95 = float(d.get("constQ95", 4.0)); g.const_iqr = float(d.get("constIqr", 1.0)); g.const_gamma = float(d.get("constGamma", 2.0))
         g.kappa0_unobs = float(d.get("kappa0Unobs", 0.25))
         return g
+
+
+# =============================================================================
+# CGF-Net v11.1 — Gauge-Coupled u_eff + Pre-Unwarp z_cam_raw + Decoupled
+#                 alpha_wild + Rank-16 WildPhysicalExpert + Detached Normal GCV
+# =============================================================================
+
+@torch.no_grad()
+def compute_zcam_raw_v11_1(
+    X_views: torch.Tensor,
+    d_rays: torch.Tensor,
+    xs1: torch.Tensor,
+    rigid_idx: torch.Tensor,
+    clean_mask: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """8-D pre-unwarp camera-regime descriptor z_cam_raw [B, 8] strictly on clean LTS inliers.
+
+    Cols: [face_scale_cv, kappa_raw, roll_std, pitch_std, e_clean_core, yaw_range, z_to_xy, inter_view_disp]
+    """
+    bsz, n_views, _, _ = X_views.shape
+    device, dtype = X_views.device, X_views.dtype
+    cm = torch.ones((bsz, n_views), device=device, dtype=dtype) if clean_mask is None else clean_mask.to(dtype)
+    cm_sum = cm.sum(dim=1).clamp_min(1.0)
+
+    # Apparent face-size dispersion across views (high on variable arm-length selfies & focal mixes)
+    xc = X_views - X_views.mean(dim=2, keepdim=True)
+    f_scales = (xc.pow(2).sum(dim=-1).mean(dim=-1).clamp_min(1e-8)).sqrt()  # [B, V]
+    fs_mean = (f_scales * cm).sum(dim=1) / cm_sum
+    fs_std = ((((f_scales - fs_mean.unsqueeze(1)) ** 2) * cm).sum(dim=1) / cm_sum).clamp_min(1e-8).sqrt()
+    face_scale_cv = (fs_std / fs_mean.clamp_min(1e-4)).clamp(0.0, 2.0)
+
+    # Raw foreshortening kappa proxy from rigid upper-face residual
+    xr = X_views[:, :, rigid_idx, :]
+    mr = xs1[:, rigid_idx, :].unsqueeze(1)
+    dr_norm = (xr - mr).norm(dim=-1).mean(dim=-1)
+    kappa_raw = (dr_norm * cm).sum(dim=1) / cm_sum
+    e_clean_core = kappa_raw
+
+    # View roll/pitch/yaw statistics
+    dn = F.normalize(d_rays, dim=-1)
+    yaws = torch.atan2(dn[..., 0], dn[..., 2].clamp_min(1e-4))
+    pitches = torch.asin(dn[..., 1].clamp(-0.999, 0.999))
+    y_hi = torch.where(cm > 0.5, yaws, torch.full_like(yaws, -1e3)).max(dim=1).values
+    y_lo = torch.where(cm > 0.5, yaws, torch.full_like(yaws, 1e3)).min(dim=1).values
+    yaw_range = (y_hi - y_lo).clamp(0.0, 3.14)
+    p_mean = (pitches * cm).sum(dim=1) / cm_sum
+    pitch_std = ((((pitches - p_mean.unsqueeze(1)) ** 2) * cm).sum(dim=1) / cm_sum).clamp_min(1e-8).sqrt()
+
+    # Roll proxy from eye-line tilt across views (left=263, right=33)
+    eye_vec = X_views[:, :, 263, :] - X_views[:, :, 33, :]
+    rolls = torch.atan2(eye_vec[..., 1], eye_vec[..., 0].abs().clamp_min(1e-4))
+    r_mean = (rolls * cm).sum(dim=1) / cm_sum
+    roll_std = ((((rolls - r_mean.unsqueeze(1)) ** 2) * cm).sum(dim=1) / cm_sum).clamp_min(1e-8).sqrt()
+
+    diff = (X_views - xs1.unsqueeze(1)).abs()
+    xy_d = (diff[..., 0] + diff[..., 1]).mean(dim=-1)
+    z_d = diff[..., 2].mean(dim=-1)
+    z_xy = ((z_d / xy_d.clamp_min(1e-4)) * cm).sum(dim=1) / cm_sum
+    inter_disp = ((X_views - xs1.unsqueeze(1)).norm(dim=-1).mean(dim=-1) * cm).sum(dim=1) / cm_sum
+    return torch.stack([face_scale_cv, kappa_raw, roll_std, pitch_std, e_clean_core, yaw_range, z_xy.clamp(0.0, 5.0), inter_disp], dim=-1)
+
+
+class WildPhysicalExpertV11_1(nn.Module):
+    """Rank-16 B_phys + H_sr wild-camera expert with pre-unwarp g_wild router & decoupled alpha_wild."""
+
+    def __init__(self, in_dim: int, k_modes: int = 40, rank: int = 16, cam_dim: int = 8):
+        super().__init__()
+        self.rank = int(rank)
+        self.k_modes = int(k_modes)
+        self.fc1 = nn.Linear(in_dim, rank, bias=True)
+        self.film = nn.Linear(cam_dim, rank * 2, bias=True)
+        self.fc2 = nn.Linear(rank, k_modes + 1, bias=True)
+        nn.init.zeros_(self.fc2.weight)
+        nn.init.zeros_(self.fc2.bias)
+        nn.init.zeros_(self.film.weight)
+        nn.init.zeros_(self.film.bias)
+
+        # Pre-unwarp router g_wild(z_cam_raw)
+        self.register_buffer("cam_mu", torch.zeros(1, cam_dim))
+        self.register_buffer("cam_std", torch.ones(1, cam_dim))
+        self.register_buffer("gate_w", torch.zeros(cam_dim))
+        self.register_buffer("gate_b", torch.tensor(-6.0))
+
+        # Decoupled alpha_wild conformal residual threshold (fit strictly on Wild-Phone-3D clean-core)
+        self.register_buffer("wild_e_q97", torch.tensor(1.5))
+        self.register_buffer("wild_e_iqr", torch.tensor(0.5))
+
+    def fit_router(self, z_neg_rdf_tt: np.ndarray, z_pos_wild: np.ndarray) -> tuple[float, float]:
+        zc = np.concatenate([z_neg_rdf_tt, z_pos_wild], axis=0).astype(np.float64)
+        mu = zc.mean(axis=0); sd = np.maximum(zc.std(axis=0), 1e-4)
+        Xn = (z_neg_rdf_tt - mu[None]) / sd[None]
+        Xp = (z_pos_wild - mu[None]) / sd[None]
+        X = np.concatenate([Xn, Xp], axis=0)
+        y = np.concatenate([np.zeros(len(Xn)), np.ones(len(Xp))])
+        w = np.zeros(X.shape[1], dtype=np.float64); b = 0.0
+        for _ in range(500):
+            lg = np.clip(X @ w + b, -15.0, 15.0)
+            p = 1.0 / (1.0 + np.exp(-lg))
+            gw = (X.T @ (p - y)) / len(X) + 0.03 * w
+            gb = float(np.mean(p - y))
+            w -= 0.5 * gw; b -= 0.5 * gb
+        for _ in range(10):
+            pn_m = float(np.mean(1.0 / (1.0 + np.exp(-np.clip(Xn @ w + b, -15.0, 15.0)))))
+            if pn_m <= 0.020:
+                break
+            b -= 0.4
+        with torch.no_grad():
+            self.cam_mu.copy_(torch.from_numpy(mu.astype(np.float32)).to(self.cam_mu.device).unsqueeze(0))
+            self.cam_std.copy_(torch.from_numpy(sd.astype(np.float32)).to(self.cam_std.device).unsqueeze(0))
+            self.gate_w.copy_(torch.from_numpy(w.astype(np.float32)).to(self.gate_w.device))
+            self.gate_b.copy_(torch.tensor(float(b), device=self.gate_b.device))
+        pn = float(np.mean(1.0 / (1.0 + np.exp(-np.clip(Xn @ w + b, -15.0, 15.0)))))
+        pp = float(np.mean(1.0 / (1.0 + np.exp(-np.clip(Xp @ w + b, -15.0, 15.0)))))
+        return pn, pp
+
+    def fit_alpha_wild(self, e_core_wild: np.ndarray) -> None:
+        q97 = float(np.quantile(e_core_wild, 0.97)) * 1.15
+        iqr = max(float(np.quantile(e_core_wild, 0.75) - np.quantile(e_core_wild, 0.25)), 0.08)
+        with torch.no_grad():
+            self.wild_e_q97.copy_(torch.tensor(q97, device=self.wild_e_q97.device))
+            self.wild_e_iqr.copy_(torch.tensor(iqr, device=self.wild_e_iqr.device))
+
+    def score_g_wild(self, z_cam_raw: torch.Tensor) -> torch.Tensor:
+        zn = (z_cam_raw - self.cam_mu) / self.cam_std.clamp_min(1e-4)
+        logits = (zn @ self.gate_w) + self.gate_b
+        return torch.sigmoid(logits.clamp(-12.0, 12.0))
+
+    def score_alpha_wild(self, e_core: torch.Tensor, clean_mask: torch.Tensor | None = None) -> torch.Tensor:
+        zw = F.relu((e_core - self.wild_e_q97) / self.wild_e_iqr.clamp_min(1e-4))
+        aw = torch.exp(-1.5 * (zw ** 2)).clamp(0.02, 1.0)
+        if clean_mask is not None and clean_mask.shape[1] >= 4:
+            aw = torch.where(clean_mask.sum(dim=1) < 3.0, torch.full_like(aw, 0.02), aw)
+        return aw
+
+    def forward(self, feat: torch.Tensor, z_cam_raw: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        zn = (z_cam_raw - self.cam_mu) / self.cam_std.clamp_min(1e-4)
+        h = F.silu(self.fc1(feat))
+        gam, bet = self.film(zn).chunk(2, dim=-1)
+        h = h * (1.0 + 0.5 * torch.tanh(gam)) + 0.5 * bet
+        out = self.fc2(h)
+        return out[:, : self.k_modes], 0.05 * torch.tanh(out[:, self.k_modes])
+
+
+class DetachedNormalClinicalCalibratorV11_1:
+    """Detached GCV Ridge calibrator using [mesh_metrics, distilled_9d_normals] (0.000 mm mesh cost)."""
+
+    def __init__(self):
+        self.w_rgb: np.ndarray | None = None
+        self.b_rgb: np.ndarray | None = None
+        self.w_lm: np.ndarray | None = None
+        self.b_lm: np.ndarray | None = None
+
+    @staticmethod
+    def _metrics_mm(meshes_cm: np.ndarray) -> np.ndarray:
+        alar = np.linalg.norm(meshes_cm[:, LM_ALA_R] - meshes_cm[:, LM_ALA_L], axis=1) * 10.0
+        nlen = np.linalg.norm(meshes_cm[:, 168] - meshes_cm[:, LM_TIP], axis=1) * 10.0
+        tip = np.linalg.norm(meshes_cm[:, LM_TIP] - meshes_cm[:, 2], axis=1) * 10.0
+        return np.stack([alar, nlen, tip], axis=1)
+
+    @staticmethod
+    def _fit_ridge(X: np.ndarray, Y: np.ndarray, alphas=(0.5, 2.0, 8.0, 32.0, 128.0)) -> tuple[np.ndarray, np.ndarray]:
+        mu = X.mean(0); sd = np.maximum(X.std(0), 1e-4)
+        Xn = (X - mu[None]) / sd[None]
+        ym = Y.mean(0); Yc = Y - ym[None]
+        best_a, best_mse = alphas[0], 1e18
+        u, s, _ = np.linalg.svd(Xn, full_matrices=False)
+        ut_y = u.T @ Yc
+        for a in alphas:
+            filt = (s * s) / (s * s + a)
+            H_diag = np.sum((u * np.sqrt(filt)[None]) ** 2, axis=1)
+            Y_hat = (u * filt[None]) @ ut_y
+            loo = np.mean(((Yc - Y_hat) / np.maximum(1.0 - H_diag[:, None], 0.05)) ** 2)
+            if loo < best_mse:
+                best_mse = loo; best_a = a
+        W = np.linalg.solve(Xn.T @ Xn + best_a * np.eye(Xn.shape[1]), Xn.T @ Yc)
+        return W / sd[:, None], ym - (mu / sd) @ W
+
+    def fit(self, pred_meshes_tr: np.ndarray, tgt_meshes_tr: np.ndarray, dn9_tr: np.ndarray) -> "DetachedNormalClinicalCalibratorV11_1":
+        Xm = self._metrics_mm(pred_meshes_tr)
+        Yt = self._metrics_mm(tgt_meshes_tr)
+        self.w_lm, self.b_lm = self._fit_ridge(Xm, Yt)
+        self.w_rgb, self.b_rgb = self._fit_ridge(np.concatenate([Xm, dn9_tr], axis=1), Yt)
+        return self
+
+    def predict(self, pred_meshes: np.ndarray, dn9: np.ndarray | None = None) -> np.ndarray:
+        Xm = self._metrics_mm(pred_meshes)
+        if dn9 is not None and self.w_rgb is not None and self.b_rgb is not None:
+            return np.concatenate([Xm, dn9], axis=1) @ self.w_rgb + self.b_rgb[None]
+        assert self.w_lm is not None and self.b_lm is not None
+        return Xm @ self.w_lm + self.b_lm[None]
+
+    def to_dict(self) -> dict:
+        return {
+            "wLm": self.w_lm.tolist() if self.w_lm is not None else None,
+            "bLm": self.b_lm.tolist() if self.b_lm is not None else None,
+            "wRgb": self.w_rgb.tolist() if self.w_rgb is not None else None,
+            "bRgb": self.b_rgb.tolist() if self.b_rgb is not None else None,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "DetachedNormalClinicalCalibratorV11_1":
+        c = cls()
+        c.w_lm = np.asarray(d["wLm"], dtype=np.float64) if d.get("wLm") is not None else None
+        c.b_lm = np.asarray(d["bLm"], dtype=np.float64) if d.get("bLm") is not None else None
+        c.w_rgb = np.asarray(d["wRgb"], dtype=np.float64) if d.get("wRgb") is not None else None
+        c.b_rgb = np.asarray(d["bRgb"], dtype=np.float64) if d.get("bRgb") is not None else None
+        return c
