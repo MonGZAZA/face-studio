@@ -5,7 +5,7 @@
  *                                  'Building 3D shape', 'Painting skin texture', 'Finishing').
  *   createSampleFace()             deterministic demo face with a painted texture (source 'sample').
  */
-export { reconstruct, type ReconstructOptions } from './reconstruct';
+export type { ReconstructOptions } from './reconstruct';
 export { createSampleFace, sampleBlemishLocations } from './sampleFace';
 export { fuseShape, type FusionResult, type ViewAlignment } from './fusion';
 export { bakeTexture, type BakeView } from './bake';

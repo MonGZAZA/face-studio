@@ -5879,3 +5879,216 @@ class DetachedNormalClinicalCalibratorV11_1:
         c.w_rgb = np.asarray(d["wRgb"], dtype=np.float64) if d.get("wRgb") is not None else None
         c.b_rgb = np.asarray(d["bRgb"], dtype=np.float64) if d.get("bRgb") is not None else None
         return c
+
+
+# =============================================================================
+# CGF-Net v11.3 Surgical Upgrades
+# =============================================================================
+
+class LtsBest3of5GateV11_3(LtsBest3of5GateV91):
+    """Two-tier Best-3-of-5 LTS gate: high clean 5-view retention + tighter k=2 pair outlier rejection.
+
+    Tier 1 (single-view): identical to LtsBest3of5GateV91 (clean_keep_q=0.996).
+    Tier 2 (pair-outlier): on clean 5-view faces, the SMALLER residual of the 2 non-core views
+    rarely spikes; when BOTH non-core views exceed pair_keep_q simultaneously, both are dropped
+    to the uncontaminated 3-view core mCore.
+    """
+
+    def __init__(
+        self,
+        core_d_thresh: float = 0.65,
+        core_lap_thresh: float = 0.55,
+        ratio_d_thresh: float = 3.2,
+        ratio_lap_thresh: float = 3.0,
+        floor_d: float = 0.08,
+        floor_lap: float = 0.08,
+        pair_d_thresh: float = 0.45,
+        pair_lap_thresh: float = 0.40,
+        pair_ratio_d_thresh: float = 2.4,
+        pair_ratio_lap_thresh: float = 2.2,
+    ):
+        super().__init__(core_d_thresh, core_lap_thresh, ratio_d_thresh, ratio_lap_thresh, floor_d, floor_lap)
+        self.pair_d_thresh = float(pair_d_thresh)
+        self.pair_lap_thresh = float(pair_lap_thresh)
+        self.pair_ratio_d_thresh = float(pair_ratio_d_thresh)
+        self.pair_ratio_lap_thresh = float(pair_ratio_lap_thresh)
+
+    def fit(
+        self,
+        X_views_tr: np.ndarray,
+        L_cot_t: torch.Tensor,
+        rigid_t: torch.Tensor,
+        clean_keep_q: float = 0.996,
+        pair_keep_q: float = 0.995,
+    ) -> "LtsBest3of5GateV11_3":
+        super().fit(X_views_tr, L_cot_t, rigid_t, clean_keep_q=clean_keep_q)
+        device = L_cot_t.device
+        xv = torch.from_numpy(X_views_tr.astype(np.float32)).to(device)
+        d_c, l_c, sd, sl, trip = self.compute_core_signals(xv, L_cot_t, rigid_t)
+        d_np, l_np = d_c.cpu().numpy(), l_c.cpu().numpy()
+        sd_np, sl_np = sd.cpu().numpy(), sl.cpu().numpy()
+        t_np = trip.cpu().numpy()
+        min_d, min_l, min_rd, min_rl = [], [], [], []
+        for i in range(len(d_np)):
+            cset = set(t_np[i].tolist())
+            nc = [v for v in range(d_np.shape[1]) if v not in cset]
+            if len(nc) < 2:
+                continue
+            ds = sorted(float(d_np[i, v]) for v in nc)
+            ls = sorted(float(l_np[i, v]) for v in nc)
+            sc_d = max(float(sd_np[i]), self.floor_d)
+            sc_l = max(float(sl_np[i]), self.floor_lap)
+            min_d.append(ds[-2])
+            min_l.append(ls[-2])
+            min_rd.append(ds[-2] / sc_d)
+            min_rl.append(ls[-2] / sc_l)
+        if min_d:
+            self.pair_d_thresh = float(np.quantile(min_d, pair_keep_q)) * 1.05
+            self.pair_lap_thresh = float(np.quantile(min_l, pair_keep_q)) * 1.05
+            self.pair_ratio_d_thresh = float(np.quantile(min_rd, pair_keep_q)) * 1.05
+            self.pair_ratio_lap_thresh = float(np.quantile(min_rl, pair_keep_q)) * 1.05
+        return self
+
+    def to_dict(self) -> dict:
+        d = super().to_dict()
+        d.update({
+            "pairDThresh": self.pair_d_thresh,
+            "pairLapThresh": self.pair_lap_thresh,
+            "pairRatioDThresh": self.pair_ratio_d_thresh,
+            "pairRatioLapThresh": self.pair_ratio_lap_thresh,
+        })
+        return d
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "LtsBest3of5GateV11_3":
+        return cls(
+            core_d_thresh=d["coreDThresh"],
+            core_lap_thresh=d["coreLapThresh"],
+            ratio_d_thresh=d["ratioDThresh"],
+            ratio_lap_thresh=d["ratioLapThresh"],
+            floor_d=d["floorD"],
+            floor_lap=d["floorLap"],
+            pair_d_thresh=d.get("pairDThresh", d["coreDThresh"]),
+            pair_lap_thresh=d.get("pairLapThresh", d["coreLapThresh"]),
+            pair_ratio_d_thresh=d.get("pairRatioDThresh", d["ratioDThresh"]),
+            pair_ratio_lap_thresh=d.get("pairRatioLapThresh", d["ratioLapThresh"]),
+        )
+
+    @torch.no_grad()
+    def apply(
+        self,
+        X_views: torch.Tensor,
+        d_rays: torch.Tensor,
+        vis: torch.Tensor,
+        m_full: torch.Tensor,
+        m_loo: torch.Tensor | None,
+        u_hat: torch.Tensor,
+        L_cot: torch.Tensor,
+        rigid_idx: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor | None, torch.Tensor]:
+        bsz, n_views, _, _ = X_views.shape
+        device, dtype = X_views.device, X_views.dtype
+        if n_views < 5:
+            ones = torch.ones((bsz, n_views), device=device, dtype=dtype)
+            return ones, m_full, vis, m_loo, u_hat
+
+        d_c, l_c, sd, sl, trip = self.compute_core_signals(X_views, L_cot, rigid_idx)
+        in_core = torch.zeros((bsz, n_views), dtype=torch.bool, device=device)
+        in_core.scatter_(1, trip, True)
+        sc_d = sd.clamp_min(self.floor_d).unsqueeze(1)
+        sc_l = sl.clamp_min(self.floor_lap).unsqueeze(1)
+
+        # Tier 1: strict single-view outlier check (preserves ~100% clean 5-view retention)
+        bad_d = (d_c > self.core_d_thresh) | ((d_c / sc_d) > self.ratio_d_thresh)
+        bad_l = (l_c > self.core_lap_thresh) | ((l_c / sc_l) > self.ratio_lap_thresh)
+        bad = (~in_core) & (bad_d | bad_l)
+
+        # Tier 2: simultaneous pair-outlier check on non-core views (targets k=2 corruption)
+        pbad_d = (d_c > self.pair_d_thresh) | ((d_c / sc_d) > self.pair_ratio_d_thresh)
+        pbad_l = (l_c > self.pair_lap_thresh) | ((l_c / sc_l) > self.pair_ratio_lap_thresh)
+        pbad = (~in_core) & (pbad_d | pbad_l)
+        pair_fire = pbad.sum(dim=-1) >= 2
+        bad = bad | (pair_fire.unsqueeze(1) & pbad)
+
+        clean_mask = (~bad).to(dtype)
+        has_masked = clean_mask.sum(dim=-1) < float(n_views)
+        if not has_masked.any():
+            return clean_mask, m_full, vis, m_loo, u_hat
+
+        cm_w = clean_mask / clean_mask.sum(dim=-1, keepdim=True).clamp_min(1.0)
+        m_clean = torch.einsum("bv,bvkc->bkc", cm_w, X_views)
+        m_base = torch.where(has_masked.view(bsz, 1, 1), m_clean, m_full)
+
+        if m_loo is not None:
+            padded = ((m_loo - m_full.unsqueeze(1)).abs().amax(dim=(1, 2, 3)) < 1e-6)
+            one_masked = (clean_mask.sum(dim=-1) == float(n_views - 1)) & (~padded)
+            if one_masked.any():
+                b_idx = torch.arange(bsz, device=device)
+                ms = (1.0 - clean_mask).argmax(dim=1)
+                m_base = torch.where(one_masked.view(bsz, 1, 1), m_loo[b_idx, ms], m_base)
+
+        vis_out = vis * clean_mask.unsqueeze(-1)
+        u_out = torch.where(clean_mask.unsqueeze(-1) > 0.5, u_hat, torch.zeros_like(u_hat))
+        if m_loo is None:
+            m_loo_out = None
+        else:
+            m_base_exp = m_base.unsqueeze(1).expand_as(m_loo)
+            m_loo_out = torch.where(has_masked.view(bsz, 1, 1, 1), m_base_exp, m_loo)
+        return clean_mask, m_base, vis_out, m_loo_out, u_out
+
+
+@torch.no_grad()
+def compute_zcam_raw_v11_3(
+    X_views: torch.Tensor,
+    d_rays: torch.Tensor,
+    xs1: torch.Tensor,
+    rigid_idx: torch.Tensor,
+    clean_mask: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """9-D pre-unwarp + post-unwarp-resilient camera-regime descriptor [B, 9].
+
+    Appends nonrigid_ratio (lower-face/jaw/mouth inter-view RMS divided by rigid upper-face RMS)
+    so unsynchronized sequential handheld captures remain distinguishable even after focal unwarp.
+    """
+    z8 = compute_zcam_raw_v11_1(X_views, d_rays, xs1, rigid_idx, clean_mask)
+    bsz, n_views, _, _ = X_views.shape
+    cm = torch.ones((bsz, n_views), device=X_views.device, dtype=X_views.dtype) if clean_mask is None else clean_mask.to(X_views.dtype)
+    cm_sum = cm.sum(dim=1).clamp_min(1.0)
+    diff = (X_views - xs1.unsqueeze(1)).norm(dim=-1)  # [B, V, 468]
+    rigid_rms = (diff[:, :, rigid_idx].mean(dim=-1) * cm).sum(dim=1) / cm_sum
+    nonrigid_idx = torch.tensor([152, 175, 199, 61, 291, 0, 17, 13, 14, 129, 358, 172, 397, 58, 288], device=X_views.device, dtype=torch.long)
+    nonrigid_rms = (diff[:, :, nonrigid_idx].mean(dim=-1) * cm).sum(dim=1) / cm_sum
+    nr_ratio = (nonrigid_rms / rigid_rms.clamp_min(1e-3)).clamp(0.0, 10.0)
+    return torch.cat([z8, nr_ratio.unsqueeze(-1)], dim=-1)
+
+
+class DetachedNormalClinicalCalibratorV11_3(DetachedNormalClinicalCalibratorV11_1):
+    """Detached GCV Ridge calibrator using [3 mesh metrics, 23-D pch parallax/chords, 9-D normals]."""
+
+    def fit_pch(
+        self,
+        pred_meshes_tr: np.ndarray,
+        tgt_meshes_tr: np.ndarray,
+        pch_tr: np.ndarray,
+        dn9_tr: np.ndarray,
+    ) -> "DetachedNormalClinicalCalibratorV11_3":
+        alphas = (0.5, 2.0, 8.0, 32.0, 128.0, 512.0)
+        Xm = self._metrics_mm(pred_meshes_tr)
+        Yt = self._metrics_mm(tgt_meshes_tr)
+        X_lm = np.concatenate([Xm, pch_tr], axis=1)
+        X_rgb = np.concatenate([Xm, pch_tr, dn9_tr], axis=1)
+        self.w_lm, self.b_lm = self._fit_ridge(X_lm, Yt, alphas=alphas)
+        self.w_rgb, self.b_rgb = self._fit_ridge(X_rgb, Yt, alphas=alphas)
+        return self
+
+    def predict_pch(
+        self,
+        pred_meshes: np.ndarray,
+        pch: np.ndarray,
+        dn9: np.ndarray | None = None,
+    ) -> np.ndarray:
+        Xm = self._metrics_mm(pred_meshes)
+        if dn9 is not None and self.w_rgb is not None and self.b_rgb is not None:
+            return np.concatenate([Xm, pch, dn9], axis=1) @ self.w_rgb + self.b_rgb[None]
+        assert self.w_lm is not None and self.b_lm is not None
+        return np.concatenate([Xm, pch], axis=1) @ self.w_lm + self.b_lm[None]

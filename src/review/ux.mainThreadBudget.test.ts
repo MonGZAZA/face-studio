@@ -15,7 +15,8 @@
 import { describe, expect, it } from 'vitest';
 import type { CapturedView, EditParams, ScanResult } from '../core/types';
 import { createImage } from '../core/image';
-import { createSampleFace, reconstruct } from '../reconstruct';
+import { createSampleFace } from '../reconstruct';
+import { reconstruct } from '../reconstruct/reconstruct';
 import { createEditEngine } from '../edit';
 import { createPhotoRenderer, createPreviewPhotoRenderer } from '../photo';
 import { mulberry32 } from '../reconstruct/math';

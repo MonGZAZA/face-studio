@@ -12,7 +12,7 @@ import { cloneImage, createImage } from '../core/image';
 import type { FaceModel } from '../core/types';
 import { CANONICAL_UVS } from '../data/canonicalFace';
 import { createPhotoRenderer } from '../photo';
-import { reconstruct } from '../reconstruct';
+import { reconstruct } from '../reconstruct/reconstruct';
 import { createSkinEngine } from '../skin';
 import { ARC_POSES, DOT_SPACING, makeScan, trueFace, trueIpd, with478, PHONE_CAM } from './reconstructionSynth';
 

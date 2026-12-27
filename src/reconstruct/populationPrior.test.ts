@@ -28,7 +28,7 @@ describe('Thai profile prior', () => {
 });
 
 import { computeMetrics, setMetricsCalibration } from '../analysis/metrics';
-import { reconstruct } from '.';
+import { reconstruct } from './reconstruct';
 import { ARC_POSES, makeScan, trueFace, with478 } from '../review/reconstructionSynth';
 
 describe('profile prior bookkeeping', () => {

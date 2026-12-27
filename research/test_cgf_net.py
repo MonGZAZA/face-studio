@@ -193,6 +193,56 @@ def test_v4_rational_and_nullspace_orthogonality():
     assert torch.allclose(eye5, torch.eye(5).unsqueeze(0).expand(B, -1, -1), atol=1e-3), f"J V_M != I_5: {eye5}"
 
 
+def test_v11_3_two_tier_lts_and_calibrator():
+    from cgf_net import (
+        DetachedNormalClinicalCalibratorV11_3,
+        LtsBest3of5GateV11_3,
+        compute_zcam_raw_v11_3,
+    )
+    from build_cgf_geometric_cache import RIGID_UPPER_FACE
+
+    tmpl, faces = _load_template()
+    L_cot = torch.from_numpy(compute_cotangent_laplacian(tmpl, faces))
+    rigid_t = torch.from_numpy(RIGID_UPPER_FACE)
+    rng = np.random.default_rng(7)
+    base = np.broadcast_to(tmpl[None, None], (40, 5, 468, 3)).copy()
+    xv_tr = base + rng.normal(0.0, 0.03, size=base.shape).astype(np.float32)
+
+    gate = LtsBest3of5GateV11_3().fit(xv_tr, L_cot, rigid_t, clean_keep_q=0.996, pair_keep_q=0.995)
+    # Clean batch should retain all 5 views
+    xv_cl = torch.from_numpy(base[:4] + rng.normal(0.0, 0.02, size=base[:4].shape).astype(np.float32))
+    d_rays = torch.tensor([[0.0, 0.0, 1.0], [0.4, 0.0, 0.916], [-0.4, 0.0, 0.916], [0.7, 0.0, 0.714], [-0.7, 0.0, 0.714]]).unsqueeze(0).expand(4, -1, -1)
+    vis = torch.ones(4, 5, 468)
+    u = torch.zeros(4, 5, 8)
+    cm_cl, _, _, _, _ = gate.apply(xv_cl, d_rays, vis, xv_cl.mean(dim=1), None, u, L_cot, rigid_t)
+    assert float(cm_cl.sum(dim=1).mean().item()) >= 4.75
+
+    # k=2 corrupted views should both be rejected
+    xv_k2 = xv_cl.clone()
+    xv_k2[:, 3] += 1.2
+    xv_k2[:, 4] -= 1.1
+    cm_k2, _, _, _, _ = gate.apply(xv_k2, d_rays, vis, xv_k2.mean(dim=1), None, u, L_cot, rigid_t)
+    assert (cm_k2[:, 3] == 0).all() and (cm_k2[:, 4] == 0).all(), f"Expected k=2 rejected, got {cm_k2}"
+
+    # Round-trip dict serialization
+    gd = gate.to_dict()
+    gate2 = LtsBest3of5GateV11_3.from_dict(gd)
+    assert abs(gate2.pair_d_thresh - gate.pair_d_thresh) < 1e-7
+
+    # 9-D z_cam_raw_v11_3 shape and finiteness
+    z9 = compute_zcam_raw_v11_3(xv_cl, d_rays, xv_cl.mean(dim=1), rigid_t, cm_cl)
+    assert z9.shape == (4, 9) and torch.isfinite(z9).all()
+
+    # Detached calibrator pch fit & predict
+    p_m = tmpl[None] + rng.normal(0.0, 0.1, size=(24, 468, 3)).astype(np.float32)
+    t_m = tmpl[None] + rng.normal(0.0, 0.15, size=(24, 468, 3)).astype(np.float32)
+    pch = rng.normal(0.0, 1.0, size=(24, 23)).astype(np.float32)
+    dn9 = rng.normal(0.0, 1.0, size=(24, 9)).astype(np.float32)
+    cal = DetachedNormalClinicalCalibratorV11_3().fit_pch(p_m, t_m, pch, dn9)
+    assert cal.predict_pch(p_m, pch, None).shape == (24, 3)
+    assert cal.predict_pch(p_m, pch, dn9).shape == (24, 3)
+
+
 def main():
     test_local_guard_zero_flips_and_high_retention()
     test_diff_aniso_fusion_spd_and_monotonic()
@@ -202,6 +252,7 @@ def main():
     test_conformal_ood_gate_calibration()
     test_pcgrad_pairwise_orthogonal_projection()
     test_v4_rational_and_nullspace_orthogonality()
+    test_v11_3_two_tier_lts_and_calibrator()
     test_phase_jsons_zero_flips()
     print("ALL CGF-NET UNIT TESTS PASSED")
 

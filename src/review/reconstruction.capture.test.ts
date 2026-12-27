@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { CANONICAL_TRIANGLES, CANONICAL_UVS } from '../data/canonicalFace';
 import type { ScanResult } from '../core/types';
-import { reconstruct } from '../reconstruct';
+import { reconstruct } from '../reconstruct/reconstruct';
 import { fuseShape } from '../reconstruct/fusion';
 import { getTexelRaster } from '../reconstruct/raster';
 import { BINS, CaptureController, type ScanStatus } from '../scan/captureController';

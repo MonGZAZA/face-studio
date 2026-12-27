@@ -1,34 +1,33 @@
 /**
- * Production CGF-Net v10 integration bridge for Face Studio.
+ * Production CGF-Net integration bridge for Face Studio.
  *
- * Lazy-loads `public/models/cgf-net-production.json` (zero-dependency pure TS),
- * runs Best-3-of-5 LTS + anisotropic ray-space fusion + conformal OOD gate in
- * `canonical` mode, enforces exact 0 triangle flips, and falls back silently to
- * baseline `fuseShape` (`B0`) when disabled, missing weights, or < 5 views.
+ * Lazy-loads compact Float16 binary weights (`public/models/cgf-net-v11.2.{meta.json,bin}`),
+ * runs the lean zero-dependency `cgfNetProd.ts` runtime (Best-3-of-5 LTS + anisotropic
+ * ray-space fusion + conformal OOD gate + Rank-16 wild expert) in `canonical` mode,
+ * enforces exact 0 triangle flips, and falls back silently to baseline `fuseShape` (`B0`)
+ * when disabled, missing weights, or < 5 views.
  */
 import { publicUrl } from '../basePath';
 import type { FaceModel } from '../core/types';
 import { MESH_VERTEX_COUNT } from '../core/types';
 import type { RGBAImage } from '../core/image';
 import {
-  runCgfNetV10,
-  runCgfNetV11,
-  runCgfNetV11_1,
-  runCgfNetV11_2,
-  type CgfV10Export,
-  type CgfV11Export,
-  type CgfV11_1Export,
-  type CgfV9Input,
-} from '../research/cgfNet';
+  parseCgfBinaryModel,
+  runCgfNetProd,
+  type CgfBinaryMetaDoc,
+  type CgfProdExport,
+  type CgfProdInput,
+} from '../research/cgfNetProd';
 import { fuseShape, type FusionResult, type ViewObservation } from './fusion';
 
 export type EngineMode = 'cgf-net-v10' | 'baseline';
 
 const ENGINE_STORAGE_KEY = 'chom.engine';
-const MODEL_REL_PATH = 'models/cgf-net-production.json';
+const MODEL_META_PATH = 'models/cgf-net-v11.2.meta.json';
+const MODEL_BIN_PATH = 'models/cgf-net-v11.2.bin';
 
-let cachedModel: CgfV10Export | null = null;
-let loadPromise: Promise<CgfV10Export | null> | null = null;
+let cachedModel: CgfProdExport | null = null;
+let loadPromise: Promise<CgfProdExport | null> | null = null;
 
 /** Read active engine preference (`?engine=baseline` URL override > localStorage > CGF-Net v10). */
 export function getPreferredEngine(): EngineMode {
@@ -63,26 +62,36 @@ export function setPreferredEngine(mode: EngineMode): void {
 }
 
 /** Reset cached weights (used by unit tests). */
-export function _resetCgfModelCacheForTest(model: CgfV10Export | null = null): void {
+export function _resetCgfModelCacheForTest(model: CgfProdExport | null = null): void {
   cachedModel = model;
   loadPromise = model ? Promise.resolve(model) : null;
 }
 
-/** Lazy-fetch and cache production CGF-Net weights. Returns null cleanly if unavailable. */
-export async function loadCgfProductionModel(): Promise<CgfV10Export | null> {
+/** Lazy-fetch and cache production CGF-Net Float16 binary weights in parallel. Returns null cleanly if unavailable. */
+export async function loadCgfProductionModel(): Promise<CgfProdExport | null> {
   if (cachedModel) return cachedModel;
   if (typeof fetch !== 'function' || typeof window === 'undefined') return null;
   if (!loadPromise) {
     loadPromise = (async () => {
       try {
-        const res = await fetch(publicUrl(MODEL_REL_PATH), { cache: 'force-cache' });
-        if (!res.ok) return null;
-        const json = (await res.json()) as CgfV10Export;
-        if (!json || typeof json.vertexCount !== 'number' || !json.enc || !json.refiner) {
+        const [metaRes, binRes] = await Promise.all([
+          fetch(publicUrl(MODEL_META_PATH), { cache: 'force-cache' }),
+          fetch(publicUrl(MODEL_BIN_PATH), { cache: 'force-cache' }),
+        ]);
+        if (!metaRes.ok || !binRes.ok) return null;
+        const [meta, binBuf] = await Promise.all([
+          metaRes.json() as Promise<CgfBinaryMetaDoc>,
+          binRes.arrayBuffer(),
+        ]);
+        if (!meta || meta.binaryFormat !== 'cgf-bin-v1' || !meta.tensors || !meta.model) {
           return null;
         }
-        cachedModel = json;
-        return json;
+        const model = parseCgfBinaryModel(meta, binBuf);
+        if (!model || typeof model.vertexCount !== 'number' || !model.enc || !model.refiner) {
+          return null;
+        }
+        cachedModel = model;
+        return model;
       } catch {
         return null;
       }
@@ -170,13 +179,13 @@ function alignViewLandmarksToCanon(
   return out;
 }
 
-/** Build a CgfV10Input from 5 selected observations and their fused baseline + LOO meshes. */
+/** Build a CgfProdInput from 5 selected observations and their fused baseline + LOO meshes. */
 function buildCgfV10Input(
   obs5: ViewObservation[],
   fused5: FusionResult,
   mLoo5: number[][][],
-  model: CgfV10Export,
-): CgfV9Input {
+  model: CgfProdExport,
+): CgfProdInput {
   const V = obs5.length;
   const N = model.vertexCount;
   const R_cnt = model.nRegions;
@@ -345,7 +354,7 @@ export async function maybeApplyCgfNetV10(
   fusedAll: FusionResult,
   refIndex: number,
   perspective: boolean,
-  explicitModel?: CgfV10Export | null,
+  explicitModel?: CgfProdExport | null,
   viewImages?: ReadonlyArray<RGBAImage>,
 ): Promise<CgfProductionResult> {
   const baseline: CgfProductionResult = {
@@ -375,21 +384,12 @@ export async function maybeApplyCgfNetV10(
     }
 
     const input = buildCgfV10Input(obs5, fused5, mLoo5, model);
-    const isV11_2 = model.format === 'cgf-net-v11.2' && 'expert' in model;
-    const isV11_1 = !isV11_2 && model.format === 'cgf-net-v11.1' && 'expert' in model;
-    const isV11 = !isV11_2 && !isV11_1 && model.format === 'cgf-net-v11' && 'distiller' in model;
     let hpCrops: number[][][] | undefined;
-    if ((isV11_2 || isV11_1 || isV11) && viewImages) {
+    if (viewImages) {
       const extracted = pick.map((i) => (viewImages[i] ? extractHighPassNasalCrop(viewImages[i], observations[i].landmarks, 48) : null));
       if (extracted.every((x): x is number[][] => x !== null)) hpCrops = extracted;
     }
-    const out = isV11_2
-      ? runCgfNetV11_2({ ...input, hpCrops }, model as CgfV11_1Export)
-      : isV11_1
-        ? runCgfNetV11_1({ ...input, hpCrops }, model as CgfV11_1Export)
-        : isV11
-          ? runCgfNetV11({ ...input, hpCrops }, model as CgfV11Export)
-          : runCgfNetV10(input, model);
+    const out = runCgfNetProd({ ...input, hpCrops }, model);
     if (!out || out.flips !== 0) return baseline;
 
     const flat = triplesToFlat(out.positions);
@@ -398,8 +398,6 @@ export async function maybeApplyCgfNetV10(
     }
 
     const latencyMs = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10;
-    const baryRatio = 'baryRatio' in out ? (out as { baryRatio: number }).baryRatio : undefined;
-    const usedRgbDistiller = 'usedRgbDistiller' in out ? (out as { usedRgbDistiller: boolean }).usedRgbDistiller : false;
     return {
       positions: flat,
       engine: 'cgf-net-v10',
@@ -411,13 +409,13 @@ export async function maybeApplyCgfNetV10(
           alarWidthMm: out.clinical.alarWidthMm,
           icdMm: out.clinical.icdMm,
           alarIcdRatio: out.clinical.alarIcdRatio,
-          ...(baryRatio !== undefined ? { baryRatio } : {}),
+          baryRatio: out.baryRatio,
           pnCurvedRatio: out.clinical.pnCurvedRatio,
           nasalLengthMm: out.clinical.nasalLengthMm,
           tipProjectionMm: out.clinical.tipProjectionMm,
           conformalQ90Mm: out.clinical.conformalQ90Mm,
           cleanViewsUsed: out.clinical.cleanViewsUsed,
-          usedRgbDistiller,
+          usedRgbDistiller: out.usedRgbDistiller,
           alphaNull: out.alphaNull,
           latencyMs,
         },

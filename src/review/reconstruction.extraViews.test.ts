@@ -1,6 +1,6 @@
 /** REVIEW: shape-only extra views (thumbnails) go into the 3D shape but never into the texture, the hair or the profile views. */
 import { describe, expect, it } from 'vitest';
-import { reconstruct } from '../reconstruct';
+import { reconstruct } from '../reconstruct/reconstruct';
 import { createImage } from '../core/image';
 import { ARC_POSES, makeScan, makeView, trueFace, with478, PHONE_CAM } from './reconstructionSynth';
 

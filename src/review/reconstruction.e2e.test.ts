@@ -8,7 +8,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { FaceModel, ScanResult } from '../core/types';
 import { CANONICAL_TRIANGLES, CANONICAL_UVS } from '../data/canonicalFace';
-import { reconstruct } from '../reconstruct';
+import { reconstruct } from '../reconstruct/reconstruct';
 import { fuseShape } from '../reconstruct/fusion';
 import { getTexelRaster } from '../reconstruct/raster';
 import {

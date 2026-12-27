@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { setAssumedVfovDeg, getAssumedVfovDeg } from '../cameraModel';
 import { estimateFov } from '../reconstruct/focal';
-import { reconstruct } from '../reconstruct';
+import { reconstruct } from '../reconstruct/reconstruct';
 import { ARC_POSES, makeScan, similarityError, trueFace, with478, type Camera } from './reconstructionSynth';
 
 const FACE = trueFace(), F478 = with478(FACE);

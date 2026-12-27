@@ -11,7 +11,7 @@
  * transformation matrix translation or the iris size, then lift landmarks with x_ortho = x * depth_i / D).
  */
 import { describe, expect, it } from 'vitest';
-import { reconstruct } from '../reconstruct';
+import { reconstruct } from '../reconstruct/reconstruct';
 import { ARC_POSES, makeScan, trueFace, with478, PHONE_CAM, type Camera } from './reconstructionSynth';
 
 const d = (p: ArrayLike<number>, a: number, b: number): number =>

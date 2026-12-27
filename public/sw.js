@@ -3,7 +3,7 @@
  * - Pages: network-first, falling back to the cached shell when offline.
  * Bump VERSION to drop old caches after a release.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `chom-face-studio-${VERSION}`;
 // Paths are relative to the worker's own scope, so the app works at the root of a host or under a sub-path (GitHub Pages: /face-studio/).
 const SCOPE_URL = (self.registration && self.registration.scope) || self.location.href || self.location.origin + '/';

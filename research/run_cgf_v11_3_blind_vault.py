@@ -1,0 +1,172 @@
+"""Step 4 — Single Blind External Vault Unseal for CGF-Net v11.3 (Colab Pro NVIDIA L4)."""
+from __future__ import annotations
+
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "research"))
+
+from build_cgf_geometric_cache import RIGID_UPPER_FACE, compute_vertex_normals
+from cgf_net import (
+    LM_ALA_L,
+    LM_ALA_R,
+    LM_TIP,
+    AsymmetricRayNullspaceGateV11,
+    BarycentricAnthropometricReadout,
+    CGFNetV8Refiner,
+    CounterfactualUtilityEncoder,
+    DiffAnisoCounterfactualFusionV5,
+    LtsBest3of5GateV11_3,
+    PnCurvedAnthropometricReadout,
+    WildPhysicalExpertV11_1,
+    build_fiber_bundle_masks,
+    compute_harmonic_coupling_Hsr,
+)
+from run_cgf_phase1_stage1_ablation import DEVICE, mesh_ratio, whole_rmse_mm
+from run_cgf_v5_1_paper_lock import build_2ring_mask
+from run_cgf_v10_phase1_v91 import eval_5023_rms_mm, resolve_cache
+from run_cgf_v10_phase4_blind_vault import chamfer_pct_roi
+from run_cgf_v11_dev import synth_corruption
+from run_cgf_v11_3_dev import predict_v11_3
+
+
+def main():
+    t0 = time.time()
+    print(f"=== STEP 4: CGF-Net v11.3 SINGLE BLIND EXTERNAL VAULT UNSEAL (device={DEVICE}) ===")
+    geo_path = resolve_cache("research-data/cgf-geometric-cache.npz", "cgf-geometric-cache.npz")
+    scan_path = resolve_cache("artifacts/v9_campaign/rdf_5023_scan_cache.npz", "rdf_5023_scan_cache.npz")
+    vault_path = resolve_cache("artifacts/v10_campaign/sealed_blind_vault.npz", "sealed_blind_vault.npz")
+    ckpt_path = resolve_cache("artifacts/cgf_v11_3_checkpoints/CGF-v11.3-Full.pt", "CGF-v11.3-Full.pt")
+
+    d = np.load(geo_path, allow_pickle=False)
+    sc = np.load(scan_path, allow_pickle=False)
+    vz = np.load(vault_path, allow_pickle=True)
+    ckpt = torch.load(ckpt_path, map_location=DEVICE, weights_only=False)
+    hp = ckpt["locked_hyperparams"]
+
+    template = d["template"]; faces_np = d["triangles"].astype(np.int64)
+    normals_np = compute_vertex_normals(template.astype(np.float64), faces_np).astype(np.float32)
+    normals_t = torch.from_numpy(normals_np).to(DEVICE)
+    faces_t = torch.from_numpy(faces_np).to(DEVICE)
+    L_cot_np = d["L_cot"]; L_cot_t = torch.from_numpy(L_cot_np).to(DEVICE)
+    adj_t = torch.from_numpy(d["adj_1ring"]).to(DEVICE); alpha_t = torch.from_numpy(d["region_alpha"]).to(DEVICE)
+    rigid_t = torch.from_numpy(RIGID_UPPER_FACE).to(DEVICE)
+    region_labels = d["region_labels"].astype(np.int64)
+    nose_idx = np.flatnonzero(region_labels == 3)
+    ridge_mask, _, _ = build_fiber_bundle_masks(region_labels, template, faces_np)
+    H_sr = compute_harmonic_coupling_Hsr(L_cot_np, ridge_mask)
+    scan_faces_t = torch.from_numpy(sc["faces"].astype(np.int64)).to(DEVICE)
+    va_scans = sc["va_verts"]
+
+    inv_loc = torch.linalg.inv(torch.eye(468, device=DEVICE) + 1.5 * L_cot_t.float())
+    m_ala = torch.from_numpy(build_2ring_mask([LM_ALA_R, LM_ALA_L], faces_np)).to(DEVICE).view(468, 1)
+    m_tip = torch.from_numpy(build_2ring_mask([LM_TIP], faces_np)).to(DEVICE).view(468, 1)
+    S_ala = (m_ala * inv_loc) * m_ala.T
+    S_tip = (m_tip * inv_loc) * m_tip.T
+
+    in_features = int(d["tr_b_X"].shape[-1])
+    enc = CounterfactualUtilityEncoder(in_features, 8, 32).to(DEVICE); enc.load_state_dict(ckpt["enc"]); enc.eval()
+    fus = DiffAnisoCounterfactualFusionV5(468, 8, L_cot=torch.from_numpy(L_cot_np), vertex_normals=torch.from_numpy(normals_np), use_coalition=True, use_rim=True, use_neff_gate=True, use_persp_rays=True).to(DEVICE)
+    fus.load_state_dict(ckpt["fus"]); fus.eval()
+    ref = CGFNetV8Refiner(torch.zeros(1404, 40, device=DEVICE), torch.ones(40, device=DEVICE), normals_t, ridge_mask, H_sr, torch.zeros(468, 3, device=DEVICE), torch.zeros(23, device=DEVICE), torch.ones(23, device=DEVICE), S_ala, S_tip, k_modes=40, in_dim=8*33+468*3+23, n_heads=3, drop_p=hp["drop_p"], shrink_tau=hp["shrink_tau"]).to(DEVICE)
+    ref.load_state_dict(ckpt["ref"]); ref.eval()
+    expert = WildPhysicalExpertV11_1(in_dim=8*33+468*3+23, k_modes=40, rank=int(hp["wild_rank"]), cam_dim=int(hp["cam_dim"])).to(DEVICE)
+    expert.load_state_dict(ckpt["expert"]); expert.eval()
+    gate = LtsBest3of5GateV11_3.from_dict(ckpt["lts_gate"])
+    rg = AsymmetricRayNullspaceGateV11.from_dict(ckpt["ray_gate"])
+    ro_bary = BarycentricAnthropometricReadout()
+    ro_bary.tri_ids = np.asarray(ckpt["bary_readout"]["tri_ids"], dtype=np.int64)
+    ro_bary.bary = np.asarray(ckpt["bary_readout"]["bary"], dtype=np.float32)
+    ro_pn = PnCurvedAnthropometricReadout(steps=int(ckpt["pn_readout"]["steps"]))
+    ro_pn.tri_lists = [np.asarray(x, dtype=np.int64) for x in ckpt["pn_readout"]["triLists"]]
+    ro_pn.scale_bias = float(ckpt["pn_readout"]["scaleBias"])
+
+    va_dict = {k: d[f"va_b_{k}"] for k in ("X", "X_views", "d_rays", "vis", "m_full", "m_loo", "target", "ref_ratio", "subject")}
+    pf_va, _, fl_va, an_va, ag_va, gw_va, aw_va, _, _ = predict_v11_3(enc, fus, gate, rg, ref, expert, va_dict, alpha_t, L_cot_t, rigid_t, faces_t, adj_t, "rdf")
+    w_va = float(np.mean([whole_rmse_mm(pf_va[i], va_dict["target"][i]) for i in range(len(pf_va))]))
+    n_va = float(np.mean([np.sqrt(np.mean(np.sum((pf_va[i, nose_idx] - va_dict["target"][i, nose_idx]) ** 2, axis=1))) * 10.0 for i in range(len(pf_va))]))
+    s_va = float(eval_5023_rms_mm(pf_va, va_scans, scan_faces_t).mean())
+
+    corr_pure, corr_comp = {}, {}
+    for k_bad in (0, 1, 2, 3):
+        for bg_j, store in ((0.0, corr_pure), (0.08, corr_comp)):
+            bk = {k: v.copy() for k, v in va_dict.items()}
+            xv, mf, ml = synth_corruption(bk["X_views"], k_bad, bg_j, 0.55, 20261228 + k_bad)
+            bk["X_views"] = xv; bk["m_full"] = mf; bk["m_loo"] = ml
+            pk, _, flk, *_ = predict_v11_3(enc, fus, gate, rg, ref, expert, bk, alpha_t, L_cot_t, rigid_t, faces_t, adj_t, "rdf")
+            store[f"k={k_bad}"] = {"wholeRmseMm": float(np.mean([whole_rmse_mm(pk[i], va_dict["target"][i]) for i in range(len(pk))])), "totalFlips": int(flk)}
+
+    mp_anchors = vz["mp_anchors"]
+    ext = {}
+
+    mf_b = {"X": vz["mf_f20"], "X_views": vz["mf_xv"], "d_rays": vz["mf_dr"], "vis": vz["mf_vs"], "m_full": vz["mf_bm"], "m_loo": vz["mf_ml"]}
+    pf_mf, _, fl_mf, an_mf, ag_mf, gw_mf, aw_mf, _, _ = predict_v11_3(enc, fus, gate, rg, ref, expert, mf_b, alpha_t, L_cot_t, rigid_t, faces_t, adj_t, "canonical")
+    mf_tr = vz["mf_tr"]; _, r_pn_mf = ro_pn.predict_ratios(pf_mf, faces_np, use_bias=True)
+    ext["multiface_n8"] = {
+        "refRatioMape": float(np.mean([abs(mesh_ratio(pf_mf[i]) / float(mf_tr[i]) - 1.0) * 100.0 for i in range(len(pf_mf))])),
+        "baryRefMape": float(np.mean(np.abs(ro_bary.predict_ratios(pf_mf) / mf_tr - 1.0) * 100.0)),
+        "pnCurvedMape": float(np.mean(np.abs(r_pn_mf / mf_tr - 1.0) * 100.0)),
+        "alphaNull": float(np.mean(an_mf)), "alphaGauge": float(np.mean(ag_mf)), "gWild": float(np.mean(gw_mf)), "alphaWild": float(np.mean(aw_mf)), "totalFlips": int(fl_mf),
+    }
+
+    d3_bm = vz["d3_bm"]; d3_xv = vz["d3_xv"]
+    d3_b = {"X": vz["d3_f20"], "X_views": d3_xv, "d_rays": vz["d3_dr"], "vis": vz["d3_vs"], "m_full": d3_bm, "m_loo": np.repeat(d3_bm[:, None], d3_xv.shape[1], axis=1)}
+    pf_d3, _, fl_d3, an_d3, ag_d3, gw_d3, aw_d3, _, _ = predict_v11_3(enc, fus, gate, rg, ref, expert, d3_b, alpha_t, L_cot_t, rigid_t, faces_t, adj_t, "canonical")
+    ext["ibug3dmdlab_8scans"] = {
+        "ratioMape": float(np.mean([abs(mesh_ratio(pf_d3[i]) / float(vz["d3_ratio"][i]) - 1.0) * 100.0 for i in range(len(pf_d3))])),
+        "nasalSurfaceIwd": float(np.mean([chamfer_pct_roi(pf_d3[i], vz["d3_sroi"][i], vz["d3_anc"][i], mp_anchors, faces_np) for i in range(len(pf_d3))])),
+        "alphaNull": float(np.mean(an_d3)), "alphaGauge": float(np.mean(ag_d3)), "gWild": float(np.mean(gw_d3)), "alphaWild": float(np.mean(aw_d3)), "totalFlips": int(fl_d3),
+    }
+
+    ps_bm = vz["ps_bm"]; ps_xv = vz["ps_xv"]
+    ps_b = {"X": vz["ps_f20"], "X_views": ps_xv, "d_rays": vz["ps_dr"], "vis": vz["ps_vs"], "m_full": ps_bm, "m_loo": np.repeat(ps_bm[:, None], ps_xv.shape[1], axis=1)}
+    pf_ps, _, fl_ps, an_ps, ag_ps, gw_ps, aw_ps, _, _ = predict_v11_3(enc, fus, gate, rg, ref, expert, ps_b, alpha_t, L_cot_t, rigid_t, faces_t, adj_t, "canonical")
+    ext["panshot_n15"] = {
+        "ratioMape": float(np.mean([abs(mesh_ratio(pf_ps[i]) / float(vz["ps_tr"][i]) - 1.0) * 100.0 for i in range(len(pf_ps))])),
+        "alphaNull": float(np.mean(an_ps)), "alphaGauge": float(np.mean(ag_ps)), "gWild": float(np.mean(gw_ps)), "alphaWild": float(np.mean(aw_ps)), "totalFlips": int(fl_ps),
+    }
+
+    ast_bm = vz["ast_bm"]; ast_xv = vz["ast_xv"]; ast_gt = vz["ast_gt"]
+    ast_b = {"X": vz["ast_f20"], "X_views": ast_xv, "d_rays": vz["ast_dr"], "vis": vz["ast_vs"], "m_full": ast_bm, "m_loo": np.repeat(ast_bm[:, None], ast_xv.shape[1], axis=1)}
+    pf_ast, _, fl_ast, an_ast, ag_ast, gw_ast, aw_ast, _, _ = predict_v11_3(enc, fus, gate, rg, ref, expert, ast_b, alpha_t, L_cot_t, rigid_t, faces_t, adj_t, "canonical")
+    ext["astFace_n96"] = {
+        "wholeRmseMm": float(np.mean([whole_rmse_mm(pf_ast[i], ast_gt[i]) for i in range(len(pf_ast))])),
+        "noseRmseMm": float(np.mean([np.sqrt(np.mean(np.sum((pf_ast[i, nose_idx] - ast_gt[i, nose_idx]) ** 2, axis=1))) * 10.0 for i in range(len(pf_ast))])),
+        "alphaNull": float(np.mean(an_ast)), "alphaGauge": float(np.mean(ag_ast)), "gWild": float(np.mean(gw_ast)), "alphaWild": float(np.mean(aw_ast)), "totalFlips": int(fl_ast),
+    }
+
+    score = (
+        w_va / 5.5
+        + ext["astFace_n96"]["wholeRmseMm"] / 3.2
+        + ext["ibug3dmdlab_8scans"]["nasalSurfaceIwd"] / 6.8
+        + ext["multiface_n8"]["refRatioMape"] / 11.4
+        + ext["panshot_n15"]["ratioMape"] / 14.5
+        + 0.3 * (corr_pure["k=1"]["wholeRmseMm"] / 6.0)
+        + 0.3 * (corr_pure["k=2"]["wholeRmseMm"] / 6.5)
+    )
+    print(f"[CGF-v11.3-Full] RDF11={w_va:.3f}/{n_va:.3f}mm (5023={s_va:.3f}, gW={np.mean(gw_va):.3f}) | AST={ext['astFace_n96']['wholeRmseMm']:.3f}/{ext['astFace_n96']['noseRmseMm']:.3f}mm (an={ext['astFace_n96']['alphaNull']:.3f}, ag={ext['astFace_n96']['alphaGauge']:.3f}, gW={ext['astFace_n96']['gWild']:.3f}) | 3dMD={ext['ibug3dmdlab_8scans']['ratioMape']:.3f}%/{ext['ibug3dmdlab_8scans']['nasalSurfaceIwd']:.3f}%IWD | MF={ext['multiface_n8']['refRatioMape']:.3f}% ({ext['multiface_n8']['baryRefMape']:.3f}% bary, gW={ext['multiface_n8']['gWild']:.3f}, aW={ext['multiface_n8']['alphaWild']:.3f}) | PS={ext['panshot_n15']['ratioMape']:.3f}% (gW={ext['panshot_n15']['gWild']:.3f}, aW={ext['panshot_n15']['alphaWild']:.3f}) | pure k1={corr_pure['k=1']['wholeRmseMm']:.3f} k2={corr_pure['k=2']['wholeRmseMm']:.3f} | SCORE={score:.4f}")
+
+    payload = {
+        "model": "CGF-Net v11.3",
+        "elapsedSec": round(time.time() - t0, 2),
+        "compositeRankScore": float(score),
+        "beatsV11_2": bool(score < 5.7543),
+        "rdf11Val": {"wholeRmseMm": w_va, "noseRmseMm": n_va, "scan5023RmsMm": s_va, "alphaNull": float(np.mean(an_va)), "alphaGauge": float(np.mean(ag_va)), "gWild": float(np.mean(gw_va)), "totalFlips": int(fl_va)},
+        "corruptionPureRDF11": corr_pure,
+        "corruptionCompoundRDF11": corr_comp,
+        "blindExternalZeroShot": ext,
+        "conformalQ90Scale": float(ckpt["conformal_q90_scale"]),
+    }
+    out_json = ROOT / "artifacts" / "cgf_v11_3_summary.json"
+    out_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"Saved {out_json} in {payload['elapsedSec']:.1f}s")
+
+
+if __name__ == "__main__":
+    main()

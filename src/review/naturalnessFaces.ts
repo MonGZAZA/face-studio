@@ -4,7 +4,8 @@
  */
 import { CANONICAL_POSITIONS } from '../data/canonicalFace';
 import type { CapturedView, FaceModel, ScanResult } from '../core/types';
-import { createSampleFace, reconstruct } from '../reconstruct';
+import { createSampleFace } from '../reconstruct';
+import { reconstruct } from '../reconstruct/reconstruct';
 import { mulberry32 } from '../reconstruct/math';
 import { makeTrueFace, renderImage, renderLandmarks, uvPattern } from '../reconstruct/testing/synth';
 import { asymmetricCanonical, makeModel, scaledCanonical } from './naturalnessHarness';

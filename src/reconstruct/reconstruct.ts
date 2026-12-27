@@ -20,8 +20,6 @@ import { THIN_PRIOR_DEPTH, thaiProfilePrior } from './populationPrior';
 import { getTexelRaster } from './raster';
 import { setAssumedVfovDeg } from '../cameraModel';
 import { estimateFov } from './focal';
-import { applyCounterfactualGraphRefinerToMesh } from '../research/counterfactualGraphRefiner';
-import { counterfactualGraphRefinerModel } from '../research/counterfactualGraphRefinerModel';
 import { maybeApplyCgfNetV10 } from './cgfProduction';
 
 export interface ReconstructOptions {
@@ -287,7 +285,13 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   // replaced the validated default correction path. Baking uses the same
   // positions that are returned so geometry and texture remain consistent.
   const cgfRes = opts.counterfactualGraphRefiner
-    ? { positions: applyCounterfactualGraphRefinerToMesh(fused.positions, counterfactualGraphRefinerModel), statsPatch: { engine: 'baseline' as const } }
+    ? await (async () => {
+        const [{ applyCounterfactualGraphRefinerToMesh }, { counterfactualGraphRefinerModel }] = await Promise.all([
+          import('../research/counterfactualGraphRefiner'),
+          import('../research/counterfactualGraphRefinerModel'),
+        ]);
+        return { positions: applyCounterfactualGraphRefinerToMesh(fused.positions, counterfactualGraphRefinerModel), statsPatch: { engine: 'baseline' as const } };
+      })()
     : await maybeApplyCgfNetV10(observations, fused, ref, scan.source !== 'photo', undefined, views.map((v) => v.image));
   const shapePositions = cgfRes.positions;
   report('Building 3D shape', 0.25);
