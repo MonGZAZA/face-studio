@@ -1,0 +1,554 @@
+{
+  "protocol": "synthetic temporal resampling of 24 fixed real photos per subject; 30-frame trajectory; actual MediaPipe detections; scale variation and five blur spikes; no real phone video",
+  "subjects": [
+    {
+      "subject": 1,
+      "uniformWholeRmseMm": 15.674704551696777,
+      "detWholeRmseMm": 14.75221061706543,
+      "uniformNoseRmseMm": 6.339519023895264,
+      "detNoseRmseMm": 5.150851249694824,
+      "uniformTriangleOrientationReversals": 28,
+      "detTriangleOrientationReversals": 29
+    },
+    {
+      "subject": 2,
+      "uniformWholeRmseMm": 17.140106201171875,
+      "detWholeRmseMm": 14.516407012939453,
+      "uniformNoseRmseMm": 6.178305625915527,
+      "detNoseRmseMm": 3.861889362335205,
+      "uniformTriangleOrientationReversals": 21,
+      "detTriangleOrientationReversals": 22
+    },
+    {
+      "subject": 5,
+      "uniformWholeRmseMm": 11.814303398132324,
+      "detWholeRmseMm": 13.861498832702637,
+      "uniformNoseRmseMm": 5.51707649230957,
+      "detNoseRmseMm": 6.340195655822754,
+      "uniformTriangleOrientationReversals": 24,
+      "detTriangleOrientationReversals": 24
+    },
+    {
+      "subject": 6,
+      "uniformWholeRmseMm": 13.11808967590332,
+      "detWholeRmseMm": 13.740633010864258,
+      "uniformNoseRmseMm": 3.5446107387542725,
+      "detNoseRmseMm": 4.088522434234619,
+      "uniformTriangleOrientationReversals": 38,
+      "detTriangleOrientationReversals": 36
+    },
+    {
+      "subject": 7,
+      "uniformWholeRmseMm": 14.37867259979248,
+      "detWholeRmseMm": 16.11354637145996,
+      "uniformNoseRmseMm": 5.827906131744385,
+      "detNoseRmseMm": 6.205206871032715,
+      "uniformTriangleOrientationReversals": 27,
+      "detTriangleOrientationReversals": 30
+    },
+    {
+      "subject": 8,
+      "uniformWholeRmseMm": 17.500022888183594,
+      "detWholeRmseMm": 15.358696937561035,
+      "uniformNoseRmseMm": 9.85897159576416,
+      "detNoseRmseMm": 8.231389999389648,
+      "uniformTriangleOrientationReversals": 31,
+      "detTriangleOrientationReversals": 30
+    },
+    {
+      "subject": 9,
+      "uniformWholeRmseMm": 13.198247909545898,
+      "detWholeRmseMm": 12.221940994262695,
+      "uniformNoseRmseMm": 6.202507019042969,
+      "detNoseRmseMm": 5.808996200561523,
+      "uniformTriangleOrientationReversals": 22,
+      "detTriangleOrientationReversals": 23
+    },
+    {
+      "subject": 10,
+      "uniformWholeRmseMm": 13.496912002563477,
+      "detWholeRmseMm": 13.356658935546875,
+      "uniformNoseRmseMm": 3.6775949001312256,
+      "detNoseRmseMm": 3.6732337474823,
+      "uniformTriangleOrientationReversals": 40,
+      "detTriangleOrientationReversals": 40
+    },
+    {
+      "subject": 11,
+      "uniformWholeRmseMm": 15.588991165161133,
+      "detWholeRmseMm": 15.820721626281738,
+      "uniformNoseRmseMm": 8.534058570861816,
+      "detNoseRmseMm": 8.554168701171875,
+      "uniformTriangleOrientationReversals": 19,
+      "detTriangleOrientationReversals": 19
+    },
+    {
+      "subject": 12,
+      "uniformWholeRmseMm": 17.762176513671875,
+      "detWholeRmseMm": 18.04608154296875,
+      "uniformNoseRmseMm": 11.737808227539062,
+      "detNoseRmseMm": 12.166196823120117,
+      "uniformTriangleOrientationReversals": 23,
+      "detTriangleOrientationReversals": 20
+    },
+    {
+      "subject": 13,
+      "uniformWholeRmseMm": 12.591463088989258,
+      "detWholeRmseMm": 12.581267356872559,
+      "uniformNoseRmseMm": 3.49770188331604,
+      "detNoseRmseMm": 3.2726893424987793,
+      "uniformTriangleOrientationReversals": 27,
+      "detTriangleOrientationReversals": 29
+    }
+  ],
+  "frameDiagnostics": [
+    {
+      "subject": 1,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        13,
+        19,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -71.31,
+        -9.29,
+        35.52,
+        -11.02,
+        -71.31
+      ],
+      "determinantYaw": [
+        34.74,
+        15.8,
+        -3.49,
+        -36.29,
+        -75.0
+      ],
+      "determinantQuality": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 2,
+      "detectedFrames": 26,
+      "uniformIndices": [
+        0,
+        6,
+        12,
+        19,
+        25
+      ],
+      "determinantIndices": [
+        11,
+        13,
+        14,
+        23,
+        25
+      ],
+      "uniformYaw": [
+        -32.35,
+        6.02,
+        30.05,
+        4.1,
+        -29.61
+      ],
+      "determinantYaw": [
+        36.29,
+        39.85,
+        40.59,
+        -29.07,
+        -29.61
+      ],
+      "determinantQuality": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 5,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        14,
+        15,
+        23,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -31.73,
+        -0.88,
+        51.25,
+        -0.16,
+        -31.73
+      ],
+      "determinantYaw": [
+        51.25,
+        50.63,
+        -1.54,
+        -23.56,
+        -23.4
+      ],
+      "determinantQuality": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 6,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        13,
+        16,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -46.86,
+        -8.21,
+        53.78,
+        -7.78,
+        -46.86
+      ],
+      "determinantYaw": [
+        55.2,
+        52.98,
+        5.25,
+        -33.24,
+        -46.12
+      ],
+      "determinantQuality": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 7,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        13,
+        14,
+        22,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -38.86,
+        -7.21,
+        29.69,
+        -7.12,
+        -38.86
+      ],
+      "determinantYaw": [
+        23.5,
+        29.69,
+        -7.12,
+        -30.1,
+        -31.09
+      ],
+      "determinantQuality": [
+        0.828,
+        0.807,
+        0.87,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 8,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        13,
+        14,
+        15,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -9.81,
+        40.85,
+        -10.07,
+        -75.0
+      ],
+      "determinantYaw": [
+        44.95,
+        40.85,
+        39.8,
+        -19.53,
+        -53.27
+      ],
+      "determinantQuality": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 9,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        14,
+        15,
+        22,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -55.6,
+        -2.0,
+        75.0,
+        -1.96,
+        -55.6
+      ],
+      "determinantYaw": [
+        75.0,
+        72.07,
+        -1.96,
+        -13.24,
+        -33.4
+      ],
+      "determinantQuality": [
+        1.0,
+        0.993,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 10,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        14,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -41.18,
+        0.47,
+        54.75,
+        0.71,
+        -41.18
+      ],
+      "determinantYaw": [
+        54.75,
+        46.74,
+        -16.87,
+        -52.03,
+        -41.4
+      ],
+      "determinantQuality": [
+        0.979,
+        0.988,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 11,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        13,
+        15,
+        21,
+        22,
+        27
+      ],
+      "uniformYaw": [
+        -34.13,
+        -0.5,
+        48.33,
+        -0.66,
+        -34.13
+      ],
+      "determinantYaw": [
+        49.23,
+        49.13,
+        5.32,
+        -0.66,
+        -33.94
+      ],
+      "determinantQuality": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 12,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        13,
+        16,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -50.45,
+        -2.78,
+        58.72,
+        -2.57,
+        -50.45
+      ],
+      "determinantYaw": [
+        64.42,
+        63.3,
+        6.01,
+        -27.53,
+        -47.64
+      ],
+      "determinantQuality": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "subject": 13,
+      "detectedFrames": 30,
+      "uniformIndices": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "determinantIndices": [
+        14,
+        16,
+        23,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -73.32,
+        -10.85,
+        56.14,
+        -9.13,
+        -73.32
+      ],
+      "determinantYaw": [
+        56.14,
+        57.71,
+        -10.09,
+        -10.31,
+        -10.67
+      ],
+      "determinantQuality": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "detMinusUniformWholeMm": {
+    "mean": -0.17218425057151102,
+    "ci95": [
+      -1.0067548383365978,
+      0.6284511414441193
+    ]
+  },
+  "detMinusUniformNoseMm": {
+    "mean": -0.3238836201754483,
+    "ci95": [
+      -0.9183913398872722,
+      0.19450869722799816
+    ]
+  },
+  "triangleOrientationReversals": {
+    "uniformTotal": 300,
+    "detTotal": 302
+  },
+  "runtimeSec": 15.413946866989136
+}

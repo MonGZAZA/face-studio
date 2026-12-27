@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4; heartbeat recent at 2026-12-27T20:00:56Z",
+  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4; heartbeat recently verified after successful Wave 5 partial run at 2026-12-27T20:35:50Z",
   "activeJobId": null,
   "currentWave": 5,
-  "currentExperiment": "agent2_w5_render_30_frame_sweeps_on_l4",
-  "experimentStatus": "WAVE7_CONFORMAL_UNCERTAINTY_CALIBRATED_CONSERVATIVE; WAVE5_REAL_30_FRAME_SWEEP_OPEN",
+  "currentExperiment": "agent2_wave5_realistic_phone_sweep_and_local_burst_fusion",
+  "experimentStatus": "WAVE5_PARTIAL_SYNTHETIC_30_FRAME_RESAMPLING; D_OPTIMAL_GAIN_NOT_SIGNIFICANT; ZERO_FLIP_GATE_FAILED; REAL_PHONE_SWEEP_AND_V5_BURST_ORACLE_OPEN",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -33,7 +33,8 @@
     "agent2_wave3_shading_locked_rdf11: RDF-232-selected ridge 0.1, gamma 1, beta 0.05; locked RDF-11 whole/exact-scan/refRatio improved, nose and baryRef inconclusive; zero retained flips",
     "agent2_wave5_cached_quality_heterogeneous_24_camera_replay: exact frozen CGF-v5 Full, 11 locked subjects; active policy chose 0 synthetic degraded candidates and max-yaw chose 11; accuracy did not significantly beat max-yaw; not a 30-frame sweep and GPU identity absent",
     "agent2_wave6_student_shading_pareto: OOF selected 50/50 DINO student plus SH9; locked whole/scan/refRatio improved versus raw, but exact-scan was significantly worse than DINO student; reject promotion",
-    "agent2_wave7_conformal_surface_uncertainty: five-view LOO spread calibrated on disjoint RDF-232 subjects; 93.1% of OOF and 10/11 locked RDF-11 subjects reached 90% vertex coverage; marginal bound conservative at 13.64mm vs 4.98mm actual error; meshes unchanged, zero flips"
+    "agent2_wave7_conformal_surface_uncertainty: five-view LOO spread calibrated on disjoint RDF-232 subjects; 93.1% of OOF and 10/11 locked RDF-11 subjects reached 90% vertex coverage; marginal bound conservative at 13.64mm vs 4.98mm actual error; meshes unchanged, zero flips",
+    "Wave 5 partial: synthetic 30-frame temporal resampling of 24 fixed photos for 11 locked RDF-11 subjects; actual MediaPipe detections 326/330; exact production fuseShape; determinant minus uniform whole -0.172 mm [-1.007,+0.628], nose -0.324 mm [-0.918,+0.195], both 10000 paired subject bootstrap CIs cross zero; target-relative reversals 300 vs 302; no promotion; L4 job 20261227_203500_agent2_wave5_30frame_sweep_l4_r6"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -437,7 +438,7 @@
         186
       ],
       "detector": "2D-FAN through face-alignment 1.5.0 and SFD; 1,160/1,160 RDF-232 views and 55/55 RDF-11 preflight detections valid",
-      "mapping": "fold-local ridge linear map from 68×2 normalized FAN landmarks to MediaPipe 468×2 targets; RDF-11 not used for mapping",
+      "mapping": "fold-local ridge linear map from 68\u00c3\u20142 normalized FAN landmarks to MediaPipe 468\u00c3\u20142 targets; RDF-11 not used for mapping",
       "meanHeldoutMappingMaePxVsMediaPipe": 3.5219357335,
       "successfulJobIds": [
         "20261227_171350_agent2_w1_2dfan_preflight_rdf232_rdf11",
@@ -1047,5 +1048,6 @@
       "predictions": "artifacts/agent2_colab_explorer/agent2_wave7_conformal_surface_uncertainty_predictions.npz",
       "claimBoundary": "Calibration only; no mesh geometry changes. Marginal and simultaneous bounds remain conservative; split conformal assumes subject exchangeability."
     }
-  }
+  },
+  "latestWave5Result": "artifacts/agent2_colab_explorer/agent2_wave5_video_sweep_result.json"
 }
