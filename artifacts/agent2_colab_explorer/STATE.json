@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4 22.03 GB; condition-number locked RDF-11 job completed 2026-12-27T21:31:27Z",
+  "lastVerifiedBridgeStatus": "IDLE on NVIDIA L4 22.03 GB; Wave 13 external 3DWF and single-pass JS evaluation completed 2026-12-27T22:39:57Z",
   "activeJobId": null,
-  "currentWave": 5,
-  "currentExperiment": "agent2_wave5_real_phone_sweep_local_burst_fusion; condition-number comparison completed with no locked replication",
-  "experimentStatus": "RDF232_D_OPTIMAL_AND_CONDITION_NUMBER_SIGNIFICANT_AFTER_ZERO_FLIP_GUARD; LOCKED_RDF11_BOTH_INCONCLUSIVE; NO_PROMOTION; REAL_PHONE_VIDEO_LOCAL_BURST_AND_5023_SURFACE_DISTANCE_OPEN",
+  "currentWave": 14,
+  "currentExperiment": "continue independent accuracy research: test single-pass perspective correction by capture quality and view count, then evaluate any selected rule on locked RDF-11 and external 3DWF",
+  "experimentStatus": "WAVE13_SINGLE_PASS_HALF_STRENGTH_IMPROVED_3DWF_SURFACE_DISTANCE; ZERO_FINAL_FLIPS; NODE_HOST_P95_81.44MS; BROWSER_MOBILE_TIMING_NOT_MEASURED; RESEARCH_ONLY",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -38,7 +38,13 @@
     "Wave 5 RDF-232 synthetic 30-frame source-photo sweep: 6901/6960 MediaPipe detections; exact production fuseShape; D-optimal minus uniform raw whole -0.327 mm [-0.465,-0.184], nose -0.441 mm [-0.627,-0.257], 10000 paired subject bootstrap; unguarded topology failed with 6544/6551 target-relative reversals",
     "Wave 5 RDF-232 topology-gated replay: existing B0-relative local Jacobian guard applied to all 464 outputs; zero retained flips; determinant minus uniform whole -0.349 mm [-0.508,-0.194], nose -0.434 mm [-0.625,-0.248], retention 94.57% vs 95.06%",
     "Wave 5 locked RDF-11 synthetic sweep: 328/330 detections; 22 outputs guarded to zero flips; determinant minus uniform whole +0.337 mm [-0.495,+1.168], nose +0.035 mm [-0.708,+0.574]; not significant and not promoted",
-    "agent2_wave5_condition_number_selector_rdf232_rdf11: 232-subject synthetic fixed-camera 30-frame sweep, exact fuseShape, B0-relative topology guard and 10,000 paired bootstrap; condition selector improved whole/nose RMSE with 0 flips across 696 outputs; locked RDF-11 intervals crossed zero with 0 flips across 33 outputs; no promotion"
+    "agent2_wave5_condition_number_selector_rdf232_rdf11: 232-subject synthetic fixed-camera 30-frame sweep, exact fuseShape, B0-relative topology guard and 10,000 paired bootstrap; condition selector improved whole/nose RMSE with 0 flips across 696 outputs; locked RDF-11 intervals crossed zero with 0 flips across 33 outputs; no promotion",
+    "agent2_wave8_symmetry_broken_asymmetry_preservation: fixed reciprocal sagittal pairs on 220 whole-face and 38 nose pairs; paired 10000 bootstrap; DINO student OOF whole asymmetry error worsened +0.059 mm [+0.035,+0.086], nose inconclusive; locked RDF-11 both inconclusive; exact production B0 guard repaired 1 train and 3 locked pre-guard flips; zero final flips; no promotion",
+    "agent2_wave9_perspective_gamma: zero-calibration proxy screen positive; exact fuseShape perspective-on gained whole/scan but worsened nose; five-fold training-only strict Pareto bootstrap selected gamma 0.25 in all folds; locked RDF-11 gamma 0.25 improved whole/nose/exact scan/refRatio vs cached production B0 with zero flips but baryRef CI crossed zero; no product source change due read-only boundary and runtime unmeasured",
+    "agent2_wave10_3dwf_external_perspective_gamma05: fixed gamma 0.5 selected only on RDF-232; independent 92-subject 3DWF evaluation-only symmetric surface distance improved by -0.340 percentage points IOD [-0.379,-0.301] with 10000 paired bootstraps; 16 pre-guard flips, zero final; no training or tuning on 3DWF",
+    "agent2_wave11_fuseshape_gamma05_js_latency_proxy: 24 RDF-232 subjects x 10 timed repetitions after 3 warmup pairs; single off/on p95 71.03/71.97 ms; double fuse plus blend p95 142.43 ms before topology guard, exceeding 95 ms Tier A budget; Node/Vite L4 host only, not browser/mobile; no product changes",
+    "agent2_wave12_singlepass_half_strength_perspective: exact default-prior fuseShape with iris-only distance doubled to halve perspective lift; matched production B0; RDF-232 and RDF-11 whole/nose/exact scan/refRatio gains significant with 10000 paired bootstraps; 143 train and 13 locked pre-guard flips, zero final; external validation and latency pending",
+    "agent2_wave13_3dwf_singlepass_half_strength_external_and_runtime: 92 external evaluation-only subjects; symmetric surface distance improved -0.353 pp IOD [-0.392,-0.314] with 10000 paired bootstrap; 18 pre-guard flips, zero final, 99.74% retention; Node/Vite L4 host p50/p95/max 69.09/81.44/109.75 ms; not browser/mobile; no product integration"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -53,7 +59,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_213040_agent2_wave5_rdf11_condition_locked_guard_r2",
+  "successfulJobId": "20261227_223854_agent2_wave13_3dwf_singlepass_half_strength_external_r3",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -1092,5 +1098,2267 @@
   "latestWave5TrainResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf232_topology_guard_result.json",
   "latestWave5LockedResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf11_locked_guarded_result.json",
   "latestWave5ConditionTrainResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf232_condition_guard_result.json",
-  "latestWave5ConditionLockedResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf11_condition_guarded_result.json"
+  "latestWave5ConditionLockedResult": "artifacts/agent2_colab_explorer/agent2_wave5_rdf11_condition_guarded_result.json",
+  "wave8Experiments": {
+    "agent2_wave8_symmetry_broken_asymmetry_preservation": {
+      "status": "NO_ASYMMETRY_GAIN; OOF WHOLE ERROR SIGNIFICANTLY WORSE; LOCKED INCONCLUSIVE; ZERO FINAL B0-RELATIVE FLIPS",
+      "wholeMirrorPairs": 220,
+      "noseMirrorPairs": 38,
+      "trainWholeStudentMinusRawMm": [
+        0.05920379737327839,
+        0.03458428146510288,
+        0.0863145644551721
+      ],
+      "trainNoseStudentMinusRawMm": [
+        -0.0023055233318230203,
+        -0.013045014074907222,
+        0.008700126287495261
+      ],
+      "lockedWholeStudentMinusRawMm": [
+        0.07097374309193004,
+        -0.016974588415839452,
+        0.19877799532630222
+      ],
+      "lockedNoseStudentMinusRawMm": [
+        0.025710994547063656,
+        -0.023053719509731636,
+        0.06808711019429291
+      ],
+      "trainPreGuardFlips": 1,
+      "lockedPreGuardFlips": 3,
+      "finalFlips": 0,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave8_asymmetry_preservation_result.json",
+      "job": "20261227_214421_agent2_wave8_asymmetry_preservation_b0_guarded",
+      "claimBoundary": "Geometry asymmetry metric only; nearest reciprocal template pairs; no clinical interpretation; no product promotion"
+    }
+  },
+  "wave9Experiments": {
+    "agent2_wave9_perspective_selfcalibration_signal_screen": {
+      "status": "POSITIVE_SCREEN_ONLY; VISIBILITY_MEAN_PROXY; NOT_EXACT_FUSESHAPE",
+      "trainViewWholeMm": {
+        "candidateMinusRawMeanMm": -0.24135092944517958,
+        "ci95Mm": [
+          -0.25819854617667354,
+          -0.22500581699516145
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "trainViewNoseMm": {
+        "candidateMinusRawMeanMm": -0.18375636443739926,
+        "ci95Mm": [
+          -0.21179005067609688,
+          -0.15682026346178918
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "lockedViewWholeMm": {
+        "candidateMinusRawMeanMm": -0.243016664179565,
+        "ci95Mm": [
+          -0.29588649123421196,
+          -0.1929492209912692
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "lockedViewNoseMm": {
+        "candidateMinusRawMeanMm": -0.14062481893740267,
+        "ci95Mm": [
+          -0.2202119813537468,
+          -0.06073562616961015
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "result": "artifacts/agent2_colab_explorer/agent2_wave9_perspective_selfcalibration_result.json",
+      "job": "20261227_214827_agent2_wave9_perspective_selfcal_sensitivity_rdf232_rdf11"
+    },
+    "agent2_wave9_exact_fuseshape_perspective_mode": {
+      "status": "WHOLE_AND_SCAN_GAIN; NOSE_REGRESSION; NO_PROMOTION",
+      "trainWholeMm": [
+        -0.7604907792190025,
+        -0.8346142053604125,
+        -0.6867069735095419
+      ],
+      "trainNoseMm": [
+        1.156925802600795,
+        0.905876824259758,
+        1.4070842616003134
+      ],
+      "trainScanMm": [
+        -1.4848489031709473,
+        -1.5818049509463639,
+        -1.385732650243003
+      ],
+      "lockedWholeMm": [
+        -0.8520934365012429,
+        -0.9495790232311595,
+        -0.7479197382926941
+      ],
+      "lockedNoseMm": [
+        0.9694880572232333,
+        0.013143681396137587,
+        1.841971745816144
+      ],
+      "lockedScanMm": [
+        -1.5723383968526667,
+        -1.7520850517533042,
+        -1.3985063975507563
+      ],
+      "lockedBaryRefApe": [
+        -0.8227019055989578,
+        -2.422875546361931,
+        0.676840019122791
+      ],
+      "retainedFlips": 0,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave9_exact_fuseshape_perspective_result.json",
+      "job": "20261227_215643_agent2_wave9_exact_fuseshape_perspective_rdf232_rdf11_r3"
+    },
+    "agent2_wave9_fold_local_perspective_gamma": {
+      "status": "GAMMA05_SELECTED_ALL_FIVE_RDF232_FOLDS; SIGNIFICANT WHOLE_NOSE_SCAN_AND_REFRATIO GAINS LOCKED; BARYREF INCONCLUSIVE; NO_PRODUCT_CHANGE",
+      "gammaGrid": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "selectedGammaByFold": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "lockedGamma": 0.5,
+      "trainVsCachedB0": {
+        "whole": [
+          -0.7835706369630222,
+          -0.8338215154820474,
+          -0.7321596733968834
+        ],
+        "nose": [
+          -0.5677094716450264,
+          -0.6959828176888926,
+          -0.43740474990215805
+        ],
+        "scan": [
+          -0.9624730872696844,
+          -1.021964127775924,
+          -0.905381259283629
+        ],
+        "refRatioApe": [
+          -1.067250249714687,
+          -1.2131870376652685,
+          -0.9127829299147787
+        ],
+        "baryRefApe": [
+          -0.46345283039684954,
+          -0.6362123293609455,
+          -0.2868428927557222
+        ]
+      },
+      "lockedVsCachedB0": {
+        "whole": [
+          -0.8271697217767889,
+          -0.9298191081393848,
+          -0.721608013456518
+        ],
+        "nose": [
+          -0.7180987921628085,
+          -1.2460148188200864,
+          -0.17987353368239012
+        ],
+        "scan": [
+          -1.021171591498635,
+          -1.1331575418060476,
+          -0.8978663073344664
+        ],
+        "refRatioApe": [
+          -1.1760161573236638,
+          -1.746703016757965,
+          -0.6627929969267414
+        ],
+        "baryRefApe": [
+          -0.46097649227489124,
+          -1.234108378128572,
+          0.27090137926014984
+        ]
+      },
+      "trainFlipCountsPerGamma": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lockedFlipCountsPerGamma": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "result": "artifacts/agent2_colab_explorer/agent2_wave9_perspective_gamma_oof_locked_result.json",
+      "jobs": [
+        "20261227_220140_agent2_wave9_perspective_gamma_nested_oof_locked",
+        "20261227_220434_agent2_wave9_perspective_gamma_nested_oof_locked_strictnose",
+        "20261227_220714_agent2_wave9_perspective_gamma_compare_cached_b0"
+      ],
+      "trainPreGuardFlipsAtGamma05": 67,
+      "lockedPreGuardFlipsAtGamma05": 5,
+      "retainedFlips": 0,
+      "matchedProductionBaselineMaxDifference": 0.0,
+      "finalExactJob": "20261227_221340_agent2_wave9_exact_fuseshape_production_prior_rerun",
+      "finalGammaJob": "20261227_221639_agent2_wave9_perspective_gamma_production_prior_nested_cv"
+    }
+  },
+  "wave10Experiments": {
+    "agent2_wave10_3dwf_external_perspective_gamma05": {
+      "status": "EXTERNAL_3DWF_SIGNIFICANT_SYMMETRIC_SURFACE_GAIN; ZERO_FINAL_FLIPS; EVALUATION_ONLY",
+      "subjects": 92,
+      "meanB0SymmetricChamferPercentIOD": 11.499092656032948,
+      "meanCandidateSymmetricChamferPercentIOD": 11.159277440534394,
+      "pairedDeltaPercentIOD": -0.3398152154985499,
+      "ci95PercentIOD": [
+        -0.378758365979162,
+        -0.3007889040681697
+      ],
+      "preGuardFlips": 16,
+      "retainedFlips": 0,
+      "meanDisplacementRetention": 0.9974082708358765,
+      "trainingOrTuningOn3DWF": false,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave10_3dwf_perspective_gamma05_result.json",
+      "job": "20261227_222004_agent2_wave10_3dwf_external_perspective_gamma05"
+    }
+  },
+  "wave11Experiments": {
+    "agent2_wave11_fuseshape_gamma05_js_latency_proxy": {
+      "status": "PAIR_AND_BLEND_P95_EXCEEDS_95MS_TIER_A_BUDGET_BEFORE_TOPOLOGY_GUARD",
+      "subjects": 24,
+      "repetitionsPerSubject": 10,
+      "samples": [
+        {
+          "identity": "rdf232_001",
+          "offMs": 80.82306599999993,
+          "onMs": 81.09936799999991,
+          "pairAndBlendMs": 162.31260699999984,
+          "blendOnlyMs": 0.3901730000000043,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 80.589923,
+          "onMs": 81.69947699999989,
+          "pairAndBlendMs": 162.42210799999998,
+          "blendOnlyMs": 0.1327080000000933,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 80.20333699999992,
+          "onMs": 87.93684499999995,
+          "pairAndBlendMs": 168.25871600000005,
+          "blendOnlyMs": 0.11853400000018155,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 87.78785400000015,
+          "onMs": 89.93684200000007,
+          "pairAndBlendMs": 177.84372200000007,
+          "blendOnlyMs": 0.11902599999984886,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 81.67671100000007,
+          "onMs": 91.53503,
+          "pairAndBlendMs": 173.33274400000028,
+          "blendOnlyMs": 0.1210030000002007,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 80.15195300000005,
+          "onMs": 81.25417500000003,
+          "pairAndBlendMs": 161.52703800000018,
+          "blendOnlyMs": 0.12091000000009444,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 69.87543800000003,
+          "onMs": 69.36113899999964,
+          "pairAndBlendMs": 139.35689599999978,
+          "blendOnlyMs": 0.12031900000010864,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 69.32027999999991,
+          "onMs": 70.14950099999987,
+          "pairAndBlendMs": 139.59098099999983,
+          "blendOnlyMs": 0.12120000000004438,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 69.15065400000003,
+          "onMs": 70.48105399999986,
+          "pairAndBlendMs": 139.75099799999998,
+          "blendOnlyMs": 0.11929000000009182,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_001",
+          "offMs": 70.17239100000006,
+          "onMs": 70.00923600000033,
+          "pairAndBlendMs": 140.31162900000027,
+          "blendOnlyMs": 0.13000199999987672,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 68.59542100000044,
+          "onMs": 69.61517699999968,
+          "pairAndBlendMs": 138.33235100000002,
+          "blendOnlyMs": 0.12175299999989875,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 68.78501700000015,
+          "onMs": 69.1952309999997,
+          "pairAndBlendMs": 138.11227099999996,
+          "blendOnlyMs": 0.13202300000011746,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 69.26702000000023,
+          "onMs": 69.69884400000001,
+          "pairAndBlendMs": 139.09013499999992,
+          "blendOnlyMs": 0.1242709999996805,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 69.09964600000012,
+          "onMs": 70.64862100000028,
+          "pairAndBlendMs": 139.89958700000034,
+          "blendOnlyMs": 0.1513199999999415,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 69.53677599999992,
+          "onMs": 69.39082099999996,
+          "pairAndBlendMs": 139.05067999999937,
+          "blendOnlyMs": 0.12308299999949668,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 70.26315700000032,
+          "onMs": 69.69862699999976,
+          "pairAndBlendMs": 140.08878399999958,
+          "blendOnlyMs": 0.12699999999949796,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 68.95601299999998,
+          "onMs": 70.04242900000008,
+          "pairAndBlendMs": 139.1164179999996,
+          "blendOnlyMs": 0.117975999999544,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 68.58521099999962,
+          "onMs": 69.0080280000002,
+          "pairAndBlendMs": 137.7253039999996,
+          "blendOnlyMs": 0.13206499999978405,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 69.47646299999997,
+          "onMs": 69.43152499999997,
+          "pairAndBlendMs": 139.03215699999964,
+          "blendOnlyMs": 0.12416899999971065,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_011",
+          "offMs": 69.06502,
+          "onMs": 70.10335600000053,
+          "pairAndBlendMs": 139.29101000000082,
+          "blendOnlyMs": 0.12263400000028923,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 68.44059299999935,
+          "onMs": 69.07589900000039,
+          "pairAndBlendMs": 137.63578099999995,
+          "blendOnlyMs": 0.11928900000020803,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 69.36483299999963,
+          "onMs": 69.19442200000049,
+          "pairAndBlendMs": 138.68553699999939,
+          "blendOnlyMs": 0.12628199999926437,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 68.61080500000025,
+          "onMs": 70.14261199999964,
+          "pairAndBlendMs": 138.8766400000004,
+          "blendOnlyMs": 0.12322300000050745,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 68.50288899999941,
+          "onMs": 69.28383500000018,
+          "pairAndBlendMs": 137.91144799999984,
+          "blendOnlyMs": 0.12472400000024209,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 69.55908799999997,
+          "onMs": 69.14437700000053,
+          "pairAndBlendMs": 138.8265449999999,
+          "blendOnlyMs": 0.12307999999939057,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 69.09062599999925,
+          "onMs": 70.1004440000006,
+          "pairAndBlendMs": 139.31566199999997,
+          "blendOnlyMs": 0.1245920000001206,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 68.81051100000059,
+          "onMs": 69.426649,
+          "pairAndBlendMs": 138.35942700000032,
+          "blendOnlyMs": 0.12226699999973789,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 69.79306400000041,
+          "onMs": 69.25614899999982,
+          "pairAndBlendMs": 139.18272100000013,
+          "blendOnlyMs": 0.1335079999998925,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 68.86740199999986,
+          "onMs": 70.08160900000075,
+          "pairAndBlendMs": 139.07578999999987,
+          "blendOnlyMs": 0.12677899999926012,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_022",
+          "offMs": 68.38722599999983,
+          "onMs": 69.21238699999958,
+          "pairAndBlendMs": 137.7214959999992,
+          "blendOnlyMs": 0.1218829999997979,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 68.1600870000002,
+          "onMs": 67.36790399999973,
+          "pairAndBlendMs": 135.64769999999953,
+          "blendOnlyMs": 0.11970899999960238,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 68.48777100000007,
+          "onMs": 67.13951200000065,
+          "pairAndBlendMs": 135.7570310000001,
+          "blendOnlyMs": 0.12974799999938114,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 68.28394900000058,
+          "onMs": 67.979284,
+          "pairAndBlendMs": 136.38351800000055,
+          "blendOnlyMs": 0.12028499999996711,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 67.53278799999953,
+          "onMs": 67.90461800000048,
+          "pairAndBlendMs": 135.565971,
+          "blendOnlyMs": 0.1285649999999805,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 67.96261499999946,
+          "onMs": 67.49518200000057,
+          "pairAndBlendMs": 135.58007499999985,
+          "blendOnlyMs": 0.1222779999998238,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 68.14539700000023,
+          "onMs": 67.11760099999992,
+          "pairAndBlendMs": 135.39045299999998,
+          "blendOnlyMs": 0.12745499999982712,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 68.3528209999995,
+          "onMs": 68.16615000000002,
+          "pairAndBlendMs": 136.64351999999963,
+          "blendOnlyMs": 0.12454900000011548,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 67.54483099999925,
+          "onMs": 67.9837320000006,
+          "pairAndBlendMs": 135.6532669999997,
+          "blendOnlyMs": 0.12470399999983783,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 67.92399999999907,
+          "onMs": 67.42181000000164,
+          "pairAndBlendMs": 135.46969399999944,
+          "blendOnlyMs": 0.1238839999987249,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_032",
+          "offMs": 68.28057799999988,
+          "onMs": 67.3647060000003,
+          "pairAndBlendMs": 135.76707200000055,
+          "blendOnlyMs": 0.12178800000037882,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 68.04221099999995,
+          "onMs": 68.07990199999949,
+          "pairAndBlendMs": 136.24284799999987,
+          "blendOnlyMs": 0.12073500000042259,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 68.87097999999969,
+          "onMs": 69.91711900000155,
+          "pairAndBlendMs": 138.91182500000104,
+          "blendOnlyMs": 0.12372599999980594,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 67.64327799999955,
+          "onMs": 68.91836400000102,
+          "pairAndBlendMs": 136.6880689999998,
+          "blendOnlyMs": 0.12642699999923934,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 68.30913599999985,
+          "onMs": 68.15295200000037,
+          "pairAndBlendMs": 136.58360999999968,
+          "blendOnlyMs": 0.12152199999945879,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 68.20866500000011,
+          "onMs": 67.79287999999906,
+          "pairAndBlendMs": 136.12691099999938,
+          "blendOnlyMs": 0.1253660000002128,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 67.91103499999917,
+          "onMs": 69.15311099999963,
+          "pairAndBlendMs": 137.20781299999908,
+          "blendOnlyMs": 0.14366700000027777,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 67.69035799999983,
+          "onMs": 68.8411759999999,
+          "pairAndBlendMs": 136.65272200000072,
+          "blendOnlyMs": 0.12118800000098418,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 68.02720299999964,
+          "onMs": 69.55241800000113,
+          "pairAndBlendMs": 137.70307500000126,
+          "blendOnlyMs": 0.12345400000049267,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 68.5486920000003,
+          "onMs": 67.85731099999975,
+          "pairAndBlendMs": 136.55825800000093,
+          "blendOnlyMs": 0.15225500000087777,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_043",
+          "offMs": 68.2912379999998,
+          "onMs": 68.57338999999956,
+          "pairAndBlendMs": 136.99309100000028,
+          "blendOnlyMs": 0.12846300000092015,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 67.65522400000009,
+          "onMs": 68.75536999999895,
+          "pairAndBlendMs": 136.5397529999991,
+          "blendOnlyMs": 0.1291590000000724,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 67.19276399999944,
+          "onMs": 68.65994200000023,
+          "pairAndBlendMs": 135.97704599999997,
+          "blendOnlyMs": 0.1243400000003021,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 68.23795399999835,
+          "onMs": 67.94895700000052,
+          "pairAndBlendMs": 136.32084199999917,
+          "blendOnlyMs": 0.13393100000030245,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 68.50516700000117,
+          "onMs": 68.95762999999897,
+          "pairAndBlendMs": 137.58289500000137,
+          "blendOnlyMs": 0.12009800000123505,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 67.79038199999923,
+          "onMs": 68.78476700000101,
+          "pairAndBlendMs": 136.6994169999998,
+          "blendOnlyMs": 0.12426799999957439,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 67.44532900000013,
+          "onMs": 69.03155700000025,
+          "pairAndBlendMs": 136.59956299999976,
+          "blendOnlyMs": 0.12267699999938486,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 68.2204469999997,
+          "onMs": 78.75123299999905,
+          "pairAndBlendMs": 147.09256899999855,
+          "blendOnlyMs": 0.1208889999998064,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 78.87994600000093,
+          "onMs": 80.069782999999,
+          "pairAndBlendMs": 159.0723309999994,
+          "blendOnlyMs": 0.12260199999946053,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 68.34446899999966,
+          "onMs": 68.59194000000025,
+          "pairAndBlendMs": 137.0604800000001,
+          "blendOnlyMs": 0.12407100000018545,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_053",
+          "offMs": 67.51219100000162,
+          "onMs": 69.00077699999929,
+          "pairAndBlendMs": 136.6387760000016,
+          "blendOnlyMs": 0.12580800000068848,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 67.31419300000016,
+          "onMs": 68.25841600000058,
+          "pairAndBlendMs": 135.6962569999996,
+          "blendOnlyMs": 0.123647999998866,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 68.15973099999974,
+          "onMs": 68.15202000000136,
+          "pairAndBlendMs": 136.4377450000011,
+          "blendOnlyMs": 0.1259939999999915,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 68.43221699999958,
+          "onMs": 67.54918100000032,
+          "pairAndBlendMs": 136.10371400000076,
+          "blendOnlyMs": 0.12231600000086473,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 69.29865500000051,
+          "onMs": 68.890265,
+          "pairAndBlendMs": 138.31503300000077,
+          "blendOnlyMs": 0.1261130000002595,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 68.07263000000057,
+          "onMs": 68.9345859999994,
+          "pairAndBlendMs": 137.13081099999908,
+          "blendOnlyMs": 0.1235949999991135,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 67.60494000000108,
+          "onMs": 68.66609900000003,
+          "pairAndBlendMs": 136.3987649999999,
+          "blendOnlyMs": 0.12772599999880185,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 68.77308599999924,
+          "onMs": 67.66466000000037,
+          "pairAndBlendMs": 136.5626460000003,
+          "blendOnlyMs": 0.12490000000070722,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 68.68777899999986,
+          "onMs": 69.23135799999909,
+          "pairAndBlendMs": 138.04160000000047,
+          "blendOnlyMs": 0.12246300000151678,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 67.3481670000001,
+          "onMs": 68.4899260000002,
+          "pairAndBlendMs": 135.96027700000013,
+          "blendOnlyMs": 0.12218399999983376,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_063",
+          "offMs": 67.85940999999912,
+          "onMs": 68.40481300000101,
+          "pairAndBlendMs": 136.4001360000002,
+          "blendOnlyMs": 0.13591300000007323,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 68.9164980000005,
+          "onMs": 68.00559299999986,
+          "pairAndBlendMs": 137.05668500000138,
+          "blendOnlyMs": 0.13459400000101596,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 71.5992839999999,
+          "onMs": 70.98240900000019,
+          "pairAndBlendMs": 142.7059879999997,
+          "blendOnlyMs": 0.1242949999996199,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 68.70449000000008,
+          "onMs": 69.55949499999952,
+          "pairAndBlendMs": 138.39461200000005,
+          "blendOnlyMs": 0.1306270000004588,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 68.1098349999993,
+          "onMs": 69.81501799999933,
+          "pairAndBlendMs": 138.05229099999997,
+          "blendOnlyMs": 0.12743800000134797,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 68.87523200000032,
+          "onMs": 68.31140400000004,
+          "pairAndBlendMs": 137.31087399999888,
+          "blendOnlyMs": 0.12423799999851326,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 68.68822200000068,
+          "onMs": 69.70450999999957,
+          "pairAndBlendMs": 138.53519700000106,
+          "blendOnlyMs": 0.14246500000081141,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 68.3945789999998,
+          "onMs": 69.33105799999976,
+          "pairAndBlendMs": 137.8493699999999,
+          "blendOnlyMs": 0.1237330000003567,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 67.62926799999877,
+          "onMs": 69.40433900000062,
+          "pairAndBlendMs": 137.18355200000042,
+          "blendOnlyMs": 0.14994500000102562,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 69.3778970000003,
+          "onMs": 81.95463800000107,
+          "pairAndBlendMs": 151.4532100000015,
+          "blendOnlyMs": 0.12067500000011933,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_073",
+          "offMs": 69.05674699999872,
+          "onMs": 69.01945599999999,
+          "pairAndBlendMs": 138.20055700000012,
+          "blendOnlyMs": 0.12435400000140362,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 67.7717479999992,
+          "onMs": 68.8343590000004,
+          "pairAndBlendMs": 136.74022200000036,
+          "blendOnlyMs": 0.1341150000007474,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 68.9749869999996,
+          "onMs": 68.45892900000035,
+          "pairAndBlendMs": 137.55709899999965,
+          "blendOnlyMs": 0.12318299999969895,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 68.65894399999888,
+          "onMs": 69.18072400000165,
+          "pairAndBlendMs": 137.96337299999868,
+          "blendOnlyMs": 0.12370499999815365,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 68.24373399999968,
+          "onMs": 69.27668500000073,
+          "pairAndBlendMs": 137.6483240000016,
+          "blendOnlyMs": 0.1279050000011921,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 67.9647100000002,
+          "onMs": 69.2799840000007,
+          "pairAndBlendMs": 137.3712630000009,
+          "blendOnlyMs": 0.1265690000000177,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 68.70406000000003,
+          "onMs": 68.33476299999893,
+          "pairAndBlendMs": 137.16623299999992,
+          "blendOnlyMs": 0.12741000000096392,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 68.63810799999919,
+          "onMs": 69.07351099999869,
+          "pairAndBlendMs": 137.83208599999853,
+          "blendOnlyMs": 0.12046700000064448,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 68.1020040000003,
+          "onMs": 68.95079999999871,
+          "pairAndBlendMs": 137.17608499999915,
+          "blendOnlyMs": 0.12328100000013364,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 67.40255899999829,
+          "onMs": 69.22850299999845,
+          "pairAndBlendMs": 136.75455999999758,
+          "blendOnlyMs": 0.12349800000083633,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_083",
+          "offMs": 68.25861599999917,
+          "onMs": 67.74126299999989,
+          "pairAndBlendMs": 136.1217660000002,
+          "blendOnlyMs": 0.12188700000115205,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 71.03082100000029,
+          "onMs": 70.6454470000026,
+          "pairAndBlendMs": 141.68485800000053,
+          "blendOnlyMs": 0.008589999997639097,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 71.24240600000121,
+          "onMs": 72.0720020000008,
+          "pairAndBlendMs": 143.32342300000164,
+          "blendOnlyMs": 0.00901499999963562,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 72.32572000000073,
+          "onMs": 69.85757499999818,
+          "pairAndBlendMs": 142.1919080000007,
+          "blendOnlyMs": 0.00861300000178744,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 71.27538800000184,
+          "onMs": 71.14898299999913,
+          "pairAndBlendMs": 142.43235000000277,
+          "blendOnlyMs": 0.007979000001796521,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 70.65265999999974,
+          "onMs": 70.23754200000258,
+          "pairAndBlendMs": 140.89919100000043,
+          "blendOnlyMs": 0.008988999998109648,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 70.72584099999949,
+          "onMs": 71.02181100000234,
+          "pairAndBlendMs": 141.75650400000086,
+          "blendOnlyMs": 0.008851999999023974,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 70.45570499999667,
+          "onMs": 70.35931700000219,
+          "pairAndBlendMs": 140.83417499999996,
+          "blendOnlyMs": 0.019153000001097098,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 72.84176700000171,
+          "onMs": 69.28281399999833,
+          "pairAndBlendMs": 142.13229800000045,
+          "blendOnlyMs": 0.007717000000411645,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 67.54534000000058,
+          "onMs": 68.88081700000112,
+          "pairAndBlendMs": 136.4341319999985,
+          "blendOnlyMs": 0.0079749999968044,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_093",
+          "offMs": 68.12173600000096,
+          "onMs": 67.95521799999915,
+          "pairAndBlendMs": 136.08523100000093,
+          "blendOnlyMs": 0.00827700000081677,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 68.64134199999899,
+          "onMs": 68.23740499999985,
+          "pairAndBlendMs": 136.88717600000018,
+          "blendOnlyMs": 0.008429000001342501,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 68.95496099999946,
+          "onMs": 68.21832699999868,
+          "pairAndBlendMs": 137.18107400000008,
+          "blendOnlyMs": 0.007786000001942739,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 68.81189399999857,
+          "onMs": 68.88113800000065,
+          "pairAndBlendMs": 137.70077799999854,
+          "blendOnlyMs": 0.007745999999315245,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 67.92114500000025,
+          "onMs": 68.49353400000109,
+          "pairAndBlendMs": 136.42296200000055,
+          "blendOnlyMs": 0.008282999999210006,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 68.50505600000179,
+          "onMs": 67.7004769999985,
+          "pairAndBlendMs": 136.21358099999998,
+          "blendOnlyMs": 0.008047999999689637,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 68.68749199999729,
+          "onMs": 68.18747799999983,
+          "pairAndBlendMs": 136.88392999999996,
+          "blendOnlyMs": 0.008960000002844026,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 68.97618599999987,
+          "onMs": 69.57484399999885,
+          "pairAndBlendMs": 138.5588319999988,
+          "blendOnlyMs": 0.007802000000083353,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 67.60193399999844,
+          "onMs": 68.53197100000034,
+          "pairAndBlendMs": 136.14316199999666,
+          "blendOnlyMs": 0.00925699999788776,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 68.29987500000061,
+          "onMs": 67.85836399999971,
+          "pairAndBlendMs": 136.16621600000144,
+          "blendOnlyMs": 0.00797700000111945,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_105",
+          "offMs": 68.46540000000095,
+          "onMs": 67.86053299999912,
+          "pairAndBlendMs": 136.33465799999976,
+          "blendOnlyMs": 0.008724999999685679,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 67.99806099999842,
+          "onMs": 67.546198,
+          "pairAndBlendMs": 135.55235999999786,
+          "blendOnlyMs": 0.008100999999442138,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 68.43211799999699,
+          "onMs": 68.39150100000188,
+          "pairAndBlendMs": 136.8312619999997,
+          "blendOnlyMs": 0.00764300000082585,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 67.40216399999917,
+          "onMs": 68.5540800000017,
+          "pairAndBlendMs": 135.96449500000017,
+          "blendOnlyMs": 0.008250999999290798,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 68.41813899999761,
+          "onMs": 67.73094499999934,
+          "pairAndBlendMs": 136.15699799999857,
+          "blendOnlyMs": 0.00791400000161957,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 68.16300500000216,
+          "onMs": 67.93364799999836,
+          "pairAndBlendMs": 136.10440400000152,
+          "blendOnlyMs": 0.007751000001007924,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 67.99794100000145,
+          "onMs": 68.48053000000073,
+          "pairAndBlendMs": 136.48643100000118,
+          "blendOnlyMs": 0.00795999999900232,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 67.48308199999883,
+          "onMs": 68.37832799999887,
+          "pairAndBlendMs": 135.86943999999858,
+          "blendOnlyMs": 0.00803000000087195,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 67.3317449999995,
+          "onMs": 68.45147200000065,
+          "pairAndBlendMs": 135.79126499999984,
+          "blendOnlyMs": 0.008047999999689637,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 67.91813299999922,
+          "onMs": 67.99479900000006,
+          "pairAndBlendMs": 135.9210869999988,
+          "blendOnlyMs": 0.008154999999533175,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_115",
+          "offMs": 68.25262600000133,
+          "onMs": 68.33041299999968,
+          "pairAndBlendMs": 136.59155100000135,
+          "blendOnlyMs": 0.008512000000337139,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 68.33839600000283,
+          "onMs": 68.77353799999764,
+          "pairAndBlendMs": 137.11993799999982,
+          "blendOnlyMs": 0.008003999999345979,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 67.42514099999971,
+          "onMs": 69.40618099999847,
+          "pairAndBlendMs": 136.84004300000015,
+          "blendOnlyMs": 0.008721000001969514,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 67.60016200000246,
+          "onMs": 68.73817099999724,
+          "pairAndBlendMs": 136.34695000000283,
+          "blendOnlyMs": 0.008617000003141584,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 68.31544900000154,
+          "onMs": 68.01985299999797,
+          "pairAndBlendMs": 136.34382499999992,
+          "blendOnlyMs": 0.008523000000423053,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 68.70565999999963,
+          "onMs": 68.44836299999952,
+          "pairAndBlendMs": 137.16146200000003,
+          "blendOnlyMs": 0.007439000000886153,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 68.03869399999894,
+          "onMs": 68.44092200000159,
+          "pairAndBlendMs": 136.48798299999908,
+          "blendOnlyMs": 0.008366999998543179,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 67.493731999999,
+          "onMs": 68.62029600000096,
+          "pairAndBlendMs": 136.1226229999993,
+          "blendOnlyMs": 0.008594999999331776,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 68.07324999999764,
+          "onMs": 67.86031500000172,
+          "pairAndBlendMs": 135.94126200000028,
+          "blendOnlyMs": 0.007697000000916887,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 68.12002600000051,
+          "onMs": 67.81497599999784,
+          "pairAndBlendMs": 135.9436370000003,
+          "blendOnlyMs": 0.00863500000195927,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_125",
+          "offMs": 68.1368020000009,
+          "onMs": 68.37893599999734,
+          "pairAndBlendMs": 136.52415699999983,
+          "blendOnlyMs": 0.008419000001595123,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 68.79732100000183,
+          "onMs": 68.2037539999983,
+          "pairAndBlendMs": 137.01116000000184,
+          "blendOnlyMs": 0.010085000001708977,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 69.36703699999998,
+          "onMs": 69.55300100000022,
+          "pairAndBlendMs": 138.92770499999824,
+          "blendOnlyMs": 0.007666999998036772,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 67.79780000000028,
+          "onMs": 69.14091700000063,
+          "pairAndBlendMs": 136.9471850000009,
+          "blendOnlyMs": 0.00846799999999348,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 68.36849200000142,
+          "onMs": 68.99604800000088,
+          "pairAndBlendMs": 137.37423000000126,
+          "blendOnlyMs": 0.00968999999895459,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 68.94299300000057,
+          "onMs": 68.17243199999939,
+          "pairAndBlendMs": 137.12460099999953,
+          "blendOnlyMs": 0.009175999999570195,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 68.71603600000162,
+          "onMs": 68.66078700000071,
+          "pairAndBlendMs": 137.38500900000145,
+          "blendOnlyMs": 0.008185999999113847,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 68.03509900000063,
+          "onMs": 69.1350190000012,
+          "pairAndBlendMs": 137.17822300000262,
+          "blendOnlyMs": 0.00810500000079628,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 68.32490300000063,
+          "onMs": 68.91131699999823,
+          "pairAndBlendMs": 137.2458399999996,
+          "blendOnlyMs": 0.00962000000072294,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 68.77651400000104,
+          "onMs": 68.09197299999869,
+          "pairAndBlendMs": 136.87748199999987,
+          "blendOnlyMs": 0.008995000000140863,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_136",
+          "offMs": 68.56824299999789,
+          "onMs": 68.75084700000298,
+          "pairAndBlendMs": 137.3267909999995,
+          "blendOnlyMs": 0.007700999998633051,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 68.11781500000143,
+          "onMs": 68.31203800000003,
+          "pairAndBlendMs": 136.4371769999998,
+          "blendOnlyMs": 0.00732399999833433,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 69.68801899999744,
+          "onMs": 71.97421899999972,
+          "pairAndBlendMs": 141.67059199999858,
+          "blendOnlyMs": 0.008354000001418171,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 68.38160799999969,
+          "onMs": 69.39683800000057,
+          "pairAndBlendMs": 137.78713499999867,
+          "blendOnlyMs": 0.008688999998412328,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 68.553820000001,
+          "onMs": 68.4182839999994,
+          "pairAndBlendMs": 136.98010000000068,
+          "blendOnlyMs": 0.007996000000275671,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 68.59878799999933,
+          "onMs": 69.5183419999994,
+          "pairAndBlendMs": 138.12564999999813,
+          "blendOnlyMs": 0.008519999999407446,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 67.9453250000006,
+          "onMs": 69.83523599999899,
+          "pairAndBlendMs": 137.78851700000087,
+          "blendOnlyMs": 0.007956000001286156,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 68.45294300000023,
+          "onMs": 69.24657299999672,
+          "pairAndBlendMs": 137.70787299999938,
+          "blendOnlyMs": 0.008357000002433779,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 68.98136000000159,
+          "onMs": 68.8081319999983,
+          "pairAndBlendMs": 137.79794200000106,
+          "blendOnlyMs": 0.008450000001175795,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 69.82497499999954,
+          "onMs": 70.21797299999889,
+          "pairAndBlendMs": 140.05115699999806,
+          "blendOnlyMs": 0.008208999999624211,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_148",
+          "offMs": 68.36573700000008,
+          "onMs": 68.96215600000141,
+          "pairAndBlendMs": 137.33703100000275,
+          "blendOnlyMs": 0.009138000001257751,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 69.01387400000021,
+          "onMs": 68.72505900000033,
+          "pairAndBlendMs": 137.74671300000045,
+          "blendOnlyMs": 0.007779999999911524,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 67.85252500000206,
+          "onMs": 69.77887999999803,
+          "pairAndBlendMs": 137.63901500000065,
+          "blendOnlyMs": 0.007610000000568107,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 68.18262200000026,
+          "onMs": 68.38621400000193,
+          "pairAndBlendMs": 136.57744900000034,
+          "blendOnlyMs": 0.008612999998149462,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 69.22910499999853,
+          "onMs": 68.92396700000245,
+          "pairAndBlendMs": 138.16079099999843,
+          "blendOnlyMs": 0.007718999997450737,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 67.94855099999768,
+          "onMs": 68.56157600000006,
+          "pairAndBlendMs": 136.51752699999997,
+          "blendOnlyMs": 0.007400000002235174,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 68.80979200000002,
+          "onMs": 69.25217699999848,
+          "pairAndBlendMs": 138.07014699999854,
+          "blendOnlyMs": 0.00817800000004354,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 69.09300599999915,
+          "onMs": 67.2102530000011,
+          "pairAndBlendMs": 136.31074100000114,
+          "blendOnlyMs": 0.007482000000891276,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 68.1197310000025,
+          "onMs": 69.15829799999847,
+          "pairAndBlendMs": 137.2868550000021,
+          "blendOnlyMs": 0.00882600000113598,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 67.57117899999866,
+          "onMs": 67.90686999999889,
+          "pairAndBlendMs": 135.48602100000062,
+          "blendOnlyMs": 0.00797200000306475,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_158",
+          "offMs": 67.10585199999696,
+          "onMs": 68.35921299999973,
+          "pairAndBlendMs": 135.47340199999962,
+          "blendOnlyMs": 0.008337000002939021,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 67.40706800000044,
+          "onMs": 68.74112599999717,
+          "pairAndBlendMs": 136.15599799999836,
+          "blendOnlyMs": 0.007804000000760425,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 68.48241599999892,
+          "onMs": 68.11539400000038,
+          "pairAndBlendMs": 136.60590799999773,
+          "blendOnlyMs": 0.00809799999842653,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 68.86991200000193,
+          "onMs": 68.82421599999725,
+          "pairAndBlendMs": 137.70271599999978,
+          "blendOnlyMs": 0.008588000000600005,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 67.32380199999898,
+          "onMs": 68.33118299999842,
+          "pairAndBlendMs": 135.6641070000005,
+          "blendOnlyMs": 0.009122000003117137,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 67.79738300000099,
+          "onMs": 69.20921199999793,
+          "pairAndBlendMs": 137.01495299999806,
+          "blendOnlyMs": 0.008357999999134336,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 68.08945700000186,
+          "onMs": 67.73701699999947,
+          "pairAndBlendMs": 135.8344180000022,
+          "blendOnlyMs": 0.007944000000861706,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 68.27401399999872,
+          "onMs": 68.26701899999898,
+          "pairAndBlendMs": 136.5554979999979,
+          "blendOnlyMs": 0.014465000000200234,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 67.34584499999983,
+          "onMs": 68.56404599999951,
+          "pairAndBlendMs": 135.9179920000024,
+          "blendOnlyMs": 0.008101000003080117,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 67.19620999999825,
+          "onMs": 68.42599999999948,
+          "pairAndBlendMs": 135.63038799999777,
+          "blendOnlyMs": 0.00817800000004354,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_169",
+          "offMs": 68.31022099999973,
+          "onMs": 68.30206499999986,
+          "pairAndBlendMs": 136.61994299999787,
+          "blendOnlyMs": 0.007656999998289393,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 67.82834899999943,
+          "onMs": 67.71284300000116,
+          "pairAndBlendMs": 135.54991199999859,
+          "blendOnlyMs": 0.008719999997993,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 68.02122400000007,
+          "onMs": 67.45125299999927,
+          "pairAndBlendMs": 135.48073400000067,
+          "blendOnlyMs": 0.008257000001322012,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 68.84036899999774,
+          "onMs": 68.569362000002,
+          "pairAndBlendMs": 137.41885799999727,
+          "blendOnlyMs": 0.009126999997533858,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 67.86482299999625,
+          "onMs": 69.41573500000231,
+          "pairAndBlendMs": 137.2891479999962,
+          "blendOnlyMs": 0.008589999997639097,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 68.95051699999749,
+          "onMs": 68.6417220000003,
+          "pairAndBlendMs": 137.60043700000097,
+          "blendOnlyMs": 0.008198000003176276,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 68.71926900000108,
+          "onMs": 68.40899399999762,
+          "pairAndBlendMs": 137.13722899999993,
+          "blendOnlyMs": 0.008966000001237262,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 68.9836060000016,
+          "onMs": 68.90260499999567,
+          "pairAndBlendMs": 137.89783599999646,
+          "blendOnlyMs": 0.011624999999185093,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 67.14958699999988,
+          "onMs": 68.24522000000434,
+          "pairAndBlendMs": 135.40377699999954,
+          "blendOnlyMs": 0.008969999995315447,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 68.14675899999565,
+          "onMs": 67.9940659999993,
+          "pairAndBlendMs": 136.1492569999973,
+          "blendOnlyMs": 0.008432000002358109,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_180",
+          "offMs": 68.6603929999983,
+          "onMs": 68.02713299999596,
+          "pairAndBlendMs": 136.6955569999991,
+          "blendOnlyMs": 0.008031000004848465,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 68.0001740000007,
+          "onMs": 67.89306199999555,
+          "pairAndBlendMs": 135.90116899999703,
+          "blendOnlyMs": 0.007933000000775792,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 67.97918399999617,
+          "onMs": 68.15298600000096,
+          "pairAndBlendMs": 136.13985700000194,
+          "blendOnlyMs": 0.007687000004807487,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 67.37040400000114,
+          "onMs": 68.3825199999992,
+          "pairAndBlendMs": 135.7607960000023,
+          "blendOnlyMs": 0.007872000001952983,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 67.07515100000455,
+          "onMs": 68.20434399999795,
+          "pairAndBlendMs": 135.2878720000008,
+          "blendOnlyMs": 0.008376999998290557,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 68.01878799999395,
+          "onMs": 67.6210080000019,
+          "pairAndBlendMs": 135.64790999999968,
+          "blendOnlyMs": 0.008114000003843103,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 68.60559800000192,
+          "onMs": 68.4959069999968,
+          "pairAndBlendMs": 137.1103790000052,
+          "blendOnlyMs": 0.00887400000647176,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 67.74284600000101,
+          "onMs": 79.10551599999599,
+          "pairAndBlendMs": 146.8564469999983,
+          "blendOnlyMs": 0.008085000001301523,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 68.6852859999999,
+          "onMs": 69.68076699999801,
+          "pairAndBlendMs": 138.37451500000316,
+          "blendOnlyMs": 0.008462000005238224,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 67.70576699999947,
+          "onMs": 68.82897700000467,
+          "pairAndBlendMs": 136.54335100000026,
+          "blendOnlyMs": 0.008606999996118248,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_190",
+          "offMs": 67.9206720000002,
+          "onMs": 68.88609300000098,
+          "pairAndBlendMs": 136.81473800000094,
+          "blendOnlyMs": 0.007972999999765307,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 67.4648659999948,
+          "onMs": 68.6509870000009,
+          "pairAndBlendMs": 136.12408099999448,
+          "blendOnlyMs": 0.008227999998780433,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 68.98746099999698,
+          "onMs": 68.1617929999993,
+          "pairAndBlendMs": 137.15726999999606,
+          "blendOnlyMs": 0.008015999999770429,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 69.16451999999845,
+          "onMs": 68.32735800000228,
+          "pairAndBlendMs": 137.49967800000013,
+          "blendOnlyMs": 0.007799999999406282,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 68.20172200000525,
+          "onMs": 68.56623299999774,
+          "pairAndBlendMs": 136.77622500000143,
+          "blendOnlyMs": 0.00826999999844702,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 67.47428100000252,
+          "onMs": 68.69208699999581,
+          "pairAndBlendMs": 136.1743559999959,
+          "blendOnlyMs": 0.007987999997567385,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 68.25884700000461,
+          "onMs": 67.63876899999741,
+          "pairAndBlendMs": 135.90486700000474,
+          "blendOnlyMs": 0.00725100000272505,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 67.95235500000126,
+          "onMs": 68.82700900000054,
+          "pairAndBlendMs": 136.7876630000028,
+          "blendOnlyMs": 0.008299000000988599,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 67.54797800000233,
+          "onMs": 68.45930999999837,
+          "pairAndBlendMs": 136.0157210000034,
+          "blendOnlyMs": 0.008433000002696645,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 67.76605600000039,
+          "onMs": 68.77881500000512,
+          "pairAndBlendMs": 136.5526100000061,
+          "blendOnlyMs": 0.007739000000583474,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_200",
+          "offMs": 68.57430699999531,
+          "onMs": 68.58759400000417,
+          "pairAndBlendMs": 137.1698929999984,
+          "blendOnlyMs": 0.007991999998921528,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 68.70403399999486,
+          "onMs": 67.99125500000082,
+          "pairAndBlendMs": 136.70434899999964,
+          "blendOnlyMs": 0.009060000003955793,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 68.7894460000025,
+          "onMs": 69.17656800000259,
+          "pairAndBlendMs": 137.97425600000133,
+          "blendOnlyMs": 0.008241999996243976,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 67.44680700000026,
+          "onMs": 68.71964199999638,
+          "pairAndBlendMs": 136.1746439999988,
+          "blendOnlyMs": 0.008195000002160668,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 68.58518000000186,
+          "onMs": 68.74705600000016,
+          "pairAndBlendMs": 137.3411780000024,
+          "blendOnlyMs": 0.008942000000388362,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 68.74314500000037,
+          "onMs": 67.74930699999823,
+          "pairAndBlendMs": 136.50066499999957,
+          "blendOnlyMs": 0.008213000000978354,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 68.47671899999841,
+          "onMs": 68.34169200000179,
+          "pairAndBlendMs": 136.82583099999465,
+          "blendOnlyMs": 0.007419999994453974,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 67.84621499999776,
+          "onMs": 68.63346699999965,
+          "pairAndBlendMs": 136.48752499999682,
+          "blendOnlyMs": 0.007842999999411404,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 68.7049229999975,
+          "onMs": 67.91199800000322,
+          "pairAndBlendMs": 136.62574199999654,
+          "blendOnlyMs": 0.008820999995805323,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 68.34275300000445,
+          "onMs": 68.05103799999779,
+          "pairAndBlendMs": 136.4018189999988,
+          "blendOnlyMs": 0.0080279999965569,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_210",
+          "offMs": 68.27757099999872,
+          "onMs": 68.84483100000216,
+          "pairAndBlendMs": 137.13053399999626,
+          "blendOnlyMs": 0.008131999995384831,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 68.51431800000137,
+          "onMs": 68.96327900000324,
+          "pairAndBlendMs": 137.48553800000082,
+          "blendOnlyMs": 0.00794099999620812,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 68.0082870000042,
+          "onMs": 73.78657499999827,
+          "pairAndBlendMs": 141.80383000000438,
+          "blendOnlyMs": 0.008968000001914334,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 69.44672800000262,
+          "onMs": 68.31491200000164,
+          "pairAndBlendMs": 137.77044900000328,
+          "blendOnlyMs": 0.008808999999018852,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 69.06728800000565,
+          "onMs": 68.35595899999316,
+          "pairAndBlendMs": 137.43246500000532,
+          "blendOnlyMs": 0.009218000006512739,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 68.56441000000632,
+          "onMs": 68.50430999999662,
+          "pairAndBlendMs": 137.07677900000272,
+          "blendOnlyMs": 0.008058999999775551,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 68.48195199999464,
+          "onMs": 68.65786300000036,
+          "pairAndBlendMs": 137.14782799999375,
+          "blendOnlyMs": 0.008012999998754822,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 68.51958600000216,
+          "onMs": 67.89100699999835,
+          "pairAndBlendMs": 136.41877199999726,
+          "blendOnlyMs": 0.008178999996744096,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 68.24487800000497,
+          "onMs": 67.98592300000018,
+          "pairAndBlendMs": 136.2390910000031,
+          "blendOnlyMs": 0.008289999997941777,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 68.41057300000102,
+          "onMs": 68.81309599999804,
+          "pairAndBlendMs": 137.23221100000228,
+          "blendOnlyMs": 0.008542000003217254,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_221",
+          "offMs": 67.62878900000214,
+          "onMs": 68.99335099999735,
+          "pairAndBlendMs": 136.63023699999758,
+          "blendOnlyMs": 0.008096999998087995,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 67.61529799999698,
+          "onMs": 68.55951600000117,
+          "pairAndBlendMs": 136.18272799999977,
+          "blendOnlyMs": 0.00791400000161957,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 68.07972399999562,
+          "onMs": 67.74485900000582,
+          "pairAndBlendMs": 135.83241099999577,
+          "blendOnlyMs": 0.007827999994333368,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 68.0175109999982,
+          "onMs": 68.4591419999997,
+          "pairAndBlendMs": 136.48450500000035,
+          "blendOnlyMs": 0.007852000002458226,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 67.78568999999698,
+          "onMs": 68.40650400000595,
+          "pairAndBlendMs": 136.20078900000226,
+          "blendOnlyMs": 0.008594999999331776,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 67.58290900000429,
+          "onMs": 69.02916600000026,
+          "pairAndBlendMs": 136.62100199999986,
+          "blendOnlyMs": 0.008926999995310325,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 68.30995999999868,
+          "onMs": 68.19647599999735,
+          "pairAndBlendMs": 136.51449699999648,
+          "blendOnlyMs": 0.008061000000452623,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 68.40797800000291,
+          "onMs": 68.68677899999602,
+          "pairAndBlendMs": 137.1026520000014,
+          "blendOnlyMs": 0.007895000002463348,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 68.16679100000329,
+          "onMs": 68.8070710000029,
+          "pairAndBlendMs": 136.98241200000484,
+          "blendOnlyMs": 0.008549999998649582,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 67.88018600000214,
+          "onMs": 68.56863299999532,
+          "pairAndBlendMs": 136.45688399999926,
+          "blendOnlyMs": 0.008065000001806766,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_232",
+          "offMs": 68.19052299999748,
+          "onMs": 67.95863600000303,
+          "pairAndBlendMs": 136.15776000000187,
+          "blendOnlyMs": 0.00860100000136299,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 67.9382620000033,
+          "onMs": 68.07482799999707,
+          "pairAndBlendMs": 136.02180700000463,
+          "blendOnlyMs": 0.00871700000425335,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 68.76976499999728,
+          "onMs": 69.23754500000359,
+          "pairAndBlendMs": 138.0154509999993,
+          "blendOnlyMs": 0.008140999998431653,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 67.33920500000386,
+          "onMs": 68.55074400000012,
+          "pairAndBlendMs": 135.89817900000344,
+          "blendOnlyMs": 0.008229999999457505,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 68.80463999999483,
+          "onMs": 67.603492000002,
+          "pairAndBlendMs": 136.41607799999474,
+          "blendOnlyMs": 0.007945999997900799,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 68.22025199999916,
+          "onMs": 67.64073899999494,
+          "pairAndBlendMs": 135.86901899999793,
+          "blendOnlyMs": 0.008028000003832858,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 68.12078300000576,
+          "onMs": 68.20662399999856,
+          "pairAndBlendMs": 136.33548200000223,
+          "blendOnlyMs": 0.008074999997916166,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 67.55181100000482,
+          "onMs": 68.65941000000021,
+          "pairAndBlendMs": 136.21837500000402,
+          "blendOnlyMs": 0.007153999998990912,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 68.29471700000431,
+          "onMs": 68.23157799999899,
+          "pairAndBlendMs": 136.53449499999988,
+          "blendOnlyMs": 0.00819999999657739,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 67.60913000000437,
+          "onMs": 68.37739299999521,
+          "pairAndBlendMs": 135.99499900000228,
+          "blendOnlyMs": 0.008476000002701767,
+          "finite": true
+        },
+        {
+          "identity": "rdf232_243",
+          "offMs": 68.03631499999756,
+          "onMs": 68.72070800000074,
+          "pairAndBlendMs": 136.7652589999998,
+          "blendOnlyMs": 0.00823600000148872,
+          "finite": true
+        }
+      ],
+      "singleOffP95Ms": 71.03082100000029,
+      "singleOnP95Ms": 71.97421899999972,
+      "pairAndBlendP50Ms": 136.88717600000018,
+      "pairAndBlendP95Ms": 142.43235000000277,
+      "blendOnlyP95Ms": 0.13206499999978405,
+      "browserOrMobileMeasured": false,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave11_fuseshape_js_latency_result.json",
+      "job": "20261227_222444_agent2_wave11_fuseshape_gamma05_js_latency_proxy"
+    }
+  },
+  "wave12Experiments": {
+    "agent2_wave12_singlepass_half_strength_perspective": {
+      "status": "RDF232_AND_RDF11_SIGNIFICANT_WHOLE_NOSE_SCAN_REFRATIO_GAINS; ZERO_FINAL_FLIPS; EXTERNAL_AND_RUNTIME_PENDING",
+      "trainVsB0": {
+        "whole": [
+          -0.7989490648795818,
+          -0.8517347902573389,
+          -0.74741693771091
+        ],
+        "nose": [
+          -0.5376871700944572,
+          -0.6766664769628952,
+          -0.3987919481406952
+        ],
+        "scan": [
+          -0.9980967615185112,
+          -1.0604439853080387,
+          -0.9386687421978548
+        ],
+        "ref": [
+          -1.0586490918850076,
+          -1.2072088426813996,
+          -0.9053281914828153
+        ],
+        "bary": [
+          -0.4612346240158739,
+          -0.6305179138635767,
+          -0.283087736548021
+        ]
+      },
+      "lockedVsB0": {
+        "whole": [
+          -0.8420841477134011,
+          -0.943882103399797,
+          -0.7371331041509455
+        ],
+        "nose": [
+          -0.7183111147447065,
+          -1.2720908029512925,
+          -0.142833523316817
+        ],
+        "scan": [
+          -1.0555904561823064,
+          -1.184681532057849,
+          -0.9243734831159766
+        ],
+        "ref": [
+          -1.2401497147300027,
+          -1.8097695339809763,
+          -0.7056066632270815
+        ],
+        "bary": [
+          -0.508501876484264,
+          -1.2977374255657197,
+          0.2498606210405175
+        ]
+      },
+      "trainPreGuardFlips": 143,
+      "lockedPreGuardFlips": 13,
+      "finalFlips": 0,
+      "trainRetention": 0.9932207465171814,
+      "lockedRetention": 0.9886530637741089,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave12_singlepass_half_perspective_result.json",
+      "job": "20261227_222917_agent2_wave12_singlepass_half_perspective_rdf232_rdf11"
+    }
+  },
+  "wave13Experiments": {
+    "agent2_wave13_3dwf_singlepass_half_strength_external_and_runtime": {
+      "status": "EXTERNAL_3DWF_SURFACE_DISTANCE_IMPROVED; ZERO_FINAL_FLIPS; NODE_HOST_P95_BELOW_95MS; MAX_ABOVE_95MS; BROWSER_MOBILE_NOT_MEASURED; RESEARCH_ONLY",
+      "subjects": 92,
+      "b0MeanSymmetricChamferPercentIod": 11.499092656032948,
+      "candidateMeanSymmetricChamferPercentIod": 11.145849435907659,
+      "pairedDeltaPercentIod": -0.35324322012528797,
+      "pairedDeltaCi95PercentIod": [
+        -0.3921635406166244,
+        -0.3140441586758402
+      ],
+      "bootstrapResamples": 10000,
+      "preGuardFlips": 18,
+      "retainedFlips": 0,
+      "meanDisplacementRetention": 0.9973678588867188,
+      "singlePassJsRuntimeMs": {
+        "p50": 69.08561250000002,
+        "p95": 81.44107380000068,
+        "max": 109.75078700000017,
+        "browserOrMobileMeasured": false
+      },
+      "result": "artifacts/agent2_colab_explorer/agent2_wave13_3dwf_singlepass_half_result.json",
+      "successfulJobId": "20261227_223854_agent2_wave13_3dwf_singlepass_half_strength_external_r3"
+    }
+  }
 }

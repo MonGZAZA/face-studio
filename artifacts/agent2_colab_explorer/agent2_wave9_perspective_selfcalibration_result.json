@@ -1,0 +1,2047 @@
+{
+  "experiment": "agent2_wave9_perspective_selfcalibration_signal_screen",
+  "protocol": "existing read-only perspective_unwarp_views applied independently to five uncalibrated cached per-view canonical landmarks; fixed forehead/eye rigid set; visibility-weighted per-view and fused proxy errors against registered 468 scan targets; no calibration, camera ID or heldout fitting; production B0 local Jacobian topology guard",
+  "rigidVertices": 136,
+  "noseVertices": 87,
+  "train": {
+    "cohort": "RDF-232 OOF-compatible signal screen",
+    "subjects": 232,
+    "viewWeightedWholeRmseCandidateMinusRaw": {
+      "candidateMinusRawMeanMm": -0.24135092944517958,
+      "ci95Mm": [
+        -0.25819854617667354,
+        -0.22500581699516145
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "viewWeightedNoseRmseCandidateMinusRaw": {
+      "candidateMinusRawMeanMm": -0.18375636443739926,
+      "ci95Mm": [
+        -0.21179005067609688,
+        -0.15682026346178918
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "visibilityMeanFusedWholeRmseCandidateMinusRaw": {
+      "candidateMinusRawMeanMm": -0.2876158654689789,
+      "ci95Mm": [
+        -0.31240438893437383,
+        -0.2632171489298344
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "visibilityMeanFusedNoseRmseCandidateMinusRaw": {
+      "candidateMinusRawMeanMm": -0.3756786286830902,
+      "ci95Mm": [
+        -0.41809895634651184,
+        -0.3327402852475643
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "meanViewCorrectionRmsMm": 0.9819044601814501,
+    "topologyGuard": {
+      "rawCandidateFlips": 1626,
+      "retainedFlips": 0,
+      "meanDisplacementRetention": 0.9428655505180359
+    },
+    "subjectErrors": [
+      {
+        "subject": 1,
+        "rawViewWholeMm": 12.734575726532377,
+        "correctedViewWholeMm": 12.451311721329807,
+        "rawViewNoseMm": 7.874648912221521,
+        "correctedViewNoseMm": 7.7540527516115425,
+        "viewCorrectionRmsMm": 0.9560121297836304
+      },
+      {
+        "subject": 2,
+        "rawViewWholeMm": 19.90092841199821,
+        "correctedViewWholeMm": 19.61645290062083,
+        "rawViewNoseMm": 8.260588295068253,
+        "correctedViewNoseMm": 7.763856590830766,
+        "viewCorrectionRmsMm": 0.9685249328613281
+      },
+      {
+        "subject": 3,
+        "rawViewWholeMm": 16.45440857995952,
+        "correctedViewWholeMm": 16.184522524090482,
+        "rawViewNoseMm": 10.228219456063341,
+        "correctedViewNoseMm": 9.8075086404581,
+        "viewCorrectionRmsMm": 1.0557682514190674
+      },
+      {
+        "subject": 4,
+        "rawViewWholeMm": 11.503070002466666,
+        "correctedViewWholeMm": 11.447179330735164,
+        "rawViewNoseMm": 9.108865384170034,
+        "correctedViewNoseMm": 8.733349913033464,
+        "viewCorrectionRmsMm": 0.939481794834137
+      },
+      {
+        "subject": 5,
+        "rawViewWholeMm": 17.10660009714364,
+        "correctedViewWholeMm": 16.92089315140173,
+        "rawViewNoseMm": 8.68281808660776,
+        "correctedViewNoseMm": 8.42089693329908,
+        "viewCorrectionRmsMm": 0.9294595718383789
+      },
+      {
+        "subject": 6,
+        "rawViewWholeMm": 15.867152372930908,
+        "correctedViewWholeMm": 15.636093066542019,
+        "rawViewNoseMm": 7.0875704247036975,
+        "correctedViewNoseMm": 6.526283897827476,
+        "viewCorrectionRmsMm": 0.8963639736175537
+      },
+      {
+        "subject": 7,
+        "rawViewWholeMm": 12.851395974641521,
+        "correctedViewWholeMm": 12.65048603923863,
+        "rawViewNoseMm": 7.751803168716434,
+        "correctedViewNoseMm": 7.737729125744685,
+        "viewCorrectionRmsMm": 0.9829121828079224
+      },
+      {
+        "subject": 8,
+        "rawViewWholeMm": 16.30927693044039,
+        "correctedViewWholeMm": 15.956169809669198,
+        "rawViewNoseMm": 9.904124671534284,
+        "correctedViewNoseMm": 9.440142554901719,
+        "viewCorrectionRmsMm": 0.8914265632629395
+      },
+      {
+        "subject": 9,
+        "rawViewWholeMm": 13.54053537663717,
+        "correctedViewWholeMm": 13.05812327680325,
+        "rawViewNoseMm": 7.299829553554535,
+        "correctedViewNoseMm": 6.900528457818355,
+        "viewCorrectionRmsMm": 1.0022085905075073
+      },
+      {
+        "subject": 10,
+        "rawViewWholeMm": 17.34893631222379,
+        "correctedViewWholeMm": 17.11063425385854,
+        "rawViewNoseMm": 6.9489579279827165,
+        "correctedViewNoseMm": 6.602710427067563,
+        "viewCorrectionRmsMm": 1.0249807834625244
+      },
+      {
+        "subject": 11,
+        "rawViewWholeMm": 14.043158460117091,
+        "correctedViewWholeMm": 13.8647882605531,
+        "rawViewNoseMm": 6.23265627527006,
+        "correctedViewNoseMm": 5.71647830040927,
+        "viewCorrectionRmsMm": 0.8730026483535767
+      },
+      {
+        "subject": 12,
+        "rawViewWholeMm": 13.059512117865566,
+        "correctedViewWholeMm": 12.806837447213383,
+        "rawViewNoseMm": 8.501976408378592,
+        "correctedViewNoseMm": 8.065538794398933,
+        "viewCorrectionRmsMm": 1.020390272140503
+      },
+      {
+        "subject": 13,
+        "rawViewWholeMm": 13.649493694767528,
+        "correctedViewWholeMm": 13.457658056828505,
+        "rawViewNoseMm": 6.84650909795349,
+        "correctedViewNoseMm": 6.706950742786385,
+        "viewCorrectionRmsMm": 0.8968814611434937
+      },
+      {
+        "subject": 15,
+        "rawViewWholeMm": 14.357695543563871,
+        "correctedViewWholeMm": 14.082363310448136,
+        "rawViewNoseMm": 7.690196608626359,
+        "correctedViewNoseMm": 7.636250843317383,
+        "viewCorrectionRmsMm": 0.9568455219268799
+      },
+      {
+        "subject": 16,
+        "rawViewWholeMm": 13.958913336872547,
+        "correctedViewWholeMm": 13.683098365763266,
+        "rawViewNoseMm": 7.471516184669294,
+        "correctedViewNoseMm": 7.313711716584743,
+        "viewCorrectionRmsMm": 0.9051150679588318
+      },
+      {
+        "subject": 17,
+        "rawViewWholeMm": 11.620749255568496,
+        "correctedViewWholeMm": 11.315378051820622,
+        "rawViewNoseMm": 9.606968887638327,
+        "correctedViewNoseMm": 9.626922245559436,
+        "viewCorrectionRmsMm": 0.9471777677536011
+      },
+      {
+        "subject": 18,
+        "rawViewWholeMm": 15.067283169067432,
+        "correctedViewWholeMm": 14.863550557984082,
+        "rawViewNoseMm": 8.372884659521599,
+        "correctedViewNoseMm": 8.172256777186197,
+        "viewCorrectionRmsMm": 0.9963058829307556
+      },
+      {
+        "subject": 19,
+        "rawViewWholeMm": 15.63092202476845,
+        "correctedViewWholeMm": 15.208177033047637,
+        "rawViewNoseMm": 7.296595509308047,
+        "correctedViewNoseMm": 7.030078236113264,
+        "viewCorrectionRmsMm": 1.0606274604797363
+      },
+      {
+        "subject": 20,
+        "rawViewWholeMm": 9.05850055882936,
+        "correctedViewWholeMm": 8.899888901545761,
+        "rawViewNoseMm": 7.707269711620105,
+        "correctedViewNoseMm": 7.696604813237093,
+        "viewCorrectionRmsMm": 0.8167977333068848
+      },
+      {
+        "subject": 21,
+        "rawViewWholeMm": 16.539098236562985,
+        "correctedViewWholeMm": 16.271855901941144,
+        "rawViewNoseMm": 8.437773195892381,
+        "correctedViewNoseMm": 7.878466666792372,
+        "viewCorrectionRmsMm": 1.0541133880615234
+      },
+      {
+        "subject": 22,
+        "rawViewWholeMm": 12.003140649248657,
+        "correctedViewWholeMm": 11.609382957891752,
+        "rawViewNoseMm": 9.596843972737762,
+        "correctedViewNoseMm": 9.267683795541275,
+        "viewCorrectionRmsMm": 0.9180787801742554
+      },
+      {
+        "subject": 23,
+        "rawViewWholeMm": 15.217015640920529,
+        "correctedViewWholeMm": 15.06981864808018,
+        "rawViewNoseMm": 12.964667774362075,
+        "correctedViewNoseMm": 12.863312690252183,
+        "viewCorrectionRmsMm": 0.9766416549682617
+      },
+      {
+        "subject": 24,
+        "rawViewWholeMm": 12.23963151694944,
+        "correctedViewWholeMm": 11.956561184099161,
+        "rawViewNoseMm": 6.377980632587182,
+        "correctedViewNoseMm": 6.2171265976167165,
+        "viewCorrectionRmsMm": 0.9152301549911499
+      },
+      {
+        "subject": 25,
+        "rawViewWholeMm": 16.43317108636827,
+        "correctedViewWholeMm": 15.95127597553591,
+        "rawViewNoseMm": 12.496125156568601,
+        "correctedViewNoseMm": 11.823217499707852,
+        "viewCorrectionRmsMm": 1.1555299758911133
+      },
+      {
+        "subject": 26,
+        "rawViewWholeMm": 11.45897178353437,
+        "correctedViewWholeMm": 11.129125927343326,
+        "rawViewNoseMm": 7.454158755255066,
+        "correctedViewNoseMm": 7.0851763450478265,
+        "viewCorrectionRmsMm": 0.9059692025184631
+      },
+      {
+        "subject": 27,
+        "rawViewWholeMm": 14.57915569264599,
+        "correctedViewWholeMm": 14.236003451267097,
+        "rawViewNoseMm": 6.9430159339595825,
+        "correctedViewNoseMm": 6.989681706583255,
+        "viewCorrectionRmsMm": 1.0311461687088013
+      },
+      {
+        "subject": 28,
+        "rawViewWholeMm": 12.769352543663379,
+        "correctedViewWholeMm": 12.540497152369802,
+        "rawViewNoseMm": 6.7336100116652,
+        "correctedViewNoseMm": 6.452174436003974,
+        "viewCorrectionRmsMm": 0.9316335916519165
+      },
+      {
+        "subject": 29,
+        "rawViewWholeMm": 15.574063971334134,
+        "correctedViewWholeMm": 15.287614550563536,
+        "rawViewNoseMm": 8.72912297313963,
+        "correctedViewNoseMm": 8.70349051344429,
+        "viewCorrectionRmsMm": 1.0627415180206299
+      },
+      {
+        "subject": 30,
+        "rawViewWholeMm": 18.78322098808167,
+        "correctedViewWholeMm": 18.299266388621504,
+        "rawViewNoseMm": 7.540298956554653,
+        "correctedViewNoseMm": 6.869310505452218,
+        "viewCorrectionRmsMm": 1.1558923721313477
+      },
+      {
+        "subject": 31,
+        "rawViewWholeMm": 13.603150299971027,
+        "correctedViewWholeMm": 13.226149687983833,
+        "rawViewNoseMm": 6.160636857539266,
+        "correctedViewNoseMm": 5.703983472016706,
+        "viewCorrectionRmsMm": 0.9044239521026611
+      },
+      {
+        "subject": 32,
+        "rawViewWholeMm": 11.936161763708197,
+        "correctedViewWholeMm": 11.71757373227681,
+        "rawViewNoseMm": 9.127277510626596,
+        "correctedViewNoseMm": 9.005644986725223,
+        "viewCorrectionRmsMm": 0.987897515296936
+      },
+      {
+        "subject": 34,
+        "rawViewWholeMm": 13.272954579934574,
+        "correctedViewWholeMm": 13.103035089395467,
+        "rawViewNoseMm": 9.227522540740487,
+        "correctedViewNoseMm": 9.122724046182341,
+        "viewCorrectionRmsMm": 0.9581838846206665
+      },
+      {
+        "subject": 35,
+        "rawViewWholeMm": 10.94957693933727,
+        "correctedViewWholeMm": 10.661691205468442,
+        "rawViewNoseMm": 8.746790164162718,
+        "correctedViewNoseMm": 8.567950923295745,
+        "viewCorrectionRmsMm": 1.0321592092514038
+      },
+      {
+        "subject": 36,
+        "rawViewWholeMm": 12.260320766251741,
+        "correctedViewWholeMm": 11.98878013025065,
+        "rawViewNoseMm": 8.715083728378216,
+        "correctedViewNoseMm": 8.859741624873624,
+        "viewCorrectionRmsMm": 1.10609769821167
+      },
+      {
+        "subject": 37,
+        "rawViewWholeMm": 10.976136994543984,
+        "correctedViewWholeMm": 10.639885047901764,
+        "rawViewNoseMm": 6.699001176316683,
+        "correctedViewNoseMm": 6.462193702334932,
+        "viewCorrectionRmsMm": 0.9409258365631104
+      },
+      {
+        "subject": 38,
+        "rawViewWholeMm": 14.694550435702435,
+        "correctedViewWholeMm": 14.34987238696938,
+        "rawViewNoseMm": 6.636591848779072,
+        "correctedViewNoseMm": 5.7072661198018695,
+        "viewCorrectionRmsMm": 1.0165162086486816
+      },
+      {
+        "subject": 39,
+        "rawViewWholeMm": 17.374657008501767,
+        "correctedViewWholeMm": 17.217906563843226,
+        "rawViewNoseMm": 8.201203690706137,
+        "correctedViewNoseMm": 7.876077825089265,
+        "viewCorrectionRmsMm": 0.9881824254989624
+      },
+      {
+        "subject": 40,
+        "rawViewWholeMm": 11.725755884146869,
+        "correctedViewWholeMm": 11.705745900708092,
+        "rawViewNoseMm": 7.284893511461888,
+        "correctedViewNoseMm": 7.178391196910959,
+        "viewCorrectionRmsMm": 0.8868792057037354
+      },
+      {
+        "subject": 41,
+        "rawViewWholeMm": 11.732914897804799,
+        "correctedViewWholeMm": 11.47870248418389,
+        "rawViewNoseMm": 7.0841504406238105,
+        "correctedViewNoseMm": 6.668772540493806,
+        "viewCorrectionRmsMm": 0.9242517352104187
+      },
+      {
+        "subject": 42,
+        "rawViewWholeMm": 14.723527964874696,
+        "correctedViewWholeMm": 14.472703124684356,
+        "rawViewNoseMm": 7.484559210134128,
+        "correctedViewNoseMm": 7.381209894070042,
+        "viewCorrectionRmsMm": 1.0477632284164429
+      },
+      {
+        "subject": 43,
+        "rawViewWholeMm": 11.270625288616591,
+        "correctedViewWholeMm": 11.08659562606614,
+        "rawViewNoseMm": 6.843385481691411,
+        "correctedViewNoseMm": 6.89578172714336,
+        "viewCorrectionRmsMm": 0.9570640325546265
+      },
+      {
+        "subject": 44,
+        "rawViewWholeMm": 11.26570149967722,
+        "correctedViewWholeMm": 11.077141941845106,
+        "rawViewNoseMm": 8.347403740722068,
+        "correctedViewNoseMm": 8.413481701507576,
+        "viewCorrectionRmsMm": 0.9586369395256042
+      },
+      {
+        "subject": 45,
+        "rawViewWholeMm": 12.35484149212721,
+        "correctedViewWholeMm": 12.24281435958513,
+        "rawViewNoseMm": 6.401617307395605,
+        "correctedViewNoseMm": 6.146371163519152,
+        "viewCorrectionRmsMm": 0.906511664390564
+      },
+      {
+        "subject": 46,
+        "rawViewWholeMm": 15.370836564872192,
+        "correctedViewWholeMm": 15.21384298243017,
+        "rawViewNoseMm": 7.620583774162011,
+        "correctedViewNoseMm": 7.573480638949705,
+        "viewCorrectionRmsMm": 0.9312816858291626
+      },
+      {
+        "subject": 47,
+        "rawViewWholeMm": 14.71830626596292,
+        "correctedViewWholeMm": 14.57535672795229,
+        "rawViewNoseMm": 7.564979052898234,
+        "correctedViewNoseMm": 7.200253793828151,
+        "viewCorrectionRmsMm": 1.0087604522705078
+      },
+      {
+        "subject": 48,
+        "rawViewWholeMm": 12.50425571214457,
+        "correctedViewWholeMm": 12.049106782106499,
+        "rawViewNoseMm": 6.644084003637637,
+        "correctedViewNoseMm": 6.363032130634931,
+        "viewCorrectionRmsMm": 0.9794914126396179
+      },
+      {
+        "subject": 49,
+        "rawViewWholeMm": 12.33880168767665,
+        "correctedViewWholeMm": 11.924924941187768,
+        "rawViewNoseMm": 7.09835509429184,
+        "correctedViewNoseMm": 6.691158727711377,
+        "viewCorrectionRmsMm": 0.9774589538574219
+      },
+      {
+        "subject": 50,
+        "rawViewWholeMm": 14.79577709605402,
+        "correctedViewWholeMm": 14.615370688067715,
+        "rawViewNoseMm": 7.651379520579668,
+        "correctedViewNoseMm": 7.675413747026677,
+        "viewCorrectionRmsMm": 0.9848506450653076
+      },
+      {
+        "subject": 51,
+        "rawViewWholeMm": 12.743572054556942,
+        "correctedViewWholeMm": 12.312315221132824,
+        "rawViewNoseMm": 10.238747406169947,
+        "correctedViewNoseMm": 9.724687861744233,
+        "viewCorrectionRmsMm": 1.0620958805084229
+      },
+      {
+        "subject": 52,
+        "rawViewWholeMm": 10.140074365764667,
+        "correctedViewWholeMm": 10.053456489690369,
+        "rawViewNoseMm": 10.876546089140493,
+        "correctedViewNoseMm": 10.858766474637576,
+        "viewCorrectionRmsMm": 0.8651983141899109
+      },
+      {
+        "subject": 53,
+        "rawViewWholeMm": 11.449895908511731,
+        "correctedViewWholeMm": 11.291730376632088,
+        "rawViewNoseMm": 6.938197916740725,
+        "correctedViewNoseMm": 7.145769521656215,
+        "viewCorrectionRmsMm": 0.9829248189926147
+      },
+      {
+        "subject": 54,
+        "rawViewWholeMm": 14.019471648154294,
+        "correctedViewWholeMm": 14.038995791739172,
+        "rawViewNoseMm": 8.355816853879425,
+        "correctedViewNoseMm": 8.31954521971454,
+        "viewCorrectionRmsMm": 0.9101060032844543
+      },
+      {
+        "subject": 55,
+        "rawViewWholeMm": 14.520987252158278,
+        "correctedViewWholeMm": 14.437872724371525,
+        "rawViewNoseMm": 8.049854552631842,
+        "correctedViewNoseMm": 7.860343095989439,
+        "viewCorrectionRmsMm": 0.8920904397964478
+      },
+      {
+        "subject": 56,
+        "rawViewWholeMm": 15.962126816547084,
+        "correctedViewWholeMm": 15.759059197732203,
+        "rawViewNoseMm": 7.824739742308411,
+        "correctedViewNoseMm": 7.746435880654814,
+        "viewCorrectionRmsMm": 0.9410665035247803
+      },
+      {
+        "subject": 57,
+        "rawViewWholeMm": 17.131228634522703,
+        "correctedViewWholeMm": 16.976741823760996,
+        "rawViewNoseMm": 7.014367962124379,
+        "correctedViewNoseMm": 6.931889560881644,
+        "viewCorrectionRmsMm": 0.9582839012145996
+      },
+      {
+        "subject": 58,
+        "rawViewWholeMm": 11.309479551711462,
+        "correctedViewWholeMm": 11.099263303553402,
+        "rawViewNoseMm": 7.418476865737534,
+        "correctedViewNoseMm": 7.361077223343133,
+        "viewCorrectionRmsMm": 0.8635839223861694
+      },
+      {
+        "subject": 59,
+        "rawViewWholeMm": 13.337613783893904,
+        "correctedViewWholeMm": 13.04766304087643,
+        "rawViewNoseMm": 5.180755935470796,
+        "correctedViewNoseMm": 4.955618302402178,
+        "viewCorrectionRmsMm": 0.8571937084197998
+      },
+      {
+        "subject": 60,
+        "rawViewWholeMm": 13.189891684554059,
+        "correctedViewWholeMm": 12.884839049415316,
+        "rawViewNoseMm": 7.791269247930987,
+        "correctedViewNoseMm": 7.395515181247029,
+        "viewCorrectionRmsMm": 0.9649812579154968
+      },
+      {
+        "subject": 61,
+        "rawViewWholeMm": 14.293429602188777,
+        "correctedViewWholeMm": 13.899796383365139,
+        "rawViewNoseMm": 7.966728520398558,
+        "correctedViewNoseMm": 7.5225708502528486,
+        "viewCorrectionRmsMm": 1.0698086023330688
+      },
+      {
+        "subject": 62,
+        "rawViewWholeMm": 10.504530535019768,
+        "correctedViewWholeMm": 10.229070857258558,
+        "rawViewNoseMm": 7.990152359375778,
+        "correctedViewNoseMm": 8.011125079220967,
+        "viewCorrectionRmsMm": 0.8934855461120605
+      },
+      {
+        "subject": 63,
+        "rawViewWholeMm": 12.421396369375184,
+        "correctedViewWholeMm": 12.25864663776715,
+        "rawViewNoseMm": 7.010148766562473,
+        "correctedViewNoseMm": 6.944829118164689,
+        "viewCorrectionRmsMm": 0.9083109498023987
+      },
+      {
+        "subject": 64,
+        "rawViewWholeMm": 14.932581345172476,
+        "correctedViewWholeMm": 14.794099216062406,
+        "rawViewNoseMm": 8.551240259302105,
+        "correctedViewNoseMm": 8.604156406723435,
+        "viewCorrectionRmsMm": 0.9974061846733093
+      },
+      {
+        "subject": 65,
+        "rawViewWholeMm": 14.73524820376392,
+        "correctedViewWholeMm": 14.369597259516325,
+        "rawViewNoseMm": 8.728766194208859,
+        "correctedViewNoseMm": 8.064198503538487,
+        "viewCorrectionRmsMm": 1.168440818786621
+      },
+      {
+        "subject": 66,
+        "rawViewWholeMm": 15.498364491729934,
+        "correctedViewWholeMm": 15.143871539661308,
+        "rawViewNoseMm": 7.586268888821412,
+        "correctedViewNoseMm": 6.958226930597023,
+        "viewCorrectionRmsMm": 0.902298092842102
+      },
+      {
+        "subject": 67,
+        "rawViewWholeMm": 14.926974993718918,
+        "correctedViewWholeMm": 14.463135078164196,
+        "rawViewNoseMm": 6.889664610733642,
+        "correctedViewNoseMm": 6.552975200039194,
+        "viewCorrectionRmsMm": 0.9762632250785828
+      },
+      {
+        "subject": 68,
+        "rawViewWholeMm": 12.315148589217289,
+        "correctedViewWholeMm": 12.196820506214657,
+        "rawViewNoseMm": 8.613858170927111,
+        "correctedViewNoseMm": 8.320221441717228,
+        "viewCorrectionRmsMm": 0.9647523164749146
+      },
+      {
+        "subject": 69,
+        "rawViewWholeMm": 13.344868585357899,
+        "correctedViewWholeMm": 13.228872181065514,
+        "rawViewNoseMm": 8.681768628794648,
+        "correctedViewNoseMm": 8.689542555686613,
+        "viewCorrectionRmsMm": 0.9800974130630493
+      },
+      {
+        "subject": 70,
+        "rawViewWholeMm": 14.12141353801269,
+        "correctedViewWholeMm": 13.82809852176732,
+        "rawViewNoseMm": 7.122634161558569,
+        "correctedViewNoseMm": 6.481135682232325,
+        "viewCorrectionRmsMm": 0.9128050804138184
+      },
+      {
+        "subject": 71,
+        "rawViewWholeMm": 12.792125927930387,
+        "correctedViewWholeMm": 12.450160985985645,
+        "rawViewNoseMm": 9.393458957343183,
+        "correctedViewNoseMm": 9.47182982508293,
+        "viewCorrectionRmsMm": 0.9821442365646362
+      },
+      {
+        "subject": 72,
+        "rawViewWholeMm": 12.400422860288225,
+        "correctedViewWholeMm": 12.3330899592203,
+        "rawViewNoseMm": 8.079179008974984,
+        "correctedViewNoseMm": 7.688881476769659,
+        "viewCorrectionRmsMm": 0.971340537071228
+      },
+      {
+        "subject": 73,
+        "rawViewWholeMm": 11.1431810100953,
+        "correctedViewWholeMm": 11.04027169925618,
+        "rawViewNoseMm": 8.404467913832713,
+        "correctedViewNoseMm": 8.413834695003766,
+        "viewCorrectionRmsMm": 1.028755784034729
+      },
+      {
+        "subject": 74,
+        "rawViewWholeMm": 16.943388621549882,
+        "correctedViewWholeMm": 16.718776489098058,
+        "rawViewNoseMm": 8.212043620790237,
+        "correctedViewNoseMm": 7.914311586462289,
+        "viewCorrectionRmsMm": 0.945473849773407
+      },
+      {
+        "subject": 75,
+        "rawViewWholeMm": 14.354756416505543,
+        "correctedViewWholeMm": 14.03422447001837,
+        "rawViewNoseMm": 8.208916617922847,
+        "correctedViewNoseMm": 8.085958871742374,
+        "viewCorrectionRmsMm": 0.9086786508560181
+      },
+      {
+        "subject": 76,
+        "rawViewWholeMm": 13.527649272510192,
+        "correctedViewWholeMm": 13.220642463616564,
+        "rawViewNoseMm": 6.213422056490213,
+        "correctedViewNoseMm": 6.135183057675601,
+        "viewCorrectionRmsMm": 0.903168797492981
+      },
+      {
+        "subject": 77,
+        "rawViewWholeMm": 12.524511123633143,
+        "correctedViewWholeMm": 12.432634963269237,
+        "rawViewNoseMm": 8.22761309526897,
+        "correctedViewNoseMm": 8.11694613011007,
+        "viewCorrectionRmsMm": 0.9025394916534424
+      },
+      {
+        "subject": 78,
+        "rawViewWholeMm": 12.906202550928834,
+        "correctedViewWholeMm": 12.738299348636449,
+        "rawViewNoseMm": 7.593450188522689,
+        "correctedViewNoseMm": 7.324378875635572,
+        "viewCorrectionRmsMm": 0.9213175773620605
+      },
+      {
+        "subject": 79,
+        "rawViewWholeMm": 13.106208510197739,
+        "correctedViewWholeMm": 12.936436092297608,
+        "rawViewNoseMm": 6.135621700141663,
+        "correctedViewNoseMm": 5.832243955201182,
+        "viewCorrectionRmsMm": 0.9041107892990112
+      },
+      {
+        "subject": 80,
+        "rawViewWholeMm": 11.190409156356626,
+        "correctedViewWholeMm": 10.89732846735945,
+        "rawViewNoseMm": 6.049955475529996,
+        "correctedViewNoseMm": 6.091862057632015,
+        "viewCorrectionRmsMm": 0.8640896081924438
+      },
+      {
+        "subject": 81,
+        "rawViewWholeMm": 17.591528165861703,
+        "correctedViewWholeMm": 17.348204388630027,
+        "rawViewNoseMm": 11.186502688073741,
+        "correctedViewNoseMm": 10.946499535643026,
+        "viewCorrectionRmsMm": 1.0340700149536133
+      },
+      {
+        "subject": 82,
+        "rawViewWholeMm": 14.333643272811354,
+        "correctedViewWholeMm": 14.347858104596284,
+        "rawViewNoseMm": 7.208513622814644,
+        "correctedViewNoseMm": 7.268653371604632,
+        "viewCorrectionRmsMm": 1.0069217681884766
+      },
+      {
+        "subject": 83,
+        "rawViewWholeMm": 17.06675366316542,
+        "correctedViewWholeMm": 16.771825675715327,
+        "rawViewNoseMm": 9.023150949196967,
+        "correctedViewNoseMm": 9.019109207344446,
+        "viewCorrectionRmsMm": 1.1646862030029297
+      },
+      {
+        "subject": 84,
+        "rawViewWholeMm": 17.953601091938552,
+        "correctedViewWholeMm": 17.313016621638656,
+        "rawViewNoseMm": 9.94522393473565,
+        "correctedViewNoseMm": 9.034184038661033,
+        "viewCorrectionRmsMm": 1.1768300533294678
+      },
+      {
+        "subject": 85,
+        "rawViewWholeMm": 10.863548289806886,
+        "correctedViewWholeMm": 10.798061735137356,
+        "rawViewNoseMm": 6.90452572091962,
+        "correctedViewNoseMm": 6.955147881102573,
+        "viewCorrectionRmsMm": 0.8373347520828247
+      },
+      {
+        "subject": 86,
+        "rawViewWholeMm": 10.743970611133381,
+        "correctedViewWholeMm": 10.689491856683821,
+        "rawViewNoseMm": 7.872935421518889,
+        "correctedViewNoseMm": 7.852091955247379,
+        "viewCorrectionRmsMm": 0.9593105912208557
+      },
+      {
+        "subject": 87,
+        "rawViewWholeMm": 16.51453160801801,
+        "correctedViewWholeMm": 16.138289284269874,
+        "rawViewNoseMm": 9.076094221969925,
+        "correctedViewNoseMm": 8.891182506934497,
+        "viewCorrectionRmsMm": 1.0463218688964844
+      },
+      {
+        "subject": 88,
+        "rawViewWholeMm": 12.922694571879562,
+        "correctedViewWholeMm": 12.833760059585227,
+        "rawViewNoseMm": 8.683236478642879,
+        "correctedViewNoseMm": 8.054796092707898,
+        "viewCorrectionRmsMm": 0.9007123708724976
+      },
+      {
+        "subject": 89,
+        "rawViewWholeMm": 15.067375166339229,
+        "correctedViewWholeMm": 14.871544589881196,
+        "rawViewNoseMm": 8.665784237814721,
+        "correctedViewNoseMm": 8.635961645421482,
+        "viewCorrectionRmsMm": 1.075358271598816
+      },
+      {
+        "subject": 90,
+        "rawViewWholeMm": 11.911630403918625,
+        "correctedViewWholeMm": 11.717784836250903,
+        "rawViewNoseMm": 6.524192831738132,
+        "correctedViewNoseMm": 6.302097109226623,
+        "viewCorrectionRmsMm": 0.9128568172454834
+      },
+      {
+        "subject": 91,
+        "rawViewWholeMm": 16.690209859244522,
+        "correctedViewWholeMm": 16.310342773222835,
+        "rawViewNoseMm": 8.427369890906585,
+        "correctedViewNoseMm": 8.265129266610032,
+        "viewCorrectionRmsMm": 0.9669421911239624
+      },
+      {
+        "subject": 92,
+        "rawViewWholeMm": 13.825043318014721,
+        "correctedViewWholeMm": 13.716083540919762,
+        "rawViewNoseMm": 9.431958223053572,
+        "correctedViewNoseMm": 9.369579674790367,
+        "viewCorrectionRmsMm": 1.0470854043960571
+      },
+      {
+        "subject": 93,
+        "rawViewWholeMm": 11.994974130324636,
+        "correctedViewWholeMm": 11.793112810991182,
+        "rawViewNoseMm": 7.378145730216517,
+        "correctedViewNoseMm": 7.2721437577231836,
+        "viewCorrectionRmsMm": 1.004589319229126
+      },
+      {
+        "subject": 94,
+        "rawViewWholeMm": 14.023020844208622,
+        "correctedViewWholeMm": 13.657724935174393,
+        "rawViewNoseMm": 11.602672450377039,
+        "correctedViewNoseMm": 10.906010960243261,
+        "viewCorrectionRmsMm": 1.0941468477249146
+      },
+      {
+        "subject": 95,
+        "rawViewWholeMm": 15.39611024646556,
+        "correctedViewWholeMm": 15.08862885030827,
+        "rawViewNoseMm": 8.055324271353847,
+        "correctedViewNoseMm": 7.73713237938361,
+        "viewCorrectionRmsMm": 0.9564974308013916
+      },
+      {
+        "subject": 96,
+        "rawViewWholeMm": 15.649968099849012,
+        "correctedViewWholeMm": 15.407829623654589,
+        "rawViewNoseMm": 7.642442484100217,
+        "correctedViewNoseMm": 7.341831732561611,
+        "viewCorrectionRmsMm": 0.9399383664131165
+      },
+      {
+        "subject": 98,
+        "rawViewWholeMm": 16.28967243116529,
+        "correctedViewWholeMm": 16.17647689964153,
+        "rawViewNoseMm": 7.671150029758977,
+        "correctedViewNoseMm": 7.271892643918701,
+        "viewCorrectionRmsMm": 1.0669968128204346
+      },
+      {
+        "subject": 99,
+        "rawViewWholeMm": 12.994765041007852,
+        "correctedViewWholeMm": 12.80899442401072,
+        "rawViewNoseMm": 9.926088754789534,
+        "correctedViewNoseMm": 9.751372572813011,
+        "viewCorrectionRmsMm": 1.1546337604522705
+      },
+      {
+        "subject": 101,
+        "rawViewWholeMm": 15.799430307435536,
+        "correctedViewWholeMm": 15.809340856302644,
+        "rawViewNoseMm": 8.97425169876241,
+        "correctedViewNoseMm": 8.908422501144841,
+        "viewCorrectionRmsMm": 0.9481115341186523
+      },
+      {
+        "subject": 102,
+        "rawViewWholeMm": 17.095752669321424,
+        "correctedViewWholeMm": 16.61204994632047,
+        "rawViewNoseMm": 10.974524480024233,
+        "correctedViewNoseMm": 10.595198080047311,
+        "viewCorrectionRmsMm": 1.0443320274353027
+      },
+      {
+        "subject": 103,
+        "rawViewWholeMm": 15.759021204915399,
+        "correctedViewWholeMm": 15.417608662185447,
+        "rawViewNoseMm": 9.778786110320087,
+        "correctedViewNoseMm": 9.603864997728161,
+        "viewCorrectionRmsMm": 0.9829294085502625
+      },
+      {
+        "subject": 104,
+        "rawViewWholeMm": 15.13752786286743,
+        "correctedViewWholeMm": 14.806227286976323,
+        "rawViewNoseMm": 7.038705496897578,
+        "correctedViewNoseMm": 6.95635458048688,
+        "viewCorrectionRmsMm": 0.9962852001190186
+      },
+      {
+        "subject": 105,
+        "rawViewWholeMm": 13.089621343321326,
+        "correctedViewWholeMm": 12.853617082108585,
+        "rawViewNoseMm": 6.711138594671028,
+        "correctedViewNoseMm": 6.206516475427017,
+        "viewCorrectionRmsMm": 1.0032601356506348
+      },
+      {
+        "subject": 106,
+        "rawViewWholeMm": 13.320815422091744,
+        "correctedViewWholeMm": 13.026575266842148,
+        "rawViewNoseMm": 6.261731003781904,
+        "correctedViewNoseMm": 5.740358416642657,
+        "viewCorrectionRmsMm": 0.9174618124961853
+      },
+      {
+        "subject": 107,
+        "rawViewWholeMm": 14.94191678546774,
+        "correctedViewWholeMm": 14.735695651569037,
+        "rawViewNoseMm": 7.09240295099605,
+        "correctedViewNoseMm": 6.927018860378765,
+        "viewCorrectionRmsMm": 0.9878670573234558
+      },
+      {
+        "subject": 108,
+        "rawViewWholeMm": 13.945684950733986,
+        "correctedViewWholeMm": 13.873187900239914,
+        "rawViewNoseMm": 8.859783019028255,
+        "correctedViewNoseMm": 9.043834064248083,
+        "viewCorrectionRmsMm": 1.0102565288543701
+      },
+      {
+        "subject": 109,
+        "rawViewWholeMm": 15.971795145698504,
+        "correctedViewWholeMm": 15.568110876254305,
+        "rawViewNoseMm": 6.639293513229035,
+        "correctedViewNoseMm": 6.226470193383048,
+        "viewCorrectionRmsMm": 0.9343037009239197
+      },
+      {
+        "subject": 110,
+        "rawViewWholeMm": 14.557832709671652,
+        "correctedViewWholeMm": 14.286395110875834,
+        "rawViewNoseMm": 9.911469273040966,
+        "correctedViewNoseMm": 9.522933253597168,
+        "viewCorrectionRmsMm": 1.0662521123886108
+      },
+      {
+        "subject": 111,
+        "rawViewWholeMm": 13.89619877294148,
+        "correctedViewWholeMm": 13.69961721506204,
+        "rawViewNoseMm": 8.042870948495244,
+        "correctedViewNoseMm": 8.209936803515937,
+        "viewCorrectionRmsMm": 0.9555701017379761
+      },
+      {
+        "subject": 112,
+        "rawViewWholeMm": 13.883135484750975,
+        "correctedViewWholeMm": 13.446317031213198,
+        "rawViewNoseMm": 9.84384729166226,
+        "correctedViewNoseMm": 9.430069871149149,
+        "viewCorrectionRmsMm": 1.0346838235855103
+      },
+      {
+        "subject": 113,
+        "rawViewWholeMm": 11.169881987022714,
+        "correctedViewWholeMm": 11.038576491388213,
+        "rawViewNoseMm": 6.169164107120472,
+        "correctedViewNoseMm": 5.818424479959669,
+        "viewCorrectionRmsMm": 0.8725565075874329
+      },
+      {
+        "subject": 114,
+        "rawViewWholeMm": 11.098187110343428,
+        "correctedViewWholeMm": 10.932263163756943,
+        "rawViewNoseMm": 8.507343915294957,
+        "correctedViewNoseMm": 8.449216973532018,
+        "viewCorrectionRmsMm": 0.9433810710906982
+      },
+      {
+        "subject": 115,
+        "rawViewWholeMm": 14.227157382585325,
+        "correctedViewWholeMm": 14.001794991995997,
+        "rawViewNoseMm": 8.0405919998548,
+        "correctedViewNoseMm": 7.850944662684198,
+        "viewCorrectionRmsMm": 0.9618887901306152
+      },
+      {
+        "subject": 116,
+        "rawViewWholeMm": 11.424769794018506,
+        "correctedViewWholeMm": 11.17069239893836,
+        "rawViewNoseMm": 6.112819512061794,
+        "correctedViewNoseMm": 6.042884028173039,
+        "viewCorrectionRmsMm": 0.8374637365341187
+      },
+      {
+        "subject": 117,
+        "rawViewWholeMm": 13.515398897380164,
+        "correctedViewWholeMm": 13.171932324430367,
+        "rawViewNoseMm": 7.767345652711791,
+        "correctedViewNoseMm": 7.8048720453011295,
+        "viewCorrectionRmsMm": 0.9379622936248779
+      },
+      {
+        "subject": 118,
+        "rawViewWholeMm": 7.243646712270698,
+        "correctedViewWholeMm": 6.952716804457612,
+        "rawViewNoseMm": 6.168743780526728,
+        "correctedViewNoseMm": 6.209834230468635,
+        "viewCorrectionRmsMm": 0.8640059232711792
+      },
+      {
+        "subject": 119,
+        "rawViewWholeMm": 16.646495269153746,
+        "correctedViewWholeMm": 16.324294063045098,
+        "rawViewNoseMm": 8.972619301165604,
+        "correctedViewNoseMm": 8.720842682863795,
+        "viewCorrectionRmsMm": 1.1169198751449585
+      },
+      {
+        "subject": 120,
+        "rawViewWholeMm": 9.871050381519483,
+        "correctedViewWholeMm": 9.674311399990742,
+        "rawViewNoseMm": 6.776169833442944,
+        "correctedViewNoseMm": 6.682791438620131,
+        "viewCorrectionRmsMm": 0.9247630834579468
+      },
+      {
+        "subject": 121,
+        "rawViewWholeMm": 11.22829378195034,
+        "correctedViewWholeMm": 11.14915888679178,
+        "rawViewNoseMm": 8.05961684705071,
+        "correctedViewNoseMm": 7.865270934348441,
+        "viewCorrectionRmsMm": 0.8487921357154846
+      },
+      {
+        "subject": 122,
+        "rawViewWholeMm": 16.568826574039434,
+        "correctedViewWholeMm": 16.432662564379893,
+        "rawViewNoseMm": 8.24993286917945,
+        "correctedViewNoseMm": 8.102450657316618,
+        "viewCorrectionRmsMm": 1.0510822534561157
+      },
+      {
+        "subject": 123,
+        "rawViewWholeMm": 17.240236624446773,
+        "correctedViewWholeMm": 16.7930187306561,
+        "rawViewNoseMm": 8.262506585813998,
+        "correctedViewNoseMm": 7.6504288477926,
+        "viewCorrectionRmsMm": 1.0861748456954956
+      },
+      {
+        "subject": 124,
+        "rawViewWholeMm": 14.11317503938536,
+        "correctedViewWholeMm": 13.8236275640511,
+        "rawViewNoseMm": 7.245239603093561,
+        "correctedViewNoseMm": 6.885582318535276,
+        "viewCorrectionRmsMm": 0.9901653528213501
+      },
+      {
+        "subject": 125,
+        "rawViewWholeMm": 14.95125558882358,
+        "correctedViewWholeMm": 14.892203057374463,
+        "rawViewNoseMm": 6.5091294918083165,
+        "correctedViewNoseMm": 6.290756054212725,
+        "viewCorrectionRmsMm": 0.8506672382354736
+      },
+      {
+        "subject": 126,
+        "rawViewWholeMm": 17.713582640696988,
+        "correctedViewWholeMm": 17.350382918321188,
+        "rawViewNoseMm": 7.356287383535351,
+        "correctedViewNoseMm": 7.052058014379524,
+        "viewCorrectionRmsMm": 0.9258216023445129
+      },
+      {
+        "subject": 127,
+        "rawViewWholeMm": 15.285595897849154,
+        "correctedViewWholeMm": 14.93751180990133,
+        "rawViewNoseMm": 8.414401047310786,
+        "correctedViewNoseMm": 8.092701297700671,
+        "viewCorrectionRmsMm": 1.0959969758987427
+      },
+      {
+        "subject": 128,
+        "rawViewWholeMm": 12.466212208440357,
+        "correctedViewWholeMm": 12.146656589193384,
+        "rawViewNoseMm": 5.702506721286116,
+        "correctedViewNoseMm": 5.315437535676228,
+        "viewCorrectionRmsMm": 0.9238868355751038
+      },
+      {
+        "subject": 129,
+        "rawViewWholeMm": 10.75548353188313,
+        "correctedViewWholeMm": 10.409894597610691,
+        "rawViewNoseMm": 8.647406250224885,
+        "correctedViewNoseMm": 8.535169814007835,
+        "viewCorrectionRmsMm": 0.9798551201820374
+      },
+      {
+        "subject": 130,
+        "rawViewWholeMm": 12.35837135027366,
+        "correctedViewWholeMm": 12.123004274114663,
+        "rawViewNoseMm": 9.107225037264596,
+        "correctedViewNoseMm": 8.974918464440988,
+        "viewCorrectionRmsMm": 1.0309560298919678
+      },
+      {
+        "subject": 131,
+        "rawViewWholeMm": 15.793359058348768,
+        "correctedViewWholeMm": 15.476151462978043,
+        "rawViewNoseMm": 10.551365630602978,
+        "correctedViewNoseMm": 10.328989251007698,
+        "viewCorrectionRmsMm": 0.9100570678710938
+      },
+      {
+        "subject": 132,
+        "rawViewWholeMm": 14.233066760705102,
+        "correctedViewWholeMm": 14.150722287112949,
+        "rawViewNoseMm": 7.560742266078967,
+        "correctedViewNoseMm": 7.447095068108575,
+        "viewCorrectionRmsMm": 1.014918565750122
+      },
+      {
+        "subject": 134,
+        "rawViewWholeMm": 16.75039266643025,
+        "correctedViewWholeMm": 16.4836689308224,
+        "rawViewNoseMm": 8.156436925446119,
+        "correctedViewNoseMm": 7.999866188996828,
+        "viewCorrectionRmsMm": 0.9914568662643433
+      },
+      {
+        "subject": 135,
+        "rawViewWholeMm": 13.746659604412985,
+        "correctedViewWholeMm": 13.550734489035431,
+        "rawViewNoseMm": 7.985184049145895,
+        "correctedViewNoseMm": 7.9720952448309825,
+        "viewCorrectionRmsMm": 0.937553346157074
+      },
+      {
+        "subject": 136,
+        "rawViewWholeMm": 10.77295588690966,
+        "correctedViewWholeMm": 10.338239644329395,
+        "rawViewNoseMm": 8.582296779333051,
+        "correctedViewNoseMm": 8.231369180135529,
+        "viewCorrectionRmsMm": 1.0137368440628052
+      },
+      {
+        "subject": 137,
+        "rawViewWholeMm": 16.30693447550074,
+        "correctedViewWholeMm": 15.91302822055481,
+        "rawViewNoseMm": 8.977021492661944,
+        "correctedViewNoseMm": 8.753531065099104,
+        "viewCorrectionRmsMm": 1.060380220413208
+      },
+      {
+        "subject": 138,
+        "rawViewWholeMm": 11.974390126530475,
+        "correctedViewWholeMm": 11.808564371861625,
+        "rawViewNoseMm": 6.640370123675464,
+        "correctedViewNoseMm": 6.388548746260833,
+        "viewCorrectionRmsMm": 0.877115786075592
+      },
+      {
+        "subject": 139,
+        "rawViewWholeMm": 11.841643183198125,
+        "correctedViewWholeMm": 11.55809065694097,
+        "rawViewNoseMm": 8.082330494057025,
+        "correctedViewNoseMm": 7.970977376889571,
+        "viewCorrectionRmsMm": 0.9833506345748901
+      },
+      {
+        "subject": 140,
+        "rawViewWholeMm": 12.699980790481868,
+        "correctedViewWholeMm": 12.370014069442652,
+        "rawViewNoseMm": 7.768044845834789,
+        "correctedViewNoseMm": 7.635836157558803,
+        "viewCorrectionRmsMm": 0.9825544357299805
+      },
+      {
+        "subject": 141,
+        "rawViewWholeMm": 14.666732163380642,
+        "correctedViewWholeMm": 14.615641741646247,
+        "rawViewNoseMm": 9.017666442986648,
+        "correctedViewNoseMm": 9.048549572756185,
+        "viewCorrectionRmsMm": 0.9685618281364441
+      },
+      {
+        "subject": 142,
+        "rawViewWholeMm": 15.252854461456328,
+        "correctedViewWholeMm": 15.243405110445833,
+        "rawViewNoseMm": 7.739038040267902,
+        "correctedViewNoseMm": 7.534994041292112,
+        "viewCorrectionRmsMm": 0.9899942874908447
+      },
+      {
+        "subject": 144,
+        "rawViewWholeMm": 12.619135369045908,
+        "correctedViewWholeMm": 12.337448180656125,
+        "rawViewNoseMm": 8.638394852712542,
+        "correctedViewNoseMm": 8.563391613856234,
+        "viewCorrectionRmsMm": 0.966577410697937
+      },
+      {
+        "subject": 145,
+        "rawViewWholeMm": 16.45186681973574,
+        "correctedViewWholeMm": 15.983587954944348,
+        "rawViewNoseMm": 8.434755940011554,
+        "correctedViewNoseMm": 8.262584818834698,
+        "viewCorrectionRmsMm": 1.062270164489746
+      },
+      {
+        "subject": 146,
+        "rawViewWholeMm": 13.223015673481084,
+        "correctedViewWholeMm": 13.096738248255402,
+        "rawViewNoseMm": 6.025867967466979,
+        "correctedViewNoseMm": 5.7777604904582835,
+        "viewCorrectionRmsMm": 0.8927029371261597
+      },
+      {
+        "subject": 148,
+        "rawViewWholeMm": 15.491614513082698,
+        "correctedViewWholeMm": 14.939261991059515,
+        "rawViewNoseMm": 9.86285641634881,
+        "correctedViewNoseMm": 9.269169119479372,
+        "viewCorrectionRmsMm": 1.104027509689331
+      },
+      {
+        "subject": 149,
+        "rawViewWholeMm": 12.410577169136927,
+        "correctedViewWholeMm": 12.119347055842747,
+        "rawViewNoseMm": 8.41745701968003,
+        "correctedViewNoseMm": 8.20912898247117,
+        "viewCorrectionRmsMm": 1.0143866539001465
+      },
+      {
+        "subject": 150,
+        "rawViewWholeMm": 15.45817071234584,
+        "correctedViewWholeMm": 15.256695444562446,
+        "rawViewNoseMm": 11.30761328909599,
+        "correctedViewNoseMm": 11.28178660929111,
+        "viewCorrectionRmsMm": 0.9972518682479858
+      },
+      {
+        "subject": 151,
+        "rawViewWholeMm": 11.577098386659134,
+        "correctedViewWholeMm": 11.259029584647745,
+        "rawViewNoseMm": 8.370983183259767,
+        "correctedViewNoseMm": 8.118419378849282,
+        "viewCorrectionRmsMm": 1.0258878469467163
+      },
+      {
+        "subject": 152,
+        "rawViewWholeMm": 18.33309395853925,
+        "correctedViewWholeMm": 17.736521229230615,
+        "rawViewNoseMm": 7.773110559090137,
+        "correctedViewNoseMm": 7.3297896515987375,
+        "viewCorrectionRmsMm": 1.1078782081604004
+      },
+      {
+        "subject": 153,
+        "rawViewWholeMm": 12.622910274052279,
+        "correctedViewWholeMm": 12.461086673337682,
+        "rawViewNoseMm": 6.559494538377266,
+        "correctedViewNoseMm": 6.3071373198085245,
+        "viewCorrectionRmsMm": 0.8842411041259766
+      },
+      {
+        "subject": 154,
+        "rawViewWholeMm": 13.184148926314943,
+        "correctedViewWholeMm": 12.991709274166944,
+        "rawViewNoseMm": 8.161079609625531,
+        "correctedViewNoseMm": 8.287002253866987,
+        "viewCorrectionRmsMm": 1.093003511428833
+      },
+      {
+        "subject": 155,
+        "rawViewWholeMm": 10.721991008863991,
+        "correctedViewWholeMm": 10.446470659247197,
+        "rawViewNoseMm": 6.816643174174578,
+        "correctedViewNoseMm": 6.890852118659413,
+        "viewCorrectionRmsMm": 1.0049805641174316
+      },
+      {
+        "subject": 156,
+        "rawViewWholeMm": 14.374511574094202,
+        "correctedViewWholeMm": 14.389657705131697,
+        "rawViewNoseMm": 9.516545805829193,
+        "correctedViewNoseMm": 9.528759625665689,
+        "viewCorrectionRmsMm": 1.1410285234451294
+      },
+      {
+        "subject": 157,
+        "rawViewWholeMm": 17.15247071297972,
+        "correctedViewWholeMm": 16.87613211500186,
+        "rawViewNoseMm": 10.947578324158084,
+        "correctedViewNoseMm": 10.983705826086968,
+        "viewCorrectionRmsMm": 1.139298915863037
+      },
+      {
+        "subject": 158,
+        "rawViewWholeMm": 13.32120035723786,
+        "correctedViewWholeMm": 12.945560998187325,
+        "rawViewNoseMm": 6.3449514997021055,
+        "correctedViewNoseMm": 5.983928941526714,
+        "viewCorrectionRmsMm": 1.0346996784210205
+      },
+      {
+        "subject": 159,
+        "rawViewWholeMm": 14.575548983108135,
+        "correctedViewWholeMm": 14.024344527687834,
+        "rawViewNoseMm": 9.072571754311255,
+        "correctedViewNoseMm": 8.599561627260359,
+        "viewCorrectionRmsMm": 1.1090630292892456
+      },
+      {
+        "subject": 160,
+        "rawViewWholeMm": 13.685509303534253,
+        "correctedViewWholeMm": 13.546574854316734,
+        "rawViewNoseMm": 7.160086979649489,
+        "correctedViewNoseMm": 7.035355468776886,
+        "viewCorrectionRmsMm": 0.9458107352256775
+      },
+      {
+        "subject": 162,
+        "rawViewWholeMm": 11.389170976746705,
+        "correctedViewWholeMm": 11.33813117726424,
+        "rawViewNoseMm": 8.128410268227109,
+        "correctedViewNoseMm": 7.878408291599088,
+        "viewCorrectionRmsMm": 0.9080296754837036
+      },
+      {
+        "subject": 163,
+        "rawViewWholeMm": 16.0516859863191,
+        "correctedViewWholeMm": 15.696963011931517,
+        "rawViewNoseMm": 6.722329982718184,
+        "correctedViewNoseMm": 6.69117247146565,
+        "viewCorrectionRmsMm": 1.0379362106323242
+      },
+      {
+        "subject": 164,
+        "rawViewWholeMm": 11.747027766509465,
+        "correctedViewWholeMm": 11.452794977600487,
+        "rawViewNoseMm": 5.84667565369855,
+        "correctedViewNoseMm": 5.438549229546087,
+        "viewCorrectionRmsMm": 0.9328048825263977
+      },
+      {
+        "subject": 165,
+        "rawViewWholeMm": 14.07057035534856,
+        "correctedViewWholeMm": 13.845819135115939,
+        "rawViewNoseMm": 7.392564383211109,
+        "correctedViewNoseMm": 7.4090972516496025,
+        "viewCorrectionRmsMm": 0.9715777039527893
+      },
+      {
+        "subject": 166,
+        "rawViewWholeMm": 11.167189636586322,
+        "correctedViewWholeMm": 10.805726865298869,
+        "rawViewNoseMm": 9.225480943990641,
+        "correctedViewNoseMm": 8.94975378937434,
+        "viewCorrectionRmsMm": 1.06317138671875
+      },
+      {
+        "subject": 167,
+        "rawViewWholeMm": 11.717059510793034,
+        "correctedViewWholeMm": 11.454926067327838,
+        "rawViewNoseMm": 6.421929463834244,
+        "correctedViewNoseMm": 6.490774370724184,
+        "viewCorrectionRmsMm": 0.9708596467971802
+      },
+      {
+        "subject": 168,
+        "rawViewWholeMm": 12.790017000867667,
+        "correctedViewWholeMm": 12.534370071191976,
+        "rawViewNoseMm": 7.612865554136548,
+        "correctedViewNoseMm": 7.459776665723764,
+        "viewCorrectionRmsMm": 0.8948462009429932
+      },
+      {
+        "subject": 169,
+        "rawViewWholeMm": 13.006678351053145,
+        "correctedViewWholeMm": 12.643499927364354,
+        "rawViewNoseMm": 6.669265893464013,
+        "correctedViewNoseMm": 6.750902494887365,
+        "viewCorrectionRmsMm": 1.055105209350586
+      },
+      {
+        "subject": 170,
+        "rawViewWholeMm": 12.23345505663339,
+        "correctedViewWholeMm": 11.87887213338858,
+        "rawViewNoseMm": 9.11332482404522,
+        "correctedViewNoseMm": 9.027162970077613,
+        "viewCorrectionRmsMm": 1.0811511278152466
+      },
+      {
+        "subject": 171,
+        "rawViewWholeMm": 13.29899566315228,
+        "correctedViewWholeMm": 13.268710474187635,
+        "rawViewNoseMm": 10.290379237967485,
+        "correctedViewNoseMm": 10.277206662611247,
+        "viewCorrectionRmsMm": 1.0779649019241333
+      },
+      {
+        "subject": 172,
+        "rawViewWholeMm": 12.342527031306892,
+        "correctedViewWholeMm": 12.193634944688698,
+        "rawViewNoseMm": 9.493856228042329,
+        "correctedViewNoseMm": 9.317193439824882,
+        "viewCorrectionRmsMm": 0.9796845316886902
+      },
+      {
+        "subject": 173,
+        "rawViewWholeMm": 11.764928411857134,
+        "correctedViewWholeMm": 11.523708066033812,
+        "rawViewNoseMm": 7.8839314834258385,
+        "correctedViewNoseMm": 8.201735327845059,
+        "viewCorrectionRmsMm": 0.9729825258255005
+      },
+      {
+        "subject": 174,
+        "rawViewWholeMm": 14.072023692063587,
+        "correctedViewWholeMm": 14.017704343280911,
+        "rawViewNoseMm": 7.872365933604039,
+        "correctedViewNoseMm": 7.821598817918323,
+        "viewCorrectionRmsMm": 1.0223101377487183
+      },
+      {
+        "subject": 176,
+        "rawViewWholeMm": 13.070350574703335,
+        "correctedViewWholeMm": 12.825840911814092,
+        "rawViewNoseMm": 7.126619494449006,
+        "correctedViewNoseMm": 6.9566838214791265,
+        "viewCorrectionRmsMm": 0.9394986033439636
+      },
+      {
+        "subject": 177,
+        "rawViewWholeMm": 15.270448348900223,
+        "correctedViewWholeMm": 14.94832028178221,
+        "rawViewNoseMm": 8.029866821121786,
+        "correctedViewNoseMm": 8.119725729479658,
+        "viewCorrectionRmsMm": 1.056522250175476
+      },
+      {
+        "subject": 178,
+        "rawViewWholeMm": 14.148338973840485,
+        "correctedViewWholeMm": 14.00479275563806,
+        "rawViewNoseMm": 9.695935194342955,
+        "correctedViewNoseMm": 9.70888726461196,
+        "viewCorrectionRmsMm": 0.9284559488296509
+      },
+      {
+        "subject": 179,
+        "rawViewWholeMm": 12.019348795209083,
+        "correctedViewWholeMm": 11.682123558457738,
+        "rawViewNoseMm": 6.512237062384713,
+        "correctedViewNoseMm": 6.724204521030208,
+        "viewCorrectionRmsMm": 0.984447717666626
+      },
+      {
+        "subject": 180,
+        "rawViewWholeMm": 13.762807427992039,
+        "correctedViewWholeMm": 13.52616590120601,
+        "rawViewNoseMm": 7.385130318933754,
+        "correctedViewNoseMm": 7.3806129627770245,
+        "viewCorrectionRmsMm": 1.0217431783676147
+      },
+      {
+        "subject": 181,
+        "rawViewWholeMm": 14.05497837646578,
+        "correctedViewWholeMm": 14.008192443833297,
+        "rawViewNoseMm": 8.249677630051792,
+        "correctedViewNoseMm": 8.140645703007756,
+        "viewCorrectionRmsMm": 0.9103267192840576
+      },
+      {
+        "subject": 182,
+        "rawViewWholeMm": 12.425758848384836,
+        "correctedViewWholeMm": 12.127159615072857,
+        "rawViewNoseMm": 6.449927015889065,
+        "correctedViewNoseMm": 5.931897849756746,
+        "viewCorrectionRmsMm": 0.9318513870239258
+      },
+      {
+        "subject": 183,
+        "rawViewWholeMm": 14.219849731240624,
+        "correctedViewWholeMm": 13.754353900480547,
+        "rawViewNoseMm": 11.189972193288076,
+        "correctedViewNoseMm": 10.705209628255412,
+        "viewCorrectionRmsMm": 1.1156662702560425
+      },
+      {
+        "subject": 184,
+        "rawViewWholeMm": 11.982556142844338,
+        "correctedViewWholeMm": 11.705826955652824,
+        "rawViewNoseMm": 6.218839886537369,
+        "correctedViewNoseMm": 5.922539956544739,
+        "viewCorrectionRmsMm": 0.8958367109298706
+      },
+      {
+        "subject": 185,
+        "rawViewWholeMm": 12.58466006902669,
+        "correctedViewWholeMm": 12.376383475601695,
+        "rawViewNoseMm": 7.4862328171876396,
+        "correctedViewNoseMm": 6.886032731829387,
+        "viewCorrectionRmsMm": 1.0293712615966797
+      },
+      {
+        "subject": 186,
+        "rawViewWholeMm": 13.334801966386502,
+        "correctedViewWholeMm": 13.017268426137028,
+        "rawViewNoseMm": 9.98812422373613,
+        "correctedViewNoseMm": 9.874193425476504,
+        "viewCorrectionRmsMm": 1.1157708168029785
+      },
+      {
+        "subject": 187,
+        "rawViewWholeMm": 12.543361969412919,
+        "correctedViewWholeMm": 12.533051683477217,
+        "rawViewNoseMm": 8.03656750451813,
+        "correctedViewNoseMm": 8.064247003550118,
+        "viewCorrectionRmsMm": 0.9486595392227173
+      },
+      {
+        "subject": 188,
+        "rawViewWholeMm": 13.703207840464056,
+        "correctedViewWholeMm": 13.662976791089918,
+        "rawViewNoseMm": 7.0435681742928145,
+        "correctedViewNoseMm": 7.013613979252352,
+        "viewCorrectionRmsMm": 0.9705140590667725
+      },
+      {
+        "subject": 189,
+        "rawViewWholeMm": 14.934924967066758,
+        "correctedViewWholeMm": 14.597205158926013,
+        "rawViewNoseMm": 7.626447096652774,
+        "correctedViewNoseMm": 7.41617167319588,
+        "viewCorrectionRmsMm": 0.9208128452301025
+      },
+      {
+        "subject": 190,
+        "rawViewWholeMm": 14.7755924040599,
+        "correctedViewWholeMm": 14.811763604310793,
+        "rawViewNoseMm": 9.385318608269536,
+        "correctedViewNoseMm": 9.351600960388765,
+        "viewCorrectionRmsMm": 0.9901224970817566
+      },
+      {
+        "subject": 191,
+        "rawViewWholeMm": 12.972667664048707,
+        "correctedViewWholeMm": 12.676418806209128,
+        "rawViewNoseMm": 7.321445312859667,
+        "correctedViewNoseMm": 7.36989157808678,
+        "viewCorrectionRmsMm": 0.9369078874588013
+      },
+      {
+        "subject": 192,
+        "rawViewWholeMm": 15.872864307108458,
+        "correctedViewWholeMm": 15.830578533873714,
+        "rawViewNoseMm": 8.206412896781515,
+        "correctedViewNoseMm": 8.23557395535974,
+        "viewCorrectionRmsMm": 1.0764442682266235
+      },
+      {
+        "subject": 193,
+        "rawViewWholeMm": 14.4679533460798,
+        "correctedViewWholeMm": 14.23843014003943,
+        "rawViewNoseMm": 9.154227422261641,
+        "correctedViewNoseMm": 9.21119991304293,
+        "viewCorrectionRmsMm": 1.0095175504684448
+      },
+      {
+        "subject": 194,
+        "rawViewWholeMm": 12.602235621602546,
+        "correctedViewWholeMm": 12.394282864197958,
+        "rawViewNoseMm": 7.018714659217041,
+        "correctedViewNoseMm": 6.958240842530721,
+        "viewCorrectionRmsMm": 0.9198442697525024
+      },
+      {
+        "subject": 195,
+        "rawViewWholeMm": 13.303761050953288,
+        "correctedViewWholeMm": 12.938201431133955,
+        "rawViewNoseMm": 7.005557517843184,
+        "correctedViewNoseMm": 6.559976762050001,
+        "viewCorrectionRmsMm": 0.9951112270355225
+      },
+      {
+        "subject": 196,
+        "rawViewWholeMm": 13.300179254780538,
+        "correctedViewWholeMm": 13.254666642502588,
+        "rawViewNoseMm": 7.139566545829626,
+        "correctedViewNoseMm": 6.918932913208199,
+        "viewCorrectionRmsMm": 0.9764152765274048
+      },
+      {
+        "subject": 197,
+        "rawViewWholeMm": 13.73362529585515,
+        "correctedViewWholeMm": 13.438371846559008,
+        "rawViewNoseMm": 8.179929557955063,
+        "correctedViewNoseMm": 8.184901113360771,
+        "viewCorrectionRmsMm": 0.9706466794013977
+      },
+      {
+        "subject": 198,
+        "rawViewWholeMm": 13.85421037856303,
+        "correctedViewWholeMm": 13.5375745215043,
+        "rawViewNoseMm": 7.6626004608723965,
+        "correctedViewNoseMm": 7.538710975101744,
+        "viewCorrectionRmsMm": 1.0611497163772583
+      },
+      {
+        "subject": 199,
+        "rawViewWholeMm": 9.368908620276956,
+        "correctedViewWholeMm": 9.090500742381419,
+        "rawViewNoseMm": 7.243949097937533,
+        "correctedViewNoseMm": 7.344722687351014,
+        "viewCorrectionRmsMm": 0.9274654984474182
+      },
+      {
+        "subject": 200,
+        "rawViewWholeMm": 16.914999701475622,
+        "correctedViewWholeMm": 16.362419152812507,
+        "rawViewNoseMm": 9.822698515944259,
+        "correctedViewNoseMm": 9.446238769432032,
+        "viewCorrectionRmsMm": 1.1196924448013306
+      },
+      {
+        "subject": 201,
+        "rawViewWholeMm": 12.96877792137649,
+        "correctedViewWholeMm": 12.821755127611993,
+        "rawViewNoseMm": 7.409869815404019,
+        "correctedViewNoseMm": 7.15408510392333,
+        "viewCorrectionRmsMm": 0.9112063050270081
+      },
+      {
+        "subject": 202,
+        "rawViewWholeMm": 15.171306797278742,
+        "correctedViewWholeMm": 15.14667011246643,
+        "rawViewNoseMm": 9.027696943416462,
+        "correctedViewNoseMm": 8.860835702041566,
+        "viewCorrectionRmsMm": 1.0810312032699585
+      },
+      {
+        "subject": 203,
+        "rawViewWholeMm": 16.268128360758084,
+        "correctedViewWholeMm": 16.18697136959011,
+        "rawViewNoseMm": 9.5674085674485,
+        "correctedViewNoseMm": 9.650571074074845,
+        "viewCorrectionRmsMm": 1.057969093322754
+      },
+      {
+        "subject": 204,
+        "rawViewWholeMm": 15.150527777783449,
+        "correctedViewWholeMm": 14.737413350861871,
+        "rawViewNoseMm": 7.929209505619691,
+        "correctedViewNoseMm": 7.426758576087976,
+        "viewCorrectionRmsMm": 1.0213154554367065
+      },
+      {
+        "subject": 205,
+        "rawViewWholeMm": 13.742244235050515,
+        "correctedViewWholeMm": 13.430257076340819,
+        "rawViewNoseMm": 6.6532933080229135,
+        "correctedViewNoseMm": 6.488849916148044,
+        "viewCorrectionRmsMm": 0.9350383281707764
+      },
+      {
+        "subject": 206,
+        "rawViewWholeMm": 9.862028403434326,
+        "correctedViewWholeMm": 9.759905505945838,
+        "rawViewNoseMm": 6.245381251549528,
+        "correctedViewNoseMm": 6.056342571470495,
+        "viewCorrectionRmsMm": 0.8888865113258362
+      },
+      {
+        "subject": 207,
+        "rawViewWholeMm": 16.179736369259032,
+        "correctedViewWholeMm": 15.934613542350846,
+        "rawViewNoseMm": 7.702349120816525,
+        "correctedViewNoseMm": 7.490208474735609,
+        "viewCorrectionRmsMm": 0.9005371332168579
+      },
+      {
+        "subject": 208,
+        "rawViewWholeMm": 15.709133507865916,
+        "correctedViewWholeMm": 15.472223088264505,
+        "rawViewNoseMm": 8.829052624951593,
+        "correctedViewNoseMm": 8.765218475650137,
+        "viewCorrectionRmsMm": 1.0056461095809937
+      },
+      {
+        "subject": 209,
+        "rawViewWholeMm": 14.919676046345856,
+        "correctedViewWholeMm": 14.977078156075068,
+        "rawViewNoseMm": 9.794595990415168,
+        "correctedViewNoseMm": 9.878875608701136,
+        "viewCorrectionRmsMm": 0.987623393535614
+      },
+      {
+        "subject": 210,
+        "rawViewWholeMm": 15.651381848451893,
+        "correctedViewWholeMm": 15.356925275430154,
+        "rawViewNoseMm": 6.637257570620747,
+        "correctedViewNoseMm": 6.605108920491361,
+        "viewCorrectionRmsMm": 0.9441221952438354
+      },
+      {
+        "subject": 211,
+        "rawViewWholeMm": 15.17323375918428,
+        "correctedViewWholeMm": 14.875487484616912,
+        "rawViewNoseMm": 9.52663942324904,
+        "correctedViewNoseMm": 9.68899022742532,
+        "viewCorrectionRmsMm": 1.1307306289672852
+      },
+      {
+        "subject": 212,
+        "rawViewWholeMm": 15.41215020398888,
+        "correctedViewWholeMm": 15.300088754747183,
+        "rawViewNoseMm": 7.719327469243263,
+        "correctedViewNoseMm": 7.596011404328364,
+        "viewCorrectionRmsMm": 0.9104397892951965
+      },
+      {
+        "subject": 213,
+        "rawViewWholeMm": 11.738477808051952,
+        "correctedViewWholeMm": 11.603826379921253,
+        "rawViewNoseMm": 7.693635566913933,
+        "correctedViewNoseMm": 7.773271429473976,
+        "viewCorrectionRmsMm": 1.0021393299102783
+      },
+      {
+        "subject": 215,
+        "rawViewWholeMm": 12.213446221906333,
+        "correctedViewWholeMm": 11.909730589319487,
+        "rawViewNoseMm": 6.2370340229347585,
+        "correctedViewNoseMm": 6.2608599640063165,
+        "viewCorrectionRmsMm": 1.034698486328125
+      },
+      {
+        "subject": 216,
+        "rawViewWholeMm": 13.630449141684709,
+        "correctedViewWholeMm": 13.298671300380654,
+        "rawViewNoseMm": 12.843423085310953,
+        "correctedViewNoseMm": 12.671735088948115,
+        "viewCorrectionRmsMm": 1.0289052724838257
+      },
+      {
+        "subject": 217,
+        "rawViewWholeMm": 14.503231193482666,
+        "correctedViewWholeMm": 14.351037897179712,
+        "rawViewNoseMm": 8.34207473794342,
+        "correctedViewNoseMm": 8.118152322496307,
+        "viewCorrectionRmsMm": 1.0328234434127808
+      },
+      {
+        "subject": 218,
+        "rawViewWholeMm": 12.89790352049004,
+        "correctedViewWholeMm": 12.685097905563756,
+        "rawViewNoseMm": 8.46413769731363,
+        "correctedViewNoseMm": 8.551804193568023,
+        "viewCorrectionRmsMm": 0.9591134786605835
+      },
+      {
+        "subject": 219,
+        "rawViewWholeMm": 14.153333459332844,
+        "correctedViewWholeMm": 13.934564944407217,
+        "rawViewNoseMm": 7.2303167526612455,
+        "correctedViewNoseMm": 7.05016525073296,
+        "viewCorrectionRmsMm": 0.923744797706604
+      },
+      {
+        "subject": 220,
+        "rawViewWholeMm": 11.53410616480974,
+        "correctedViewWholeMm": 11.216309164074257,
+        "rawViewNoseMm": 7.1502079168281245,
+        "correctedViewNoseMm": 6.872230590103953,
+        "viewCorrectionRmsMm": 0.9517207145690918
+      },
+      {
+        "subject": 221,
+        "rawViewWholeMm": 10.858090674684295,
+        "correctedViewWholeMm": 10.740636329749673,
+        "rawViewNoseMm": 8.392507300470871,
+        "correctedViewNoseMm": 8.469071540075117,
+        "viewCorrectionRmsMm": 0.9414458870887756
+      },
+      {
+        "subject": 222,
+        "rawViewWholeMm": 10.256890185487002,
+        "correctedViewWholeMm": 9.899221589068965,
+        "rawViewNoseMm": 7.654494985405858,
+        "correctedViewNoseMm": 7.431972287690125,
+        "viewCorrectionRmsMm": 0.9478747248649597
+      },
+      {
+        "subject": 223,
+        "rawViewWholeMm": 12.838399675689939,
+        "correctedViewWholeMm": 12.497278706515232,
+        "rawViewNoseMm": 11.093541238685066,
+        "correctedViewNoseMm": 10.797887895421248,
+        "viewCorrectionRmsMm": 1.0713932514190674
+      },
+      {
+        "subject": 224,
+        "rawViewWholeMm": 11.121848031216057,
+        "correctedViewWholeMm": 11.13124014944778,
+        "rawViewNoseMm": 8.413283224990822,
+        "correctedViewNoseMm": 8.576356148804553,
+        "viewCorrectionRmsMm": 0.9727966785430908
+      },
+      {
+        "subject": 225,
+        "rawViewWholeMm": 17.181283274812813,
+        "correctedViewWholeMm": 17.012670799637963,
+        "rawViewNoseMm": 10.324741546373007,
+        "correctedViewNoseMm": 10.36355585200374,
+        "viewCorrectionRmsMm": 1.1202439069747925
+      },
+      {
+        "subject": 227,
+        "rawViewWholeMm": 13.217241231193096,
+        "correctedViewWholeMm": 13.125247053990613,
+        "rawViewNoseMm": 8.887275159880595,
+        "correctedViewNoseMm": 8.884852919083547,
+        "viewCorrectionRmsMm": 0.9722927808761597
+      },
+      {
+        "subject": 228,
+        "rawViewWholeMm": 12.959181503591191,
+        "correctedViewWholeMm": 12.766948900597257,
+        "rawViewNoseMm": 7.577932316410356,
+        "correctedViewNoseMm": 7.587433745519025,
+        "viewCorrectionRmsMm": 1.01991605758667
+      },
+      {
+        "subject": 229,
+        "rawViewWholeMm": 10.659143185511642,
+        "correctedViewWholeMm": 10.348229487732354,
+        "rawViewNoseMm": 7.177522437170869,
+        "correctedViewNoseMm": 6.908487103454652,
+        "viewCorrectionRmsMm": 0.9474915266036987
+      },
+      {
+        "subject": 230,
+        "rawViewWholeMm": 13.266796119564429,
+        "correctedViewWholeMm": 12.877983132075615,
+        "rawViewNoseMm": 8.883091931049222,
+        "correctedViewNoseMm": 8.694371890164334,
+        "viewCorrectionRmsMm": 1.115435004234314
+      },
+      {
+        "subject": 231,
+        "rawViewWholeMm": 18.03061788788927,
+        "correctedViewWholeMm": 17.726594180094345,
+        "rawViewNoseMm": 12.562633294736932,
+        "correctedViewNoseMm": 12.32290004266568,
+        "viewCorrectionRmsMm": 1.1193032264709473
+      },
+      {
+        "subject": 232,
+        "rawViewWholeMm": 10.517220736301521,
+        "correctedViewWholeMm": 10.17880042030804,
+        "rawViewNoseMm": 6.083687076551567,
+        "correctedViewNoseMm": 5.682606918743276,
+        "viewCorrectionRmsMm": 0.9581884741783142
+      },
+      {
+        "subject": 233,
+        "rawViewWholeMm": 14.476927468714322,
+        "correctedViewWholeMm": 14.32163857011405,
+        "rawViewNoseMm": 7.618208623042365,
+        "correctedViewNoseMm": 7.645867198098092,
+        "viewCorrectionRmsMm": 0.9118390083312988
+      },
+      {
+        "subject": 234,
+        "rawViewWholeMm": 9.27838650272094,
+        "correctedViewWholeMm": 8.968385195799108,
+        "rawViewNoseMm": 9.122266101544183,
+        "correctedViewNoseMm": 8.637459566846703,
+        "viewCorrectionRmsMm": 0.8526310324668884
+      },
+      {
+        "subject": 235,
+        "rawViewWholeMm": 9.137592856641835,
+        "correctedViewWholeMm": 8.797997859323939,
+        "rawViewNoseMm": 6.825099202667277,
+        "correctedViewNoseMm": 6.67861156795444,
+        "viewCorrectionRmsMm": 0.952472984790802
+      },
+      {
+        "subject": 236,
+        "rawViewWholeMm": 12.3812977560136,
+        "correctedViewWholeMm": 12.132807119774856,
+        "rawViewNoseMm": 9.274703339489056,
+        "correctedViewNoseMm": 9.208817236691175,
+        "viewCorrectionRmsMm": 0.9129461646080017
+      },
+      {
+        "subject": 237,
+        "rawViewWholeMm": 11.704003904097302,
+        "correctedViewWholeMm": 11.31546275522259,
+        "rawViewNoseMm": 10.226829164752038,
+        "correctedViewNoseMm": 9.87558701207432,
+        "viewCorrectionRmsMm": 0.8901239633560181
+      },
+      {
+        "subject": 238,
+        "rawViewWholeMm": 14.990496319765045,
+        "correctedViewWholeMm": 14.86674126514349,
+        "rawViewNoseMm": 8.626495223883829,
+        "correctedViewNoseMm": 8.549099243186205,
+        "viewCorrectionRmsMm": 1.031814455986023
+      },
+      {
+        "subject": 239,
+        "rawViewWholeMm": 13.233471172794424,
+        "correctedViewWholeMm": 13.051154943509633,
+        "rawViewNoseMm": 9.383400342275971,
+        "correctedViewNoseMm": 9.326301332853035,
+        "viewCorrectionRmsMm": 1.0345388650894165
+      },
+      {
+        "subject": 240,
+        "rawViewWholeMm": 16.331289985684215,
+        "correctedViewWholeMm": 16.211099435799614,
+        "rawViewNoseMm": 8.22994580543275,
+        "correctedViewNoseMm": 8.18704005287148,
+        "viewCorrectionRmsMm": 0.9882487058639526
+      },
+      {
+        "subject": 241,
+        "rawViewWholeMm": 16.064491179344472,
+        "correctedViewWholeMm": 15.874187676861379,
+        "rawViewNoseMm": 5.88726601515201,
+        "correctedViewNoseMm": 5.8289606002260586,
+        "viewCorrectionRmsMm": 0.9286876916885376
+      },
+      {
+        "subject": 242,
+        "rawViewWholeMm": 14.647822753333607,
+        "correctedViewWholeMm": 14.50782649372316,
+        "rawViewNoseMm": 7.856032213288442,
+        "correctedViewNoseMm": 7.88893599133792,
+        "viewCorrectionRmsMm": 0.9202215075492859
+      },
+      {
+        "subject": 243,
+        "rawViewWholeMm": 11.84218394164209,
+        "correctedViewWholeMm": 11.877986163754244,
+        "rawViewNoseMm": 6.826181413326601,
+        "correctedViewNoseMm": 6.747112636116248,
+        "viewCorrectionRmsMm": 0.9139355421066284
+      }
+    ]
+  },
+  "locked": {
+    "cohort": "RDF-11 locked signal screen",
+    "subjects": 11,
+    "viewWeightedWholeRmseCandidateMinusRaw": {
+      "candidateMinusRawMeanMm": -0.243016664179565,
+      "ci95Mm": [
+        -0.29588649123421196,
+        -0.1929492209912692
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "viewWeightedNoseRmseCandidateMinusRaw": {
+      "candidateMinusRawMeanMm": -0.14062481893740267,
+      "ci95Mm": [
+        -0.2202119813537468,
+        -0.06073562616961015
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "visibilityMeanFusedWholeRmseCandidateMinusRaw": {
+      "candidateMinusRawMeanMm": -0.26872313022613525,
+      "ci95Mm": [
+        -0.3483732007443905,
+        -0.1816938374191523
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "visibilityMeanFusedNoseRmseCandidateMinusRaw": {
+      "candidateMinusRawMeanMm": -0.3197861611843109,
+      "ci95Mm": [
+        -0.5002348735928536,
+        -0.17097213566303254
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "meanViewCorrectionRmsMm": 1.029838431965221,
+    "topologyGuard": {
+      "rawCandidateFlips": 77,
+      "retainedFlips": 0,
+      "meanDisplacementRetention": 0.9362807273864746
+    },
+    "subjectErrors": [
+      {
+        "subject": 1,
+        "rawViewWholeMm": 12.638839795440814,
+        "correctedViewWholeMm": 12.419403850899823,
+        "rawViewNoseMm": 6.053523025301468,
+        "correctedViewNoseMm": 6.087345914614044,
+        "viewCorrectionRmsMm": 0.9546846151351929
+      },
+      {
+        "subject": 2,
+        "rawViewWholeMm": 16.094991671366298,
+        "correctedViewWholeMm": 15.69597418046953,
+        "rawViewNoseMm": 6.896302800783175,
+        "correctedViewNoseMm": 6.65644446383983,
+        "viewCorrectionRmsMm": 1.0289154052734375
+      },
+      {
+        "subject": 5,
+        "rawViewWholeMm": 14.640212514092926,
+        "correctedViewWholeMm": 14.259521722612655,
+        "rawViewNoseMm": 10.988736191201385,
+        "correctedViewNoseMm": 10.774625731262141,
+        "viewCorrectionRmsMm": 1.0903427600860596
+      },
+      {
+        "subject": 6,
+        "rawViewWholeMm": 16.299970998511434,
+        "correctedViewWholeMm": 16.214232402500276,
+        "rawViewNoseMm": 9.019536975327563,
+        "correctedViewNoseMm": 8.884270038233947,
+        "viewCorrectionRmsMm": 1.082532286643982
+      },
+      {
+        "subject": 7,
+        "rawViewWholeMm": 14.271182588083878,
+        "correctedViewWholeMm": 14.037877987433161,
+        "rawViewNoseMm": 8.94276534319642,
+        "correctedViewNoseMm": 8.889500852723932,
+        "viewCorrectionRmsMm": 1.050377607345581
+      },
+      {
+        "subject": 8,
+        "rawViewWholeMm": 15.502302615805224,
+        "correctedViewWholeMm": 15.298301719808496,
+        "rawViewNoseMm": 10.55598017548804,
+        "correctedViewNoseMm": 10.202376041277944,
+        "viewCorrectionRmsMm": 1.0081015825271606
+      },
+      {
+        "subject": 9,
+        "rawViewWholeMm": 11.466920629729856,
+        "correctedViewWholeMm": 11.205481229523024,
+        "rawViewNoseMm": 9.119821844736,
+        "correctedViewNoseMm": 9.086381265677371,
+        "viewCorrectionRmsMm": 1.0788549184799194
+      },
+      {
+        "subject": 10,
+        "rawViewWholeMm": 15.67118788669854,
+        "correctedViewWholeMm": 15.498306551267238,
+        "rawViewNoseMm": 8.162353647893104,
+        "correctedViewNoseMm": 8.220689431780105,
+        "viewCorrectionRmsMm": 1.0630247592926025
+      },
+      {
+        "subject": 11,
+        "rawViewWholeMm": 11.939576943063972,
+        "correctedViewWholeMm": 11.762639475151477,
+        "rawViewNoseMm": 7.780698612017694,
+        "correctedViewNoseMm": 7.710925823501934,
+        "viewCorrectionRmsMm": 1.0257368087768555
+      },
+      {
+        "subject": 12,
+        "rawViewWholeMm": 8.355863924321476,
+        "correctedViewWholeMm": 8.059687276139597,
+        "rawViewNoseMm": 6.434925348320943,
+        "correctedViewNoseMm": 6.24655529178235,
+        "viewCorrectionRmsMm": 0.8499597311019897
+      },
+      {
+        "subject": 13,
+        "rawViewWholeMm": 15.062097617633299,
+        "correctedViewWholeMm": 14.818537482967226,
+        "rawViewNoseMm": 9.171613388068849,
+        "correctedViewNoseMm": 8.820269489329615,
+        "viewCorrectionRmsMm": 1.0956922769546509
+      }
+    ]
+  },
+  "claimBoundary": "This is a signal screen on cached per-view canonical landmarks with a simple visibility-weighted mean proxy; it is not exact production fuseShape or a deployed inference result."
+}

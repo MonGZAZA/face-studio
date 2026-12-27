@@ -1,0 +1,2270 @@
+{
+  "experiment": "agent2_wave8_symmetry_broken_asymmetry_preservation",
+  "protocol": "reciprocal nearest-template sagittal vertex pairs; compare predicted bilateral asymmetry vector against registered scan target; fixed canonical mirror map; raw CGF-v9 versus RDF-232 OOF-trained guarded DINO student; no fitting on RDF-11; paired subject bootstrap",
+  "units": "mm",
+  "metricDirection": "negative student-minus-raw is lower asymmetry error and better target asymmetry preservation",
+  "triangleFlipGate": "all OOF and locked student predictions are passed through the existing local Jacobian guard against exact frozen production B0 meshes and triangle ordering; this also repairs the legacy locked student comparison that had used raw CGF as its guard base",
+  "train": {
+    "cohort": "RDF-232 OOF",
+    "subjects": 232,
+    "uniqueReciprocalMirrorPairs": 220,
+    "noseMirrorPairs": 38,
+    "wholeAsymmetryErrorStudentMinusRaw": {
+      "candidateMinusRawMeanMm": 0.05920379737327839,
+      "ci95Mm": [
+        0.03458428146510288,
+        0.0863145644551721
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "noseAsymmetryErrorStudentMinusRaw": {
+      "candidateMinusRawMeanMm": -0.0023055233318230203,
+      "ci95Mm": [
+        -0.013045014074907222,
+        0.008700126287495261
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "retainedTriangleFlipCountsVsProductionB0": {
+      "raw": 0,
+      "student": 0
+    },
+    "studentRelativeToRawFlipDiagnostic": {
+      "raw": 0,
+      "student": 157
+    },
+    "subjectResults": [
+      {
+        "subject": 1,
+        "targetAsymmetryWholeMm": 3.5399672985076904,
+        "targetAsymmetryNoseMm": 0.7556170225143433,
+        "rawWholeAsymmetryErrorMm": 2.835818290710449,
+        "studentWholeAsymmetryErrorMm": 2.809891939163208,
+        "rawNoseAsymmetryErrorMm": 1.3940061330795288,
+        "studentNoseAsymmetryErrorMm": 1.51552152633667
+      },
+      {
+        "subject": 2,
+        "targetAsymmetryWholeMm": 3.5132699012756348,
+        "targetAsymmetryNoseMm": 1.999645471572876,
+        "rawWholeAsymmetryErrorMm": 2.9476981163024902,
+        "studentWholeAsymmetryErrorMm": 3.813272714614868,
+        "rawNoseAsymmetryErrorMm": 1.057941198348999,
+        "studentNoseAsymmetryErrorMm": 0.9984041452407837
+      },
+      {
+        "subject": 3,
+        "targetAsymmetryWholeMm": 4.665538787841797,
+        "targetAsymmetryNoseMm": 2.006913900375366,
+        "rawWholeAsymmetryErrorMm": 3.955840826034546,
+        "studentWholeAsymmetryErrorMm": 3.9527347087860107,
+        "rawNoseAsymmetryErrorMm": 1.10968816280365,
+        "studentNoseAsymmetryErrorMm": 1.0400547981262207
+      },
+      {
+        "subject": 4,
+        "targetAsymmetryWholeMm": 1.9967299699783325,
+        "targetAsymmetryNoseMm": 0.7099313139915466,
+        "rawWholeAsymmetryErrorMm": 2.496066093444824,
+        "studentWholeAsymmetryErrorMm": 2.2468535900115967,
+        "rawNoseAsymmetryErrorMm": 1.861483097076416,
+        "studentNoseAsymmetryErrorMm": 1.8155826330184937
+      },
+      {
+        "subject": 5,
+        "targetAsymmetryWholeMm": 4.106627464294434,
+        "targetAsymmetryNoseMm": 0.7555663585662842,
+        "rawWholeAsymmetryErrorMm": 4.12839937210083,
+        "studentWholeAsymmetryErrorMm": 3.929128885269165,
+        "rawNoseAsymmetryErrorMm": 1.2495208978652954,
+        "studentNoseAsymmetryErrorMm": 1.2016772031784058
+      },
+      {
+        "subject": 6,
+        "targetAsymmetryWholeMm": 3.956158399581909,
+        "targetAsymmetryNoseMm": 1.2389127016067505,
+        "rawWholeAsymmetryErrorMm": 2.891709566116333,
+        "studentWholeAsymmetryErrorMm": 2.8722474575042725,
+        "rawNoseAsymmetryErrorMm": 0.5624253153800964,
+        "studentNoseAsymmetryErrorMm": 0.6252151131629944
+      },
+      {
+        "subject": 7,
+        "targetAsymmetryWholeMm": 4.208041667938232,
+        "targetAsymmetryNoseMm": 0.8198117613792419,
+        "rawWholeAsymmetryErrorMm": 3.498331069946289,
+        "studentWholeAsymmetryErrorMm": 3.617821216583252,
+        "rawNoseAsymmetryErrorMm": 0.9451531767845154,
+        "studentNoseAsymmetryErrorMm": 1.0364490747451782
+      },
+      {
+        "subject": 8,
+        "targetAsymmetryWholeMm": 3.062915563583374,
+        "targetAsymmetryNoseMm": 1.683089017868042,
+        "rawWholeAsymmetryErrorMm": 2.5178184509277344,
+        "studentWholeAsymmetryErrorMm": 2.5064680576324463,
+        "rawNoseAsymmetryErrorMm": 1.8549370765686035,
+        "studentNoseAsymmetryErrorMm": 1.9410459995269775
+      },
+      {
+        "subject": 9,
+        "targetAsymmetryWholeMm": 3.23864483833313,
+        "targetAsymmetryNoseMm": 1.779099941253662,
+        "rawWholeAsymmetryErrorMm": 2.8255138397216797,
+        "studentWholeAsymmetryErrorMm": 2.8975062370300293,
+        "rawNoseAsymmetryErrorMm": 1.4087436199188232,
+        "studentNoseAsymmetryErrorMm": 1.3342318534851074
+      },
+      {
+        "subject": 10,
+        "targetAsymmetryWholeMm": 4.190201282501221,
+        "targetAsymmetryNoseMm": 1.0715793371200562,
+        "rawWholeAsymmetryErrorMm": 3.4363889694213867,
+        "studentWholeAsymmetryErrorMm": 3.4232637882232666,
+        "rawNoseAsymmetryErrorMm": 1.0027564764022827,
+        "studentNoseAsymmetryErrorMm": 1.0340640544891357
+      },
+      {
+        "subject": 11,
+        "targetAsymmetryWholeMm": 3.725081443786621,
+        "targetAsymmetryNoseMm": 1.3939330577850342,
+        "rawWholeAsymmetryErrorMm": 2.9622914791107178,
+        "studentWholeAsymmetryErrorMm": 2.942387580871582,
+        "rawNoseAsymmetryErrorMm": 1.2560535669326782,
+        "studentNoseAsymmetryErrorMm": 1.2657322883605957
+      },
+      {
+        "subject": 12,
+        "targetAsymmetryWholeMm": 2.653862237930298,
+        "targetAsymmetryNoseMm": 0.8553928136825562,
+        "rawWholeAsymmetryErrorMm": 2.9564547538757324,
+        "studentWholeAsymmetryErrorMm": 3.2828805446624756,
+        "rawNoseAsymmetryErrorMm": 1.1726468801498413,
+        "studentNoseAsymmetryErrorMm": 1.2875263690948486
+      },
+      {
+        "subject": 13,
+        "targetAsymmetryWholeMm": 3.461160659790039,
+        "targetAsymmetryNoseMm": 0.966406524181366,
+        "rawWholeAsymmetryErrorMm": 2.3614308834075928,
+        "studentWholeAsymmetryErrorMm": 2.413238286972046,
+        "rawNoseAsymmetryErrorMm": 0.6181537508964539,
+        "studentNoseAsymmetryErrorMm": 0.5600181221961975
+      },
+      {
+        "subject": 15,
+        "targetAsymmetryWholeMm": 4.127535343170166,
+        "targetAsymmetryNoseMm": 0.8258079886436462,
+        "rawWholeAsymmetryErrorMm": 3.705770492553711,
+        "studentWholeAsymmetryErrorMm": 3.6465020179748535,
+        "rawNoseAsymmetryErrorMm": 0.644012987613678,
+        "studentNoseAsymmetryErrorMm": 0.5818641185760498
+      },
+      {
+        "subject": 16,
+        "targetAsymmetryWholeMm": 2.5381877422332764,
+        "targetAsymmetryNoseMm": 0.6395822763442993,
+        "rawWholeAsymmetryErrorMm": 2.347616195678711,
+        "studentWholeAsymmetryErrorMm": 2.4217453002929688,
+        "rawNoseAsymmetryErrorMm": 0.6172552108764648,
+        "studentNoseAsymmetryErrorMm": 0.6633456945419312
+      },
+      {
+        "subject": 17,
+        "targetAsymmetryWholeMm": 2.3786001205444336,
+        "targetAsymmetryNoseMm": 1.441552758216858,
+        "rawWholeAsymmetryErrorMm": 1.928144097328186,
+        "studentWholeAsymmetryErrorMm": 1.982818365097046,
+        "rawNoseAsymmetryErrorMm": 0.6061054468154907,
+        "studentNoseAsymmetryErrorMm": 0.6381044387817383
+      },
+      {
+        "subject": 18,
+        "targetAsymmetryWholeMm": 4.5020270347595215,
+        "targetAsymmetryNoseMm": 0.8919814825057983,
+        "rawWholeAsymmetryErrorMm": 3.12623929977417,
+        "studentWholeAsymmetryErrorMm": 4.336597919464111,
+        "rawNoseAsymmetryErrorMm": 0.9803363680839539,
+        "studentNoseAsymmetryErrorMm": 1.1153346300125122
+      },
+      {
+        "subject": 19,
+        "targetAsymmetryWholeMm": 4.459319114685059,
+        "targetAsymmetryNoseMm": 2.125913143157959,
+        "rawWholeAsymmetryErrorMm": 4.011962890625,
+        "studentWholeAsymmetryErrorMm": 3.9252519607543945,
+        "rawNoseAsymmetryErrorMm": 1.240217924118042,
+        "studentNoseAsymmetryErrorMm": 1.1360708475112915
+      },
+      {
+        "subject": 20,
+        "targetAsymmetryWholeMm": 2.2216291427612305,
+        "targetAsymmetryNoseMm": 1.23756742477417,
+        "rawWholeAsymmetryErrorMm": 2.4747655391693115,
+        "studentWholeAsymmetryErrorMm": 2.6162915229797363,
+        "rawNoseAsymmetryErrorMm": 1.0870251655578613,
+        "studentNoseAsymmetryErrorMm": 1.0366138219833374
+      },
+      {
+        "subject": 21,
+        "targetAsymmetryWholeMm": 3.4272301197052,
+        "targetAsymmetryNoseMm": 0.7077407836914062,
+        "rawWholeAsymmetryErrorMm": 3.0826945304870605,
+        "studentWholeAsymmetryErrorMm": 3.0537109375,
+        "rawNoseAsymmetryErrorMm": 0.6636731624603271,
+        "studentNoseAsymmetryErrorMm": 0.7371127605438232
+      },
+      {
+        "subject": 22,
+        "targetAsymmetryWholeMm": 1.7590441703796387,
+        "targetAsymmetryNoseMm": 0.6336642503738403,
+        "rawWholeAsymmetryErrorMm": 1.7946885824203491,
+        "studentWholeAsymmetryErrorMm": 1.8419848680496216,
+        "rawNoseAsymmetryErrorMm": 0.8973318338394165,
+        "studentNoseAsymmetryErrorMm": 0.9741994738578796
+      },
+      {
+        "subject": 23,
+        "targetAsymmetryWholeMm": 3.841841697692871,
+        "targetAsymmetryNoseMm": 1.130504846572876,
+        "rawWholeAsymmetryErrorMm": 3.4338722229003906,
+        "studentWholeAsymmetryErrorMm": 3.335552215576172,
+        "rawNoseAsymmetryErrorMm": 0.9389895796775818,
+        "studentNoseAsymmetryErrorMm": 0.9981702566146851
+      },
+      {
+        "subject": 24,
+        "targetAsymmetryWholeMm": 2.958280563354492,
+        "targetAsymmetryNoseMm": 1.0837737321853638,
+        "rawWholeAsymmetryErrorMm": 3.0587127208709717,
+        "studentWholeAsymmetryErrorMm": 3.118997573852539,
+        "rawNoseAsymmetryErrorMm": 0.6185699105262756,
+        "studentNoseAsymmetryErrorMm": 0.5315511226654053
+      },
+      {
+        "subject": 25,
+        "targetAsymmetryWholeMm": 3.1742186546325684,
+        "targetAsymmetryNoseMm": 1.397326111793518,
+        "rawWholeAsymmetryErrorMm": 3.6887545585632324,
+        "studentWholeAsymmetryErrorMm": 3.5933408737182617,
+        "rawNoseAsymmetryErrorMm": 0.9764670133590698,
+        "studentNoseAsymmetryErrorMm": 0.9968551993370056
+      },
+      {
+        "subject": 26,
+        "targetAsymmetryWholeMm": 3.9063525199890137,
+        "targetAsymmetryNoseMm": 1.2059919834136963,
+        "rawWholeAsymmetryErrorMm": 2.793135404586792,
+        "studentWholeAsymmetryErrorMm": 2.710663318634033,
+        "rawNoseAsymmetryErrorMm": 0.48250243067741394,
+        "studentNoseAsymmetryErrorMm": 0.3993583917617798
+      },
+      {
+        "subject": 27,
+        "targetAsymmetryWholeMm": 2.48460054397583,
+        "targetAsymmetryNoseMm": 1.7479197978973389,
+        "rawWholeAsymmetryErrorMm": 2.4982991218566895,
+        "studentWholeAsymmetryErrorMm": 2.607325553894043,
+        "rawNoseAsymmetryErrorMm": 0.7852217555046082,
+        "studentNoseAsymmetryErrorMm": 0.853485107421875
+      },
+      {
+        "subject": 28,
+        "targetAsymmetryWholeMm": 3.364727258682251,
+        "targetAsymmetryNoseMm": 1.0494780540466309,
+        "rawWholeAsymmetryErrorMm": 2.485370635986328,
+        "studentWholeAsymmetryErrorMm": 2.404980421066284,
+        "rawNoseAsymmetryErrorMm": 0.7747204303741455,
+        "studentNoseAsymmetryErrorMm": 0.8325908184051514
+      },
+      {
+        "subject": 29,
+        "targetAsymmetryWholeMm": 3.2519869804382324,
+        "targetAsymmetryNoseMm": 1.6472110748291016,
+        "rawWholeAsymmetryErrorMm": 2.4284939765930176,
+        "studentWholeAsymmetryErrorMm": 2.5048232078552246,
+        "rawNoseAsymmetryErrorMm": 0.6806743741035461,
+        "studentNoseAsymmetryErrorMm": 0.7192000150680542
+      },
+      {
+        "subject": 30,
+        "targetAsymmetryWholeMm": 3.904235363006592,
+        "targetAsymmetryNoseMm": 2.1065611839294434,
+        "rawWholeAsymmetryErrorMm": 3.53055739402771,
+        "studentWholeAsymmetryErrorMm": 3.554966449737549,
+        "rawNoseAsymmetryErrorMm": 1.331575632095337,
+        "studentNoseAsymmetryErrorMm": 1.1895157098770142
+      },
+      {
+        "subject": 31,
+        "targetAsymmetryWholeMm": 2.794680118560791,
+        "targetAsymmetryNoseMm": 1.398314356803894,
+        "rawWholeAsymmetryErrorMm": 2.411116123199463,
+        "studentWholeAsymmetryErrorMm": 2.584333658218384,
+        "rawNoseAsymmetryErrorMm": 1.2728811502456665,
+        "studentNoseAsymmetryErrorMm": 1.18524169921875
+      },
+      {
+        "subject": 32,
+        "targetAsymmetryWholeMm": 3.5118656158447266,
+        "targetAsymmetryNoseMm": 0.9962332248687744,
+        "rawWholeAsymmetryErrorMm": 2.456124782562256,
+        "studentWholeAsymmetryErrorMm": 2.4191579818725586,
+        "rawNoseAsymmetryErrorMm": 0.7608208656311035,
+        "studentNoseAsymmetryErrorMm": 0.8245000839233398
+      },
+      {
+        "subject": 34,
+        "targetAsymmetryWholeMm": 3.1452128887176514,
+        "targetAsymmetryNoseMm": 0.8413568139076233,
+        "rawWholeAsymmetryErrorMm": 2.697746515274048,
+        "studentWholeAsymmetryErrorMm": 2.5846598148345947,
+        "rawNoseAsymmetryErrorMm": 0.6455320715904236,
+        "studentNoseAsymmetryErrorMm": 0.7409045100212097
+      },
+      {
+        "subject": 35,
+        "targetAsymmetryWholeMm": 2.569861650466919,
+        "targetAsymmetryNoseMm": 1.3152985572814941,
+        "rawWholeAsymmetryErrorMm": 1.7905081510543823,
+        "studentWholeAsymmetryErrorMm": 1.7959132194519043,
+        "rawNoseAsymmetryErrorMm": 0.7351970076560974,
+        "studentNoseAsymmetryErrorMm": 0.6867246627807617
+      },
+      {
+        "subject": 36,
+        "targetAsymmetryWholeMm": 2.082062244415283,
+        "targetAsymmetryNoseMm": 1.2280778884887695,
+        "rawWholeAsymmetryErrorMm": 2.427393674850464,
+        "studentWholeAsymmetryErrorMm": 2.409708023071289,
+        "rawNoseAsymmetryErrorMm": 0.8590455055236816,
+        "studentNoseAsymmetryErrorMm": 0.9165474772453308
+      },
+      {
+        "subject": 37,
+        "targetAsymmetryWholeMm": 2.587902784347534,
+        "targetAsymmetryNoseMm": 1.7219339609146118,
+        "rawWholeAsymmetryErrorMm": 2.0653879642486572,
+        "studentWholeAsymmetryErrorMm": 2.0909817218780518,
+        "rawNoseAsymmetryErrorMm": 0.7719727754592896,
+        "studentNoseAsymmetryErrorMm": 0.7992743849754333
+      },
+      {
+        "subject": 38,
+        "targetAsymmetryWholeMm": 5.211546897888184,
+        "targetAsymmetryNoseMm": 1.8068848848342896,
+        "rawWholeAsymmetryErrorMm": 3.7293622493743896,
+        "studentWholeAsymmetryErrorMm": 3.6834189891815186,
+        "rawNoseAsymmetryErrorMm": 0.863719642162323,
+        "studentNoseAsymmetryErrorMm": 0.7715111374855042
+      },
+      {
+        "subject": 39,
+        "targetAsymmetryWholeMm": 4.143921852111816,
+        "targetAsymmetryNoseMm": 1.7462174892425537,
+        "rawWholeAsymmetryErrorMm": 3.7761664390563965,
+        "studentWholeAsymmetryErrorMm": 3.7654993534088135,
+        "rawNoseAsymmetryErrorMm": 0.798755943775177,
+        "studentNoseAsymmetryErrorMm": 0.8378084897994995
+      },
+      {
+        "subject": 40,
+        "targetAsymmetryWholeMm": 4.273849010467529,
+        "targetAsymmetryNoseMm": 1.6301047801971436,
+        "rawWholeAsymmetryErrorMm": 2.836071491241455,
+        "studentWholeAsymmetryErrorMm": 3.0193843841552734,
+        "rawNoseAsymmetryErrorMm": 0.8520398139953613,
+        "studentNoseAsymmetryErrorMm": 0.8980565071105957
+      },
+      {
+        "subject": 41,
+        "targetAsymmetryWholeMm": 4.152493476867676,
+        "targetAsymmetryNoseMm": 1.336501121520996,
+        "rawWholeAsymmetryErrorMm": 3.0115721225738525,
+        "studentWholeAsymmetryErrorMm": 3.0094127655029297,
+        "rawNoseAsymmetryErrorMm": 0.6321688890457153,
+        "studentNoseAsymmetryErrorMm": 0.5798013210296631
+      },
+      {
+        "subject": 42,
+        "targetAsymmetryWholeMm": 3.470694065093994,
+        "targetAsymmetryNoseMm": 1.1540013551712036,
+        "rawWholeAsymmetryErrorMm": 2.924281358718872,
+        "studentWholeAsymmetryErrorMm": 3.1303205490112305,
+        "rawNoseAsymmetryErrorMm": 0.9539799690246582,
+        "studentNoseAsymmetryErrorMm": 1.0365934371948242
+      },
+      {
+        "subject": 43,
+        "targetAsymmetryWholeMm": 2.6437249183654785,
+        "targetAsymmetryNoseMm": 1.419371485710144,
+        "rawWholeAsymmetryErrorMm": 2.058992862701416,
+        "studentWholeAsymmetryErrorMm": 2.120957136154175,
+        "rawNoseAsymmetryErrorMm": 0.9378445744514465,
+        "studentNoseAsymmetryErrorMm": 1.0507562160491943
+      },
+      {
+        "subject": 44,
+        "targetAsymmetryWholeMm": 3.5052595138549805,
+        "targetAsymmetryNoseMm": 0.5762841701507568,
+        "rawWholeAsymmetryErrorMm": 2.266153335571289,
+        "studentWholeAsymmetryErrorMm": 2.2883520126342773,
+        "rawNoseAsymmetryErrorMm": 1.2577605247497559,
+        "studentNoseAsymmetryErrorMm": 1.394822597503662
+      },
+      {
+        "subject": 45,
+        "targetAsymmetryWholeMm": 3.046339750289917,
+        "targetAsymmetryNoseMm": 2.1615891456604004,
+        "rawWholeAsymmetryErrorMm": 2.4997754096984863,
+        "studentWholeAsymmetryErrorMm": 2.521831750869751,
+        "rawNoseAsymmetryErrorMm": 0.8828353881835938,
+        "studentNoseAsymmetryErrorMm": 0.9160217046737671
+      },
+      {
+        "subject": 46,
+        "targetAsymmetryWholeMm": 3.3604815006256104,
+        "targetAsymmetryNoseMm": 0.9872060418128967,
+        "rawWholeAsymmetryErrorMm": 3.428264856338501,
+        "studentWholeAsymmetryErrorMm": 3.3090879917144775,
+        "rawNoseAsymmetryErrorMm": 0.7066622972488403,
+        "studentNoseAsymmetryErrorMm": 0.6346036195755005
+      },
+      {
+        "subject": 47,
+        "targetAsymmetryWholeMm": 3.699199914932251,
+        "targetAsymmetryNoseMm": 1.952756643295288,
+        "rawWholeAsymmetryErrorMm": 3.10611629486084,
+        "studentWholeAsymmetryErrorMm": 3.83309268951416,
+        "rawNoseAsymmetryErrorMm": 0.9664172530174255,
+        "studentNoseAsymmetryErrorMm": 1.006168246269226
+      },
+      {
+        "subject": 48,
+        "targetAsymmetryWholeMm": 2.9012999534606934,
+        "targetAsymmetryNoseMm": 0.7386717200279236,
+        "rawWholeAsymmetryErrorMm": 2.5015056133270264,
+        "studentWholeAsymmetryErrorMm": 2.5613741874694824,
+        "rawNoseAsymmetryErrorMm": 1.0499802827835083,
+        "studentNoseAsymmetryErrorMm": 1.1958624124526978
+      },
+      {
+        "subject": 49,
+        "targetAsymmetryWholeMm": 2.363283395767212,
+        "targetAsymmetryNoseMm": 0.5505906343460083,
+        "rawWholeAsymmetryErrorMm": 3.3128058910369873,
+        "studentWholeAsymmetryErrorMm": 3.331010580062866,
+        "rawNoseAsymmetryErrorMm": 0.7917868494987488,
+        "studentNoseAsymmetryErrorMm": 0.8908318281173706
+      },
+      {
+        "subject": 50,
+        "targetAsymmetryWholeMm": 3.7461984157562256,
+        "targetAsymmetryNoseMm": 1.4032576084136963,
+        "rawWholeAsymmetryErrorMm": 3.3864493370056152,
+        "studentWholeAsymmetryErrorMm": 3.957810878753662,
+        "rawNoseAsymmetryErrorMm": 0.7165810465812683,
+        "studentNoseAsymmetryErrorMm": 0.6293348073959351
+      },
+      {
+        "subject": 51,
+        "targetAsymmetryWholeMm": 3.230536460876465,
+        "targetAsymmetryNoseMm": 1.4669570922851562,
+        "rawWholeAsymmetryErrorMm": 3.267425298690796,
+        "studentWholeAsymmetryErrorMm": 3.303460121154785,
+        "rawNoseAsymmetryErrorMm": 2.370211362838745,
+        "studentNoseAsymmetryErrorMm": 2.5410213470458984
+      },
+      {
+        "subject": 52,
+        "targetAsymmetryWholeMm": 1.835214614868164,
+        "targetAsymmetryNoseMm": 0.9112471342086792,
+        "rawWholeAsymmetryErrorMm": 2.1201438903808594,
+        "studentWholeAsymmetryErrorMm": 2.196291446685791,
+        "rawNoseAsymmetryErrorMm": 0.9525967240333557,
+        "studentNoseAsymmetryErrorMm": 1.0479962825775146
+      },
+      {
+        "subject": 53,
+        "targetAsymmetryWholeMm": 2.4952311515808105,
+        "targetAsymmetryNoseMm": 1.035779595375061,
+        "rawWholeAsymmetryErrorMm": 3.843705892562866,
+        "studentWholeAsymmetryErrorMm": 4.0438995361328125,
+        "rawNoseAsymmetryErrorMm": 0.92259681224823,
+        "studentNoseAsymmetryErrorMm": 1.1075092554092407
+      },
+      {
+        "subject": 54,
+        "targetAsymmetryWholeMm": 3.9720847606658936,
+        "targetAsymmetryNoseMm": 1.488283634185791,
+        "rawWholeAsymmetryErrorMm": 2.6197938919067383,
+        "studentWholeAsymmetryErrorMm": 2.5985569953918457,
+        "rawNoseAsymmetryErrorMm": 0.8737207055091858,
+        "studentNoseAsymmetryErrorMm": 0.8001580834388733
+      },
+      {
+        "subject": 55,
+        "targetAsymmetryWholeMm": 1.9732294082641602,
+        "targetAsymmetryNoseMm": 1.3789539337158203,
+        "rawWholeAsymmetryErrorMm": 2.129166603088379,
+        "studentWholeAsymmetryErrorMm": 2.2551815509796143,
+        "rawNoseAsymmetryErrorMm": 1.4086594581604004,
+        "studentNoseAsymmetryErrorMm": 1.50649893283844
+      },
+      {
+        "subject": 56,
+        "targetAsymmetryWholeMm": 4.484574794769287,
+        "targetAsymmetryNoseMm": 2.001534938812256,
+        "rawWholeAsymmetryErrorMm": 3.7813565731048584,
+        "studentWholeAsymmetryErrorMm": 4.486183166503906,
+        "rawNoseAsymmetryErrorMm": 0.6271395087242126,
+        "studentNoseAsymmetryErrorMm": 0.6208876371383667
+      },
+      {
+        "subject": 57,
+        "targetAsymmetryWholeMm": 4.816469192504883,
+        "targetAsymmetryNoseMm": 1.9806207418441772,
+        "rawWholeAsymmetryErrorMm": 3.3122196197509766,
+        "studentWholeAsymmetryErrorMm": 3.57889986038208,
+        "rawNoseAsymmetryErrorMm": 1.1210176944732666,
+        "studentNoseAsymmetryErrorMm": 0.9989949464797974
+      },
+      {
+        "subject": 58,
+        "targetAsymmetryWholeMm": 3.16270112991333,
+        "targetAsymmetryNoseMm": 0.9238324165344238,
+        "rawWholeAsymmetryErrorMm": 3.889890670776367,
+        "studentWholeAsymmetryErrorMm": 3.8748345375061035,
+        "rawNoseAsymmetryErrorMm": 0.6602842211723328,
+        "studentNoseAsymmetryErrorMm": 0.7103868722915649
+      },
+      {
+        "subject": 59,
+        "targetAsymmetryWholeMm": 4.320681571960449,
+        "targetAsymmetryNoseMm": 2.3971059322357178,
+        "rawWholeAsymmetryErrorMm": 3.644801378250122,
+        "studentWholeAsymmetryErrorMm": 3.6219561100006104,
+        "rawNoseAsymmetryErrorMm": 1.581872820854187,
+        "studentNoseAsymmetryErrorMm": 1.4744839668273926
+      },
+      {
+        "subject": 60,
+        "targetAsymmetryWholeMm": 1.8237385749816895,
+        "targetAsymmetryNoseMm": 1.0604978799819946,
+        "rawWholeAsymmetryErrorMm": 1.8354482650756836,
+        "studentWholeAsymmetryErrorMm": 1.8955938816070557,
+        "rawNoseAsymmetryErrorMm": 0.7261722683906555,
+        "studentNoseAsymmetryErrorMm": 0.815847635269165
+      },
+      {
+        "subject": 61,
+        "targetAsymmetryWholeMm": 4.471978187561035,
+        "targetAsymmetryNoseMm": 1.3619568347930908,
+        "rawWholeAsymmetryErrorMm": 3.823709726333618,
+        "studentWholeAsymmetryErrorMm": 3.6153957843780518,
+        "rawNoseAsymmetryErrorMm": 0.6242781281471252,
+        "studentNoseAsymmetryErrorMm": 0.5851089954376221
+      },
+      {
+        "subject": 62,
+        "targetAsymmetryWholeMm": 2.489809036254883,
+        "targetAsymmetryNoseMm": 1.410557746887207,
+        "rawWholeAsymmetryErrorMm": 2.0894086360931396,
+        "studentWholeAsymmetryErrorMm": 2.1148717403411865,
+        "rawNoseAsymmetryErrorMm": 0.9031839370727539,
+        "studentNoseAsymmetryErrorMm": 0.7961291074752808
+      },
+      {
+        "subject": 63,
+        "targetAsymmetryWholeMm": 2.7379372119903564,
+        "targetAsymmetryNoseMm": 1.4597370624542236,
+        "rawWholeAsymmetryErrorMm": 3.018343448638916,
+        "studentWholeAsymmetryErrorMm": 3.1094789505004883,
+        "rawNoseAsymmetryErrorMm": 0.9652006030082703,
+        "studentNoseAsymmetryErrorMm": 1.0845718383789062
+      },
+      {
+        "subject": 64,
+        "targetAsymmetryWholeMm": 2.629624366760254,
+        "targetAsymmetryNoseMm": 1.2215338945388794,
+        "rawWholeAsymmetryErrorMm": 2.5667593479156494,
+        "studentWholeAsymmetryErrorMm": 2.618488311767578,
+        "rawNoseAsymmetryErrorMm": 0.758886992931366,
+        "studentNoseAsymmetryErrorMm": 0.7611464858055115
+      },
+      {
+        "subject": 65,
+        "targetAsymmetryWholeMm": 3.954695701599121,
+        "targetAsymmetryNoseMm": 2.3110361099243164,
+        "rawWholeAsymmetryErrorMm": 3.9083478450775146,
+        "studentWholeAsymmetryErrorMm": 3.996352195739746,
+        "rawNoseAsymmetryErrorMm": 1.3687694072723389,
+        "studentNoseAsymmetryErrorMm": 1.2435548305511475
+      },
+      {
+        "subject": 66,
+        "targetAsymmetryWholeMm": 3.7345662117004395,
+        "targetAsymmetryNoseMm": 1.068152666091919,
+        "rawWholeAsymmetryErrorMm": 2.598651885986328,
+        "studentWholeAsymmetryErrorMm": 2.5349788665771484,
+        "rawNoseAsymmetryErrorMm": 0.7674310207366943,
+        "studentNoseAsymmetryErrorMm": 0.6565073132514954
+      },
+      {
+        "subject": 67,
+        "targetAsymmetryWholeMm": 3.7091290950775146,
+        "targetAsymmetryNoseMm": 2.3938350677490234,
+        "rawWholeAsymmetryErrorMm": 3.209070920944214,
+        "studentWholeAsymmetryErrorMm": 3.90030837059021,
+        "rawNoseAsymmetryErrorMm": 1.3653134107589722,
+        "studentNoseAsymmetryErrorMm": 1.22419273853302
+      },
+      {
+        "subject": 68,
+        "targetAsymmetryWholeMm": 3.960171699523926,
+        "targetAsymmetryNoseMm": 1.5017951726913452,
+        "rawWholeAsymmetryErrorMm": 2.242140531539917,
+        "studentWholeAsymmetryErrorMm": 2.872488021850586,
+        "rawNoseAsymmetryErrorMm": 0.708734393119812,
+        "studentNoseAsymmetryErrorMm": 0.7759824395179749
+      },
+      {
+        "subject": 69,
+        "targetAsymmetryWholeMm": 4.044267177581787,
+        "targetAsymmetryNoseMm": 2.229572296142578,
+        "rawWholeAsymmetryErrorMm": 2.688494920730591,
+        "studentWholeAsymmetryErrorMm": 2.664482593536377,
+        "rawNoseAsymmetryErrorMm": 1.1432976722717285,
+        "studentNoseAsymmetryErrorMm": 1.0561199188232422
+      },
+      {
+        "subject": 70,
+        "targetAsymmetryWholeMm": 3.6418368816375732,
+        "targetAsymmetryNoseMm": 1.2047287225723267,
+        "rawWholeAsymmetryErrorMm": 2.514172077178955,
+        "studentWholeAsymmetryErrorMm": 2.520318031311035,
+        "rawNoseAsymmetryErrorMm": 0.5886263251304626,
+        "studentNoseAsymmetryErrorMm": 0.603061854839325
+      },
+      {
+        "subject": 71,
+        "targetAsymmetryWholeMm": 4.0936174392700195,
+        "targetAsymmetryNoseMm": 2.637176990509033,
+        "rawWholeAsymmetryErrorMm": 3.0903122425079346,
+        "studentWholeAsymmetryErrorMm": 3.2048449516296387,
+        "rawNoseAsymmetryErrorMm": 2.222160816192627,
+        "studentNoseAsymmetryErrorMm": 2.2264461517333984
+      },
+      {
+        "subject": 72,
+        "targetAsymmetryWholeMm": 3.677365779876709,
+        "targetAsymmetryNoseMm": 1.10775625705719,
+        "rawWholeAsymmetryErrorMm": 2.2230453491210938,
+        "studentWholeAsymmetryErrorMm": 2.2363123893737793,
+        "rawNoseAsymmetryErrorMm": 0.7835677862167358,
+        "studentNoseAsymmetryErrorMm": 0.9146429300308228
+      },
+      {
+        "subject": 73,
+        "targetAsymmetryWholeMm": 2.9071664810180664,
+        "targetAsymmetryNoseMm": 1.1107687950134277,
+        "rawWholeAsymmetryErrorMm": 2.534188985824585,
+        "studentWholeAsymmetryErrorMm": 2.446721076965332,
+        "rawNoseAsymmetryErrorMm": 0.92918860912323,
+        "studentNoseAsymmetryErrorMm": 0.971222996711731
+      },
+      {
+        "subject": 74,
+        "targetAsymmetryWholeMm": 2.853346824645996,
+        "targetAsymmetryNoseMm": 1.7572722434997559,
+        "rawWholeAsymmetryErrorMm": 3.103668451309204,
+        "studentWholeAsymmetryErrorMm": 2.950759172439575,
+        "rawNoseAsymmetryErrorMm": 1.7065911293029785,
+        "studentNoseAsymmetryErrorMm": 1.8721504211425781
+      },
+      {
+        "subject": 75,
+        "targetAsymmetryWholeMm": 4.333227157592773,
+        "targetAsymmetryNoseMm": 1.3174324035644531,
+        "rawWholeAsymmetryErrorMm": 3.4408516883850098,
+        "studentWholeAsymmetryErrorMm": 3.3514199256896973,
+        "rawNoseAsymmetryErrorMm": 1.3466386795043945,
+        "studentNoseAsymmetryErrorMm": 1.2441459894180298
+      },
+      {
+        "subject": 76,
+        "targetAsymmetryWholeMm": 4.120003700256348,
+        "targetAsymmetryNoseMm": 1.9258053302764893,
+        "rawWholeAsymmetryErrorMm": 3.356539726257324,
+        "studentWholeAsymmetryErrorMm": 3.404681444168091,
+        "rawNoseAsymmetryErrorMm": 0.9035693407058716,
+        "studentNoseAsymmetryErrorMm": 0.8432242274284363
+      },
+      {
+        "subject": 77,
+        "targetAsymmetryWholeMm": 3.1172170639038086,
+        "targetAsymmetryNoseMm": 1.141393780708313,
+        "rawWholeAsymmetryErrorMm": 2.911874771118164,
+        "studentWholeAsymmetryErrorMm": 2.9151644706726074,
+        "rawNoseAsymmetryErrorMm": 0.659264326095581,
+        "studentNoseAsymmetryErrorMm": 0.7166319489479065
+      },
+      {
+        "subject": 78,
+        "targetAsymmetryWholeMm": 2.6124277114868164,
+        "targetAsymmetryNoseMm": 1.2580504417419434,
+        "rawWholeAsymmetryErrorMm": 3.411088228225708,
+        "studentWholeAsymmetryErrorMm": 3.4077751636505127,
+        "rawNoseAsymmetryErrorMm": 1.056793451309204,
+        "studentNoseAsymmetryErrorMm": 1.225943684577942
+      },
+      {
+        "subject": 79,
+        "targetAsymmetryWholeMm": 3.50656795501709,
+        "targetAsymmetryNoseMm": 1.5448558330535889,
+        "rawWholeAsymmetryErrorMm": 2.966015338897705,
+        "studentWholeAsymmetryErrorMm": 3.07865571975708,
+        "rawNoseAsymmetryErrorMm": 0.7555432319641113,
+        "studentNoseAsymmetryErrorMm": 1.0397469997406006
+      },
+      {
+        "subject": 80,
+        "targetAsymmetryWholeMm": 3.1682519912719727,
+        "targetAsymmetryNoseMm": 2.3638720512390137,
+        "rawWholeAsymmetryErrorMm": 2.4929466247558594,
+        "studentWholeAsymmetryErrorMm": 2.455226421356201,
+        "rawNoseAsymmetryErrorMm": 1.6700067520141602,
+        "studentNoseAsymmetryErrorMm": 1.5569567680358887
+      },
+      {
+        "subject": 81,
+        "targetAsymmetryWholeMm": 3.8062896728515625,
+        "targetAsymmetryNoseMm": 1.4561026096343994,
+        "rawWholeAsymmetryErrorMm": 3.090407371520996,
+        "studentWholeAsymmetryErrorMm": 2.9868907928466797,
+        "rawNoseAsymmetryErrorMm": 1.2063871622085571,
+        "studentNoseAsymmetryErrorMm": 1.1514332294464111
+      },
+      {
+        "subject": 82,
+        "targetAsymmetryWholeMm": 3.186230182647705,
+        "targetAsymmetryNoseMm": 0.8886809349060059,
+        "rawWholeAsymmetryErrorMm": 3.0121326446533203,
+        "studentWholeAsymmetryErrorMm": 3.13199520111084,
+        "rawNoseAsymmetryErrorMm": 0.8347577452659607,
+        "studentNoseAsymmetryErrorMm": 0.8896856904029846
+      },
+      {
+        "subject": 83,
+        "targetAsymmetryWholeMm": 4.538005352020264,
+        "targetAsymmetryNoseMm": 1.0056370496749878,
+        "rawWholeAsymmetryErrorMm": 3.41963529586792,
+        "studentWholeAsymmetryErrorMm": 3.4024810791015625,
+        "rawNoseAsymmetryErrorMm": 0.7747959494590759,
+        "studentNoseAsymmetryErrorMm": 0.8758023977279663
+      },
+      {
+        "subject": 84,
+        "targetAsymmetryWholeMm": 3.890329599380493,
+        "targetAsymmetryNoseMm": 1.2115256786346436,
+        "rawWholeAsymmetryErrorMm": 3.3338613510131836,
+        "studentWholeAsymmetryErrorMm": 3.412461757659912,
+        "rawNoseAsymmetryErrorMm": 0.8754280805587769,
+        "studentNoseAsymmetryErrorMm": 0.9742628335952759
+      },
+      {
+        "subject": 85,
+        "targetAsymmetryWholeMm": 3.001978874206543,
+        "targetAsymmetryNoseMm": 1.4733366966247559,
+        "rawWholeAsymmetryErrorMm": 2.3935303688049316,
+        "studentWholeAsymmetryErrorMm": 2.3951499462127686,
+        "rawNoseAsymmetryErrorMm": 0.6239181160926819,
+        "studentNoseAsymmetryErrorMm": 0.6790046691894531
+      },
+      {
+        "subject": 86,
+        "targetAsymmetryWholeMm": 3.2263481616973877,
+        "targetAsymmetryNoseMm": 2.1323699951171875,
+        "rawWholeAsymmetryErrorMm": 2.3271796703338623,
+        "studentWholeAsymmetryErrorMm": 2.349510669708252,
+        "rawNoseAsymmetryErrorMm": 1.008984923362732,
+        "studentNoseAsymmetryErrorMm": 1.0482959747314453
+      },
+      {
+        "subject": 87,
+        "targetAsymmetryWholeMm": 3.4764747619628906,
+        "targetAsymmetryNoseMm": 1.5818129777908325,
+        "rawWholeAsymmetryErrorMm": 3.0348060131073,
+        "studentWholeAsymmetryErrorMm": 3.1510207653045654,
+        "rawNoseAsymmetryErrorMm": 0.682772696018219,
+        "studentNoseAsymmetryErrorMm": 0.6042357683181763
+      },
+      {
+        "subject": 88,
+        "targetAsymmetryWholeMm": 3.510659694671631,
+        "targetAsymmetryNoseMm": 0.7847986221313477,
+        "rawWholeAsymmetryErrorMm": 2.3638484477996826,
+        "studentWholeAsymmetryErrorMm": 2.2891664505004883,
+        "rawNoseAsymmetryErrorMm": 0.5647539496421814,
+        "studentNoseAsymmetryErrorMm": 0.6199795603752136
+      },
+      {
+        "subject": 89,
+        "targetAsymmetryWholeMm": 4.417806148529053,
+        "targetAsymmetryNoseMm": 1.5838700532913208,
+        "rawWholeAsymmetryErrorMm": 3.3035664558410645,
+        "studentWholeAsymmetryErrorMm": 3.4148621559143066,
+        "rawNoseAsymmetryErrorMm": 0.5829780101776123,
+        "studentNoseAsymmetryErrorMm": 0.6424170732498169
+      },
+      {
+        "subject": 90,
+        "targetAsymmetryWholeMm": 2.669539451599121,
+        "targetAsymmetryNoseMm": 1.696798324584961,
+        "rawWholeAsymmetryErrorMm": 2.0494399070739746,
+        "studentWholeAsymmetryErrorMm": 2.0495376586914062,
+        "rawNoseAsymmetryErrorMm": 1.0771740674972534,
+        "studentNoseAsymmetryErrorMm": 1.0152616500854492
+      },
+      {
+        "subject": 91,
+        "targetAsymmetryWholeMm": 2.9235410690307617,
+        "targetAsymmetryNoseMm": 1.5077672004699707,
+        "rawWholeAsymmetryErrorMm": 2.4297423362731934,
+        "studentWholeAsymmetryErrorMm": 2.844822645187378,
+        "rawNoseAsymmetryErrorMm": 0.6109720468521118,
+        "studentNoseAsymmetryErrorMm": 0.6996692419052124
+      },
+      {
+        "subject": 92,
+        "targetAsymmetryWholeMm": 3.5064377784729004,
+        "targetAsymmetryNoseMm": 1.5430219173431396,
+        "rawWholeAsymmetryErrorMm": 2.663821220397949,
+        "studentWholeAsymmetryErrorMm": 2.7787039279937744,
+        "rawNoseAsymmetryErrorMm": 0.800822377204895,
+        "studentNoseAsymmetryErrorMm": 0.7270508408546448
+      },
+      {
+        "subject": 93,
+        "targetAsymmetryWholeMm": 3.2061686515808105,
+        "targetAsymmetryNoseMm": 1.6048171520233154,
+        "rawWholeAsymmetryErrorMm": 2.8101816177368164,
+        "studentWholeAsymmetryErrorMm": 2.809861660003662,
+        "rawNoseAsymmetryErrorMm": 0.9561312794685364,
+        "studentNoseAsymmetryErrorMm": 0.8827025890350342
+      },
+      {
+        "subject": 94,
+        "targetAsymmetryWholeMm": 3.4388184547424316,
+        "targetAsymmetryNoseMm": 1.531044363975525,
+        "rawWholeAsymmetryErrorMm": 3.6353607177734375,
+        "studentWholeAsymmetryErrorMm": 3.6631293296813965,
+        "rawNoseAsymmetryErrorMm": 1.3709797859191895,
+        "studentNoseAsymmetryErrorMm": 1.346050500869751
+      },
+      {
+        "subject": 95,
+        "targetAsymmetryWholeMm": 3.978097438812256,
+        "targetAsymmetryNoseMm": 1.1186466217041016,
+        "rawWholeAsymmetryErrorMm": 2.9599783420562744,
+        "studentWholeAsymmetryErrorMm": 2.7857043743133545,
+        "rawNoseAsymmetryErrorMm": 0.7107979655265808,
+        "studentNoseAsymmetryErrorMm": 0.7036269903182983
+      },
+      {
+        "subject": 96,
+        "targetAsymmetryWholeMm": 2.662952184677124,
+        "targetAsymmetryNoseMm": 1.167059063911438,
+        "rawWholeAsymmetryErrorMm": 1.9878575801849365,
+        "studentWholeAsymmetryErrorMm": 1.9830212593078613,
+        "rawNoseAsymmetryErrorMm": 0.663198709487915,
+        "studentNoseAsymmetryErrorMm": 0.6941591501235962
+      },
+      {
+        "subject": 98,
+        "targetAsymmetryWholeMm": 3.7419846057891846,
+        "targetAsymmetryNoseMm": 1.321410894393921,
+        "rawWholeAsymmetryErrorMm": 3.101348400115967,
+        "studentWholeAsymmetryErrorMm": 3.0216708183288574,
+        "rawNoseAsymmetryErrorMm": 0.7429720163345337,
+        "studentNoseAsymmetryErrorMm": 0.8526697158813477
+      },
+      {
+        "subject": 99,
+        "targetAsymmetryWholeMm": 3.315974473953247,
+        "targetAsymmetryNoseMm": 1.3686894178390503,
+        "rawWholeAsymmetryErrorMm": 2.8552916049957275,
+        "studentWholeAsymmetryErrorMm": 2.889526128768921,
+        "rawNoseAsymmetryErrorMm": 0.7724777460098267,
+        "studentNoseAsymmetryErrorMm": 0.8214706182479858
+      },
+      {
+        "subject": 101,
+        "targetAsymmetryWholeMm": 3.408552646636963,
+        "targetAsymmetryNoseMm": 1.6060144901275635,
+        "rawWholeAsymmetryErrorMm": 2.325895309448242,
+        "studentWholeAsymmetryErrorMm": 2.4341068267822266,
+        "rawNoseAsymmetryErrorMm": 0.5577600598335266,
+        "studentNoseAsymmetryErrorMm": 0.523007869720459
+      },
+      {
+        "subject": 102,
+        "targetAsymmetryWholeMm": 3.4562041759490967,
+        "targetAsymmetryNoseMm": 1.4541497230529785,
+        "rawWholeAsymmetryErrorMm": 2.7008285522460938,
+        "studentWholeAsymmetryErrorMm": 2.676640510559082,
+        "rawNoseAsymmetryErrorMm": 0.6563056707382202,
+        "studentNoseAsymmetryErrorMm": 0.738050103187561
+      },
+      {
+        "subject": 103,
+        "targetAsymmetryWholeMm": 5.347958564758301,
+        "targetAsymmetryNoseMm": 1.2621862888336182,
+        "rawWholeAsymmetryErrorMm": 4.5898756980896,
+        "studentWholeAsymmetryErrorMm": 4.521475315093994,
+        "rawNoseAsymmetryErrorMm": 1.6984976530075073,
+        "studentNoseAsymmetryErrorMm": 1.6053961515426636
+      },
+      {
+        "subject": 104,
+        "targetAsymmetryWholeMm": 4.34619140625,
+        "targetAsymmetryNoseMm": 1.828946590423584,
+        "rawWholeAsymmetryErrorMm": 3.246135711669922,
+        "studentWholeAsymmetryErrorMm": 3.370245933532715,
+        "rawNoseAsymmetryErrorMm": 0.7609822750091553,
+        "studentNoseAsymmetryErrorMm": 0.7285195589065552
+      },
+      {
+        "subject": 105,
+        "targetAsymmetryWholeMm": 4.9068169593811035,
+        "targetAsymmetryNoseMm": 3.0324087142944336,
+        "rawWholeAsymmetryErrorMm": 3.669255018234253,
+        "studentWholeAsymmetryErrorMm": 3.694584369659424,
+        "rawNoseAsymmetryErrorMm": 1.5126118659973145,
+        "studentNoseAsymmetryErrorMm": 1.702392578125
+      },
+      {
+        "subject": 106,
+        "targetAsymmetryWholeMm": 4.085058212280273,
+        "targetAsymmetryNoseMm": 1.7315016984939575,
+        "rawWholeAsymmetryErrorMm": 3.571838855743408,
+        "studentWholeAsymmetryErrorMm": 3.573373556137085,
+        "rawNoseAsymmetryErrorMm": 0.7927039861679077,
+        "studentNoseAsymmetryErrorMm": 0.8079166412353516
+      },
+      {
+        "subject": 107,
+        "targetAsymmetryWholeMm": 4.511099338531494,
+        "targetAsymmetryNoseMm": 1.5857927799224854,
+        "rawWholeAsymmetryErrorMm": 3.555523157119751,
+        "studentWholeAsymmetryErrorMm": 3.4557125568389893,
+        "rawNoseAsymmetryErrorMm": 1.3471494913101196,
+        "studentNoseAsymmetryErrorMm": 1.232608437538147
+      },
+      {
+        "subject": 108,
+        "targetAsymmetryWholeMm": 3.1881000995635986,
+        "targetAsymmetryNoseMm": 1.6935944557189941,
+        "rawWholeAsymmetryErrorMm": 3.062195301055908,
+        "studentWholeAsymmetryErrorMm": 3.0007293224334717,
+        "rawNoseAsymmetryErrorMm": 1.1305251121520996,
+        "studentNoseAsymmetryErrorMm": 1.0792722702026367
+      },
+      {
+        "subject": 109,
+        "targetAsymmetryWholeMm": 3.694905996322632,
+        "targetAsymmetryNoseMm": 1.3997294902801514,
+        "rawWholeAsymmetryErrorMm": 3.463168144226074,
+        "studentWholeAsymmetryErrorMm": 3.332864761352539,
+        "rawNoseAsymmetryErrorMm": 1.240545392036438,
+        "studentNoseAsymmetryErrorMm": 1.3224226236343384
+      },
+      {
+        "subject": 110,
+        "targetAsymmetryWholeMm": 4.008339881896973,
+        "targetAsymmetryNoseMm": 1.6439138650894165,
+        "rawWholeAsymmetryErrorMm": 3.6611385345458984,
+        "studentWholeAsymmetryErrorMm": 4.32460880279541,
+        "rawNoseAsymmetryErrorMm": 1.7317805290222168,
+        "studentNoseAsymmetryErrorMm": 1.6363252401351929
+      },
+      {
+        "subject": 111,
+        "targetAsymmetryWholeMm": 2.564119815826416,
+        "targetAsymmetryNoseMm": 1.6715162992477417,
+        "rawWholeAsymmetryErrorMm": 2.900209665298462,
+        "studentWholeAsymmetryErrorMm": 3.228710651397705,
+        "rawNoseAsymmetryErrorMm": 0.7258522510528564,
+        "studentNoseAsymmetryErrorMm": 0.6612023711204529
+      },
+      {
+        "subject": 112,
+        "targetAsymmetryWholeMm": 3.337264060974121,
+        "targetAsymmetryNoseMm": 1.0717589855194092,
+        "rawWholeAsymmetryErrorMm": 2.9588265419006348,
+        "studentWholeAsymmetryErrorMm": 3.183936595916748,
+        "rawNoseAsymmetryErrorMm": 1.3595685958862305,
+        "studentNoseAsymmetryErrorMm": 1.2418434619903564
+      },
+      {
+        "subject": 113,
+        "targetAsymmetryWholeMm": 3.133387804031372,
+        "targetAsymmetryNoseMm": 1.7785835266113281,
+        "rawWholeAsymmetryErrorMm": 1.9888603687286377,
+        "studentWholeAsymmetryErrorMm": 2.035005807876587,
+        "rawNoseAsymmetryErrorMm": 1.0713684558868408,
+        "studentNoseAsymmetryErrorMm": 1.0114960670471191
+      },
+      {
+        "subject": 114,
+        "targetAsymmetryWholeMm": 2.9618444442749023,
+        "targetAsymmetryNoseMm": 1.354163408279419,
+        "rawWholeAsymmetryErrorMm": 2.1984593868255615,
+        "studentWholeAsymmetryErrorMm": 3.023872137069702,
+        "rawNoseAsymmetryErrorMm": 0.4000897705554962,
+        "studentNoseAsymmetryErrorMm": 0.4685496687889099
+      },
+      {
+        "subject": 115,
+        "targetAsymmetryWholeMm": 5.12290096282959,
+        "targetAsymmetryNoseMm": 0.8126562237739563,
+        "rawWholeAsymmetryErrorMm": 3.5552053451538086,
+        "studentWholeAsymmetryErrorMm": 3.627851963043213,
+        "rawNoseAsymmetryErrorMm": 0.8716373443603516,
+        "studentNoseAsymmetryErrorMm": 0.8717905282974243
+      },
+      {
+        "subject": 116,
+        "targetAsymmetryWholeMm": 2.7465691566467285,
+        "targetAsymmetryNoseMm": 2.0317916870117188,
+        "rawWholeAsymmetryErrorMm": 2.824800491333008,
+        "studentWholeAsymmetryErrorMm": 2.8528835773468018,
+        "rawNoseAsymmetryErrorMm": 1.2698298692703247,
+        "studentNoseAsymmetryErrorMm": 1.1783970594406128
+      },
+      {
+        "subject": 117,
+        "targetAsymmetryWholeMm": 3.1322035789489746,
+        "targetAsymmetryNoseMm": 1.2337150573730469,
+        "rawWholeAsymmetryErrorMm": 2.8347392082214355,
+        "studentWholeAsymmetryErrorMm": 2.7478549480438232,
+        "rawNoseAsymmetryErrorMm": 0.7282402515411377,
+        "studentNoseAsymmetryErrorMm": 0.6480579376220703
+      },
+      {
+        "subject": 118,
+        "targetAsymmetryWholeMm": 1.8628275394439697,
+        "targetAsymmetryNoseMm": 0.6417722105979919,
+        "rawWholeAsymmetryErrorMm": 1.856731653213501,
+        "studentWholeAsymmetryErrorMm": 1.908536672592163,
+        "rawNoseAsymmetryErrorMm": 0.4990846514701843,
+        "studentNoseAsymmetryErrorMm": 0.543222963809967
+      },
+      {
+        "subject": 119,
+        "targetAsymmetryWholeMm": 5.423359394073486,
+        "targetAsymmetryNoseMm": 1.195989966392517,
+        "rawWholeAsymmetryErrorMm": 3.853817939758301,
+        "studentWholeAsymmetryErrorMm": 3.779963970184326,
+        "rawNoseAsymmetryErrorMm": 0.7917020320892334,
+        "studentNoseAsymmetryErrorMm": 0.7194399833679199
+      },
+      {
+        "subject": 120,
+        "targetAsymmetryWholeMm": 2.5765576362609863,
+        "targetAsymmetryNoseMm": 2.1863198280334473,
+        "rawWholeAsymmetryErrorMm": 1.4525537490844727,
+        "studentWholeAsymmetryErrorMm": 1.4955334663391113,
+        "rawNoseAsymmetryErrorMm": 0.9596521854400635,
+        "studentNoseAsymmetryErrorMm": 1.0358489751815796
+      },
+      {
+        "subject": 121,
+        "targetAsymmetryWholeMm": 2.558637857437134,
+        "targetAsymmetryNoseMm": 1.0024075508117676,
+        "rawWholeAsymmetryErrorMm": 2.2328593730926514,
+        "studentWholeAsymmetryErrorMm": 2.16637921333313,
+        "rawNoseAsymmetryErrorMm": 0.600908637046814,
+        "studentNoseAsymmetryErrorMm": 0.5434141159057617
+      },
+      {
+        "subject": 122,
+        "targetAsymmetryWholeMm": 4.701261520385742,
+        "targetAsymmetryNoseMm": 2.9886932373046875,
+        "rawWholeAsymmetryErrorMm": 3.664010763168335,
+        "studentWholeAsymmetryErrorMm": 3.770674705505371,
+        "rawNoseAsymmetryErrorMm": 1.3834099769592285,
+        "studentNoseAsymmetryErrorMm": 1.3142564296722412
+      },
+      {
+        "subject": 123,
+        "targetAsymmetryWholeMm": 4.072672367095947,
+        "targetAsymmetryNoseMm": 1.6987543106079102,
+        "rawWholeAsymmetryErrorMm": 3.7068474292755127,
+        "studentWholeAsymmetryErrorMm": 3.68900728225708,
+        "rawNoseAsymmetryErrorMm": 1.0275448560714722,
+        "studentNoseAsymmetryErrorMm": 0.9686710834503174
+      },
+      {
+        "subject": 124,
+        "targetAsymmetryWholeMm": 3.670888900756836,
+        "targetAsymmetryNoseMm": 2.2476248741149902,
+        "rawWholeAsymmetryErrorMm": 2.702770471572876,
+        "studentWholeAsymmetryErrorMm": 2.6998963356018066,
+        "rawNoseAsymmetryErrorMm": 1.4668958187103271,
+        "studentNoseAsymmetryErrorMm": 1.3889397382736206
+      },
+      {
+        "subject": 125,
+        "targetAsymmetryWholeMm": 2.613341808319092,
+        "targetAsymmetryNoseMm": 1.7862277030944824,
+        "rawWholeAsymmetryErrorMm": 3.386072874069214,
+        "studentWholeAsymmetryErrorMm": 3.556154251098633,
+        "rawNoseAsymmetryErrorMm": 0.6088922619819641,
+        "studentNoseAsymmetryErrorMm": 0.6741175055503845
+      },
+      {
+        "subject": 126,
+        "targetAsymmetryWholeMm": 2.6990108489990234,
+        "targetAsymmetryNoseMm": 1.3203822374343872,
+        "rawWholeAsymmetryErrorMm": 2.3413615226745605,
+        "studentWholeAsymmetryErrorMm": 2.3048722743988037,
+        "rawNoseAsymmetryErrorMm": 0.8664396405220032,
+        "studentNoseAsymmetryErrorMm": 0.8153830766677856
+      },
+      {
+        "subject": 127,
+        "targetAsymmetryWholeMm": 3.863081455230713,
+        "targetAsymmetryNoseMm": 1.2162131071090698,
+        "rawWholeAsymmetryErrorMm": 2.396728038787842,
+        "studentWholeAsymmetryErrorMm": 2.4443743228912354,
+        "rawNoseAsymmetryErrorMm": 0.8569300174713135,
+        "studentNoseAsymmetryErrorMm": 0.788372814655304
+      },
+      {
+        "subject": 128,
+        "targetAsymmetryWholeMm": 3.1280088424682617,
+        "targetAsymmetryNoseMm": 1.605255365371704,
+        "rawWholeAsymmetryErrorMm": 2.24666690826416,
+        "studentWholeAsymmetryErrorMm": 2.496636152267456,
+        "rawNoseAsymmetryErrorMm": 0.896994948387146,
+        "studentNoseAsymmetryErrorMm": 0.9987407326698303
+      },
+      {
+        "subject": 129,
+        "targetAsymmetryWholeMm": 3.1303353309631348,
+        "targetAsymmetryNoseMm": 0.7559410333633423,
+        "rawWholeAsymmetryErrorMm": 2.6583943367004395,
+        "studentWholeAsymmetryErrorMm": 2.614190101623535,
+        "rawNoseAsymmetryErrorMm": 0.6425129175186157,
+        "studentNoseAsymmetryErrorMm": 0.7165033221244812
+      },
+      {
+        "subject": 130,
+        "targetAsymmetryWholeMm": 2.821730136871338,
+        "targetAsymmetryNoseMm": 1.0065876245498657,
+        "rawWholeAsymmetryErrorMm": 2.802733898162842,
+        "studentWholeAsymmetryErrorMm": 2.879448890686035,
+        "rawNoseAsymmetryErrorMm": 0.816952645778656,
+        "studentNoseAsymmetryErrorMm": 0.9722015857696533
+      },
+      {
+        "subject": 131,
+        "targetAsymmetryWholeMm": 2.6037673950195312,
+        "targetAsymmetryNoseMm": 1.1953415870666504,
+        "rawWholeAsymmetryErrorMm": 2.143305778503418,
+        "studentWholeAsymmetryErrorMm": 2.469576120376587,
+        "rawNoseAsymmetryErrorMm": 0.800793468952179,
+        "studentNoseAsymmetryErrorMm": 0.7217808961868286
+      },
+      {
+        "subject": 132,
+        "targetAsymmetryWholeMm": 3.091036796569824,
+        "targetAsymmetryNoseMm": 1.667285680770874,
+        "rawWholeAsymmetryErrorMm": 2.958266496658325,
+        "studentWholeAsymmetryErrorMm": 3.0459275245666504,
+        "rawNoseAsymmetryErrorMm": 0.9286469221115112,
+        "studentNoseAsymmetryErrorMm": 0.864301323890686
+      },
+      {
+        "subject": 134,
+        "targetAsymmetryWholeMm": 3.2762672901153564,
+        "targetAsymmetryNoseMm": 0.8708986043930054,
+        "rawWholeAsymmetryErrorMm": 2.89556622505188,
+        "studentWholeAsymmetryErrorMm": 2.9095163345336914,
+        "rawNoseAsymmetryErrorMm": 0.7138863801956177,
+        "studentNoseAsymmetryErrorMm": 0.722037672996521
+      },
+      {
+        "subject": 135,
+        "targetAsymmetryWholeMm": 4.371032238006592,
+        "targetAsymmetryNoseMm": 0.8637189269065857,
+        "rawWholeAsymmetryErrorMm": 3.73244309425354,
+        "studentWholeAsymmetryErrorMm": 3.6318540573120117,
+        "rawNoseAsymmetryErrorMm": 0.6275308728218079,
+        "studentNoseAsymmetryErrorMm": 0.6162127256393433
+      },
+      {
+        "subject": 136,
+        "targetAsymmetryWholeMm": 4.14842414855957,
+        "targetAsymmetryNoseMm": 1.379705786705017,
+        "rawWholeAsymmetryErrorMm": 2.873975992202759,
+        "studentWholeAsymmetryErrorMm": 3.037940502166748,
+        "rawNoseAsymmetryErrorMm": 0.7725052833557129,
+        "studentNoseAsymmetryErrorMm": 0.764823317527771
+      },
+      {
+        "subject": 137,
+        "targetAsymmetryWholeMm": 3.621835231781006,
+        "targetAsymmetryNoseMm": 2.1210572719573975,
+        "rawWholeAsymmetryErrorMm": 2.6547436714172363,
+        "studentWholeAsymmetryErrorMm": 3.1162257194519043,
+        "rawNoseAsymmetryErrorMm": 0.7261192798614502,
+        "studentNoseAsymmetryErrorMm": 0.7877553105354309
+      },
+      {
+        "subject": 138,
+        "targetAsymmetryWholeMm": 3.0572712421417236,
+        "targetAsymmetryNoseMm": 1.707007884979248,
+        "rawWholeAsymmetryErrorMm": 2.050201416015625,
+        "studentWholeAsymmetryErrorMm": 2.0278968811035156,
+        "rawNoseAsymmetryErrorMm": 0.7625505328178406,
+        "studentNoseAsymmetryErrorMm": 0.6954394578933716
+      },
+      {
+        "subject": 139,
+        "targetAsymmetryWholeMm": 3.9070987701416016,
+        "targetAsymmetryNoseMm": 1.892830729484558,
+        "rawWholeAsymmetryErrorMm": 2.981224536895752,
+        "studentWholeAsymmetryErrorMm": 2.919074058532715,
+        "rawNoseAsymmetryErrorMm": 0.8569112420082092,
+        "studentNoseAsymmetryErrorMm": 0.8534280061721802
+      },
+      {
+        "subject": 140,
+        "targetAsymmetryWholeMm": 3.4092185497283936,
+        "targetAsymmetryNoseMm": 1.7380504608154297,
+        "rawWholeAsymmetryErrorMm": 3.389047622680664,
+        "studentWholeAsymmetryErrorMm": 3.3801186084747314,
+        "rawNoseAsymmetryErrorMm": 1.8945753574371338,
+        "studentNoseAsymmetryErrorMm": 1.8389160633087158
+      },
+      {
+        "subject": 141,
+        "targetAsymmetryWholeMm": 4.06688117980957,
+        "targetAsymmetryNoseMm": 1.722407579421997,
+        "rawWholeAsymmetryErrorMm": 3.116655111312866,
+        "studentWholeAsymmetryErrorMm": 3.2407186031341553,
+        "rawNoseAsymmetryErrorMm": 0.5289075374603271,
+        "studentNoseAsymmetryErrorMm": 0.5906538367271423
+      },
+      {
+        "subject": 142,
+        "targetAsymmetryWholeMm": 2.9675955772399902,
+        "targetAsymmetryNoseMm": 1.619002103805542,
+        "rawWholeAsymmetryErrorMm": 2.817915439605713,
+        "studentWholeAsymmetryErrorMm": 2.8931355476379395,
+        "rawNoseAsymmetryErrorMm": 0.5636842250823975,
+        "studentNoseAsymmetryErrorMm": 0.5420756936073303
+      },
+      {
+        "subject": 144,
+        "targetAsymmetryWholeMm": 3.704191207885742,
+        "targetAsymmetryNoseMm": 1.3885771036148071,
+        "rawWholeAsymmetryErrorMm": 2.7912673950195312,
+        "studentWholeAsymmetryErrorMm": 2.7351138591766357,
+        "rawNoseAsymmetryErrorMm": 0.7808834314346313,
+        "studentNoseAsymmetryErrorMm": 0.7348665595054626
+      },
+      {
+        "subject": 145,
+        "targetAsymmetryWholeMm": 4.77168607711792,
+        "targetAsymmetryNoseMm": 2.8659744262695312,
+        "rawWholeAsymmetryErrorMm": 3.734605550765991,
+        "studentWholeAsymmetryErrorMm": 3.7163848876953125,
+        "rawNoseAsymmetryErrorMm": 1.9303648471832275,
+        "studentNoseAsymmetryErrorMm": 1.8404852151870728
+      },
+      {
+        "subject": 146,
+        "targetAsymmetryWholeMm": 4.041640281677246,
+        "targetAsymmetryNoseMm": 2.000922679901123,
+        "rawWholeAsymmetryErrorMm": 3.1094815731048584,
+        "studentWholeAsymmetryErrorMm": 3.2416534423828125,
+        "rawNoseAsymmetryErrorMm": 1.1945866346359253,
+        "studentNoseAsymmetryErrorMm": 1.1564037799835205
+      },
+      {
+        "subject": 148,
+        "targetAsymmetryWholeMm": 3.642089605331421,
+        "targetAsymmetryNoseMm": 1.336700439453125,
+        "rawWholeAsymmetryErrorMm": 2.5679266452789307,
+        "studentWholeAsymmetryErrorMm": 2.5844171047210693,
+        "rawNoseAsymmetryErrorMm": 0.5856307148933411,
+        "studentNoseAsymmetryErrorMm": 0.5556237101554871
+      },
+      {
+        "subject": 149,
+        "targetAsymmetryWholeMm": 3.8642988204956055,
+        "targetAsymmetryNoseMm": 1.0950636863708496,
+        "rawWholeAsymmetryErrorMm": 3.6175456047058105,
+        "studentWholeAsymmetryErrorMm": 3.668045997619629,
+        "rawNoseAsymmetryErrorMm": 0.7575371265411377,
+        "studentNoseAsymmetryErrorMm": 0.8288315534591675
+      },
+      {
+        "subject": 150,
+        "targetAsymmetryWholeMm": 4.97457218170166,
+        "targetAsymmetryNoseMm": 1.857703447341919,
+        "rawWholeAsymmetryErrorMm": 4.359344482421875,
+        "studentWholeAsymmetryErrorMm": 4.1698174476623535,
+        "rawNoseAsymmetryErrorMm": 1.3188223838806152,
+        "studentNoseAsymmetryErrorMm": 1.2211343050003052
+      },
+      {
+        "subject": 151,
+        "targetAsymmetryWholeMm": 3.635441780090332,
+        "targetAsymmetryNoseMm": 1.2267518043518066,
+        "rawWholeAsymmetryErrorMm": 2.791677474975586,
+        "studentWholeAsymmetryErrorMm": 2.8052115440368652,
+        "rawNoseAsymmetryErrorMm": 0.554603636264801,
+        "studentNoseAsymmetryErrorMm": 0.530977725982666
+      },
+      {
+        "subject": 152,
+        "targetAsymmetryWholeMm": 6.276051998138428,
+        "targetAsymmetryNoseMm": 2.372749090194702,
+        "rawWholeAsymmetryErrorMm": 4.481103897094727,
+        "studentWholeAsymmetryErrorMm": 4.549755096435547,
+        "rawNoseAsymmetryErrorMm": 1.7657854557037354,
+        "studentNoseAsymmetryErrorMm": 1.7864065170288086
+      },
+      {
+        "subject": 153,
+        "targetAsymmetryWholeMm": 4.033868789672852,
+        "targetAsymmetryNoseMm": 1.2065703868865967,
+        "rawWholeAsymmetryErrorMm": 3.1083879470825195,
+        "studentWholeAsymmetryErrorMm": 3.092674732208252,
+        "rawNoseAsymmetryErrorMm": 0.7180460691452026,
+        "studentNoseAsymmetryErrorMm": 0.6135608553886414
+      },
+      {
+        "subject": 154,
+        "targetAsymmetryWholeMm": 3.6783766746520996,
+        "targetAsymmetryNoseMm": 1.3676784038543701,
+        "rawWholeAsymmetryErrorMm": 3.020113945007324,
+        "studentWholeAsymmetryErrorMm": 2.9315991401672363,
+        "rawNoseAsymmetryErrorMm": 1.0268025398254395,
+        "studentNoseAsymmetryErrorMm": 0.9294652342796326
+      },
+      {
+        "subject": 155,
+        "targetAsymmetryWholeMm": 3.253169536590576,
+        "targetAsymmetryNoseMm": 2.1017041206359863,
+        "rawWholeAsymmetryErrorMm": 3.0077199935913086,
+        "studentWholeAsymmetryErrorMm": 3.021176338195801,
+        "rawNoseAsymmetryErrorMm": 1.324228048324585,
+        "studentNoseAsymmetryErrorMm": 1.2408627271652222
+      },
+      {
+        "subject": 156,
+        "targetAsymmetryWholeMm": 5.1348981857299805,
+        "targetAsymmetryNoseMm": 1.339796543121338,
+        "rawWholeAsymmetryErrorMm": 3.757634401321411,
+        "studentWholeAsymmetryErrorMm": 3.801299571990967,
+        "rawNoseAsymmetryErrorMm": 0.9755026698112488,
+        "studentNoseAsymmetryErrorMm": 1.029927372932434
+      },
+      {
+        "subject": 157,
+        "targetAsymmetryWholeMm": 5.469180107116699,
+        "targetAsymmetryNoseMm": 2.466855525970459,
+        "rawWholeAsymmetryErrorMm": 4.201982021331787,
+        "studentWholeAsymmetryErrorMm": 4.197371482849121,
+        "rawNoseAsymmetryErrorMm": 1.2553153038024902,
+        "studentNoseAsymmetryErrorMm": 1.2509113550186157
+      },
+      {
+        "subject": 158,
+        "targetAsymmetryWholeMm": 2.368922233581543,
+        "targetAsymmetryNoseMm": 1.1363046169281006,
+        "rawWholeAsymmetryErrorMm": 2.1114888191223145,
+        "studentWholeAsymmetryErrorMm": 2.206570625305176,
+        "rawNoseAsymmetryErrorMm": 0.8478147983551025,
+        "studentNoseAsymmetryErrorMm": 0.7674347758293152
+      },
+      {
+        "subject": 159,
+        "targetAsymmetryWholeMm": 2.7267348766326904,
+        "targetAsymmetryNoseMm": 2.23423171043396,
+        "rawWholeAsymmetryErrorMm": 2.5320885181427,
+        "studentWholeAsymmetryErrorMm": 3.132734537124634,
+        "rawNoseAsymmetryErrorMm": 1.2567116022109985,
+        "studentNoseAsymmetryErrorMm": 1.1985766887664795
+      },
+      {
+        "subject": 160,
+        "targetAsymmetryWholeMm": 3.3831377029418945,
+        "targetAsymmetryNoseMm": 1.3485448360443115,
+        "rawWholeAsymmetryErrorMm": 2.805628776550293,
+        "studentWholeAsymmetryErrorMm": 2.7666211128234863,
+        "rawNoseAsymmetryErrorMm": 0.716804563999176,
+        "studentNoseAsymmetryErrorMm": 0.7547659873962402
+      },
+      {
+        "subject": 162,
+        "targetAsymmetryWholeMm": 3.208300828933716,
+        "targetAsymmetryNoseMm": 2.667954444885254,
+        "rawWholeAsymmetryErrorMm": 2.3334004878997803,
+        "studentWholeAsymmetryErrorMm": 2.673353910446167,
+        "rawNoseAsymmetryErrorMm": 1.1415767669677734,
+        "studentNoseAsymmetryErrorMm": 1.0423563718795776
+      },
+      {
+        "subject": 163,
+        "targetAsymmetryWholeMm": 3.992109537124634,
+        "targetAsymmetryNoseMm": 0.9541020393371582,
+        "rawWholeAsymmetryErrorMm": 3.4250903129577637,
+        "studentWholeAsymmetryErrorMm": 3.433413505554199,
+        "rawNoseAsymmetryErrorMm": 0.5788305401802063,
+        "studentNoseAsymmetryErrorMm": 0.5979890823364258
+      },
+      {
+        "subject": 164,
+        "targetAsymmetryWholeMm": 2.982524871826172,
+        "targetAsymmetryNoseMm": 1.0823686122894287,
+        "rawWholeAsymmetryErrorMm": 2.8397955894470215,
+        "studentWholeAsymmetryErrorMm": 2.9095005989074707,
+        "rawNoseAsymmetryErrorMm": 1.1362788677215576,
+        "studentNoseAsymmetryErrorMm": 1.1755539178848267
+      },
+      {
+        "subject": 165,
+        "targetAsymmetryWholeMm": 3.7815909385681152,
+        "targetAsymmetryNoseMm": 1.3678704500198364,
+        "rawWholeAsymmetryErrorMm": 3.250119686126709,
+        "studentWholeAsymmetryErrorMm": 3.104344367980957,
+        "rawNoseAsymmetryErrorMm": 0.9505189657211304,
+        "studentNoseAsymmetryErrorMm": 0.9998514652252197
+      },
+      {
+        "subject": 166,
+        "targetAsymmetryWholeMm": 2.8444182872772217,
+        "targetAsymmetryNoseMm": 0.8693265318870544,
+        "rawWholeAsymmetryErrorMm": 2.939133405685425,
+        "studentWholeAsymmetryErrorMm": 3.204105854034424,
+        "rawNoseAsymmetryErrorMm": 0.7450703382492065,
+        "studentNoseAsymmetryErrorMm": 0.9065432548522949
+      },
+      {
+        "subject": 167,
+        "targetAsymmetryWholeMm": 2.2037644386291504,
+        "targetAsymmetryNoseMm": 0.8602500557899475,
+        "rawWholeAsymmetryErrorMm": 2.300266742706299,
+        "studentWholeAsymmetryErrorMm": 2.3601880073547363,
+        "rawNoseAsymmetryErrorMm": 0.6440494060516357,
+        "studentNoseAsymmetryErrorMm": 0.6484211683273315
+      },
+      {
+        "subject": 168,
+        "targetAsymmetryWholeMm": 3.101480484008789,
+        "targetAsymmetryNoseMm": 1.2563532590866089,
+        "rawWholeAsymmetryErrorMm": 2.4408578872680664,
+        "studentWholeAsymmetryErrorMm": 2.465200662612915,
+        "rawNoseAsymmetryErrorMm": 0.6165732741355896,
+        "studentNoseAsymmetryErrorMm": 0.7460377216339111
+      },
+      {
+        "subject": 169,
+        "targetAsymmetryWholeMm": 3.7116551399230957,
+        "targetAsymmetryNoseMm": 1.4842486381530762,
+        "rawWholeAsymmetryErrorMm": 2.5066635608673096,
+        "studentWholeAsymmetryErrorMm": 2.417677402496338,
+        "rawNoseAsymmetryErrorMm": 0.9484789371490479,
+        "studentNoseAsymmetryErrorMm": 0.8894426226615906
+      },
+      {
+        "subject": 170,
+        "targetAsymmetryWholeMm": 3.584277629852295,
+        "targetAsymmetryNoseMm": 0.9473064541816711,
+        "rawWholeAsymmetryErrorMm": 3.1562938690185547,
+        "studentWholeAsymmetryErrorMm": 3.1373372077941895,
+        "rawNoseAsymmetryErrorMm": 0.6504734754562378,
+        "studentNoseAsymmetryErrorMm": 0.7554322481155396
+      },
+      {
+        "subject": 171,
+        "targetAsymmetryWholeMm": 3.940159320831299,
+        "targetAsymmetryNoseMm": 2.2700655460357666,
+        "rawWholeAsymmetryErrorMm": 2.814178228378296,
+        "studentWholeAsymmetryErrorMm": 2.7189269065856934,
+        "rawNoseAsymmetryErrorMm": 1.268975019454956,
+        "studentNoseAsymmetryErrorMm": 1.1309884786605835
+      },
+      {
+        "subject": 172,
+        "targetAsymmetryWholeMm": 4.353424549102783,
+        "targetAsymmetryNoseMm": 1.721724510192871,
+        "rawWholeAsymmetryErrorMm": 2.56611967086792,
+        "studentWholeAsymmetryErrorMm": 2.577305793762207,
+        "rawNoseAsymmetryErrorMm": 0.664594829082489,
+        "studentNoseAsymmetryErrorMm": 0.7681772708892822
+      },
+      {
+        "subject": 173,
+        "targetAsymmetryWholeMm": 2.735522985458374,
+        "targetAsymmetryNoseMm": 0.7839551568031311,
+        "rawWholeAsymmetryErrorMm": 2.781280279159546,
+        "studentWholeAsymmetryErrorMm": 2.843505859375,
+        "rawNoseAsymmetryErrorMm": 0.9141346216201782,
+        "studentNoseAsymmetryErrorMm": 0.9798070192337036
+      },
+      {
+        "subject": 174,
+        "targetAsymmetryWholeMm": 5.08584451675415,
+        "targetAsymmetryNoseMm": 3.276487350463867,
+        "rawWholeAsymmetryErrorMm": 3.2932212352752686,
+        "studentWholeAsymmetryErrorMm": 3.232424736022949,
+        "rawNoseAsymmetryErrorMm": 2.0889298915863037,
+        "studentNoseAsymmetryErrorMm": 1.9750338792800903
+      },
+      {
+        "subject": 176,
+        "targetAsymmetryWholeMm": 4.956337928771973,
+        "targetAsymmetryNoseMm": 3.202035665512085,
+        "rawWholeAsymmetryErrorMm": 3.560350179672241,
+        "studentWholeAsymmetryErrorMm": 3.427900791168213,
+        "rawNoseAsymmetryErrorMm": 2.1084256172180176,
+        "studentNoseAsymmetryErrorMm": 1.9934754371643066
+      },
+      {
+        "subject": 177,
+        "targetAsymmetryWholeMm": 3.970207929611206,
+        "targetAsymmetryNoseMm": 2.4602060317993164,
+        "rawWholeAsymmetryErrorMm": 3.5022473335266113,
+        "studentWholeAsymmetryErrorMm": 3.5191574096679688,
+        "rawNoseAsymmetryErrorMm": 1.645147681236267,
+        "studentNoseAsymmetryErrorMm": 1.501315951347351
+      },
+      {
+        "subject": 178,
+        "targetAsymmetryWholeMm": 4.492025852203369,
+        "targetAsymmetryNoseMm": 0.9739603996276855,
+        "rawWholeAsymmetryErrorMm": 4.320520401000977,
+        "studentWholeAsymmetryErrorMm": 4.122135639190674,
+        "rawNoseAsymmetryErrorMm": 1.1457922458648682,
+        "studentNoseAsymmetryErrorMm": 1.1892859935760498
+      },
+      {
+        "subject": 179,
+        "targetAsymmetryWholeMm": 4.858529090881348,
+        "targetAsymmetryNoseMm": 2.423431634902954,
+        "rawWholeAsymmetryErrorMm": 4.204986095428467,
+        "studentWholeAsymmetryErrorMm": 4.132205009460449,
+        "rawNoseAsymmetryErrorMm": 2.0027689933776855,
+        "studentNoseAsymmetryErrorMm": 1.8777896165847778
+      },
+      {
+        "subject": 180,
+        "targetAsymmetryWholeMm": 5.870002746582031,
+        "targetAsymmetryNoseMm": 1.13162362575531,
+        "rawWholeAsymmetryErrorMm": 3.980081081390381,
+        "studentWholeAsymmetryErrorMm": 4.052573204040527,
+        "rawNoseAsymmetryErrorMm": 0.736449658870697,
+        "studentNoseAsymmetryErrorMm": 0.7893069982528687
+      },
+      {
+        "subject": 181,
+        "targetAsymmetryWholeMm": 3.195201873779297,
+        "targetAsymmetryNoseMm": 2.1441352367401123,
+        "rawWholeAsymmetryErrorMm": 2.652432441711426,
+        "studentWholeAsymmetryErrorMm": 2.6107966899871826,
+        "rawNoseAsymmetryErrorMm": 1.0988380908966064,
+        "studentNoseAsymmetryErrorMm": 0.9970303773880005
+      },
+      {
+        "subject": 182,
+        "targetAsymmetryWholeMm": 5.4263763427734375,
+        "targetAsymmetryNoseMm": 0.9541357159614563,
+        "rawWholeAsymmetryErrorMm": 3.7557408809661865,
+        "studentWholeAsymmetryErrorMm": 3.668043851852417,
+        "rawNoseAsymmetryErrorMm": 0.8200826644897461,
+        "studentNoseAsymmetryErrorMm": 0.7749932408332825
+      },
+      {
+        "subject": 183,
+        "targetAsymmetryWholeMm": 4.376725196838379,
+        "targetAsymmetryNoseMm": 1.754178524017334,
+        "rawWholeAsymmetryErrorMm": 3.769209384918213,
+        "studentWholeAsymmetryErrorMm": 3.762254238128662,
+        "rawNoseAsymmetryErrorMm": 1.529542088508606,
+        "studentNoseAsymmetryErrorMm": 1.4593886137008667
+      },
+      {
+        "subject": 184,
+        "targetAsymmetryWholeMm": 4.352091312408447,
+        "targetAsymmetryNoseMm": 0.9364858865737915,
+        "rawWholeAsymmetryErrorMm": 2.5294694900512695,
+        "studentWholeAsymmetryErrorMm": 2.8551101684570312,
+        "rawNoseAsymmetryErrorMm": 0.5484195351600647,
+        "studentNoseAsymmetryErrorMm": 0.5474345684051514
+      },
+      {
+        "subject": 185,
+        "targetAsymmetryWholeMm": 3.426334857940674,
+        "targetAsymmetryNoseMm": 1.1267001628875732,
+        "rawWholeAsymmetryErrorMm": 2.5253889560699463,
+        "studentWholeAsymmetryErrorMm": 2.8262386322021484,
+        "rawNoseAsymmetryErrorMm": 0.7202637791633606,
+        "studentNoseAsymmetryErrorMm": 0.7528510689735413
+      },
+      {
+        "subject": 186,
+        "targetAsymmetryWholeMm": 3.8742003440856934,
+        "targetAsymmetryNoseMm": 1.1187305450439453,
+        "rawWholeAsymmetryErrorMm": 2.6523711681365967,
+        "studentWholeAsymmetryErrorMm": 2.6825947761535645,
+        "rawNoseAsymmetryErrorMm": 1.2367631196975708,
+        "studentNoseAsymmetryErrorMm": 1.239332675933838
+      },
+      {
+        "subject": 187,
+        "targetAsymmetryWholeMm": 3.6949703693389893,
+        "targetAsymmetryNoseMm": 1.3541970252990723,
+        "rawWholeAsymmetryErrorMm": 2.6621687412261963,
+        "studentWholeAsymmetryErrorMm": 2.5394864082336426,
+        "rawNoseAsymmetryErrorMm": 0.6555808782577515,
+        "studentNoseAsymmetryErrorMm": 0.6607519388198853
+      },
+      {
+        "subject": 188,
+        "targetAsymmetryWholeMm": 3.6909279823303223,
+        "targetAsymmetryNoseMm": 0.8899886012077332,
+        "rawWholeAsymmetryErrorMm": 2.5152323246002197,
+        "studentWholeAsymmetryErrorMm": 2.784234046936035,
+        "rawNoseAsymmetryErrorMm": 1.5472663640975952,
+        "studentNoseAsymmetryErrorMm": 1.6724107265472412
+      },
+      {
+        "subject": 189,
+        "targetAsymmetryWholeMm": 4.556005477905273,
+        "targetAsymmetryNoseMm": 1.6574468612670898,
+        "rawWholeAsymmetryErrorMm": 3.8936469554901123,
+        "studentWholeAsymmetryErrorMm": 3.865135669708252,
+        "rawNoseAsymmetryErrorMm": 1.4151523113250732,
+        "studentNoseAsymmetryErrorMm": 1.300418496131897
+      },
+      {
+        "subject": 190,
+        "targetAsymmetryWholeMm": 2.9950618743896484,
+        "targetAsymmetryNoseMm": 1.4450126886367798,
+        "rawWholeAsymmetryErrorMm": 2.4247488975524902,
+        "studentWholeAsymmetryErrorMm": 2.3793880939483643,
+        "rawNoseAsymmetryErrorMm": 0.7608776092529297,
+        "studentNoseAsymmetryErrorMm": 0.7162672281265259
+      },
+      {
+        "subject": 191,
+        "targetAsymmetryWholeMm": 2.682372570037842,
+        "targetAsymmetryNoseMm": 1.3568065166473389,
+        "rawWholeAsymmetryErrorMm": 2.1370644569396973,
+        "studentWholeAsymmetryErrorMm": 2.1790497303009033,
+        "rawNoseAsymmetryErrorMm": 0.823991060256958,
+        "studentNoseAsymmetryErrorMm": 0.8782745003700256
+      },
+      {
+        "subject": 192,
+        "targetAsymmetryWholeMm": 5.824846267700195,
+        "targetAsymmetryNoseMm": 1.9087165594100952,
+        "rawWholeAsymmetryErrorMm": 3.761810064315796,
+        "studentWholeAsymmetryErrorMm": 3.741312026977539,
+        "rawNoseAsymmetryErrorMm": 0.7175357341766357,
+        "studentNoseAsymmetryErrorMm": 0.8237552642822266
+      },
+      {
+        "subject": 193,
+        "targetAsymmetryWholeMm": 3.1674208641052246,
+        "targetAsymmetryNoseMm": 1.4989583492279053,
+        "rawWholeAsymmetryErrorMm": 2.710878372192383,
+        "studentWholeAsymmetryErrorMm": 2.7227516174316406,
+        "rawNoseAsymmetryErrorMm": 0.9888734817504883,
+        "studentNoseAsymmetryErrorMm": 0.943792998790741
+      },
+      {
+        "subject": 194,
+        "targetAsymmetryWholeMm": 3.701023817062378,
+        "targetAsymmetryNoseMm": 0.9057859182357788,
+        "rawWholeAsymmetryErrorMm": 2.0768051147460938,
+        "studentWholeAsymmetryErrorMm": 2.0343456268310547,
+        "rawNoseAsymmetryErrorMm": 0.7087290287017822,
+        "studentNoseAsymmetryErrorMm": 0.8012694716453552
+      },
+      {
+        "subject": 195,
+        "targetAsymmetryWholeMm": 3.7336535453796387,
+        "targetAsymmetryNoseMm": 1.8928868770599365,
+        "rawWholeAsymmetryErrorMm": 2.287736654281616,
+        "studentWholeAsymmetryErrorMm": 2.287959098815918,
+        "rawNoseAsymmetryErrorMm": 0.6439433097839355,
+        "studentNoseAsymmetryErrorMm": 0.6520993709564209
+      },
+      {
+        "subject": 196,
+        "targetAsymmetryWholeMm": 4.222383975982666,
+        "targetAsymmetryNoseMm": 1.443293571472168,
+        "rawWholeAsymmetryErrorMm": 3.0645809173583984,
+        "studentWholeAsymmetryErrorMm": 3.066251039505005,
+        "rawNoseAsymmetryErrorMm": 0.8360335826873779,
+        "studentNoseAsymmetryErrorMm": 0.8611121773719788
+      },
+      {
+        "subject": 197,
+        "targetAsymmetryWholeMm": 2.9364802837371826,
+        "targetAsymmetryNoseMm": 0.9619396924972534,
+        "rawWholeAsymmetryErrorMm": 2.700415849685669,
+        "studentWholeAsymmetryErrorMm": 2.7750625610351562,
+        "rawNoseAsymmetryErrorMm": 1.072859525680542,
+        "studentNoseAsymmetryErrorMm": 1.1667596101760864
+      },
+      {
+        "subject": 198,
+        "targetAsymmetryWholeMm": 4.107479095458984,
+        "targetAsymmetryNoseMm": 1.654052972793579,
+        "rawWholeAsymmetryErrorMm": 3.1450366973876953,
+        "studentWholeAsymmetryErrorMm": 3.3868730068206787,
+        "rawNoseAsymmetryErrorMm": 0.764905571937561,
+        "studentNoseAsymmetryErrorMm": 0.7163411378860474
+      },
+      {
+        "subject": 199,
+        "targetAsymmetryWholeMm": 1.9247891902923584,
+        "targetAsymmetryNoseMm": 0.8744972944259644,
+        "rawWholeAsymmetryErrorMm": 1.7289643287658691,
+        "studentWholeAsymmetryErrorMm": 1.9287700653076172,
+        "rawNoseAsymmetryErrorMm": 0.44376736879348755,
+        "studentNoseAsymmetryErrorMm": 0.40910422801971436
+      },
+      {
+        "subject": 200,
+        "targetAsymmetryWholeMm": 5.121131896972656,
+        "targetAsymmetryNoseMm": 1.7759339809417725,
+        "rawWholeAsymmetryErrorMm": 4.201677322387695,
+        "studentWholeAsymmetryErrorMm": 4.215375900268555,
+        "rawNoseAsymmetryErrorMm": 1.4838582277297974,
+        "studentNoseAsymmetryErrorMm": 1.4420740604400635
+      },
+      {
+        "subject": 201,
+        "targetAsymmetryWholeMm": 4.175031661987305,
+        "targetAsymmetryNoseMm": 1.632253646850586,
+        "rawWholeAsymmetryErrorMm": 3.286888837814331,
+        "studentWholeAsymmetryErrorMm": 3.2342939376831055,
+        "rawNoseAsymmetryErrorMm": 0.8117700815200806,
+        "studentNoseAsymmetryErrorMm": 0.8235765099525452
+      },
+      {
+        "subject": 202,
+        "targetAsymmetryWholeMm": 4.918567657470703,
+        "targetAsymmetryNoseMm": 2.23573899269104,
+        "rawWholeAsymmetryErrorMm": 3.2496702671051025,
+        "studentWholeAsymmetryErrorMm": 3.2718775272369385,
+        "rawNoseAsymmetryErrorMm": 0.945392906665802,
+        "studentNoseAsymmetryErrorMm": 0.8475546836853027
+      },
+      {
+        "subject": 203,
+        "targetAsymmetryWholeMm": 4.344893932342529,
+        "targetAsymmetryNoseMm": 1.9910632371902466,
+        "rawWholeAsymmetryErrorMm": 3.7903964519500732,
+        "studentWholeAsymmetryErrorMm": 3.73990535736084,
+        "rawNoseAsymmetryErrorMm": 1.222663164138794,
+        "studentNoseAsymmetryErrorMm": 1.1619738340377808
+      },
+      {
+        "subject": 204,
+        "targetAsymmetryWholeMm": 3.9037182331085205,
+        "targetAsymmetryNoseMm": 1.5929112434387207,
+        "rawWholeAsymmetryErrorMm": 3.173089027404785,
+        "studentWholeAsymmetryErrorMm": 3.1846752166748047,
+        "rawNoseAsymmetryErrorMm": 0.9729710817337036,
+        "studentNoseAsymmetryErrorMm": 0.8863121867179871
+      },
+      {
+        "subject": 205,
+        "targetAsymmetryWholeMm": 2.7561042308807373,
+        "targetAsymmetryNoseMm": 1.0580192804336548,
+        "rawWholeAsymmetryErrorMm": 2.4753310680389404,
+        "studentWholeAsymmetryErrorMm": 2.406062126159668,
+        "rawNoseAsymmetryErrorMm": 0.7667070627212524,
+        "studentNoseAsymmetryErrorMm": 0.7130298614501953
+      },
+      {
+        "subject": 206,
+        "targetAsymmetryWholeMm": 2.7708516120910645,
+        "targetAsymmetryNoseMm": 2.0175859928131104,
+        "rawWholeAsymmetryErrorMm": 2.756690740585327,
+        "studentWholeAsymmetryErrorMm": 2.6200006008148193,
+        "rawNoseAsymmetryErrorMm": 1.65696382522583,
+        "studentNoseAsymmetryErrorMm": 1.5706086158752441
+      },
+      {
+        "subject": 207,
+        "targetAsymmetryWholeMm": 4.144316673278809,
+        "targetAsymmetryNoseMm": 1.6464736461639404,
+        "rawWholeAsymmetryErrorMm": 3.3176491260528564,
+        "studentWholeAsymmetryErrorMm": 3.3913350105285645,
+        "rawNoseAsymmetryErrorMm": 1.2566982507705688,
+        "studentNoseAsymmetryErrorMm": 1.1852391958236694
+      },
+      {
+        "subject": 208,
+        "targetAsymmetryWholeMm": 4.874606609344482,
+        "targetAsymmetryNoseMm": 2.0170998573303223,
+        "rawWholeAsymmetryErrorMm": 3.01808500289917,
+        "studentWholeAsymmetryErrorMm": 2.9732630252838135,
+        "rawNoseAsymmetryErrorMm": 1.2860018014907837,
+        "studentNoseAsymmetryErrorMm": 1.2103540897369385
+      },
+      {
+        "subject": 209,
+        "targetAsymmetryWholeMm": 3.374840021133423,
+        "targetAsymmetryNoseMm": 1.6342260837554932,
+        "rawWholeAsymmetryErrorMm": 2.602893352508545,
+        "studentWholeAsymmetryErrorMm": 2.458996534347534,
+        "rawNoseAsymmetryErrorMm": 1.1517785787582397,
+        "studentNoseAsymmetryErrorMm": 1.0567883253097534
+      },
+      {
+        "subject": 210,
+        "targetAsymmetryWholeMm": 3.3689522743225098,
+        "targetAsymmetryNoseMm": 1.3371349573135376,
+        "rawWholeAsymmetryErrorMm": 2.546668529510498,
+        "studentWholeAsymmetryErrorMm": 2.554961681365967,
+        "rawNoseAsymmetryErrorMm": 0.7110733985900879,
+        "studentNoseAsymmetryErrorMm": 0.737251341342926
+      },
+      {
+        "subject": 211,
+        "targetAsymmetryWholeMm": 3.658412456512451,
+        "targetAsymmetryNoseMm": 1.6387743949890137,
+        "rawWholeAsymmetryErrorMm": 2.8382575511932373,
+        "studentWholeAsymmetryErrorMm": 2.997304916381836,
+        "rawNoseAsymmetryErrorMm": 1.1872334480285645,
+        "studentNoseAsymmetryErrorMm": 1.1340138912200928
+      },
+      {
+        "subject": 212,
+        "targetAsymmetryWholeMm": 3.546781301498413,
+        "targetAsymmetryNoseMm": 1.7831225395202637,
+        "rawWholeAsymmetryErrorMm": 3.235365390777588,
+        "studentWholeAsymmetryErrorMm": 2.981442928314209,
+        "rawNoseAsymmetryErrorMm": 1.0089330673217773,
+        "studentNoseAsymmetryErrorMm": 0.913476824760437
+      },
+      {
+        "subject": 213,
+        "targetAsymmetryWholeMm": 4.000906467437744,
+        "targetAsymmetryNoseMm": 0.9618899822235107,
+        "rawWholeAsymmetryErrorMm": 2.851475238800049,
+        "studentWholeAsymmetryErrorMm": 2.671354293823242,
+        "rawNoseAsymmetryErrorMm": 0.6407350897789001,
+        "studentNoseAsymmetryErrorMm": 0.6959643959999084
+      },
+      {
+        "subject": 215,
+        "targetAsymmetryWholeMm": 5.2681803703308105,
+        "targetAsymmetryNoseMm": 1.7046211957931519,
+        "rawWholeAsymmetryErrorMm": 3.4931554794311523,
+        "studentWholeAsymmetryErrorMm": 3.5633087158203125,
+        "rawNoseAsymmetryErrorMm": 0.8975520133972168,
+        "studentNoseAsymmetryErrorMm": 0.8439563512802124
+      },
+      {
+        "subject": 216,
+        "targetAsymmetryWholeMm": 4.38031530380249,
+        "targetAsymmetryNoseMm": 1.2367762327194214,
+        "rawWholeAsymmetryErrorMm": 3.1935276985168457,
+        "studentWholeAsymmetryErrorMm": 3.1930103302001953,
+        "rawNoseAsymmetryErrorMm": 0.6459397077560425,
+        "studentNoseAsymmetryErrorMm": 0.5808612704277039
+      },
+      {
+        "subject": 217,
+        "targetAsymmetryWholeMm": 4.647543907165527,
+        "targetAsymmetryNoseMm": 1.628831148147583,
+        "rawWholeAsymmetryErrorMm": 3.65789794921875,
+        "studentWholeAsymmetryErrorMm": 3.66166090965271,
+        "rawNoseAsymmetryErrorMm": 1.0499171018600464,
+        "studentNoseAsymmetryErrorMm": 0.9299090504646301
+      },
+      {
+        "subject": 218,
+        "targetAsymmetryWholeMm": 3.1845788955688477,
+        "targetAsymmetryNoseMm": 0.7866826057434082,
+        "rawWholeAsymmetryErrorMm": 2.5383172035217285,
+        "studentWholeAsymmetryErrorMm": 2.497838020324707,
+        "rawNoseAsymmetryErrorMm": 0.4113048315048218,
+        "studentNoseAsymmetryErrorMm": 0.46901804208755493
+      },
+      {
+        "subject": 219,
+        "targetAsymmetryWholeMm": 4.229832649230957,
+        "targetAsymmetryNoseMm": 1.1912789344787598,
+        "rawWholeAsymmetryErrorMm": 3.4835691452026367,
+        "studentWholeAsymmetryErrorMm": 3.3893041610717773,
+        "rawNoseAsymmetryErrorMm": 1.4770199060440063,
+        "studentNoseAsymmetryErrorMm": 1.3996145725250244
+      },
+      {
+        "subject": 220,
+        "targetAsymmetryWholeMm": 2.80755615234375,
+        "targetAsymmetryNoseMm": 0.9892983436584473,
+        "rawWholeAsymmetryErrorMm": 2.1980490684509277,
+        "studentWholeAsymmetryErrorMm": 2.312774896621704,
+        "rawNoseAsymmetryErrorMm": 0.5383412837982178,
+        "studentNoseAsymmetryErrorMm": 0.7155194282531738
+      },
+      {
+        "subject": 221,
+        "targetAsymmetryWholeMm": 4.00222635269165,
+        "targetAsymmetryNoseMm": 2.449462413787842,
+        "rawWholeAsymmetryErrorMm": 2.621959686279297,
+        "studentWholeAsymmetryErrorMm": 2.817329168319702,
+        "rawNoseAsymmetryErrorMm": 1.1810853481292725,
+        "studentNoseAsymmetryErrorMm": 1.0931051969528198
+      },
+      {
+        "subject": 222,
+        "targetAsymmetryWholeMm": 2.5561347007751465,
+        "targetAsymmetryNoseMm": 1.0251340866088867,
+        "rawWholeAsymmetryErrorMm": 2.4983599185943604,
+        "studentWholeAsymmetryErrorMm": 2.389519214630127,
+        "rawNoseAsymmetryErrorMm": 1.317986249923706,
+        "studentNoseAsymmetryErrorMm": 1.1602263450622559
+      },
+      {
+        "subject": 223,
+        "targetAsymmetryWholeMm": 3.8384642601013184,
+        "targetAsymmetryNoseMm": 0.9288173317909241,
+        "rawWholeAsymmetryErrorMm": 3.8226189613342285,
+        "studentWholeAsymmetryErrorMm": 3.8863837718963623,
+        "rawNoseAsymmetryErrorMm": 0.9027636051177979,
+        "studentNoseAsymmetryErrorMm": 1.0181174278259277
+      },
+      {
+        "subject": 224,
+        "targetAsymmetryWholeMm": 3.343437910079956,
+        "targetAsymmetryNoseMm": 1.2408138513565063,
+        "rawWholeAsymmetryErrorMm": 2.892411708831787,
+        "studentWholeAsymmetryErrorMm": 2.8382835388183594,
+        "rawNoseAsymmetryErrorMm": 1.0347554683685303,
+        "studentNoseAsymmetryErrorMm": 0.9542661309242249
+      },
+      {
+        "subject": 225,
+        "targetAsymmetryWholeMm": 6.197378635406494,
+        "targetAsymmetryNoseMm": 3.5133533477783203,
+        "rawWholeAsymmetryErrorMm": 4.380749702453613,
+        "studentWholeAsymmetryErrorMm": 4.390096187591553,
+        "rawNoseAsymmetryErrorMm": 2.7462503910064697,
+        "studentNoseAsymmetryErrorMm": 2.628025770187378
+      },
+      {
+        "subject": 227,
+        "targetAsymmetryWholeMm": 3.0147898197174072,
+        "targetAsymmetryNoseMm": 0.9156646728515625,
+        "rawWholeAsymmetryErrorMm": 2.781092882156372,
+        "studentWholeAsymmetryErrorMm": 2.853837251663208,
+        "rawNoseAsymmetryErrorMm": 0.5715717673301697,
+        "studentNoseAsymmetryErrorMm": 0.6992195844650269
+      },
+      {
+        "subject": 228,
+        "targetAsymmetryWholeMm": 4.7436723709106445,
+        "targetAsymmetryNoseMm": 1.981167197227478,
+        "rawWholeAsymmetryErrorMm": 2.767326831817627,
+        "studentWholeAsymmetryErrorMm": 3.6345252990722656,
+        "rawNoseAsymmetryErrorMm": 1.197293996810913,
+        "studentNoseAsymmetryErrorMm": 1.2999131679534912
+      },
+      {
+        "subject": 229,
+        "targetAsymmetryWholeMm": 2.198650360107422,
+        "targetAsymmetryNoseMm": 1.0081877708435059,
+        "rawWholeAsymmetryErrorMm": 2.0725669860839844,
+        "studentWholeAsymmetryErrorMm": 2.154454231262207,
+        "rawNoseAsymmetryErrorMm": 0.6376847624778748,
+        "studentNoseAsymmetryErrorMm": 0.7350797057151794
+      },
+      {
+        "subject": 230,
+        "targetAsymmetryWholeMm": 3.1893656253814697,
+        "targetAsymmetryNoseMm": 1.2474194765090942,
+        "rawWholeAsymmetryErrorMm": 2.422114849090576,
+        "studentWholeAsymmetryErrorMm": 2.4452013969421387,
+        "rawNoseAsymmetryErrorMm": 0.8801203966140747,
+        "studentNoseAsymmetryErrorMm": 0.886143147945404
+      },
+      {
+        "subject": 231,
+        "targetAsymmetryWholeMm": 4.015248775482178,
+        "targetAsymmetryNoseMm": 2.0193819999694824,
+        "rawWholeAsymmetryErrorMm": 3.159510850906372,
+        "studentWholeAsymmetryErrorMm": 3.2285733222961426,
+        "rawNoseAsymmetryErrorMm": 0.7543877363204956,
+        "studentNoseAsymmetryErrorMm": 0.7238734364509583
+      },
+      {
+        "subject": 232,
+        "targetAsymmetryWholeMm": 4.199016571044922,
+        "targetAsymmetryNoseMm": 1.1110411882400513,
+        "rawWholeAsymmetryErrorMm": 3.582263469696045,
+        "studentWholeAsymmetryErrorMm": 4.0345258712768555,
+        "rawNoseAsymmetryErrorMm": 1.1062626838684082,
+        "studentNoseAsymmetryErrorMm": 1.0114277601242065
+      },
+      {
+        "subject": 233,
+        "targetAsymmetryWholeMm": 4.116674423217773,
+        "targetAsymmetryNoseMm": 1.2525522708892822,
+        "rawWholeAsymmetryErrorMm": 3.4879672527313232,
+        "studentWholeAsymmetryErrorMm": 3.9812569618225098,
+        "rawNoseAsymmetryErrorMm": 0.6301894783973694,
+        "studentNoseAsymmetryErrorMm": 0.7086374759674072
+      },
+      {
+        "subject": 234,
+        "targetAsymmetryWholeMm": 3.128293991088867,
+        "targetAsymmetryNoseMm": 1.3012176752090454,
+        "rawWholeAsymmetryErrorMm": 2.9788079261779785,
+        "studentWholeAsymmetryErrorMm": 2.9257192611694336,
+        "rawNoseAsymmetryErrorMm": 1.06302809715271,
+        "studentNoseAsymmetryErrorMm": 1.0324962139129639
+      },
+      {
+        "subject": 235,
+        "targetAsymmetryWholeMm": 2.4792561531066895,
+        "targetAsymmetryNoseMm": 0.8015757203102112,
+        "rawWholeAsymmetryErrorMm": 2.768242359161377,
+        "studentWholeAsymmetryErrorMm": 2.961764335632324,
+        "rawNoseAsymmetryErrorMm": 0.7140844464302063,
+        "studentNoseAsymmetryErrorMm": 0.7498717308044434
+      },
+      {
+        "subject": 236,
+        "targetAsymmetryWholeMm": 3.1191906929016113,
+        "targetAsymmetryNoseMm": 1.0012168884277344,
+        "rawWholeAsymmetryErrorMm": 2.847325563430786,
+        "studentWholeAsymmetryErrorMm": 2.863461971282959,
+        "rawNoseAsymmetryErrorMm": 0.6599676012992859,
+        "studentNoseAsymmetryErrorMm": 0.7632544040679932
+      },
+      {
+        "subject": 237,
+        "targetAsymmetryWholeMm": 2.826085329055786,
+        "targetAsymmetryNoseMm": 1.491601586341858,
+        "rawWholeAsymmetryErrorMm": 2.641810417175293,
+        "studentWholeAsymmetryErrorMm": 2.5280678272247314,
+        "rawNoseAsymmetryErrorMm": 0.7764744758605957,
+        "studentNoseAsymmetryErrorMm": 0.737052857875824
+      },
+      {
+        "subject": 238,
+        "targetAsymmetryWholeMm": 5.372621536254883,
+        "targetAsymmetryNoseMm": 1.9466065168380737,
+        "rawWholeAsymmetryErrorMm": 3.5145907402038574,
+        "studentWholeAsymmetryErrorMm": 3.442056179046631,
+        "rawNoseAsymmetryErrorMm": 1.1193504333496094,
+        "studentNoseAsymmetryErrorMm": 0.9823861718177795
+      },
+      {
+        "subject": 239,
+        "targetAsymmetryWholeMm": 3.483004331588745,
+        "targetAsymmetryNoseMm": 1.7580056190490723,
+        "rawWholeAsymmetryErrorMm": 2.751924753189087,
+        "studentWholeAsymmetryErrorMm": 2.6787896156311035,
+        "rawNoseAsymmetryErrorMm": 0.9378832578659058,
+        "studentNoseAsymmetryErrorMm": 0.8277469277381897
+      },
+      {
+        "subject": 240,
+        "targetAsymmetryWholeMm": 5.42440938949585,
+        "targetAsymmetryNoseMm": 1.949154257774353,
+        "rawWholeAsymmetryErrorMm": 3.431941509246826,
+        "studentWholeAsymmetryErrorMm": 3.5066404342651367,
+        "rawNoseAsymmetryErrorMm": 0.6802585124969482,
+        "studentNoseAsymmetryErrorMm": 0.716172456741333
+      },
+      {
+        "subject": 241,
+        "targetAsymmetryWholeMm": 3.9435112476348877,
+        "targetAsymmetryNoseMm": 2.1316871643066406,
+        "rawWholeAsymmetryErrorMm": 3.826019763946533,
+        "studentWholeAsymmetryErrorMm": 3.6378204822540283,
+        "rawNoseAsymmetryErrorMm": 1.4000791311264038,
+        "studentNoseAsymmetryErrorMm": 1.3550220727920532
+      },
+      {
+        "subject": 242,
+        "targetAsymmetryWholeMm": 3.016500949859619,
+        "targetAsymmetryNoseMm": 1.5869662761688232,
+        "rawWholeAsymmetryErrorMm": 3.035162925720215,
+        "studentWholeAsymmetryErrorMm": 2.936710834503174,
+        "rawNoseAsymmetryErrorMm": 1.3443150520324707,
+        "studentNoseAsymmetryErrorMm": 1.2466847896575928
+      },
+      {
+        "subject": 243,
+        "targetAsymmetryWholeMm": 3.865283966064453,
+        "targetAsymmetryNoseMm": 2.001431941986084,
+        "rawWholeAsymmetryErrorMm": 3.712836742401123,
+        "studentWholeAsymmetryErrorMm": 3.7080154418945312,
+        "rawNoseAsymmetryErrorMm": 0.9080517888069153,
+        "studentNoseAsymmetryErrorMm": 0.8736761808395386
+      }
+    ],
+    "studentProductionGuardPreFlips": 1,
+    "studentProductionGuardPostFlips": 0
+  },
+  "locked": {
+    "cohort": "RDF-11 locked",
+    "subjects": 11,
+    "uniqueReciprocalMirrorPairs": 220,
+    "noseMirrorPairs": 38,
+    "wholeAsymmetryErrorStudentMinusRaw": {
+      "candidateMinusRawMeanMm": 0.07097374309193004,
+      "ci95Mm": [
+        -0.016974588415839452,
+        0.19877799532630222
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "noseAsymmetryErrorStudentMinusRaw": {
+      "candidateMinusRawMeanMm": 0.025710994547063656,
+      "ci95Mm": [
+        -0.023053719509731636,
+        0.06808711019429291
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "retainedTriangleFlipCountsVsProductionB0": {
+      "raw": 0,
+      "student": 0
+    },
+    "studentRelativeToRawFlipDiagnostic": {
+      "raw": 0,
+      "student": 13
+    },
+    "subjectResults": [
+      {
+        "subject": 1,
+        "targetAsymmetryWholeMm": 3.8559741973876953,
+        "targetAsymmetryNoseMm": 1.824524164199829,
+        "rawWholeAsymmetryErrorMm": 3.1835074424743652,
+        "studentWholeAsymmetryErrorMm": 3.24396014213562,
+        "rawNoseAsymmetryErrorMm": 1.0468941926956177,
+        "studentNoseAsymmetryErrorMm": 0.9254789352416992
+      },
+      {
+        "subject": 2,
+        "targetAsymmetryWholeMm": 3.6706998348236084,
+        "targetAsymmetryNoseMm": 1.0957342386245728,
+        "rawWholeAsymmetryErrorMm": 3.705889940261841,
+        "studentWholeAsymmetryErrorMm": 3.6210572719573975,
+        "rawNoseAsymmetryErrorMm": 0.791740357875824,
+        "studentNoseAsymmetryErrorMm": 0.8872646689414978
+      },
+      {
+        "subject": 5,
+        "targetAsymmetryWholeMm": 4.274372577667236,
+        "targetAsymmetryNoseMm": 1.2619860172271729,
+        "rawWholeAsymmetryErrorMm": 3.536241292953491,
+        "studentWholeAsymmetryErrorMm": 3.6093406677246094,
+        "rawNoseAsymmetryErrorMm": 0.6513147950172424,
+        "studentNoseAsymmetryErrorMm": 0.7296143770217896
+      },
+      {
+        "subject": 6,
+        "targetAsymmetryWholeMm": 4.058254241943359,
+        "targetAsymmetryNoseMm": 1.9018456935882568,
+        "rawWholeAsymmetryErrorMm": 3.646695613861084,
+        "studentWholeAsymmetryErrorMm": 3.575197219848633,
+        "rawNoseAsymmetryErrorMm": 0.806083083152771,
+        "studentNoseAsymmetryErrorMm": 0.7695908546447754
+      },
+      {
+        "subject": 7,
+        "targetAsymmetryWholeMm": 3.0575571060180664,
+        "targetAsymmetryNoseMm": 1.2844001054763794,
+        "rawWholeAsymmetryErrorMm": 2.598975896835327,
+        "studentWholeAsymmetryErrorMm": 2.5374720096588135,
+        "rawNoseAsymmetryErrorMm": 0.8799506425857544,
+        "studentNoseAsymmetryErrorMm": 0.8702294826507568
+      },
+      {
+        "subject": 8,
+        "targetAsymmetryWholeMm": 2.9058327674865723,
+        "targetAsymmetryNoseMm": 1.4585500955581665,
+        "rawWholeAsymmetryErrorMm": 2.0301122665405273,
+        "studentWholeAsymmetryErrorMm": 2.0808238983154297,
+        "rawNoseAsymmetryErrorMm": 1.191832423210144,
+        "studentNoseAsymmetryErrorMm": 1.3224960565567017
+      },
+      {
+        "subject": 9,
+        "targetAsymmetryWholeMm": 3.343247175216675,
+        "targetAsymmetryNoseMm": 1.4789509773254395,
+        "rawWholeAsymmetryErrorMm": 3.6706104278564453,
+        "studentWholeAsymmetryErrorMm": 4.301957130432129,
+        "rawNoseAsymmetryErrorMm": 0.6455545425415039,
+        "studentNoseAsymmetryErrorMm": 0.7262582182884216
+      },
+      {
+        "subject": 10,
+        "targetAsymmetryWholeMm": 4.400829315185547,
+        "targetAsymmetryNoseMm": 2.264073371887207,
+        "rawWholeAsymmetryErrorMm": 3.2144501209259033,
+        "studentWholeAsymmetryErrorMm": 3.153257131576538,
+        "rawNoseAsymmetryErrorMm": 1.3670694828033447,
+        "studentNoseAsymmetryErrorMm": 1.2796396017074585
+      },
+      {
+        "subject": 11,
+        "targetAsymmetryWholeMm": 2.686204433441162,
+        "targetAsymmetryNoseMm": 1.712486982345581,
+        "rawWholeAsymmetryErrorMm": 2.409170627593994,
+        "studentWholeAsymmetryErrorMm": 2.4752445220947266,
+        "rawNoseAsymmetryErrorMm": 0.6898952126502991,
+        "studentNoseAsymmetryErrorMm": 0.7168971300125122
+      },
+      {
+        "subject": 12,
+        "targetAsymmetryWholeMm": 2.006178855895996,
+        "targetAsymmetryNoseMm": 0.9372185468673706,
+        "rawWholeAsymmetryErrorMm": 1.5549602508544922,
+        "studentWholeAsymmetryErrorMm": 1.5854125022888184,
+        "rawNoseAsymmetryErrorMm": 0.5081440210342407,
+        "studentNoseAsymmetryErrorMm": 0.5624622702598572
+      },
+      {
+        "subject": 13,
+        "targetAsymmetryWholeMm": 3.6411831378936768,
+        "targetAsymmetryNoseMm": 1.64345383644104,
+        "rawWholeAsymmetryErrorMm": 2.6750385761260986,
+        "studentWholeAsymmetryErrorMm": 2.822641134262085,
+        "rawNoseAsymmetryErrorMm": 0.7518242597579956,
+        "studentNoseAsymmetryErrorMm": 0.8231923580169678
+      }
+    ],
+    "studentProductionGuardPreFlips": 3,
+    "studentProductionGuardPostFlips": 0
+  },
+  "limitations": [
+    "The metric measures geometry-level bilateral asymmetry, not a clinical diagnosis or perceived attractiveness.",
+    "The canonical mirror map is nearest-neighbor on the fixed 468-vertex template; the comparison is OOF/locked reconstruction output, not browser runtime."
+  ]
+}

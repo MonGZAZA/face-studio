@@ -318,3 +318,56 @@ Added a greedy condition-number policy, scoring each candidate as `-log(cond(inf
 The locked RDF-11 rerun detected 328/330 synthetic frames and had zero flips across all 33 guarded outputs. Condition-minus-uniform whole-face RMSE was −0.240 mm [−0.982, +0.523], and nose RMSE was −0.055 mm [−0.847, +0.622]. Both intervals include zero, so condition-number selection is not promoted. The locked result does not replicate a reliable gain. MediaPipe used its CPU accelerator; the worker was an NVIDIA L4. This remains fixed-camera photo resampling and does not evaluate captured phone video, local burst fusion, frozen CGF-v5 inference or exact 5,023-scan surface distance.
 
 Evidence: `agent2_wave5_rdf232_condition_sweep_result.json`, `agent2_wave5_rdf232_condition_guard_result.json`, and `agent2_wave5_rdf11_condition_guarded_result.json`. L4 jobs: `20261227_212203_agent2_wave5_rdf232_condition_number_selector` (325 s), `20261227_212818_agent2_wave5_rdf232_condition_topology_guard` (13 s), and `20261227_213040_agent2_wave5_rdf11_condition_locked_guard_r2` (27 s). The first locked attempt failed on a 22-versus-33 baseline batch shape mismatch; the corrected rerun completed successfully.
+
+## Wave 8: Bilateral asymmetry preservation audit (2026-12-27)
+
+Compared raw CGF-v9 meshes with the RDF-232 OOF-trained DINO student using registered 5,023-scan targets. The metric measures the error in the bilateral asymmetry vector over 220 reciprocal nearest-template sagittal vertex pairs; the nose subset contains 38 pairs. It reports geometry only and is not a clinical asymmetry or attractiveness measure. No parameters or thresholds were fit on RDF-11. Subject-level paired bootstrap used 10,000 resamples.
+
+On RDF-232 OOF, student-minus-raw asymmetry error increased by +0.059 mm whole-face [+0.035, +0.086]. Nose asymmetry error changed −0.002 mm [−0.013, +0.009], inconclusive. On locked RDF-11, whole-face changed +0.071 mm [−0.017, +0.199] and nose +0.026 mm [−0.023, +0.068], both inconclusive. Therefore the student does not demonstrate better asymmetry preservation; the whole-face OOF metric is significantly worse.
+
+All predictions were checked and re-guarded against the exact production B0 mesh and triangle ordering. The train student had one pre-guard flip and locked student had three; the existing B0-relative local Jacobian guard removed them, leaving zero flips in both cohorts. This exposed that the earlier locked student artifact had been guarded relative to raw CGF instead of production B0. No model or product code was changed. The canonical 468-vertex mirror map is nearest-neighbor and reciprocal on the fixed template.
+
+Evidence: `agent2_wave8_asymmetry_preservation_result.json`; code: `research/agent2_wave8_asymmetry_preservation_l4.py`. Colab Pro NVIDIA L4 job: `20261227_214421_agent2_wave8_asymmetry_preservation_b0_guarded` (6.64 s).
+
+## Wave 9: Perspective correction, exact fusion and nested blend selection (2026-12-27)
+
+### Zero-calibration signal screen
+
+Applied the existing read-only `perspective_unwarp_views` helper to cached uncalibrated five-view canonical landmarks, using a fixed 136-vertex forehead/eye rigid set. The visibility-weighted per-view proxy improved RDF-232 whole-face RMSE by −0.241 mm [−0.258, −0.225] and nose RMSE by −0.184 mm [−0.212, −0.157]. On locked RDF-11 the changes were −0.243 mm [−0.296, −0.193] and −0.141 mm [−0.220, −0.061]. Visibility-weighted mean fusion showed similar gains. The proxy is not exact production fusion and was only a screening result.
+
+### Exact production `fuseShape` perspective option
+
+Ran the same raw five-view MediaPipe detections through exact `fuseShape` with the default production prior and only its existing `perspective` option changed. Perspective-off reproduced cached production B0 exactly (maximum coordinate difference 0). On RDF-232, perspective-on minus perspective-off was −0.897 mm whole-face RMSE [−0.981, −0.814], +0.632 mm nose RMSE [+0.361, +0.902], and −1.625 mm predicted-vertex-to-5,023-scan distance [−1.730, −1.520]. On locked RDF-11 the changes were −0.993 mm whole-face [−1.147, −0.840], +0.447 mm nose [−0.614, +1.436], and −1.716 mm scan distance [−1.913, −1.509]. Full perspective still trades a whole-face/scan gain for worse OOF nose error. Candidates had zero flips after the production B0 guard.
+
+### Nested train-only blend search
+
+Interpolated between exact perspective-off and guarded perspective-on meshes over γ ∈ {0, .25, .5, .75, 1}. In each of five RDF-232 outer subject folds, the selector used only the other four folds and required paired-bootstrap 95% upper bounds below zero for whole-face, nose and exact scan deltas; all five folds selected γ=.5. Against cached production B0, locked γ=.5 changed whole-face RMSE by −0.827 mm [−0.930, −0.722], nose by −0.718 mm [−1.246, −0.180], and exact scan distance by −1.021 mm [−1.133, −0.898]. Locked `refRatio` APE improved by −1.176 percentage points [−1.747, −0.663]. `baryRef` was inconclusive at −0.461 [−1.234, +0.271]. Train-only selected γ=.5 in every fold. All final meshes had zero B0-relative flips.
+
+This remains a research candidate, not a product change. `fuseShape` source is Agent 1 read-only; no product file was edited. Browser p95 latency and full client integration have not been measured. Evidence: `agent2_wave9_perspective_selfcalibration_result.json`, `agent2_wave9_exact_fuseshape_perspective_result.json`, and `agent2_wave9_perspective_gamma_oof_locked_result.json`. Code: `agent2_wave9_perspective_selfcal_l4.py`, `agent2_wave9_fuseshape_perspective_exact_l4.py`, and `agent2_wave9_perspective_gamma_oof_l4.py`. Matched-production L4 jobs: `20261227_221340_agent2_wave9_exact_fuseshape_production_prior_rerun` (125.79 s) and `20261227_221639_agent2_wave9_perspective_gamma_production_prior_nested_cv` (60.78 s).
+
+## Wave 10: External 3DWF validation of train-selected γ=.5 (2026-12-27)
+
+Applied the fixed RDF-232-selected γ=.5 blend to 92 evaluation-only 3DWF identities. No fit or parameter tuning used 3DWF. The exact default-prior `fuseShape` perspective-off result reproduced the cached B0 mesh exactly. The γ=.5 candidate was aligned at evaluation time to each of five native marker scans using source 3D landmarks; its symmetric sampled mesh/point-cloud distance was 11.159% IOD versus 11.499% for B0, a paired change of −0.340 percentage points IOD [−0.379, −0.301] over 92 subjects and 10,000 paired bootstrap resamples. The candidate had 16 pre-guard flips and zero retained flips after the existing B0-relative local Jacobian guard; mean displacement retention was 99.74%.
+
+This supports external surface-distance generalization but remains R&D evidence. Browser latency has not yet been checked, and no production code changed. Result: `agent2_wave10_3dwf_perspective_gamma05_result.json`; code: `research/agent2_wave10_3dwf_perspective_gamma_l4.py`; L4 job `20261227_222004_agent2_wave10_3dwf_external_perspective_gamma05` (46.0 s).
+
+## Wave 11: JavaScript latency screen for the γ=.5 blend (2026-12-27)
+
+Measured exact `fuseShape` JavaScript on the Colab L4 host with 24 representative RDF-232 subjects, three warm-up pairs and ten timed repetitions per subject (240 paired samples). One perspective-off fusion had p50 68.32 ms and p95 71.03 ms; one perspective-on fusion had p50 68.66 ms and p95 71.97 ms. Running both and interpolating γ=.5 took p50 136.89 ms and p95 142.43 ms; interpolation alone had p95 0.132 ms. The paired blend exceeds the 95 ms Tier A budget before topology guarding, so it is not a browser-tier candidate in its current form. These are Node/Vite measurements on the L4 host, not browser or mobile-device timings.
+
+No product code changed. Result: `agent2_wave11_fuseshape_js_latency_result.json`; code: `research/agent2_wave11_fuseshape_js_latency_l4.py`; L4 job `20261227_222444_agent2_wave11_fuseshape_gamma05_js_latency_proxy` (52.39 s).
+
+## Wave 12: Single-pass half-strength perspective correction (2026-12-27)
+
+Tested an approximation that avoids two `fuseShape` calls. For each view, `distanceFromIris` estimates camera distance from the RGB landmark set; passing twice that distance to one exact default-prior `fuseShape` call halves the perspective-lift term. Perspective-off again reproduced cached production B0 exactly. No camera metadata or scan target enters this transform.
+
+After the B0-relative topology guard, RDF-232 changes versus cached B0 were −0.799 mm whole RMSE [−0.852, −0.747], −0.538 mm nose RMSE [−0.677, −0.399], −0.998 mm exact 5,023-scan distance [−1.060, −0.939], and −1.059 pp `refRatio` APE [−1.207, −0.905]. Locked RDF-11 changes were −0.842 mm whole [−0.944, −0.737], −0.718 mm nose [−1.272, −0.143], −1.056 mm exact scan [−1.185, −0.924], and −1.240 pp `refRatio` APE [−1.810, −0.706]. Locked `baryRef` changed −0.509 pp [−1.298, +0.250], inconclusive. Pre-guard flips were 143 train and 13 locked; final retained flips were zero, with mean displacement retention 99.32% and 98.87%.
+
+This is a single-pass research candidate, not yet promoted. External 3DWF validation and measured one-pass JavaScript p95 are the next checks. Result: `agent2_wave12_singlepass_half_perspective_result.json`; code: `research/agent2_wave12_singlepass_perspective_half_l4.py`; L4 job `20261227_222917_agent2_wave12_singlepass_half_perspective_rdf232_rdf11` (125.45 s).
+
+
+## Wave 13: External 3DWF and single-pass runtime validation (2026-12-27)
+
+Evaluated the fixed single-pass half-strength transform on 92 evaluation-only 3DWF identities. No parameters were fit or tuned on 3DWF. Exact default-prior `fuseShape` with perspective off reproduced cached B0 exactly. Relative to B0, mean symmetric sampled mesh/point-cloud distance decreased from 11.499% IOD to 11.146% IOD: −0.353 percentage points [−0.392, −0.314], paired subject bootstrap with 10,000 resamples. The B0-relative topology guard saw 18 candidate flips and retained zero; mean displacement retention was 99.74%.
+
+One-pass JavaScript, including iris-distance estimation, measured across 92 subjects on the Colab L4 host at p50 69.09 ms, p95 81.44 ms, and max 109.75 ms. This clears the 95 ms p95 research budget in this Node/Vite host measurement. It is not browser or mobile-device timing, and the maximum exceeds 95 ms. Result: `agent2_wave13_3dwf_singlepass_half_result.json`; code: `research/agent2_wave13_3dwf_singlepass_half_l4.py`; successful L4 job `20261227_223854_agent2_wave13_3dwf_singlepass_half_strength_external_r3` (42.63 s). This remains research-only; no product code changed.

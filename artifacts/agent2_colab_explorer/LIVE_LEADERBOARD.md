@@ -1,5 +1,25 @@
 # Agent 2 Colab L4 live leaderboard
 
+## Wave 12 single-pass perspective approximation
+
+Doubling iris-estimated `distanceCm` halves the perspective lift in one exact `fuseShape` pass. Locked RDF-11 versus cached B0: whole RMSE −0.842 mm [−0.944, −0.737], nose −0.718 [−1.272, −0.143], exact scan −1.056 [−1.185, −0.924], `refRatio` APE −1.240 pp [−1.810, −0.706]. `baryRef` remains inconclusive. Final flips 0 (13 pre-guard). External 3DWF and one-pass runtime are pending.
+
+## Wave 11 JavaScript latency gate
+
+The γ=.5 two-fusion blend measured p50 136.89 ms and p95 142.43 ms over 240 Node/Vite samples on the L4 host, above the 95 ms Tier A budget before topology guarding. One fusion alone had p95 about 71 ms; interpolation itself was under 1 ms. This is a Node host proxy, not mobile/browser latency. No product change; a single-pass perspective-strength approximation is the next R&D question.
+
+## Wave 9 perspective blend (2026-12-27)
+
+Exact default-prior `fuseShape` perspective-off reproduced cached B0 exactly. Five RDF-232 folds independently selected γ=.5 under a bootstrap gate requiring whole, nose and exact scan improvements. Locked RDF-11 versus B0: whole −0.827 mm [−0.930, −0.722], nose −0.718 mm [−1.246, −0.180], exact scan −1.021 mm [−1.133, −0.898], refRatio APE −1.176 pp [−1.747, −0.663]; baryRef was inconclusive at −0.461 pp [−1.234, +0.271]. Zero final flips. Browser latency remains unmeasured and Agent 1 fusion source is read-only.
+
+## Wave 10 external 3DWF surface validation
+
+Fixed RDF-selected γ=.5 improved symmetric mesh/point-cloud distance on 92 evaluation-only identities from 11.499% IOD to 11.159% IOD: −0.340 pp [−0.379, −0.301], 10,000 paired bootstraps. 16 pre-guard flips were removed; final retained flips were zero. No fitting or tuning used 3DWF. Full details are in `AGENT2_FINAL_SUMMARY.md`.
+
+## Wave 8 asymmetry preservation audit (2026-12-27)
+
+Compared raw CGF-v9 and the OOF-trained DINO student against registered RDF scans using reciprocal canonical mirror pairs (220 whole-face, 38 nose). Whole-face asymmetry error worsened on RDF-232 OOF by +0.059 mm [+0.035, +0.086]; nose was inconclusive at −0.002 mm [−0.013, +0.009]. Locked RDF-11 was inconclusive for whole (+0.071 [−0.017, +0.199]) and nose (+0.026 [−0.023, +0.068]). The student is not promoted for asymmetry preservation. The B0-relative guard repaired 1 train and 3 locked pre-guard flips; final flip counts were zero. This metric describes geometric asymmetry only. Full details are in `AGENT2_FINAL_SUMMARY.md`.
+
 ## Latest Wave 5 condition-number check (2026-12-27)
 
 Condition-number selection beat uniform on the 232-subject synthetic fixed-camera sweep after the B0-relative topology guard: whole-face RMSE −0.367 mm [−0.526, −0.208], nose RMSE −0.274 mm [−0.414, −0.137], 10,000 paired-subject bootstrap resamples, zero flips across 696 predictions. Locked RDF-11 was inconclusive: whole −0.240 mm [−0.982, +0.523], nose −0.055 mm [−0.847, +0.622], zero flips across 33 predictions. No promotion. Captured phone video, local burst fusion, frozen CGF-v5 inference and exact scan-surface distance remain open. Full details and artifacts are in `AGENT2_FINAL_SUMMARY.md`.
@@ -266,3 +286,10 @@ Both selectors then passed through the existing local Jacobian topology guard ag
 A locked RDF-11 simulation used the same detector, transforms, selector and guard on 24 fixed views per subject. It detected 328/330 frames and retained zero flips across all 22 meshes. Guarded determinant-minus-uniform deltas were +0.337 mm whole-face [−0.495, +1.168] and +0.035 mm nose [−0.708, +0.574], both inconclusive. Do not promote the selector. Local burst fusion, frozen CGF-v5 inference, actual phone video, and exact 5,023-scan surface distance remain untested. MediaPipe logged its CPU accelerator; topology guarding used the L4 GPU.
 
 Evidence: `artifacts/agent2_colab_explorer/agent2_wave5_rdf232_sweep_result.json` and `agent2_wave5_rdf232_topology_guard_result.json`; locked result `agent2_wave5_rdf11_locked_guarded_result.json`. L4 jobs: `20261227_210503_agent2_wave5_rdf232_30frame_sweep` (338 s), `20261227_211227_agent2_wave5_rdf232_topology_guard_score` (completed), and `20261227_211531_agent2_wave5_rdf11_locked_sweep_guarded_r2` (32 s).
+
+
+## Wave 13: External 3DWF and single-pass runtime validation (2026-12-27)
+
+Evaluated the fixed single-pass half-strength transform on 92 evaluation-only 3DWF identities. No parameters were fit or tuned on 3DWF. Exact default-prior `fuseShape` with perspective off reproduced cached B0 exactly. Relative to B0, mean symmetric sampled mesh/point-cloud distance decreased from 11.499% IOD to 11.146% IOD: −0.353 percentage points [−0.392, −0.314], paired subject bootstrap with 10,000 resamples. The B0-relative topology guard saw 18 candidate flips and retained zero; mean displacement retention was 99.74%.
+
+One-pass JavaScript, including iris-distance estimation, measured across 92 subjects on the Colab L4 host at p50 69.09 ms, p95 81.44 ms, and max 109.75 ms. This clears the 95 ms p95 research budget in this Node/Vite host measurement. It is not browser or mobile-device timing, and the maximum exceeds 95 ms. Result: `agent2_wave13_3dwf_singlepass_half_result.json`; code: `research/agent2_wave13_3dwf_singlepass_half_l4.py`; successful L4 job `20261227_223854_agent2_wave13_3dwf_singlepass_half_strength_external_r3` (42.63 s). This remains research-only; no product code changed.
