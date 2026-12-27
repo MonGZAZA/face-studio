@@ -91,8 +91,30 @@ def main():
                                 "groundTruthStatus": metadata.get("groundTruthStatus", "unspecified"),
                                 "anchorProvenance": metadata.get("anchorProvenance", "unspecified"),
                                 "scoredModels": []})
+    external_scores = {}
+    cafca_scores_path = OUT / "cafca_mini_model_scores.json"
+    if cafca_scores_path.is_file():
+        cafca_scores = load(cafca_scores_path)
+        assert cafca_scores["subjects"] == 5 and cafca_scores["trainingIdentityOverlap"] == 0
+        assert cafca_scores["peakCudaAllocatedMiB"] < 2500
+        assert cafca_scores["allTriangleFlips"] == 0
+        assert all(row["triangleFlips"] == 0 for model_rows in cafca_scores["rows"].values()
+                   for row in model_rows)
+        assert cafca_scores["groundTruthStatus"].startswith("synthetic fitted FLAME")
+        external_scores["cafca_mini"] = {"models": cafca_scores["modelsScored"],
+                                          "bootstrapResamples": cafca_scores["bootstrapResamples"],
+                                          "peakCudaAllocatedMiB": cafca_scores["peakCudaAllocatedMiB"],
+                                          "summary": cafca_scores["summary"],
+                                          "pairedDeltasVsB0": cafca_scores["pairedDeltasVsB0"],
+                                          "pairedDeltasRayConsensusVsCGFv9":
+                                              cafca_scores["pairedDeltasRayConsensusVsCGFv9"],
+                                          "flipAudit": cafca_scores["flipAudit"]}
+        for record in staged_external:
+            if record["dataset"] == "cafca_mini":
+                record["scoredModels"] = cafca_scores["modelsScored"]
     output = {"protocol": "Existing exact production B0 replay, 10,000 paired resamples, locked targets for scoring only. Raw fallback on any orientation reversal.",
-              "newExternalCohortsScored": 0, "newExternalCohortsStaged": staged_external,
+              "newExternalCohortsScored": sum(bool(row["scoredModels"]) for row in staged_external),
+              "newExternalCohortsStaged": staged_external, "newExternalCohortScores": external_scores,
               "modelCoverage": coverage, "rdfDenoiserB0": compare_denoising(),
               "priorDenseStudy": {"artifact": "artifacts/rnd_signals/m3dfb_dense_metrology.json",
                                   "peakCudaAllocatedMiB": prior["peakCudaAllocatedMiB"]}}

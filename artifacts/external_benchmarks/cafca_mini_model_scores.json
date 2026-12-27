@@ -1,0 +1,1703 @@
+{
+  "study": "CAFCA mini synthetic perspective transfer; auxiliary pseudo-ground-truth only",
+  "sourceRevision": "72b9437c40dc39330fc95022f1443a8e2d565292",
+  "subjects": 5,
+  "viewsPerSubject": 5,
+  "landmarksPerView": 478,
+  "vertexCount": 5023,
+  "anchorProvenance": "FLAME2020 full 68-point barycentric embedding; dlib point 33 is used for nose apex; all anchors are model-derived pseudo-ground-truth, not clinical measurement",
+  "groundTruthStatus": "synthetic fitted FLAME surface; model-derived pseudo-ground-truth; not clinical or independently measured",
+  "trainingIdentityOverlap": 0,
+  "modelsScored": [
+    "B0",
+    "CGF-v6-Full",
+    "CGF-v8-Full",
+    "CGF-v9-Full",
+    "VGGTFace-LapBA",
+    "Wood-Prob3DMM-MV",
+    "UV-GeoMLP-Fusion",
+    "CGF-v9-Full + UV-GeoMLP ray consensus"
+  ],
+  "bootstrapResamples": 10000,
+  "peakCudaAllocatedMiB": 204.341796875,
+  "inferenceProtocol": "Production fuseShape with perspective=false for B0 and exact four-view leave-one-out contexts; frozen RDF CGF checkpoints and locked RDF feature transforms; no CAFCA fitting or target access before scoring.",
+  "surfaceProtocol": "Exact point-to-triangle distances in both directions after four pseudo-anchor similarity alignment; target geometry used only for evaluation; orientation checked against B0; zero flips required.",
+  "uvRayConsensusAudit": [
+    {
+      "identity": "00000",
+      "observabilityGain": 0.8121860838180007,
+      "topologyRetention": 1.0,
+      "maxVertexDisplacementMm": 6.054432978964956
+    },
+    {
+      "identity": "00001",
+      "observabilityGain": 0.46881890219260647,
+      "topologyRetention": 1.0,
+      "maxVertexDisplacementMm": 4.366924281386275
+    },
+    {
+      "identity": "00002",
+      "observabilityGain": 0.6744535376535128,
+      "topologyRetention": 1.0,
+      "maxVertexDisplacementMm": 4.180356953865149
+    },
+    {
+      "identity": "00003",
+      "observabilityGain": 0.6970235563692395,
+      "topologyRetention": 0.5,
+      "maxVertexDisplacementMm": 2.506841128035413
+    },
+    {
+      "identity": "00004",
+      "observabilityGain": 0.8188431850519702,
+      "topologyRetention": 1.0,
+      "maxVertexDisplacementMm": 8.195884819553182
+    }
+  ],
+  "summary": {
+    "B0": {
+      "predToScanMeanMm": {
+        "mean": 8.837416934967042,
+        "bootstrap95Ci": [
+          7.40956449508667,
+          10.906639862060548
+        ]
+      },
+      "scanToPredMeanMm": {
+        "mean": 23.95575828552246,
+        "bootstrap95Ci": [
+          23.104354095458984,
+          24.807162475585937
+        ]
+      },
+      "symmetricMeanMm": {
+        "mean": 16.396587562561034,
+        "bootstrap95Ci": [
+          15.764174461364746,
+          17.185398483276366
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "mean": 6.168890762329101,
+        "bootstrap95Ci": [
+          5.4203393936157225,
+          7.082391357421875
+        ]
+      },
+      "centralMeanCurvatureAbsErrorPerMm": {
+        "mean": 0.19441876923765916,
+        "bootstrap95Ci": [
+          0.16302832803778336,
+          0.21862752939268187
+        ]
+      },
+      "anchorRatioApePercent": {
+        "mean": 70.83946121116773,
+        "bootstrap95Ci": [
+          66.49659499205681,
+          74.48264042945982
+        ]
+      }
+    },
+    "CGF-v6-Full": {
+      "predToScanMeanMm": {
+        "mean": 7.718727016448975,
+        "bootstrap95Ci": [
+          6.903180027008057,
+          9.061973476409912
+        ]
+      },
+      "scanToPredMeanMm": {
+        "mean": 24.98995018005371,
+        "bootstrap95Ci": [
+          23.851386260986327,
+          26.19416389465332
+        ]
+      },
+      "symmetricMeanMm": {
+        "mean": 16.354338264465333,
+        "bootstrap95Ci": [
+          16.045315170288085,
+          16.706840896606444
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "mean": 6.319227504730224,
+        "bootstrap95Ci": [
+          5.618661499023437,
+          7.0880426406860355
+        ]
+      },
+      "centralMeanCurvatureAbsErrorPerMm": {
+        "mean": 0.251131995932376,
+        "bootstrap95Ci": [
+          0.19567995842009114,
+          0.305692151062911
+        ]
+      },
+      "anchorRatioApePercent": {
+        "mean": 68.62472385885346,
+        "bootstrap95Ci": [
+          64.04105288359624,
+          72.86290602659115
+        ]
+      }
+    },
+    "CGF-v8-Full": {
+      "predToScanMeanMm": {
+        "mean": 7.620704269409179,
+        "bootstrap95Ci": [
+          6.6816325187683105,
+          8.975705909729005
+        ]
+      },
+      "scanToPredMeanMm": {
+        "mean": 25.285191345214844,
+        "bootstrap95Ci": [
+          24.16576042175293,
+          26.638873672485353
+        ]
+      },
+      "symmetricMeanMm": {
+        "mean": 16.45294818878174,
+        "bootstrap95Ci": [
+          15.894948577880859,
+          17.08681983947754
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "mean": 6.389319133758545,
+        "bootstrap95Ci": [
+          5.773302268981934,
+          7.108279800415039
+        ]
+      },
+      "centralMeanCurvatureAbsErrorPerMm": {
+        "mean": 0.2454667486796991,
+        "bootstrap95Ci": [
+          0.21648042365980977,
+          0.2697110587931142
+        ]
+      },
+      "anchorRatioApePercent": {
+        "mean": 67.5780518030881,
+        "bootstrap95Ci": [
+          62.95390460123938,
+          72.10427505975304
+        ]
+      }
+    },
+    "CGF-v9-Full": {
+      "predToScanMeanMm": {
+        "mean": 7.5123570442199705,
+        "bootstrap95Ci": [
+          6.654981899261474,
+          8.699774265289307
+        ]
+      },
+      "scanToPredMeanMm": {
+        "mean": 25.34834861755371,
+        "bootstrap95Ci": [
+          24.079351043701173,
+          26.756058120727538
+        ]
+      },
+      "symmetricMeanMm": {
+        "mean": 16.43035297393799,
+        "bootstrap95Ci": [
+          16.006655883789062,
+          17.014443588256835
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "mean": 6.406272888183594,
+        "bootstrap95Ci": [
+          5.7664202690124515,
+          7.1242293357849125
+        ]
+      },
+      "centralMeanCurvatureAbsErrorPerMm": {
+        "mean": 0.25428959421065894,
+        "bootstrap95Ci": [
+          0.22099682830217918,
+          0.2842553074178577
+        ]
+      },
+      "anchorRatioApePercent": {
+        "mean": 68.03831139256869,
+        "bootstrap95Ci": [
+          64.20802819244804,
+          72.14617069779932
+        ]
+      }
+    },
+    "VGGTFace-LapBA": {
+      "predToScanMeanMm": {
+        "mean": 8.685756301879882,
+        "bootstrap95Ci": [
+          7.2090651512146,
+          10.858856868743896
+        ]
+      },
+      "scanToPredMeanMm": {
+        "mean": 24.151076889038087,
+        "bootstrap95Ci": [
+          23.20622024536133,
+          24.926853942871094
+        ]
+      },
+      "symmetricMeanMm": {
+        "mean": 16.41841640472412,
+        "bootstrap95Ci": [
+          15.633475494384765,
+          17.396076583862303
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "mean": 6.0471759796142575,
+        "bootstrap95Ci": [
+          5.286908149719238,
+          6.960209846496582
+        ]
+      },
+      "centralMeanCurvatureAbsErrorPerMm": {
+        "mean": 0.19660329139393992,
+        "bootstrap95Ci": [
+          0.16304908209414348,
+          0.22349124034482654
+        ]
+      },
+      "anchorRatioApePercent": {
+        "mean": 70.04441442279331,
+        "bootstrap95Ci": [
+          65.15711814432859,
+          74.76989151683622
+        ]
+      }
+    },
+    "Wood-Prob3DMM-MV": {
+      "predToScanMeanMm": {
+        "mean": 7.56331148147583,
+        "bootstrap95Ci": [
+          6.636403751373291,
+          9.152036666870117
+        ]
+      },
+      "scanToPredMeanMm": {
+        "mean": 24.9922119140625,
+        "bootstrap95Ci": [
+          24.102420043945312,
+          25.882003784179688
+        ]
+      },
+      "symmetricMeanMm": {
+        "mean": 16.27776184082031,
+        "bootstrap95Ci": [
+          15.7112247467041,
+          16.78063507080078
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "mean": 6.270974254608154,
+        "bootstrap95Ci": [
+          5.807822418212891,
+          6.882640361785889
+        ]
+      },
+      "centralMeanCurvatureAbsErrorPerMm": {
+        "mean": 0.25446954444595526,
+        "bootstrap95Ci": [
+          0.2170131618950794,
+          0.293516958617972
+        ]
+      },
+      "anchorRatioApePercent": {
+        "mean": 68.18675543389604,
+        "bootstrap95Ci": [
+          66.11323435009237,
+          71.41452081835277
+        ]
+      }
+    },
+    "UV-GeoMLP-Fusion": {
+      "predToScanMeanMm": {
+        "mean": 7.745713615417481,
+        "bootstrap95Ci": [
+          6.8912300109863285,
+          9.083858013153076
+        ]
+      },
+      "scanToPredMeanMm": {
+        "mean": 25.008643341064452,
+        "bootstrap95Ci": [
+          23.978147506713867,
+          26.100096130371092
+        ]
+      },
+      "symmetricMeanMm": {
+        "mean": 16.377178382873534,
+        "bootstrap95Ci": [
+          16.028506088256837,
+          16.725850677490236
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "mean": 6.430195236206055,
+        "bootstrap95Ci": [
+          5.8259283065795895,
+          7.148937797546386
+        ]
+      },
+      "centralMeanCurvatureAbsErrorPerMm": {
+        "mean": 0.26346814380248207,
+        "bootstrap95Ci": [
+          0.240500825815862,
+          0.2856053763886181
+        ]
+      },
+      "anchorRatioApePercent": {
+        "mean": 66.31860358692614,
+        "bootstrap95Ci": [
+          60.91890481891071,
+          70.52383515488057
+        ]
+      }
+    },
+    "CGF-v9-Full + UV-GeoMLP ray consensus": {
+      "predToScanMeanMm": {
+        "mean": 7.499506568908691,
+        "bootstrap95Ci": [
+          6.726592063903809,
+          8.690405941009521
+        ]
+      },
+      "scanToPredMeanMm": {
+        "mean": 25.456941604614258,
+        "bootstrap95Ci": [
+          24.12510528564453,
+          27.06319923400879
+        ]
+      },
+      "symmetricMeanMm": {
+        "mean": 16.47822437286377,
+        "bootstrap95Ci": [
+          15.956723976135255,
+          17.136716842651367
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "mean": 6.39656343460083,
+        "bootstrap95Ci": [
+          5.767737960815429,
+          7.1210634231567385
+        ]
+      },
+      "centralMeanCurvatureAbsErrorPerMm": {
+        "mean": 0.25876279922943934,
+        "bootstrap95Ci": [
+          0.22659701535232996,
+          0.2884828854424408
+        ]
+      },
+      "anchorRatioApePercent": {
+        "mean": 67.7726467901753,
+        "bootstrap95Ci": [
+          64.03607315422805,
+          71.80129760925688
+        ]
+      }
+    }
+  },
+  "pairedDeltasVsB0": {
+    "CGF-v6-Full": {
+      "symmetricMeanMm": {
+        "meanDeltaModelMinusB0": -0.042249298095703124,
+        "bootstrap95Ci": [
+          -0.6774961471557617,
+          0.5929975509643555
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.15033674240112305,
+        "bootstrap95Ci": [
+          -0.15792484283447267,
+          0.5196494102478028
+        ]
+      },
+      "anchorRatioApePercent": {
+        "meanDeltaModelMinusB0": -2.214737352314279,
+        "bootstrap95Ci": [
+          -4.147231715396688,
+          0.007143395169612177
+        ]
+      }
+    },
+    "CGF-v8-Full": {
+      "symmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.056360626220703126,
+        "bootstrap95Ci": [
+          -0.5974224090576172,
+          0.8909801483154297
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.22042837142944335,
+        "bootstrap95Ci": [
+          -0.14141578674316407,
+          0.5822725296020508
+        ]
+      },
+      "anchorRatioApePercent": {
+        "meanDeltaModelMinusB0": -3.261409408079628,
+        "bootstrap95Ci": [
+          -4.716328842176063,
+          -1.0533941508440605
+        ]
+      }
+    },
+    "CGF-v9-Full": {
+      "symmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.033765411376953124,
+        "bootstrap95Ci": [
+          -0.7978462219238281,
+          0.9452919006347656
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.2373821258544922,
+        "bootstrap95Ci": [
+          -0.13203649520874022,
+          0.6084830284118652
+        ]
+      },
+      "anchorRatioApePercent": {
+        "meanDeltaModelMinusB0": -2.8011498185990336,
+        "bootstrap95Ci": [
+          -5.060756590090284,
+          -0.5415430471077827
+        ]
+      }
+    },
+    "VGGTFace-LapBA": {
+      "symmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.021828842163085938,
+        "bootstrap95Ci": [
+          -0.16480026245117188,
+          0.23178424835205078
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "meanDeltaModelMinusB0": -0.12171478271484375,
+        "bootstrap95Ci": [
+          -0.14523468017578126,
+          -0.09404354095458985
+        ]
+      },
+      "anchorRatioApePercent": {
+        "meanDeltaModelMinusB0": -0.7950467883744252,
+        "bootstrap95Ci": [
+          -1.7138505759147549,
+          0.534896727167174
+        ]
+      }
+    },
+    "Wood-Prob3DMM-MV": {
+      "symmetricMeanMm": {
+        "meanDeltaModelMinusB0": -0.11882572174072266,
+        "bootstrap95Ci": [
+          -0.4695537567138672,
+          0.22797698974609376
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.10208349227905274,
+        "bootstrap95Ci": [
+          -0.2872335433959961,
+          0.49140052795410155
+        ]
+      },
+      "anchorRatioApePercent": {
+        "meanDeltaModelMinusB0": -2.652705777271683,
+        "bootstrap95Ci": [
+          -6.685461319010022,
+          1.6596545694202292
+        ]
+      }
+    },
+    "UV-GeoMLP-Fusion": {
+      "symmetricMeanMm": {
+        "meanDeltaModelMinusB0": -0.0194091796875,
+        "bootstrap95Ci": [
+          -0.5803228378295898,
+          0.48428688049316404
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.2613044738769531,
+        "bootstrap95Ci": [
+          0.004339981079101563,
+          0.5182689666748047
+        ]
+      },
+      "anchorRatioApePercent": {
+        "meanDeltaModelMinusB0": -4.520857624241576,
+        "bootstrap95Ci": [
+          -5.895099438436509,
+          -3.287989256217398
+        ]
+      }
+    },
+    "CGF-v9-Full + UV-GeoMLP ray consensus": {
+      "symmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.08163681030273437,
+        "bootstrap95Ci": [
+          -0.7778192520141601,
+          1.0609733581542968
+        ]
+      },
+      "centralSymmetricMeanMm": {
+        "meanDeltaModelMinusB0": 0.22767267227172852,
+        "bootstrap95Ci": [
+          -0.1123769760131836,
+          0.5677223205566406
+        ]
+      },
+      "anchorRatioApePercent": {
+        "meanDeltaModelMinusB0": -3.0668144209924266,
+        "bootstrap95Ci": [
+          -5.230216794841846,
+          -0.8162285962257385
+        ]
+      }
+    }
+  },
+  "pairedDeltasRayConsensusVsCGFv9": {
+    "symmetricMeanMm": {
+      "meanDeltaConsensusMinusCGFv9": 0.04787139892578125,
+      "bootstrap95Ci": [
+        -0.03628044128417969,
+        0.13053474426269532
+      ]
+    },
+    "centralSymmetricMeanMm": {
+      "meanDeltaConsensusMinusCGFv9": -0.009709453582763672,
+      "bootstrap95Ci": [
+        -0.04901390075683594,
+        0.01965951919555664
+      ]
+    },
+    "anchorRatioApePercent": {
+      "meanDeltaConsensusMinusCGFv9": -0.26566460239339307,
+      "bootstrap95Ci": [
+        -0.716336192643395,
+        0.09622725018072628
+      ]
+    }
+  },
+  "flipAudit": {
+    "B0": {
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v6-Full": {
+      "originalFlipsRelativeToB0": 6,
+      "b0FallbackSubjects": 0,
+      "meanGuardRetentionOnRepairedSubjects": 0.9483238458633423,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v8-Full": {
+      "originalFlipsRelativeToB0": 4,
+      "b0FallbackSubjects": 0,
+      "meanGuardRetentionOnRepairedSubjects": 0.9405633509159088,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v9-Full": {
+      "originalFlipsRelativeToB0": 4,
+      "b0FallbackSubjects": 0,
+      "meanGuardRetentionOnRepairedSubjects": 0.949275940656662,
+      "retainedTriangleFlips": 0
+    },
+    "VGGTFace-LapBA": {
+      "originalFlipsRelativeToB0": 2,
+      "b0FallbackSubjects": 0,
+      "meanGuardRetentionOnRepairedSubjects": 0.9824627041816711,
+      "retainedTriangleFlips": 0
+    },
+    "Wood-Prob3DMM-MV": {
+      "originalFlipsRelativeToB0": 34,
+      "b0FallbackSubjects": 0,
+      "meanGuardRetentionOnRepairedSubjects": 0.8753162264823914,
+      "retainedTriangleFlips": 0
+    },
+    "UV-GeoMLP-Fusion": {
+      "originalFlipsRelativeToB0": 84,
+      "b0FallbackSubjects": 0,
+      "meanGuardRetentionOnRepairedSubjects": 0.824070417881012,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v9-Full + UV-GeoMLP ray consensus": {
+      "originalFlipsRelativeToB0": 0,
+      "b0FallbackSubjects": 0,
+      "meanGuardRetentionOnRepairedSubjects": 1.0,
+      "retainedTriangleFlips": 0
+    }
+  },
+  "rows": {
+    "B0": [
+      {
+        "subject": "00000",
+        "sourceSubject": "00000",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.677877426147461,
+        "predToScanMeanMm": 7.677877426147461,
+        "scanToPredMeanMm": 24.003829956054688,
+        "symmetricMeanMm": 15.840853691101074,
+        "centralPredToScanMeanMm": 6.010314464569092,
+        "centralScanToPredMeanMm": 5.878149509429932,
+        "centralSymmetricMeanMm": 5.944231986999512,
+        "centralScanAnchorBoxSamples": 687,
+        "centralScanAnchorBoxFraction": 0.13677085407127215,
+        "centralPredNormalCosineMean": 0.6415633995034307,
+        "centralScanNormalCosineMean": 0.46042389462884425,
+        "centralPredNormalConsistentFraction": 0.7891891891891892,
+        "centralScanNormalConsistentFraction": 0.6171761280931587,
+        "centralPredNormalConsistentDistanceMm": 6.718542575836182,
+        "centralScanNormalConsistentDistanceMm": 6.844184875488281,
+        "centralMeanCurvatureAbsErrorPerMm": 0.19128736696833704,
+        "centralCurvatureP95AbsErrorPerMm": 0.9194818546445256,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 63.07835540079374,
+        "predictedAlarIcdRatio": 1.097485387187208,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00001",
+        "sourceSubject": "00001",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.794018268585205,
+        "predToScanMeanMm": 6.794018268585205,
+        "scanToPredMeanMm": 24.995439529418945,
+        "symmetricMeanMm": 15.894728660583496,
+        "centralPredToScanMeanMm": 5.305222511291504,
+        "centralScanToPredMeanMm": 4.666615962982178,
+        "centralSymmetricMeanMm": 4.985918998718262,
+        "centralScanAnchorBoxSamples": 675,
+        "centralScanAnchorBoxFraction": 0.1343818435198089,
+        "centralPredNormalCosineMean": 0.7528206863793759,
+        "centralScanNormalCosineMean": 0.5012602962833097,
+        "centralPredNormalConsistentFraction": 0.9027027027027027,
+        "centralScanNormalConsistentFraction": 0.6874074074074074,
+        "centralPredNormalConsistentDistanceMm": 5.459938049316406,
+        "centralScanNormalConsistentDistanceMm": 4.664111614227295,
+        "centralMeanCurvatureAbsErrorPerMm": 0.23112006512172398,
+        "centralCurvatureP95AbsErrorPerMm": 1.0221755386201714,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 73.61051841251458,
+        "predictedAlarIcdRatio": 1.1683647811596896,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00002",
+        "sourceSubject": "00002",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 8.541492462158203,
+        "predToScanMeanMm": 8.541492462158203,
+        "scanToPredMeanMm": 22.702943801879883,
+        "symmetricMeanMm": 15.622218132019043,
+        "centralPredToScanMeanMm": 6.251375675201416,
+        "centralScanToPredMeanMm": 6.148040771484375,
+        "centralSymmetricMeanMm": 6.199707984924316,
+        "centralScanAnchorBoxSamples": 1337,
+        "centralScanAnchorBoxFraction": 0.26617559227553256,
+        "centralPredNormalCosineMean": 0.7678161091070045,
+        "centralScanNormalCosineMean": 0.5106971406342078,
+        "centralPredNormalConsistentFraction": 0.9027027027027027,
+        "centralScanNormalConsistentFraction": 0.6611817501869858,
+        "centralPredNormalConsistentDistanceMm": 6.334775447845459,
+        "centralScanNormalConsistentDistanceMm": 6.494889736175537,
+        "centralMeanCurvatureAbsErrorPerMm": 0.21029917223998715,
+        "centralCurvatureP95AbsErrorPerMm": 1.1664480803011033,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 69.63739034538831,
+        "predictedAlarIcdRatio": 1.1416264075454974,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00003",
+        "sourceSubject": "00003",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 12.840812683105469,
+        "predToScanMeanMm": 12.840812683105469,
+        "scanToPredMeanMm": 23.056026458740234,
+        "symmetricMeanMm": 17.94841957092285,
+        "centralPredToScanMeanMm": 8.449542999267578,
+        "centralScanToPredMeanMm": 7.303587436676025,
+        "centralSymmetricMeanMm": 7.876564979553223,
+        "centralScanAnchorBoxSamples": 739,
+        "centralScanAnchorBoxFraction": 0.14712323312761297,
+        "centralPredNormalCosineMean": 0.44563487742169344,
+        "centralScanNormalCosineMean": 0.32402243222243465,
+        "centralPredNormalConsistentFraction": 0.6702702702702703,
+        "centralScanNormalConsistentFraction": 0.4979702300405954,
+        "centralPredNormalConsistentDistanceMm": 9.035087585449219,
+        "centralScanNormalConsistentDistanceMm": 8.306883811950684,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2030200853858257,
+        "centralCurvatureP95AbsErrorPerMm": 0.8302674472284792,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 71.48261076734327,
+        "predictedAlarIcdRatio": 1.1540443795336128,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00004",
+        "sourceSubject": "00004",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 8.332883834838867,
+        "predToScanMeanMm": 8.332883834838867,
+        "scanToPredMeanMm": 25.020551681518555,
+        "symmetricMeanMm": 16.67671775817871,
+        "centralPredToScanMeanMm": 6.819589138031006,
+        "centralScanToPredMeanMm": 4.856471061706543,
+        "centralSymmetricMeanMm": 5.838029861450195,
+        "centralScanAnchorBoxSamples": 744,
+        "centralScanAnchorBoxFraction": 0.14811865419072268,
+        "centralPredNormalCosineMean": 0.8039618813962094,
+        "centralScanNormalCosineMean": 0.5183486952368895,
+        "centralPredNormalConsistentFraction": 0.9081081081081082,
+        "centralScanNormalConsistentFraction": 0.6935483870967742,
+        "centralPredNormalConsistentDistanceMm": 7.099230766296387,
+        "centralScanNormalConsistentDistanceMm": 3.9717609882354736,
+        "centralMeanCurvatureAbsErrorPerMm": 0.13636715647242179,
+        "centralCurvatureP95AbsErrorPerMm": 0.5120800669277521,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 76.38843112979873,
+        "predictedAlarIcdRatio": 1.187059589594617,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      }
+    ],
+    "CGF-v6-Full": [
+      {
+        "subject": "00000",
+        "sourceSubject": "00000",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.506876468658447,
+        "predToScanMeanMm": 7.506876468658447,
+        "scanToPredMeanMm": 24.682401657104492,
+        "symmetricMeanMm": 16.09463882446289,
+        "centralPredToScanMeanMm": 6.184587478637695,
+        "centralScanToPredMeanMm": 7.337841033935547,
+        "centralSymmetricMeanMm": 6.761214256286621,
+        "centralScanAnchorBoxSamples": 687,
+        "centralScanAnchorBoxFraction": 0.13677085407127215,
+        "centralPredNormalCosineMean": 0.5535932978113007,
+        "centralScanNormalCosineMean": 0.4772371541236458,
+        "centralPredNormalConsistentFraction": 0.7675675675675676,
+        "centralScanNormalConsistentFraction": 0.6593886462882096,
+        "centralPredNormalConsistentDistanceMm": 6.861278057098389,
+        "centralScanNormalConsistentDistanceMm": 8.8968505859375,
+        "centralMeanCurvatureAbsErrorPerMm": 0.27085942373754424,
+        "centralCurvatureP95AbsErrorPerMm": 1.309329612065634,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 60.46524964357363,
+        "predictedAlarIcdRatio": 1.0798996973102428,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00001",
+        "sourceSubject": "00001",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.848999977111816,
+        "predToScanMeanMm": 6.848999977111816,
+        "scanToPredMeanMm": 27.00552749633789,
+        "symmetricMeanMm": 16.927263259887695,
+        "centralPredToScanMeanMm": 5.465919494628906,
+        "centralScanToPredMeanMm": 5.213843822479248,
+        "centralSymmetricMeanMm": 5.339881896972656,
+        "centralScanAnchorBoxSamples": 675,
+        "centralScanAnchorBoxFraction": 0.1343818435198089,
+        "centralPredNormalCosineMean": 0.7330510796689891,
+        "centralScanNormalCosineMean": 0.5108911167616642,
+        "centralPredNormalConsistentFraction": 0.8918918918918919,
+        "centralScanNormalConsistentFraction": 0.7066666666666667,
+        "centralPredNormalConsistentDistanceMm": 5.658944606781006,
+        "centralScanNormalConsistentDistanceMm": 5.654510974884033,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2333829057566902,
+        "centralCurvatureP95AbsErrorPerMm": 0.9959744903703165,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 75.37763765325766,
+        "predictedAlarIcdRatio": 1.180257147497126,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00002",
+        "sourceSubject": "00002",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.898138523101807,
+        "predToScanMeanMm": 6.898138523101807,
+        "scanToPredMeanMm": 24.992431640625,
+        "symmetricMeanMm": 15.945284843444824,
+        "centralPredToScanMeanMm": 6.384466648101807,
+        "centralScanToPredMeanMm": 5.91715145111084,
+        "centralSymmetricMeanMm": 6.150809288024902,
+        "centralScanAnchorBoxSamples": 1337,
+        "centralScanAnchorBoxFraction": 0.26617559227553256,
+        "centralPredNormalCosineMean": 0.761865015945886,
+        "centralScanNormalCosineMean": 0.49897583648026894,
+        "centralPredNormalConsistentFraction": 0.9027027027027027,
+        "centralScanNormalConsistentFraction": 0.6783844427823486,
+        "centralPredNormalConsistentDistanceMm": 6.6671528816223145,
+        "centralScanNormalConsistentDistanceMm": 6.613513946533203,
+        "centralMeanCurvatureAbsErrorPerMm": 0.3417304300500778,
+        "centralCurvatureP95AbsErrorPerMm": 1.523091180671713,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 68.47121651017561,
+        "predictedAlarIcdRatio": 1.1337782860708814,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00003",
+        "sourceSubject": "00003",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 10.317996978759766,
+        "predToScanMeanMm": 10.317996978759766,
+        "scanToPredMeanMm": 22.997554779052734,
+        "symmetricMeanMm": 16.65777587890625,
+        "centralPredToScanMeanMm": 7.677083969116211,
+        "centralScanToPredMeanMm": 7.748645305633545,
+        "centralSymmetricMeanMm": 7.712864875793457,
+        "centralScanAnchorBoxSamples": 739,
+        "centralScanAnchorBoxFraction": 0.14712323312761297,
+        "centralPredNormalCosineMean": 0.40234039027108964,
+        "centralScanNormalCosineMean": 0.32870137240488617,
+        "centralPredNormalConsistentFraction": 0.6108108108108108,
+        "centralScanNormalConsistentFraction": 0.48308525033829497,
+        "centralPredNormalConsistentDistanceMm": 7.722538948059082,
+        "centralScanNormalConsistentDistanceMm": 7.990053653717041,
+        "centralMeanCurvatureAbsErrorPerMm": 0.25163473258216074,
+        "centralCurvatureP95AbsErrorPerMm": 0.8844205468111535,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 66.26549632912797,
+        "predictedAlarIcdRatio": 1.1189342213206925,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00004",
+        "sourceSubject": "00004",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.021623134613037,
+        "predToScanMeanMm": 7.021623134613037,
+        "scanToPredMeanMm": 25.271835327148438,
+        "symmetricMeanMm": 16.146728515625,
+        "centralPredToScanMeanMm": 6.653365135192871,
+        "centralScanToPredMeanMm": 4.609369277954102,
+        "centralSymmetricMeanMm": 5.631367206573486,
+        "centralScanAnchorBoxSamples": 744,
+        "centralScanAnchorBoxFraction": 0.14811865419072268,
+        "centralPredNormalCosineMean": 0.8423056209542852,
+        "centralScanNormalCosineMean": 0.5103713170724994,
+        "centralPredNormalConsistentFraction": 0.9405405405405406,
+        "centralScanNormalConsistentFraction": 0.696236559139785,
+        "centralPredNormalConsistentDistanceMm": 6.737363815307617,
+        "centralScanNormalConsistentDistanceMm": 3.8393442630767822,
+        "centralMeanCurvatureAbsErrorPerMm": 0.15805248753540707,
+        "centralCurvatureP95AbsErrorPerMm": 0.7085062645841067,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 72.54401915813237,
+        "predictedAlarIcdRatio": 1.1611874500892732,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      }
+    ],
+    "CGF-v8-Full": [
+      {
+        "subject": "00000",
+        "sourceSubject": "00000",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.249024868011475,
+        "predToScanMeanMm": 7.249024868011475,
+        "scanToPredMeanMm": 24.795202255249023,
+        "symmetricMeanMm": 16.022113800048828,
+        "centralPredToScanMeanMm": 6.159347057342529,
+        "centralScanToPredMeanMm": 7.12509822845459,
+        "centralSymmetricMeanMm": 6.6422224044799805,
+        "centralScanAnchorBoxSamples": 687,
+        "centralScanAnchorBoxFraction": 0.13677085407127215,
+        "centralPredNormalCosineMean": 0.59903349830678,
+        "centralScanNormalCosineMean": 0.44861525681298037,
+        "centralPredNormalConsistentFraction": 0.8,
+        "centralScanNormalConsistentFraction": 0.62882096069869,
+        "centralPredNormalConsistentDistanceMm": 6.601752758026123,
+        "centralScanNormalConsistentDistanceMm": 8.92186450958252,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2320746187166,
+        "centralCurvatureP95AbsErrorPerMm": 1.2250831906310444,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 59.44356173449663,
+        "predictedAlarIcdRatio": 1.0730239378158446,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00001",
+        "sourceSubject": "00001",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.35875940322876,
+        "predToScanMeanMm": 7.35875940322876,
+        "scanToPredMeanMm": 27.61374855041504,
+        "symmetricMeanMm": 17.48625373840332,
+        "centralPredToScanMeanMm": 5.724534034729004,
+        "centralScanToPredMeanMm": 5.6835737228393555,
+        "centralSymmetricMeanMm": 5.70405387878418,
+        "centralScanAnchorBoxSamples": 675,
+        "centralScanAnchorBoxFraction": 0.1343818435198089,
+        "centralPredNormalCosineMean": 0.7196567596025346,
+        "centralScanNormalCosineMean": 0.4984885315421032,
+        "centralPredNormalConsistentFraction": 0.8864864864864865,
+        "centralScanNormalConsistentFraction": 0.7022222222222222,
+        "centralPredNormalConsistentDistanceMm": 6.007002830505371,
+        "centralScanNormalConsistentDistanceMm": 6.431942939758301,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2633292145402057,
+        "centralCurvatureP95AbsErrorPerMm": 1.2259263247779402,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 74.53242054766204,
+        "predictedAlarIcdRatio": 1.174569001942113,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00002",
+        "sourceSubject": "00002",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.901814937591553,
+        "predToScanMeanMm": 6.901814937591553,
+        "scanToPredMeanMm": 24.352916717529297,
+        "symmetricMeanMm": 15.627366065979004,
+        "centralPredToScanMeanMm": 6.676611423492432,
+        "centralScanToPredMeanMm": 5.881028652191162,
+        "centralSymmetricMeanMm": 6.278820037841797,
+        "centralScanAnchorBoxSamples": 1337,
+        "centralScanAnchorBoxFraction": 0.26617559227553256,
+        "centralPredNormalCosineMean": 0.7319593755015399,
+        "centralScanNormalCosineMean": 0.49127092747835566,
+        "centralPredNormalConsistentFraction": 0.8918918918918919,
+        "centralScanNormalConsistentFraction": 0.6761406133133882,
+        "centralPredNormalConsistentDistanceMm": 7.014212131500244,
+        "centralScanNormalConsistentDistanceMm": 6.691694259643555,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2830560858180944,
+        "centralCurvatureP95AbsErrorPerMm": 1.6260222338918362,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 64.44829016627382,
+        "predictedAlarIcdRatio": 1.1067047798087428,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00003",
+        "sourceSubject": "00003",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 10.242563247680664,
+        "predToScanMeanMm": 10.242563247680664,
+        "scanToPredMeanMm": 23.663883209228516,
+        "symmetricMeanMm": 16.953224182128906,
+        "centralPredToScanMeanMm": 7.6559014320373535,
+        "centralScanToPredMeanMm": 7.807514190673828,
+        "centralSymmetricMeanMm": 7.731707572937012,
+        "centralScanAnchorBoxSamples": 739,
+        "centralScanAnchorBoxFraction": 0.14712323312761297,
+        "centralPredNormalCosineMean": 0.3991299484897171,
+        "centralScanNormalCosineMean": 0.3143866134705406,
+        "centralPredNormalConsistentFraction": 0.6108108108108108,
+        "centralScanNormalConsistentFraction": 0.4709066305818674,
+        "centralPredNormalConsistentDistanceMm": 7.765687465667725,
+        "centralScanNormalConsistentDistanceMm": 8.336260795593262,
+        "centralMeanCurvatureAbsErrorPerMm": 0.25578469324897074,
+        "centralCurvatureP95AbsErrorPerMm": 0.90901587900522,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 67.47543893057485,
+        "predictedAlarIcdRatio": 1.1270768980184045,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00004",
+        "sourceSubject": "00004",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.351358890533447,
+        "predToScanMeanMm": 6.351358890533447,
+        "scanToPredMeanMm": 26.000205993652344,
+        "symmetricMeanMm": 16.175783157348633,
+        "centralPredToScanMeanMm": 6.721807479858398,
+        "centralScanToPredMeanMm": 4.457776069641113,
+        "centralSymmetricMeanMm": 5.589791774749756,
+        "centralScanAnchorBoxSamples": 744,
+        "centralScanAnchorBoxFraction": 0.14811865419072268,
+        "centralPredNormalCosineMean": 0.8220643559206031,
+        "centralScanNormalCosineMean": 0.47159877743993217,
+        "centralPredNormalConsistentFraction": 0.9405405405405406,
+        "centralScanNormalConsistentFraction": 0.6814516129032258,
+        "centralPredNormalConsistentDistanceMm": 6.820381164550781,
+        "centralScanNormalConsistentDistanceMm": 4.1672492027282715,
+        "centralMeanCurvatureAbsErrorPerMm": 0.19308913107462447,
+        "centralCurvatureP95AbsErrorPerMm": 1.0617908051865161,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 71.99054763643315,
+        "predictedAlarIcdRatio": 1.157462695165198,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      }
+    ],
+    "CGF-v9-Full": [
+      {
+        "subject": "00000",
+        "sourceSubject": "00000",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.279524803161621,
+        "predToScanMeanMm": 7.279524803161621,
+        "scanToPredMeanMm": 24.875652313232422,
+        "symmetricMeanMm": 16.07758903503418,
+        "centralPredToScanMeanMm": 6.202553749084473,
+        "centralScanToPredMeanMm": 7.362846374511719,
+        "centralSymmetricMeanMm": 6.782700061798096,
+        "centralScanAnchorBoxSamples": 687,
+        "centralScanAnchorBoxFraction": 0.13677085407127215,
+        "centralPredNormalCosineMean": 0.5518582907266034,
+        "centralScanNormalCosineMean": 0.45671247352961086,
+        "centralPredNormalConsistentFraction": 0.7675675675675676,
+        "centralScanNormalConsistentFraction": 0.6331877729257642,
+        "centralPredNormalConsistentDistanceMm": 6.9215168952941895,
+        "centralScanNormalConsistentDistanceMm": 9.162516593933105,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2717403701358104,
+        "centralCurvatureP95AbsErrorPerMm": 1.3560875840686706,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 61.829607115277675,
+        "predictedAlarIcdRatio": 1.0890815558371751,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00001",
+        "sourceSubject": "00001",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.269610404968262,
+        "predToScanMeanMm": 7.269610404968262,
+        "scanToPredMeanMm": 27.81641387939453,
+        "symmetricMeanMm": 17.543012619018555,
+        "centralPredToScanMeanMm": 5.645721435546875,
+        "centralScanToPredMeanMm": 5.675466060638428,
+        "centralSymmetricMeanMm": 5.6605939865112305,
+        "centralScanAnchorBoxSamples": 675,
+        "centralScanAnchorBoxFraction": 0.1343818435198089,
+        "centralPredNormalCosineMean": 0.7229463857849983,
+        "centralScanNormalCosineMean": 0.4987789394961267,
+        "centralPredNormalConsistentFraction": 0.8918918918918919,
+        "centralScanNormalConsistentFraction": 0.7066666666666667,
+        "centralPredNormalConsistentDistanceMm": 5.882495880126953,
+        "centralScanNormalConsistentDistanceMm": 6.420918941497803,
+        "centralMeanCurvatureAbsErrorPerMm": 0.26417692036299767,
+        "centralCurvatureP95AbsErrorPerMm": 1.2321623287897734,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 74.75427803683539,
+        "predictedAlarIcdRatio": 1.1760620593856184,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00002",
+        "sourceSubject": "00002",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.813304424285889,
+        "predToScanMeanMm": 6.813304424285889,
+        "scanToPredMeanMm": 24.84320640563965,
+        "symmetricMeanMm": 15.828255653381348,
+        "centralPredToScanMeanMm": 6.56667423248291,
+        "centralScanToPredMeanMm": 5.848176956176758,
+        "centralSymmetricMeanMm": 6.207425594329834,
+        "centralScanAnchorBoxSamples": 1337,
+        "centralScanAnchorBoxFraction": 0.26617559227553256,
+        "centralPredNormalCosineMean": 0.7470935200519562,
+        "centralScanNormalCosineMean": 0.49906707072034556,
+        "centralPredNormalConsistentFraction": 0.8864864864864865,
+        "centralScanNormalConsistentFraction": 0.6798803290949887,
+        "centralPredNormalConsistentDistanceMm": 6.8998188972473145,
+        "centralScanNormalConsistentDistanceMm": 6.558415412902832,
+        "centralMeanCurvatureAbsErrorPerMm": 0.30184721836817713,
+        "centralCurvatureP95AbsErrorPerMm": 1.5272244989476487,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 67.13965243223991,
+        "predictedAlarIcdRatio": 1.1248171206602648,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00003",
+        "sourceSubject": "00003",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 9.805318832397461,
+        "predToScanMeanMm": 9.805318832397461,
+        "scanToPredMeanMm": 23.157316207885742,
+        "symmetricMeanMm": 16.4813175201416,
+        "centralPredToScanMeanMm": 7.785778045654297,
+        "centralScanToPredMeanMm": 7.672024250030518,
+        "centralSymmetricMeanMm": 7.728900909423828,
+        "centralScanAnchorBoxSamples": 739,
+        "centralScanAnchorBoxFraction": 0.14712323312761297,
+        "centralPredNormalCosineMean": 0.3914432926428665,
+        "centralScanNormalCosineMean": 0.328416048674721,
+        "centralPredNormalConsistentFraction": 0.6,
+        "centralScanNormalConsistentFraction": 0.4749661705006766,
+        "centralPredNormalConsistentDistanceMm": 7.9723639488220215,
+        "centralScanNormalConsistentDistanceMm": 7.9711689949035645,
+        "centralMeanCurvatureAbsErrorPerMm": 0.24399451184894688,
+        "centralCurvatureP95AbsErrorPerMm": 0.8515783098168835,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 65.12063714972246,
+        "predictedAlarIcdRatio": 1.1112295433044304,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00004",
+        "sourceSubject": "00004",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.394026756286621,
+        "predToScanMeanMm": 6.394026756286621,
+        "scanToPredMeanMm": 26.04915428161621,
+        "symmetricMeanMm": 16.221590042114258,
+        "centralPredToScanMeanMm": 6.83472204208374,
+        "centralScanToPredMeanMm": 4.4687652587890625,
+        "centralSymmetricMeanMm": 5.6517438888549805,
+        "centralScanAnchorBoxSamples": 744,
+        "centralScanAnchorBoxFraction": 0.14811865419072268,
+        "centralPredNormalCosineMean": 0.8189879868136518,
+        "centralScanNormalCosineMean": 0.4679745090353107,
+        "centralPredNormalConsistentFraction": 0.9405405405405406,
+        "centralScanNormalConsistentFraction": 0.6801075268817204,
+        "centralPredNormalConsistentDistanceMm": 6.93671989440918,
+        "centralScanNormalConsistentDistanceMm": 4.2312493324279785,
+        "centralMeanCurvatureAbsErrorPerMm": 0.1896889503373626,
+        "centralCurvatureP95AbsErrorPerMm": 1.0509126130243664,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 71.34738222876804,
+        "predictedAlarIcdRatio": 1.1531343179582905,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      }
+    ],
+    "VGGTFace-LapBA": [
+      {
+        "subject": "00000",
+        "sourceSubject": "00000",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.472874164581299,
+        "predToScanMeanMm": 7.472874164581299,
+        "scanToPredMeanMm": 24.436805725097656,
+        "symmetricMeanMm": 15.954839706420898,
+        "centralPredToScanMeanMm": 5.850266456604004,
+        "centralScanToPredMeanMm": 5.83562707901001,
+        "centralSymmetricMeanMm": 5.842947006225586,
+        "centralScanAnchorBoxSamples": 687,
+        "centralScanAnchorBoxFraction": 0.13677085407127215,
+        "centralPredNormalCosineMean": 0.659089722019874,
+        "centralScanNormalCosineMean": 0.4646420165769476,
+        "centralPredNormalConsistentFraction": 0.8108108108108109,
+        "centralScanNormalConsistentFraction": 0.6229985443959243,
+        "centralPredNormalConsistentDistanceMm": 6.469886302947998,
+        "centralScanNormalConsistentDistanceMm": 6.744568347930908,
+        "centralMeanCurvatureAbsErrorPerMm": 0.19212744859299416,
+        "centralCurvatureP95AbsErrorPerMm": 0.9368883647065405,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 61.73103589095705,
+        "predictedAlarIcdRatio": 1.0884181908061559,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00001",
+        "sourceSubject": "00001",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.560408115386963,
+        "predToScanMeanMm": 6.560408115386963,
+        "scanToPredMeanMm": 24.93263816833496,
+        "symmetricMeanMm": 15.746522903442383,
+        "centralPredToScanMeanMm": 5.096186637878418,
+        "centralScanToPredMeanMm": 4.59743070602417,
+        "centralSymmetricMeanMm": 4.846808433532715,
+        "centralScanAnchorBoxSamples": 675,
+        "centralScanAnchorBoxFraction": 0.1343818435198089,
+        "centralPredNormalCosineMean": 0.7508321365731472,
+        "centralScanNormalCosineMean": 0.503530760666178,
+        "centralPredNormalConsistentFraction": 0.8972972972972973,
+        "centralScanNormalConsistentFraction": 0.6874074074074074,
+        "centralPredNormalConsistentDistanceMm": 5.230381488800049,
+        "centralScanNormalConsistentDistanceMm": 4.591655731201172,
+        "centralMeanCurvatureAbsErrorPerMm": 0.23842657123796965,
+        "centralCurvatureP95AbsErrorPerMm": 0.8938185098242865,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 71.63596055645752,
+        "predictedAlarIcdRatio": 1.155076393575375,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00002",
+        "sourceSubject": "00002",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 8.333662033081055,
+        "predToScanMeanMm": 8.333662033081055,
+        "scanToPredMeanMm": 22.38582992553711,
+        "symmetricMeanMm": 15.359745979309082,
+        "centralPredToScanMeanMm": 6.2121477127075195,
+        "centralScanToPredMeanMm": 5.890189170837402,
+        "centralSymmetricMeanMm": 6.051168441772461,
+        "centralScanAnchorBoxSamples": 1337,
+        "centralScanAnchorBoxFraction": 0.26617559227553256,
+        "centralPredNormalCosineMean": 0.7659912999856804,
+        "centralScanNormalCosineMean": 0.5075813316315134,
+        "centralPredNormalConsistentFraction": 0.8972972972972973,
+        "centralScanNormalConsistentFraction": 0.6551982049364248,
+        "centralPredNormalConsistentDistanceMm": 6.369088649749756,
+        "centralScanNormalConsistentDistanceMm": 6.141236305236816,
+        "centralMeanCurvatureAbsErrorPerMm": 0.20108824400511188,
+        "centralCurvatureP95AbsErrorPerMm": 1.1149443926717055,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 68.95652249231429,
+        "predictedAlarIcdRatio": 1.1370443002663444,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00003",
+        "sourceSubject": "00003",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 12.879786491394043,
+        "predToScanMeanMm": 12.879786491394043,
+        "scanToPredMeanMm": 23.834016799926758,
+        "symmetricMeanMm": 18.356901168823242,
+        "centralPredToScanMeanMm": 8.189852714538574,
+        "centralScanToPredMeanMm": 7.273293972015381,
+        "centralSymmetricMeanMm": 7.731573104858398,
+        "centralScanAnchorBoxSamples": 739,
+        "centralScanAnchorBoxFraction": 0.14712323312761297,
+        "centralPredNormalCosineMean": 0.458115317800082,
+        "centralScanNormalCosineMean": 0.3353559839808054,
+        "centralPredNormalConsistentFraction": 0.6702702702702703,
+        "centralScanNormalConsistentFraction": 0.5060893098782138,
+        "centralPredNormalConsistentDistanceMm": 8.765071868896484,
+        "centralScanNormalConsistentDistanceMm": 8.222726821899414,
+        "centralMeanCurvatureAbsErrorPerMm": 0.21550230876157425,
+        "centralCurvatureP95AbsErrorPerMm": 0.8194498809717298,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 69.84620193853179,
+        "predictedAlarIcdRatio": 1.1430316686642217,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00004",
+        "sourceSubject": "00004",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 8.182050704956055,
+        "predToScanMeanMm": 8.182050704956055,
+        "scanToPredMeanMm": 25.166093826293945,
+        "symmetricMeanMm": 16.674072265625,
+        "centralPredToScanMeanMm": 6.776172637939453,
+        "centralScanToPredMeanMm": 4.750593662261963,
+        "centralSymmetricMeanMm": 5.763382911682129,
+        "centralScanAnchorBoxSamples": 744,
+        "centralScanAnchorBoxFraction": 0.14811865419072268,
+        "centralPredNormalCosineMean": 0.8066115789595433,
+        "centralScanNormalCosineMean": 0.5212974412092889,
+        "centralPredNormalConsistentFraction": 0.9081081081081082,
+        "centralScanNormalConsistentFraction": 0.6989247311827957,
+        "centralPredNormalConsistentDistanceMm": 7.073978900909424,
+        "centralScanNormalConsistentDistanceMm": 3.7726223468780518,
+        "centralMeanCurvatureAbsErrorPerMm": 0.13587188437204967,
+        "centralCurvatureP95AbsErrorPerMm": 0.5128907223161534,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 78.05235123570586,
+        "predictedAlarIcdRatio": 1.1982574459698057,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      }
+    ],
+    "Wood-Prob3DMM-MV": [
+      {
+        "subject": "00000",
+        "sourceSubject": "00000",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.4613871574401855,
+        "predToScanMeanMm": 6.4613871574401855,
+        "scanToPredMeanMm": 25.809017181396484,
+        "symmetricMeanMm": 16.135202407836914,
+        "centralPredToScanMeanMm": 6.0586161613464355,
+        "centralScanToPredMeanMm": 6.841479778289795,
+        "centralSymmetricMeanMm": 6.450047969818115,
+        "centralScanAnchorBoxSamples": 687,
+        "centralScanAnchorBoxFraction": 0.13677085407127215,
+        "centralPredNormalCosineMean": 0.5849913816003154,
+        "centralScanNormalCosineMean": 0.4750947076395966,
+        "centralPredNormalConsistentFraction": 0.7837837837837838,
+        "centralScanNormalConsistentFraction": 0.6506550218340611,
+        "centralPredNormalConsistentDistanceMm": 6.719534397125244,
+        "centralScanNormalConsistentDistanceMm": 8.358569145202637,
+        "centralMeanCurvatureAbsErrorPerMm": 0.23906913372109187,
+        "centralCurvatureP95AbsErrorPerMm": 1.273744540818626,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 67.70262809635325,
+        "predictedAlarIcdRatio": 1.1286058366010647,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00001",
+        "sourceSubject": "00001",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.040619850158691,
+        "predToScanMeanMm": 7.040619850158691,
+        "scanToPredMeanMm": 25.42218017578125,
+        "symmetricMeanMm": 16.231399536132812,
+        "centralPredToScanMeanMm": 5.150027275085449,
+        "centralScanToPredMeanMm": 6.249668121337891,
+        "centralSymmetricMeanMm": 5.69984769821167,
+        "centralScanAnchorBoxSamples": 675,
+        "centralScanAnchorBoxFraction": 0.1343818435198089,
+        "centralPredNormalCosineMean": 0.6585180811998208,
+        "centralScanNormalCosineMean": 0.5118971150363775,
+        "centralPredNormalConsistentFraction": 0.8432432432432433,
+        "centralScanNormalConsistentFraction": 0.7051851851851851,
+        "centralPredNormalConsistentDistanceMm": 5.536026477813721,
+        "centralScanNormalConsistentDistanceMm": 7.531938076019287,
+        "centralMeanCurvatureAbsErrorPerMm": 0.3200253406987577,
+        "centralCurvatureP95AbsErrorPerMm": 1.2984215512118185,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 74.52901845039999,
+        "predictedAlarIcdRatio": 1.1745461064939602,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00002",
+        "sourceSubject": "00002",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.667510509490967,
+        "predToScanMeanMm": 6.667510509490967,
+        "scanToPredMeanMm": 23.91006088256836,
+        "symmetricMeanMm": 15.288785934448242,
+        "centralPredToScanMeanMm": 5.985638618469238,
+        "centralScanToPredMeanMm": 5.8710222244262695,
+        "centralSymmetricMeanMm": 5.928330421447754,
+        "centralScanAnchorBoxSamples": 1337,
+        "centralScanAnchorBoxFraction": 0.26617559227553256,
+        "centralPredNormalCosineMean": 0.7909336581748545,
+        "centralScanNormalCosineMean": 0.527489440614744,
+        "centralPredNormalConsistentFraction": 0.9405405405405406,
+        "centralScanNormalConsistentFraction": 0.6918474195961107,
+        "centralPredNormalConsistentDistanceMm": 6.107118606567383,
+        "centralScanNormalConsistentDistanceMm": 6.432712078094482,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2758447038974482,
+        "centralCurvatureP95AbsErrorPerMm": 1.2451877179829989,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 65.45209370083175,
+        "predictedAlarIcdRatio": 1.1134601809659146,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00003",
+        "sourceSubject": "00003",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 10.722816467285156,
+        "predToScanMeanMm": 10.722816467285156,
+        "scanToPredMeanMm": 23.634899139404297,
+        "symmetricMeanMm": 17.178857803344727,
+        "centralPredToScanMeanMm": 7.482205390930176,
+        "centralScanToPredMeanMm": 7.35999870300293,
+        "centralSymmetricMeanMm": 7.421102046966553,
+        "centralScanAnchorBoxSamples": 739,
+        "centralScanAnchorBoxFraction": 0.14712323312761297,
+        "centralPredNormalCosineMean": 0.39359895838212744,
+        "centralScanNormalCosineMean": 0.3471305170755302,
+        "centralPredNormalConsistentFraction": 0.6486486486486487,
+        "centralScanNormalConsistentFraction": 0.510148849797023,
+        "centralPredNormalConsistentDistanceMm": 7.995012283325195,
+        "centralScanNormalConsistentDistanceMm": 7.459998607635498,
+        "centralMeanCurvatureAbsErrorPerMm": 0.24735788662685954,
+        "centralCurvatureP95AbsErrorPerMm": 0.9815555457641311,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 66.5072625516133,
+        "predictedAlarIcdRatio": 1.1205612606395585,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00004",
+        "sourceSubject": "00004",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.92422342300415,
+        "predToScanMeanMm": 6.92422342300415,
+        "scanToPredMeanMm": 26.18490219116211,
+        "symmetricMeanMm": 16.554563522338867,
+        "centralPredToScanMeanMm": 6.959122180938721,
+        "centralScanToPredMeanMm": 4.751964092254639,
+        "centralSymmetricMeanMm": 5.85554313659668,
+        "centralScanAnchorBoxSamples": 744,
+        "centralScanAnchorBoxFraction": 0.14811865419072268,
+        "centralPredNormalCosineMean": 0.8247407797750387,
+        "centralScanNormalCosineMean": 0.5193451229438016,
+        "centralPredNormalConsistentFraction": 0.9567567567567568,
+        "centralScanNormalConsistentFraction": 0.7352150537634409,
+        "centralPredNormalConsistentDistanceMm": 7.170295715332031,
+        "centralScanNormalConsistentDistanceMm": 4.726586818695068,
+        "centralMeanCurvatureAbsErrorPerMm": 0.190050657285619,
+        "centralCurvatureP95AbsErrorPerMm": 0.9846813628267508,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 66.74277437028194,
+        "predictedAlarIcdRatio": 1.1221462090458842,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      }
+    ],
+    "UV-GeoMLP-Fusion": [
+      {
+        "subject": "00000",
+        "sourceSubject": "00000",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.458904266357422,
+        "predToScanMeanMm": 7.458904266357422,
+        "scanToPredMeanMm": 24.351917266845703,
+        "symmetricMeanMm": 15.905410766601562,
+        "centralPredToScanMeanMm": 6.166901111602783,
+        "centralScanToPredMeanMm": 6.911876201629639,
+        "centralSymmetricMeanMm": 6.539388656616211,
+        "centralScanAnchorBoxSamples": 687,
+        "centralScanAnchorBoxFraction": 0.13677085407127215,
+        "centralPredNormalCosineMean": 0.6070682447302165,
+        "centralScanNormalCosineMean": 0.4556797503110505,
+        "centralPredNormalConsistentFraction": 0.7945945945945946,
+        "centralScanNormalConsistentFraction": 0.6448326055312955,
+        "centralPredNormalConsistentDistanceMm": 6.672917366027832,
+        "centralScanNormalConsistentDistanceMm": 8.51406478881836,
+        "centralMeanCurvatureAbsErrorPerMm": 0.22189526287460773,
+        "centralCurvatureP95AbsErrorPerMm": 1.0230231830281207,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 56.105323333033176,
+        "predictedAlarIcdRatio": 1.0505582472859811,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00001",
+        "sourceSubject": "00001",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.704971790313721,
+        "predToScanMeanMm": 6.704971790313721,
+        "scanToPredMeanMm": 26.66505241394043,
+        "symmetricMeanMm": 16.685012817382812,
+        "centralPredToScanMeanMm": 5.876337051391602,
+        "centralScanToPredMeanMm": 5.335596561431885,
+        "centralSymmetricMeanMm": 5.605966567993164,
+        "centralScanAnchorBoxSamples": 675,
+        "centralScanAnchorBoxFraction": 0.1343818435198089,
+        "centralPredNormalCosineMean": 0.6928498181463916,
+        "centralScanNormalCosineMean": 0.4577193151656879,
+        "centralPredNormalConsistentFraction": 0.8864864864864865,
+        "centralScanNormalConsistentFraction": 0.677037037037037,
+        "centralPredNormalConsistentDistanceMm": 6.169757843017578,
+        "centralScanNormalConsistentDistanceMm": 5.771902084350586,
+        "centralMeanCurvatureAbsErrorPerMm": 0.30153290476712075,
+        "centralCurvatureP95AbsErrorPerMm": 1.3317325842088843,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 69.87022742218537,
+        "predictedAlarIcdRatio": 1.14319335546297,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00002",
+        "sourceSubject": "00002",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.246234893798828,
+        "predToScanMeanMm": 7.246234893798828,
+        "scanToPredMeanMm": 24.558778762817383,
+        "symmetricMeanMm": 15.902506828308105,
+        "centralPredToScanMeanMm": 6.6345624923706055,
+        "centralScanToPredMeanMm": 6.086726188659668,
+        "centralSymmetricMeanMm": 6.360644340515137,
+        "centralScanAnchorBoxSamples": 1337,
+        "centralScanAnchorBoxFraction": 0.26617559227553256,
+        "centralPredNormalCosineMean": 0.788145348313132,
+        "centralScanNormalCosineMean": 0.4932357929896501,
+        "centralPredNormalConsistentFraction": 0.9405405405405406,
+        "centralScanNormalConsistentFraction": 0.6701570680628273,
+        "centralPredNormalConsistentDistanceMm": 6.749919414520264,
+        "centralScanNormalConsistentDistanceMm": 6.684579372406006,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2799890738845612,
+        "centralCurvatureP95AbsErrorPerMm": 1.2557344416660148,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 67.09559994649392,
+        "predictedAlarIcdRatio": 1.1245206560604308,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00003",
+        "sourceSubject": "00003",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 10.418471336364746,
+        "predToScanMeanMm": 10.418471336364746,
+        "scanToPredMeanMm": 23.314062118530273,
+        "symmetricMeanMm": 16.86626625061035,
+        "centralPredToScanMeanMm": 7.714451789855957,
+        "centralScanToPredMeanMm": 8.018437385559082,
+        "centralSymmetricMeanMm": 7.8664445877075195,
+        "centralScanAnchorBoxSamples": 739,
+        "centralScanAnchorBoxFraction": 0.14712323312761297,
+        "centralPredNormalCosineMean": 0.4078625246127543,
+        "centralScanNormalCosineMean": 0.3210320807263288,
+        "centralPredNormalConsistentFraction": 0.6108108108108108,
+        "centralScanNormalConsistentFraction": 0.4749661705006766,
+        "centralPredNormalConsistentDistanceMm": 7.992809772491455,
+        "centralScanNormalConsistentDistanceMm": 8.44620418548584,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2570942109151952,
+        "centralCurvatureP95AbsErrorPerMm": 0.9106926966285169,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 66.40832667326868,
+        "predictedAlarIcdRatio": 1.1198954415583882,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00004",
+        "sourceSubject": "00004",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.8999857902526855,
+        "predToScanMeanMm": 6.8999857902526855,
+        "scanToPredMeanMm": 26.153406143188477,
+        "symmetricMeanMm": 16.526695251464844,
+        "centralPredToScanMeanMm": 6.981170654296875,
+        "centralScanToPredMeanMm": 4.575893402099609,
+        "centralSymmetricMeanMm": 5.778532028198242,
+        "centralScanAnchorBoxSamples": 744,
+        "centralScanAnchorBoxFraction": 0.14811865419072268,
+        "centralPredNormalCosineMean": 0.8220140543303512,
+        "centralScanNormalCosineMean": 0.4678531172200461,
+        "centralPredNormalConsistentFraction": 0.9459459459459459,
+        "centralScanNormalConsistentFraction": 0.6827956989247311,
+        "centralPredNormalConsistentDistanceMm": 7.117088317871094,
+        "centralScanNormalConsistentDistanceMm": 4.279160022735596,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2568292665709256,
+        "centralCurvatureP95AbsErrorPerMm": 1.1071088213962414,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 72.11354055964962,
+        "predictedAlarIcdRatio": 1.1582904134459335,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      }
+    ],
+    "CGF-v9-Full + UV-GeoMLP ray consensus": [
+      {
+        "subject": "00000",
+        "sourceSubject": "00000",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.3002729415893555,
+        "predToScanMeanMm": 7.3002729415893555,
+        "scanToPredMeanMm": 24.822734832763672,
+        "symmetricMeanMm": 16.061504364013672,
+        "centralPredToScanMeanMm": 6.093055725097656,
+        "centralScanToPredMeanMm": 7.312414169311523,
+        "centralSymmetricMeanMm": 6.70273494720459,
+        "centralScanAnchorBoxSamples": 687,
+        "centralScanAnchorBoxFraction": 0.13677085407127215,
+        "centralPredNormalCosineMean": 0.5681308998501462,
+        "centralScanNormalCosineMean": 0.4574434663660146,
+        "centralPredNormalConsistentFraction": 0.7675675675675676,
+        "centralScanNormalConsistentFraction": 0.62882096069869,
+        "centralPredNormalConsistentDistanceMm": 6.785402297973633,
+        "centralScanNormalConsistentDistanceMm": 9.121845245361328,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2713071563910278,
+        "centralCurvatureP95AbsErrorPerMm": 1.3517528935437446,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 61.950656444106244,
+        "predictedAlarIcdRatio": 1.0898961941084018,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00001",
+        "sourceSubject": "00001",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 7.019726753234863,
+        "predToScanMeanMm": 7.019726753234863,
+        "scanToPredMeanMm": 28.36573600769043,
+        "symmetricMeanMm": 17.692731857299805,
+        "centralPredToScanMeanMm": 5.691893100738525,
+        "centralScanToPredMeanMm": 5.5768961906433105,
+        "centralSymmetricMeanMm": 5.634394645690918,
+        "centralScanAnchorBoxSamples": 675,
+        "centralScanAnchorBoxFraction": 0.1343818435198089,
+        "centralPredNormalCosineMean": 0.7154209892179015,
+        "centralScanNormalCosineMean": 0.502355504451131,
+        "centralPredNormalConsistentFraction": 0.8864864864864865,
+        "centralScanNormalConsistentFraction": 0.7051851851851851,
+        "centralPredNormalConsistentDistanceMm": 5.92686653137207,
+        "centralScanNormalConsistentDistanceMm": 6.2100019454956055,
+        "centralMeanCurvatureAbsErrorPerMm": 0.2748037637632947,
+        "centralCurvatureP95AbsErrorPerMm": 1.2470164135336437,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 74.26395790054454,
+        "predictedAlarIcdRatio": 1.1727623009149106,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00002",
+        "sourceSubject": "00002",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.767609119415283,
+        "predToScanMeanMm": 6.767609119415283,
+        "scanToPredMeanMm": 24.684545516967773,
+        "symmetricMeanMm": 15.72607707977295,
+        "centralPredToScanMeanMm": 6.557869911193848,
+        "centralScanToPredMeanMm": 5.890854835510254,
+        "centralSymmetricMeanMm": 6.224362373352051,
+        "centralScanAnchorBoxSamples": 1337,
+        "centralScanAnchorBoxFraction": 0.26617559227553256,
+        "centralPredNormalCosineMean": 0.7439015028430574,
+        "centralScanNormalCosineMean": 0.49986353164107716,
+        "centralPredNormalConsistentFraction": 0.8810810810810811,
+        "centralScanNormalConsistentFraction": 0.6768885564697082,
+        "centralPredNormalConsistentDistanceMm": 6.914589881896973,
+        "centralScanNormalConsistentDistanceMm": 6.593262195587158,
+        "centralMeanCurvatureAbsErrorPerMm": 0.30834892105795003,
+        "centralCurvatureP95AbsErrorPerMm": 1.4873920624722325,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 66.06884904698835,
+        "predictedAlarIcdRatio": 1.117610823632214,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00003",
+        "sourceSubject": "00003",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 9.870916366577148,
+        "predToScanMeanMm": 9.870916366577148,
+        "scanToPredMeanMm": 23.21685028076172,
+        "symmetricMeanMm": 16.54388427734375,
+        "centralPredToScanMeanMm": 7.769271373748779,
+        "centralScanToPredMeanMm": 7.727840423583984,
+        "centralSymmetricMeanMm": 7.748556137084961,
+        "centralScanAnchorBoxSamples": 739,
+        "centralScanAnchorBoxFraction": 0.14712323312761297,
+        "centralPredNormalCosineMean": 0.39210537710420873,
+        "centralScanNormalCosineMean": 0.3205979081967832,
+        "centralPredNormalConsistentFraction": 0.6054054054054054,
+        "centralScanNormalConsistentFraction": 0.4709066305818674,
+        "centralPredNormalConsistentDistanceMm": 7.892772197723389,
+        "centralScanNormalConsistentDistanceMm": 8.158114433288574,
+        "centralMeanCurvatureAbsErrorPerMm": 0.24256390027505917,
+        "centralCurvatureP95AbsErrorPerMm": 0.8649825013983942,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 65.10510191796972,
+        "predictedAlarIcdRatio": 1.1111249942378587,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      },
+      {
+        "subject": "00004",
+        "sourceSubject": "00004",
+        "sourceFrame": "five-view",
+        "upperAnchorPredToScanMm": 6.539007663726807,
+        "predToScanMeanMm": 6.539007663726807,
+        "scanToPredMeanMm": 26.194841384887695,
+        "symmetricMeanMm": 16.366924285888672,
+        "centralPredToScanMeanMm": 6.836592674255371,
+        "centralScanToPredMeanMm": 4.508945465087891,
+        "centralSymmetricMeanMm": 5.672769069671631,
+        "centralScanAnchorBoxSamples": 744,
+        "centralScanAnchorBoxFraction": 0.14811865419072268,
+        "centralPredNormalCosineMean": 0.8281131365865112,
+        "centralScanNormalCosineMean": 0.4714688097624353,
+        "centralPredNormalConsistentFraction": 0.9513513513513514,
+        "centralScanNormalConsistentFraction": 0.6841397849462365,
+        "centralPredNormalConsistentDistanceMm": 6.923689365386963,
+        "centralScanNormalConsistentDistanceMm": 4.221451759338379,
+        "centralMeanCurvatureAbsErrorPerMm": 0.19679025465986472,
+        "centralCurvatureP95AbsErrorPerMm": 0.9445858556726827,
+        "triangleFlips": 0,
+        "anchorRatioApePercent": 71.47466864126766,
+        "predictedAlarIcdRatio": 1.15399093058087,
+        "pseudoGroundTruthAlarIcdRatio": 0.6729804114653625
+      }
+    ]
+  },
+  "allTriangleFlips": 0
+}

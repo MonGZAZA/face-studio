@@ -5,7 +5,7 @@
   "viewRegime": "synthetic_perspective",
   "knownTrainingIdentities": [],
   "groundTruthStatus": "synthetic fitted FLAME surface; model-derived pseudo-ground-truth; not clinical or independently measured",
-  "anchorProvenance": "FLAME2020 full 68-point barycentric embedding on the CAFCA VHAP-fitted FLAME mesh; model-derived pseudo-ground-truth, not clinical measurement",
+  "anchorProvenance": "FLAME2020 full 68-point barycentric embedding; dlib point 33 is used for nose apex; all anchors are model-derived pseudo-ground-truth, not clinical measurement",
   "source": {
     "repository": "mcbuehler/cafca-dataset",
     "revision": "72b9437c40dc39330fc95022f1443a8e2d565292",
@@ -70,7 +70,7 @@
         "C26"
       ],
       "scanNpz": "source/geometry/00000.npz",
-      "scanSha256": "4956f03f093af51a8d3507f36729973ddedd601bbfe3b092f885751318e02060"
+      "scanSha256": "e4d7f244d62b12793c5af084ef92d042fa52927396033a0ce1c136c48c801306"
     },
     {
       "identity": "00001",
@@ -96,7 +96,7 @@
         "C29"
       ],
       "scanNpz": "source/geometry/00001.npz",
-      "scanSha256": "54f65be8d1d100b4853ff41fadb9dcb7ffdf26dc58598a73088c5d97e9bb371c"
+      "scanSha256": "8931cb28b7e33f8595f0b67c5768c194a7ddcb4e4c33a1a8656d25d0d40c48a1"
     },
     {
       "identity": "00002",
@@ -122,7 +122,7 @@
         "C25"
       ],
       "scanNpz": "source/geometry/00002.npz",
-      "scanSha256": "3b982bf7ed6379f2635470713d55059405da8c7d83f21a5a8f728500ca98c653"
+      "scanSha256": "dc2429c4c5f7c8afb1eaf13f7fd7dbb997eff39ed046e7dc7a4386d934280668"
     },
     {
       "identity": "00003",
@@ -148,7 +148,7 @@
         "C28"
       ],
       "scanNpz": "source/geometry/00003.npz",
-      "scanSha256": "ef37473fb55351e0ef99127610c85be20c73a482721b383972a2261e169fbd3c"
+      "scanSha256": "0f7251d9289c6c417cf37b3fb9677350f30a8110909b9e2d0be6f7086c86b5d5"
     },
     {
       "identity": "00004",
@@ -174,7 +174,16 @@
         "C29"
       ],
       "scanNpz": "source/geometry/00004.npz",
-      "scanSha256": "77ad025918377f79b2856ef34223ca95be4d07a23b3e3adcbf1e2238ef03f926"
+      "scanSha256": "79a94fd7964ebe606368e55eb4c6b3372f504c6ba88254e1c18bde7a67bbdede"
     }
+  ],
+  "anchorLandmarkIndices": [
+    31,
+    35,
+    39,
+    42,
+    33,
+    36,
+    45
   ]
 }

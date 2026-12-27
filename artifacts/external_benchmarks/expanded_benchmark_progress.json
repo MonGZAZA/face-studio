@@ -1,6 +1,6 @@
 {
   "protocol": "Existing exact production B0 replay, 10,000 paired resamples, locked targets for scoring only. Raw fallback on any orientation reversal.",
-  "newExternalCohortsScored": 0,
+  "newExternalCohortsScored": 1,
   "newExternalCohortsStaged": [
     {
       "dataset": "cafca_mini",
@@ -9,10 +9,622 @@
       "subjects": 5,
       "excludedIncomplete": [],
       "groundTruthStatus": "synthetic fitted FLAME surface; model-derived pseudo-ground-truth; not clinical or independently measured",
-      "anchorProvenance": "FLAME2020 full 68-point barycentric embedding on the CAFCA VHAP-fitted FLAME mesh; model-derived pseudo-ground-truth, not clinical measurement",
-      "scoredModels": []
+      "anchorProvenance": "FLAME2020 full 68-point barycentric embedding; dlib point 33 is used for nose apex; all anchors are model-derived pseudo-ground-truth, not clinical measurement",
+      "scoredModels": [
+        "B0",
+        "CGF-v6-Full",
+        "CGF-v8-Full",
+        "CGF-v9-Full",
+        "VGGTFace-LapBA",
+        "Wood-Prob3DMM-MV",
+        "UV-GeoMLP-Fusion",
+        "CGF-v9-Full + UV-GeoMLP ray consensus"
+      ]
     }
   ],
+  "newExternalCohortScores": {
+    "cafca_mini": {
+      "models": [
+        "B0",
+        "CGF-v6-Full",
+        "CGF-v8-Full",
+        "CGF-v9-Full",
+        "VGGTFace-LapBA",
+        "Wood-Prob3DMM-MV",
+        "UV-GeoMLP-Fusion",
+        "CGF-v9-Full + UV-GeoMLP ray consensus"
+      ],
+      "bootstrapResamples": 10000,
+      "peakCudaAllocatedMiB": 204.341796875,
+      "summary": {
+        "B0": {
+          "predToScanMeanMm": {
+            "mean": 8.837416934967042,
+            "bootstrap95Ci": [
+              7.40956449508667,
+              10.906639862060548
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 23.95575828552246,
+            "bootstrap95Ci": [
+              23.104354095458984,
+              24.807162475585937
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.396587562561034,
+            "bootstrap95Ci": [
+              15.764174461364746,
+              17.185398483276366
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.168890762329101,
+            "bootstrap95Ci": [
+              5.4203393936157225,
+              7.082391357421875
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.19441876923765916,
+            "bootstrap95Ci": [
+              0.16302832803778336,
+              0.21862752939268187
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 70.83946121116773,
+            "bootstrap95Ci": [
+              66.49659499205681,
+              74.48264042945982
+            ]
+          }
+        },
+        "CGF-v6-Full": {
+          "predToScanMeanMm": {
+            "mean": 7.718727016448975,
+            "bootstrap95Ci": [
+              6.903180027008057,
+              9.061973476409912
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 24.98995018005371,
+            "bootstrap95Ci": [
+              23.851386260986327,
+              26.19416389465332
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.354338264465333,
+            "bootstrap95Ci": [
+              16.045315170288085,
+              16.706840896606444
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.319227504730224,
+            "bootstrap95Ci": [
+              5.618661499023437,
+              7.0880426406860355
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.251131995932376,
+            "bootstrap95Ci": [
+              0.19567995842009114,
+              0.305692151062911
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 68.62472385885346,
+            "bootstrap95Ci": [
+              64.04105288359624,
+              72.86290602659115
+            ]
+          }
+        },
+        "CGF-v8-Full": {
+          "predToScanMeanMm": {
+            "mean": 7.620704269409179,
+            "bootstrap95Ci": [
+              6.6816325187683105,
+              8.975705909729005
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 25.285191345214844,
+            "bootstrap95Ci": [
+              24.16576042175293,
+              26.638873672485353
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.45294818878174,
+            "bootstrap95Ci": [
+              15.894948577880859,
+              17.08681983947754
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.389319133758545,
+            "bootstrap95Ci": [
+              5.773302268981934,
+              7.108279800415039
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.2454667486796991,
+            "bootstrap95Ci": [
+              0.21648042365980977,
+              0.2697110587931142
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 67.5780518030881,
+            "bootstrap95Ci": [
+              62.95390460123938,
+              72.10427505975304
+            ]
+          }
+        },
+        "CGF-v9-Full": {
+          "predToScanMeanMm": {
+            "mean": 7.5123570442199705,
+            "bootstrap95Ci": [
+              6.654981899261474,
+              8.699774265289307
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 25.34834861755371,
+            "bootstrap95Ci": [
+              24.079351043701173,
+              26.756058120727538
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.43035297393799,
+            "bootstrap95Ci": [
+              16.006655883789062,
+              17.014443588256835
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.406272888183594,
+            "bootstrap95Ci": [
+              5.7664202690124515,
+              7.1242293357849125
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.25428959421065894,
+            "bootstrap95Ci": [
+              0.22099682830217918,
+              0.2842553074178577
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 68.03831139256869,
+            "bootstrap95Ci": [
+              64.20802819244804,
+              72.14617069779932
+            ]
+          }
+        },
+        "VGGTFace-LapBA": {
+          "predToScanMeanMm": {
+            "mean": 8.685756301879882,
+            "bootstrap95Ci": [
+              7.2090651512146,
+              10.858856868743896
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 24.151076889038087,
+            "bootstrap95Ci": [
+              23.20622024536133,
+              24.926853942871094
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.41841640472412,
+            "bootstrap95Ci": [
+              15.633475494384765,
+              17.396076583862303
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.0471759796142575,
+            "bootstrap95Ci": [
+              5.286908149719238,
+              6.960209846496582
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.19660329139393992,
+            "bootstrap95Ci": [
+              0.16304908209414348,
+              0.22349124034482654
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 70.04441442279331,
+            "bootstrap95Ci": [
+              65.15711814432859,
+              74.76989151683622
+            ]
+          }
+        },
+        "Wood-Prob3DMM-MV": {
+          "predToScanMeanMm": {
+            "mean": 7.56331148147583,
+            "bootstrap95Ci": [
+              6.636403751373291,
+              9.152036666870117
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 24.9922119140625,
+            "bootstrap95Ci": [
+              24.102420043945312,
+              25.882003784179688
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.27776184082031,
+            "bootstrap95Ci": [
+              15.7112247467041,
+              16.78063507080078
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.270974254608154,
+            "bootstrap95Ci": [
+              5.807822418212891,
+              6.882640361785889
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.25446954444595526,
+            "bootstrap95Ci": [
+              0.2170131618950794,
+              0.293516958617972
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 68.18675543389604,
+            "bootstrap95Ci": [
+              66.11323435009237,
+              71.41452081835277
+            ]
+          }
+        },
+        "UV-GeoMLP-Fusion": {
+          "predToScanMeanMm": {
+            "mean": 7.745713615417481,
+            "bootstrap95Ci": [
+              6.8912300109863285,
+              9.083858013153076
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 25.008643341064452,
+            "bootstrap95Ci": [
+              23.978147506713867,
+              26.100096130371092
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.377178382873534,
+            "bootstrap95Ci": [
+              16.028506088256837,
+              16.725850677490236
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.430195236206055,
+            "bootstrap95Ci": [
+              5.8259283065795895,
+              7.148937797546386
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.26346814380248207,
+            "bootstrap95Ci": [
+              0.240500825815862,
+              0.2856053763886181
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 66.31860358692614,
+            "bootstrap95Ci": [
+              60.91890481891071,
+              70.52383515488057
+            ]
+          }
+        },
+        "CGF-v9-Full + UV-GeoMLP ray consensus": {
+          "predToScanMeanMm": {
+            "mean": 7.499506568908691,
+            "bootstrap95Ci": [
+              6.726592063903809,
+              8.690405941009521
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 25.456941604614258,
+            "bootstrap95Ci": [
+              24.12510528564453,
+              27.06319923400879
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.47822437286377,
+            "bootstrap95Ci": [
+              15.956723976135255,
+              17.136716842651367
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.39656343460083,
+            "bootstrap95Ci": [
+              5.767737960815429,
+              7.1210634231567385
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.25876279922943934,
+            "bootstrap95Ci": [
+              0.22659701535232996,
+              0.2884828854424408
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 67.7726467901753,
+            "bootstrap95Ci": [
+              64.03607315422805,
+              71.80129760925688
+            ]
+          }
+        }
+      },
+      "pairedDeltasVsB0": {
+        "CGF-v6-Full": {
+          "symmetricMeanMm": {
+            "meanDeltaModelMinusB0": -0.042249298095703124,
+            "bootstrap95Ci": [
+              -0.6774961471557617,
+              0.5929975509643555
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.15033674240112305,
+            "bootstrap95Ci": [
+              -0.15792484283447267,
+              0.5196494102478028
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaModelMinusB0": -2.214737352314279,
+            "bootstrap95Ci": [
+              -4.147231715396688,
+              0.007143395169612177
+            ]
+          }
+        },
+        "CGF-v8-Full": {
+          "symmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.056360626220703126,
+            "bootstrap95Ci": [
+              -0.5974224090576172,
+              0.8909801483154297
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.22042837142944335,
+            "bootstrap95Ci": [
+              -0.14141578674316407,
+              0.5822725296020508
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaModelMinusB0": -3.261409408079628,
+            "bootstrap95Ci": [
+              -4.716328842176063,
+              -1.0533941508440605
+            ]
+          }
+        },
+        "CGF-v9-Full": {
+          "symmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.033765411376953124,
+            "bootstrap95Ci": [
+              -0.7978462219238281,
+              0.9452919006347656
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.2373821258544922,
+            "bootstrap95Ci": [
+              -0.13203649520874022,
+              0.6084830284118652
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaModelMinusB0": -2.8011498185990336,
+            "bootstrap95Ci": [
+              -5.060756590090284,
+              -0.5415430471077827
+            ]
+          }
+        },
+        "VGGTFace-LapBA": {
+          "symmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.021828842163085938,
+            "bootstrap95Ci": [
+              -0.16480026245117188,
+              0.23178424835205078
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaModelMinusB0": -0.12171478271484375,
+            "bootstrap95Ci": [
+              -0.14523468017578126,
+              -0.09404354095458985
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaModelMinusB0": -0.7950467883744252,
+            "bootstrap95Ci": [
+              -1.7138505759147549,
+              0.534896727167174
+            ]
+          }
+        },
+        "Wood-Prob3DMM-MV": {
+          "symmetricMeanMm": {
+            "meanDeltaModelMinusB0": -0.11882572174072266,
+            "bootstrap95Ci": [
+              -0.4695537567138672,
+              0.22797698974609376
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.10208349227905274,
+            "bootstrap95Ci": [
+              -0.2872335433959961,
+              0.49140052795410155
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaModelMinusB0": -2.652705777271683,
+            "bootstrap95Ci": [
+              -6.685461319010022,
+              1.6596545694202292
+            ]
+          }
+        },
+        "UV-GeoMLP-Fusion": {
+          "symmetricMeanMm": {
+            "meanDeltaModelMinusB0": -0.0194091796875,
+            "bootstrap95Ci": [
+              -0.5803228378295898,
+              0.48428688049316404
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.2613044738769531,
+            "bootstrap95Ci": [
+              0.004339981079101563,
+              0.5182689666748047
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaModelMinusB0": -4.520857624241576,
+            "bootstrap95Ci": [
+              -5.895099438436509,
+              -3.287989256217398
+            ]
+          }
+        },
+        "CGF-v9-Full + UV-GeoMLP ray consensus": {
+          "symmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.08163681030273437,
+            "bootstrap95Ci": [
+              -0.7778192520141601,
+              1.0609733581542968
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.22767267227172852,
+            "bootstrap95Ci": [
+              -0.1123769760131836,
+              0.5677223205566406
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaModelMinusB0": -3.0668144209924266,
+            "bootstrap95Ci": [
+              -5.230216794841846,
+              -0.8162285962257385
+            ]
+          }
+        }
+      },
+      "pairedDeltasRayConsensusVsCGFv9": {
+        "symmetricMeanMm": {
+          "meanDeltaConsensusMinusCGFv9": 0.04787139892578125,
+          "bootstrap95Ci": [
+            -0.03628044128417969,
+            0.13053474426269532
+          ]
+        },
+        "centralSymmetricMeanMm": {
+          "meanDeltaConsensusMinusCGFv9": -0.009709453582763672,
+          "bootstrap95Ci": [
+            -0.04901390075683594,
+            0.01965951919555664
+          ]
+        },
+        "anchorRatioApePercent": {
+          "meanDeltaConsensusMinusCGFv9": -0.26566460239339307,
+          "bootstrap95Ci": [
+            -0.716336192643395,
+            0.09622725018072628
+          ]
+        }
+      },
+      "flipAudit": {
+        "B0": {
+          "retainedTriangleFlips": 0
+        },
+        "CGF-v6-Full": {
+          "originalFlipsRelativeToB0": 6,
+          "b0FallbackSubjects": 0,
+          "meanGuardRetentionOnRepairedSubjects": 0.9483238458633423,
+          "retainedTriangleFlips": 0
+        },
+        "CGF-v8-Full": {
+          "originalFlipsRelativeToB0": 4,
+          "b0FallbackSubjects": 0,
+          "meanGuardRetentionOnRepairedSubjects": 0.9405633509159088,
+          "retainedTriangleFlips": 0
+        },
+        "CGF-v9-Full": {
+          "originalFlipsRelativeToB0": 4,
+          "b0FallbackSubjects": 0,
+          "meanGuardRetentionOnRepairedSubjects": 0.949275940656662,
+          "retainedTriangleFlips": 0
+        },
+        "VGGTFace-LapBA": {
+          "originalFlipsRelativeToB0": 2,
+          "b0FallbackSubjects": 0,
+          "meanGuardRetentionOnRepairedSubjects": 0.9824627041816711,
+          "retainedTriangleFlips": 0
+        },
+        "Wood-Prob3DMM-MV": {
+          "originalFlipsRelativeToB0": 34,
+          "b0FallbackSubjects": 0,
+          "meanGuardRetentionOnRepairedSubjects": 0.8753162264823914,
+          "retainedTriangleFlips": 0
+        },
+        "UV-GeoMLP-Fusion": {
+          "originalFlipsRelativeToB0": 84,
+          "b0FallbackSubjects": 0,
+          "meanGuardRetentionOnRepairedSubjects": 0.824070417881012,
+          "retainedTriangleFlips": 0
+        },
+        "CGF-v9-Full + UV-GeoMLP ray consensus": {
+          "originalFlipsRelativeToB0": 0,
+          "b0FallbackSubjects": 0,
+          "meanGuardRetentionOnRepairedSubjects": 1.0,
+          "retainedTriangleFlips": 0
+        }
+      }
+    }
+  },
   "modelCoverage": {
     "B0": {
       "matchedPredictionExportsFound": [

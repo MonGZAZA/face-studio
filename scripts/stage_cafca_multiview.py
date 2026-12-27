@@ -260,7 +260,9 @@ def main():
     image_dir.mkdir(parents=True, exist_ok=True)
     geometry_dir.mkdir(parents=True, exist_ok=True)
     template_faces, lmk_faces, lmk_bary = local_flame_topology()
-    wanted_anchor_ids = np.asarray([31, 35, 39, 42, 30, 36, 45], dtype=np.int64)
+    # FLAME's full 68-point embedding uses dlib order: point 33 is the nose apex;
+    # point 30 is the lower bridge and must not be labeled as the tip.
+    wanted_anchor_ids = np.asarray([31, 35, 39, 42, 33, 36, 45], dtype=np.int64)
     session = requests.Session()
     manifest_path = OUT / "test_synthetic_manifest.json"
     preflight_path = OUT / "source_preflight.json"
@@ -367,7 +369,8 @@ def main():
         "fullArchiveStoredLocally": False, "meshRecords": source_mesh_records,
         "imageRecords": source_image_records, "standardizedShape": [5023, 3],
         "standardizedFaces": [9976, 3], "landmarksPerViewExpected": 478,
-        "anchorCount": 7, "anchorOrder": ["alar right", "alar left", "inner eye right", "inner eye left",
+        "anchorCount": 7, "anchorLandmarkIndices": wanted_anchor_ids.tolist(),
+        "anchorOrder": ["alar right", "alar left", "inner eye right", "inner eye left",
         "nose tip", "outer eye right", "outer eye left"],
         "groundTruthCaveat": manifest["anchorProvenance"]}, indent=2) + "\n", encoding="utf-8")
     print(manifest_path)
