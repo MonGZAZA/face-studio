@@ -1,0 +1,10006 @@
+{
+  "protocol": "RDF-232 train-only full photo cohort; synthetic temporal resampling of source captures from 30-step yaw path; scale variation, 5 blur spikes and 3 synthetic eye-line occlusions; actual MediaPipe detections; exact production fuseShape; calibration used only for path construction and absent from selector input",
+  "nSubjects": 232,
+  "nDetectedFrames": 6901,
+  "attemptedFrames": 6960,
+  "wholeDetMinusUniformMm": {
+    "mean": -0.32681197544624063,
+    "ci95": [
+      -0.4649256350665257,
+      -0.18350641902150788
+    ]
+  },
+  "noseDetMinusUniformMm": {
+    "mean": -0.44110148014693423,
+    "ci95": [
+      -0.6273194925024592,
+      -0.25673770958493497
+    ]
+  },
+  "targetRelativeTriangleReversals": {
+    "uniformTotal": 6544,
+    "detTotal": 6551
+  },
+  "subjects": [
+    {
+      "subject": 1,
+      "uniformWholeMm": 15.48413372039795,
+      "detWholeMm": 14.74852180480957,
+      "uniformNoseMm": 9.858297348022461,
+      "detNoseMm": 7.311868190765381,
+      "uniformTargetRelativeReversals": 49,
+      "detTargetRelativeReversals": 48
+    },
+    {
+      "subject": 2,
+      "uniformWholeMm": 16.470767974853516,
+      "detWholeMm": 16.0936279296875,
+      "uniformNoseMm": 5.168141841888428,
+      "detNoseMm": 4.509281158447266,
+      "uniformTargetRelativeReversals": 51,
+      "detTargetRelativeReversals": 51
+    },
+    {
+      "subject": 3,
+      "uniformWholeMm": 13.481151580810547,
+      "detWholeMm": 13.450203895568848,
+      "uniformNoseMm": 4.582876205444336,
+      "detNoseMm": 4.218158721923828,
+      "uniformTargetRelativeReversals": 47,
+      "detTargetRelativeReversals": 48
+    },
+    {
+      "subject": 4,
+      "uniformWholeMm": 15.853416442871094,
+      "detWholeMm": 17.064416885375977,
+      "uniformNoseMm": 11.287489891052246,
+      "detNoseMm": 12.947494506835938,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 28
+    },
+    {
+      "subject": 5,
+      "uniformWholeMm": 18.950706481933594,
+      "detWholeMm": 18.495832443237305,
+      "uniformNoseMm": 10.197338104248047,
+      "detNoseMm": 11.060042381286621,
+      "uniformTargetRelativeReversals": 48,
+      "detTargetRelativeReversals": 68
+    },
+    {
+      "subject": 6,
+      "uniformWholeMm": 21.501995086669922,
+      "detWholeMm": 20.73438262939453,
+      "uniformNoseMm": 11.15876293182373,
+      "detNoseMm": 11.116986274719238,
+      "uniformTargetRelativeReversals": 40,
+      "detTargetRelativeReversals": 42
+    },
+    {
+      "subject": 7,
+      "uniformWholeMm": 15.229391098022461,
+      "detWholeMm": 12.926831245422363,
+      "uniformNoseMm": 6.877844333648682,
+      "detNoseMm": 5.4161810874938965,
+      "uniformTargetRelativeReversals": 39,
+      "detTargetRelativeReversals": 36
+    },
+    {
+      "subject": 8,
+      "uniformWholeMm": 17.50981903076172,
+      "detWholeMm": 17.73267364501953,
+      "uniformNoseMm": 11.479549407958984,
+      "detNoseMm": 12.365150451660156,
+      "uniformTargetRelativeReversals": 31,
+      "detTargetRelativeReversals": 30
+    },
+    {
+      "subject": 9,
+      "uniformWholeMm": 12.188924789428711,
+      "detWholeMm": 12.451142311096191,
+      "uniformNoseMm": 4.856376647949219,
+      "detNoseMm": 4.460737228393555,
+      "uniformTargetRelativeReversals": 22,
+      "detTargetRelativeReversals": 23
+    },
+    {
+      "subject": 10,
+      "uniformWholeMm": 15.436774253845215,
+      "detWholeMm": 14.632248878479004,
+      "uniformNoseMm": 5.100674629211426,
+      "detNoseMm": 4.6608123779296875,
+      "uniformTargetRelativeReversals": 45,
+      "detTargetRelativeReversals": 49
+    },
+    {
+      "subject": 11,
+      "uniformWholeMm": 20.789348602294922,
+      "detWholeMm": 19.425493240356445,
+      "uniformNoseMm": 10.783378601074219,
+      "detNoseMm": 8.97297477722168,
+      "uniformTargetRelativeReversals": 46,
+      "detTargetRelativeReversals": 46
+    },
+    {
+      "subject": 12,
+      "uniformWholeMm": 13.974867820739746,
+      "detWholeMm": 14.146369934082031,
+      "uniformNoseMm": 7.467186450958252,
+      "detNoseMm": 7.643292427062988,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 23
+    },
+    {
+      "subject": 13,
+      "uniformWholeMm": 18.875465393066406,
+      "detWholeMm": 18.298908233642578,
+      "uniformNoseMm": 10.470181465148926,
+      "detNoseMm": 9.727079391479492,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 15,
+      "uniformWholeMm": 17.429231643676758,
+      "detWholeMm": 17.598962783813477,
+      "uniformNoseMm": 8.667648315429688,
+      "detNoseMm": 10.428445816040039,
+      "uniformTargetRelativeReversals": 22,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 16,
+      "uniformWholeMm": 18.96670913696289,
+      "detWholeMm": 18.038110733032227,
+      "uniformNoseMm": 10.099775314331055,
+      "detNoseMm": 10.348024368286133,
+      "uniformTargetRelativeReversals": 19,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 17,
+      "uniformWholeMm": 13.458090782165527,
+      "detWholeMm": 12.857772827148438,
+      "uniformNoseMm": 6.775331497192383,
+      "detNoseMm": 7.012021541595459,
+      "uniformTargetRelativeReversals": 18,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 18,
+      "uniformWholeMm": 16.569721221923828,
+      "detWholeMm": 15.456281661987305,
+      "uniformNoseMm": 8.103983879089355,
+      "detNoseMm": 6.111408233642578,
+      "uniformTargetRelativeReversals": 35,
+      "detTargetRelativeReversals": 38
+    },
+    {
+      "subject": 19,
+      "uniformWholeMm": 13.033808708190918,
+      "detWholeMm": 12.362163543701172,
+      "uniformNoseMm": 3.2844135761260986,
+      "detNoseMm": 3.144453763961792,
+      "uniformTargetRelativeReversals": 31,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 20,
+      "uniformWholeMm": 20.869779586791992,
+      "detWholeMm": 19.55561065673828,
+      "uniformNoseMm": 17.353120803833008,
+      "detNoseMm": 15.880596160888672,
+      "uniformTargetRelativeReversals": 11,
+      "detTargetRelativeReversals": 10
+    },
+    {
+      "subject": 21,
+      "uniformWholeMm": 13.863988876342773,
+      "detWholeMm": 12.848926544189453,
+      "uniformNoseMm": 5.339519500732422,
+      "detNoseMm": 4.6346659660339355,
+      "uniformTargetRelativeReversals": 22,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 22,
+      "uniformWholeMm": 17.405780792236328,
+      "detWholeMm": 18.662818908691406,
+      "uniformNoseMm": 12.796758651733398,
+      "detNoseMm": 14.124917984008789,
+      "uniformTargetRelativeReversals": 15,
+      "detTargetRelativeReversals": 15
+    },
+    {
+      "subject": 23,
+      "uniformWholeMm": 12.581296920776367,
+      "detWholeMm": 13.503436088562012,
+      "uniformNoseMm": 6.277813911437988,
+      "detNoseMm": 7.3801798820495605,
+      "uniformTargetRelativeReversals": 21,
+      "detTargetRelativeReversals": 18
+    },
+    {
+      "subject": 24,
+      "uniformWholeMm": 20.119016647338867,
+      "detWholeMm": 18.533700942993164,
+      "uniformNoseMm": 12.323244094848633,
+      "detNoseMm": 11.638822555541992,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 25,
+      "uniformWholeMm": 12.220335960388184,
+      "detWholeMm": 12.052867889404297,
+      "uniformNoseMm": 4.78523063659668,
+      "detNoseMm": 4.090902328491211,
+      "uniformTargetRelativeReversals": 18,
+      "detTargetRelativeReversals": 19
+    },
+    {
+      "subject": 26,
+      "uniformWholeMm": 16.37595558166504,
+      "detWholeMm": 16.486112594604492,
+      "uniformNoseMm": 9.69417953491211,
+      "detNoseMm": 9.646367073059082,
+      "uniformTargetRelativeReversals": 20,
+      "detTargetRelativeReversals": 18
+    },
+    {
+      "subject": 27,
+      "uniformWholeMm": 15.775843620300293,
+      "detWholeMm": 15.182209014892578,
+      "uniformNoseMm": 7.554403305053711,
+      "detNoseMm": 6.625028610229492,
+      "uniformTargetRelativeReversals": 28,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 28,
+      "uniformWholeMm": 16.81108283996582,
+      "detWholeMm": 16.75651741027832,
+      "uniformNoseMm": 8.187885284423828,
+      "detNoseMm": 8.100034713745117,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 29,
+      "uniformWholeMm": 14.717253684997559,
+      "detWholeMm": 13.81680965423584,
+      "uniformNoseMm": 6.130572319030762,
+      "detNoseMm": 4.805194854736328,
+      "uniformTargetRelativeReversals": 43,
+      "detTargetRelativeReversals": 45
+    },
+    {
+      "subject": 30,
+      "uniformWholeMm": 13.807516098022461,
+      "detWholeMm": 13.720962524414062,
+      "uniformNoseMm": 4.567197322845459,
+      "detNoseMm": 4.398425579071045,
+      "uniformTargetRelativeReversals": 27,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 31,
+      "uniformWholeMm": 17.870433807373047,
+      "detWholeMm": 16.889631271362305,
+      "uniformNoseMm": 8.010887145996094,
+      "detNoseMm": 9.235054016113281,
+      "uniformTargetRelativeReversals": 33,
+      "detTargetRelativeReversals": 37
+    },
+    {
+      "subject": 32,
+      "uniformWholeMm": 15.401546478271484,
+      "detWholeMm": 13.234991073608398,
+      "uniformNoseMm": 9.668527603149414,
+      "detNoseMm": 7.528594017028809,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 13
+    },
+    {
+      "subject": 34,
+      "uniformWholeMm": 17.700254440307617,
+      "detWholeMm": 17.586074829101562,
+      "uniformNoseMm": 11.196739196777344,
+      "detNoseMm": 10.700797080993652,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 28
+    },
+    {
+      "subject": 35,
+      "uniformWholeMm": 12.722023010253906,
+      "detWholeMm": 12.380147933959961,
+      "uniformNoseMm": 6.2501091957092285,
+      "detNoseMm": 6.482816696166992,
+      "uniformTargetRelativeReversals": 14,
+      "detTargetRelativeReversals": 13
+    },
+    {
+      "subject": 36,
+      "uniformWholeMm": 12.475799560546875,
+      "detWholeMm": 12.82865047454834,
+      "uniformNoseMm": 5.230708122253418,
+      "detNoseMm": 4.192622661590576,
+      "uniformTargetRelativeReversals": 33,
+      "detTargetRelativeReversals": 33
+    },
+    {
+      "subject": 37,
+      "uniformWholeMm": 19.268821716308594,
+      "detWholeMm": 19.51521110534668,
+      "uniformNoseMm": 13.159040451049805,
+      "detNoseMm": 14.204520225524902,
+      "uniformTargetRelativeReversals": 14,
+      "detTargetRelativeReversals": 19
+    },
+    {
+      "subject": 38,
+      "uniformWholeMm": 19.324037551879883,
+      "detWholeMm": 16.767498016357422,
+      "uniformNoseMm": 9.350784301757812,
+      "detNoseMm": 7.373353958129883,
+      "uniformTargetRelativeReversals": 32,
+      "detTargetRelativeReversals": 33
+    },
+    {
+      "subject": 39,
+      "uniformWholeMm": 17.71161460876465,
+      "detWholeMm": 18.046546936035156,
+      "uniformNoseMm": 7.283008098602295,
+      "detNoseMm": 7.6723246574401855,
+      "uniformTargetRelativeReversals": 36,
+      "detTargetRelativeReversals": 41
+    },
+    {
+      "subject": 40,
+      "uniformWholeMm": 18.338729858398438,
+      "detWholeMm": 17.618762969970703,
+      "uniformNoseMm": 10.737001419067383,
+      "detNoseMm": 10.447038650512695,
+      "uniformTargetRelativeReversals": 32,
+      "detTargetRelativeReversals": 32
+    },
+    {
+      "subject": 41,
+      "uniformWholeMm": 15.127863883972168,
+      "detWholeMm": 15.142463684082031,
+      "uniformNoseMm": 8.284589767456055,
+      "detNoseMm": 8.359681129455566,
+      "uniformTargetRelativeReversals": 32,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 42,
+      "uniformWholeMm": 15.16142749786377,
+      "detWholeMm": 15.69658374786377,
+      "uniformNoseMm": 5.290029048919678,
+      "detNoseMm": 5.550632953643799,
+      "uniformTargetRelativeReversals": 22,
+      "detTargetRelativeReversals": 22
+    },
+    {
+      "subject": 43,
+      "uniformWholeMm": 13.658376693725586,
+      "detWholeMm": 14.473672866821289,
+      "uniformNoseMm": 6.1710686683654785,
+      "detNoseMm": 6.99238395690918,
+      "uniformTargetRelativeReversals": 31,
+      "detTargetRelativeReversals": 33
+    },
+    {
+      "subject": 44,
+      "uniformWholeMm": 18.66937828063965,
+      "detWholeMm": 18.322998046875,
+      "uniformNoseMm": 12.474459648132324,
+      "detNoseMm": 11.71152114868164,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 13
+    },
+    {
+      "subject": 45,
+      "uniformWholeMm": 18.410905838012695,
+      "detWholeMm": 17.73909568786621,
+      "uniformNoseMm": 10.562501907348633,
+      "detNoseMm": 8.804150581359863,
+      "uniformTargetRelativeReversals": 15,
+      "detTargetRelativeReversals": 10
+    },
+    {
+      "subject": 46,
+      "uniformWholeMm": 16.956192016601562,
+      "detWholeMm": 17.446243286132812,
+      "uniformNoseMm": 8.658554077148438,
+      "detNoseMm": 8.511771202087402,
+      "uniformTargetRelativeReversals": 64,
+      "detTargetRelativeReversals": 58
+    },
+    {
+      "subject": 47,
+      "uniformWholeMm": 20.288686752319336,
+      "detWholeMm": 19.185766220092773,
+      "uniformNoseMm": 8.983580589294434,
+      "detNoseMm": 8.06987190246582,
+      "uniformTargetRelativeReversals": 11,
+      "detTargetRelativeReversals": 12
+    },
+    {
+      "subject": 48,
+      "uniformWholeMm": 13.34541130065918,
+      "detWholeMm": 15.855822563171387,
+      "uniformNoseMm": 8.486739158630371,
+      "detNoseMm": 7.6099677085876465,
+      "uniformTargetRelativeReversals": 34,
+      "detTargetRelativeReversals": 33
+    },
+    {
+      "subject": 49,
+      "uniformWholeMm": 14.435449600219727,
+      "detWholeMm": 14.163495063781738,
+      "uniformNoseMm": 7.223506450653076,
+      "detNoseMm": 6.589627265930176,
+      "uniformTargetRelativeReversals": 30,
+      "detTargetRelativeReversals": 29
+    },
+    {
+      "subject": 50,
+      "uniformWholeMm": 15.26766300201416,
+      "detWholeMm": 14.711441040039062,
+      "uniformNoseMm": 5.789070129394531,
+      "detNoseMm": 5.985086441040039,
+      "uniformTargetRelativeReversals": 47,
+      "detTargetRelativeReversals": 46
+    },
+    {
+      "subject": 51,
+      "uniformWholeMm": 11.655102729797363,
+      "detWholeMm": 12.91939640045166,
+      "uniformNoseMm": 4.783164978027344,
+      "detNoseMm": 7.088606357574463,
+      "uniformTargetRelativeReversals": 21,
+      "detTargetRelativeReversals": 21
+    },
+    {
+      "subject": 52,
+      "uniformWholeMm": 17.737323760986328,
+      "detWholeMm": 14.948423385620117,
+      "uniformNoseMm": 15.020999908447266,
+      "detNoseMm": 11.727487564086914,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 13
+    },
+    {
+      "subject": 53,
+      "uniformWholeMm": 15.887146949768066,
+      "detWholeMm": 18.540348052978516,
+      "uniformNoseMm": 7.4023871421813965,
+      "detNoseMm": 9.822391510009766,
+      "uniformTargetRelativeReversals": 14,
+      "detTargetRelativeReversals": 19
+    },
+    {
+      "subject": 54,
+      "uniformWholeMm": 17.772241592407227,
+      "detWholeMm": 17.78133773803711,
+      "uniformNoseMm": 10.794830322265625,
+      "detNoseMm": 9.274395942687988,
+      "uniformTargetRelativeReversals": 34,
+      "detTargetRelativeReversals": 33
+    },
+    {
+      "subject": 55,
+      "uniformWholeMm": 18.531055450439453,
+      "detWholeMm": 19.040218353271484,
+      "uniformNoseMm": 9.793099403381348,
+      "detNoseMm": 9.908918380737305,
+      "uniformTargetRelativeReversals": 51,
+      "detTargetRelativeReversals": 50
+    },
+    {
+      "subject": 56,
+      "uniformWholeMm": 19.82843780517578,
+      "detWholeMm": 19.429946899414062,
+      "uniformNoseMm": 8.920361518859863,
+      "detNoseMm": 8.889764785766602,
+      "uniformTargetRelativeReversals": 28,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 57,
+      "uniformWholeMm": 18.348304748535156,
+      "detWholeMm": 20.107290267944336,
+      "uniformNoseMm": 7.477187156677246,
+      "detNoseMm": 9.064519882202148,
+      "uniformTargetRelativeReversals": 54,
+      "detTargetRelativeReversals": 54
+    },
+    {
+      "subject": 58,
+      "uniformWholeMm": 13.721251487731934,
+      "detWholeMm": 12.852044105529785,
+      "uniformNoseMm": 7.969338893890381,
+      "detNoseMm": 6.130257606506348,
+      "uniformTargetRelativeReversals": 15,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 59,
+      "uniformWholeMm": 19.98886489868164,
+      "detWholeMm": 19.71024513244629,
+      "uniformNoseMm": 10.809028625488281,
+      "detNoseMm": 10.601924896240234,
+      "uniformTargetRelativeReversals": 41,
+      "detTargetRelativeReversals": 42
+    },
+    {
+      "subject": 60,
+      "uniformWholeMm": 17.158071517944336,
+      "detWholeMm": 17.036354064941406,
+      "uniformNoseMm": 9.639512062072754,
+      "detNoseMm": 9.266521453857422,
+      "uniformTargetRelativeReversals": 11,
+      "detTargetRelativeReversals": 12
+    },
+    {
+      "subject": 61,
+      "uniformWholeMm": 14.603114128112793,
+      "detWholeMm": 14.302430152893066,
+      "uniformNoseMm": 4.983004093170166,
+      "detNoseMm": 5.436573028564453,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 28
+    },
+    {
+      "subject": 62,
+      "uniformWholeMm": 18.607402801513672,
+      "detWholeMm": 17.586137771606445,
+      "uniformNoseMm": 11.960820198059082,
+      "detNoseMm": 12.25566291809082,
+      "uniformTargetRelativeReversals": 12,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 63,
+      "uniformWholeMm": 18.992263793945312,
+      "detWholeMm": 17.035192489624023,
+      "uniformNoseMm": 12.19031810760498,
+      "detNoseMm": 8.694601058959961,
+      "uniformTargetRelativeReversals": 20,
+      "detTargetRelativeReversals": 20
+    },
+    {
+      "subject": 64,
+      "uniformWholeMm": 16.36415672302246,
+      "detWholeMm": 15.966251373291016,
+      "uniformNoseMm": 7.3538994789123535,
+      "detNoseMm": 7.959892272949219,
+      "uniformTargetRelativeReversals": 52,
+      "detTargetRelativeReversals": 54
+    },
+    {
+      "subject": 65,
+      "uniformWholeMm": 11.789961814880371,
+      "detWholeMm": 10.682367324829102,
+      "uniformNoseMm": 3.363440990447998,
+      "detNoseMm": 3.7205257415771484,
+      "uniformTargetRelativeReversals": 14,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 66,
+      "uniformWholeMm": 15.5879487991333,
+      "detWholeMm": 16.385374069213867,
+      "uniformNoseMm": 7.41612434387207,
+      "detNoseMm": 6.876181602478027,
+      "uniformTargetRelativeReversals": 71,
+      "detTargetRelativeReversals": 69
+    },
+    {
+      "subject": 67,
+      "uniformWholeMm": 17.396625518798828,
+      "detWholeMm": 18.04751968383789,
+      "uniformNoseMm": 7.990212917327881,
+      "detNoseMm": 8.018041610717773,
+      "uniformTargetRelativeReversals": 46,
+      "detTargetRelativeReversals": 45
+    },
+    {
+      "subject": 68,
+      "uniformWholeMm": 17.973854064941406,
+      "detWholeMm": 17.718446731567383,
+      "uniformNoseMm": 11.193864822387695,
+      "detNoseMm": 11.000384330749512,
+      "uniformTargetRelativeReversals": 8,
+      "detTargetRelativeReversals": 9
+    },
+    {
+      "subject": 69,
+      "uniformWholeMm": 17.11419105529785,
+      "detWholeMm": 16.3697509765625,
+      "uniformNoseMm": 9.1107759475708,
+      "detNoseMm": 8.922237396240234,
+      "uniformTargetRelativeReversals": 31,
+      "detTargetRelativeReversals": 30
+    },
+    {
+      "subject": 70,
+      "uniformWholeMm": 16.16092872619629,
+      "detWholeMm": 17.090858459472656,
+      "uniformNoseMm": 7.556368827819824,
+      "detNoseMm": 8.411872863769531,
+      "uniformTargetRelativeReversals": 49,
+      "detTargetRelativeReversals": 51
+    },
+    {
+      "subject": 71,
+      "uniformWholeMm": 15.279535293579102,
+      "detWholeMm": 14.928796768188477,
+      "uniformNoseMm": 8.098790168762207,
+      "detNoseMm": 7.816849708557129,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 16
+    },
+    {
+      "subject": 72,
+      "uniformWholeMm": 16.003032684326172,
+      "detWholeMm": 17.42055320739746,
+      "uniformNoseMm": 9.295717239379883,
+      "detNoseMm": 10.726064682006836,
+      "uniformTargetRelativeReversals": 31,
+      "detTargetRelativeReversals": 24
+    },
+    {
+      "subject": 73,
+      "uniformWholeMm": 16.595108032226562,
+      "detWholeMm": 15.070782661437988,
+      "uniformNoseMm": 10.316137313842773,
+      "detNoseMm": 6.858545303344727,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 74,
+      "uniformWholeMm": 18.03683853149414,
+      "detWholeMm": 19.97269058227539,
+      "uniformNoseMm": 8.750214576721191,
+      "detNoseMm": 12.160762786865234,
+      "uniformTargetRelativeReversals": 58,
+      "detTargetRelativeReversals": 55
+    },
+    {
+      "subject": 75,
+      "uniformWholeMm": 18.851945877075195,
+      "detWholeMm": 18.27345085144043,
+      "uniformNoseMm": 12.203876495361328,
+      "detNoseMm": 10.6463041305542,
+      "uniformTargetRelativeReversals": 27,
+      "detTargetRelativeReversals": 30
+    },
+    {
+      "subject": 76,
+      "uniformWholeMm": 18.30878257751465,
+      "detWholeMm": 18.871519088745117,
+      "uniformNoseMm": 10.845624923706055,
+      "detNoseMm": 9.639459609985352,
+      "uniformTargetRelativeReversals": 16,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 77,
+      "uniformWholeMm": 16.34441566467285,
+      "detWholeMm": 16.620542526245117,
+      "uniformNoseMm": 9.40301513671875,
+      "detNoseMm": 8.945908546447754,
+      "uniformTargetRelativeReversals": 20,
+      "detTargetRelativeReversals": 21
+    },
+    {
+      "subject": 78,
+      "uniformWholeMm": 16.955913543701172,
+      "detWholeMm": 17.469942092895508,
+      "uniformNoseMm": 9.257479667663574,
+      "detNoseMm": 10.490498542785645,
+      "uniformTargetRelativeReversals": 35,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 79,
+      "uniformWholeMm": 18.247791290283203,
+      "detWholeMm": 17.56273078918457,
+      "uniformNoseMm": 9.08446216583252,
+      "detNoseMm": 8.119545936584473,
+      "uniformTargetRelativeReversals": 27,
+      "detTargetRelativeReversals": 25
+    },
+    {
+      "subject": 80,
+      "uniformWholeMm": 15.971597671508789,
+      "detWholeMm": 16.68524932861328,
+      "uniformNoseMm": 8.901834487915039,
+      "detNoseMm": 9.099075317382812,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 22
+    },
+    {
+      "subject": 81,
+      "uniformWholeMm": 12.968910217285156,
+      "detWholeMm": 14.203388214111328,
+      "uniformNoseMm": 6.306572914123535,
+      "detNoseMm": 5.756340980529785,
+      "uniformTargetRelativeReversals": 31,
+      "detTargetRelativeReversals": 29
+    },
+    {
+      "subject": 82,
+      "uniformWholeMm": 17.84231185913086,
+      "detWholeMm": 19.456737518310547,
+      "uniformNoseMm": 7.986631870269775,
+      "detNoseMm": 10.038599014282227,
+      "uniformTargetRelativeReversals": 30,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 83,
+      "uniformWholeMm": 12.70473861694336,
+      "detWholeMm": 13.598841667175293,
+      "uniformNoseMm": 3.7667078971862793,
+      "detNoseMm": 3.7586023807525635,
+      "uniformTargetRelativeReversals": 16,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 84,
+      "uniformWholeMm": 10.251575469970703,
+      "detWholeMm": 10.927560806274414,
+      "uniformNoseMm": 3.8043646812438965,
+      "detNoseMm": 3.516530752182007,
+      "uniformTargetRelativeReversals": 19,
+      "detTargetRelativeReversals": 21
+    },
+    {
+      "subject": 85,
+      "uniformWholeMm": 17.61252784729004,
+      "detWholeMm": 18.208425521850586,
+      "uniformNoseMm": 10.921438217163086,
+      "detNoseMm": 11.486534118652344,
+      "uniformTargetRelativeReversals": 18,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 86,
+      "uniformWholeMm": 18.323394775390625,
+      "detWholeMm": 13.956127166748047,
+      "uniformNoseMm": 12.526644706726074,
+      "detNoseMm": 6.401864051818848,
+      "uniformTargetRelativeReversals": 11,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 87,
+      "uniformWholeMm": 15.34939193725586,
+      "detWholeMm": 14.417357444763184,
+      "uniformNoseMm": 5.13266134262085,
+      "detNoseMm": 4.445191383361816,
+      "uniformTargetRelativeReversals": 46,
+      "detTargetRelativeReversals": 47
+    },
+    {
+      "subject": 88,
+      "uniformWholeMm": 21.790454864501953,
+      "detWholeMm": 18.523635864257812,
+      "uniformNoseMm": 17.14644432067871,
+      "detNoseMm": 12.971219062805176,
+      "uniformTargetRelativeReversals": 14,
+      "detTargetRelativeReversals": 13
+    },
+    {
+      "subject": 89,
+      "uniformWholeMm": 13.042121887207031,
+      "detWholeMm": 13.93189811706543,
+      "uniformNoseMm": 4.193016529083252,
+      "detNoseMm": 5.423573970794678,
+      "uniformTargetRelativeReversals": 50,
+      "detTargetRelativeReversals": 55
+    },
+    {
+      "subject": 90,
+      "uniformWholeMm": 15.540655136108398,
+      "detWholeMm": 16.701580047607422,
+      "uniformNoseMm": 7.4735426902771,
+      "detNoseMm": 7.951991558074951,
+      "uniformTargetRelativeReversals": 29,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 91,
+      "uniformWholeMm": 19.237464904785156,
+      "detWholeMm": 17.96859359741211,
+      "uniformNoseMm": 8.649154663085938,
+      "detNoseMm": 7.404135704040527,
+      "uniformTargetRelativeReversals": 27,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 92,
+      "uniformWholeMm": 13.265708923339844,
+      "detWholeMm": 13.513984680175781,
+      "uniformNoseMm": 4.918254852294922,
+      "detNoseMm": 6.412991523742676,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 18
+    },
+    {
+      "subject": 93,
+      "uniformWholeMm": 18.206941604614258,
+      "detWholeMm": 17.194904327392578,
+      "uniformNoseMm": 11.19484806060791,
+      "detNoseMm": 7.71152925491333,
+      "uniformTargetRelativeReversals": 18,
+      "detTargetRelativeReversals": 19
+    },
+    {
+      "subject": 94,
+      "uniformWholeMm": 13.871146202087402,
+      "detWholeMm": 14.203458786010742,
+      "uniformNoseMm": 6.613269329071045,
+      "detNoseMm": 8.528621673583984,
+      "uniformTargetRelativeReversals": 2,
+      "detTargetRelativeReversals": 6
+    },
+    {
+      "subject": 95,
+      "uniformWholeMm": 19.76235008239746,
+      "detWholeMm": 18.603185653686523,
+      "uniformNoseMm": 11.757015228271484,
+      "detNoseMm": 11.25797176361084,
+      "uniformTargetRelativeReversals": 51,
+      "detTargetRelativeReversals": 53
+    },
+    {
+      "subject": 96,
+      "uniformWholeMm": 16.286109924316406,
+      "detWholeMm": 15.701560020446777,
+      "uniformNoseMm": 6.399068832397461,
+      "detNoseMm": 6.632117748260498,
+      "uniformTargetRelativeReversals": 28,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 98,
+      "uniformWholeMm": 16.548158645629883,
+      "detWholeMm": 17.32242202758789,
+      "uniformNoseMm": 5.799084186553955,
+      "detNoseMm": 7.416792869567871,
+      "uniformTargetRelativeReversals": 20,
+      "detTargetRelativeReversals": 22
+    },
+    {
+      "subject": 99,
+      "uniformWholeMm": 11.508637428283691,
+      "detWholeMm": 11.75193977355957,
+      "uniformNoseMm": 3.705345392227173,
+      "detNoseMm": 4.2609333992004395,
+      "uniformTargetRelativeReversals": 43,
+      "detTargetRelativeReversals": 42
+    },
+    {
+      "subject": 101,
+      "uniformWholeMm": 21.14737319946289,
+      "detWholeMm": 19.67890739440918,
+      "uniformNoseMm": 9.581023216247559,
+      "detNoseMm": 9.888862609863281,
+      "uniformTargetRelativeReversals": 41,
+      "detTargetRelativeReversals": 41
+    },
+    {
+      "subject": 102,
+      "uniformWholeMm": 13.933158874511719,
+      "detWholeMm": 17.002206802368164,
+      "uniformNoseMm": 7.875611782073975,
+      "detNoseMm": 9.532317161560059,
+      "uniformTargetRelativeReversals": 14,
+      "detTargetRelativeReversals": 16
+    },
+    {
+      "subject": 103,
+      "uniformWholeMm": 16.870634078979492,
+      "detWholeMm": 16.571203231811523,
+      "uniformNoseMm": 9.440329551696777,
+      "detNoseMm": 9.58792495727539,
+      "uniformTargetRelativeReversals": 42,
+      "detTargetRelativeReversals": 46
+    },
+    {
+      "subject": 104,
+      "uniformWholeMm": 15.93193531036377,
+      "detWholeMm": 16.137834548950195,
+      "uniformNoseMm": 6.387425422668457,
+      "detNoseMm": 6.486263275146484,
+      "uniformTargetRelativeReversals": 27,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 105,
+      "uniformWholeMm": 17.964111328125,
+      "detWholeMm": 17.263315200805664,
+      "uniformNoseMm": 8.823131561279297,
+      "detNoseMm": 7.381772518157959,
+      "uniformTargetRelativeReversals": 39,
+      "detTargetRelativeReversals": 39
+    },
+    {
+      "subject": 106,
+      "uniformWholeMm": 15.652190208435059,
+      "detWholeMm": 15.53345775604248,
+      "uniformNoseMm": 7.734450340270996,
+      "detNoseMm": 7.441284656524658,
+      "uniformTargetRelativeReversals": 11,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 107,
+      "uniformWholeMm": 16.648189544677734,
+      "detWholeMm": 17.41204071044922,
+      "uniformNoseMm": 7.790112495422363,
+      "detNoseMm": 8.790641784667969,
+      "uniformTargetRelativeReversals": 47,
+      "detTargetRelativeReversals": 48
+    },
+    {
+      "subject": 108,
+      "uniformWholeMm": 14.733648300170898,
+      "detWholeMm": 14.959396362304688,
+      "uniformNoseMm": 7.251487731933594,
+      "detNoseMm": 6.535330772399902,
+      "uniformTargetRelativeReversals": 12,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 109,
+      "uniformWholeMm": 18.552419662475586,
+      "detWholeMm": 18.84185218811035,
+      "uniformNoseMm": 9.021363258361816,
+      "detNoseMm": 9.544889450073242,
+      "uniformTargetRelativeReversals": 49,
+      "detTargetRelativeReversals": 47
+    },
+    {
+      "subject": 110,
+      "uniformWholeMm": 19.352872848510742,
+      "detWholeMm": 20.43667984008789,
+      "uniformNoseMm": 9.725293159484863,
+      "detNoseMm": 11.881486892700195,
+      "uniformTargetRelativeReversals": 42,
+      "detTargetRelativeReversals": 42
+    },
+    {
+      "subject": 111,
+      "uniformWholeMm": 19.019073486328125,
+      "detWholeMm": 20.51640510559082,
+      "uniformNoseMm": 11.487841606140137,
+      "detNoseMm": 11.538652420043945,
+      "uniformTargetRelativeReversals": 34,
+      "detTargetRelativeReversals": 32
+    },
+    {
+      "subject": 112,
+      "uniformWholeMm": 12.03896713256836,
+      "detWholeMm": 11.12387752532959,
+      "uniformNoseMm": 5.768404483795166,
+      "detNoseMm": 4.960042953491211,
+      "uniformTargetRelativeReversals": 20,
+      "detTargetRelativeReversals": 20
+    },
+    {
+      "subject": 113,
+      "uniformWholeMm": 22.775291442871094,
+      "detWholeMm": 18.698402404785156,
+      "uniformNoseMm": 15.382489204406738,
+      "detNoseMm": 10.33948802947998,
+      "uniformTargetRelativeReversals": 17,
+      "detTargetRelativeReversals": 18
+    },
+    {
+      "subject": 114,
+      "uniformWholeMm": 14.928323745727539,
+      "detWholeMm": 13.99666690826416,
+      "uniformNoseMm": 7.87186336517334,
+      "detNoseMm": 7.622523307800293,
+      "uniformTargetRelativeReversals": 16,
+      "detTargetRelativeReversals": 18
+    },
+    {
+      "subject": 115,
+      "uniformWholeMm": 17.40293312072754,
+      "detWholeMm": 15.901642799377441,
+      "uniformNoseMm": 11.057690620422363,
+      "detNoseMm": 8.276642799377441,
+      "uniformTargetRelativeReversals": 35,
+      "detTargetRelativeReversals": 35
+    },
+    {
+      "subject": 116,
+      "uniformWholeMm": 20.142202377319336,
+      "detWholeMm": 18.686336517333984,
+      "uniformNoseMm": 12.969533920288086,
+      "detNoseMm": 11.028899192810059,
+      "uniformTargetRelativeReversals": 27,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 117,
+      "uniformWholeMm": 18.2092342376709,
+      "detWholeMm": 15.347524642944336,
+      "uniformNoseMm": 10.726751327514648,
+      "detNoseMm": 9.12967300415039,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 21
+    },
+    {
+      "subject": 118,
+      "uniformWholeMm": 16.611459732055664,
+      "detWholeMm": 15.746569633483887,
+      "uniformNoseMm": 12.576160430908203,
+      "detNoseMm": 10.906983375549316,
+      "uniformTargetRelativeReversals": 28,
+      "detTargetRelativeReversals": 23
+    },
+    {
+      "subject": 119,
+      "uniformWholeMm": 12.790789604187012,
+      "detWholeMm": 12.693931579589844,
+      "uniformNoseMm": 4.428064823150635,
+      "detNoseMm": 4.2532124519348145,
+      "uniformTargetRelativeReversals": 16,
+      "detTargetRelativeReversals": 16
+    },
+    {
+      "subject": 120,
+      "uniformWholeMm": 16.9439697265625,
+      "detWholeMm": 16.799142837524414,
+      "uniformNoseMm": 9.426222801208496,
+      "detNoseMm": 9.965085983276367,
+      "uniformTargetRelativeReversals": 22,
+      "detTargetRelativeReversals": 19
+    },
+    {
+      "subject": 121,
+      "uniformWholeMm": 19.600841522216797,
+      "detWholeMm": 19.004255294799805,
+      "uniformNoseMm": 13.26217269897461,
+      "detNoseMm": 12.87281608581543,
+      "uniformTargetRelativeReversals": 42,
+      "detTargetRelativeReversals": 43
+    },
+    {
+      "subject": 122,
+      "uniformWholeMm": 19.26187515258789,
+      "detWholeMm": 18.051265716552734,
+      "uniformNoseMm": 10.288860321044922,
+      "detNoseMm": 7.972139835357666,
+      "uniformTargetRelativeReversals": 35,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 123,
+      "uniformWholeMm": 14.106134414672852,
+      "detWholeMm": 13.972023963928223,
+      "uniformNoseMm": 3.8057994842529297,
+      "detNoseMm": 3.8296608924865723,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 124,
+      "uniformWholeMm": 14.882909774780273,
+      "detWholeMm": 12.84635066986084,
+      "uniformNoseMm": 6.755004405975342,
+      "detNoseMm": 5.100805282592773,
+      "uniformTargetRelativeReversals": 27,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 125,
+      "uniformWholeMm": 21.46825408935547,
+      "detWholeMm": 22.08194351196289,
+      "uniformNoseMm": 11.268665313720703,
+      "detNoseMm": 12.382156372070312,
+      "uniformTargetRelativeReversals": 48,
+      "detTargetRelativeReversals": 48
+    },
+    {
+      "subject": 126,
+      "uniformWholeMm": 17.762943267822266,
+      "detWholeMm": 18.65496063232422,
+      "uniformNoseMm": 8.849908828735352,
+      "detNoseMm": 9.758895874023438,
+      "uniformTargetRelativeReversals": 32,
+      "detTargetRelativeReversals": 32
+    },
+    {
+      "subject": 127,
+      "uniformWholeMm": 11.352375984191895,
+      "detWholeMm": 11.39432430267334,
+      "uniformNoseMm": 3.200918197631836,
+      "detNoseMm": 3.5339081287384033,
+      "uniformTargetRelativeReversals": 36,
+      "detTargetRelativeReversals": 37
+    },
+    {
+      "subject": 128,
+      "uniformWholeMm": 16.402637481689453,
+      "detWholeMm": 17.487232208251953,
+      "uniformNoseMm": 7.812290668487549,
+      "detNoseMm": 9.988792419433594,
+      "uniformTargetRelativeReversals": 23,
+      "detTargetRelativeReversals": 21
+    },
+    {
+      "subject": 129,
+      "uniformWholeMm": 14.833883285522461,
+      "detWholeMm": 15.521879196166992,
+      "uniformNoseMm": 10.326294898986816,
+      "detNoseMm": 10.511346817016602,
+      "uniformTargetRelativeReversals": 8,
+      "detTargetRelativeReversals": 8
+    },
+    {
+      "subject": 130,
+      "uniformWholeMm": 13.684713363647461,
+      "detWholeMm": 12.133628845214844,
+      "uniformNoseMm": 6.331063270568848,
+      "detNoseMm": 4.910707950592041,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 22
+    },
+    {
+      "subject": 131,
+      "uniformWholeMm": 18.89380645751953,
+      "detWholeMm": 18.072708129882812,
+      "uniformNoseMm": 12.874540328979492,
+      "detNoseMm": 10.77981185913086,
+      "uniformTargetRelativeReversals": 40,
+      "detTargetRelativeReversals": 37
+    },
+    {
+      "subject": 132,
+      "uniformWholeMm": 14.927166938781738,
+      "detWholeMm": 14.669963836669922,
+      "uniformNoseMm": 5.4041900634765625,
+      "detNoseMm": 5.690018653869629,
+      "uniformTargetRelativeReversals": 35,
+      "detTargetRelativeReversals": 36
+    },
+    {
+      "subject": 134,
+      "uniformWholeMm": 17.571542739868164,
+      "detWholeMm": 16.131288528442383,
+      "uniformNoseMm": 8.442521095275879,
+      "detNoseMm": 6.335555076599121,
+      "uniformTargetRelativeReversals": 50,
+      "detTargetRelativeReversals": 49
+    },
+    {
+      "subject": 135,
+      "uniformWholeMm": 17.747365951538086,
+      "detWholeMm": 17.36468505859375,
+      "uniformNoseMm": 9.904223442077637,
+      "detNoseMm": 9.580039978027344,
+      "uniformTargetRelativeReversals": 19,
+      "detTargetRelativeReversals": 21
+    },
+    {
+      "subject": 136,
+      "uniformWholeMm": 13.425930976867676,
+      "detWholeMm": 12.713984489440918,
+      "uniformNoseMm": 7.753131866455078,
+      "detNoseMm": 7.375915050506592,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 137,
+      "uniformWholeMm": 13.506359100341797,
+      "detWholeMm": 13.314651489257812,
+      "uniformNoseMm": 4.46899938583374,
+      "detNoseMm": 4.7077131271362305,
+      "uniformTargetRelativeReversals": 35,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 138,
+      "uniformWholeMm": 18.492591857910156,
+      "detWholeMm": 17.582677841186523,
+      "uniformNoseMm": 10.460182189941406,
+      "detNoseMm": 9.759458541870117,
+      "uniformTargetRelativeReversals": 11,
+      "detTargetRelativeReversals": 11
+    },
+    {
+      "subject": 139,
+      "uniformWholeMm": 14.634292602539062,
+      "detWholeMm": 13.939090728759766,
+      "uniformNoseMm": 6.097565174102783,
+      "detNoseMm": 6.072782516479492,
+      "uniformTargetRelativeReversals": 29,
+      "detTargetRelativeReversals": 33
+    },
+    {
+      "subject": 140,
+      "uniformWholeMm": 15.763535499572754,
+      "detWholeMm": 14.924393653869629,
+      "uniformNoseMm": 7.27299690246582,
+      "detNoseMm": 7.47727632522583,
+      "uniformTargetRelativeReversals": 36,
+      "detTargetRelativeReversals": 37
+    },
+    {
+      "subject": 141,
+      "uniformWholeMm": 17.800506591796875,
+      "detWholeMm": 17.28508758544922,
+      "uniformNoseMm": 9.739057540893555,
+      "detNoseMm": 9.265510559082031,
+      "uniformTargetRelativeReversals": 32,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 142,
+      "uniformWholeMm": 15.768789291381836,
+      "detWholeMm": 15.37321949005127,
+      "uniformNoseMm": 5.986719131469727,
+      "detNoseMm": 6.596874237060547,
+      "uniformTargetRelativeReversals": 32,
+      "detTargetRelativeReversals": 41
+    },
+    {
+      "subject": 144,
+      "uniformWholeMm": 13.515264511108398,
+      "detWholeMm": 14.163331985473633,
+      "uniformNoseMm": 6.476987838745117,
+      "detNoseMm": 7.534755706787109,
+      "uniformTargetRelativeReversals": 16,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 145,
+      "uniformWholeMm": 16.121990203857422,
+      "detWholeMm": 16.29518699645996,
+      "uniformNoseMm": 7.800771713256836,
+      "detNoseMm": 6.47192907333374,
+      "uniformTargetRelativeReversals": 29,
+      "detTargetRelativeReversals": 30
+    },
+    {
+      "subject": 146,
+      "uniformWholeMm": 21.652441024780273,
+      "detWholeMm": 22.273483276367188,
+      "uniformNoseMm": 11.614832878112793,
+      "detNoseMm": 13.684245109558105,
+      "uniformTargetRelativeReversals": 39,
+      "detTargetRelativeReversals": 40
+    },
+    {
+      "subject": 148,
+      "uniformWholeMm": 10.375425338745117,
+      "detWholeMm": 10.188430786132812,
+      "uniformNoseMm": 3.505028486251831,
+      "detNoseMm": 3.7928357124328613,
+      "uniformTargetRelativeReversals": 18,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 149,
+      "uniformWholeMm": 13.499478340148926,
+      "detWholeMm": 14.047954559326172,
+      "uniformNoseMm": 8.017942428588867,
+      "detNoseMm": 8.204914093017578,
+      "uniformTargetRelativeReversals": 19,
+      "detTargetRelativeReversals": 20
+    },
+    {
+      "subject": 150,
+      "uniformWholeMm": 12.998176574707031,
+      "detWholeMm": 11.106035232543945,
+      "uniformNoseMm": 7.208481311798096,
+      "detNoseMm": 5.1645188331604,
+      "uniformTargetRelativeReversals": 41,
+      "detTargetRelativeReversals": 33
+    },
+    {
+      "subject": 151,
+      "uniformWholeMm": 16.08070945739746,
+      "detWholeMm": 16.384624481201172,
+      "uniformNoseMm": 10.217541694641113,
+      "detNoseMm": 10.464831352233887,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 25
+    },
+    {
+      "subject": 152,
+      "uniformWholeMm": 14.460745811462402,
+      "detWholeMm": 15.020313262939453,
+      "uniformNoseMm": 3.7937405109405518,
+      "detNoseMm": 4.998479843139648,
+      "uniformTargetRelativeReversals": 36,
+      "detTargetRelativeReversals": 35
+    },
+    {
+      "subject": 153,
+      "uniformWholeMm": 19.48387336730957,
+      "detWholeMm": 19.22600746154785,
+      "uniformNoseMm": 11.205121994018555,
+      "detNoseMm": 12.38725471496582,
+      "uniformTargetRelativeReversals": 35,
+      "detTargetRelativeReversals": 39
+    },
+    {
+      "subject": 154,
+      "uniformWholeMm": 13.944686889648438,
+      "detWholeMm": 13.415446281433105,
+      "uniformNoseMm": 5.092947006225586,
+      "detNoseMm": 5.211329936981201,
+      "uniformTargetRelativeReversals": 33,
+      "detTargetRelativeReversals": 37
+    },
+    {
+      "subject": 155,
+      "uniformWholeMm": 14.983538627624512,
+      "detWholeMm": 16.953832626342773,
+      "uniformNoseMm": 7.376313209533691,
+      "detNoseMm": 9.445718765258789,
+      "uniformTargetRelativeReversals": 4,
+      "detTargetRelativeReversals": 4
+    },
+    {
+      "subject": 156,
+      "uniformWholeMm": 12.146440505981445,
+      "detWholeMm": 11.765275955200195,
+      "uniformNoseMm": 3.772838592529297,
+      "detNoseMm": 3.9450435638427734,
+      "uniformTargetRelativeReversals": 41,
+      "detTargetRelativeReversals": 42
+    },
+    {
+      "subject": 157,
+      "uniformWholeMm": 12.510198593139648,
+      "detWholeMm": 11.866132736206055,
+      "uniformNoseMm": 5.46215295791626,
+      "detNoseMm": 4.249847888946533,
+      "uniformTargetRelativeReversals": 21,
+      "detTargetRelativeReversals": 23
+    },
+    {
+      "subject": 158,
+      "uniformWholeMm": 17.323759078979492,
+      "detWholeMm": 15.888357162475586,
+      "uniformNoseMm": 8.14771842956543,
+      "detNoseMm": 7.32596492767334,
+      "uniformTargetRelativeReversals": 28,
+      "detTargetRelativeReversals": 28
+    },
+    {
+      "subject": 159,
+      "uniformWholeMm": 13.129365921020508,
+      "detWholeMm": 13.034473419189453,
+      "uniformNoseMm": 6.185652732849121,
+      "detNoseMm": 4.615151405334473,
+      "uniformTargetRelativeReversals": 30,
+      "detTargetRelativeReversals": 30
+    },
+    {
+      "subject": 160,
+      "uniformWholeMm": 16.723743438720703,
+      "detWholeMm": 15.784578323364258,
+      "uniformNoseMm": 8.10102653503418,
+      "detNoseMm": 7.003731727600098,
+      "uniformTargetRelativeReversals": 44,
+      "detTargetRelativeReversals": 43
+    },
+    {
+      "subject": 162,
+      "uniformWholeMm": 19.339174270629883,
+      "detWholeMm": 19.140655517578125,
+      "uniformNoseMm": 12.057807922363281,
+      "detNoseMm": 11.823524475097656,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 163,
+      "uniformWholeMm": 13.355436325073242,
+      "detWholeMm": 13.53471565246582,
+      "uniformNoseMm": 3.8051557540893555,
+      "detNoseMm": 3.367746114730835,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 32
+    },
+    {
+      "subject": 164,
+      "uniformWholeMm": 17.501222610473633,
+      "detWholeMm": 17.483421325683594,
+      "uniformNoseMm": 9.476493835449219,
+      "detNoseMm": 8.963061332702637,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 22
+    },
+    {
+      "subject": 165,
+      "uniformWholeMm": 19.728649139404297,
+      "detWholeMm": 19.59402847290039,
+      "uniformNoseMm": 12.915685653686523,
+      "detNoseMm": 11.686263084411621,
+      "uniformTargetRelativeReversals": 18,
+      "detTargetRelativeReversals": 19
+    },
+    {
+      "subject": 166,
+      "uniformWholeMm": 13.22137451171875,
+      "detWholeMm": 11.365772247314453,
+      "uniformNoseMm": 7.602964401245117,
+      "detNoseMm": 5.380277156829834,
+      "uniformTargetRelativeReversals": 8,
+      "detTargetRelativeReversals": 7
+    },
+    {
+      "subject": 167,
+      "uniformWholeMm": 16.38174819946289,
+      "detWholeMm": 15.818578720092773,
+      "uniformNoseMm": 9.1121187210083,
+      "detNoseMm": 9.094884872436523,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 24
+    },
+    {
+      "subject": 168,
+      "uniformWholeMm": 17.356130599975586,
+      "detWholeMm": 16.288015365600586,
+      "uniformNoseMm": 12.342947959899902,
+      "detNoseMm": 9.833887100219727,
+      "uniformTargetRelativeReversals": 17,
+      "detTargetRelativeReversals": 15
+    },
+    {
+      "subject": 169,
+      "uniformWholeMm": 12.124485969543457,
+      "detWholeMm": 11.357711791992188,
+      "uniformNoseMm": 4.624661445617676,
+      "detNoseMm": 4.755755424499512,
+      "uniformTargetRelativeReversals": 42,
+      "detTargetRelativeReversals": 42
+    },
+    {
+      "subject": 170,
+      "uniformWholeMm": 14.560506820678711,
+      "detWholeMm": 16.077152252197266,
+      "uniformNoseMm": 8.503536224365234,
+      "detNoseMm": 9.521537780761719,
+      "uniformTargetRelativeReversals": 17,
+      "detTargetRelativeReversals": 12
+    },
+    {
+      "subject": 171,
+      "uniformWholeMm": 15.770622253417969,
+      "detWholeMm": 14.315681457519531,
+      "uniformNoseMm": 9.44969654083252,
+      "detNoseMm": 7.043548107147217,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 22
+    },
+    {
+      "subject": 172,
+      "uniformWholeMm": 15.195663452148438,
+      "detWholeMm": 14.75326156616211,
+      "uniformNoseMm": 7.953388214111328,
+      "detNoseMm": 7.919871807098389,
+      "uniformTargetRelativeReversals": 38,
+      "detTargetRelativeReversals": 36
+    },
+    {
+      "subject": 173,
+      "uniformWholeMm": 18.194992065429688,
+      "detWholeMm": 17.62871551513672,
+      "uniformNoseMm": 10.868863105773926,
+      "detNoseMm": 9.303966522216797,
+      "uniformTargetRelativeReversals": 22,
+      "detTargetRelativeReversals": 19
+    },
+    {
+      "subject": 174,
+      "uniformWholeMm": 13.506080627441406,
+      "detWholeMm": 14.916049003601074,
+      "uniformNoseMm": 3.951807975769043,
+      "detNoseMm": 5.303132057189941,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 176,
+      "uniformWholeMm": 20.756309509277344,
+      "detWholeMm": 21.661272048950195,
+      "uniformNoseMm": 11.89691162109375,
+      "detNoseMm": 12.610776901245117,
+      "uniformTargetRelativeReversals": 30,
+      "detTargetRelativeReversals": 32
+    },
+    {
+      "subject": 177,
+      "uniformWholeMm": 14.496078491210938,
+      "detWholeMm": 14.048776626586914,
+      "uniformNoseMm": 4.101480960845947,
+      "detNoseMm": 4.187933444976807,
+      "uniformTargetRelativeReversals": 33,
+      "detTargetRelativeReversals": 34
+    },
+    {
+      "subject": 178,
+      "uniformWholeMm": 17.121732711791992,
+      "detWholeMm": 15.950064659118652,
+      "uniformNoseMm": 11.3916015625,
+      "detNoseMm": 10.87863826751709,
+      "uniformTargetRelativeReversals": 28,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 179,
+      "uniformWholeMm": 18.20845603942871,
+      "detWholeMm": 15.062944412231445,
+      "uniformNoseMm": 9.74873161315918,
+      "detNoseMm": 7.01348352432251,
+      "uniformTargetRelativeReversals": 15,
+      "detTargetRelativeReversals": 13
+    },
+    {
+      "subject": 180,
+      "uniformWholeMm": 17.228893280029297,
+      "detWholeMm": 16.47791862487793,
+      "uniformNoseMm": 8.764816284179688,
+      "detNoseMm": 8.88339900970459,
+      "uniformTargetRelativeReversals": 21,
+      "detTargetRelativeReversals": 20
+    },
+    {
+      "subject": 181,
+      "uniformWholeMm": 18.897830963134766,
+      "detWholeMm": 18.949329376220703,
+      "uniformNoseMm": 12.625718116760254,
+      "detNoseMm": 11.401803970336914,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 23
+    },
+    {
+      "subject": 182,
+      "uniformWholeMm": 17.220733642578125,
+      "detWholeMm": 16.872638702392578,
+      "uniformNoseMm": 9.514084815979004,
+      "detNoseMm": 9.501847267150879,
+      "uniformTargetRelativeReversals": 23,
+      "detTargetRelativeReversals": 25
+    },
+    {
+      "subject": 183,
+      "uniformWholeMm": 12.482610702514648,
+      "detWholeMm": 11.639692306518555,
+      "uniformNoseMm": 5.758063793182373,
+      "detNoseMm": 4.976665019989014,
+      "uniformTargetRelativeReversals": 16,
+      "detTargetRelativeReversals": 16
+    },
+    {
+      "subject": 184,
+      "uniformWholeMm": 18.930213928222656,
+      "detWholeMm": 17.697546005249023,
+      "uniformNoseMm": 11.324260711669922,
+      "detNoseMm": 10.27595329284668,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 185,
+      "uniformWholeMm": 12.810493469238281,
+      "detWholeMm": 14.033088684082031,
+      "uniformNoseMm": 6.3402814865112305,
+      "detNoseMm": 7.311397552490234,
+      "uniformTargetRelativeReversals": 30,
+      "detTargetRelativeReversals": 24
+    },
+    {
+      "subject": 186,
+      "uniformWholeMm": 11.996097564697266,
+      "detWholeMm": 12.240734100341797,
+      "uniformNoseMm": 7.478894233703613,
+      "detNoseMm": 5.928702354431152,
+      "uniformTargetRelativeReversals": 20,
+      "detTargetRelativeReversals": 22
+    },
+    {
+      "subject": 187,
+      "uniformWholeMm": 16.250150680541992,
+      "detWholeMm": 15.115463256835938,
+      "uniformNoseMm": 10.653971672058105,
+      "detNoseMm": 9.455636024475098,
+      "uniformTargetRelativeReversals": 17,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 188,
+      "uniformWholeMm": 16.168882369995117,
+      "detWholeMm": 15.518274307250977,
+      "uniformNoseMm": 8.56840705871582,
+      "detNoseMm": 7.411155700683594,
+      "uniformTargetRelativeReversals": 32,
+      "detTargetRelativeReversals": 28
+    },
+    {
+      "subject": 189,
+      "uniformWholeMm": 16.893756866455078,
+      "detWholeMm": 18.738571166992188,
+      "uniformNoseMm": 9.75638198852539,
+      "detNoseMm": 12.379995346069336,
+      "uniformTargetRelativeReversals": 47,
+      "detTargetRelativeReversals": 44
+    },
+    {
+      "subject": 190,
+      "uniformWholeMm": 17.2418155670166,
+      "detWholeMm": 15.452075958251953,
+      "uniformNoseMm": 10.136711120605469,
+      "detNoseMm": 7.681332588195801,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 29
+    },
+    {
+      "subject": 191,
+      "uniformWholeMm": 15.029767990112305,
+      "detWholeMm": 15.13661003112793,
+      "uniformNoseMm": 8.720796585083008,
+      "detNoseMm": 6.629014492034912,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 21
+    },
+    {
+      "subject": 192,
+      "uniformWholeMm": 16.598247528076172,
+      "detWholeMm": 17.46330451965332,
+      "uniformNoseMm": 5.731535911560059,
+      "detNoseMm": 7.710654258728027,
+      "uniformTargetRelativeReversals": 55,
+      "detTargetRelativeReversals": 58
+    },
+    {
+      "subject": 193,
+      "uniformWholeMm": 13.893383026123047,
+      "detWholeMm": 12.861568450927734,
+      "uniformNoseMm": 7.124251842498779,
+      "detNoseMm": 5.214531898498535,
+      "uniformTargetRelativeReversals": 37,
+      "detTargetRelativeReversals": 42
+    },
+    {
+      "subject": 194,
+      "uniformWholeMm": 17.011720657348633,
+      "detWholeMm": 18.03440284729004,
+      "uniformNoseMm": 8.358728408813477,
+      "detNoseMm": 9.192933082580566,
+      "uniformTargetRelativeReversals": 49,
+      "detTargetRelativeReversals": 49
+    },
+    {
+      "subject": 195,
+      "uniformWholeMm": 14.362778663635254,
+      "detWholeMm": 13.090704917907715,
+      "uniformNoseMm": 6.293805122375488,
+      "detNoseMm": 5.5190653800964355,
+      "uniformTargetRelativeReversals": 12,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 196,
+      "uniformWholeMm": 17.966690063476562,
+      "detWholeMm": 17.877986907958984,
+      "uniformNoseMm": 7.2550530433654785,
+      "detNoseMm": 8.467729568481445,
+      "uniformTargetRelativeReversals": 30,
+      "detTargetRelativeReversals": 30
+    },
+    {
+      "subject": 197,
+      "uniformWholeMm": 15.191020965576172,
+      "detWholeMm": 16.68256378173828,
+      "uniformNoseMm": 7.871265888214111,
+      "detNoseMm": 8.04834270477295,
+      "uniformTargetRelativeReversals": 29,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 198,
+      "uniformWholeMm": 14.842108726501465,
+      "detWholeMm": 14.979782104492188,
+      "uniformNoseMm": 6.502843379974365,
+      "detNoseMm": 6.428272724151611,
+      "uniformTargetRelativeReversals": 28,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 199,
+      "uniformWholeMm": 14.386545181274414,
+      "detWholeMm": 15.206268310546875,
+      "uniformNoseMm": 10.296443939208984,
+      "detNoseMm": 9.741848945617676,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 200,
+      "uniformWholeMm": 14.26585578918457,
+      "detWholeMm": 12.918282508850098,
+      "uniformNoseMm": 4.893524169921875,
+      "detNoseMm": 3.9866902828216553,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 26
+    },
+    {
+      "subject": 201,
+      "uniformWholeMm": 16.317317962646484,
+      "detWholeMm": 15.346985816955566,
+      "uniformNoseMm": 8.50162410736084,
+      "detNoseMm": 7.877192497253418,
+      "uniformTargetRelativeReversals": 39,
+      "detTargetRelativeReversals": 35
+    },
+    {
+      "subject": 202,
+      "uniformWholeMm": 16.543970108032227,
+      "detWholeMm": 15.317302703857422,
+      "uniformNoseMm": 8.298705101013184,
+      "detNoseMm": 5.387217998504639,
+      "uniformTargetRelativeReversals": 34,
+      "detTargetRelativeReversals": 31
+    },
+    {
+      "subject": 203,
+      "uniformWholeMm": 12.924946784973145,
+      "detWholeMm": 13.46656322479248,
+      "uniformNoseMm": 4.600766181945801,
+      "detNoseMm": 5.050806045532227,
+      "uniformTargetRelativeReversals": 52,
+      "detTargetRelativeReversals": 53
+    },
+    {
+      "subject": 204,
+      "uniformWholeMm": 15.883596420288086,
+      "detWholeMm": 14.284786224365234,
+      "uniformNoseMm": 7.0955705642700195,
+      "detNoseMm": 6.46801233291626,
+      "uniformTargetRelativeReversals": 26,
+      "detTargetRelativeReversals": 28
+    },
+    {
+      "subject": 205,
+      "uniformWholeMm": 16.936445236206055,
+      "detWholeMm": 16.68263816833496,
+      "uniformNoseMm": 9.24569034576416,
+      "detNoseMm": 7.237641334533691,
+      "uniformTargetRelativeReversals": 29,
+      "detTargetRelativeReversals": 24
+    },
+    {
+      "subject": 206,
+      "uniformWholeMm": 16.88788604736328,
+      "detWholeMm": 16.395763397216797,
+      "uniformNoseMm": 9.944929122924805,
+      "detNoseMm": 9.388933181762695,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 25
+    },
+    {
+      "subject": 207,
+      "uniformWholeMm": 18.700336456298828,
+      "detWholeMm": 17.47760009765625,
+      "uniformNoseMm": 9.147018432617188,
+      "detNoseMm": 7.622574806213379,
+      "uniformTargetRelativeReversals": 38,
+      "detTargetRelativeReversals": 40
+    },
+    {
+      "subject": 208,
+      "uniformWholeMm": 15.897263526916504,
+      "detWholeMm": 16.32735252380371,
+      "uniformNoseMm": 6.0958476066589355,
+      "detNoseMm": 6.456506729125977,
+      "uniformTargetRelativeReversals": 43,
+      "detTargetRelativeReversals": 41
+    },
+    {
+      "subject": 209,
+      "uniformWholeMm": 17.369129180908203,
+      "detWholeMm": 15.595141410827637,
+      "uniformNoseMm": 9.490091323852539,
+      "detNoseMm": 5.971534729003906,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 24
+    },
+    {
+      "subject": 210,
+      "uniformWholeMm": 17.654178619384766,
+      "detWholeMm": 16.32581329345703,
+      "uniformNoseMm": 7.327996253967285,
+      "detNoseMm": 5.977230072021484,
+      "uniformTargetRelativeReversals": 41,
+      "detTargetRelativeReversals": 41
+    },
+    {
+      "subject": 211,
+      "uniformWholeMm": 14.801136016845703,
+      "detWholeMm": 14.664314270019531,
+      "uniformNoseMm": 5.7650370597839355,
+      "detNoseMm": 7.082420349121094,
+      "uniformTargetRelativeReversals": 30,
+      "detTargetRelativeReversals": 24
+    },
+    {
+      "subject": 212,
+      "uniformWholeMm": 18.80223274230957,
+      "detWholeMm": 18.63497543334961,
+      "uniformNoseMm": 9.195704460144043,
+      "detNoseMm": 9.400376319885254,
+      "uniformTargetRelativeReversals": 41,
+      "detTargetRelativeReversals": 40
+    },
+    {
+      "subject": 213,
+      "uniformWholeMm": 19.236757278442383,
+      "detWholeMm": 17.805179595947266,
+      "uniformNoseMm": 12.111013412475586,
+      "detNoseMm": 11.999157905578613,
+      "uniformTargetRelativeReversals": 16,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 215,
+      "uniformWholeMm": 12.292863845825195,
+      "detWholeMm": 11.772041320800781,
+      "uniformNoseMm": 3.5415844917297363,
+      "detNoseMm": 3.258253574371338,
+      "uniformTargetRelativeReversals": 23,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 216,
+      "uniformWholeMm": 13.213244438171387,
+      "detWholeMm": 12.59366226196289,
+      "uniformNoseMm": 8.598590850830078,
+      "detNoseMm": 7.633223533630371,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 14
+    },
+    {
+      "subject": 217,
+      "uniformWholeMm": 18.341323852539062,
+      "detWholeMm": 14.760390281677246,
+      "uniformNoseMm": 11.05844497680664,
+      "detNoseMm": 6.429366111755371,
+      "uniformTargetRelativeReversals": 36,
+      "detTargetRelativeReversals": 39
+    },
+    {
+      "subject": 218,
+      "uniformWholeMm": 16.211698532104492,
+      "detWholeMm": 16.33727264404297,
+      "uniformNoseMm": 11.331920623779297,
+      "detNoseMm": 8.889766693115234,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 15
+    },
+    {
+      "subject": 219,
+      "uniformWholeMm": 18.733232498168945,
+      "detWholeMm": 18.04746437072754,
+      "uniformNoseMm": 10.3440580368042,
+      "detNoseMm": 9.276229858398438,
+      "uniformTargetRelativeReversals": 36,
+      "detTargetRelativeReversals": 35
+    },
+    {
+      "subject": 220,
+      "uniformWholeMm": 16.63058853149414,
+      "detWholeMm": 16.760358810424805,
+      "uniformNoseMm": 11.662198066711426,
+      "detNoseMm": 9.018502235412598,
+      "uniformTargetRelativeReversals": 15,
+      "detTargetRelativeReversals": 17
+    },
+    {
+      "subject": 221,
+      "uniformWholeMm": 16.992361068725586,
+      "detWholeMm": 16.95195770263672,
+      "uniformNoseMm": 10.645561218261719,
+      "detNoseMm": 10.295395851135254,
+      "uniformTargetRelativeReversals": 12,
+      "detTargetRelativeReversals": 12
+    },
+    {
+      "subject": 222,
+      "uniformWholeMm": 14.30809211730957,
+      "detWholeMm": 13.439254760742188,
+      "uniformNoseMm": 9.839299201965332,
+      "detNoseMm": 6.9806904792785645,
+      "uniformTargetRelativeReversals": 12,
+      "detTargetRelativeReversals": 12
+    },
+    {
+      "subject": 223,
+      "uniformWholeMm": 16.16216468811035,
+      "detWholeMm": 14.73923110961914,
+      "uniformNoseMm": 11.269145011901855,
+      "detNoseMm": 9.927794456481934,
+      "uniformTargetRelativeReversals": 14,
+      "detTargetRelativeReversals": 16
+    },
+    {
+      "subject": 224,
+      "uniformWholeMm": 16.52202033996582,
+      "detWholeMm": 16.77381706237793,
+      "uniformNoseMm": 10.534011840820312,
+      "detNoseMm": 10.494590759277344,
+      "uniformTargetRelativeReversals": 17,
+      "detTargetRelativeReversals": 16
+    },
+    {
+      "subject": 225,
+      "uniformWholeMm": 13.661693572998047,
+      "detWholeMm": 14.07900619506836,
+      "uniformNoseMm": 3.5108768939971924,
+      "detNoseMm": 4.672245502471924,
+      "uniformTargetRelativeReversals": 34,
+      "detTargetRelativeReversals": 29
+    },
+    {
+      "subject": 227,
+      "uniformWholeMm": 15.528470993041992,
+      "detWholeMm": 13.611153602600098,
+      "uniformNoseMm": 9.734654426574707,
+      "detNoseMm": 5.9787678718566895,
+      "uniformTargetRelativeReversals": 18,
+      "detTargetRelativeReversals": 11
+    },
+    {
+      "subject": 228,
+      "uniformWholeMm": 16.238754272460938,
+      "detWholeMm": 15.786262512207031,
+      "uniformNoseMm": 7.763460159301758,
+      "detNoseMm": 6.7097368240356445,
+      "uniformTargetRelativeReversals": 23,
+      "detTargetRelativeReversals": 23
+    },
+    {
+      "subject": 229,
+      "uniformWholeMm": 16.495407104492188,
+      "detWholeMm": 15.956666946411133,
+      "uniformNoseMm": 10.531713485717773,
+      "detNoseMm": 9.583179473876953,
+      "uniformTargetRelativeReversals": 24,
+      "detTargetRelativeReversals": 24
+    },
+    {
+      "subject": 230,
+      "uniformWholeMm": 11.883909225463867,
+      "detWholeMm": 12.6612548828125,
+      "uniformNoseMm": 4.638418197631836,
+      "detNoseMm": 5.596341133117676,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 12
+    },
+    {
+      "subject": 231,
+      "uniformWholeMm": 12.166146278381348,
+      "detWholeMm": 11.412199974060059,
+      "uniformNoseMm": 4.701170444488525,
+      "detNoseMm": 3.9120383262634277,
+      "uniformTargetRelativeReversals": 22,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 232,
+      "uniformWholeMm": 14.300777435302734,
+      "detWholeMm": 12.16445541381836,
+      "uniformNoseMm": 6.946662902832031,
+      "detNoseMm": 4.625801086425781,
+      "uniformTargetRelativeReversals": 25,
+      "detTargetRelativeReversals": 27
+    },
+    {
+      "subject": 233,
+      "uniformWholeMm": 17.50806427001953,
+      "detWholeMm": 17.84078025817871,
+      "uniformNoseMm": 9.786312103271484,
+      "detNoseMm": 9.115962982177734,
+      "uniformTargetRelativeReversals": 61,
+      "detTargetRelativeReversals": 61
+    },
+    {
+      "subject": 234,
+      "uniformWholeMm": 15.505847930908203,
+      "detWholeMm": 15.402544021606445,
+      "uniformNoseMm": 11.520551681518555,
+      "detNoseMm": 10.822124481201172,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 12
+    },
+    {
+      "subject": 235,
+      "uniformWholeMm": 15.041885375976562,
+      "detWholeMm": 15.246954917907715,
+      "uniformNoseMm": 8.46422290802002,
+      "detNoseMm": 9.530089378356934,
+      "uniformTargetRelativeReversals": 13,
+      "detTargetRelativeReversals": 12
+    },
+    {
+      "subject": 236,
+      "uniformWholeMm": 15.472603797912598,
+      "detWholeMm": 14.703529357910156,
+      "uniformNoseMm": 9.549642562866211,
+      "detNoseMm": 8.501931190490723,
+      "uniformTargetRelativeReversals": 12,
+      "detTargetRelativeReversals": 10
+    },
+    {
+      "subject": 237,
+      "uniformWholeMm": 15.821867942810059,
+      "detWholeMm": 15.249051094055176,
+      "uniformNoseMm": 11.880539894104004,
+      "detNoseMm": 11.670398712158203,
+      "uniformTargetRelativeReversals": 16,
+      "detTargetRelativeReversals": 15
+    },
+    {
+      "subject": 238,
+      "uniformWholeMm": 14.147693634033203,
+      "detWholeMm": 13.975912094116211,
+      "uniformNoseMm": 6.039631366729736,
+      "detNoseMm": 6.017599582672119,
+      "uniformTargetRelativeReversals": 29,
+      "detTargetRelativeReversals": 24
+    },
+    {
+      "subject": 239,
+      "uniformWholeMm": 14.552783012390137,
+      "detWholeMm": 13.679941177368164,
+      "uniformNoseMm": 9.609678268432617,
+      "detNoseMm": 6.044649600982666,
+      "uniformTargetRelativeReversals": 44,
+      "detTargetRelativeReversals": 41
+    },
+    {
+      "subject": 240,
+      "uniformWholeMm": 17.709880828857422,
+      "detWholeMm": 17.63907814025879,
+      "uniformNoseMm": 6.607016563415527,
+      "detNoseMm": 7.353317737579346,
+      "uniformTargetRelativeReversals": 34,
+      "detTargetRelativeReversals": 32
+    },
+    {
+      "subject": 241,
+      "uniformWholeMm": 17.123210906982422,
+      "detWholeMm": 16.538291931152344,
+      "uniformNoseMm": 6.07382345199585,
+      "detNoseMm": 5.3301100730896,
+      "uniformTargetRelativeReversals": 37,
+      "detTargetRelativeReversals": 41
+    },
+    {
+      "subject": 242,
+      "uniformWholeMm": 17.896793365478516,
+      "detWholeMm": 16.857566833496094,
+      "uniformNoseMm": 8.896696090698242,
+      "detNoseMm": 8.13734245300293,
+      "uniformTargetRelativeReversals": 29,
+      "detTargetRelativeReversals": 34
+    },
+    {
+      "subject": 243,
+      "uniformWholeMm": 14.255800247192383,
+      "detWholeMm": 13.222512245178223,
+      "uniformNoseMm": 6.96610164642334,
+      "detNoseMm": 5.727912902832031,
+      "uniformTargetRelativeReversals": 43,
+      "detTargetRelativeReversals": 43
+    }
+  ],
+  "frameDiagnostics": [
+    {
+      "subject": 1,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        1,
+        3,
+        11,
+        19,
+        25
+      ],
+      "uniformYaw": [
+        -37.67,
+        0.65,
+        39.89,
+        0.71,
+        -37.67
+      ],
+      "detYaw": [
+        -39.94,
+        -40.1,
+        32.79,
+        30.09,
+        -39.62
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 2,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        19,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -45.47,
+        -4.64,
+        49.19,
+        -4.55,
+        -45.47
+      ],
+      "detYaw": [
+        36.01,
+        35.97,
+        22.15,
+        -38.06,
+        -46.82
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 3,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -45.04,
+        -0.8,
+        40.07,
+        -0.57,
+        -45.04
+      ],
+      "detYaw": [
+        41.29,
+        40.07,
+        40.2,
+        -44.14,
+        -43.53
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 4,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        22,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -58.37,
+        -9.89,
+        56.34,
+        -11.11,
+        -58.37
+      ],
+      "detYaw": [
+        56.34,
+        55.68,
+        -11.11,
+        -19.3,
+        -56.05
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 5,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -49.8,
+        -15.14,
+        44.0,
+        -14.17,
+        -49.8
+      ],
+      "detYaw": [
+        46.7,
+        45.42,
+        44.61,
+        -35.55,
+        -33.9
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 6,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        1,
+        2,
+        12,
+        16,
+        19
+      ],
+      "uniformYaw": [
+        -65.21,
+        -8.53,
+        39.84,
+        -7.22,
+        -65.21
+      ],
+      "detYaw": [
+        -70.17,
+        -66.45,
+        31.58,
+        29.29,
+        11.08
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 7,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        12,
+        16,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -45.11,
+        -7.49,
+        45.77,
+        -6.56,
+        -45.11
+      ],
+      "detYaw": [
+        52.81,
+        57.18,
+        -6.56,
+        -44.16,
+        -43.96
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 8,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        4,
+        13,
+        15,
+        21,
+        23
+      ],
+      "uniformYaw": [
+        -25.1,
+        -0.07,
+        61.47,
+        -0.71,
+        -25.1
+      ],
+      "detYaw": [
+        -64.28,
+        61.89,
+        61.27,
+        -0.27,
+        -7.29
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 9,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        21,
+        22
+      ],
+      "uniformYaw": [
+        -32.48,
+        0.86,
+        67.36,
+        3.53,
+        -32.48
+      ],
+      "detYaw": [
+        67.36,
+        65.93,
+        67.95,
+        8.78,
+        3.53
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 10,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -4.3,
+        52.99,
+        -6.26,
+        -75.0
+      ],
+      "detYaw": [
+        50.64,
+        51.49,
+        -0.79,
+        -23.34,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 11,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        21,
+        27
+      ],
+      "uniformYaw": [
+        -60.39,
+        -4.16,
+        51.13,
+        -6.69,
+        -60.39
+      ],
+      "detYaw": [
+        49.99,
+        51.13,
+        52.05,
+        -0.06,
+        -44.08
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 12,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        20,
+        21,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -62.17,
+        -2.42,
+        41.83,
+        -1.31,
+        -62.17
+      ],
+      "detYaw": [
+        17.38,
+        -2.22,
+        -31.82,
+        -31.86,
+        -44.79
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 13,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        23,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -42.59,
+        2.42,
+        58.42,
+        2.58,
+        -42.59
+      ],
+      "detYaw": [
+        59.09,
+        58.79,
+        -7.1,
+        -31.38,
+        -41.55
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 15,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -71.87,
+        -5.79,
+        50.63,
+        -6.37,
+        -71.87
+      ],
+      "detYaw": [
+        47.63,
+        49.08,
+        8.88,
+        -30.31,
+        -71.58
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 16,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -36.16,
+        -7.92,
+        40.75,
+        -8.04,
+        -36.16
+      ],
+      "detYaw": [
+        40.75,
+        40.75,
+        39.29,
+        -38.44,
+        -36.83
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 17,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        22,
+        23
+      ],
+      "uniformYaw": [
+        -70.76,
+        0.7,
+        52.45,
+        -0.17,
+        -70.76
+      ],
+      "detYaw": [
+        56.21,
+        52.45,
+        55.68,
+        -0.17,
+        -8.41
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 18,
+      "detected": 29,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -2.43,
+        63.16,
+        -2.92,
+        -75.0
+      ],
+      "detYaw": [
+        63.88,
+        60.12,
+        -2.74,
+        -25.36,
+        -55.84
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 19,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        20,
+        27,
+        28
+      ],
+      "uniformYaw": [
+        -68.47,
+        -7.35,
+        42.93,
+        -8.1,
+        -68.47
+      ],
+      "detYaw": [
+        40.99,
+        6.56,
+        6.48,
+        -68.97,
+        -67.55
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 20,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -55.16,
+        -3.08,
+        37.17,
+        -2.92,
+        -55.16
+      ],
+      "detYaw": [
+        62.99,
+        37.17,
+        37.18,
+        -25.01,
+        -58.8
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 21,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -58.83,
+        -11.82,
+        41.26,
+        -12.17,
+        -58.83
+      ],
+      "detYaw": [
+        41.26,
+        25.68,
+        -34.32,
+        -34.61,
+        -58.8
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 22,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        21,
+        27
+      ],
+      "uniformYaw": [
+        -33.1,
+        -2.55,
+        35.91,
+        -1.91,
+        -33.1
+      ],
+      "detYaw": [
+        36.45,
+        35.91,
+        35.31,
+        8.55,
+        -33.7
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 23,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -35.49,
+        -10.93,
+        31.5,
+        -9.99,
+        -35.49
+      ],
+      "detYaw": [
+        31.69,
+        31.5,
+        31.79,
+        -21.42,
+        -34.59
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 24,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -59.59,
+        -7.96,
+        23.91,
+        -6.83,
+        -59.59
+      ],
+      "detYaw": [
+        23.91,
+        24.28,
+        24.99,
+        -20.71,
+        -59.7
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 25,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        19,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -33.75,
+        -3.54,
+        39.42,
+        -3.62,
+        -33.75
+      ],
+      "detYaw": [
+        40.24,
+        40.45,
+        19.7,
+        -29.83,
+        -29.48
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 26,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        21,
+        22,
+        27
+      ],
+      "uniformYaw": [
+        -42.67,
+        -2.71,
+        38.69,
+        -3.42,
+        -42.67
+      ],
+      "detYaw": [
+        39.15,
+        38.69,
+        -3.99,
+        -3.42,
+        -42.24
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 27,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -35.95,
+        -0.88,
+        28.36,
+        -0.83,
+        -35.95
+      ],
+      "detYaw": [
+        28.62,
+        30.14,
+        -0.84,
+        -34.07,
+        -34.14
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 28,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        21,
+        22,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -10.26,
+        51.23,
+        -9.06,
+        -75.0
+      ],
+      "detYaw": [
+        51.4,
+        50.87,
+        -4.72,
+        -9.06,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 29,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -32.7,
+        -1.29,
+        47.64,
+        -1.28,
+        -32.7
+      ],
+      "detYaw": [
+        50.17,
+        47.64,
+        -12.05,
+        -31.41,
+        -31.49
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 30,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        0,
+        3,
+        9,
+        14,
+        29
+      ],
+      "uniformYaw": [
+        -75.0,
+        -2.54,
+        36.5,
+        -4.57,
+        -75.0
+      ],
+      "detYaw": [
+        -75.0,
+        -47.16,
+        12.61,
+        36.5,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 31,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -36.69,
+        0.15,
+        45.43,
+        -0.45,
+        -36.69
+      ],
+      "detYaw": [
+        45.43,
+        39.53,
+        13.29,
+        -28.05,
+        -39.14
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 32,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -55.76,
+        -4.9,
+        41.23,
+        -5.43,
+        -55.76
+      ],
+      "detYaw": [
+        41.23,
+        41.69,
+        13.99,
+        -56.04,
+        -57.4
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 34,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        22,
+        27
+      ],
+      "uniformYaw": [
+        -40.33,
+        -3.99,
+        68.39,
+        -3.8,
+        -40.33
+      ],
+      "detYaw": [
+        31.0,
+        68.39,
+        70.59,
+        -3.8,
+        -38.43
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 35,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -54.82,
+        -2.69,
+        26.08,
+        -2.89,
+        -54.82
+      ],
+      "detYaw": [
+        25.85,
+        26.08,
+        -2.89,
+        -27.83,
+        -57.18
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 36,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -35.84,
+        -2.81,
+        42.84,
+        -2.53,
+        -35.84
+      ],
+      "detYaw": [
+        43.2,
+        42.86,
+        44.19,
+        -33.15,
+        -37.79
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 37,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        16,
+        27
+      ],
+      "uniformYaw": [
+        -33.61,
+        -0.2,
+        40.52,
+        -0.83,
+        -33.61
+      ],
+      "detYaw": [
+        39.48,
+        40.52,
+        40.41,
+        40.31,
+        -32.88
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 38,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        23,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -64.09,
+        -9.02,
+        43.14,
+        -8.75,
+        -64.09
+      ],
+      "detYaw": [
+        43.14,
+        44.12,
+        -13.48,
+        -35.97,
+        -55.8
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 39,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        21,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -32.8,
+        -1.69,
+        62.0,
+        -1.08,
+        -32.8
+      ],
+      "detYaw": [
+        62.0,
+        63.03,
+        3.86,
+        -0.49,
+        -33.28
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 40,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        19,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -43.92,
+        -6.79,
+        39.1,
+        -7.18,
+        -43.92
+      ],
+      "detYaw": [
+        41.34,
+        39.1,
+        29.94,
+        -27.99,
+        -43.39
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 41,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -63.45,
+        -3.17,
+        40.8,
+        -4.09,
+        -63.45
+      ],
+      "detYaw": [
+        40.8,
+        42.45,
+        -33.87,
+        -34.07,
+        -64.78
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 42,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        22,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -51.18,
+        -7.75,
+        65.85,
+        -7.27,
+        -51.18
+      ],
+      "detYaw": [
+        65.85,
+        72.16,
+        -7.27,
+        -7.31,
+        -52.51
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 43,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -47.4,
+        -10.6,
+        32.08,
+        -11.03,
+        -47.4
+      ],
+      "detYaw": [
+        33.17,
+        33.24,
+        32.55,
+        -38.01,
+        -47.55
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 44,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        19,
+        21,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -32.89,
+        2.93,
+        36.86,
+        1.42,
+        -32.89
+      ],
+      "detYaw": [
+        32.63,
+        1.42,
+        1.42,
+        -34.18,
+        -32.88
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 45,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -43.18,
+        -6.26,
+        47.34,
+        -6.32,
+        -43.18
+      ],
+      "detYaw": [
+        47.51,
+        48.29,
+        -3.37,
+        -35.34,
+        -41.69
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 46,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -31.8,
+        -5.41,
+        40.64,
+        -5.02,
+        -31.8
+      ],
+      "detYaw": [
+        40.66,
+        40.64,
+        40.36,
+        -22.26,
+        -33.72
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 47,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -61.47,
+        -8.4,
+        52.97,
+        -8.99,
+        -61.47
+      ],
+      "detYaw": [
+        54.39,
+        52.97,
+        -3.12,
+        -33.11,
+        -62.54
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 48,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -24.26,
+        4.41,
+        63.29,
+        4.81,
+        -24.26
+      ],
+      "detYaw": [
+        58.28,
+        37.73,
+        -19.34,
+        -19.93,
+        -23.39
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 49,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        21,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -43.08,
+        -2.1,
+        44.03,
+        -1.21,
+        -43.08
+      ],
+      "detYaw": [
+        45.89,
+        44.03,
+        -1.24,
+        -15.41,
+        -43.56
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 50,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -56.53,
+        -3.49,
+        47.2,
+        -3.43,
+        -56.53
+      ],
+      "detYaw": [
+        48.79,
+        47.2,
+        47.83,
+        -21.77,
+        -59.4
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 51,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -46.09,
+        -3.14,
+        32.95,
+        -3.74,
+        -46.09
+      ],
+      "detYaw": [
+        33.43,
+        32.95,
+        -25.87,
+        -26.61,
+        -47.9
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 52,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        16,
+        19,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -40.05,
+        -1.94,
+        46.8,
+        0.36,
+        -40.05
+      ],
+      "detYaw": [
+        20.94,
+        28.41,
+        -1.88,
+        -40.85,
+        -37.79
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 53,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -41.0,
+        -0.61,
+        45.35,
+        -1.35,
+        -41.0
+      ],
+      "detYaw": [
+        46.27,
+        46.28,
+        42.98,
+        -40.95,
+        -39.9
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 54,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        20,
+        21,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -8.36,
+        31.04,
+        -8.19,
+        -75.0
+      ],
+      "detYaw": [
+        30.73,
+        31.04,
+        1.96,
+        2.18,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 55,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        22,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -44.63,
+        -6.22,
+        57.81,
+        -6.27,
+        -44.63
+      ],
+      "detYaw": [
+        57.81,
+        59.29,
+        -6.27,
+        -12.55,
+        -44.17
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 56,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -60.9,
+        -6.33,
+        47.59,
+        -5.95,
+        -60.9
+      ],
+      "detYaw": [
+        47.59,
+        48.95,
+        -1.87,
+        -27.54,
+        -61.18
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 57,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -38.85,
+        1.66,
+        35.54,
+        2.04,
+        -38.85
+      ],
+      "detYaw": [
+        35.35,
+        35.54,
+        35.26,
+        -37.32,
+        -36.24
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 58,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -37.13,
+        -3.98,
+        59.59,
+        -5.07,
+        -37.13
+      ],
+      "detYaw": [
+        61.07,
+        59.59,
+        64.06,
+        -25.69,
+        -24.25
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 59,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -63.13,
+        -4.34,
+        34.35,
+        -4.25,
+        -63.13
+      ],
+      "detYaw": [
+        34.35,
+        33.86,
+        -10.78,
+        -64.08,
+        -65.52
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 60,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        22,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -40.63,
+        -1.35,
+        53.0,
+        -1.87,
+        -40.63
+      ],
+      "detYaw": [
+        53.0,
+        52.64,
+        -1.87,
+        -17.46,
+        -40.77
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 61,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        0,
+        1,
+        11,
+        13,
+        20
+      ],
+      "uniformYaw": [
+        -50.71,
+        -0.39,
+        58.52,
+        0.32,
+        -50.71
+      ],
+      "detYaw": [
+        -50.71,
+        -58.74,
+        39.84,
+        59.82,
+        13.98
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 62,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -31.8,
+        -2.89,
+        32.48,
+        -3.29,
+        -31.8
+      ],
+      "detYaw": [
+        32.48,
+        33.37,
+        -20.48,
+        -19.71,
+        -31.31
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 63,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -55.33,
+        -4.44,
+        45.5,
+        -4.39,
+        -55.33
+      ],
+      "detYaw": [
+        45.02,
+        45.59,
+        12.25,
+        -41.86,
+        -55.58
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 64,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -70.59,
+        -5.9,
+        60.46,
+        -5.84,
+        -70.59
+      ],
+      "detYaw": [
+        60.46,
+        61.31,
+        -16.03,
+        -26.42,
+        -27.36
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 65,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        22,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -59.74,
+        -1.64,
+        58.47,
+        -1.8,
+        -59.74
+      ],
+      "detYaw": [
+        58.47,
+        37.39,
+        -1.8,
+        -26.35,
+        -57.58
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 66,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -49.75,
+        -12.03,
+        41.73,
+        -12.09,
+        -49.75
+      ],
+      "detYaw": [
+        39.41,
+        41.73,
+        47.37,
+        -22.1,
+        -22.63
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 67,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        19,
+        22,
+        27
+      ],
+      "uniformYaw": [
+        -47.32,
+        -5.54,
+        43.98,
+        -5.65,
+        -47.32
+      ],
+      "detYaw": [
+        38.45,
+        43.98,
+        28.39,
+        -5.65,
+        -44.86
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 68,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        22,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -12.81,
+        37.33,
+        -13.08,
+        -75.0
+      ],
+      "detYaw": [
+        37.38,
+        37.33,
+        -13.08,
+        -12.94,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 69,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        22,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -75.0,
+        -8.32,
+        33.47,
+        -9.13,
+        -75.0
+      ],
+      "detYaw": [
+        35.28,
+        34.85,
+        -9.13,
+        -37.51,
+        -40.1
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 70,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        20,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -50.46,
+        -3.8,
+        75.0,
+        -5.14,
+        -50.46
+      ],
+      "detYaw": [
+        75.0,
+        15.13,
+        -5.14,
+        -51.47,
+        -50.48
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 71,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        23,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -70.73,
+        -4.39,
+        36.26,
+        -5.78,
+        -70.73
+      ],
+      "detYaw": [
+        37.25,
+        37.0,
+        -15.14,
+        -40.05,
+        -42.22
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 72,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -56.49,
+        -0.16,
+        57.07,
+        -2.1,
+        -56.49
+      ],
+      "detYaw": [
+        66.3,
+        44.52,
+        -0.04,
+        -26.26,
+        -51.28
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 73,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -42.2,
+        -10.25,
+        51.64,
+        -9.86,
+        -42.2
+      ],
+      "detYaw": [
+        51.64,
+        53.2,
+        -18.49,
+        -19.26,
+        -40.95
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 74,
+      "detected": 27,
+      "uniformT": [
+        2,
+        7,
+        14,
+        22,
+        28
+      ],
+      "detT": [
+        9,
+        15,
+        23,
+        24,
+        28
+      ],
+      "uniformYaw": [
+        -40.76,
+        -1.11,
+        39.04,
+        -1.36,
+        -75.0
+      ],
+      "detYaw": [
+        21.08,
+        47.6,
+        -24.81,
+        -26.29,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 75,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -37.08,
+        -3.19,
+        36.59,
+        -2.68,
+        -37.08
+      ],
+      "detYaw": [
+        36.6,
+        36.59,
+        -2.23,
+        -19.83,
+        -37.52
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 76,
+      "detected": 26,
+      "uniformT": [
+        2,
+        7,
+        14,
+        22,
+        27
+      ],
+      "detT": [
+        14,
+        15,
+        19,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -35.56,
+        -9.65,
+        40.12,
+        -9.32,
+        -33.39
+      ],
+      "detYaw": [
+        40.12,
+        41.86,
+        23.64,
+        -32.22,
+        -31.68
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 77,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        22,
+        23
+      ],
+      "uniformYaw": [
+        -44.27,
+        -8.6,
+        57.73,
+        -7.22,
+        -44.27
+      ],
+      "detYaw": [
+        58.4,
+        57.73,
+        56.17,
+        -7.22,
+        -29.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 78,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -45.01,
+        -7.97,
+        45.5,
+        -10.06,
+        -45.01
+      ],
+      "detYaw": [
+        45.5,
+        45.39,
+        -1.72,
+        -43.16,
+        -46.18
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 79,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        11,
+        23,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -54.62,
+        -6.45,
+        52.85,
+        -5.78,
+        -54.62
+      ],
+      "detYaw": [
+        44.71,
+        -13.59,
+        -15.99,
+        -54.96,
+        -52.51
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 80,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        19,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -42.07,
+        -1.68,
+        44.52,
+        -1.49,
+        -42.07
+      ],
+      "detYaw": [
+        45.01,
+        44.55,
+        32.47,
+        -42.25,
+        -43.11
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 81,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        20,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -41.84,
+        -4.21,
+        48.66,
+        -5.32,
+        -41.84
+      ],
+      "detYaw": [
+        50.97,
+        49.43,
+        14.06,
+        -24.32,
+        -25.27
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 82,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -5.65,
+        38.53,
+        -5.09,
+        -75.0
+      ],
+      "detYaw": [
+        36.79,
+        38.53,
+        40.02,
+        -34.56,
+        -33.18
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 83,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        20,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -60.02,
+        -0.88,
+        70.55,
+        -2.05,
+        -60.02
+      ],
+      "detYaw": [
+        70.55,
+        72.39,
+        14.18,
+        -26.71,
+        -57.58
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 84,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -40.91,
+        -2.72,
+        50.59,
+        -2.0,
+        -40.91
+      ],
+      "detYaw": [
+        41.46,
+        31.09,
+        -2.0,
+        -36.14,
+        -46.84
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 85,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        23,
+        25
+      ],
+      "uniformYaw": [
+        -41.05,
+        -7.54,
+        36.27,
+        -8.29,
+        -41.05
+      ],
+      "detYaw": [
+        37.13,
+        36.27,
+        37.24,
+        -8.43,
+        -23.09
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 86,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        23,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -7.89,
+        48.69,
+        -8.62,
+        -75.0
+      ],
+      "detYaw": [
+        48.82,
+        48.81,
+        -21.24,
+        -48.6,
+        -49.02
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 87,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -75.0,
+        -9.07,
+        38.62,
+        -9.35,
+        -75.0
+      ],
+      "detYaw": [
+        38.11,
+        38.62,
+        38.82,
+        -20.07,
+        -20.87
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 88,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -50.86,
+        -5.82,
+        73.11,
+        -5.33,
+        -50.86
+      ],
+      "detYaw": [
+        73.11,
+        27.33,
+        -11.55,
+        -48.86,
+        -49.43
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 89,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -34.19,
+        -1.79,
+        44.67,
+        -1.93,
+        -34.19
+      ],
+      "detYaw": [
+        44.83,
+        45.76,
+        45.41,
+        -20.46,
+        -32.47
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 90,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        19,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -37.48,
+        -6.99,
+        55.0,
+        -6.34,
+        -37.48
+      ],
+      "detYaw": [
+        59.8,
+        55.0,
+        33.33,
+        -29.54,
+        -30.31
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 91,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        0,
+        14,
+        15,
+        24,
+        28
+      ],
+      "uniformYaw": [
+        -75.0,
+        -3.61,
+        40.12,
+        -4.7,
+        -75.0
+      ],
+      "detYaw": [
+        -75.0,
+        40.12,
+        42.09,
+        -19.82,
+        -74.89
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 92,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -56.93,
+        -0.06,
+        62.73,
+        -0.11,
+        -56.93
+      ],
+      "detYaw": [
+        64.77,
+        31.22,
+        -0.11,
+        -22.02,
+        -39.61
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 93,
+      "detected": 28,
+      "uniformT": [
+        0,
+        8,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        1,
+        9,
+        12,
+        24,
+        28
+      ],
+      "uniformYaw": [
+        -69.82,
+        -0.6,
+        48.56,
+        -3.08,
+        -69.82
+      ],
+      "detYaw": [
+        -70.41,
+        14.54,
+        50.72,
+        -29.72,
+        -74.35
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 94,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -50.5,
+        -8.1,
+        33.94,
+        -7.64,
+        -50.5
+      ],
+      "detYaw": [
+        33.94,
+        31.43,
+        -11.29,
+        -27.87,
+        -49.59
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 95,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -43.98,
+        -10.95,
+        44.49,
+        -9.83,
+        -43.98
+      ],
+      "detYaw": [
+        43.0,
+        44.49,
+        44.82,
+        -39.96,
+        -43.89
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 96,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -47.06,
+        -10.54,
+        45.08,
+        -10.55,
+        -47.06
+      ],
+      "detYaw": [
+        45.08,
+        45.53,
+        44.06,
+        -47.36,
+        -46.67
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 98,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -43.05,
+        -4.16,
+        56.64,
+        -4.82,
+        -43.05
+      ],
+      "detYaw": [
+        50.78,
+        56.64,
+        -25.86,
+        -27.56,
+        -45.43
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 99,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        19,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -43.7,
+        -2.47,
+        50.63,
+        -2.85,
+        -43.7
+      ],
+      "detYaw": [
+        51.38,
+        50.95,
+        17.54,
+        -24.0,
+        -42.44
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 101,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -68.6,
+        -4.42,
+        35.26,
+        -4.79,
+        -68.6
+      ],
+      "detYaw": [
+        21.92,
+        24.65,
+        -5.06,
+        -20.25,
+        -70.76
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 102,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -36.25,
+        -4.16,
+        45.03,
+        -4.27,
+        -36.25
+      ],
+      "detYaw": [
+        45.03,
+        47.68,
+        35.94,
+        -36.02,
+        -33.51
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 103,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -9.75,
+        26.52,
+        -9.82,
+        -75.0
+      ],
+      "detYaw": [
+        27.18,
+        27.39,
+        -9.82,
+        -25.28,
+        -44.92
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 104,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -41.7,
+        -8.36,
+        50.23,
+        -8.6,
+        -41.7
+      ],
+      "detYaw": [
+        49.74,
+        51.29,
+        51.28,
+        -8.45,
+        -40.93
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 105,
+      "detected": 29,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        0,
+        2,
+        8,
+        12,
+        13
+      ],
+      "uniformYaw": [
+        -45.93,
+        8.6,
+        50.15,
+        7.08,
+        -45.93
+      ],
+      "detYaw": [
+        -45.93,
+        -46.74,
+        8.59,
+        61.65,
+        56.72
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 106,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -46.76,
+        -3.81,
+        45.03,
+        -2.71,
+        -46.76
+      ],
+      "detYaw": [
+        45.03,
+        48.29,
+        -33.69,
+        -33.95,
+        -46.17
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 107,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        19,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -42.78,
+        -5.68,
+        61.04,
+        -6.13,
+        -42.78
+      ],
+      "detYaw": [
+        61.04,
+        61.22,
+        35.33,
+        -39.6,
+        -41.6
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 108,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        22,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -28.66,
+        -3.76,
+        58.1,
+        -3.06,
+        -28.66
+      ],
+      "detYaw": [
+        60.81,
+        58.1,
+        -3.06,
+        -14.01,
+        -13.81
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 109,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -48.14,
+        -3.99,
+        42.51,
+        -4.62,
+        -48.14
+      ],
+      "detYaw": [
+        42.28,
+        42.51,
+        12.38,
+        -49.61,
+        -48.7
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 110,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -54.58,
+        -1.11,
+        37.96,
+        -1.19,
+        -54.58
+      ],
+      "detYaw": [
+        37.96,
+        38.57,
+        37.78,
+        -18.34,
+        -48.11
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 111,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -75.0,
+        -4.05,
+        30.49,
+        -4.75,
+        -75.0
+      ],
+      "detYaw": [
+        30.49,
+        30.6,
+        31.02,
+        -19.9,
+        -20.38
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 112,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -3.98,
+        59.8,
+        -4.74,
+        -75.0
+      ],
+      "detYaw": [
+        53.44,
+        59.8,
+        13.81,
+        -31.88,
+        -45.78
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 113,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        19,
+        20,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -9.04,
+        43.14,
+        -10.24,
+        -75.0
+      ],
+      "detYaw": [
+        32.96,
+        7.38,
+        -23.02,
+        -56.42,
+        -52.47
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 114,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        19,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -61.07,
+        -4.05,
+        38.29,
+        -3.88,
+        -61.07
+      ],
+      "detYaw": [
+        38.29,
+        46.59,
+        19.12,
+        -12.22,
+        -60.51
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 115,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -3.19,
+        42.04,
+        -2.94,
+        -75.0
+      ],
+      "detYaw": [
+        42.04,
+        41.84,
+        -19.55,
+        -19.89,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 116,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -4.84,
+        46.89,
+        -4.79,
+        -75.0
+      ],
+      "detYaw": [
+        45.81,
+        22.44,
+        9.56,
+        -45.52,
+        -45.11
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 117,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        19,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -5.26,
+        43.84,
+        -4.92,
+        -75.0
+      ],
+      "detYaw": [
+        43.84,
+        48.64,
+        28.93,
+        -33.64,
+        -33.16
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 118,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -32.94,
+        -2.55,
+        34.59,
+        -2.94,
+        -32.94
+      ],
+      "detYaw": [
+        34.97,
+        34.59,
+        34.17,
+        -18.82,
+        -32.1
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 119,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        19,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -53.64,
+        -14.5,
+        44.6,
+        -14.69,
+        -53.64
+      ],
+      "detYaw": [
+        47.35,
+        46.92,
+        35.41,
+        -42.49,
+        -52.43
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 120,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -69.34,
+        -10.09,
+        47.69,
+        -9.46,
+        -69.34
+      ],
+      "detYaw": [
+        47.69,
+        21.08,
+        -33.12,
+        -33.11,
+        -70.74
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 121,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        22,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -64.57,
+        -10.57,
+        32.92,
+        -10.58,
+        -64.57
+      ],
+      "detYaw": [
+        33.09,
+        33.13,
+        -10.58,
+        -21.81,
+        -63.9
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 122,
+      "detected": 26,
+      "uniformT": [
+        3,
+        7,
+        14,
+        22,
+        28
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -37.04,
+        -8.46,
+        38.92,
+        -6.05,
+        -75.0
+      ],
+      "detYaw": [
+        38.92,
+        40.49,
+        38.9,
+        -40.61,
+        -39.25
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 123,
+      "detected": 29,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        0,
+        9,
+        14,
+        20,
+        28
+      ],
+      "uniformYaw": [
+        -73.57,
+        -21.68,
+        36.31,
+        -16.59,
+        -73.57
+      ],
+      "detYaw": [
+        -73.57,
+        5.9,
+        36.31,
+        6.04,
+        -68.08
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 124,
+      "detected": 29,
+      "uniformT": [
+        0,
+        7,
+        15,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        22,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -73.68,
+        -5.98,
+        53.64,
+        -6.27,
+        -73.68
+      ],
+      "detYaw": [
+        53.64,
+        45.35,
+        -6.27,
+        -25.31,
+        -51.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 125,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -42.32,
+        0.74,
+        61.99,
+        0.71,
+        -42.32
+      ],
+      "detYaw": [
+        63.58,
+        60.79,
+        -24.09,
+        -23.79,
+        -46.32
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 126,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        0,
+        14,
+        20,
+        21,
+        24
+      ],
+      "uniformYaw": [
+        -75.0,
+        -4.67,
+        44.37,
+        -6.23,
+        -75.0
+      ],
+      "detYaw": [
+        -75.0,
+        44.37,
+        9.08,
+        -6.77,
+        -32.57
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 127,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        22,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -1.3,
+        75.0,
+        -1.35,
+        -75.0
+      ],
+      "detYaw": [
+        75.0,
+        -1.35,
+        -31.25,
+        -30.87,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 128,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -59.38,
+        -2.49,
+        54.08,
+        -3.2,
+        -59.38
+      ],
+      "detYaw": [
+        54.08,
+        65.63,
+        11.14,
+        -33.9,
+        -61.04
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 129,
+      "detected": 28,
+      "uniformT": [
+        1,
+        7,
+        14,
+        22,
+        28
+      ],
+      "detT": [
+        13,
+        14,
+        19,
+        21,
+        22
+      ],
+      "uniformYaw": [
+        -39.82,
+        -9.75,
+        23.06,
+        -9.63,
+        -40.07
+      ],
+      "detYaw": [
+        22.77,
+        23.06,
+        15.09,
+        -8.57,
+        -9.63
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 130,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -4.12,
+        50.48,
+        -3.05,
+        -75.0
+      ],
+      "detYaw": [
+        49.71,
+        50.48,
+        -15.2,
+        -34.67,
+        -35.76
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 131,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -55.42,
+        3.01,
+        52.98,
+        3.13,
+        -55.42
+      ],
+      "detYaw": [
+        54.32,
+        52.98,
+        52.88,
+        -34.06,
+        -35.81
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 132,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        20,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -45.62,
+        -4.75,
+        45.97,
+        -5.07,
+        -45.62
+      ],
+      "detYaw": [
+        44.69,
+        45.97,
+        19.72,
+        -27.17,
+        -43.76
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 134,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        21,
+        22,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -32.73,
+        -0.51,
+        39.73,
+        -0.7,
+        -32.73
+      ],
+      "detYaw": [
+        -1.23,
+        -0.7,
+        -29.87,
+        -30.4,
+        -33.42
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 135,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -34.7,
+        -1.36,
+        42.43,
+        -1.41,
+        -34.7
+      ],
+      "detYaw": [
+        43.44,
+        43.44,
+        42.83,
+        -1.52,
+        -34.21
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 136,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -60.98,
+        -14.02,
+        27.3,
+        -13.09,
+        -60.98
+      ],
+      "detYaw": [
+        25.99,
+        27.3,
+        27.25,
+        -12.66,
+        -59.51
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 137,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -75.0,
+        -6.45,
+        44.91,
+        -6.73,
+        -75.0
+      ],
+      "detYaw": [
+        45.06,
+        44.91,
+        45.0,
+        -20.79,
+        -20.76
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 138,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        19,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -50.67,
+        -10.69,
+        44.62,
+        -10.83,
+        -50.67
+      ],
+      "detYaw": [
+        44.62,
+        45.65,
+        31.2,
+        -44.06,
+        -49.95
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 139,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        22,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -73.58,
+        -8.01,
+        47.08,
+        -7.32,
+        -73.58
+      ],
+      "detYaw": [
+        48.37,
+        49.57,
+        -7.32,
+        -31.58,
+        -69.06
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 140,
+      "detected": 28,
+      "uniformT": [
+        1,
+        7,
+        14,
+        22,
+        28
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -38.4,
+        -7.52,
+        71.41,
+        -6.81,
+        -38.44
+      ],
+      "detYaw": [
+        21.29,
+        71.41,
+        69.2,
+        -37.51,
+        -38.33
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 141,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -42.64,
+        0.85,
+        52.56,
+        0.25,
+        -42.64
+      ],
+      "detYaw": [
+        52.56,
+        52.4,
+        19.89,
+        -43.09,
+        -42.47
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 142,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -42.96,
+        -6.21,
+        42.05,
+        -5.67,
+        -42.96
+      ],
+      "detYaw": [
+        42.03,
+        39.89,
+        41.4,
+        -27.6,
+        -27.25
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 144,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -46.54,
+        -8.88,
+        39.78,
+        -9.0,
+        -46.54
+      ],
+      "detYaw": [
+        33.39,
+        30.25,
+        -27.33,
+        -26.96,
+        -47.61
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 145,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -44.6,
+        -4.59,
+        46.45,
+        -4.37,
+        -44.6
+      ],
+      "detYaw": [
+        46.45,
+        47.74,
+        -31.18,
+        -31.56,
+        -46.65
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 146,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -53.54,
+        -1.85,
+        50.16,
+        -1.07,
+        -53.54
+      ],
+      "detYaw": [
+        50.16,
+        25.45,
+        10.96,
+        -56.54,
+        -56.16
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 148,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -56.69,
+        -10.42,
+        35.95,
+        -11.37,
+        -56.69
+      ],
+      "detYaw": [
+        35.74,
+        35.95,
+        34.31,
+        -19.57,
+        -54.87
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 149,
+      "detected": 27,
+      "uniformT": [
+        1,
+        7,
+        14,
+        22,
+        28
+      ],
+      "detT": [
+        13,
+        16,
+        19,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -38.35,
+        -3.11,
+        30.24,
+        -4.01,
+        -33.86
+      ],
+      "detYaw": [
+        31.51,
+        30.82,
+        25.32,
+        -31.8,
+        -32.37
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 150,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -36.95,
+        -5.61,
+        42.29,
+        -4.78,
+        -36.95
+      ],
+      "detYaw": [
+        37.3,
+        42.29,
+        42.19,
+        -36.83,
+        -36.34
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 151,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        22,
+        27
+      ],
+      "uniformYaw": [
+        -34.1,
+        0.46,
+        34.99,
+        1.3,
+        -34.1
+      ],
+      "detYaw": [
+        35.93,
+        36.05,
+        35.62,
+        1.3,
+        -34.72
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 152,
+      "detected": 28,
+      "uniformT": [
+        1,
+        7,
+        14,
+        22,
+        28
+      ],
+      "detT": [
+        14,
+        19,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -49.16,
+        -2.17,
+        46.31,
+        -2.47,
+        -50.57
+      ],
+      "detYaw": [
+        46.31,
+        32.69,
+        -10.01,
+        -23.82,
+        -51.17
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 153,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -65.25,
+        -9.15,
+        48.89,
+        -9.33,
+        -65.25
+      ],
+      "detYaw": [
+        48.89,
+        41.03,
+        -24.57,
+        -24.64,
+        -66.17
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 154,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -39.95,
+        -2.49,
+        29.87,
+        -2.11,
+        -39.95
+      ],
+      "detYaw": [
+        30.45,
+        30.51,
+        30.54,
+        -38.41,
+        -38.52
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 155,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -40.23,
+        -8.68,
+        33.71,
+        -7.92,
+        -40.23
+      ],
+      "detYaw": [
+        34.63,
+        32.82,
+        33.75,
+        -24.26,
+        -41.27
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 156,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -6.67,
+        39.31,
+        -6.22,
+        -75.0
+      ],
+      "detYaw": [
+        35.02,
+        35.75,
+        -27.5,
+        -27.07,
+        -74.64
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 157,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -39.73,
+        -5.22,
+        42.67,
+        -4.98,
+        -39.73
+      ],
+      "detYaw": [
+        43.95,
+        42.67,
+        42.35,
+        -24.49,
+        -40.6
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 158,
+      "detected": 28,
+      "uniformT": [
+        1,
+        7,
+        14,
+        22,
+        28
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -50.16,
+        -7.16,
+        27.36,
+        -6.41,
+        -49.39
+      ],
+      "detYaw": [
+        27.36,
+        27.22,
+        27.07,
+        -30.43,
+        -47.64
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 159,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -58.65,
+        -7.92,
+        50.53,
+        -8.51,
+        -58.65
+      ],
+      "detYaw": [
+        49.39,
+        49.01,
+        -10.7,
+        -33.49,
+        -56.29
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 160,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        0.04,
+        45.72,
+        0.29,
+        -75.0
+      ],
+      "detYaw": [
+        46.22,
+        45.88,
+        0.29,
+        -46.78,
+        -45.95
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 162,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -3.89,
+        50.82,
+        -3.32,
+        -75.0
+      ],
+      "detYaw": [
+        50.84,
+        50.36,
+        -3.32,
+        -15.37,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 163,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -73.21,
+        -0.05,
+        54.17,
+        -0.17,
+        -73.21
+      ],
+      "detYaw": [
+        54.17,
+        53.17,
+        -0.17,
+        -42.82,
+        -42.4
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 164,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -3.1,
+        65.13,
+        -4.13,
+        -75.0
+      ],
+      "detYaw": [
+        65.13,
+        27.37,
+        -20.05,
+        -19.93,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 165,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        21,
+        22
+      ],
+      "uniformYaw": [
+        -38.08,
+        4.56,
+        52.21,
+        4.14,
+        -38.08
+      ],
+      "detYaw": [
+        53.38,
+        52.78,
+        52.69,
+        4.02,
+        4.14
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 166,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -8.7,
+        31.58,
+        -8.85,
+        -75.0
+      ],
+      "detYaw": [
+        48.49,
+        31.58,
+        31.17,
+        -34.84,
+        -40.78
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 167,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        22,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -6.33,
+        44.35,
+        -6.49,
+        -75.0
+      ],
+      "detYaw": [
+        43.76,
+        44.35,
+        -6.49,
+        -6.74,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 168,
+      "detected": 26,
+      "uniformT": [
+        2,
+        7,
+        14,
+        22,
+        27
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        23,
+        25
+      ],
+      "uniformYaw": [
+        -25.81,
+        -1.75,
+        39.67,
+        -1.13,
+        -26.85
+      ],
+      "detYaw": [
+        37.03,
+        39.67,
+        36.23,
+        -13.19,
+        -26.48
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 169,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -45.96,
+        -14.23,
+        39.37,
+        -13.2,
+        -45.96
+      ],
+      "detYaw": [
+        39.37,
+        41.44,
+        10.12,
+        -46.22,
+        -47.67
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 170,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        19,
+        20,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -51.24,
+        -0.58,
+        30.9,
+        -0.87,
+        -51.24
+      ],
+      "detYaw": [
+        22.91,
+        14.46,
+        14.31,
+        -37.41,
+        -50.74
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 171,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        23,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -4.22,
+        45.29,
+        -5.71,
+        -75.0
+      ],
+      "detYaw": [
+        44.51,
+        45.29,
+        -23.15,
+        -22.83,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 172,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -47.44,
+        -5.02,
+        46.91,
+        -5.47,
+        -47.44
+      ],
+      "detYaw": [
+        47.31,
+        48.09,
+        -5.88,
+        -54.17,
+        -50.3
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 173,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        23,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -54.39,
+        0.49,
+        47.52,
+        -0.14,
+        -54.39
+      ],
+      "detYaw": [
+        48.84,
+        45.28,
+        -5.44,
+        -18.17,
+        -54.25
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 174,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -15.31,
+        60.63,
+        -14.94,
+        -75.0
+      ],
+      "detYaw": [
+        19.11,
+        61.95,
+        19.04,
+        -52.84,
+        -54.85
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 176,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -5.58,
+        35.61,
+        -5.7,
+        -75.0
+      ],
+      "detYaw": [
+        35.61,
+        36.4,
+        -31.96,
+        -32.24,
+        -73.94
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 177,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -71.02,
+        -7.31,
+        44.34,
+        -6.86,
+        -71.02
+      ],
+      "detYaw": [
+        45.05,
+        45.03,
+        -6.86,
+        -19.67,
+        -65.76
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 178,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        20,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -75.0,
+        -12.15,
+        49.73,
+        -11.43,
+        -75.0
+      ],
+      "detYaw": [
+        50.62,
+        49.73,
+        8.05,
+        -11.5,
+        -27.14
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 179,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -71.23,
+        -8.76,
+        38.63,
+        -9.17,
+        -71.23
+      ],
+      "detYaw": [
+        38.63,
+        38.03,
+        36.34,
+        -27.41,
+        -49.92
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 180,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -28.69,
+        3.99,
+        50.7,
+        3.54,
+        -28.69
+      ],
+      "detYaw": [
+        49.51,
+        44.84,
+        -17.14,
+        -17.11,
+        -30.28
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 181,
+      "detected": 28,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -32.96,
+        -7.23,
+        40.15,
+        -5.75,
+        -32.96
+      ],
+      "detYaw": [
+        40.15,
+        39.47,
+        38.09,
+        -25.52,
+        -27.38
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 182,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        20,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -5.42,
+        43.33,
+        -4.39,
+        -75.0
+      ],
+      "detYaw": [
+        43.46,
+        18.72,
+        -25.44,
+        -25.15,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 183,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        23,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -34.68,
+        -2.5,
+        47.29,
+        -2.85,
+        -34.68
+      ],
+      "detYaw": [
+        47.29,
+        49.28,
+        -26.96,
+        -34.43,
+        -35.03
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 184,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -71.81,
+        -10.94,
+        37.0,
+        -10.91,
+        -71.81
+      ],
+      "detYaw": [
+        37.49,
+        36.71,
+        -10.91,
+        -66.51,
+        -70.56
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 185,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -50.29,
+        -6.3,
+        45.36,
+        -5.25,
+        -50.29
+      ],
+      "detYaw": [
+        45.36,
+        42.78,
+        -17.47,
+        -17.93,
+        -50.03
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 186,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -50.03,
+        -5.66,
+        46.4,
+        -5.97,
+        -50.03
+      ],
+      "detYaw": [
+        41.69,
+        49.24,
+        -24.08,
+        -47.99,
+        -53.9
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 187,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        19,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -75.0,
+        -12.82,
+        42.33,
+        -13.72,
+        -75.0
+      ],
+      "detYaw": [
+        43.93,
+        43.85,
+        33.02,
+        -13.73,
+        -29.09
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 188,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        19,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -70.2,
+        -21.78,
+        28.55,
+        -21.39,
+        -70.2
+      ],
+      "detYaw": [
+        28.64,
+        30.96,
+        0.86,
+        -24.13,
+        -68.75
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 189,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -13.01,
+        46.66,
+        -13.38,
+        -75.0
+      ],
+      "detYaw": [
+        52.71,
+        54.26,
+        11.19,
+        -39.47,
+        -38.86
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 190,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -29.55,
+        -5.16,
+        59.58,
+        -5.54,
+        -29.55
+      ],
+      "detYaw": [
+        60.62,
+        59.58,
+        58.02,
+        -15.63,
+        -26.1
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 191,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        19,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -39.89,
+        -11.3,
+        53.96,
+        -12.03,
+        -39.89
+      ],
+      "detYaw": [
+        53.96,
+        53.6,
+        27.31,
+        -38.68,
+        -37.89
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 192,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -56.16,
+        -6.77,
+        44.92,
+        -6.4,
+        -56.16
+      ],
+      "detYaw": [
+        44.92,
+        44.93,
+        11.89,
+        -33.84,
+        -59.19
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 193,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        20,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -31.31,
+        -1.48,
+        54.91,
+        0.32,
+        -31.31
+      ],
+      "detYaw": [
+        56.24,
+        55.4,
+        19.65,
+        -36.21,
+        -30.6
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 194,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        21,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -43.15,
+        -4.05,
+        53.05,
+        -4.11,
+        -43.15
+      ],
+      "detYaw": [
+        52.74,
+        51.14,
+        2.91,
+        -22.52,
+        -44.13
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 195,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -12.64,
+        43.64,
+        -10.89,
+        -75.0
+      ],
+      "detYaw": [
+        57.78,
+        43.64,
+        10.03,
+        -42.64,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 196,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -67.99,
+        -8.13,
+        61.53,
+        -6.71,
+        -67.99
+      ],
+      "detYaw": [
+        61.53,
+        28.29,
+        -21.74,
+        -21.24,
+        -65.59
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 197,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        22,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -37.15,
+        -7.89,
+        34.71,
+        -7.55,
+        -37.15
+      ],
+      "detYaw": [
+        34.71,
+        35.17,
+        -7.55,
+        -24.85,
+        -23.87
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 198,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -14.53,
+        46.78,
+        -10.36,
+        -75.0
+      ],
+      "detYaw": [
+        46.78,
+        46.93,
+        -34.93,
+        -34.63,
+        -41.43
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 199,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -29.13,
+        -3.9,
+        43.64,
+        -3.96,
+        -29.13
+      ],
+      "detYaw": [
+        42.87,
+        43.64,
+        44.44,
+        -23.29,
+        -23.39
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 200,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        16,
+        19,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -61.37,
+        -8.15,
+        36.48,
+        -7.94,
+        -61.37
+      ],
+      "detYaw": [
+        38.82,
+        30.81,
+        -8.0,
+        -26.55,
+        -60.98
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 201,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -52.73,
+        -2.15,
+        60.74,
+        -2.18,
+        -52.73
+      ],
+      "detYaw": [
+        61.0,
+        60.74,
+        -2.18,
+        -52.32,
+        -52.56
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 202,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -55.75,
+        -6.33,
+        43.1,
+        -4.25,
+        -55.75
+      ],
+      "detYaw": [
+        43.64,
+        43.1,
+        -4.84,
+        -26.67,
+        -54.19
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 203,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        21,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -34.16,
+        -2.91,
+        46.19,
+        -2.92,
+        -34.16
+      ],
+      "detYaw": [
+        47.58,
+        47.17,
+        -3.11,
+        -22.42,
+        -33.28
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 204,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -42.44,
+        -4.91,
+        50.8,
+        -3.56,
+        -42.44
+      ],
+      "detYaw": [
+        49.19,
+        50.8,
+        46.06,
+        -32.28,
+        -30.15
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 205,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        1,
+        14,
+        15,
+        21,
+        25
+      ],
+      "uniformYaw": [
+        -60.94,
+        -10.06,
+        40.6,
+        -12.5,
+        -60.94
+      ],
+      "detYaw": [
+        -61.43,
+        40.6,
+        42.84,
+        -9.04,
+        -50.89
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 206,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -33.82,
+        -3.99,
+        53.6,
+        -4.2,
+        -33.82
+      ],
+      "detYaw": [
+        52.01,
+        53.6,
+        -27.92,
+        -27.77,
+        -33.07
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 207,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -75.0,
+        -7.94,
+        61.33,
+        -8.41,
+        -75.0
+      ],
+      "detYaw": [
+        61.33,
+        63.3,
+        64.98,
+        -20.11,
+        -19.29
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 208,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        19,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -42.11,
+        -9.92,
+        31.25,
+        -9.89,
+        -42.11
+      ],
+      "detYaw": [
+        30.98,
+        32.41,
+        31.87,
+        -25.51,
+        -39.66
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 209,
+      "detected": 27,
+      "uniformT": [
+        0,
+        8,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -65.59,
+        2.08,
+        51.45,
+        -5.14,
+        -65.59
+      ],
+      "detYaw": [
+        51.15,
+        51.45,
+        -21.04,
+        -20.81,
+        -67.32
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 210,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -50.05,
+        -14.46,
+        40.09,
+        -13.98,
+        -50.05
+      ],
+      "detYaw": [
+        40.09,
+        39.72,
+        41.62,
+        -37.21,
+        -45.65
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 211,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -0.31,
+        42.28,
+        0.16,
+        -75.0
+      ],
+      "detYaw": [
+        45.03,
+        42.28,
+        -13.32,
+        -13.68,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 212,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -41.53,
+        -2.58,
+        51.03,
+        -2.62,
+        -41.53
+      ],
+      "detYaw": [
+        50.06,
+        51.83,
+        16.0,
+        -22.55,
+        -41.44
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 213,
+      "detected": 26,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        22,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -2.36,
+        54.66,
+        -2.56,
+        -75.0
+      ],
+      "detYaw": [
+        57.46,
+        54.66,
+        55.92,
+        -2.56,
+        -29.28
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 215,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        21,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -11.28,
+        52.32,
+        -10.79,
+        -75.0
+      ],
+      "detYaw": [
+        50.06,
+        52.39,
+        -5.06,
+        -23.4,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 216,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -41.04,
+        -7.28,
+        29.86,
+        -6.86,
+        -41.04
+      ],
+      "detYaw": [
+        29.99,
+        29.86,
+        30.01,
+        -40.93,
+        -42.87
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 217,
+      "detected": 27,
+      "uniformT": [
+        2,
+        7,
+        14,
+        22,
+        28
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -34.49,
+        -1.7,
+        51.94,
+        -0.94,
+        -75.0
+      ],
+      "detYaw": [
+        40.43,
+        51.94,
+        49.89,
+        -37.9,
+        -36.91
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 218,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -46.45,
+        -7.04,
+        50.31,
+        -6.52,
+        -46.45
+      ],
+      "detYaw": [
+        49.16,
+        50.31,
+        49.76,
+        -26.84,
+        -26.13
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 219,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        20,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -58.25,
+        -2.83,
+        44.72,
+        -2.77,
+        -58.25
+      ],
+      "detYaw": [
+        45.28,
+        44.72,
+        2.09,
+        -21.8,
+        -57.6
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 220,
+      "detected": 26,
+      "uniformT": [
+        2,
+        7,
+        14,
+        22,
+        27
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        23,
+        25
+      ],
+      "uniformYaw": [
+        -27.36,
+        -0.05,
+        53.38,
+        0.83,
+        -25.93
+      ],
+      "detYaw": [
+        54.36,
+        53.38,
+        51.95,
+        0.72,
+        -21.84
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 221,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -33.34,
+        -6.89,
+        33.24,
+        -6.37,
+        -33.34
+      ],
+      "detYaw": [
+        32.98,
+        33.24,
+        33.16,
+        -32.79,
+        -32.95
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 222,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -36.24,
+        -4.65,
+        49.29,
+        -4.61,
+        -36.24
+      ],
+      "detYaw": [
+        49.29,
+        48.76,
+        48.24,
+        -37.16,
+        -36.33
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 223,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -12.85,
+        25.84,
+        -12.67,
+        -75.0
+      ],
+      "detYaw": [
+        25.01,
+        25.84,
+        25.26,
+        -20.62,
+        -50.16
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 224,
+      "detected": 26,
+      "uniformT": [
+        2,
+        7,
+        14,
+        22,
+        27
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        22,
+        23
+      ],
+      "uniformYaw": [
+        -36.71,
+        -8.78,
+        48.52,
+        -9.09,
+        -35.1
+      ],
+      "detYaw": [
+        50.2,
+        48.52,
+        50.37,
+        -9.09,
+        -9.19
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 225,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -69.48,
+        -7.83,
+        39.65,
+        -7.87,
+        -69.48
+      ],
+      "detYaw": [
+        41.01,
+        40.37,
+        -20.99,
+        -20.49,
+        -68.98
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 227,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -47.47,
+        -8.48,
+        44.67,
+        -7.75,
+        -47.47
+      ],
+      "detYaw": [
+        44.67,
+        44.74,
+        -28.27,
+        -27.93,
+        -47.12
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 228,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -37.83,
+        -3.44,
+        57.67,
+        -2.85,
+        -37.83
+      ],
+      "detYaw": [
+        57.67,
+        54.12,
+        -2.98,
+        -34.72,
+        -39.43
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 229,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        23,
+        27
+      ],
+      "uniformYaw": [
+        -42.49,
+        -2.87,
+        51.4,
+        -2.93,
+        -42.49
+      ],
+      "detYaw": [
+        51.6,
+        51.4,
+        53.61,
+        -3.04,
+        -41.15
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 230,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        20,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -46.04,
+        0.39,
+        50.94,
+        0.43,
+        -46.04
+      ],
+      "detYaw": [
+        55.91,
+        23.02,
+        23.21,
+        -16.49,
+        -43.83
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 231,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        23,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -35.08,
+        -3.04,
+        42.62,
+        -3.14,
+        -35.08
+      ],
+      "detYaw": [
+        55.09,
+        54.42,
+        -19.01,
+        -18.72,
+        -35.31
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 232,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        23,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -65.45,
+        -5.46,
+        45.4,
+        -7.41,
+        -65.45
+      ],
+      "detYaw": [
+        44.01,
+        47.76,
+        -15.08,
+        -65.91,
+        -51.26
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 233,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        23,
+        24,
+        25
+      ],
+      "uniformYaw": [
+        -37.73,
+        -6.03,
+        42.84,
+        -6.12,
+        -37.73
+      ],
+      "detYaw": [
+        42.74,
+        42.84,
+        -13.62,
+        -22.9,
+        -22.73
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 234,
+      "detected": 29,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -64.02,
+        -6.45,
+        42.55,
+        -6.47,
+        -64.02
+      ],
+      "detYaw": [
+        40.56,
+        30.38,
+        -6.47,
+        -37.52,
+        -59.17
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 235,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        19,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -41.37,
+        9.94,
+        61.67,
+        9.94,
+        -41.37
+      ],
+      "detYaw": [
+        63.55,
+        40.34,
+        -10.78,
+        -10.62,
+        -43.53
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 236,
+      "detected": 24,
+      "uniformT": [
+        2,
+        7,
+        14,
+        22,
+        27
+      ],
+      "detT": [
+        13,
+        14,
+        21,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -57.46,
+        -8.83,
+        47.21,
+        -9.42,
+        -46.8
+      ],
+      "detYaw": [
+        45.33,
+        47.21,
+        -1.92,
+        -46.93,
+        -46.8
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 237,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        24,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -63.49,
+        -8.62,
+        38.58,
+        -9.62,
+        -63.49
+      ],
+      "detYaw": [
+        38.64,
+        39.18,
+        -18.3,
+        -18.81,
+        -63.32
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 238,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        16,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -75.0,
+        -8.23,
+        33.38,
+        -8.55,
+        -75.0
+      ],
+      "detYaw": [
+        42.3,
+        42.38,
+        -8.55,
+        -22.45,
+        -75.0
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 239,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        19,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -43.91,
+        -1.69,
+        51.24,
+        0.12,
+        -43.91
+      ],
+      "detYaw": [
+        49.84,
+        51.24,
+        28.49,
+        -45.71,
+        -44.67
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 240,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        20,
+        24,
+        27
+      ],
+      "uniformYaw": [
+        -74.4,
+        -7.12,
+        52.76,
+        -7.43,
+        -74.4
+      ],
+      "detYaw": [
+        52.76,
+        60.61,
+        8.9,
+        -31.26,
+        -71.97
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 241,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        22,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -39.36,
+        0.56,
+        59.84,
+        -0.15,
+        -39.36
+      ],
+      "detYaw": [
+        59.84,
+        60.13,
+        -0.15,
+        -28.6,
+        -39.32
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 242,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        23,
+        24
+      ],
+      "uniformYaw": [
+        -53.49,
+        2.95,
+        54.48,
+        2.78,
+        -53.49
+      ],
+      "detYaw": [
+        56.35,
+        54.48,
+        55.74,
+        -11.8,
+        -13.1
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    },
+    {
+      "subject": 243,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        15,
+        25,
+        27
+      ],
+      "uniformYaw": [
+        -36.72,
+        -6.96,
+        43.84,
+        -9.03,
+        -36.72
+      ],
+      "detYaw": [
+        43.78,
+        43.84,
+        41.12,
+        -22.25,
+        -37.59
+      ],
+      "injectedBlurFrames": 5,
+      "injectedEyeOcclusionFrames": 3
+    }
+  ],
+  "runtimeSec": 321.435364484787,
+  "scopeLimit": "This remains synthetic resampling from fixed multi-camera photographs, not captured smartphone video; frozen CGF-v5 local burst fusion is not included."
+}

@@ -297,3 +297,16 @@ Compared a greedy quality-weighted D-optimal five-frame selector with five evenl
 
 The job ran on an L4 worker, but MediaPipe reported its CPU accelerator and `fuseShape` ran in Node; no GPU acceleration claim is made. Frozen CGF-v5 inference and local burst fusion were not included. This is partial Wave 5 evidence and does not close the requested realistic phone sweep. Code: `research/agent2_wave5_video_sweep.py`. Result: `artifacts/agent2_colab_explorer/agent2_wave5_video_sweep_result.json`. Job: `20261227_203500_agent2_wave5_30frame_sweep_l4_r6`.
 
+
+
+## Wave 5: RDF-232 30-frame sweep and topology-gated selector (2026-12-27)
+
+Expanded the small validation pilot to the 232-subject RealDenseFace training cohort, using 1,670 source photographs from the fixed multi-camera captures. Each subject had a synthetic 30-step yaw path, scale variation, five blur spikes and three synthetic eye-line occlusions. MediaPipe detected 6,901/6,960 frames. Camera calibration was used only to map the trajectory to source photos and was absent from selector inputs. This is temporal resampling of real fixed-camera photographs, not a rendered scan or actual smartphone video.
+
+Compared five evenly spaced detected frames with a greedy quality-weighted D-optimal selector, then replayed each set through exact production `fuseShape`. On RDF-232, unguarded determinant-minus-uniform deltas were −0.327 mm whole-face RMSE [−0.465, −0.184] and −0.441 mm nose RMSE [−0.627, −0.257] (10,000 paired subject-bootstrap resamples). Uncorrected meshes had 6,544 and 6,551 target-relative triangle reversals.
+
+Both selectors then passed through the existing local Jacobian topology guard against each subject's cached B0 baseline; target labels were not used by the guard. All 464 retained predictions had zero flips. Guarded determinant-minus-uniform deltas were −0.349 mm whole-face RMSE [−0.508, −0.194] and −0.434 mm nose RMSE [−0.625, −0.248]. Mean displacement retention was 94.57% for determinant selection and 95.06% for uniform. This is a significant train-cohort result, but it is not an OOF learned-model result.
+
+A locked RDF-11 simulation used the same detector, transforms, selector and guard on 24 fixed views per subject. It detected 328/330 frames and retained zero flips across all 22 meshes. Guarded determinant-minus-uniform deltas were +0.337 mm whole-face [−0.495, +1.168] and +0.035 mm nose [−0.708, +0.574], both inconclusive. Do not promote the selector. Local burst fusion, frozen CGF-v5 inference, actual phone video, and exact 5,023-scan surface distance remain untested. MediaPipe logged its CPU accelerator; topology guarding used the L4 GPU.
+
+Evidence: `artifacts/agent2_colab_explorer/agent2_wave5_rdf232_sweep_result.json` and `agent2_wave5_rdf232_topology_guard_result.json`; locked result `agent2_wave5_rdf11_locked_guarded_result.json`. L4 jobs: `20261227_210503_agent2_wave5_rdf232_30frame_sweep` (338 s), `20261227_211227_agent2_wave5_rdf232_topology_guard_score` (completed), and `20261227_211531_agent2_wave5_rdf11_locked_sweep_guarded_r2` (32 s).

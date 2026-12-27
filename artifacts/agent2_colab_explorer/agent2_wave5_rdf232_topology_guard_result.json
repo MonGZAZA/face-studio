@@ -1,0 +1,2114 @@
+{
+  "protocol": "same frozen 232-subject detections and exact fuseShape outputs as preceding Wave 5 run; both policies pass through existing local Jacobian guard against subject B0 baseline; guard uses no target labels; all 464 retained predictions assert zero triangle flips",
+  "gpuName": "NVIDIA L4",
+  "nSubjects": 232,
+  "guardedFlipTotal": 0,
+  "meanDisplacementRetention": {
+    "uniform": 0.9506466388702393,
+    "determinant": 0.9456906914710999
+  },
+  "detMinusUniformWholeMm": {
+    "mean": -0.3493892612128422,
+    "ci95": [
+      -0.5084543218900418,
+      -0.19431490445959163
+    ]
+  },
+  "detMinusUniformNoseMm": {
+    "mean": -0.43413422539316376,
+    "ci95": [
+      -0.6246105219269621,
+      -0.247594083126249
+    ]
+  },
+  "subjects": [
+    {
+      "subject": 1,
+      "uniformWholeMm": 15.48413372039795,
+      "detWholeMm": 14.74852180480957,
+      "uniformNoseMm": 9.858297348022461,
+      "detNoseMm": 7.311868190765381,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 2,
+      "uniformWholeMm": 16.470767974853516,
+      "detWholeMm": 16.0936279296875,
+      "uniformNoseMm": 5.168141841888428,
+      "detNoseMm": 4.509281158447266,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 3,
+      "uniformWholeMm": 13.481151580810547,
+      "detWholeMm": 13.445295333862305,
+      "uniformNoseMm": 4.582876205444336,
+      "detNoseMm": 4.133111000061035,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9917736053466797
+    },
+    {
+      "subject": 4,
+      "uniformWholeMm": 15.853416442871094,
+      "detWholeMm": 17.064416885375977,
+      "uniformNoseMm": 11.287489891052246,
+      "detNoseMm": 12.947494506835938,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 5,
+      "uniformWholeMm": 16.902008056640625,
+      "detWholeMm": 16.156137466430664,
+      "uniformNoseMm": 10.107497215270996,
+      "detNoseMm": 6.536615371704102,
+      "uniformDisplacementRetention": 0.8400485515594482,
+      "detDisplacementRetention": 0.7295401096343994
+    },
+    {
+      "subject": 6,
+      "uniformWholeMm": 21.501995086669922,
+      "detWholeMm": 20.73438262939453,
+      "uniformNoseMm": 11.15876293182373,
+      "detNoseMm": 11.116986274719238,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 7,
+      "uniformWholeMm": 15.229391098022461,
+      "detWholeMm": 12.926831245422363,
+      "uniformNoseMm": 6.877844333648682,
+      "detNoseMm": 5.4161810874938965,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 8,
+      "uniformWholeMm": 17.50981903076172,
+      "detWholeMm": 17.73267364501953,
+      "uniformNoseMm": 11.479549407958984,
+      "detNoseMm": 12.365150451660156,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 9,
+      "uniformWholeMm": 11.639558792114258,
+      "detWholeMm": 11.400197982788086,
+      "uniformNoseMm": 4.84122371673584,
+      "detNoseMm": 4.447582244873047,
+      "uniformDisplacementRetention": 0.9187198877334595,
+      "detDisplacementRetention": 0.8369854688644409
+    },
+    {
+      "subject": 10,
+      "uniformWholeMm": 14.166629791259766,
+      "detWholeMm": 14.632248878479004,
+      "uniformNoseMm": 4.754890441894531,
+      "detNoseMm": 4.6608123779296875,
+      "uniformDisplacementRetention": 0.7802284955978394,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 11,
+      "uniformWholeMm": 18.275911331176758,
+      "detWholeMm": 17.22191047668457,
+      "uniformNoseMm": 10.639070510864258,
+      "detNoseMm": 8.851920127868652,
+      "uniformDisplacementRetention": 0.8305326104164124,
+      "detDisplacementRetention": 0.822201669216156
+    },
+    {
+      "subject": 12,
+      "uniformWholeMm": 13.974867820739746,
+      "detWholeMm": 14.146369934082031,
+      "uniformNoseMm": 7.467186450958252,
+      "detNoseMm": 7.643292427062988,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 13,
+      "uniformWholeMm": 18.875465393066406,
+      "detWholeMm": 17.305004119873047,
+      "uniformNoseMm": 10.470181465148926,
+      "detNoseMm": 9.689581871032715,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.91814786195755
+    },
+    {
+      "subject": 15,
+      "uniformWholeMm": 16.385520935058594,
+      "detWholeMm": 17.598962783813477,
+      "uniformNoseMm": 7.9262471199035645,
+      "detNoseMm": 10.428445816040039,
+      "uniformDisplacementRetention": 0.8808555603027344,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 16,
+      "uniformWholeMm": 18.96670913696289,
+      "detWholeMm": 18.038110733032227,
+      "uniformNoseMm": 10.099775314331055,
+      "detNoseMm": 10.348024368286133,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 17,
+      "uniformWholeMm": 13.088663101196289,
+      "detWholeMm": 12.61301040649414,
+      "uniformNoseMm": 6.775331497192383,
+      "detNoseMm": 7.012021541595459,
+      "uniformDisplacementRetention": 0.9440385699272156,
+      "detDisplacementRetention": 0.9482333660125732
+    },
+    {
+      "subject": 18,
+      "uniformWholeMm": 16.569721221923828,
+      "detWholeMm": 15.456281661987305,
+      "uniformNoseMm": 8.103983879089355,
+      "detNoseMm": 6.111408233642578,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 19,
+      "uniformWholeMm": 12.857002258300781,
+      "detWholeMm": 12.1083345413208,
+      "uniformNoseMm": 3.2844135761260986,
+      "detNoseMm": 3.144453763961792,
+      "uniformDisplacementRetention": 0.965168297290802,
+      "detDisplacementRetention": 0.937385618686676
+    },
+    {
+      "subject": 20,
+      "uniformWholeMm": 18.679092407226562,
+      "detWholeMm": 17.166669845581055,
+      "uniformNoseMm": 13.33588981628418,
+      "detNoseMm": 11.949213027954102,
+      "uniformDisplacementRetention": 0.8158568143844604,
+      "detDisplacementRetention": 0.6930657029151917
+    },
+    {
+      "subject": 21,
+      "uniformWholeMm": 13.375500679016113,
+      "detWholeMm": 11.73117446899414,
+      "uniformNoseMm": 5.339519500732422,
+      "detNoseMm": 4.388498306274414,
+      "uniformDisplacementRetention": 0.9344646334648132,
+      "detDisplacementRetention": 0.8170885443687439
+    },
+    {
+      "subject": 22,
+      "uniformWholeMm": 17.405780792236328,
+      "detWholeMm": 18.662818908691406,
+      "uniformNoseMm": 12.796758651733398,
+      "detNoseMm": 14.124917984008789,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 23,
+      "uniformWholeMm": 12.581296920776367,
+      "detWholeMm": 13.503436088562012,
+      "uniformNoseMm": 6.277813911437988,
+      "detNoseMm": 7.3801798820495605,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 24,
+      "uniformWholeMm": 20.119016647338867,
+      "detWholeMm": 15.778355598449707,
+      "uniformNoseMm": 12.323244094848633,
+      "detNoseMm": 7.817121505737305,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.7342112064361572
+    },
+    {
+      "subject": 25,
+      "uniformWholeMm": 12.220335960388184,
+      "detWholeMm": 12.052867889404297,
+      "uniformNoseMm": 4.78523063659668,
+      "detNoseMm": 4.090902328491211,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 26,
+      "uniformWholeMm": 16.37595558166504,
+      "detWholeMm": 16.486112594604492,
+      "uniformNoseMm": 9.69417953491211,
+      "detNoseMm": 9.646367073059082,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 27,
+      "uniformWholeMm": 15.775843620300293,
+      "detWholeMm": 15.182209014892578,
+      "uniformNoseMm": 7.554403305053711,
+      "detNoseMm": 6.625028610229492,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 28,
+      "uniformWholeMm": 16.81108283996582,
+      "detWholeMm": 16.75651741027832,
+      "uniformNoseMm": 8.187885284423828,
+      "detNoseMm": 8.100034713745117,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 29,
+      "uniformWholeMm": 14.717253684997559,
+      "detWholeMm": 12.424823760986328,
+      "uniformNoseMm": 6.130572319030762,
+      "detNoseMm": 4.582383632659912,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.836489737033844
+    },
+    {
+      "subject": 30,
+      "uniformWholeMm": 13.807516098022461,
+      "detWholeMm": 13.479114532470703,
+      "uniformNoseMm": 4.567197322845459,
+      "detNoseMm": 4.386822700500488,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9388394355773926
+    },
+    {
+      "subject": 31,
+      "uniformWholeMm": 17.870433807373047,
+      "detWholeMm": 16.889631271362305,
+      "uniformNoseMm": 8.010887145996094,
+      "detNoseMm": 9.235054016113281,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 32,
+      "uniformWholeMm": 13.43448543548584,
+      "detWholeMm": 11.919301986694336,
+      "uniformNoseMm": 8.320638656616211,
+      "detNoseMm": 7.512487888336182,
+      "uniformDisplacementRetention": 0.7765164375305176,
+      "detDisplacementRetention": 0.8393679857254028
+    },
+    {
+      "subject": 34,
+      "uniformWholeMm": 17.700254440307617,
+      "detWholeMm": 17.586074829101562,
+      "uniformNoseMm": 11.196739196777344,
+      "detNoseMm": 10.700797080993652,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 35,
+      "uniformWholeMm": 12.722023010253906,
+      "detWholeMm": 12.380147933959961,
+      "uniformNoseMm": 6.2501091957092285,
+      "detNoseMm": 6.482816696166992,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 36,
+      "uniformWholeMm": 11.937980651855469,
+      "detWholeMm": 12.82865047454834,
+      "uniformNoseMm": 5.184690952301025,
+      "detNoseMm": 4.192622661590576,
+      "uniformDisplacementRetention": 0.9262390732765198,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 37,
+      "uniformWholeMm": 19.268821716308594,
+      "detWholeMm": 19.433883666992188,
+      "uniformNoseMm": 13.159040451049805,
+      "detNoseMm": 14.204520225524902,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9917736053466797
+    },
+    {
+      "subject": 38,
+      "uniformWholeMm": 19.324037551879883,
+      "detWholeMm": 16.767498016357422,
+      "uniformNoseMm": 9.350784301757812,
+      "detNoseMm": 7.373353958129883,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 39,
+      "uniformWholeMm": 17.71161460876465,
+      "detWholeMm": 18.046546936035156,
+      "uniformNoseMm": 7.283008098602295,
+      "detNoseMm": 7.6723246574401855,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 40,
+      "uniformWholeMm": 18.338729858398438,
+      "detWholeMm": 15.15733528137207,
+      "uniformNoseMm": 10.737001419067383,
+      "detNoseMm": 8.961341857910156,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.769909679889679
+    },
+    {
+      "subject": 41,
+      "uniformWholeMm": 15.127863883972168,
+      "detWholeMm": 15.142463684082031,
+      "uniformNoseMm": 8.284589767456055,
+      "detNoseMm": 8.359681129455566,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 42,
+      "uniformWholeMm": 15.16142749786377,
+      "detWholeMm": 15.69658374786377,
+      "uniformNoseMm": 5.290029048919678,
+      "detNoseMm": 5.550632953643799,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 43,
+      "uniformWholeMm": 13.658376693725586,
+      "detWholeMm": 14.473672866821289,
+      "uniformNoseMm": 6.1710686683654785,
+      "detNoseMm": 6.99238395690918,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 44,
+      "uniformWholeMm": 18.66937828063965,
+      "detWholeMm": 18.322998046875,
+      "uniformNoseMm": 12.474459648132324,
+      "detNoseMm": 11.71152114868164,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 45,
+      "uniformWholeMm": 18.410905838012695,
+      "detWholeMm": 17.73909568786621,
+      "uniformNoseMm": 10.562501907348633,
+      "detNoseMm": 8.804150581359863,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 46,
+      "uniformWholeMm": 16.956192016601562,
+      "detWholeMm": 17.446243286132812,
+      "uniformNoseMm": 8.658554077148438,
+      "detNoseMm": 8.511771202087402,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 47,
+      "uniformWholeMm": 20.288686752319336,
+      "detWholeMm": 19.185766220092773,
+      "uniformNoseMm": 8.983580589294434,
+      "detNoseMm": 8.06987190246582,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 48,
+      "uniformWholeMm": 13.04537296295166,
+      "detWholeMm": 15.855822563171387,
+      "uniformNoseMm": 8.486739158630371,
+      "detNoseMm": 7.6099677085876465,
+      "uniformDisplacementRetention": 0.9539839625358582,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 49,
+      "uniformWholeMm": 14.435449600219727,
+      "detWholeMm": 14.163495063781738,
+      "uniformNoseMm": 7.223506450653076,
+      "detNoseMm": 6.589627265930176,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 50,
+      "uniformWholeMm": 14.651355743408203,
+      "detWholeMm": 14.711441040039062,
+      "uniformNoseMm": 5.789070129394531,
+      "detNoseMm": 5.985086441040039,
+      "uniformDisplacementRetention": 0.9322201013565063,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 51,
+      "uniformWholeMm": 11.655102729797363,
+      "detWholeMm": 12.91939640045166,
+      "uniformNoseMm": 4.783164978027344,
+      "detNoseMm": 7.088606357574463,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 52,
+      "uniformWholeMm": 17.700336456298828,
+      "detWholeMm": 14.948423385620117,
+      "uniformNoseMm": 15.020999908447266,
+      "detNoseMm": 11.727487564086914,
+      "uniformDisplacementRetention": 0.9932692646980286,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 53,
+      "uniformWholeMm": 15.887146949768066,
+      "detWholeMm": 18.540348052978516,
+      "uniformNoseMm": 7.4023871421813965,
+      "detNoseMm": 9.822391510009766,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 54,
+      "uniformWholeMm": 16.839597702026367,
+      "detWholeMm": 17.78133773803711,
+      "uniformNoseMm": 10.739171981811523,
+      "detNoseMm": 9.274395942687988,
+      "uniformDisplacementRetention": 0.9151986241340637,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 55,
+      "uniformWholeMm": 18.531055450439453,
+      "detWholeMm": 19.040218353271484,
+      "uniformNoseMm": 9.793099403381348,
+      "detNoseMm": 9.908918380737305,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 56,
+      "uniformWholeMm": 17.821054458618164,
+      "detWholeMm": 19.429946899414062,
+      "uniformNoseMm": 7.30348014831543,
+      "detNoseMm": 8.889764785766602,
+      "uniformDisplacementRetention": 0.7853363752365112,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 57,
+      "uniformWholeMm": 18.348304748535156,
+      "detWholeMm": 20.107290267944336,
+      "uniformNoseMm": 7.477187156677246,
+      "detNoseMm": 9.064519882202148,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 58,
+      "uniformWholeMm": 13.721251487731934,
+      "detWholeMm": 12.162223815917969,
+      "uniformNoseMm": 7.969338893890381,
+      "detNoseMm": 6.069605350494385,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9115474820137024
+    },
+    {
+      "subject": 59,
+      "uniformWholeMm": 19.98886489868164,
+      "detWholeMm": 19.71024513244629,
+      "uniformNoseMm": 10.809028625488281,
+      "detNoseMm": 10.601924896240234,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 60,
+      "uniformWholeMm": 17.158071517944336,
+      "detWholeMm": 16.37200355529785,
+      "uniformNoseMm": 9.639512062072754,
+      "detNoseMm": 9.266521453857422,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9376766085624695
+    },
+    {
+      "subject": 61,
+      "uniformWholeMm": 14.603114128112793,
+      "detWholeMm": 12.96750545501709,
+      "uniformNoseMm": 4.983004093170166,
+      "detNoseMm": 5.379800796508789,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.8620441555976868
+    },
+    {
+      "subject": 62,
+      "uniformWholeMm": 18.607402801513672,
+      "detWholeMm": 17.586137771606445,
+      "uniformNoseMm": 11.960820198059082,
+      "detNoseMm": 12.25566291809082,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 63,
+      "uniformWholeMm": 18.992263793945312,
+      "detWholeMm": 17.035192489624023,
+      "uniformNoseMm": 12.19031810760498,
+      "detNoseMm": 8.694601058959961,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 64,
+      "uniformWholeMm": 16.36415672302246,
+      "detWholeMm": 15.327878952026367,
+      "uniformNoseMm": 7.3538994789123535,
+      "detNoseMm": 7.936398506164551,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9318618178367615
+    },
+    {
+      "subject": 65,
+      "uniformWholeMm": 11.789961814880371,
+      "detWholeMm": 10.682367324829102,
+      "uniformNoseMm": 3.363440990447998,
+      "detNoseMm": 3.7205257415771484,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 66,
+      "uniformWholeMm": 15.5879487991333,
+      "detWholeMm": 16.385374069213867,
+      "uniformNoseMm": 7.41612434387207,
+      "detNoseMm": 6.876181602478027,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 67,
+      "uniformWholeMm": 16.59929847717285,
+      "detWholeMm": 18.04751968383789,
+      "uniformNoseMm": 7.990212917327881,
+      "detNoseMm": 8.018041610717773,
+      "uniformDisplacementRetention": 0.9332901239395142,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 68,
+      "uniformWholeMm": 16.45048713684082,
+      "detWholeMm": 16.3752498626709,
+      "uniformNoseMm": 9.32260799407959,
+      "detNoseMm": 10.305466651916504,
+      "uniformDisplacementRetention": 0.8390669226646423,
+      "detDisplacementRetention": 0.8820887207984924
+    },
+    {
+      "subject": 69,
+      "uniformWholeMm": 17.11419105529785,
+      "detWholeMm": 16.3697509765625,
+      "uniformNoseMm": 9.1107759475708,
+      "detNoseMm": 8.922237396240234,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 70,
+      "uniformWholeMm": 16.16092872619629,
+      "detWholeMm": 17.090858459472656,
+      "uniformNoseMm": 7.556368827819824,
+      "detNoseMm": 8.411872863769531,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 71,
+      "uniformWholeMm": 13.089037895202637,
+      "detWholeMm": 13.157005310058594,
+      "uniformNoseMm": 6.220254898071289,
+      "detNoseMm": 6.6307501792907715,
+      "uniformDisplacementRetention": 0.7584497332572937,
+      "detDisplacementRetention": 0.7975453734397888
+    },
+    {
+      "subject": 72,
+      "uniformWholeMm": 14.21261978149414,
+      "detWholeMm": 15.29205322265625,
+      "uniformNoseMm": 9.295717239379883,
+      "detNoseMm": 10.567619323730469,
+      "uniformDisplacementRetention": 0.8407697677612305,
+      "detDisplacementRetention": 0.8278506398200989
+    },
+    {
+      "subject": 73,
+      "uniformWholeMm": 16.595108032226562,
+      "detWholeMm": 15.070782661437988,
+      "uniformNoseMm": 10.316137313842773,
+      "detNoseMm": 6.858545303344727,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 74,
+      "uniformWholeMm": 18.03683853149414,
+      "detWholeMm": 17.207504272460938,
+      "uniformNoseMm": 8.750214576721191,
+      "detNoseMm": 9.93593692779541,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.7570857405662537
+    },
+    {
+      "subject": 75,
+      "uniformWholeMm": 16.714109420776367,
+      "detWholeMm": 16.315269470214844,
+      "uniformNoseMm": 10.51029109954834,
+      "detNoseMm": 9.225305557250977,
+      "uniformDisplacementRetention": 0.8004685640335083,
+      "detDisplacementRetention": 0.7788811326026917
+    },
+    {
+      "subject": 76,
+      "uniformWholeMm": 18.30878257751465,
+      "detWholeMm": 18.871519088745117,
+      "uniformNoseMm": 10.845624923706055,
+      "detNoseMm": 9.639459609985352,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 77,
+      "uniformWholeMm": 14.988130569458008,
+      "detWholeMm": 16.620542526245117,
+      "uniformNoseMm": 7.11873722076416,
+      "detNoseMm": 8.945908546447754,
+      "uniformDisplacementRetention": 0.8130654096603394,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 78,
+      "uniformWholeMm": 14.404677391052246,
+      "detWholeMm": 15.174245834350586,
+      "uniformNoseMm": 7.522751808166504,
+      "detNoseMm": 9.362686157226562,
+      "uniformDisplacementRetention": 0.7525758743286133,
+      "detDisplacementRetention": 0.8048864006996155
+    },
+    {
+      "subject": 79,
+      "uniformWholeMm": 18.247791290283203,
+      "detWholeMm": 17.56273078918457,
+      "uniformNoseMm": 9.08446216583252,
+      "detNoseMm": 8.119545936584473,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 80,
+      "uniformWholeMm": 15.971597671508789,
+      "detWholeMm": 16.52193832397461,
+      "uniformNoseMm": 8.901834487915039,
+      "detNoseMm": 9.099075317382812,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9887821078300476
+    },
+    {
+      "subject": 81,
+      "uniformWholeMm": 12.968910217285156,
+      "detWholeMm": 14.203388214111328,
+      "uniformNoseMm": 6.306572914123535,
+      "detNoseMm": 5.756340980529785,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 82,
+      "uniformWholeMm": 17.84231185913086,
+      "detWholeMm": 19.281558990478516,
+      "uniformNoseMm": 7.986631870269775,
+      "detNoseMm": 10.038599014282227,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9498468637466431
+    },
+    {
+      "subject": 83,
+      "uniformWholeMm": 12.70473861694336,
+      "detWholeMm": 13.391200065612793,
+      "uniformNoseMm": 3.7667078971862793,
+      "detNoseMm": 3.7586023807525635,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9576446413993835
+    },
+    {
+      "subject": 84,
+      "uniformWholeMm": 10.251575469970703,
+      "detWholeMm": 10.927560806274414,
+      "uniformNoseMm": 3.8043646812438965,
+      "detNoseMm": 3.516530752182007,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 85,
+      "uniformWholeMm": 17.61252784729004,
+      "detWholeMm": 18.208425521850586,
+      "uniformNoseMm": 10.921438217163086,
+      "detNoseMm": 11.486534118652344,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 86,
+      "uniformWholeMm": 15.660743713378906,
+      "detWholeMm": 13.806922912597656,
+      "uniformNoseMm": 9.823587417602539,
+      "detNoseMm": 6.401864051818848,
+      "uniformDisplacementRetention": 0.7388013601303101,
+      "detDisplacementRetention": 0.9754452705383301
+    },
+    {
+      "subject": 87,
+      "uniformWholeMm": 15.34939193725586,
+      "detWholeMm": 14.417357444763184,
+      "uniformNoseMm": 5.13266134262085,
+      "detNoseMm": 4.445191383361816,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 88,
+      "uniformWholeMm": 21.790454864501953,
+      "detWholeMm": 18.523635864257812,
+      "uniformNoseMm": 17.14644432067871,
+      "detNoseMm": 12.971219062805176,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 89,
+      "uniformWholeMm": 13.042121887207031,
+      "detWholeMm": 13.919511795043945,
+      "uniformNoseMm": 4.193016529083252,
+      "detNoseMm": 5.249701499938965,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9910256862640381
+    },
+    {
+      "subject": 90,
+      "uniformWholeMm": 15.540655136108398,
+      "detWholeMm": 16.701580047607422,
+      "uniformNoseMm": 7.4735426902771,
+      "detNoseMm": 7.951991558074951,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 91,
+      "uniformWholeMm": 16.79869842529297,
+      "detWholeMm": 15.71623706817627,
+      "uniformNoseMm": 8.588092803955078,
+      "detNoseMm": 7.355743408203125,
+      "uniformDisplacementRetention": 0.8311781287193298,
+      "detDisplacementRetention": 0.8197342157363892
+    },
+    {
+      "subject": 92,
+      "uniformWholeMm": 12.883939743041992,
+      "detWholeMm": 13.513984680175781,
+      "uniformNoseMm": 4.918254852294922,
+      "detNoseMm": 6.412991523742676,
+      "uniformDisplacementRetention": 0.9494435787200928,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 93,
+      "uniformWholeMm": 15.71461296081543,
+      "detWholeMm": 14.710382461547852,
+      "uniformNoseMm": 8.058768272399902,
+      "detNoseMm": 6.19155216217041,
+      "uniformDisplacementRetention": 0.7720763683319092,
+      "detDisplacementRetention": 0.7618364095687866
+    },
+    {
+      "subject": 94,
+      "uniformWholeMm": 13.41417407989502,
+      "detWholeMm": 14.203458786010742,
+      "uniformNoseMm": 6.613269329071045,
+      "detNoseMm": 8.528621673583984,
+      "uniformDisplacementRetention": 0.9422950744628906,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 95,
+      "uniformWholeMm": 19.76235008239746,
+      "detWholeMm": 18.603185653686523,
+      "uniformNoseMm": 11.757015228271484,
+      "detNoseMm": 11.25797176361084,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 96,
+      "uniformWholeMm": 16.286109924316406,
+      "detWholeMm": 15.701560020446777,
+      "uniformNoseMm": 6.399068832397461,
+      "detNoseMm": 6.632117748260498,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 98,
+      "uniformWholeMm": 16.548158645629883,
+      "detWholeMm": 15.564112663269043,
+      "uniformNoseMm": 5.799084186553955,
+      "detNoseMm": 6.131134510040283,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.792283833026886
+    },
+    {
+      "subject": 99,
+      "uniformWholeMm": 11.508637428283691,
+      "detWholeMm": 11.75193977355957,
+      "uniformNoseMm": 3.705345392227173,
+      "detNoseMm": 4.2609333992004395,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 101,
+      "uniformWholeMm": 20.309579849243164,
+      "detWholeMm": 19.67890739440918,
+      "uniformNoseMm": 9.581023216247559,
+      "detNoseMm": 9.888862609863281,
+      "uniformDisplacementRetention": 0.9338683485984802,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 102,
+      "uniformWholeMm": 13.933158874511719,
+      "detWholeMm": 15.333710670471191,
+      "uniformNoseMm": 7.875611782073975,
+      "detNoseMm": 9.494054794311523,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.8493220806121826
+    },
+    {
+      "subject": 103,
+      "uniformWholeMm": 15.15481948852539,
+      "detWholeMm": 15.76695442199707,
+      "uniformNoseMm": 9.440329551696777,
+      "detNoseMm": 9.58792495727539,
+      "uniformDisplacementRetention": 0.8607026934623718,
+      "detDisplacementRetention": 0.9209892749786377
+    },
+    {
+      "subject": 104,
+      "uniformWholeMm": 15.93193531036377,
+      "detWholeMm": 16.137834548950195,
+      "uniformNoseMm": 6.387425422668457,
+      "detNoseMm": 6.486263275146484,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 105,
+      "uniformWholeMm": 17.964111328125,
+      "detWholeMm": 17.263315200805664,
+      "uniformNoseMm": 8.823131561279297,
+      "detNoseMm": 7.381772518157959,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 106,
+      "uniformWholeMm": 15.652190208435059,
+      "detWholeMm": 15.53345775604248,
+      "uniformNoseMm": 7.734450340270996,
+      "detNoseMm": 7.441284656524658,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 107,
+      "uniformWholeMm": 16.648189544677734,
+      "detWholeMm": 17.41204071044922,
+      "uniformNoseMm": 7.790112495422363,
+      "detNoseMm": 8.790641784667969,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 108,
+      "uniformWholeMm": 14.733648300170898,
+      "detWholeMm": 14.959396362304688,
+      "uniformNoseMm": 7.251487731933594,
+      "detNoseMm": 6.535330772399902,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 109,
+      "uniformWholeMm": 18.552419662475586,
+      "detWholeMm": 18.84185218811035,
+      "uniformNoseMm": 9.021363258361816,
+      "detNoseMm": 9.544889450073242,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 110,
+      "uniformWholeMm": 19.352872848510742,
+      "detWholeMm": 20.43667984008789,
+      "uniformNoseMm": 9.725293159484863,
+      "detNoseMm": 11.881486892700195,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 111,
+      "uniformWholeMm": 19.019073486328125,
+      "detWholeMm": 20.51640510559082,
+      "uniformNoseMm": 11.487841606140137,
+      "detNoseMm": 11.538652420043945,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 112,
+      "uniformWholeMm": 12.03896713256836,
+      "detWholeMm": 11.12387752532959,
+      "uniformNoseMm": 5.768404483795166,
+      "detNoseMm": 4.960042953491211,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 113,
+      "uniformWholeMm": 22.775291442871094,
+      "detWholeMm": 18.698402404785156,
+      "uniformNoseMm": 15.382489204406738,
+      "detNoseMm": 10.33948802947998,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 114,
+      "uniformWholeMm": 14.928323745727539,
+      "detWholeMm": 13.99666690826416,
+      "uniformNoseMm": 7.87186336517334,
+      "detNoseMm": 7.622523307800293,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 115,
+      "uniformWholeMm": 17.40293312072754,
+      "detWholeMm": 15.901642799377441,
+      "uniformNoseMm": 11.057690620422363,
+      "detNoseMm": 8.276642799377441,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 116,
+      "uniformWholeMm": 17.859020233154297,
+      "detWholeMm": 16.825916290283203,
+      "uniformNoseMm": 12.890390396118164,
+      "detNoseMm": 10.965682983398438,
+      "uniformDisplacementRetention": 0.848344624042511,
+      "detDisplacementRetention": 0.8609574437141418
+    },
+    {
+      "subject": 117,
+      "uniformWholeMm": 15.503271102905273,
+      "detWholeMm": 13.296342849731445,
+      "uniformNoseMm": 7.997909069061279,
+      "detNoseMm": 6.990496635437012,
+      "uniformDisplacementRetention": 0.7258727550506592,
+      "detDisplacementRetention": 0.7581602334976196
+    },
+    {
+      "subject": 118,
+      "uniformWholeMm": 16.611459732055664,
+      "detWholeMm": 15.644201278686523,
+      "uniformNoseMm": 12.576160430908203,
+      "detNoseMm": 10.107344627380371,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9791346788406372
+    },
+    {
+      "subject": 119,
+      "uniformWholeMm": 12.790789604187012,
+      "detWholeMm": 12.693931579589844,
+      "uniformNoseMm": 4.428064823150635,
+      "detNoseMm": 4.2532124519348145,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 120,
+      "uniformWholeMm": 16.9439697265625,
+      "detWholeMm": 16.799142837524414,
+      "uniformNoseMm": 9.426222801208496,
+      "detNoseMm": 9.965085983276367,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 121,
+      "uniformWholeMm": 19.600841522216797,
+      "detWholeMm": 19.004255294799805,
+      "uniformNoseMm": 13.26217269897461,
+      "detNoseMm": 12.87281608581543,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 122,
+      "uniformWholeMm": 16.527408599853516,
+      "detWholeMm": 18.051265716552734,
+      "uniformNoseMm": 8.871696472167969,
+      "detNoseMm": 7.972139835357666,
+      "uniformDisplacementRetention": 0.7879847884178162,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 123,
+      "uniformWholeMm": 14.106134414672852,
+      "detWholeMm": 13.972023963928223,
+      "uniformNoseMm": 3.8057994842529297,
+      "detNoseMm": 3.8296608924865723,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 124,
+      "uniformWholeMm": 13.399386405944824,
+      "detWholeMm": 12.84635066986084,
+      "uniformNoseMm": 6.7314348220825195,
+      "detNoseMm": 5.100805282592773,
+      "uniformDisplacementRetention": 0.8436605930328369,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 125,
+      "uniformWholeMm": 20.778583526611328,
+      "detWholeMm": 21.456737518310547,
+      "uniformNoseMm": 11.268665313720703,
+      "detNoseMm": 12.382156372070312,
+      "uniformDisplacementRetention": 0.9443756937980652,
+      "detDisplacementRetention": 0.9560517072677612
+    },
+    {
+      "subject": 126,
+      "uniformWholeMm": 17.762943267822266,
+      "detWholeMm": 18.65496063232422,
+      "uniformNoseMm": 8.849908828735352,
+      "detNoseMm": 9.758895874023438,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 127,
+      "uniformWholeMm": 11.352375984191895,
+      "detWholeMm": 11.39432430267334,
+      "uniformNoseMm": 3.200918197631836,
+      "detNoseMm": 3.5339081287384033,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 128,
+      "uniformWholeMm": 16.402637481689453,
+      "detWholeMm": 17.487232208251953,
+      "uniformNoseMm": 7.812290668487549,
+      "detNoseMm": 9.988792419433594,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 129,
+      "uniformWholeMm": 14.833883285522461,
+      "detWholeMm": 15.521879196166992,
+      "uniformNoseMm": 10.326294898986816,
+      "detNoseMm": 10.511346817016602,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 130,
+      "uniformWholeMm": 13.684713363647461,
+      "detWholeMm": 12.133628845214844,
+      "uniformNoseMm": 6.331063270568848,
+      "detNoseMm": 4.910707950592041,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 131,
+      "uniformWholeMm": 18.89380645751953,
+      "detWholeMm": 18.072708129882812,
+      "uniformNoseMm": 12.874540328979492,
+      "detNoseMm": 10.77981185913086,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 132,
+      "uniformWholeMm": 14.927166938781738,
+      "detWholeMm": 14.669963836669922,
+      "uniformNoseMm": 5.4041900634765625,
+      "detNoseMm": 5.690018653869629,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 134,
+      "uniformWholeMm": 17.571542739868164,
+      "detWholeMm": 16.131288528442383,
+      "uniformNoseMm": 8.442521095275879,
+      "detNoseMm": 6.335555076599121,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 135,
+      "uniformWholeMm": 15.205879211425781,
+      "detWholeMm": 15.22478199005127,
+      "uniformNoseMm": 8.294784545898438,
+      "detNoseMm": 8.805047035217285,
+      "uniformDisplacementRetention": 0.7274574637413025,
+      "detDisplacementRetention": 0.8041663765907288
+    },
+    {
+      "subject": 136,
+      "uniformWholeMm": 13.425930976867676,
+      "detWholeMm": 12.713984489440918,
+      "uniformNoseMm": 7.753131866455078,
+      "detNoseMm": 7.375915050506592,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 137,
+      "uniformWholeMm": 13.506359100341797,
+      "detWholeMm": 12.301907539367676,
+      "uniformNoseMm": 4.46899938583374,
+      "detNoseMm": 4.7077131271362305,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.8357714414596558
+    },
+    {
+      "subject": 138,
+      "uniformWholeMm": 18.492591857910156,
+      "detWholeMm": 17.582677841186523,
+      "uniformNoseMm": 10.460182189941406,
+      "detNoseMm": 9.759458541870117,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 139,
+      "uniformWholeMm": 14.186673164367676,
+      "detWholeMm": 13.582651138305664,
+      "uniformNoseMm": 6.097565174102783,
+      "detNoseMm": 6.072782516479492,
+      "uniformDisplacementRetention": 0.9467294216156006,
+      "detDisplacementRetention": 0.945154070854187
+    },
+    {
+      "subject": 140,
+      "uniformWholeMm": 15.172223091125488,
+      "detWholeMm": 13.7515869140625,
+      "uniformNoseMm": 7.27299690246582,
+      "detNoseMm": 6.8682861328125,
+      "uniformDisplacementRetention": 0.9548391103744507,
+      "detDisplacementRetention": 0.8514107465744019
+    },
+    {
+      "subject": 141,
+      "uniformWholeMm": 17.800506591796875,
+      "detWholeMm": 17.28508758544922,
+      "uniformNoseMm": 9.739057540893555,
+      "detNoseMm": 9.265510559082031,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 142,
+      "uniformWholeMm": 15.768789291381836,
+      "detWholeMm": 15.290136337280273,
+      "uniformNoseMm": 5.986719131469727,
+      "detNoseMm": 5.592737197875977,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9523857235908508
+    },
+    {
+      "subject": 144,
+      "uniformWholeMm": 13.515264511108398,
+      "detWholeMm": 14.163331985473633,
+      "uniformNoseMm": 6.476987838745117,
+      "detNoseMm": 7.534755706787109,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 145,
+      "uniformWholeMm": 14.660248756408691,
+      "detWholeMm": 14.724387168884277,
+      "uniformNoseMm": 7.739713191986084,
+      "detNoseMm": 6.435179710388184,
+      "uniformDisplacementRetention": 0.845421552658081,
+      "detDisplacementRetention": 0.8368722796440125
+    },
+    {
+      "subject": 146,
+      "uniformWholeMm": 21.652441024780273,
+      "detWholeMm": 22.273483276367188,
+      "uniformNoseMm": 11.614832878112793,
+      "detNoseMm": 13.684245109558105,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 148,
+      "uniformWholeMm": 10.317049980163574,
+      "detWholeMm": 10.15031909942627,
+      "uniformNoseMm": 3.505028486251831,
+      "detNoseMm": 3.7928357124328613,
+      "uniformDisplacementRetention": 0.9773771166801453,
+      "detDisplacementRetention": 0.9602914452552795
+    },
+    {
+      "subject": 149,
+      "uniformWholeMm": 12.944084167480469,
+      "detWholeMm": 12.498834609985352,
+      "uniformNoseMm": 7.962935447692871,
+      "detNoseMm": 8.123847007751465,
+      "uniformDisplacementRetention": 0.9230239987373352,
+      "detDisplacementRetention": 0.8348429799079895
+    },
+    {
+      "subject": 150,
+      "uniformWholeMm": 11.57649040222168,
+      "detWholeMm": 10.864110946655273,
+      "uniformNoseMm": 6.107766628265381,
+      "detNoseMm": 5.1645188331604,
+      "uniformDisplacementRetention": 0.7833408713340759,
+      "detDisplacementRetention": 0.9385084509849548
+    },
+    {
+      "subject": 151,
+      "uniformWholeMm": 16.08070945739746,
+      "detWholeMm": 16.384624481201172,
+      "uniformNoseMm": 10.217541694641113,
+      "detNoseMm": 10.464831352233887,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 152,
+      "uniformWholeMm": 13.79881477355957,
+      "detWholeMm": 14.403545379638672,
+      "uniformNoseMm": 3.7775137424468994,
+      "detNoseMm": 4.234289646148682,
+      "uniformDisplacementRetention": 0.90738445520401,
+      "detDisplacementRetention": 0.8774085640907288
+    },
+    {
+      "subject": 153,
+      "uniformWholeMm": 19.48387336730957,
+      "detWholeMm": 16.506288528442383,
+      "uniformNoseMm": 11.205121994018555,
+      "detNoseMm": 9.176560401916504,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.7443946599960327
+    },
+    {
+      "subject": 154,
+      "uniformWholeMm": 13.336511611938477,
+      "detWholeMm": 12.818931579589844,
+      "uniformNoseMm": 5.056321620941162,
+      "detNoseMm": 5.171955108642578,
+      "uniformDisplacementRetention": 0.9137858748435974,
+      "detDisplacementRetention": 0.9078764915466309
+    },
+    {
+      "subject": 155,
+      "uniformWholeMm": 14.983538627624512,
+      "detWholeMm": 16.953832626342773,
+      "uniformNoseMm": 7.376313209533691,
+      "detNoseMm": 9.445718765258789,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 156,
+      "uniformWholeMm": 11.611084938049316,
+      "detWholeMm": 11.765275955200195,
+      "uniformNoseMm": 3.772838592529297,
+      "detNoseMm": 3.9450435638427734,
+      "uniformDisplacementRetention": 0.9181375503540039,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 157,
+      "uniformWholeMm": 11.627950668334961,
+      "detWholeMm": 11.021408081054688,
+      "uniformNoseMm": 5.4216532707214355,
+      "detNoseMm": 4.217508316040039,
+      "uniformDisplacementRetention": 0.8506333827972412,
+      "detDisplacementRetention": 0.8449342846870422
+    },
+    {
+      "subject": 158,
+      "uniformWholeMm": 16.260828018188477,
+      "detWholeMm": 14.871562957763672,
+      "uniformNoseMm": 8.075071334838867,
+      "detNoseMm": 6.5708160400390625,
+      "uniformDisplacementRetention": 0.9068135619163513,
+      "detDisplacementRetention": 0.878266453742981
+    },
+    {
+      "subject": 159,
+      "uniformWholeMm": 12.871790885925293,
+      "detWholeMm": 13.034473419189453,
+      "uniformNoseMm": 6.185652732849121,
+      "detNoseMm": 4.615151405334473,
+      "uniformDisplacementRetention": 0.9546095728874207,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 160,
+      "uniformWholeMm": 16.614959716796875,
+      "detWholeMm": 15.784578323364258,
+      "uniformNoseMm": 8.10102653503418,
+      "detNoseMm": 7.003731727600098,
+      "uniformDisplacementRetention": 0.9925214052200317,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 162,
+      "uniformWholeMm": 19.339174270629883,
+      "detWholeMm": 19.140655517578125,
+      "uniformNoseMm": 12.057807922363281,
+      "detNoseMm": 11.823524475097656,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 163,
+      "uniformWholeMm": 13.355436325073242,
+      "detWholeMm": 13.53471565246582,
+      "uniformNoseMm": 3.8051557540893555,
+      "detNoseMm": 3.367746114730835,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 164,
+      "uniformWholeMm": 17.501222610473633,
+      "detWholeMm": 17.483421325683594,
+      "uniformNoseMm": 9.476493835449219,
+      "detNoseMm": 8.963061332702637,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 165,
+      "uniformWholeMm": 19.728649139404297,
+      "detWholeMm": 19.59402847290039,
+      "uniformNoseMm": 12.915685653686523,
+      "detNoseMm": 11.686263084411621,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 166,
+      "uniformWholeMm": 13.22137451171875,
+      "detWholeMm": 10.922518730163574,
+      "uniformNoseMm": 7.602964401245117,
+      "detNoseMm": 5.380277156829834,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9421539902687073
+    },
+    {
+      "subject": 167,
+      "uniformWholeMm": 15.667255401611328,
+      "detWholeMm": 15.818578720092773,
+      "uniformNoseMm": 9.1121187210083,
+      "detNoseMm": 9.094884872436523,
+      "uniformDisplacementRetention": 0.920505940914154,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 168,
+      "uniformWholeMm": 14.571528434753418,
+      "detWholeMm": 14.285555839538574,
+      "uniformNoseMm": 8.80090618133545,
+      "detNoseMm": 9.833887100219727,
+      "uniformDisplacementRetention": 0.728809118270874,
+      "detDisplacementRetention": 0.8304763436317444
+    },
+    {
+      "subject": 169,
+      "uniformWholeMm": 11.443633079528809,
+      "detWholeMm": 10.970812797546387,
+      "uniformNoseMm": 4.611995697021484,
+      "detNoseMm": 4.755755424499512,
+      "uniformDisplacementRetention": 0.8710780739784241,
+      "detDisplacementRetention": 0.8785439729690552
+    },
+    {
+      "subject": 170,
+      "uniformWholeMm": 14.432123184204102,
+      "detWholeMm": 16.077152252197266,
+      "uniformNoseMm": 8.503536224365234,
+      "detNoseMm": 9.521537780761719,
+      "uniformDisplacementRetention": 0.9801620841026306,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 171,
+      "uniformWholeMm": 14.980606079101562,
+      "detWholeMm": 12.956844329833984,
+      "uniformNoseMm": 9.44969654083252,
+      "detNoseMm": 7.022987365722656,
+      "uniformDisplacementRetention": 0.9178245663642883,
+      "detDisplacementRetention": 0.8452731370925903
+    },
+    {
+      "subject": 172,
+      "uniformWholeMm": 15.195663452148438,
+      "detWholeMm": 14.75326156616211,
+      "uniformNoseMm": 7.953388214111328,
+      "detNoseMm": 7.919871807098389,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 173,
+      "uniformWholeMm": 18.194992065429688,
+      "detWholeMm": 17.62871551513672,
+      "uniformNoseMm": 10.868863105773926,
+      "detNoseMm": 9.303966522216797,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 174,
+      "uniformWholeMm": 13.506080627441406,
+      "detWholeMm": 14.916049003601074,
+      "uniformNoseMm": 3.951807975769043,
+      "detNoseMm": 5.303132057189941,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 176,
+      "uniformWholeMm": 18.994243621826172,
+      "detWholeMm": 21.661272048950195,
+      "uniformNoseMm": 9.760129928588867,
+      "detNoseMm": 12.610776901245117,
+      "uniformDisplacementRetention": 0.8492192029953003,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 177,
+      "uniformWholeMm": 13.291927337646484,
+      "detWholeMm": 12.872665405273438,
+      "uniformNoseMm": 4.046341896057129,
+      "detNoseMm": 4.139957904815674,
+      "uniformDisplacementRetention": 0.8543254137039185,
+      "detDisplacementRetention": 0.8360605835914612
+    },
+    {
+      "subject": 178,
+      "uniformWholeMm": 16.29131507873535,
+      "detWholeMm": 15.950064659118652,
+      "uniformNoseMm": 11.350869178771973,
+      "detNoseMm": 10.87863826751709,
+      "uniformDisplacementRetention": 0.9219127297401428,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 179,
+      "uniformWholeMm": 16.694814682006836,
+      "detWholeMm": 13.632844924926758,
+      "uniformNoseMm": 7.325209617614746,
+      "detNoseMm": 6.972050666809082,
+      "uniformDisplacementRetention": 0.8377979397773743,
+      "detDisplacementRetention": 0.8797831535339355
+    },
+    {
+      "subject": 180,
+      "uniformWholeMm": 17.228893280029297,
+      "detWholeMm": 14.293557167053223,
+      "uniformNoseMm": 8.764816284179688,
+      "detNoseMm": 6.577315330505371,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.7543940544128418
+    },
+    {
+      "subject": 181,
+      "uniformWholeMm": 16.3133602142334,
+      "detWholeMm": 16.343381881713867,
+      "uniformNoseMm": 7.687039375305176,
+      "detNoseMm": 8.277310371398926,
+      "uniformDisplacementRetention": 0.7293586730957031,
+      "detDisplacementRetention": 0.7559568285942078
+    },
+    {
+      "subject": 182,
+      "uniformWholeMm": 17.220733642578125,
+      "detWholeMm": 15.043794631958008,
+      "uniformNoseMm": 9.514084815979004,
+      "detNoseMm": 8.045787811279297,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.7916228175163269
+    },
+    {
+      "subject": 183,
+      "uniformWholeMm": 12.482610702514648,
+      "detWholeMm": 11.639692306518555,
+      "uniformNoseMm": 5.758063793182373,
+      "detNoseMm": 4.976665019989014,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 184,
+      "uniformWholeMm": 16.485002517700195,
+      "detWholeMm": 15.451215744018555,
+      "uniformNoseMm": 8.975788116455078,
+      "detNoseMm": 8.102229118347168,
+      "uniformDisplacementRetention": 0.781885027885437,
+      "detDisplacementRetention": 0.7676420211791992
+    },
+    {
+      "subject": 185,
+      "uniformWholeMm": 12.810493469238281,
+      "detWholeMm": 13.339284896850586,
+      "uniformNoseMm": 6.3402814865112305,
+      "detNoseMm": 7.289245128631592,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9110143184661865
+    },
+    {
+      "subject": 186,
+      "uniformWholeMm": 11.127148628234863,
+      "detWholeMm": 11.918542861938477,
+      "uniformNoseMm": 7.447579383850098,
+      "detNoseMm": 5.928702354431152,
+      "uniformDisplacementRetention": 0.8605111241340637,
+      "detDisplacementRetention": 0.9319045543670654
+    },
+    {
+      "subject": 187,
+      "uniformWholeMm": 16.250150680541992,
+      "detWholeMm": 14.274314880371094,
+      "uniformNoseMm": 10.653971672058105,
+      "detNoseMm": 9.455636024475098,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9130699634552002
+    },
+    {
+      "subject": 188,
+      "uniformWholeMm": 15.791322708129883,
+      "detWholeMm": 15.518274307250977,
+      "uniformNoseMm": 8.56840705871582,
+      "detNoseMm": 7.411155700683594,
+      "uniformDisplacementRetention": 0.9507436156272888,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 189,
+      "uniformWholeMm": 14.60614013671875,
+      "detWholeMm": 16.72559356689453,
+      "uniformNoseMm": 8.005192756652832,
+      "detNoseMm": 12.348819732666016,
+      "uniformDisplacementRetention": 0.7521198391914368,
+      "detDisplacementRetention": 0.8423759937286377
+    },
+    {
+      "subject": 190,
+      "uniformWholeMm": 17.2418155670166,
+      "detWholeMm": 15.452075958251953,
+      "uniformNoseMm": 10.136711120605469,
+      "detNoseMm": 7.681332588195801,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 191,
+      "uniformWholeMm": 13.426204681396484,
+      "detWholeMm": 15.13661003112793,
+      "uniformNoseMm": 7.44246244430542,
+      "detNoseMm": 6.629014492034912,
+      "uniformDisplacementRetention": 0.7871113419532776,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 192,
+      "uniformWholeMm": 16.598247528076172,
+      "detWholeMm": 17.46330451965332,
+      "uniformNoseMm": 5.731535911560059,
+      "detNoseMm": 7.710654258728027,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 193,
+      "uniformWholeMm": 12.464848518371582,
+      "detWholeMm": 11.682270050048828,
+      "uniformNoseMm": 7.103872776031494,
+      "detNoseMm": 5.204592227935791,
+      "uniformDisplacementRetention": 0.8347079753875732,
+      "detDisplacementRetention": 0.8417820334434509
+    },
+    {
+      "subject": 194,
+      "uniformWholeMm": 17.011720657348633,
+      "detWholeMm": 18.03440284729004,
+      "uniformNoseMm": 8.358728408813477,
+      "detNoseMm": 9.192933082580566,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 195,
+      "uniformWholeMm": 13.934355735778809,
+      "detWholeMm": 12.987519264221191,
+      "uniformNoseMm": 6.293805122375488,
+      "detNoseMm": 5.5190653800964355,
+      "uniformDisplacementRetention": 0.9431747794151306,
+      "detDisplacementRetention": 0.98395836353302
+    },
+    {
+      "subject": 196,
+      "uniformWholeMm": 17.966690063476562,
+      "detWholeMm": 17.877986907958984,
+      "uniformNoseMm": 7.2550530433654785,
+      "detNoseMm": 8.467729568481445,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 197,
+      "uniformWholeMm": 14.481588363647461,
+      "detWholeMm": 15.243163108825684,
+      "uniformNoseMm": 7.849013805389404,
+      "detNoseMm": 6.918525695800781,
+      "uniformDisplacementRetention": 0.9233951568603516,
+      "detDisplacementRetention": 0.8234462738037109
+    },
+    {
+      "subject": 198,
+      "uniformWholeMm": 14.334625244140625,
+      "detWholeMm": 14.380420684814453,
+      "uniformNoseMm": 6.502843379974365,
+      "detNoseMm": 6.428272724151611,
+      "uniformDisplacementRetention": 0.9374884366989136,
+      "detDisplacementRetention": 0.928164541721344
+    },
+    {
+      "subject": 199,
+      "uniformWholeMm": 12.53659439086914,
+      "detWholeMm": 13.267074584960938,
+      "uniformNoseMm": 8.135567665100098,
+      "detNoseMm": 8.080001831054688,
+      "uniformDisplacementRetention": 0.7865772843360901,
+      "detDisplacementRetention": 0.7971166968345642
+    },
+    {
+      "subject": 200,
+      "uniformWholeMm": 14.26585578918457,
+      "detWholeMm": 11.917146682739258,
+      "uniformNoseMm": 4.893524169921875,
+      "detNoseMm": 3.9518377780914307,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.8394339680671692
+    },
+    {
+      "subject": 201,
+      "uniformWholeMm": 16.317317962646484,
+      "detWholeMm": 15.346985816955566,
+      "uniformNoseMm": 8.50162410736084,
+      "detNoseMm": 7.877192497253418,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 202,
+      "uniformWholeMm": 15.13105583190918,
+      "detWholeMm": 14.747884750366211,
+      "uniformNoseMm": 8.267029762268066,
+      "detNoseMm": 5.369063377380371,
+      "uniformDisplacementRetention": 0.8507717847824097,
+      "detDisplacementRetention": 0.9194801449775696
+    },
+    {
+      "subject": 203,
+      "uniformWholeMm": 12.032604217529297,
+      "detWholeMm": 13.46656322479248,
+      "uniformNoseMm": 4.600766181945801,
+      "detNoseMm": 5.050806045532227,
+      "uniformDisplacementRetention": 0.8724867701530457,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 204,
+      "uniformWholeMm": 15.883596420288086,
+      "detWholeMm": 13.085246086120605,
+      "uniformNoseMm": 7.0955705642700195,
+      "detNoseMm": 6.46801233291626,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.8650380373001099
+    },
+    {
+      "subject": 205,
+      "uniformWholeMm": 14.842697143554688,
+      "detWholeMm": 16.68263816833496,
+      "uniformNoseMm": 7.095797538757324,
+      "detNoseMm": 7.237641334533691,
+      "uniformDisplacementRetention": 0.7672052979469299,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 206,
+      "uniformWholeMm": 15.710004806518555,
+      "detWholeMm": 15.041884422302246,
+      "uniformNoseMm": 8.943255424499512,
+      "detNoseMm": 6.880629062652588,
+      "uniformDisplacementRetention": 0.8604747653007507,
+      "detDisplacementRetention": 0.8026205897331238
+    },
+    {
+      "subject": 207,
+      "uniformWholeMm": 18.700336456298828,
+      "detWholeMm": 17.47760009765625,
+      "uniformNoseMm": 9.147018432617188,
+      "detNoseMm": 7.622574806213379,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 208,
+      "uniformWholeMm": 15.897263526916504,
+      "detWholeMm": 16.32735252380371,
+      "uniformNoseMm": 6.0958476066589355,
+      "detNoseMm": 6.456506729125977,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 209,
+      "uniformWholeMm": 15.388565063476562,
+      "detWholeMm": 14.946023941040039,
+      "uniformNoseMm": 8.540718078613281,
+      "detNoseMm": 5.971534729003906,
+      "uniformDisplacementRetention": 0.8108818531036377,
+      "detDisplacementRetention": 0.9325509667396545
+    },
+    {
+      "subject": 210,
+      "uniformWholeMm": 17.654178619384766,
+      "detWholeMm": 16.32581329345703,
+      "uniformNoseMm": 7.327996253967285,
+      "detNoseMm": 5.977230072021484,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 211,
+      "uniformWholeMm": 13.646854400634766,
+      "detWholeMm": 13.145941734313965,
+      "uniformNoseMm": 5.7650370597839355,
+      "detNoseMm": 5.8134074211120605,
+      "uniformDisplacementRetention": 0.8806703686714172,
+      "detDisplacementRetention": 0.8036273121833801
+    },
+    {
+      "subject": 212,
+      "uniformWholeMm": 18.80223274230957,
+      "detWholeMm": 17.82638931274414,
+      "uniformNoseMm": 9.195704460144043,
+      "detNoseMm": 9.379631042480469,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9258728623390198
+    },
+    {
+      "subject": 213,
+      "uniformWholeMm": 17.300514221191406,
+      "detWholeMm": 14.948349952697754,
+      "uniformNoseMm": 9.76645565032959,
+      "detNoseMm": 9.591001510620117,
+      "uniformDisplacementRetention": 0.8304004073143005,
+      "detDisplacementRetention": 0.7619299292564392
+    },
+    {
+      "subject": 215,
+      "uniformWholeMm": 12.212409973144531,
+      "detWholeMm": 11.772041320800781,
+      "uniformNoseMm": 3.5415844917297363,
+      "detNoseMm": 3.258253574371338,
+      "uniformDisplacementRetention": 0.9902778267860413,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 216,
+      "uniformWholeMm": 13.213244438171387,
+      "detWholeMm": 12.59366226196289,
+      "uniformNoseMm": 8.598590850830078,
+      "detNoseMm": 7.633223533630371,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 217,
+      "uniformWholeMm": 18.341323852539062,
+      "detWholeMm": 13.27563762664795,
+      "uniformNoseMm": 11.05844497680664,
+      "detNoseMm": 5.372381210327148,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.8089042901992798
+    },
+    {
+      "subject": 218,
+      "uniformWholeMm": 13.989547729492188,
+      "detWholeMm": 14.028658866882324,
+      "uniformNoseMm": 9.417381286621094,
+      "detNoseMm": 6.612386703491211,
+      "uniformDisplacementRetention": 0.7813032269477844,
+      "detDisplacementRetention": 0.7129847407341003
+    },
+    {
+      "subject": 219,
+      "uniformWholeMm": 16.256149291992188,
+      "detWholeMm": 15.782772064208984,
+      "uniformNoseMm": 9.37828254699707,
+      "detNoseMm": 7.491052150726318,
+      "uniformDisplacementRetention": 0.7998589873313904,
+      "detDisplacementRetention": 0.7865772247314453
+    },
+    {
+      "subject": 220,
+      "uniformWholeMm": 16.426305770874023,
+      "detWholeMm": 16.760358810424805,
+      "uniformNoseMm": 11.662198066711426,
+      "detNoseMm": 9.018502235412598,
+      "uniformDisplacementRetention": 0.9850428104400635,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 221,
+      "uniformWholeMm": 16.992361068725586,
+      "detWholeMm": 16.95195770263672,
+      "uniformNoseMm": 10.645561218261719,
+      "detNoseMm": 10.295395851135254,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 222,
+      "uniformWholeMm": 14.30809211730957,
+      "detWholeMm": 13.439254760742188,
+      "uniformNoseMm": 9.839299201965332,
+      "detNoseMm": 6.9806904792785645,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 223,
+      "uniformWholeMm": 16.16216468811035,
+      "detWholeMm": 14.73923110961914,
+      "uniformNoseMm": 11.269145011901855,
+      "detNoseMm": 9.927794456481934,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 224,
+      "uniformWholeMm": 15.255112648010254,
+      "detWholeMm": 14.550098419189453,
+      "uniformNoseMm": 8.314692497253418,
+      "detNoseMm": 7.876189231872559,
+      "uniformDisplacementRetention": 0.8125786781311035,
+      "detDisplacementRetention": 0.7320096492767334
+    },
+    {
+      "subject": 225,
+      "uniformWholeMm": 13.661693572998047,
+      "detWholeMm": 14.07900619506836,
+      "uniformNoseMm": 3.5108768939971924,
+      "detNoseMm": 4.672245502471924,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 227,
+      "uniformWholeMm": 15.528470993041992,
+      "detWholeMm": 13.611153602600098,
+      "uniformNoseMm": 9.734654426574707,
+      "detNoseMm": 5.9787678718566895,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 228,
+      "uniformWholeMm": 16.238754272460938,
+      "detWholeMm": 15.193327903747559,
+      "uniformNoseMm": 7.763460159301758,
+      "detNoseMm": 6.7097368240356445,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9433881640434265
+    },
+    {
+      "subject": 229,
+      "uniformWholeMm": 16.495407104492188,
+      "detWholeMm": 15.956666946411133,
+      "uniformNoseMm": 10.531713485717773,
+      "detNoseMm": 9.583179473876953,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 230,
+      "uniformWholeMm": 11.883909225463867,
+      "detWholeMm": 12.346456527709961,
+      "uniformNoseMm": 4.638418197631836,
+      "detNoseMm": 5.596341133117676,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.949782133102417
+    },
+    {
+      "subject": 231,
+      "uniformWholeMm": 12.166146278381348,
+      "detWholeMm": 11.412199974060059,
+      "uniformNoseMm": 4.701170444488525,
+      "detNoseMm": 3.9120383262634277,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 232,
+      "uniformWholeMm": 14.300777435302734,
+      "detWholeMm": 12.16445541381836,
+      "uniformNoseMm": 6.946662902832031,
+      "detNoseMm": 4.625801086425781,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 233,
+      "uniformWholeMm": 17.50806427001953,
+      "detWholeMm": 17.84078025817871,
+      "uniformNoseMm": 9.786312103271484,
+      "detNoseMm": 9.115962982177734,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 234,
+      "uniformWholeMm": 15.505847930908203,
+      "detWholeMm": 15.402544021606445,
+      "uniformNoseMm": 11.520551681518555,
+      "detNoseMm": 10.822124481201172,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 235,
+      "uniformWholeMm": 14.264856338500977,
+      "detWholeMm": 13.230966567993164,
+      "uniformNoseMm": 8.46422290802002,
+      "detNoseMm": 7.793145179748535,
+      "uniformDisplacementRetention": 0.9254758358001709,
+      "detDisplacementRetention": 0.7570319175720215
+    },
+    {
+      "subject": 236,
+      "uniformWholeMm": 14.780329704284668,
+      "detWholeMm": 14.703529357910156,
+      "uniformNoseMm": 9.549642562866211,
+      "detNoseMm": 8.501931190490723,
+      "uniformDisplacementRetention": 0.9346477389335632,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 237,
+      "uniformWholeMm": 15.821867942810059,
+      "detWholeMm": 15.249051094055176,
+      "uniformNoseMm": 11.880539894104004,
+      "detNoseMm": 11.670398712158203,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 238,
+      "uniformWholeMm": 14.147693634033203,
+      "detWholeMm": 13.975912094116211,
+      "uniformNoseMm": 6.039631366729736,
+      "detNoseMm": 6.017599582672119,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 239,
+      "uniformWholeMm": 13.097755432128906,
+      "detWholeMm": 12.992753982543945,
+      "uniformNoseMm": 9.609678268432617,
+      "detNoseMm": 6.044649600982666,
+      "uniformDisplacementRetention": 0.8670998811721802,
+      "detDisplacementRetention": 0.9293819665908813
+    },
+    {
+      "subject": 240,
+      "uniformWholeMm": 17.709880828857422,
+      "detWholeMm": 17.63907814025879,
+      "uniformNoseMm": 6.607016563415527,
+      "detNoseMm": 7.353317737579346,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 1.0
+    },
+    {
+      "subject": 241,
+      "uniformWholeMm": 16.247756958007812,
+      "detWholeMm": 15.085753440856934,
+      "uniformNoseMm": 6.042411804199219,
+      "detNoseMm": 5.271766185760498,
+      "uniformDisplacementRetention": 0.9088990092277527,
+      "detDisplacementRetention": 0.844423234462738
+    },
+    {
+      "subject": 242,
+      "uniformWholeMm": 15.345125198364258,
+      "detWholeMm": 12.216534614562988,
+      "uniformNoseMm": 7.7602715492248535,
+      "detNoseMm": 8.068612098693848,
+      "uniformDisplacementRetention": 0.792190432548523,
+      "detDisplacementRetention": 0.7724483013153076
+    },
+    {
+      "subject": 243,
+      "uniformWholeMm": 14.255800247192383,
+      "detWholeMm": 13.208057403564453,
+      "uniformNoseMm": 6.96610164642334,
+      "detNoseMm": 5.54560661315918,
+      "uniformDisplacementRetention": 1.0,
+      "detDisplacementRetention": 0.9880342483520508
+    }
+  ]
+}

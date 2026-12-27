@@ -1,0 +1,327 @@
+{
+  "protocol": "locked RDF-11; synthetic 30-frame resampling of 24 real fixed views, actual MediaPipe detection, scale jitter, five blur spikes, three synthetic eye-line occlusions; exact production fuseShape; frozen selector; existing B0-relative Jacobian guard; all 22 outputs zero-flip",
+  "nSubjects": 11,
+  "detectedFrames": 328,
+  "attemptedFrames": 330,
+  "guardedFlipTotal": 0,
+  "detMinusUniformWholeMm": {
+    "mean": 0.33716869354248047,
+    "ci95": [
+      -0.4947634350169789,
+      1.1682806513526218
+    ]
+  },
+  "detMinusUniformNoseMm": {
+    "mean": 0.034757592461325905,
+    "ci95": [
+      -0.7082873647863215,
+      0.574437796527689
+    ]
+  },
+  "meanRetention": {
+    "uniform": 0.9565934538841248,
+    "determinant": 0.9573679566383362
+  },
+  "subjects": [
+    {
+      "subject": 1,
+      "uniformWholeMm": 15.403047561645508,
+      "detWholeMm": 14.904298782348633,
+      "uniformNoseMm": 5.802767753601074,
+      "detNoseMm": 5.4606828689575195,
+      "uniformRetention": 1.0,
+      "detRetention": 1.0
+    },
+    {
+      "subject": 2,
+      "uniformWholeMm": 12.448986053466797,
+      "detWholeMm": 14.863995552062988,
+      "uniformNoseMm": 4.087221622467041,
+      "detNoseMm": 4.0610809326171875,
+      "uniformRetention": 0.9400354027748108,
+      "detRetention": 1.0
+    },
+    {
+      "subject": 5,
+      "uniformWholeMm": 11.830353736877441,
+      "detWholeMm": 13.98808479309082,
+      "uniformNoseMm": 5.445133209228516,
+      "detNoseMm": 6.46146821975708,
+      "uniformRetention": 1.0,
+      "detRetention": 1.0
+    },
+    {
+      "subject": 6,
+      "uniformWholeMm": 13.147171974182129,
+      "detWholeMm": 13.666597366333008,
+      "uniformNoseMm": 3.546017646789551,
+      "detNoseMm": 4.014037132263184,
+      "uniformRetention": 1.0,
+      "detRetention": 1.0
+    },
+    {
+      "subject": 7,
+      "uniformWholeMm": 12.981277465820312,
+      "detWholeMm": 15.158809661865234,
+      "uniformNoseMm": 5.233988285064697,
+      "detNoseMm": 6.5642805099487305,
+      "uniformRetention": 0.8141356110572815,
+      "detRetention": 0.9101966023445129
+    },
+    {
+      "subject": 8,
+      "uniformWholeMm": 16.0263729095459,
+      "detWholeMm": 13.555788040161133,
+      "uniformNoseMm": 9.881247520446777,
+      "detNoseMm": 6.742319107055664,
+      "uniformRetention": 0.8633571863174438,
+      "detRetention": 0.791763186454773
+    },
+    {
+      "subject": 9,
+      "uniformWholeMm": 13.25886344909668,
+      "detWholeMm": 12.778863906860352,
+      "uniformNoseMm": 6.241459369659424,
+      "detNoseMm": 6.346146583557129,
+      "uniformRetention": 1.0,
+      "detRetention": 1.0
+    },
+    {
+      "subject": 10,
+      "uniformWholeMm": 13.441605567932129,
+      "detWholeMm": 13.383246421813965,
+      "uniformNoseMm": 3.5911717414855957,
+      "detNoseMm": 3.679917097091675,
+      "uniformRetention": 1.0,
+      "detRetention": 1.0
+    },
+    {
+      "subject": 11,
+      "uniformWholeMm": 15.644807815551758,
+      "detWholeMm": 15.546012878417969,
+      "uniformNoseMm": 8.650707244873047,
+      "detNoseMm": 8.87458610534668,
+      "uniformRetention": 1.0,
+      "detRetention": 1.0
+    },
+    {
+      "subject": 12,
+      "uniformWholeMm": 17.52594757080078,
+      "detWholeMm": 17.628665924072266,
+      "uniformNoseMm": 11.770018577575684,
+      "detNoseMm": 12.271322250366211,
+      "uniformRetention": 0.9798077344894409,
+      "detRetention": 0.9609240889549255
+    },
+    {
+      "subject": 13,
+      "uniformWholeMm": 11.979203224182129,
+      "detWholeMm": 11.92212963104248,
+      "uniformNoseMm": 3.419346332550049,
+      "detNoseMm": 3.5755720138549805,
+      "uniformRetention": 0.9251920580863953,
+      "detRetention": 0.8681644797325134
+    }
+  ],
+  "frameDiagnostics": [
+    {
+      "subject": 1,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        19,
+        21,
+        25,
+        27
+      ]
+    },
+    {
+      "subject": 2,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        25,
+        27
+      ]
+    },
+    {
+      "subject": 5,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        16,
+        24,
+        25
+      ]
+    },
+    {
+      "subject": 6,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        15,
+        16,
+        21,
+        24,
+        27
+      ]
+    },
+    {
+      "subject": 7,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        24,
+        25
+      ]
+    },
+    {
+      "subject": 8,
+      "detected": 29,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        14,
+        16,
+        23,
+        27
+      ]
+    },
+    {
+      "subject": 9,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        15,
+        20,
+        23,
+        27
+      ]
+    },
+    {
+      "subject": 10,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        19,
+        24,
+        25,
+        27
+      ]
+    },
+    {
+      "subject": 11,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        13,
+        15,
+        20,
+        25,
+        27
+      ]
+    },
+    {
+      "subject": 12,
+      "detected": 30,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        21,
+        25,
+        27
+      ]
+    },
+    {
+      "subject": 13,
+      "detected": 29,
+      "uniformT": [
+        0,
+        7,
+        14,
+        22,
+        29
+      ],
+      "detT": [
+        14,
+        16,
+        20,
+        24,
+        25
+      ]
+    }
+  ],
+  "runtimeSec": 16.20207405090332
+}
