@@ -293,3 +293,49 @@ Evidence: `artifacts/agent2_colab_explorer/agent2_wave5_rdf232_sweep_result.json
 Evaluated the fixed single-pass half-strength transform on 92 evaluation-only 3DWF identities. No parameters were fit or tuned on 3DWF. Exact default-prior `fuseShape` with perspective off reproduced cached B0 exactly. Relative to B0, mean symmetric sampled mesh/point-cloud distance decreased from 11.499% IOD to 11.146% IOD: −0.353 percentage points [−0.392, −0.314], paired subject bootstrap with 10,000 resamples. The B0-relative topology guard saw 18 candidate flips and retained zero; mean displacement retention was 99.74%.
 
 One-pass JavaScript, including iris-distance estimation, measured across 92 subjects on the Colab L4 host at p50 69.09 ms, p95 81.44 ms, and max 109.75 ms. This clears the 95 ms p95 research budget in this Node/Vite host measurement. It is not browser or mobile-device timing, and the maximum exceeds 95 ms. Result: `agent2_wave13_3dwf_singlepass_half_result.json`; code: `research/agent2_wave13_3dwf_singlepass_half_l4.py`; successful L4 job `20261227_223854_agent2_wave13_3dwf_singlepass_half_strength_external_r3` (42.63 s). This remains research-only; no product code changed.
+
+## Wave 14: View-count and controlled input-quality robustness (2026-12-27)
+
+Ran the fixed single-pass half-strength iris-distance perspective transform through exact default-prior `fuseShape` on all 10, 10, 5, and 1 possible subsets of 2, 3, 4, and 5 views respectively. The three cohorts were RDF-232 (232 subjects), locked RDF-11 (11 subjects), and evaluation-only 3DWF (92 subjects). The correction strength was unchanged and no fit or tuning used RDF-11 or 3DWF. All outputs used the existing cached-production-B0 local-Jacobian guard; every final off/candidate mesh had zero retained flips.
+
+Quality robustness used independent isotropic x/y landmark jitter at 0.5, 1, and 2 px standard deviation on all five views. This is a controlled landmark-input stress proxy, not rendered blur, real video, or a calibrated detector-error model. Candidate and baseline used the same jittered inputs. Paired intervals below resample subjects 10,000 times; for view-count groups, all subset outputs are averaged within subject before bootstrap.
+
+### RDF-232 five-fold research cohort and locked RDF-11
+
+All entries are candidate-minus-perspective-off deltas with paired subject-bootstrap 95% CIs. Whole/nose/exact-scan units are mm; `refRatio` and `baryRef` entries are percentage points. Exact 5,023-scan distance was scored for the full five-view case and the three quality-stress cases.
+
+| Cohort / condition | Whole RMSE | Nose RMSE | Exact scan | `refRatio` APE | `baryRef` APE |
+|---|---:|---:|---:|---:|---:|
+| RDF-232 / 2 views | -0.461 [-0.512, -0.409] | -0.163 [-0.231, -0.094] | — | -0.901 [-1.030, -0.769] | -0.143 [-0.280, -0.005] |
+| RDF-232 / 3 views | -0.769 [-0.818, -0.723] | -0.557 [-0.644, -0.471] | — | -1.024 [-1.158, -0.884] | -0.378 [-0.524, -0.233] |
+| RDF-232 / 4 views | -0.811 [-0.859, -0.761] | -0.588 [-0.695, -0.481] | — | -1.034 [-1.175, -0.889] | -0.437 [-0.593, -0.283] |
+| RDF-232 / 5 views | -0.799 [-0.849, -0.747] | -0.538 [-0.675, -0.399] | -0.998 [-1.060, -0.937] | -1.059 [-1.210, -0.908] | -0.461 [-0.631, -0.285] |
+| RDF-232 / 0.5px jitter | -0.803 [-0.855, -0.752] | -0.540 [-0.678, -0.401] | -1.002 [-1.064, -0.940] | -1.065 [-1.215, -0.907] | -0.471 [-0.647, -0.294] |
+| RDF-232 / 1px jitter | -0.795 [-0.849, -0.744] | -0.521 [-0.658, -0.382] | -1.000 [-1.064, -0.939] | -1.068 [-1.217, -0.913] | -0.472 [-0.651, -0.289] |
+| RDF-232 / 2px jitter | -0.792 [-0.848, -0.736] | -0.521 [-0.668, -0.371] | -1.003 [-1.067, -0.942] | -1.087 [-1.246, -0.928] | -0.472 [-0.650, -0.293] |
+| RDF-11 / 2 views | -0.372 [-0.639, -0.050] | -0.283 [-0.607, +0.060] | — | -1.027 [-1.413, -0.641] | +0.109 [-0.480, +0.624] |
+| RDF-11 / 3 views | -0.598 [-0.847, -0.298] | -0.631 [-1.063, -0.204] | — | -1.194 [-1.766, -0.667] | -0.319 [-0.912, +0.243] |
+| RDF-11 / 4 views | -0.881 [-0.969, -0.784] | -0.800 [-1.214, -0.391] | — | -1.236 [-1.823, -0.707] | -0.486 [-1.255, +0.229] |
+| RDF-11 / 5 views | -0.842 [-0.944, -0.736] | -0.718 [-1.285, -0.143] | -1.056 [-1.184, -0.925] | -1.240 [-1.804, -0.724] | -0.509 [-1.287, +0.259] |
+| RDF-11 / 0.5px jitter | -0.828 [-0.944, -0.707] | -0.671 [-1.240, -0.104] | -1.050 [-1.183, -0.913] | -1.243 [-1.788, -0.736] | -0.507 [-1.272, +0.223] |
+| RDF-11 / 1px jitter | -0.835 [-0.939, -0.725] | -0.728 [-1.248, -0.180] | -1.053 [-1.187, -0.919] | -1.296 [-1.921, -0.724] | -0.394 [-1.273, +0.442] |
+| RDF-11 / 2px jitter | -0.794 [-0.908, -0.680] | -0.608 [-1.258, +0.032] | -1.055 [-1.187, -0.909] | -1.327 [-2.076, -0.627] | -0.438 [-1.436, +0.464] |
+
+RDF-232 shows significant whole, nose, and `refRatio` gains for every subset size; `baryRef` at two views is close to zero but its interval remains below zero. RDF-11 shows whole and `refRatio` gains at every count; nose and `baryRef` are inconclusive at two views, and `baryRef` remains inconclusive at 3–5 views. At 0.5–2px synthetic jitter, all three RDF-232 whole/nose/scan/reference-ratio intervals exclude zero; RDF-11 whole/scan/reference-ratio also exclude zero, while its `baryRef` intervals cross zero.
+
+### External 3DWF surface check
+
+For each fixed subset of view indices, symmetric sampled mesh-to-native-point-cloud surface distance improved on all 92 evaluation-only identities. The ranges below summarize the distinct subset estimates; each fixed subset has its own 10,000-resample paired subject-bootstrap CI, and every upper CI bound is below zero. These ranges are descriptive across subsets, not a pooled subject-level CI.
+
+| Views | Fixed subsets | Delta range, percentage points IOD |
+|---:|---:|---:|
+| 2 | 10 | -0.235 to -0.096 (all 10 upper CI bounds < 0; max upper -0.056) |
+| 3 | 10 | -0.328 to -0.211 (all 10 upper CI bounds < 0; max upper -0.176) |
+| 4 | 5 | -0.366 to -0.272 (all 5 upper CI bounds < 0; max upper -0.233) |
+| 5 | 1 | -0.353 to -0.353 (all 1 upper CI bounds < 0; max upper -0.314) |
+
+With all five views, external surface error changed −0.353 pp IOD [−0.392, −0.314]. Under 0.5, 1, and 2px jitter it changed −0.358 [−0.399, −0.318], −0.368 [−0.411, −0.326], and −0.414 [−0.461, −0.366] pp IOD respectively. Across all configurations and cohorts there were 11,917 off-baseline and 12,721 candidate pre-guard flips; the guard retained zero. Mean displacement retention ranged from 97.95% to 98.76% on RDF and was 98.53% for 3DWF candidate meshes.
+
+The JavaScript timing logged here covers both the perspective-off baseline fusion and candidate fusion for each comparison row: p50 83.42 ms and p95 137.75 ms. It is not a single-candidate production latency. Wave 13 measured the one-pass candidate alone at 69.09 ms p50 and 81.44 ms p95 on the same Node/Vite L4 host; browser/mobile timing remains unmeasured.
+
+Result: `agent2_wave14_viewcount_quality_result.json`; code: `research/agent2_wave14_viewcount_quality_l4.py`; successful L4 job `20261227_230422_agent2_wave14_viewcount_quality_robustness_r1` (1,157.89 s). The initial attempt completed the expensive scoring but failed in final aggregation because condition tags were unique per subject; the retry corrected shared tags and included the scorer-required B0 baseline. No product code changed.
