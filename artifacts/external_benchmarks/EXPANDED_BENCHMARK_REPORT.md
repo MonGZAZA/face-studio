@@ -273,3 +273,35 @@ Every interval crosses zero. The locked RDF-11 result does not demonstrate an ac
 ### Wave 4: Hugging Face dataset metadata search
 
 The L4 metadata-only search queried 16 terms and inspected 19 unique repositories without downloading dataset payloads. The corrected run completed with zero errors after the first pass exposed an encoded-slash HTTP 400 in detail URLs. No new qualifying five-view clinical dataset was verified. `WestonBond/3D-FaceShell` lists 150 PNG/PLY pairs and 3D/image modality tags but has no license metadata and only one image per listed identity; it remains an auxiliary lead pending rights and source verification. `csbhr/FFHQ-UV` advertises MIT metadata but lists UV/latent archives rather than registered scan surfaces. `t-martyniuk/DAD-3DHeadsDataset` is manually gated. The full metadata sample is `artifacts/agent2_colab_explorer/agent2_wave4_hf_dataset_audit.json`; do not treat repository visibility as a license or benchmark qualification.
+
+### Wave 1: RDF-232 deterministic B0 TTA comparison
+
+The training photo manifest has 243 rows, while the geometry cache defines the 232 RDF-232 identities and excludes 11 others. The RGB-only TTA payload used exactly the cache IDs and omitted targets and camera metadata. All 1,160 baseline detections succeeded; all six variants succeeded on 1,134 views and 26 had incomplete augmented coverage. Mean landmark RMS shift was 2.475 px. Production `fuseShape` replay made 2,784 raw/TTA full and leave-one-view-out calls.
+
+This deterministic B0 result needs no learned-model fitting, so the within-subject comparison is valid without fitting on held-out identities. It is not a CGF learned-model OOF result. The table reports raw and guarded TTA B0 means and paired TTA-minus-raw changes. Intervals use 10,000 paired subject-bootstrap resamples.
+
+| Metric | Raw B0 | Guarded TTA B0 | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole mapped-468 RMSE, mm | 10.490 | 10.466 | −0.024 [−0.078, +0.033] |
+| Nose mapped-468 RMSE, mm | 4.707 | 4.666 | −0.041 [−0.120, +0.040] |
+| Predicted-vertex to exact 5,023-scan triangle RMS, mm | 10.876 | 10.805 | −0.072 [−0.132, −0.011] |
+| Native reference-ratio APE, % | 12.423 | 12.392 | −0.032 [−0.196, +0.132] |
+| Mapped-target (`baryRef`) ratio APE, % | 5.604 | 5.643 | +0.039 [−0.109, +0.189] |
+
+Only the one-way predicted-to-scan triangle RMS interval excludes zero; the landmark and ratio intervals cross zero. The topology guard received 94 flips over 45 subjects, retained mean alpha 0.924, and left zero flips. Report this as a small guarded B0 surface-distance reduction on this cohort. The 11-subject locked comparison did not show a separated interval. It does not establish an unseen-identity or learned-CGF benefit. Machine-readable details are in `artifacts/agent2_colab_explorer/agent2_wave1_rdf232_tta_b0_surface_result.json`.
+
+### Wave 1: fold-isolated CGF-v9 TTA OOF
+
+To test whether B0’s narrow surface-distance reduction transferred through the learned pipeline, five subject-disjoint GroupKFold v9 models were retrained on raw fold-training inputs only. Each fold used 185 or 186 training identities and evaluated only its held-out fold with raw and TTA inputs. RDF-11 was excluded. Both Stage 1 and 5,023-scan Stage 2 were trained within each fold. No full-train checkpoint was applied in-sample. The paired bootstrap uses 10,000 draws over all 232 OOF subjects.
+
+| Metric | Raw fold model | Guarded TTA fold model | Paired TTA − raw [95% CI] |
+|---|---:|---:|---:|
+| Whole mapped-468 RMSE, mm | 6.085 | 6.232 | +0.146 [+0.019, +0.273] |
+| Nose mapped-468 RMSE, mm | 2.663 | 2.792 | +0.129 [+0.039, +0.225] |
+| Predicted-vertex to exact 5,023-scan triangle RMS, mm | 5.375 | 5.518 | +0.142 [−0.029, +0.314] |
+| Native reference-ratio APE, % | 10.571 | 10.698 | +0.127 [−0.119, +0.370] |
+| Mapped-target (`baryRef`) ratio APE, % | 4.695 | 4.744 | +0.049 [−0.170, +0.265] |
+
+Whole and nose RMSE worsened with intervals above zero; scan distance and both ratio intervals crossed zero. The guard retained zero flips, after guarding 277 raw candidate flips over 97 subjects and 364 TTA candidate flips over 115 subjects. Mean retained alpha, weighted by fold subject count, was 0.835 for raw and 0.803 for TTA. The conclusion is that detector TTA does not improve the fold-trained CGF-v9 model under this protocol, despite the small B0 scan-distance reduction. The negative result argues against promoting this TTA for CGF.
+
+The five fold models completed on Colab L4 in 214.7 seconds of reported model/scoring runtime (226.2 seconds at the bridge job). Machine-readable result and compact fold predictions are `artifacts/agent2_colab_explorer/agent2_wave1_rdf232_tta_cgf_oof_result.json` and `agent2_wave1_rdf232_tta_cgf_oof_predictions.npz`. This completes the Wave 1 TTA sub-experiment, but not the entire Wave 1 plan or the six-wave goal; epipolar/rank-4 denoising and independent detector consensus remain.

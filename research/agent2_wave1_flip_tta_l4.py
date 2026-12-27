@@ -53,23 +53,37 @@ def stage_payload() -> None:
     if mode == "rdf11":
         manifest_name = "agent2_wave1_rdf11_tta_payload_manifest.json"
         payload_name = "agent2_wave1_rdf11_tta_payload.zip"
+    elif mode == "rdf232":
+        payload_name = "agent2_wave1_rdf232_tta_payload.zip"
     elif mode == "3dwf":
         manifest_name = "agent2_wave1_3dwf_tta_payload_manifest.json"
         payload_name = PAYLOAD_NAME
     else:
         raise ValueError(f"Unknown Wave 1 dataset mode: {mode}")
-    manifest = json.loads((BRIDGE / "data" / manifest_name).read_text(encoding="utf-8"))
-    item = next(row for row in manifest["packages"] if row["name"] == payload_name)
     path = BRIDGE / "data" / payload_name
-    expected = item["sha256"]
-    deadline = time.monotonic() + 300
+    if mode == "rdf232":
+        expected = "55c35e606095a9b51b38d08e05bf83fc6893baf7582ce52b3a86f9a6d4369723"
+    else:
+        manifest_name = ("agent2_wave1_rdf11_tta_payload_manifest.json" if mode == "rdf11"
+                         else "agent2_wave1_3dwf_tta_payload_manifest.json")
+        manifest_path = BRIDGE / "data" / manifest_name
+        manifest_deadline = time.monotonic() + 300
+        while not manifest_path.is_file() and time.monotonic() < manifest_deadline:
+            print(f"Waiting for Drive manifest visibility: {manifest_name}", flush=True)
+            time.sleep(5)
+        if not manifest_path.is_file():
+            raise FileNotFoundError(f"Drive manifest did not appear within 300s: {manifest_path}")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        item = next(row for row in manifest["packages"] if row["name"] == payload_name)
+        expected = item["sha256"]
+    deadline = time.monotonic() + (1800 if mode == "rdf232" else 300)
     while time.monotonic() < deadline:
         if path.is_file() and digest(path) == expected:
             break
         print("Waiting for exact Drive SHA-256 sync of TTA payload", flush=True)
         time.sleep(5)
     else:
-        raise RuntimeError(f"Wave 1 Drive payload did not match its declared SHA-256: {payload_name}")
+        raise RuntimeError(f"Wave 1 Drive payload did not match its expected SHA-256: {payload_name}")
     with zipfile.ZipFile(path) as archive:
         archive.extractall(ROOT)
     print(f"Verified and unpacked {payload_name} sha256={expected}", flush=True)
@@ -124,6 +138,12 @@ def main() -> int:
         mirror_name = "mirror_map_468.json"
         prefix = "agent2_wave1_flip_tta_3dwf"
         dataset_name = "3DWF"
+    elif mode == "rdf232":
+        DATA = ROOT / "data/external_bench/agent2_rdf232"
+        manifest_name = "input_manifest.json"
+        mirror_name = "mirror_map_468.json"
+        prefix = "agent2_wave1_flip_tta_rdf232"
+        dataset_name = "RDF-232 training cohort; detector stage only"
     else:
         raise ValueError(f"Unknown Wave 1 dataset mode: {mode}")
     stage_payload()
@@ -231,7 +251,7 @@ def main() -> int:
         "viewsWithoutAnyCompleteFlipPair": no_symmetric_pair,
         "method": "full-resolution RGB; 0.85/1.00/1.15 center scale; original and horizontal mirror; inverse image transform; exact canonical 468-point MIRROR_MAP; componentwise median. Iris points use unflipped scales only.",
         "inferenceUsesCameraCalibrationOrCameraIds": False,
-        "metricBoundary": "TTA detector self-consistency only; 3DWF has no clinical anchors or registered 5023 topology. This is not a 2D accuracy or 3D reconstruction gain claim.",
+        "metricBoundary": "TTA detector self-consistency only; not a 2D accuracy or 3D reconstruction gain claim.",
         "mirrorMapSource": mirror_record["source"],
         "mirrorMapSize": int(len(mirror)),
         "mirrorMapInvolutionVerified": bool(np.array_equal(mirror[mirror], np.arange(468))),

@@ -4,17 +4,19 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "idle NVIDIA L4 22.03 GiB, queue 0, heartbeat 2026-12-27T15:45:33Z",
+  "lastVerifiedBridgeStatus": "idle NVIDIA L4 22.03 GiB, queue 0, heartbeat 2026-12-27T16:29:57Z",
   "activeJobId": null,
-  "currentWave": 4,
-  "currentExperiment": "agent2_w4_hf_dataset_hunter",
+  "currentWave": 1,
+  "currentExperiment": "agent2_w1_tta_cgf_oof_rdf232",
   "experimentStatus": "COMPLETE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
     "agent2_w1_flip_tta_rdf11: locked 11-subject detector TTA and exact production fusion replay",
     "agent2_w1_tta_surface_rdf11: 11-subject locked raw/TTA comparison across B0, CGF-v6/v8/v9, and LapBA; 10000 paired bootstrap; all intervals cross zero; zero retained flips",
-    "agent2_w4_hf_dataset_hunter: 16 Hugging Face search terms, 19 unique repository metadata audits, zero data payloads downloaded; no qualifying five-view clinical dataset established"
+    "agent2_w4_hf_dataset_hunter: 16 Hugging Face search terms, 19 unique repository metadata audits, zero data payloads downloaded; no qualifying five-view clinical dataset established",
+    "agent2_w1_rdf232_tta_b0_surface: deterministic production B0 only, 232 identities, 10000 paired bootstrap; exact predicted-to-5023-scan distance improved by 0.072 mm [0.011, 0.132] lower; zero retained flips; not a learned CGF OOF result",
+    "agent2_w1_tta_cgf_oof_rdf232: v9 Stage 1 and 5023-scan Stage 2 retrained within five subject-disjoint folds; TTA worsened whole and nose RMSE with CIs above zero; scan and ratio CIs crossed zero; zero retained flips"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -23,9 +25,13 @@
     "agent2_3dwf_surface_models": 4,
     "agent2_w1_flip_tta_3dwf": 2,
     "agent2_w1_tta_surface_3dwf": 2,
-    "agent2_w1_flip_tta_rdf11": 2
+    "agent2_w1_flip_tta_rdf11": 2,
+    "agent2_w1_flip_tta_rdf232": 3,
+    "agent2_w1_tta_fuseshape_rdf232": 1,
+    "agent2_w1_tta_surface_rdf232_b0": 2,
+    "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_154458_agent2_w1_tta_surface_rdf11",
+  "successfulJobId": "20261227_162521_agent2_w1_tta_cgf_oof_rdf232",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -56,7 +62,7 @@
       "crossDatasetIdentityOverlap": "not verifiable from anonymized source IDs"
     }
   },
-  "completionBoundary": "RDF-11 locked exact dense-scan TTA evaluation complete; RDF-232 TTA OOF and Waves 2, 3, 5, 6 remain. Wave 4 metadata discovery found no qualifying new dataset. Six-wave R&D objective active.",
+  "completionBoundary": "Wave 1 TTA sub-experiment complete through RDF-232 fold-isolated CGF-v9 OOF and RDF-11 locked evaluation. TTA hurt whole and nose CGF OOF RMSE; no promotion. Wave 1 rank-4/epipolar denoising and detector consensus remain. Waves 2, 3, 5, 6 remain. Wave 4 metadata search found no qualifying new dataset. Six-wave R&D objective active.",
   "wave1Experiments": {
     "agent2_w1_flip_tta_3dwf": {
       "status": "COMPLETE",
@@ -141,39 +147,71 @@
       "firstJobId": "20261227_154939_agent2_w4_hf_dataset_hunter",
       "successfulJobId": "20261227_155110_agent2_w4_hf_dataset_hunter_r2",
       "result": "artifacts/agent2_colab_explorer/agent2_wave4_hf_dataset_audit.json"
+    },
+    "agent2_w1_rdf232_tta_b0_surface": {
+      "status": "COMPLETE_B0_ONLY",
+      "dataset": "RDF-232 training identities; deterministic no-fit B0 comparison",
+      "subjects": 232,
+      "viewsPerSubject": 5,
+      "ttaPayloadBytes": 655887933,
+      "ttaPayloadSha256": "55c35e606095a9b51b38d08e05bf83fc6893baf7582ce52b3a86f9a6d4369723",
+      "successfulJobIds": [
+        "20261227_160726_agent2_w1_flip_tta_rdf232_b0_r3",
+        "20261227_161224_agent2_w1_tta_fuseshape_rdf232_b0",
+        "20261227_161753_agent2_w1_tta_surface_rdf232_b0_r2"
+      ],
+      "baselineDetections": 1160,
+      "fullSixVariantViews": 1134,
+      "incompleteAugmentationViews": 26,
+      "fuseShapeCalls": 2784,
+      "pairedTtaMinusRawPredTo5023TriangleRmseMm": -0.0715056242,
+      "ci95Mm": [-0.1315672831, -0.0109512950],
+      "wholeRmseDeltaMm": -0.0237109579,
+      "wholeRmseCi95Mm": [-0.0781761120, 0.0333572950],
+      "noseRmseDeltaMm": -0.0409301848,
+      "noseRmseCi95Mm": [-0.1195431641, 0.0402857136],
+      "refRatioApeDeltaPp": -0.0319062655,
+      "baryRefApeDeltaPp": 0.0394630343,
+      "topologyGuard": {"rawProposalFlips": 94, "guardedSubjects": 45, "meanRetainedAlpha": 0.9243493080, "retainedTriangleFlips": 0},
+      "learnedCgfOofClaim": false,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave1_rdf232_tta_b0_surface_result.json"
+    },
+    "agent2_w1_tta_cgf_oof_rdf232": {
+      "status": "COMPLETE_NEGATIVE",
+      "dataset": "RDF-232 subject-disjoint GroupKFold; RDF-11 excluded",
+      "subjects": 232,
+      "foldSizes": [47, 47, 46, 46, 46],
+      "foldTrainSizes": [185, 185, 186, 186, 186],
+      "training": "v9 Stage 1 and 5,023-scan Stage 2 retrained within each fold on raw cache inputs; TTA applied only to held-out inference",
+      "successfulJobId": "20261227_162521_agent2_w1_tta_cgf_oof_rdf232",
+      "elapsedSec": 226.24,
+      "bootstrapResamples": 10000,
+      "pairedTtaMinusRaw": {
+        "wholeRmseMm": {"mean": 0.1463138769, "ci95": [0.0189207839, 0.2734826340]},
+        "noseRmseMm": {"mean": 0.1294744493, "ci95": [0.0392549535, 0.2250719855]},
+        "predTo5023TriangleRmseMm": {"mean": 0.1423166435, "ci95": [-0.0294287675, 0.3142111865]},
+        "refRatioApePp": {"mean": 0.1267031275, "ci95": [-0.1193568165, 0.3702318857]},
+        "baryRefApePp": {"mean": 0.0492835433, "ci95": [-0.1698363846, 0.2646413349]}
+      },
+      "rawCandidateFlips": 277,
+      "ttaCandidateFlips": 364,
+      "retainedTriangleFlips": 0,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave1_rdf232_tta_cgf_oof_result.json"
     }
   },
-  "lastError": "RDF-11 TTA detector completed, but its result aggregation used a hardcoded 92-row buffer and failed while converting pixel shifts. Fixed the buffer to the manifest subject count.",
+  "lastError": "The first RDF-232 OOF scorer launch failed on a missing scripts import path; explicit scripts/research paths were added and the retry completed all five folds successfully.",
   "lastResult": {
-    "dataset": "3DWF auxiliary",
-    "subjects": 92,
-    "validViews": 460,
-    "allSixVariantViews": 373,
-    "meanBaselineToTtaRmsShiftPx": 0.9471938667,
-    "pairedTtaVsRawPp": {
-      "B0": -0.0700802319,
-      "CGFv6": -0.1762779372,
-      "CGFv8": -0.1282312451,
-      "CGFv9": -0.0987420453,
-      "LapBA": -0.0557212411
-    },
-    "ci95B0": [
-      -0.1032403666,
-      -0.0371411661
-    ],
-    "ci95CGFv6": [
-      -0.3026548488,
-      -0.0505382169
-    ],
-    "ci95CGFv8": [
-      -0.2611631106,
-      -0.0001923614
-    ],
-    "ci95CGFv9": [
-      -0.2427501212,
-      0.0419331182
-    ],
+    "dataset": "RDF-232 subject-disjoint GroupKFold",
+    "model": "fold-trained CGF-v9 with 5,023-scan Stage 2",
+    "subjects": 232,
+    "folds": 5,
+    "pairedTtaMinusRawWholeRmseMm": 0.1463138769,
+    "ci95WholeRmseMm": [0.0189207839, 0.2734826340],
+    "pairedTtaMinusRawNoseRmseMm": 0.1294744493,
+    "ci95NoseRmseMm": [0.0392549535, 0.2250719855],
+    "pairedTtaMinusRawPredTo5023TriangleRmseMm": 0.1423166435,
+    "ci95PredTo5023TriangleRmseMm": [-0.0294287675, 0.3142111865],
     "retainedTriangleFlips": 0,
-    "peakCudaAllocatedMiB": 111.232421875
+    "conclusion": "TTA worsened whole and nose RMSE; other intervals cross zero; not promoted"
   }
 }

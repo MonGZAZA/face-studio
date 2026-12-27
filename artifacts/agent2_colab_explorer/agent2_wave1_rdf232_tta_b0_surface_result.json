@@ -1,0 +1,4956 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave1_rdf232_tta_b0_surface",
+  "dataset": "RDF-232 official train identities; score each production B0 operator output against its mapped target and registered scan",
+  "subjects": 232,
+  "viewsPerSubject": 5,
+  "training": "none; production B0 fuseShape is deterministic and has no learned fit; this result is B0-only and does not claim CGF OOF",
+  "inferenceUsesCameraCalibrationOrCameraIds": false,
+  "metricDefinitions": {
+    "refRatio": "native scan reference ratio from the existing cache",
+    "baryRef": "ratio of the registered mapped 468 target at the four declared anchors",
+    "tgtRatio": "ratio measured on the predicted mesh at those four anchors",
+    "predTo5023TriangleRmseMm": "one-way RMS from predicted 468 vertices to exact registered 5023-scan triangles"
+  },
+  "pairedTtaMinusRaw": {
+    "wholeRmseMm": {
+      "pairedDeltaTtaMinusRaw": -0.023710957888899178,
+      "ci95": [
+        -0.07817611195917788,
+        0.033357294982877206
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "noseRmseMm": {
+      "pairedDeltaTtaMinusRaw": -0.04093018482471335,
+      "ci95": [
+        -0.1195431640692826,
+        0.04028571361097792
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "predTo5023TriangleRmseMm": {
+      "pairedDeltaTtaMinusRaw": -0.07150562415862906,
+      "ci95": [
+        -0.13156728305179496,
+        -0.010951295045429285
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "refRatioApePercent": {
+      "pairedDeltaTtaMinusRaw": -0.03190626549259469,
+      "ci95": [
+        -0.19626341387683932,
+        0.1323186802902173
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "baryRefApePercent": {
+      "pairedDeltaTtaMinusRaw": 0.039463034259927796,
+      "ci95": [
+        -0.10909564008082334,
+        0.18879688969142672
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    }
+  },
+  "topologyGuard": {
+    "rawProposalFlips": 94,
+    "guardedSubjects": 45,
+    "meanRetainedAlpha": 0.924349308013916,
+    "retainedTriangleFlips": 0
+  },
+  "retainedTriangleFlips": 0,
+  "ttaDetector": {
+    "validViews": 1160,
+    "failedViews": 0,
+    "incompleteAugmentationViews": 26,
+    "fullSixVariantViews": 1134,
+    "meanBaselineToTtaRmsShiftPx": 2.4753431806276582,
+    "meanDetectedVariantRmsDisagreementPx": 3.064797866000184
+  },
+  "peakCudaAllocatedMiB": 97.60302734375,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "rows": [
+    {
+      "subject": 1,
+      "refRatio": 1.015268325805664,
+      "baryRef": 1.0695635080337524,
+      "raw": {
+        "wholeRmseMm": 9.451151847839355,
+        "noseRmseMm": 5.096036911010742,
+        "predTo5023TriangleRmseMm": 9.987325072288513,
+        "predictedRatio": 1.1156760454177856,
+        "refRatioApePercent": 9.889771704681438,
+        "baryRefApePercent": 4.3113416863674425
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.578145980834961,
+        "noseRmseMm": 4.059662818908691,
+        "predTo5023TriangleRmseMm": 8.657804727554321,
+        "predictedRatio": 1.0952171087265015,
+        "refRatioApePercent": 7.874645636895461,
+        "baryRefApePercent": 2.398511215094623
+      }
+    },
+    {
+      "subject": 2,
+      "refRatio": 1.1215884685516357,
+      "baryRef": 1.1547106504440308,
+      "raw": {
+        "wholeRmseMm": 14.792811393737793,
+        "noseRmseMm": 3.9648799896240234,
+        "predTo5023TriangleRmseMm": 15.291844606399536,
+        "predictedRatio": 1.1426602602005005,
+        "refRatioApePercent": 1.878745390105152,
+        "baryRefApePercent": 1.0435852686468627
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 14.6665620803833,
+        "noseRmseMm": 3.931718349456787,
+        "predTo5023TriangleRmseMm": 15.145202875137329,
+        "predictedRatio": 1.1231107711791992,
+        "refRatioApePercent": 0.13572737864622209,
+        "baryRefApePercent": 2.7366058546944405
+      }
+    },
+    {
+      "subject": 3,
+      "refRatio": 0.8787413239479065,
+      "baryRef": 1.0127776861190796,
+      "raw": {
+        "wholeRmseMm": 11.879018783569336,
+        "noseRmseMm": 5.142698287963867,
+        "predTo5023TriangleRmseMm": 13.827133178710938,
+        "predictedRatio": 1.1593894958496094,
+        "refRatioApePercent": 31.93751838605239,
+        "baryRefApePercent": 14.476208524334687
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.90581226348877,
+        "noseRmseMm": 5.517339706420898,
+        "predTo5023TriangleRmseMm": 13.863277435302734,
+        "predictedRatio": 1.1968854665756226,
+        "refRatioApePercent": 36.20452731167747,
+        "baryRefApePercent": 18.1784988926875
+      }
+    },
+    {
+      "subject": 4,
+      "refRatio": 1.3368841409683228,
+      "baryRef": 1.3350576162338257,
+      "raw": {
+        "wholeRmseMm": 8.91880989074707,
+        "noseRmseMm": 7.808384895324707,
+        "predTo5023TriangleRmseMm": 7.475681900978088,
+        "predictedRatio": 1.2650330066680908,
+        "refRatioApePercent": 5.3745221517991215,
+        "baryRefApePercent": 5.24506273843619
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.141176223754883,
+        "noseRmseMm": 7.801163196563721,
+        "predTo5023TriangleRmseMm": 7.655646800994873,
+        "predictedRatio": 1.2446098327636719,
+        "refRatioApePercent": 6.90219184871289,
+        "baryRefApePercent": 6.774822477347864
+      }
+    },
+    {
+      "subject": 5,
+      "refRatio": 1.1967259645462036,
+      "baryRef": 1.1721947193145752,
+      "raw": {
+        "wholeRmseMm": 14.543784141540527,
+        "noseRmseMm": 5.882863521575928,
+        "predTo5023TriangleRmseMm": 14.519126415252686,
+        "predictedRatio": 1.163165807723999,
+        "refRatioApePercent": 2.8043309676940575,
+        "baryRefApePercent": 0.7702569753816779
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 14.09780216217041,
+        "noseRmseMm": 5.255342960357666,
+        "predTo5023TriangleRmseMm": 14.038056135177612,
+        "predictedRatio": 1.1573834419250488,
+        "refRatioApePercent": 3.2875130804129737,
+        "baryRefApePercent": 1.2635509395731659
+      }
+    },
+    {
+      "subject": 6,
+      "refRatio": 0.8104804158210754,
+      "baryRef": 0.8990428447723389,
+      "raw": {
+        "wholeRmseMm": 13.593286514282227,
+        "noseRmseMm": 3.408766031265259,
+        "predTo5023TriangleRmseMm": 15.148608684539795,
+        "predictedRatio": 1.0665786266326904,
+        "refRatioApePercent": 31.598321910365822,
+        "baryRefApePercent": 18.63490520329718
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 14.230045318603516,
+        "noseRmseMm": 4.192445278167725,
+        "predTo5023TriangleRmseMm": 15.755265951156616,
+        "predictedRatio": 1.080193281173706,
+        "refRatioApePercent": 33.27814714429489,
+        "baryRefApePercent": 20.14925511667236
+      }
+    },
+    {
+      "subject": 7,
+      "refRatio": 0.9925588369369507,
+      "baryRef": 1.0494080781936646,
+      "raw": {
+        "wholeRmseMm": 10.34858226776123,
+        "noseRmseMm": 4.548447132110596,
+        "predTo5023TriangleRmseMm": 11.151620149612427,
+        "predictedRatio": 1.1504216194152832,
+        "refRatioApePercent": 15.904627172077678,
+        "baryRefApePercent": 9.625763639583585
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.573062896728516,
+        "noseRmseMm": 4.832066535949707,
+        "predTo5023TriangleRmseMm": 11.407239437103271,
+        "predictedRatio": 1.1572662591934204,
+        "refRatioApePercent": 16.594222541482683,
+        "baryRefApePercent": 10.278001784149705
+      }
+    },
+    {
+      "subject": 8,
+      "refRatio": 0.8263043761253357,
+      "baryRef": 0.8993234634399414,
+      "raw": {
+        "wholeRmseMm": 9.432551383972168,
+        "noseRmseMm": 4.2253217697143555,
+        "predTo5023TriangleRmseMm": 10.732874870300293,
+        "predictedRatio": 1.0644257068634033,
+        "refRatioApePercent": 28.817629147101222,
+        "baryRefApePercent": 18.35849392741744
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.877988815307617,
+        "noseRmseMm": 5.708990097045898,
+        "predTo5023TriangleRmseMm": 12.121005058288574,
+        "predictedRatio": 1.0180549621582031,
+        "refRatioApePercent": 23.205805460212424,
+        "baryRefApePercent": 13.202313021402755
+      }
+    },
+    {
+      "subject": 9,
+      "refRatio": 0.9748167991638184,
+      "baryRef": 1.0898948907852173,
+      "raw": {
+        "wholeRmseMm": 9.515684127807617,
+        "noseRmseMm": 3.931033134460449,
+        "predTo5023TriangleRmseMm": 10.285911560058594,
+        "predictedRatio": 1.127771258354187,
+        "refRatioApePercent": 15.690585074197582,
+        "baryRefApePercent": 3.475231225433273
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.333138465881348,
+        "noseRmseMm": 3.9073939323425293,
+        "predTo5023TriangleRmseMm": 10.085724592208862,
+        "predictedRatio": 1.1318492889404297,
+        "refRatioApePercent": 16.10892322652946,
+        "baryRefApePercent": 3.849398553009653
+      }
+    },
+    {
+      "subject": 10,
+      "refRatio": 0.987842321395874,
+      "baryRef": 1.0351718664169312,
+      "raw": {
+        "wholeRmseMm": 12.711722373962402,
+        "noseRmseMm": 4.2787933349609375,
+        "predTo5023TriangleRmseMm": 13.216410875320435,
+        "predictedRatio": 1.1255834102630615,
+        "refRatioApePercent": 13.943631071864981,
+        "baryRefApePercent": 8.73396455016444
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.864330291748047,
+        "noseRmseMm": 4.337760925292969,
+        "predTo5023TriangleRmseMm": 13.339611291885376,
+        "predictedRatio": 1.1431910991668701,
+        "refRatioApePercent": 15.726070285334593,
+        "baryRefApePercent": 10.434908081865558
+      }
+    },
+    {
+      "subject": 11,
+      "refRatio": 1.0236233472824097,
+      "baryRef": 1.0915477275848389,
+      "raw": {
+        "wholeRmseMm": 11.404929161071777,
+        "noseRmseMm": 3.5257561206817627,
+        "predTo5023TriangleRmseMm": 11.742452383041382,
+        "predictedRatio": 1.1736005544662476,
+        "refRatioApePercent": 14.651600862954961,
+        "baryRefApePercent": 7.517108488051094
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.513012886047363,
+        "noseRmseMm": 3.5611157417297363,
+        "predTo5023TriangleRmseMm": 11.857842206954956,
+        "predictedRatio": 1.1706786155700684,
+        "refRatioApePercent": 14.366150271784228,
+        "baryRefApePercent": 7.249420798146389
+      }
+    },
+    {
+      "subject": 12,
+      "refRatio": 1.0420081615447998,
+      "baryRef": 1.133068561553955,
+      "raw": {
+        "wholeRmseMm": 9.606650352478027,
+        "noseRmseMm": 6.1464715003967285,
+        "predTo5023TriangleRmseMm": 10.030828714370728,
+        "predictedRatio": 1.1748270988464355,
+        "refRatioApePercent": 12.74643925098713,
+        "baryRefApePercent": 3.685437819862414
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.243966102600098,
+        "noseRmseMm": 5.461177825927734,
+        "predTo5023TriangleRmseMm": 9.615831971168518,
+        "predictedRatio": 1.1803693771362305,
+        "refRatioApePercent": 13.278323596458886,
+        "baryRefApePercent": 4.174576648513151
+      }
+    },
+    {
+      "subject": 13,
+      "refRatio": 0.9415608048439026,
+      "baryRef": 0.9974035024642944,
+      "raw": {
+        "wholeRmseMm": 11.375275611877441,
+        "noseRmseMm": 4.0666279792785645,
+        "predTo5023TriangleRmseMm": 12.346606254577637,
+        "predictedRatio": 1.10463547706604,
+        "refRatioApePercent": 17.319611371160782,
+        "baryRefApePercent": 10.75111269780049
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.725532531738281,
+        "noseRmseMm": 4.3300580978393555,
+        "predTo5023TriangleRmseMm": 12.670608758926392,
+        "predictedRatio": 1.1044087409973145,
+        "refRatioApePercent": 17.29553049740742,
+        "baryRefApePercent": 10.728380065704712
+      }
+    },
+    {
+      "subject": 15,
+      "refRatio": 1.1147128343582153,
+      "baryRef": 1.1940044164657593,
+      "raw": {
+        "wholeRmseMm": 10.492437362670898,
+        "noseRmseMm": 3.6393632888793945,
+        "predTo5023TriangleRmseMm": 10.428024530410767,
+        "predictedRatio": 1.1785123348236084,
+        "refRatioApePercent": 5.723402341745265,
+        "baryRefApePercent": 1.2974894756258348
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.184999465942383,
+        "noseRmseMm": 3.424456834793091,
+        "predTo5023TriangleRmseMm": 10.04247784614563,
+        "predictedRatio": 1.1765609979629517,
+        "refRatioApePercent": 5.548349467093439,
+        "baryRefApePercent": 1.4609174189187613
+      }
+    },
+    {
+      "subject": 16,
+      "refRatio": 1.0239057540893555,
+      "baryRef": 1.0734373331069946,
+      "raw": {
+        "wholeRmseMm": 10.87615966796875,
+        "noseRmseMm": 3.9740333557128906,
+        "predTo5023TriangleRmseMm": 11.313023567199707,
+        "predictedRatio": 1.1107240915298462,
+        "refRatioApePercent": 8.479133659885086,
+        "baryRefApePercent": 3.4735850219525632
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.300552368164062,
+        "noseRmseMm": 4.756486415863037,
+        "predTo5023TriangleRmseMm": 11.68561577796936,
+        "predictedRatio": 1.1112909317016602,
+        "refRatioApePercent": 8.534494240636793,
+        "baryRefApePercent": 3.5263911014815186
+      }
+    },
+    {
+      "subject": 17,
+      "refRatio": 1.1179147958755493,
+      "baryRef": 1.1925787925720215,
+      "raw": {
+        "wholeRmseMm": 8.924432754516602,
+        "noseRmseMm": 7.190707683563232,
+        "predTo5023TriangleRmseMm": 9.03533399105072,
+        "predictedRatio": 1.203588843345642,
+        "refRatioApePercent": 7.663736788007447,
+        "baryRefApePercent": 0.9232136980966477
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.807787895202637,
+        "noseRmseMm": 7.283491611480713,
+        "predTo5023TriangleRmseMm": 8.906829953193665,
+        "predictedRatio": 1.2259341478347778,
+        "refRatioApePercent": 9.662574675436497,
+        "baryRefApePercent": 2.796909979492357
+      }
+    },
+    {
+      "subject": 18,
+      "refRatio": 0.9948466420173645,
+      "baryRef": 1.0677953958511353,
+      "raw": {
+        "wholeRmseMm": 11.88148307800293,
+        "noseRmseMm": 4.411490440368652,
+        "predTo5023TriangleRmseMm": 12.901345491409302,
+        "predictedRatio": 1.1920082569122314,
+        "refRatioApePercent": 19.818292244024647,
+        "baryRefApePercent": 11.63264624887117
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.919978141784668,
+        "noseRmseMm": 4.667693138122559,
+        "predTo5023TriangleRmseMm": 12.928197383880615,
+        "predictedRatio": 1.1738804578781128,
+        "refRatioApePercent": 17.99612204527332,
+        "baryRefApePercent": 9.934961551544962
+      }
+    },
+    {
+      "subject": 19,
+      "refRatio": 1.01510751247406,
+      "baryRef": 1.1237375736236572,
+      "raw": {
+        "wholeRmseMm": 13.338525772094727,
+        "noseRmseMm": 4.600890159606934,
+        "predTo5023TriangleRmseMm": 13.956503868103027,
+        "predictedRatio": 1.1983683109283447,
+        "refRatioApePercent": 18.053338804244913,
+        "baryRefApePercent": 6.6412958911776565
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 14.002642631530762,
+        "noseRmseMm": 5.633294105529785,
+        "predTo5023TriangleRmseMm": 14.738218784332275,
+        "predictedRatio": 1.1837540864944458,
+        "refRatioApePercent": 16.6136662321958,
+        "baryRefApePercent": 5.340794352658018
+      }
+    },
+    {
+      "subject": 20,
+      "refRatio": 0.8385071158409119,
+      "baryRef": 1.0296818017959595,
+      "raw": {
+        "wholeRmseMm": 6.335025787353516,
+        "noseRmseMm": 6.070379257202148,
+        "predTo5023TriangleRmseMm": 7.348229885101318,
+        "predictedRatio": 1.0949972867965698,
+        "refRatioApePercent": 30.58890808558401,
+        "baryRefApePercent": 6.343268851278894
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 6.16757345199585,
+        "noseRmseMm": 5.593114376068115,
+        "predTo5023TriangleRmseMm": 7.131730914115906,
+        "predictedRatio": 1.0860037803649902,
+        "refRatioApePercent": 29.5163463551376,
+        "baryRefApePercent": 5.4698430593601355
+      }
+    },
+    {
+      "subject": 21,
+      "refRatio": 1.0824651718139648,
+      "baryRef": 1.1328868865966797,
+      "raw": {
+        "wholeRmseMm": 11.186471939086914,
+        "noseRmseMm": 4.140983581542969,
+        "predTo5023TriangleRmseMm": 11.223646402359009,
+        "predictedRatio": 1.1380622386932373,
+        "refRatioApePercent": 5.136152952256601,
+        "baryRefApePercent": 0.4568286699923707
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.176189422607422,
+        "noseRmseMm": 4.147871017456055,
+        "predTo5023TriangleRmseMm": 11.2141752243042,
+        "predictedRatio": 1.134841799736023,
+        "refRatioApePercent": 4.838643245610097,
+        "baryRefApePercent": 0.17256031140195915
+      }
+    },
+    {
+      "subject": 22,
+      "refRatio": 1.0600736141204834,
+      "baryRef": 1.146078109741211,
+      "raw": {
+        "wholeRmseMm": 8.334111213684082,
+        "noseRmseMm": 6.666079044342041,
+        "predTo5023TriangleRmseMm": 8.36080014705658,
+        "predictedRatio": 1.1338269710540771,
+        "refRatioApePercent": 6.957380690470738,
+        "baryRefApePercent": 1.0689619305179976
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.131669998168945,
+        "noseRmseMm": 5.9691948890686035,
+        "predTo5023TriangleRmseMm": 8.160210251808167,
+        "predictedRatio": 1.1372711658477783,
+        "refRatioApePercent": 7.282282164087617,
+        "baryRefApePercent": 0.768441855627211
+      }
+    },
+    {
+      "subject": 23,
+      "refRatio": 1.2373151779174805,
+      "baryRef": 1.2834656238555908,
+      "raw": {
+        "wholeRmseMm": 10.18032455444336,
+        "noseRmseMm": 7.78557014465332,
+        "predTo5023TriangleRmseMm": 9.495548605918884,
+        "predictedRatio": 1.2456114292144775,
+        "refRatioApePercent": 0.6705042858166976,
+        "baryRefApePercent": 2.949373472691652
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.142881393432617,
+        "noseRmseMm": 7.323734760284424,
+        "predTo5023TriangleRmseMm": 9.435283541679382,
+        "predictedRatio": 1.2463215589523315,
+        "refRatioApePercent": 0.7278970787386374,
+        "baryRefApePercent": 2.8940443914404756
+      }
+    },
+    {
+      "subject": 24,
+      "refRatio": 0.9575693607330322,
+      "baryRef": 1.0967706441879272,
+      "raw": {
+        "wholeRmseMm": 10.744366645812988,
+        "noseRmseMm": 5.040531635284424,
+        "predTo5023TriangleRmseMm": 11.238763332366943,
+        "predictedRatio": 1.1515437364578247,
+        "refRatioApePercent": 20.256953039548222,
+        "baryRefApePercent": 4.994033397971975
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.684208869934082,
+        "noseRmseMm": 4.243483066558838,
+        "predTo5023TriangleRmseMm": 11.176509857177734,
+        "predictedRatio": 1.1384704113006592,
+        "refRatioApePercent": 18.891691608547777,
+        "baryRefApePercent": 3.8020498938141634
+      }
+    },
+    {
+      "subject": 25,
+      "refRatio": 1.093212604522705,
+      "baryRef": 1.2141448259353638,
+      "raw": {
+        "wholeRmseMm": 11.24475383758545,
+        "noseRmseMm": 7.943029403686523,
+        "predTo5023TriangleRmseMm": 11.364070177078247,
+        "predictedRatio": 1.2417268753051758,
+        "refRatioApePercent": 13.585122433464058,
+        "baryRefApePercent": 2.271726467932944
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.073017120361328,
+        "noseRmseMm": 7.309954643249512,
+        "predTo5023TriangleRmseMm": 11.19017243385315,
+        "predictedRatio": 1.234021782875061,
+        "refRatioApePercent": 12.880310542507246,
+        "baryRefApePercent": 1.6371158131307961
+      }
+    },
+    {
+      "subject": 26,
+      "refRatio": 0.966705322265625,
+      "baryRef": 1.0964114665985107,
+      "raw": {
+        "wholeRmseMm": 8.372251510620117,
+        "noseRmseMm": 4.713579177856445,
+        "predTo5023TriangleRmseMm": 9.19917643070221,
+        "predictedRatio": 1.221460223197937,
+        "refRatioApePercent": 26.35290145452536,
+        "baryRefApePercent": 11.405276249743679
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.294718742370605,
+        "noseRmseMm": 4.142019271850586,
+        "predTo5023TriangleRmseMm": 9.09596562385559,
+        "predictedRatio": 1.209529995918274,
+        "refRatioApePercent": 25.118789362155503,
+        "baryRefApePercent": 10.317160369610168
+      }
+    },
+    {
+      "subject": 27,
+      "refRatio": 0.9387657642364502,
+      "baryRef": 1.0510793924331665,
+      "raw": {
+        "wholeRmseMm": 11.796546936035156,
+        "noseRmseMm": 3.7750327587127686,
+        "predTo5023TriangleRmseMm": 12.760928869247437,
+        "predictedRatio": 1.1616239547729492,
+        "refRatioApePercent": 23.739488488671267,
+        "baryRefApePercent": 10.517241907281694
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.699260711669922,
+        "noseRmseMm": 3.9096837043762207,
+        "predTo5023TriangleRmseMm": 11.30100131034851,
+        "predictedRatio": 1.155069351196289,
+        "refRatioApePercent": 23.0412734678038,
+        "baryRefApePercent": 9.893635010995116
+      }
+    },
+    {
+      "subject": 28,
+      "refRatio": 0.9718100428581238,
+      "baryRef": 1.0594305992126465,
+      "raw": {
+        "wholeRmseMm": 10.06757640838623,
+        "noseRmseMm": 4.002349376678467,
+        "predTo5023TriangleRmseMm": 10.72712779045105,
+        "predictedRatio": 1.1416637897491455,
+        "refRatioApePercent": 17.478081044673765,
+        "baryRefApePercent": 7.762017691164824
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.253488540649414,
+        "noseRmseMm": 4.346647262573242,
+        "predTo5023TriangleRmseMm": 10.931986570358276,
+        "predictedRatio": 1.140282154083252,
+        "refRatioApePercent": 17.33590967321621,
+        "baryRefApePercent": 7.631604649770662
+      }
+    },
+    {
+      "subject": 29,
+      "refRatio": 1.0218250751495361,
+      "baryRef": 1.0926116704940796,
+      "raw": {
+        "wholeRmseMm": 10.950818061828613,
+        "noseRmseMm": 3.415252208709717,
+        "predTo5023TriangleRmseMm": 10.949175357818604,
+        "predictedRatio": 1.088789701461792,
+        "refRatioApePercent": 6.553433453612989,
+        "baryRefApePercent": 0.34980122723375917
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.278459548950195,
+        "noseRmseMm": 3.5836470127105713,
+        "predTo5023TriangleRmseMm": 11.302976608276367,
+        "predictedRatio": 1.0921127796173096,
+        "refRatioApePercent": 6.878643534705531,
+        "baryRefApePercent": 0.04566040160859375
+      }
+    },
+    {
+      "subject": 30,
+      "refRatio": 0.9032670855522156,
+      "baryRef": 1.0041334629058838,
+      "raw": {
+        "wholeRmseMm": 16.184402465820312,
+        "noseRmseMm": 5.259777545928955,
+        "predTo5023TriangleRmseMm": 17.7851665019989,
+        "predictedRatio": 1.150191068649292,
+        "refRatioApePercent": 27.33676307336257,
+        "baryRefApePercent": 14.545636724497646
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 15.89889144897461,
+        "noseRmseMm": 4.892191410064697,
+        "predTo5023TriangleRmseMm": 17.49616265296936,
+        "predictedRatio": 1.1394085884094238,
+        "refRatioApePercent": 26.143043030605085,
+        "baryRefApePercent": 13.47182725213283
+      }
+    },
+    {
+      "subject": 31,
+      "refRatio": 0.965611457824707,
+      "baryRef": 1.0759047269821167,
+      "raw": {
+        "wholeRmseMm": 10.953147888183594,
+        "noseRmseMm": 3.7350614070892334,
+        "predTo5023TriangleRmseMm": 11.597614288330078,
+        "predictedRatio": 1.1296027898788452,
+        "refRatioApePercent": 16.98315929510319,
+        "baryRefApePercent": 4.990968210294056
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.1037015914917,
+        "noseRmseMm": 3.679391622543335,
+        "predTo5023TriangleRmseMm": 11.724762916564941,
+        "predictedRatio": 1.1341173648834229,
+        "refRatioApePercent": 17.45069465500333,
+        "baryRefApePercent": 5.410575531589212
+      }
+    },
+    {
+      "subject": 32,
+      "refRatio": 1.0622811317443848,
+      "baryRef": 1.2043827772140503,
+      "raw": {
+        "wholeRmseMm": 7.958674430847168,
+        "noseRmseMm": 5.768591403961182,
+        "predTo5023TriangleRmseMm": 8.29731822013855,
+        "predictedRatio": 1.2214714288711548,
+        "refRatioApePercent": 14.985703159893426,
+        "baryRefApePercent": 1.4188721376964253
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.5737385749816895,
+        "noseRmseMm": 5.176332473754883,
+        "predTo5023TriangleRmseMm": 7.895979285240173,
+        "predictedRatio": 1.2008819580078125,
+        "refRatioApePercent": 13.047471344598737,
+        "baryRefApePercent": 0.2906733035767717
+      }
+    },
+    {
+      "subject": 34,
+      "refRatio": 1.0024120807647705,
+      "baryRef": 1.1613906621932983,
+      "raw": {
+        "wholeRmseMm": 10.608012199401855,
+        "noseRmseMm": 6.579123020172119,
+        "predTo5023TriangleRmseMm": 11.31479024887085,
+        "predictedRatio": 1.1962071657180786,
+        "refRatioApePercent": 19.33287603691447,
+        "baryRefApePercent": 2.997828780457823
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.451156616210938,
+        "noseRmseMm": 6.275308132171631,
+        "predTo5023TriangleRmseMm": 11.113553047180176,
+        "predictedRatio": 1.191186785697937,
+        "refRatioApePercent": 18.83204607721254,
+        "baryRefApePercent": 2.5655556286605874
+      }
+    },
+    {
+      "subject": 35,
+      "refRatio": 1.0452674627304077,
+      "baryRef": 1.1342321634292603,
+      "raw": {
+        "wholeRmseMm": 9.14134407043457,
+        "noseRmseMm": 5.884609222412109,
+        "predTo5023TriangleRmseMm": 9.143287539482117,
+        "predictedRatio": 1.1353334188461304,
+        "refRatioApePercent": 8.616546417742299,
+        "baryRefApePercent": 0.09709259289036876
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.722053527832031,
+        "noseRmseMm": 4.44639253616333,
+        "predTo5023TriangleRmseMm": 8.429917693138123,
+        "predictedRatio": 1.1421966552734375,
+        "refRatioApePercent": 9.273147399980775,
+        "baryRefApePercent": 0.7021923818574471
+      }
+    },
+    {
+      "subject": 36,
+      "refRatio": 1.0443511009216309,
+      "baryRef": 1.1264086961746216,
+      "raw": {
+        "wholeRmseMm": 10.39902400970459,
+        "noseRmseMm": 6.241361141204834,
+        "predTo5023TriangleRmseMm": 11.028975248336792,
+        "predictedRatio": 1.1792964935302734,
+        "refRatioApePercent": 12.921458357209037,
+        "baryRefApePercent": 4.695258260635171
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.383240699768066,
+        "noseRmseMm": 6.0193190574646,
+        "predTo5023TriangleRmseMm": 11.01715087890625,
+        "predictedRatio": 1.2004610300064087,
+        "refRatioApePercent": 14.948031265252858,
+        "baryRefApePercent": 6.574197632109469
+      }
+    },
+    {
+      "subject": 37,
+      "refRatio": 0.9562735557556152,
+      "baryRef": 1.0640463829040527,
+      "raw": {
+        "wholeRmseMm": 7.6904296875,
+        "noseRmseMm": 3.565579414367676,
+        "predTo5023TriangleRmseMm": 8.161336779594421,
+        "predictedRatio": 1.100577712059021,
+        "refRatioApePercent": 15.09025899909795,
+        "baryRefApePercent": 3.4332459319362574
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.929492950439453,
+        "noseRmseMm": 3.9978108406066895,
+        "predTo5023TriangleRmseMm": 8.416690826416016,
+        "predictedRatio": 1.1041251420974731,
+        "refRatioApePercent": 15.461222936885521,
+        "baryRefApePercent": 3.766636477259122
+      }
+    },
+    {
+      "subject": 38,
+      "refRatio": 1.0942866802215576,
+      "baryRef": 1.161834478378296,
+      "raw": {
+        "wholeRmseMm": 12.518986701965332,
+        "noseRmseMm": 3.6595468521118164,
+        "predTo5023TriangleRmseMm": 12.681286334991455,
+        "predictedRatio": 1.1518841981887817,
+        "refRatioApePercent": 5.263476108067255,
+        "baryRefApePercent": 0.8564283789720961
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.49448013305664,
+        "noseRmseMm": 3.5661895275115967,
+        "predTo5023TriangleRmseMm": 12.658466100692749,
+        "predictedRatio": 1.1424251794815063,
+        "refRatioApePercent": 4.3990756837323675,
+        "baryRefApePercent": 1.670573498893002
+      }
+    },
+    {
+      "subject": 39,
+      "refRatio": 1.016791820526123,
+      "baryRef": 1.0802968740463257,
+      "raw": {
+        "wholeRmseMm": 13.253849983215332,
+        "noseRmseMm": 4.155910968780518,
+        "predTo5023TriangleRmseMm": 13.749830722808838,
+        "predictedRatio": 1.1364930868148804,
+        "refRatioApePercent": 11.772445831322663,
+        "baryRefApePercent": 5.201923111937545
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 13.234598159790039,
+        "noseRmseMm": 4.028416633605957,
+        "predTo5023TriangleRmseMm": 13.716751337051392,
+        "predictedRatio": 1.1331465244293213,
+        "refRatioApePercent": 11.443316277169924,
+        "baryRefApePercent": 4.892141378234638
+      }
+    },
+    {
+      "subject": 40,
+      "refRatio": 1.0877610445022583,
+      "baryRef": 1.1077829599380493,
+      "raw": {
+        "wholeRmseMm": 8.277297019958496,
+        "noseRmseMm": 3.800557851791382,
+        "predTo5023TriangleRmseMm": 8.829047679901123,
+        "predictedRatio": 1.144272804260254,
+        "refRatioApePercent": 5.195236586529384,
+        "baryRefApePercent": 3.293952483638596
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.309907913208008,
+        "noseRmseMm": 3.548383951187134,
+        "predTo5023TriangleRmseMm": 8.824188113212585,
+        "predictedRatio": 1.1258461475372314,
+        "refRatioApePercent": 3.5012379996013143,
+        "baryRefApePercent": 1.6305709920102274
+      }
+    },
+    {
+      "subject": 41,
+      "refRatio": 1.0229628086090088,
+      "baryRef": 1.1259866952896118,
+      "raw": {
+        "wholeRmseMm": 9.812007904052734,
+        "noseRmseMm": 5.589376449584961,
+        "predTo5023TriangleRmseMm": 10.656404495239258,
+        "predictedRatio": 1.1849150657653809,
+        "refRatioApePercent": 15.831685745896218,
+        "baryRefApePercent": 5.233487280292626
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.797111511230469,
+        "noseRmseMm": 4.433998107910156,
+        "predTo5023TriangleRmseMm": 9.231691360473633,
+        "predictedRatio": 1.1861430406570435,
+        "refRatioApePercent": 15.951726756314999,
+        "baryRefApePercent": 5.342544953602579
+      }
+    },
+    {
+      "subject": 42,
+      "refRatio": 0.9698640704154968,
+      "baryRef": 1.064366340637207,
+      "raw": {
+        "wholeRmseMm": 12.27534008026123,
+        "noseRmseMm": 3.6758038997650146,
+        "predTo5023TriangleRmseMm": 13.12303900718689,
+        "predictedRatio": 1.2111989259719849,
+        "refRatioApePercent": 24.88336901202026,
+        "baryRefApePercent": 13.795305218584165
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.232029914855957,
+        "noseRmseMm": 3.555713176727295,
+        "predTo5023TriangleRmseMm": 13.083544969558716,
+        "predictedRatio": 1.2178539037704468,
+        "refRatioApePercent": 25.569545353784395,
+        "baryRefApePercent": 14.420557779133736
+      }
+    },
+    {
+      "subject": 43,
+      "refRatio": 0.9577524662017822,
+      "baryRef": 1.1104902029037476,
+      "raw": {
+        "wholeRmseMm": 10.04394817352295,
+        "noseRmseMm": 4.685487747192383,
+        "predTo5023TriangleRmseMm": 11.192572116851807,
+        "predictedRatio": 1.2557525634765625,
+        "refRatioApePercent": 31.114521527318793,
+        "baryRefApePercent": 13.080922298366794
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.443016052246094,
+        "noseRmseMm": 3.9700217247009277,
+        "predTo5023TriangleRmseMm": 9.867414832115173,
+        "predictedRatio": 1.2487314939498901,
+        "refRatioApePercent": 30.38144385073329,
+        "baryRefApePercent": 12.44867272891419
+      }
+    },
+    {
+      "subject": 44,
+      "refRatio": 0.9667885899543762,
+      "baryRef": 1.0705502033233643,
+      "raw": {
+        "wholeRmseMm": 9.69919490814209,
+        "noseRmseMm": 5.383969306945801,
+        "predTo5023TriangleRmseMm": 10.155136585235596,
+        "predictedRatio": 1.113015055656433,
+        "refRatioApePercent": 15.1249680872793,
+        "baryRefApePercent": 3.966638108259013
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.757366180419922,
+        "noseRmseMm": 5.834261417388916,
+        "predTo5023TriangleRmseMm": 10.16724705696106,
+        "predictedRatio": 1.0953562259674072,
+        "refRatioApePercent": 13.298422979846936,
+        "baryRefApePercent": 2.3171283856689984
+      }
+    },
+    {
+      "subject": 45,
+      "refRatio": 1.0946241617202759,
+      "baryRef": 1.1649590730667114,
+      "raw": {
+        "wholeRmseMm": 10.086297988891602,
+        "noseRmseMm": 3.4999141693115234,
+        "predTo5023TriangleRmseMm": 10.313621759414673,
+        "predictedRatio": 1.1704671382904053,
+        "refRatioApePercent": 6.928677369128877,
+        "baryRefApePercent": 0.47281190824961516
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.272024154663086,
+        "noseRmseMm": 3.813563585281372,
+        "predTo5023TriangleRmseMm": 10.483371019363403,
+        "predictedRatio": 1.155921220779419,
+        "refRatioApePercent": 5.599826972831523,
+        "baryRefApePercent": 0.7758085666907277
+      }
+    },
+    {
+      "subject": 46,
+      "refRatio": 0.9951508045196533,
+      "baryRef": 1.0591552257537842,
+      "raw": {
+        "wholeRmseMm": 12.75294303894043,
+        "noseRmseMm": 4.054080963134766,
+        "predTo5023TriangleRmseMm": 13.312296867370605,
+        "predictedRatio": 1.1301988363265991,
+        "refRatioApePercent": 13.570609720014426,
+        "baryRefApePercent": 6.707573058732197
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.940085411071777,
+        "noseRmseMm": 4.380996227264404,
+        "predTo5023TriangleRmseMm": 13.495326042175293,
+        "predictedRatio": 1.1222257614135742,
+        "refRatioApePercent": 12.769417089026858,
+        "baryRefApePercent": 5.954796249520822
+      }
+    },
+    {
+      "subject": 47,
+      "refRatio": 1.2629698514938354,
+      "baryRef": 1.2476361989974976,
+      "raw": {
+        "wholeRmseMm": 12.200082778930664,
+        "noseRmseMm": 3.865058660507202,
+        "predTo5023TriangleRmseMm": 11.922469139099121,
+        "predictedRatio": 1.1723896265029907,
+        "refRatioApePercent": 7.172002156956225,
+        "baryRefApePercent": 6.031130914201521
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.393998146057129,
+        "noseRmseMm": 4.412895202636719,
+        "predTo5023TriangleRmseMm": 10.950068235397339,
+        "predictedRatio": 1.1531919240951538,
+        "refRatioApePercent": 8.692046549554355,
+        "baryRefApePercent": 7.5698569004515655
+      }
+    },
+    {
+      "subject": 48,
+      "refRatio": 1.148667335510254,
+      "baryRef": 1.213205099105835,
+      "raw": {
+        "wholeRmseMm": 10.227218627929688,
+        "noseRmseMm": 4.523911952972412,
+        "predTo5023TriangleRmseMm": 9.7587388753891,
+        "predictedRatio": 1.1815190315246582,
+        "refRatioApePercent": 2.8599834781417366,
+        "baryRefApePercent": 2.6117651174175083
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.267959594726562,
+        "noseRmseMm": 4.99594783782959,
+        "predTo5023TriangleRmseMm": 9.760233163833618,
+        "predictedRatio": 1.1746078729629517,
+        "refRatioApePercent": 2.258315932800037,
+        "baryRefApePercent": 3.181426303873147
+      }
+    },
+    {
+      "subject": 49,
+      "refRatio": 1.0485529899597168,
+      "baryRef": 1.1183432340621948,
+      "raw": {
+        "wholeRmseMm": 9.86832046508789,
+        "noseRmseMm": 3.9364254474639893,
+        "predTo5023TriangleRmseMm": 9.655585289001465,
+        "predictedRatio": 1.0810409784317017,
+        "refRatioApePercent": 3.098364010504895,
+        "baryRefApePercent": 3.3354925835245575
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.867925643920898,
+        "noseRmseMm": 3.4269373416900635,
+        "predTo5023TriangleRmseMm": 9.620673060417175,
+        "predictedRatio": 1.09524405002594,
+        "refRatioApePercent": 4.452904193999485,
+        "baryRefApePercent": 2.0654825220653428
+      }
+    },
+    {
+      "subject": 50,
+      "refRatio": 1.138617992401123,
+      "baryRef": 1.1697930097579956,
+      "raw": {
+        "wholeRmseMm": 11.575569152832031,
+        "noseRmseMm": 4.634890556335449,
+        "predTo5023TriangleRmseMm": 11.765469312667847,
+        "predictedRatio": 1.1802761554718018,
+        "refRatioApePercent": 3.658660178277162,
+        "baryRefApePercent": 0.8961539029862076
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.281217575073242,
+        "noseRmseMm": 4.594435691833496,
+        "predTo5023TriangleRmseMm": 11.407963037490845,
+        "predictedRatio": 1.1822811365127563,
+        "refRatioApePercent": 3.8347491786561605,
+        "baryRefApePercent": 1.0675501264402643
+      }
+    },
+    {
+      "subject": 51,
+      "refRatio": 1.0810011625289917,
+      "baryRef": 1.2148067951202393,
+      "raw": {
+        "wholeRmseMm": 9.776960372924805,
+        "noseRmseMm": 7.034040927886963,
+        "predTo5023TriangleRmseMm": 10.245264768600464,
+        "predictedRatio": 1.2466130256652832,
+        "refRatioApePercent": 15.320229882902648,
+        "baryRefApePercent": 2.618213091399091
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.396720886230469,
+        "noseRmseMm": 7.691933631896973,
+        "predTo5023TriangleRmseMm": 10.881034135818481,
+        "predictedRatio": 1.247387409210205,
+        "refRatioApePercent": 15.391865656458158,
+        "baryRefApePercent": 2.6819584991489176
+      }
+    },
+    {
+      "subject": 52,
+      "refRatio": 1.0963103771209717,
+      "baryRef": 1.2294224500656128,
+      "raw": {
+        "wholeRmseMm": 7.65484619140625,
+        "noseRmseMm": 8.79649829864502,
+        "predTo5023TriangleRmseMm": 7.654210329055786,
+        "predictedRatio": 1.2358903884887695,
+        "refRatioApePercent": 12.731796969244225,
+        "baryRefApePercent": 0.5260956819856055
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.864477634429932,
+        "noseRmseMm": 9.139775276184082,
+        "predTo5023TriangleRmseMm": 7.849482297897339,
+        "predictedRatio": 1.2322149276733398,
+        "refRatioApePercent": 12.396539646853299,
+        "baryRefApePercent": 0.22713735279342728
+      }
+    },
+    {
+      "subject": 53,
+      "refRatio": 1.1067696809768677,
+      "baryRef": 1.1679151058197021,
+      "raw": {
+        "wholeRmseMm": 9.442001342773438,
+        "noseRmseMm": 3.753861427307129,
+        "predTo5023TriangleRmseMm": 9.545022249221802,
+        "predictedRatio": 1.1767600774765015,
+        "refRatioApePercent": 6.32384476216028,
+        "baryRefApePercent": 0.7573300159168239
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.41534423828125,
+        "noseRmseMm": 3.792161226272583,
+        "predTo5023TriangleRmseMm": 9.522952437400818,
+        "predictedRatio": 1.1974562406539917,
+        "refRatioApePercent": 8.193805923295749,
+        "baryRefApePercent": 2.529390594152492
+      }
+    },
+    {
+      "subject": 54,
+      "refRatio": 0.9883180260658264,
+      "baryRef": 1.063226342201233,
+      "raw": {
+        "wholeRmseMm": 11.298930168151855,
+        "noseRmseMm": 5.355714321136475,
+        "predTo5023TriangleRmseMm": 11.898220777511597,
+        "predictedRatio": 1.1367167234420776,
+        "refRatioApePercent": 15.015277821753227,
+        "baryRefApePercent": 6.912016597396864
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.487154006958008,
+        "noseRmseMm": 4.696740627288818,
+        "predTo5023TriangleRmseMm": 12.072473764419556,
+        "predictedRatio": 1.1337798833847046,
+        "refRatioApePercent": 14.718122454764359,
+        "baryRefApePercent": 6.635796949631856
+      }
+    },
+    {
+      "subject": 55,
+      "refRatio": 1.1127499341964722,
+      "baryRef": 1.1696093082427979,
+      "raw": {
+        "wholeRmseMm": 12.963458061218262,
+        "noseRmseMm": 5.522523403167725,
+        "predTo5023TriangleRmseMm": 13.491851091384888,
+        "predictedRatio": 1.2097511291503906,
+        "refRatioApePercent": 8.717250118191554,
+        "baryRefApePercent": 3.4320709167321217
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.99779224395752,
+        "noseRmseMm": 5.668035507202148,
+        "predTo5023TriangleRmseMm": 13.5245943069458,
+        "predictedRatio": 1.2429279088974,
+        "refRatioApePercent": 11.698762740878577,
+        "baryRefApePercent": 6.268640317573637
+      }
+    },
+    {
+      "subject": 56,
+      "refRatio": 0.8738260269165039,
+      "baryRef": 0.9428069591522217,
+      "raw": {
+        "wholeRmseMm": 13.939885139465332,
+        "noseRmseMm": 4.64774751663208,
+        "predTo5023TriangleRmseMm": 14.938973188400269,
+        "predictedRatio": 1.0884485244750977,
+        "refRatioApePercent": 24.561238844754783,
+        "baryRefApePercent": 15.447654889378182
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 13.842188835144043,
+        "noseRmseMm": 4.504465103149414,
+        "predTo5023TriangleRmseMm": 14.822853803634644,
+        "predictedRatio": 1.092069149017334,
+        "refRatioApePercent": 24.975580421992127,
+        "baryRefApePercent": 15.831680962487793
+      }
+    },
+    {
+      "subject": 57,
+      "refRatio": 0.9440913796424866,
+      "baryRef": 0.9715339541435242,
+      "raw": {
+        "wholeRmseMm": 14.171784400939941,
+        "noseRmseMm": 3.8994174003601074,
+        "predTo5023TriangleRmseMm": 15.188173055648804,
+        "predictedRatio": 1.1022224426269531,
+        "refRatioApePercent": 16.74955056197509,
+        "baryRefApePercent": 13.451767478228804
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 14.12621021270752,
+        "noseRmseMm": 3.897458553314209,
+        "predTo5023TriangleRmseMm": 15.11242151260376,
+        "predictedRatio": 1.1323256492614746,
+        "refRatioApePercent": 19.93814091282875,
+        "baryRefApePercent": 16.550290850071182
+      }
+    },
+    {
+      "subject": 58,
+      "refRatio": 1.0757807493209839,
+      "baryRef": 1.1333791017532349,
+      "raw": {
+        "wholeRmseMm": 8.586753845214844,
+        "noseRmseMm": 4.365774631500244,
+        "predTo5023TriangleRmseMm": 8.73827874660492,
+        "predictedRatio": 1.1587369441986084,
+        "refRatioApePercent": 7.7112548193472685,
+        "baryRefApePercent": 2.2373663327784454
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.5960054397583,
+        "noseRmseMm": 4.29805326461792,
+        "predTo5023TriangleRmseMm": 8.718603253364563,
+        "predictedRatio": 1.1719379425048828,
+        "refRatioApePercent": 8.938363439259511,
+        "baryRefApePercent": 3.4021132639556306
+      }
+    },
+    {
+      "subject": 59,
+      "refRatio": 1.0103511810302734,
+      "baryRef": 1.060289978981018,
+      "raw": {
+        "wholeRmseMm": 11.7393798828125,
+        "noseRmseMm": 4.174288272857666,
+        "predTo5023TriangleRmseMm": 12.2650146484375,
+        "predictedRatio": 1.094526767730713,
+        "refRatioApePercent": 8.33131967189904,
+        "baryRefApePercent": 3.229002388817981
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.669974327087402,
+        "noseRmseMm": 3.890427350997925,
+        "predTo5023TriangleRmseMm": 12.170230150222778,
+        "predictedRatio": 1.0849965810775757,
+        "refRatioApePercent": 7.3880648084347245,
+        "baryRefApePercent": 2.3301740642971636
+      }
+    },
+    {
+      "subject": 60,
+      "refRatio": 0.9413229823112488,
+      "baryRef": 1.0673062801361084,
+      "raw": {
+        "wholeRmseMm": 9.911805152893066,
+        "noseRmseMm": 4.242602348327637,
+        "predTo5023TriangleRmseMm": 10.659501552581787,
+        "predictedRatio": 1.156796932220459,
+        "refRatioApePercent": 22.890543836521736,
+        "baryRefApePercent": 8.384720838796
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.419957160949707,
+        "noseRmseMm": 4.9664530754089355,
+        "predTo5023TriangleRmseMm": 11.14507794380188,
+        "predictedRatio": 1.1746337413787842,
+        "refRatioApePercent": 24.785409838255834,
+        "baryRefApePercent": 10.055919583738305
+      }
+    },
+    {
+      "subject": 61,
+      "refRatio": 1.157649040222168,
+      "baryRef": 1.146463394165039,
+      "raw": {
+        "wholeRmseMm": 11.183035850524902,
+        "noseRmseMm": 4.144470691680908,
+        "predTo5023TriangleRmseMm": 11.751905679702759,
+        "predictedRatio": 1.2159595489501953,
+        "refRatioApePercent": 5.036976380754976,
+        "baryRefApePercent": 6.061785761225269
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.990081787109375,
+        "noseRmseMm": 4.213770866394043,
+        "predTo5023TriangleRmseMm": 11.390397548675537,
+        "predictedRatio": 1.2280205488204956,
+        "refRatioApePercent": 6.078829261139673,
+        "baryRefApePercent": 7.113803639134431
+      }
+    },
+    {
+      "subject": 62,
+      "refRatio": 0.9871856570243835,
+      "baryRef": 1.098354458808899,
+      "raw": {
+        "wholeRmseMm": 7.01359224319458,
+        "noseRmseMm": 4.400674819946289,
+        "predTo5023TriangleRmseMm": 7.420365214347839,
+        "predictedRatio": 1.123049259185791,
+        "refRatioApePercent": 13.762720436086283,
+        "baryRefApePercent": 2.2483452567463758
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.221939563751221,
+        "noseRmseMm": 4.725157260894775,
+        "predTo5023TriangleRmseMm": 7.62614905834198,
+        "predictedRatio": 1.1290773153305054,
+        "refRatioApePercent": 14.373350878477886,
+        "baryRefApePercent": 2.7971713753430327
+      }
+    },
+    {
+      "subject": 63,
+      "refRatio": 1.105377435684204,
+      "baryRef": 1.165113091468811,
+      "raw": {
+        "wholeRmseMm": 10.835886001586914,
+        "noseRmseMm": 4.640726089477539,
+        "predTo5023TriangleRmseMm": 11.12281322479248,
+        "predictedRatio": 1.1714472770690918,
+        "refRatioApePercent": 5.977129553399285,
+        "baryRefApePercent": 0.5436541436759201
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.352953910827637,
+        "noseRmseMm": 4.071555137634277,
+        "predTo5023TriangleRmseMm": 10.627131462097168,
+        "predictedRatio": 1.1410868167877197,
+        "refRatioApePercent": 3.2305147500511833,
+        "baryRefApePercent": 2.0621409936096735
+      }
+    },
+    {
+      "subject": 64,
+      "refRatio": 0.967610776424408,
+      "baryRef": 1.0076546669006348,
+      "raw": {
+        "wholeRmseMm": 11.395862579345703,
+        "noseRmseMm": 4.854914665222168,
+        "predTo5023TriangleRmseMm": 12.40882396697998,
+        "predictedRatio": 1.137016773223877,
+        "refRatioApePercent": 17.507659166991864,
+        "baryRefApePercent": 12.837940474303245
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.615633010864258,
+        "noseRmseMm": 4.08884859085083,
+        "predTo5023TriangleRmseMm": 11.501638889312744,
+        "predictedRatio": 1.1395328044891357,
+        "refRatioApePercent": 17.76768430587634,
+        "baryRefApePercent": 13.087632293128216
+      }
+    },
+    {
+      "subject": 65,
+      "refRatio": 1.0408167839050293,
+      "baryRef": 1.1409268379211426,
+      "raw": {
+        "wholeRmseMm": 10.091649055480957,
+        "noseRmseMm": 3.736442804336548,
+        "predTo5023TriangleRmseMm": 10.379658937454224,
+        "predictedRatio": 1.1643692255020142,
+        "refRatioApePercent": 11.870719564439547,
+        "baryRefApePercent": 2.054679301223672
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.62145709991455,
+        "noseRmseMm": 5.563689231872559,
+        "predTo5023TriangleRmseMm": 11.959563493728638,
+        "predictedRatio": 1.187660813331604,
+        "refRatioApePercent": 14.108537803899758,
+        "baryRefApePercent": 4.096141299964007
+      }
+    },
+    {
+      "subject": 66,
+      "refRatio": 1.031135082244873,
+      "baryRef": 1.1137073040008545,
+      "raw": {
+        "wholeRmseMm": 12.187176704406738,
+        "noseRmseMm": 4.450277805328369,
+        "predTo5023TriangleRmseMm": 12.68688678741455,
+        "predictedRatio": 1.1571521759033203,
+        "refRatioApePercent": 12.221201259499082,
+        "baryRefApePercent": 3.900923675942103
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.650179862976074,
+        "noseRmseMm": 3.9072678089141846,
+        "predTo5023TriangleRmseMm": 12.123048305511475,
+        "predictedRatio": 1.1592437028884888,
+        "refRatioApePercent": 12.424038600714837,
+        "baryRefApePercent": 4.088722299301661
+      }
+    },
+    {
+      "subject": 67,
+      "refRatio": 0.9289853572845459,
+      "baryRef": 1.0353752374649048,
+      "raw": {
+        "wholeRmseMm": 11.341940879821777,
+        "noseRmseMm": 3.880009889602661,
+        "predTo5023TriangleRmseMm": 12.249233722686768,
+        "predictedRatio": 1.1523656845092773,
+        "refRatioApePercent": 24.045624128853802,
+        "baryRefApePercent": 11.299328283224286
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.056280136108398,
+        "noseRmseMm": 4.893221378326416,
+        "predTo5023TriangleRmseMm": 12.779066562652588,
+        "predictedRatio": 1.1545864343643188,
+        "refRatioApePercent": 24.284675243882447,
+        "baryRefApePercent": 11.513815724558008
+      }
+    },
+    {
+      "subject": 68,
+      "refRatio": 1.1652497053146362,
+      "baryRef": 1.2194321155548096,
+      "raw": {
+        "wholeRmseMm": 8.757457733154297,
+        "noseRmseMm": 5.328772068023682,
+        "predTo5023TriangleRmseMm": 8.412452340126038,
+        "predictedRatio": 1.1736942529678345,
+        "refRatioApePercent": 0.724698544413549,
+        "baryRefApePercent": 3.750751026117227
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.631503105163574,
+        "noseRmseMm": 5.071310520172119,
+        "predTo5023TriangleRmseMm": 8.268499374389648,
+        "predictedRatio": 1.1711268424987793,
+        "refRatioApePercent": 0.5043671890529344,
+        "baryRefApePercent": 3.961292509837877
+      }
+    },
+    {
+      "subject": 69,
+      "refRatio": 1.1968859434127808,
+      "baryRef": 1.2144842147827148,
+      "raw": {
+        "wholeRmseMm": 9.992809295654297,
+        "noseRmseMm": 4.927337646484375,
+        "predTo5023TriangleRmseMm": 9.99071478843689,
+        "predictedRatio": 1.190269112586975,
+        "refRatioApePercent": 0.5528372074400489,
+        "baryRefApePercent": 1.9938589485967162
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.003707885742188,
+        "noseRmseMm": 5.034928321838379,
+        "predTo5023TriangleRmseMm": 9.98730719089508,
+        "predictedRatio": 1.1953444480895996,
+        "refRatioApePercent": 0.1287921653408186,
+        "baryRefApePercent": 1.5759584571084395
+      }
+    },
+    {
+      "subject": 70,
+      "refRatio": 1.0340564250946045,
+      "baryRef": 1.1152268648147583,
+      "raw": {
+        "wholeRmseMm": 10.949115753173828,
+        "noseRmseMm": 3.921767234802246,
+        "predTo5023TriangleRmseMm": 11.486438512802124,
+        "predictedRatio": 1.1899884939193726,
+        "refRatioApePercent": 15.079647980573396,
+        "baryRefApePercent": 6.703714864063315
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.020047187805176,
+        "noseRmseMm": 4.080521106719971,
+        "predTo5023TriangleRmseMm": 11.53220534324646,
+        "predictedRatio": 1.1837425231933594,
+        "refRatioApePercent": 14.475621877699796,
+        "baryRefApePercent": 6.143652071184791
+      }
+    },
+    {
+      "subject": 71,
+      "refRatio": 0.9944244623184204,
+      "baryRef": 1.0373176336288452,
+      "raw": {
+        "wholeRmseMm": 8.735255241394043,
+        "noseRmseMm": 4.841734409332275,
+        "predTo5023TriangleRmseMm": 9.23912763595581,
+        "predictedRatio": 1.1009389162063599,
+        "refRatioApePercent": 10.711165897871178,
+        "baryRefApePercent": 6.133249885567693
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.86991024017334,
+        "noseRmseMm": 5.127301216125488,
+        "predTo5023TriangleRmseMm": 9.43252980709076,
+        "predictedRatio": 1.1050423383712769,
+        "refRatioApePercent": 11.123808820527191,
+        "baryRefApePercent": 6.528829988699836
+      }
+    },
+    {
+      "subject": 72,
+      "refRatio": 1.2128119468688965,
+      "baryRef": 1.226517915725708,
+      "raw": {
+        "wholeRmseMm": 9.677732467651367,
+        "noseRmseMm": 3.594740390777588,
+        "predTo5023TriangleRmseMm": 9.177001714706421,
+        "predictedRatio": 1.137694001197815,
+        "refRatioApePercent": 6.193700999154295,
+        "baryRefApePercent": 7.241958180067643
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.355536460876465,
+        "noseRmseMm": 3.311683416366577,
+        "predTo5023TriangleRmseMm": 8.806472420692444,
+        "predictedRatio": 1.1546056270599365,
+        "refRatioApePercent": 4.7992864812414275,
+        "baryRefApePercent": 5.863125825049387
+      }
+    },
+    {
+      "subject": 73,
+      "refRatio": 1.2786569595336914,
+      "baryRef": 1.3171682357788086,
+      "raw": {
+        "wholeRmseMm": 8.832745552062988,
+        "noseRmseMm": 5.439785480499268,
+        "predTo5023TriangleRmseMm": 8.037289381027222,
+        "predictedRatio": 1.2207187414169312,
+        "refRatioApePercent": 4.531177630151051,
+        "baryRefApePercent": 7.322488634479507
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.396172523498535,
+        "noseRmseMm": 4.580572605133057,
+        "predTo5023TriangleRmseMm": 7.5407445430755615,
+        "predictedRatio": 1.2036676406860352,
+        "refRatioApePercent": 5.864694067359855,
+        "baryRefApePercent": 8.617015807829842
+      }
+    },
+    {
+      "subject": 74,
+      "refRatio": 1.058117151260376,
+      "baryRef": 1.0907375812530518,
+      "raw": {
+        "wholeRmseMm": 12.722590446472168,
+        "noseRmseMm": 4.309935092926025,
+        "predTo5023TriangleRmseMm": 13.006305694580078,
+        "predictedRatio": 1.1206573247909546,
+        "refRatioApePercent": 5.910515055547849,
+        "baryRefApePercent": 2.7430744160782172
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.989495277404785,
+        "noseRmseMm": 4.727736949920654,
+        "predTo5023TriangleRmseMm": 13.26268196105957,
+        "predictedRatio": 1.1250120401382446,
+        "refRatioApePercent": 6.32206828877,
+        "baryRefApePercent": 3.1423194244226904
+      }
+    },
+    {
+      "subject": 75,
+      "refRatio": 0.8793725967407227,
+      "baryRef": 0.9782158136367798,
+      "raw": {
+        "wholeRmseMm": 10.219010353088379,
+        "noseRmseMm": 4.1384148597717285,
+        "predTo5023TriangleRmseMm": 10.856103897094727,
+        "predictedRatio": 1.0528309345245361,
+        "refRatioApePercent": 19.72523801932351,
+        "baryRefApePercent": 7.6276747776500065
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.862066268920898,
+        "noseRmseMm": 3.7920422554016113,
+        "predTo5023TriangleRmseMm": 10.441304445266724,
+        "predictedRatio": 1.052125334739685,
+        "refRatioApePercent": 19.644999018532914,
+        "baryRefApePercent": 7.555543477479354
+      }
+    },
+    {
+      "subject": 76,
+      "refRatio": 1.0623862743377686,
+      "baryRef": 1.1242314577102661,
+      "raw": {
+        "wholeRmseMm": 11.207245826721191,
+        "noseRmseMm": 3.951687812805176,
+        "predTo5023TriangleRmseMm": 11.674118041992188,
+        "predictedRatio": 1.1582871675491333,
+        "refRatioApePercent": 9.026932625908014,
+        "baryRefApePercent": 3.0292436317543414
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.966127395629883,
+        "noseRmseMm": 3.4828341007232666,
+        "predTo5023TriangleRmseMm": 11.403632164001465,
+        "predictedRatio": 1.148971676826477,
+        "refRatioApePercent": 8.15008670388564,
+        "baryRefApePercent": 2.200633948332986
+      }
+    },
+    {
+      "subject": 77,
+      "refRatio": 1.129461407661438,
+      "baryRef": 1.0899198055267334,
+      "raw": {
+        "wholeRmseMm": 8.568563461303711,
+        "noseRmseMm": 3.1642467975616455,
+        "predTo5023TriangleRmseMm": 8.60906720161438,
+        "predictedRatio": 1.0592410564422607,
+        "refRatioApePercent": 6.217153657739328,
+        "baryRefApePercent": 2.8147712271038405
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.110200881958008,
+        "noseRmseMm": 3.185045003890991,
+        "predTo5023TriangleRmseMm": 8.127524852752686,
+        "predictedRatio": 1.086096167564392,
+        "refRatioApePercent": 3.839461871197003,
+        "baryRefApePercent": 0.35081828433178863
+      }
+    },
+    {
+      "subject": 78,
+      "refRatio": 1.2560893297195435,
+      "baryRef": 1.242297649383545,
+      "raw": {
+        "wholeRmseMm": 9.528736114501953,
+        "noseRmseMm": 4.516862869262695,
+        "predTo5023TriangleRmseMm": 9.09336268901825,
+        "predictedRatio": 1.1898564100265503,
+        "refRatioApePercent": 5.272946607052342,
+        "baryRefApePercent": 4.221310358513286
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.755963325500488,
+        "noseRmseMm": 4.2735748291015625,
+        "predTo5023TriangleRmseMm": 9.290050268173218,
+        "predictedRatio": 1.2064478397369385,
+        "refRatioApePercent": 3.952066848118896,
+        "baryRefApePercent": 2.885766520156896
+      }
+    },
+    {
+      "subject": 79,
+      "refRatio": 0.9606587290763855,
+      "baryRef": 1.024889349937439,
+      "raw": {
+        "wholeRmseMm": 10.877240180969238,
+        "noseRmseMm": 3.6593897342681885,
+        "predTo5023TriangleRmseMm": 11.088215112686157,
+        "predictedRatio": 1.0513564348220825,
+        "refRatioApePercent": 9.441199356289331,
+        "baryRefApePercent": 2.5824333998845095
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.145678520202637,
+        "noseRmseMm": 3.657047986984253,
+        "predTo5023TriangleRmseMm": 11.315361261367798,
+        "predictedRatio": 1.0548886060714722,
+        "refRatioApePercent": 9.808881566681116,
+        "baryRefApePercent": 2.9270726772470113
+      }
+    },
+    {
+      "subject": 80,
+      "refRatio": 1.0041366815567017,
+      "baryRef": 1.0756244659423828,
+      "raw": {
+        "wholeRmseMm": 9.988502502441406,
+        "noseRmseMm": 5.070653915405273,
+        "predTo5023TriangleRmseMm": 11.005011796951294,
+        "predictedRatio": 1.1963953971862793,
+        "refRatioApePercent": 19.14666789500421,
+        "baryRefApePercent": 11.227982912984968
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.203965187072754,
+        "noseRmseMm": 5.0240325927734375,
+        "predTo5023TriangleRmseMm": 11.197957992553711,
+        "predictedRatio": 1.193968415260315,
+        "refRatioApePercent": 18.90496953157008,
+        "baryRefApePercent": 11.002348223294444
+      }
+    },
+    {
+      "subject": 81,
+      "refRatio": 1.0461697578430176,
+      "baryRef": 1.0798604488372803,
+      "raw": {
+        "wholeRmseMm": 10.954167366027832,
+        "noseRmseMm": 5.237316608428955,
+        "predTo5023TriangleRmseMm": 10.895406007766724,
+        "predictedRatio": 1.068904995918274,
+        "refRatioApePercent": 2.1731882330580543,
+        "baryRefApePercent": 1.01452487965481
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.770795822143555,
+        "noseRmseMm": 5.325684547424316,
+        "predTo5023TriangleRmseMm": 10.65552830696106,
+        "predictedRatio": 1.1049219369888306,
+        "refRatioApePercent": 5.615931707579436,
+        "baryRefApePercent": 2.320808043162881
+      }
+    },
+    {
+      "subject": 82,
+      "refRatio": 1.2382503747940063,
+      "baryRef": 1.222020149230957,
+      "raw": {
+        "wholeRmseMm": 12.455541610717773,
+        "noseRmseMm": 3.5927181243896484,
+        "predTo5023TriangleRmseMm": 12.274019718170166,
+        "predictedRatio": 1.1656559705734253,
+        "refRatioApePercent": 5.862659579865481,
+        "baryRefApePercent": 4.61237719304407
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.548130989074707,
+        "noseRmseMm": 4.222099304199219,
+        "predTo5023TriangleRmseMm": 12.348095178604126,
+        "predictedRatio": 1.1474202871322632,
+        "refRatioApePercent": 7.3353571709480425,
+        "baryRefApePercent": 6.104634374943907
+      }
+    },
+    {
+      "subject": 83,
+      "refRatio": 1.245004415512085,
+      "baryRef": 1.2653632164001465,
+      "raw": {
+        "wholeRmseMm": 14.05849552154541,
+        "noseRmseMm": 5.470055103302002,
+        "predTo5023TriangleRmseMm": 13.232654333114624,
+        "predictedRatio": 1.200615644454956,
+        "refRatioApePercent": 3.5653504922608104,
+        "baryRefApePercent": 5.116915926273869
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 13.691940307617188,
+        "noseRmseMm": 5.050830364227295,
+        "predTo5023TriangleRmseMm": 12.817147970199585,
+        "predictedRatio": 1.1909047365188599,
+        "refRatioApePercent": 4.34534033126085,
+        "baryRefApePercent": 5.884356279386315
+      }
+    },
+    {
+      "subject": 84,
+      "refRatio": 1.0832639932632446,
+      "baryRef": 1.1073071956634521,
+      "raw": {
+        "wholeRmseMm": 11.440258026123047,
+        "noseRmseMm": 3.439526081085205,
+        "predTo5023TriangleRmseMm": 11.069720983505249,
+        "predictedRatio": 1.0834633111953735,
+        "refRatioApePercent": 0.01839975604915889,
+        "baryRefApePercent": 2.153321549923859
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.646520614624023,
+        "noseRmseMm": 3.328263282775879,
+        "predTo5023TriangleRmseMm": 11.220885515213013,
+        "predictedRatio": 1.0803366899490356,
+        "refRatioApePercent": 0.2702299100139638,
+        "baryRefApePercent": 2.435684137160954
+      }
+    },
+    {
+      "subject": 85,
+      "refRatio": 1.096482515335083,
+      "baryRef": 1.1651878356933594,
+      "raw": {
+        "wholeRmseMm": 8.810425758361816,
+        "noseRmseMm": 3.6507136821746826,
+        "predTo5023TriangleRmseMm": 9.07123327255249,
+        "predictedRatio": 1.187624216079712,
+        "refRatioApePercent": 8.312189156684923,
+        "baryRefApePercent": 1.925559098632501
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.78847885131836,
+        "noseRmseMm": 3.566385269165039,
+        "predTo5023TriangleRmseMm": 9.041579961776733,
+        "predictedRatio": 1.1760170459747314,
+        "refRatioApePercent": 7.253606831600301,
+        "baryRefApePercent": 0.9293960981774152
+      }
+    },
+    {
+      "subject": 86,
+      "refRatio": 1.1414672136306763,
+      "baryRef": 1.1941969394683838,
+      "raw": {
+        "wholeRmseMm": 8.128750801086426,
+        "noseRmseMm": 4.66177225112915,
+        "predTo5023TriangleRmseMm": 8.186923861503601,
+        "predictedRatio": 1.1513110399246216,
+        "refRatioApePercent": 0.8623836213950353,
+        "baryRefApePercent": 3.591191546919692
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.21091079711914,
+        "noseRmseMm": 4.385647773742676,
+        "predTo5023TriangleRmseMm": 8.242684602737427,
+        "predictedRatio": 1.1482492685317993,
+        "refRatioApePercent": 0.594152404916759,
+        "baryRefApePercent": 3.847579023024361
+      }
+    },
+    {
+      "subject": 87,
+      "refRatio": 1.0048400163650513,
+      "baryRef": 1.0650385618209839,
+      "raw": {
+        "wholeRmseMm": 13.01401424407959,
+        "noseRmseMm": 4.914304733276367,
+        "predTo5023TriangleRmseMm": 13.868203163146973,
+        "predictedRatio": 1.1463922262191772,
+        "refRatioApePercent": 14.08703948377601,
+        "baryRefApePercent": 7.638565148204246
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.876105308532715,
+        "noseRmseMm": 4.691550254821777,
+        "predTo5023TriangleRmseMm": 13.717930316925049,
+        "predictedRatio": 1.132413387298584,
+        "refRatioApePercent": 12.695888783870469,
+        "baryRefApePercent": 6.3260456374841345
+      }
+    },
+    {
+      "subject": 88,
+      "refRatio": 1.1841764450073242,
+      "baryRef": 1.2139378786087036,
+      "raw": {
+        "wholeRmseMm": 8.847186088562012,
+        "noseRmseMm": 5.260346412658691,
+        "predTo5023TriangleRmseMm": 8.140905499458313,
+        "predictedRatio": 1.156251311302185,
+        "refRatioApePercent": 2.358190269944649,
+        "baryRefApePercent": 4.752019713943945
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.82674503326416,
+        "noseRmseMm": 8.38272476196289,
+        "predTo5023TriangleRmseMm": 9.772511720657349,
+        "predictedRatio": 1.1638582944869995,
+        "refRatioApePercent": 1.7158043132836531,
+        "baryRefApePercent": 4.125382773219033
+      }
+    },
+    {
+      "subject": 89,
+      "refRatio": 1.0173611640930176,
+      "baryRef": 1.1012872457504272,
+      "raw": {
+        "wholeRmseMm": 11.409483909606934,
+        "noseRmseMm": 4.279697418212891,
+        "predTo5023TriangleRmseMm": 12.20948576927185,
+        "predictedRatio": 1.2115113735198975,
+        "refRatioApePercent": 19.08370559829318,
+        "baryRefApePercent": 10.00866288017006
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.370827674865723,
+        "noseRmseMm": 4.264541149139404,
+        "predTo5023TriangleRmseMm": 12.158923149108887,
+        "predictedRatio": 1.196925163269043,
+        "refRatioApePercent": 17.64997579164598,
+        "baryRefApePercent": 8.684193691305953
+      }
+    },
+    {
+      "subject": 90,
+      "refRatio": 1.0952131748199463,
+      "baryRef": 1.1389156579971313,
+      "raw": {
+        "wholeRmseMm": 9.8066987991333,
+        "noseRmseMm": 3.9656598567962646,
+        "predTo5023TriangleRmseMm": 10.034589767456055,
+        "predictedRatio": 1.1569541692733765,
+        "refRatioApePercent": 5.637349501715083,
+        "baryRefApePercent": 1.583832055480494
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.916291236877441,
+        "noseRmseMm": 4.067286968231201,
+        "predTo5023TriangleRmseMm": 10.135434865951538,
+        "predictedRatio": 1.1559447050094604,
+        "refRatioApePercent": 5.54517892824824,
+        "baryRefApePercent": 1.4951982521933083
+      }
+    },
+    {
+      "subject": 91,
+      "refRatio": 0.9557702541351318,
+      "baryRef": 1.0136077404022217,
+      "raw": {
+        "wholeRmseMm": 11.816850662231445,
+        "noseRmseMm": 4.056389331817627,
+        "predTo5023TriangleRmseMm": 12.53505825996399,
+        "predictedRatio": 1.1029548645019531,
+        "refRatioApePercent": 15.399580571798332,
+        "baryRefApePercent": 8.814763397946868
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.75593090057373,
+        "noseRmseMm": 3.557837724685669,
+        "predTo5023TriangleRmseMm": 12.462670803070068,
+        "predictedRatio": 1.1328177452087402,
+        "refRatioApePercent": 18.524063738917796,
+        "baryRefApePercent": 11.760960384853947
+      }
+    },
+    {
+      "subject": 92,
+      "refRatio": 1.0573863983154297,
+      "baryRef": 1.111330270767212,
+      "raw": {
+        "wholeRmseMm": 9.405780792236328,
+        "noseRmseMm": 5.627407073974609,
+        "predTo5023TriangleRmseMm": 9.141639471054077,
+        "predictedRatio": 1.111344575881958,
+        "refRatioApePercent": 5.102976324689967,
+        "baryRefApePercent": 0.0012872064337976497
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.943108558654785,
+        "noseRmseMm": 6.957741737365723,
+        "predTo5023TriangleRmseMm": 10.52862286567688,
+        "predictedRatio": 1.0928688049316406,
+        "refRatioApePercent": 3.3556708004509606,
+        "baryRefApePercent": 1.661204263141891
+      }
+    },
+    {
+      "subject": 93,
+      "refRatio": 0.9808639287948608,
+      "baryRef": 1.0664993524551392,
+      "raw": {
+        "wholeRmseMm": 8.745485305786133,
+        "noseRmseMm": 3.7752034664154053,
+        "predTo5023TriangleRmseMm": 9.099620580673218,
+        "predictedRatio": 1.094207525253296,
+        "refRatioApePercent": 11.555486253602453,
+        "baryRefApePercent": 2.5980487221460624
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.693387985229492,
+        "noseRmseMm": 3.6494548320770264,
+        "predTo5023TriangleRmseMm": 9.04357373714447,
+        "predictedRatio": 1.093042254447937,
+        "refRatioApePercent": 11.43668579911019,
+        "baryRefApePercent": 2.4887874457396153
+      }
+    },
+    {
+      "subject": 94,
+      "refRatio": 1.1405878067016602,
+      "baryRef": 1.2211859226226807,
+      "raw": {
+        "wholeRmseMm": 8.6603422164917,
+        "noseRmseMm": 7.385366439819336,
+        "predTo5023TriangleRmseMm": 8.384330868721008,
+        "predictedRatio": 1.230419635772705,
+        "refRatioApePercent": 7.875924022966685,
+        "baryRefApePercent": 0.7561267272221395
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.588780403137207,
+        "noseRmseMm": 6.682436466217041,
+        "predTo5023TriangleRmseMm": 8.29968273639679,
+        "predictedRatio": 1.2236723899841309,
+        "refRatioApePercent": 7.284365376720436,
+        "baryRefApePercent": 0.2036108765576028
+      }
+    },
+    {
+      "subject": 95,
+      "refRatio": 0.999871551990509,
+      "baryRef": 1.0519202947616577,
+      "raw": {
+        "wholeRmseMm": 10.92939281463623,
+        "noseRmseMm": 3.9591219425201416,
+        "predTo5023TriangleRmseMm": 11.255303621292114,
+        "predictedRatio": 1.042906403541565,
+        "refRatioApePercent": 4.304038000219501,
+        "baryRefApePercent": 0.856898689471064
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.055824279785156,
+        "noseRmseMm": 4.266988277435303,
+        "predTo5023TriangleRmseMm": 11.3624107837677,
+        "predictedRatio": 1.0345126390457153,
+        "refRatioApePercent": 3.4645537205498123,
+        "baryRefApePercent": 1.654845505180269
+      }
+    },
+    {
+      "subject": 96,
+      "refRatio": 0.8451730608940125,
+      "baryRef": 0.9201037883758545,
+      "raw": {
+        "wholeRmseMm": 11.58623218536377,
+        "noseRmseMm": 4.71341609954834,
+        "predTo5023TriangleRmseMm": 12.68975019454956,
+        "predictedRatio": 1.0445703268051147,
+        "refRatioApePercent": 23.592477699204295,
+        "baryRefApePercent": 13.527445490575097
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.164881706237793,
+        "noseRmseMm": 3.9072718620300293,
+        "predTo5023TriangleRmseMm": 12.201895713806152,
+        "predictedRatio": 1.0496885776519775,
+        "refRatioApePercent": 24.198063831049165,
+        "baryRefApePercent": 14.083714349754285
+      }
+    },
+    {
+      "subject": 98,
+      "refRatio": 1.053086280822754,
+      "baryRef": 1.0885746479034424,
+      "raw": {
+        "wholeRmseMm": 13.743368148803711,
+        "noseRmseMm": 4.321515083312988,
+        "predTo5023TriangleRmseMm": 14.280496835708618,
+        "predictedRatio": 1.145105242729187,
+        "refRatioApePercent": 8.738026843777757,
+        "baryRefApePercent": 5.193083904224727
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.84900188446045,
+        "noseRmseMm": 4.211060523986816,
+        "predTo5023TriangleRmseMm": 13.13583254814148,
+        "predictedRatio": 1.1535462141036987,
+        "refRatioApePercent": 9.539572883093461,
+        "baryRefApePercent": 5.968498928887356
+      }
+    },
+    {
+      "subject": 99,
+      "refRatio": 1.217259407043457,
+      "baryRef": 1.2912622690200806,
+      "raw": {
+        "wholeRmseMm": 10.70789909362793,
+        "noseRmseMm": 7.998625755310059,
+        "predTo5023TriangleRmseMm": 10.170783996582031,
+        "predictedRatio": 1.2422467470169067,
+        "refRatioApePercent": 2.0527539018277308,
+        "baryRefApePercent": 3.795938530781273
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.771303176879883,
+        "noseRmseMm": 4.767650604248047,
+        "predTo5023TriangleRmseMm": 8.898665308952332,
+        "predictedRatio": 1.2321654558181763,
+        "refRatioApePercent": 1.2245581088524027,
+        "baryRefApePercent": 4.576670024343854
+      }
+    },
+    {
+      "subject": 101,
+      "refRatio": 1.0199997425079346,
+      "baryRef": 1.0444271564483643,
+      "raw": {
+        "wholeRmseMm": 13.498866081237793,
+        "noseRmseMm": 4.260183811187744,
+        "predTo5023TriangleRmseMm": 13.854715824127197,
+        "predictedRatio": 1.0764292478561401,
+        "refRatioApePercent": 5.532305842495511,
+        "baryRefApePercent": 3.064080746100184
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 13.648542404174805,
+        "noseRmseMm": 4.897095203399658,
+        "predTo5023TriangleRmseMm": 13.972266912460327,
+        "predictedRatio": 1.0785149335861206,
+        "refRatioApePercent": 5.736784887250179,
+        "baryRefApePercent": 3.26377736611847
+      }
+    },
+    {
+      "subject": 102,
+      "refRatio": 1.106848120689392,
+      "baryRef": 1.094964623451233,
+      "raw": {
+        "wholeRmseMm": 10.577316284179688,
+        "noseRmseMm": 4.817426681518555,
+        "predTo5023TriangleRmseMm": 10.522016286849976,
+        "predictedRatio": 1.0949286222457886,
+        "refRatioApePercent": 1.0768865412338235,
+        "baryRefApePercent": 0.0032878875420472298
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.280497550964355,
+        "noseRmseMm": 4.521066188812256,
+        "predTo5023TriangleRmseMm": 10.199546813964844,
+        "predictedRatio": 1.099016785621643,
+        "refRatioApePercent": 0.7075347485679728,
+        "baryRefApePercent": 0.37007242824320663
+      }
+    },
+    {
+      "subject": 103,
+      "refRatio": 1.0239410400390625,
+      "baryRef": 1.0757852792739868,
+      "raw": {
+        "wholeRmseMm": 11.439536094665527,
+        "noseRmseMm": 6.971588134765625,
+        "predTo5023TriangleRmseMm": 12.303353548049927,
+        "predictedRatio": 1.1580127477645874,
+        "refRatioApePercent": 13.093694117427912,
+        "baryRefApePercent": 7.643483330250933
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.692995071411133,
+        "noseRmseMm": 6.722999095916748,
+        "predTo5023TriangleRmseMm": 12.540578842163086,
+        "predictedRatio": 1.1501293182373047,
+        "refRatioApePercent": 12.323783622680873,
+        "baryRefApePercent": 6.910676358528556
+      }
+    },
+    {
+      "subject": 104,
+      "refRatio": 0.9440522193908691,
+      "baryRef": 1.035016655921936,
+      "raw": {
+        "wholeRmseMm": 12.461134910583496,
+        "noseRmseMm": 4.487460613250732,
+        "predTo5023TriangleRmseMm": 13.28305959701538,
+        "predictedRatio": 1.1592296361923218,
+        "refRatioApePercent": 22.79295704005564,
+        "baryRefApePercent": 12.001061003191648
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.380792617797852,
+        "noseRmseMm": 4.2824883460998535,
+        "predTo5023TriangleRmseMm": 13.187496662139893,
+        "predictedRatio": 1.1539090871810913,
+        "refRatioApePercent": 22.229370736041297,
+        "baryRefApePercent": 11.487006569305148
+      }
+    },
+    {
+      "subject": 105,
+      "refRatio": 1.0273324251174927,
+      "baryRef": 1.0967702865600586,
+      "raw": {
+        "wholeRmseMm": 11.365097999572754,
+        "noseRmseMm": 4.061549186706543,
+        "predTo5023TriangleRmseMm": 11.861264705657959,
+        "predictedRatio": 1.161254644393921,
+        "refRatioApePercent": 13.035918657109647,
+        "baryRefApePercent": 5.879477099631569
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.502375602722168,
+        "noseRmseMm": 4.2424163818359375,
+        "predTo5023TriangleRmseMm": 12.01112985610962,
+        "predictedRatio": 1.1498987674713135,
+        "refRatioApePercent": 11.93054354726546,
+        "baryRefApePercent": 4.844084633062828
+      }
+    },
+    {
+      "subject": 106,
+      "refRatio": 0.8612478375434875,
+      "baryRef": 0.9319642782211304,
+      "raw": {
+        "wholeRmseMm": 9.573545455932617,
+        "noseRmseMm": 3.673046827316284,
+        "predTo5023TriangleRmseMm": 10.056504011154175,
+        "predictedRatio": 1.010352373123169,
+        "refRatioApePercent": 17.312616540782024,
+        "baryRefApePercent": 8.411062176295037
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.777074813842773,
+        "noseRmseMm": 3.9502668380737305,
+        "predTo5023TriangleRmseMm": 10.168448686599731,
+        "predictedRatio": 0.9957459568977356,
+        "refRatioApePercent": 15.616656842689224,
+        "baryRefApePercent": 6.843790064394661
+      }
+    },
+    {
+      "subject": 107,
+      "refRatio": 1.100469708442688,
+      "baryRef": 1.1520863771438599,
+      "raw": {
+        "wholeRmseMm": 12.469152450561523,
+        "noseRmseMm": 4.478321075439453,
+        "predTo5023TriangleRmseMm": 12.715449333190918,
+        "predictedRatio": 1.1382255554199219,
+        "refRatioApePercent": 3.430884711098825,
+        "baryRefApePercent": 1.2031061211139726
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.522868156433105,
+        "noseRmseMm": 4.371108055114746,
+        "predTo5023TriangleRmseMm": 12.756599187850952,
+        "predictedRatio": 1.1285449266433716,
+        "refRatioApePercent": 2.5512031803595736,
+        "baryRefApePercent": 2.043375476659137
+      }
+    },
+    {
+      "subject": 108,
+      "refRatio": 1.096718668937683,
+      "baryRef": 1.1012307405471802,
+      "raw": {
+        "wholeRmseMm": 10.377012252807617,
+        "noseRmseMm": 4.70400333404541,
+        "predTo5023TriangleRmseMm": 10.566847324371338,
+        "predictedRatio": 1.111922025680542,
+        "refRatioApePercent": 1.3862585887760348,
+        "baryRefApePercent": 0.970848773078159
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.410353660583496,
+        "noseRmseMm": 4.621965408325195,
+        "predTo5023TriangleRmseMm": 10.583443641662598,
+        "predictedRatio": 1.1256870031356812,
+        "refRatioApePercent": 2.6413641910607577,
+        "baryRefApePercent": 2.220811832436609
+      }
+    },
+    {
+      "subject": 109,
+      "refRatio": 0.974424421787262,
+      "baryRef": 1.0234763622283936,
+      "raw": {
+        "wholeRmseMm": 11.68038272857666,
+        "noseRmseMm": 3.666639804840088,
+        "predTo5023TriangleRmseMm": 11.852742433547974,
+        "predictedRatio": 1.0472317934036255,
+        "refRatioApePercent": 7.4718336269551155,
+        "baryRefApePercent": 2.3210532311180865
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.369091987609863,
+        "noseRmseMm": 4.4379048347473145,
+        "predTo5023TriangleRmseMm": 12.557929754257202,
+        "predictedRatio": 1.074164867401123,
+        "refRatioApePercent": 10.235831880210888,
+        "baryRefApePercent": 4.952581910379106
+      }
+    },
+    {
+      "subject": 110,
+      "refRatio": 1.0120121240615845,
+      "baryRef": 1.1014001369476318,
+      "raw": {
+        "wholeRmseMm": 10.468963623046875,
+        "noseRmseMm": 3.7580342292785645,
+        "predTo5023TriangleRmseMm": 10.623029470443726,
+        "predictedRatio": 1.124162197113037,
+        "refRatioApePercent": 11.081890264451811,
+        "baryRefApePercent": 2.0666476607209328
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.434481620788574,
+        "noseRmseMm": 3.614610433578491,
+        "predTo5023TriangleRmseMm": 10.584421157836914,
+        "predictedRatio": 1.1320762634277344,
+        "refRatioApePercent": 11.863903258815455,
+        "baryRefApePercent": 2.785193632272187
+      }
+    },
+    {
+      "subject": 111,
+      "refRatio": 1.1373027563095093,
+      "baryRef": 1.158947467803955,
+      "raw": {
+        "wholeRmseMm": 11.588374137878418,
+        "noseRmseMm": 5.151198387145996,
+        "predTo5023TriangleRmseMm": 11.663501262664795,
+        "predictedRatio": 1.1594942808151245,
+        "refRatioApePercent": 1.951241600576581,
+        "baryRefApePercent": 0.04718186340280095
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.381661415100098,
+        "noseRmseMm": 4.927641868591309,
+        "predTo5023TriangleRmseMm": 11.44515872001648,
+        "predictedRatio": 1.1677862405776978,
+        "refRatioApePercent": 2.680331521142687,
+        "baryRefApePercent": 0.762655169391846
+      }
+    },
+    {
+      "subject": 112,
+      "refRatio": 0.913282036781311,
+      "baryRef": 1.010446310043335,
+      "raw": {
+        "wholeRmseMm": 9.796856880187988,
+        "noseRmseMm": 6.4884562492370605,
+        "predTo5023TriangleRmseMm": 10.59225082397461,
+        "predictedRatio": 1.0695544481277466,
+        "refRatioApePercent": 17.111079059124812,
+        "baryRefApePercent": 5.849705966255314
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.89716911315918,
+        "noseRmseMm": 6.622982025146484,
+        "predTo5023TriangleRmseMm": 10.693986415863037,
+        "predictedRatio": 1.0690276622772217,
+        "refRatioApePercent": 17.05339853664554,
+        "baryRefApePercent": 5.7975719888941235
+      }
+    },
+    {
+      "subject": 113,
+      "refRatio": 1.0166925191879272,
+      "baryRef": 1.0295283794403076,
+      "raw": {
+        "wholeRmseMm": 8.42439079284668,
+        "noseRmseMm": 3.6961748600006104,
+        "predTo5023TriangleRmseMm": 8.851150870323181,
+        "predictedRatio": 1.073656678199768,
+        "refRatioApePercent": 5.602889559700941,
+        "baryRefApePercent": 4.286263462057294
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.727869033813477,
+        "noseRmseMm": 3.9045000076293945,
+        "predTo5023TriangleRmseMm": 9.121758937835693,
+        "predictedRatio": 1.0783977508544922,
+        "refRatioApePercent": 6.069212716923644,
+        "baryRefApePercent": 4.746772637851127
+      }
+    },
+    {
+      "subject": 114,
+      "refRatio": 1.1266999244689941,
+      "baryRef": 1.229152798652649,
+      "raw": {
+        "wholeRmseMm": 8.263622283935547,
+        "noseRmseMm": 5.771103382110596,
+        "predTo5023TriangleRmseMm": 8.193978667259216,
+        "predictedRatio": 1.206981897354126,
+        "refRatioApePercent": 7.125408561908642,
+        "baryRefApePercent": 1.803754693706583
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.080592155456543,
+        "noseRmseMm": 5.0047078132629395,
+        "predTo5023TriangleRmseMm": 8.0144864320755,
+        "predictedRatio": 1.2062047719955444,
+        "refRatioApePercent": 7.056434974380643,
+        "baryRefApePercent": 1.866979165019944
+      }
+    },
+    {
+      "subject": 115,
+      "refRatio": 1.1026502847671509,
+      "baryRef": 1.1776119470596313,
+      "raw": {
+        "wholeRmseMm": 11.341344833374023,
+        "noseRmseMm": 6.129598140716553,
+        "predTo5023TriangleRmseMm": 11.932660341262817,
+        "predictedRatio": 1.2309647798538208,
+        "refRatioApePercent": 11.636916696009948,
+        "baryRefApePercent": 4.53059540771521
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.607039451599121,
+        "noseRmseMm": 6.298278331756592,
+        "predTo5023TriangleRmseMm": 12.191685438156128,
+        "predictedRatio": 1.252954363822937,
+        "refRatioApePercent": 13.631164942520835,
+        "baryRefApePercent": 6.397898471684793
+      }
+    },
+    {
+      "subject": 116,
+      "refRatio": 0.9647841453552246,
+      "baryRef": 1.0452648401260376,
+      "raw": {
+        "wholeRmseMm": 9.945223808288574,
+        "noseRmseMm": 4.977120399475098,
+        "predTo5023TriangleRmseMm": 10.42331576347351,
+        "predictedRatio": 1.0806742906570435,
+        "refRatioApePercent": 12.012028375440309,
+        "baryRefApePercent": 3.387605626028356
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.10205078125,
+        "noseRmseMm": 4.896647930145264,
+        "predTo5023TriangleRmseMm": 10.567995309829712,
+        "predictedRatio": 1.067411184310913,
+        "refRatioApePercent": 10.63730570716439,
+        "baryRefApePercent": 2.118730424550108
+      }
+    },
+    {
+      "subject": 117,
+      "refRatio": 0.7872484922409058,
+      "baryRef": 0.8699094653129578,
+      "raw": {
+        "wholeRmseMm": 9.709390640258789,
+        "noseRmseMm": 4.352356910705566,
+        "predTo5023TriangleRmseMm": 10.992695093154907,
+        "predictedRatio": 1.0385184288024902,
+        "refRatioApePercent": 31.91748717693237,
+        "baryRefApePercent": 19.38235761452185
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.415328979492188,
+        "noseRmseMm": 5.270000457763672,
+        "predTo5023TriangleRmseMm": 11.670490503311157,
+        "predictedRatio": 1.05195951461792,
+        "refRatioApePercent": 33.62483700966048,
+        "baryRefApePercent": 20.92747079599462
+      }
+    },
+    {
+      "subject": 118,
+      "refRatio": 1.0200506448745728,
+      "baryRef": 1.1932376623153687,
+      "raw": {
+        "wholeRmseMm": 7.680856227874756,
+        "noseRmseMm": 5.873897552490234,
+        "predTo5023TriangleRmseMm": 8.025335669517517,
+        "predictedRatio": 1.2313116788864136,
+        "refRatioApePercent": 20.710837748435317,
+        "baryRefApePercent": 3.190815859530094
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.58349609375,
+        "noseRmseMm": 9.369142532348633,
+        "predTo5023TriangleRmseMm": 9.515523314476013,
+        "predictedRatio": 1.2268472909927368,
+        "refRatioApePercent": 20.27317439160996,
+        "baryRefApePercent": 2.8166751468564843
+      }
+    },
+    {
+      "subject": 119,
+      "refRatio": 1.2435417175292969,
+      "baryRef": 1.2508049011230469,
+      "raw": {
+        "wholeRmseMm": 11.584748268127441,
+        "noseRmseMm": 4.867371082305908,
+        "predTo5023TriangleRmseMm": 10.993691682815552,
+        "predictedRatio": 1.1926161050796509,
+        "refRatioApePercent": 4.095207400908629,
+        "baryRefApePercent": 4.652108093848262
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.086324691772461,
+        "noseRmseMm": 4.274234294891357,
+        "predTo5023TriangleRmseMm": 10.40315866470337,
+        "predictedRatio": 1.1677030324935913,
+        "refRatioApePercent": 6.09860400874882,
+        "baryRefApePercent": 6.643871362739451
+      }
+    },
+    {
+      "subject": 120,
+      "refRatio": 1.129168152809143,
+      "baryRef": 1.2060966491699219,
+      "raw": {
+        "wholeRmseMm": 8.81999397277832,
+        "noseRmseMm": 4.2165446281433105,
+        "predTo5023TriangleRmseMm": 8.826187252998352,
+        "predictedRatio": 1.1919466257095337,
+        "refRatioApePercent": 5.559709839868443,
+        "baryRefApePercent": 1.1732080899260255
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.865506172180176,
+        "noseRmseMm": 4.428599834442139,
+        "predTo5023TriangleRmseMm": 8.878800868988037,
+        "predictedRatio": 1.177445411682129,
+        "refRatioApePercent": 4.275471173436984,
+        "baryRefApePercent": 2.375534125520684
+      }
+    },
+    {
+      "subject": 121,
+      "refRatio": 1.259995460510254,
+      "baryRef": 1.2735686302185059,
+      "raw": {
+        "wholeRmseMm": 9.703292846679688,
+        "noseRmseMm": 6.6295318603515625,
+        "predTo5023TriangleRmseMm": 8.62973690032959,
+        "predictedRatio": 1.200735092163086,
+        "refRatioApePercent": 4.703220781697858,
+        "baryRefApePercent": 5.718854589165245
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.561529159545898,
+        "noseRmseMm": 6.636764049530029,
+        "predTo5023TriangleRmseMm": 8.491168022155762,
+        "predictedRatio": 1.1963942050933838,
+        "refRatioApePercent": 5.047736869711727,
+        "baryRefApePercent": 6.0596989666651275
+      }
+    },
+    {
+      "subject": 122,
+      "refRatio": 1.087377667427063,
+      "baryRef": 1.181258201599121,
+      "raw": {
+        "wholeRmseMm": 13.01278018951416,
+        "noseRmseMm": 4.381777286529541,
+        "predTo5023TriangleRmseMm": 13.523011207580566,
+        "predictedRatio": 1.196365237236023,
+        "refRatioApePercent": 10.022972981121159,
+        "baryRefApePercent": 1.278893608226439
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.04433536529541,
+        "noseRmseMm": 4.459781646728516,
+        "predTo5023TriangleRmseMm": 12.388948202133179,
+        "predictedRatio": 1.2114791870117188,
+        "refRatioApePercent": 11.412917820751556,
+        "baryRefApePercent": 2.5583725363079957
+      }
+    },
+    {
+      "subject": 123,
+      "refRatio": 0.8942347168922424,
+      "baryRef": 0.9827340841293335,
+      "raw": {
+        "wholeRmseMm": 12.121036529541016,
+        "noseRmseMm": 4.563652515411377,
+        "predTo5023TriangleRmseMm": 13.23283076286316,
+        "predictedRatio": 1.1223896741867065,
+        "refRatioApePercent": 25.513990117424324,
+        "baryRefApePercent": 14.210923617359095
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.644700050354004,
+        "noseRmseMm": 4.519961357116699,
+        "predTo5023TriangleRmseMm": 13.758857250213623,
+        "predictedRatio": 1.132641315460205,
+        "refRatioApePercent": 26.66040515587489,
+        "baryRefApePercent": 15.25409912526683
+      }
+    },
+    {
+      "subject": 124,
+      "refRatio": 1.0175695419311523,
+      "baryRef": 1.0952204465866089,
+      "raw": {
+        "wholeRmseMm": 11.265237808227539,
+        "noseRmseMm": 4.139272689819336,
+        "predTo5023TriangleRmseMm": 11.722623109817505,
+        "predictedRatio": 1.1510337591171265,
+        "refRatioApePercent": 13.115979958744095,
+        "baryRefApePercent": 5.096080218778476
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.145660400390625,
+        "noseRmseMm": 4.157862186431885,
+        "predTo5023TriangleRmseMm": 11.588118076324463,
+        "predictedRatio": 1.1556600332260132,
+        "refRatioApePercent": 13.570619560093311,
+        "baryRefApePercent": 5.51848596579545
+      }
+    },
+    {
+      "subject": 125,
+      "refRatio": 0.9852527976036072,
+      "baryRef": 1.0444327592849731,
+      "raw": {
+        "wholeRmseMm": 12.31547737121582,
+        "noseRmseMm": 3.582695484161377,
+        "predTo5023TriangleRmseMm": 12.841713428497314,
+        "predictedRatio": 1.0822045803070068,
+        "refRatioApePercent": 9.840295093727391,
+        "baryRefApePercent": 3.6164914099297896
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.627406120300293,
+        "noseRmseMm": 3.9114506244659424,
+        "predTo5023TriangleRmseMm": 13.13753604888916,
+        "predictedRatio": 1.0814027786254883,
+        "refRatioApePercent": 9.75891479382176,
+        "baryRefApePercent": 3.5397223049404403
+      }
+    },
+    {
+      "subject": 126,
+      "refRatio": 0.9737409353256226,
+      "baryRef": 1.0154813528060913,
+      "raw": {
+        "wholeRmseMm": 12.086244583129883,
+        "noseRmseMm": 4.05135440826416,
+        "predTo5023TriangleRmseMm": 12.498979568481445,
+        "predictedRatio": 1.0515819787979126,
+        "refRatioApePercent": 7.994019830978938,
+        "baryRefApePercent": 3.555025987632754
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.723814964294434,
+        "noseRmseMm": 3.678626775741577,
+        "predTo5023TriangleRmseMm": 12.065606117248535,
+        "predictedRatio": 1.0554068088531494,
+        "refRatioApePercent": 8.386817331471995,
+        "baryRefApePercent": 3.9316779118328204
+      }
+    },
+    {
+      "subject": 127,
+      "refRatio": 1.1434221267700195,
+      "baryRef": 1.1795196533203125,
+      "raw": {
+        "wholeRmseMm": 11.637039184570312,
+        "noseRmseMm": 4.592207908630371,
+        "predTo5023TriangleRmseMm": 11.040772199630737,
+        "predictedRatio": 1.1296391487121582,
+        "refRatioApePercent": 1.2054146701530044,
+        "baryRefApePercent": 4.228882873442775
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.777915954589844,
+        "noseRmseMm": 4.924961566925049,
+        "predTo5023TriangleRmseMm": 11.193116903305054,
+        "predictedRatio": 1.132924199104309,
+        "refRatioApePercent": 0.9181147906736187,
+        "baryRefApePercent": 3.9503753994126867
+      }
+    },
+    {
+      "subject": 128,
+      "refRatio": 0.9283963441848755,
+      "baryRef": 0.9922215938568115,
+      "raw": {
+        "wholeRmseMm": 10.75981616973877,
+        "noseRmseMm": 4.56304931640625,
+        "predTo5023TriangleRmseMm": 11.578142642974854,
+        "predictedRatio": 1.0844305753707886,
+        "refRatioApePercent": 16.806855408603518,
+        "baryRefApePercent": 9.293184313350444
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.465902328491211,
+        "noseRmseMm": 4.552637577056885,
+        "predTo5023TriangleRmseMm": 11.298326253890991,
+        "predictedRatio": 1.0882840156555176,
+        "refRatioApePercent": 17.221919546766664,
+        "baryRefApePercent": 9.68154920165636
+      }
+    },
+    {
+      "subject": 129,
+      "refRatio": 0.9512284398078918,
+      "baryRef": 1.052188754081726,
+      "raw": {
+        "wholeRmseMm": 7.270484447479248,
+        "noseRmseMm": 5.487615585327148,
+        "predTo5023TriangleRmseMm": 7.311155796051025,
+        "predictedRatio": 1.0517792701721191,
+        "refRatioApePercent": 10.570629110346452,
+        "baryRefApePercent": 0.03891734330161434
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.220078468322754,
+        "noseRmseMm": 5.620222568511963,
+        "predTo5023TriangleRmseMm": 7.219704985618591,
+        "predictedRatio": 1.077286720275879,
+        "refRatioApePercent": 13.252156389841074,
+        "baryRefApePercent": 2.385310249400696
+      }
+    },
+    {
+      "subject": 130,
+      "refRatio": 1.1207846403121948,
+      "baryRef": 1.2032239437103271,
+      "raw": {
+        "wholeRmseMm": 9.982166290283203,
+        "noseRmseMm": 7.0338335037231445,
+        "predTo5023TriangleRmseMm": 9.82581913471222,
+        "predictedRatio": 1.200785756111145,
+        "refRatioApePercent": 7.137956117659305,
+        "baryRefApePercent": 0.20263788897547652
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.780802726745605,
+        "noseRmseMm": 6.168291091918945,
+        "predTo5023TriangleRmseMm": 9.626123905181885,
+        "predictedRatio": 1.1817950010299683,
+        "refRatioApePercent": 5.443540045372042,
+        "baryRefApePercent": 1.7809604598026385
+      }
+    },
+    {
+      "subject": 131,
+      "refRatio": 0.9059494733810425,
+      "baryRef": 1.0137325525283813,
+      "raw": {
+        "wholeRmseMm": 10.760205268859863,
+        "noseRmseMm": 5.662731647491455,
+        "predTo5023TriangleRmseMm": 11.89266324043274,
+        "predictedRatio": 1.0889009237289429,
+        "refRatioApePercent": 20.194443037216825,
+        "baryRefApePercent": 7.415010104300368
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.530858039855957,
+        "noseRmseMm": 5.385477542877197,
+        "predTo5023TriangleRmseMm": 11.62169098854065,
+        "predictedRatio": 1.0914640426635742,
+        "refRatioApePercent": 20.477363775066102,
+        "baryRefApePercent": 7.667849862502729
+      }
+    },
+    {
+      "subject": 132,
+      "refRatio": 1.0800269842147827,
+      "baryRef": 1.113922357559204,
+      "raw": {
+        "wholeRmseMm": 11.294767379760742,
+        "noseRmseMm": 4.408361911773682,
+        "predTo5023TriangleRmseMm": 11.162430047988892,
+        "predictedRatio": 1.0786676406860352,
+        "refRatioApePercent": 0.1258619968403707,
+        "baryRefApePercent": 3.164916893347769
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.391886711120605,
+        "noseRmseMm": 4.306385040283203,
+        "predTo5023TriangleRmseMm": 11.26394510269165,
+        "predictedRatio": 1.0776746273040771,
+        "refRatioApePercent": 0.21780538311417796,
+        "baryRefApePercent": 3.2540625483585717
+      }
+    },
+    {
+      "subject": 134,
+      "refRatio": 0.9353938102722168,
+      "baryRef": 1.003859043121338,
+      "raw": {
+        "wholeRmseMm": 11.55458927154541,
+        "noseRmseMm": 3.9834110736846924,
+        "predTo5023TriangleRmseMm": 12.562195062637329,
+        "predictedRatio": 1.1731706857681274,
+        "refRatioApePercent": 25.419975296470398,
+        "baryRefApePercent": 16.866077344917095
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.501487731933594,
+        "noseRmseMm": 4.119802951812744,
+        "predTo5023TriangleRmseMm": 12.421174049377441,
+        "predictedRatio": 1.1549266576766968,
+        "refRatioApePercent": 23.46956383435892,
+        "baryRefApePercent": 15.0486879199333
+      }
+    },
+    {
+      "subject": 135,
+      "refRatio": 0.9725300669670105,
+      "baryRef": 1.0712478160858154,
+      "raw": {
+        "wholeRmseMm": 10.838699340820312,
+        "noseRmseMm": 5.083603382110596,
+        "predTo5023TriangleRmseMm": 11.282408237457275,
+        "predictedRatio": 1.1289490461349487,
+        "refRatioApePercent": 16.08371653287344,
+        "baryRefApePercent": 5.3863568431780084
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.880878448486328,
+        "noseRmseMm": 4.803380966186523,
+        "predTo5023TriangleRmseMm": 11.31929636001587,
+        "predictedRatio": 1.112888216972351,
+        "refRatioApePercent": 14.432268448323637,
+        "baryRefApePercent": 3.887093188080759
+      }
+    },
+    {
+      "subject": 136,
+      "refRatio": 1.0345579385757446,
+      "baryRef": 1.169036626815796,
+      "raw": {
+        "wholeRmseMm": 8.719572067260742,
+        "noseRmseMm": 5.947183132171631,
+        "predTo5023TriangleRmseMm": 8.575239777565002,
+        "predictedRatio": 1.153468132019043,
+        "refRatioApePercent": 11.49381673171439,
+        "baryRefApePercent": 1.331737127788557
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.839292526245117,
+        "noseRmseMm": 6.168084621429443,
+        "predTo5023TriangleRmseMm": 8.639716506004333,
+        "predictedRatio": 1.151448130607605,
+        "refRatioApePercent": 11.298564118388654,
+        "baryRefApePercent": 1.5045290972703018
+      }
+    },
+    {
+      "subject": 137,
+      "refRatio": 1.0686732530593872,
+      "baryRef": 1.0917179584503174,
+      "raw": {
+        "wholeRmseMm": 11.37594223022461,
+        "noseRmseMm": 4.965297222137451,
+        "predTo5023TriangleRmseMm": 12.023332118988037,
+        "predictedRatio": 1.1559669971466064,
+        "refRatioApePercent": 8.168422278494901,
+        "baryRefApePercent": 5.885131612883776
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.574023246765137,
+        "noseRmseMm": 4.367414951324463,
+        "predTo5023TriangleRmseMm": 10.960391759872437,
+        "predictedRatio": 1.1571376323699951,
+        "refRatioApePercent": 8.27796326495054,
+        "baryRefApePercent": 5.992360335680491
+      }
+    },
+    {
+      "subject": 138,
+      "refRatio": 1.0751694440841675,
+      "baryRef": 1.1092627048492432,
+      "raw": {
+        "wholeRmseMm": 9.831369400024414,
+        "noseRmseMm": 4.4816365242004395,
+        "predTo5023TriangleRmseMm": 10.748778581619263,
+        "predictedRatio": 1.174932599067688,
+        "refRatioApePercent": 9.278830935201942,
+        "baryRefApePercent": 5.920139019491311
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.798213958740234,
+        "noseRmseMm": 4.34075927734375,
+        "predTo5023TriangleRmseMm": 10.689451694488525,
+        "predictedRatio": 1.1588373184204102,
+        "refRatioApePercent": 7.7818314868045135,
+        "baryRefApePercent": 4.469149945675355
+      }
+    },
+    {
+      "subject": 139,
+      "refRatio": 0.9986497759819031,
+      "baryRef": 1.1276636123657227,
+      "raw": {
+        "wholeRmseMm": 9.533287048339844,
+        "noseRmseMm": 4.7236714363098145,
+        "predTo5023TriangleRmseMm": 10.056188106536865,
+        "predictedRatio": 1.1748677492141724,
+        "refRatioApePercent": 17.64562286703628,
+        "baryRefApePercent": 4.186012240779879
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.46041202545166,
+        "noseRmseMm": 4.518369674682617,
+        "predTo5023TriangleRmseMm": 9.957891702651978,
+        "predictedRatio": 1.1780914068222046,
+        "refRatioApePercent": 17.968424482333557,
+        "baryRefApePercent": 4.47188274087249
+      }
+    },
+    {
+      "subject": 140,
+      "refRatio": 0.9632071256637573,
+      "baryRef": 1.0189194679260254,
+      "raw": {
+        "wholeRmseMm": 9.797674179077148,
+        "noseRmseMm": 5.792538166046143,
+        "predTo5023TriangleRmseMm": 10.647879838943481,
+        "predictedRatio": 1.1454403400421143,
+        "refRatioApePercent": 18.919421329319785,
+        "baryRefApePercent": 12.417161129879828
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.921591758728027,
+        "noseRmseMm": 7.122857093811035,
+        "predTo5023TriangleRmseMm": 11.70960545539856,
+        "predictedRatio": 1.148818016052246,
+        "refRatioApePercent": 19.270091078342276,
+        "baryRefApePercent": 12.748657005310204
+      }
+    },
+    {
+      "subject": 141,
+      "refRatio": 1.1133449077606201,
+      "baryRef": 1.159346103668213,
+      "raw": {
+        "wholeRmseMm": 10.835652351379395,
+        "noseRmseMm": 5.152737617492676,
+        "predTo5023TriangleRmseMm": 10.883591175079346,
+        "predictedRatio": 1.1466467380523682,
+        "refRatioApePercent": 2.9911512649508865,
+        "baryRefApePercent": 1.0953903735617443
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.066197395324707,
+        "noseRmseMm": 5.354401588439941,
+        "predTo5023TriangleRmseMm": 11.121500730514526,
+        "predictedRatio": 1.140835165977478,
+        "refRatioApePercent": 2.469159199924098,
+        "baryRefApePercent": 1.596670539726286
+      }
+    },
+    {
+      "subject": 142,
+      "refRatio": 1.1425172090530396,
+      "baryRef": 1.1421691179275513,
+      "raw": {
+        "wholeRmseMm": 12.76823902130127,
+        "noseRmseMm": 5.108300685882568,
+        "predTo5023TriangleRmseMm": 13.547840118408203,
+        "predictedRatio": 1.1940937042236328,
+        "refRatioApePercent": 4.514286066057749,
+        "baryRefApePercent": 4.546138175255332
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.428844451904297,
+        "noseRmseMm": 4.566214561462402,
+        "predTo5023TriangleRmseMm": 13.106720447540283,
+        "predictedRatio": 1.187779188156128,
+        "refRatioApePercent": 3.961601518510438,
+        "baryRefApePercent": 3.9932851897918065
+      }
+    },
+    {
+      "subject": 144,
+      "refRatio": 1.0045183897018433,
+      "baryRef": 1.1180635690689087,
+      "raw": {
+        "wholeRmseMm": 8.382676124572754,
+        "noseRmseMm": 3.950749397277832,
+        "predTo5023TriangleRmseMm": 8.923277258872986,
+        "predictedRatio": 1.1690107583999634,
+        "refRatioApePercent": 16.3752471218515,
+        "baryRefApePercent": 4.556734584732247
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.733083724975586,
+        "noseRmseMm": 4.385915756225586,
+        "predTo5023TriangleRmseMm": 9.312791228294373,
+        "predictedRatio": 1.1500104665756226,
+        "refRatioApePercent": 14.483764395489418,
+        "baryRefApePercent": 2.857341781855771
+      }
+    },
+    {
+      "subject": 145,
+      "refRatio": 0.8552033305168152,
+      "baryRef": 0.909785807132721,
+      "raw": {
+        "wholeRmseMm": 11.675516128540039,
+        "noseRmseMm": 4.540179252624512,
+        "predTo5023TriangleRmseMm": 12.798388004302979,
+        "predictedRatio": 1.0500333309173584,
+        "refRatioApePercent": 22.78171675065903,
+        "baryRefApePercent": 15.415444238093933
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.81499195098877,
+        "noseRmseMm": 4.746647834777832,
+        "predTo5023TriangleRmseMm": 12.962310314178467,
+        "predictedRatio": 1.055088996887207,
+        "refRatioApePercent": 23.37288212495585,
+        "baryRefApePercent": 15.9711427256074
+      }
+    },
+    {
+      "subject": 146,
+      "refRatio": 0.9867306351661682,
+      "baryRef": 1.0326807498931885,
+      "raw": {
+        "wholeRmseMm": 11.348283767700195,
+        "noseRmseMm": 3.9560706615448,
+        "predTo5023TriangleRmseMm": 11.422467231750488,
+        "predictedRatio": 1.0395182371139526,
+        "refRatioApePercent": 5.3497479521242175,
+        "baryRefApePercent": 0.6621104558665714
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.645570755004883,
+        "noseRmseMm": 3.84131121635437,
+        "predTo5023TriangleRmseMm": 11.68475866317749,
+        "predictedRatio": 1.0561306476593018,
+        "refRatioApePercent": 7.033329058588156,
+        "baryRefApePercent": 2.270779015541713
+      }
+    },
+    {
+      "subject": 148,
+      "refRatio": 0.9623563289642334,
+      "baryRef": 1.070320725440979,
+      "raw": {
+        "wholeRmseMm": 10.497740745544434,
+        "noseRmseMm": 5.014348030090332,
+        "predTo5023TriangleRmseMm": 11.379454135894775,
+        "predictedRatio": 1.142134428024292,
+        "refRatioApePercent": 18.681032549923636,
+        "baryRefApePercent": 6.7095498457927505
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.23325252532959,
+        "noseRmseMm": 4.490934371948242,
+        "predTo5023TriangleRmseMm": 11.110682487487793,
+        "predictedRatio": 1.1390537023544312,
+        "refRatioApePercent": 18.360909371310917,
+        "baryRefApePercent": 6.42171783463632
+      }
+    },
+    {
+      "subject": 149,
+      "refRatio": 0.8187031745910645,
+      "baryRef": 0.9862037897109985,
+      "raw": {
+        "wholeRmseMm": 9.321046829223633,
+        "noseRmseMm": 5.182839870452881,
+        "predTo5023TriangleRmseMm": 10.382242202758789,
+        "predictedRatio": 1.1011760234832764,
+        "refRatioApePercent": 34.50247387074135,
+        "baryRefApePercent": 11.658060430488693
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.311272621154785,
+        "noseRmseMm": 4.629485130310059,
+        "predTo5023TriangleRmseMm": 10.315862894058228,
+        "predictedRatio": 1.0843238830566406,
+        "refRatioApePercent": 32.444079455078636,
+        "baryRefApePercent": 9.949271577469364
+      }
+    },
+    {
+      "subject": 150,
+      "refRatio": 1.2310553789138794,
+      "baryRef": 1.2032930850982666,
+      "raw": {
+        "wholeRmseMm": 9.306482315063477,
+        "noseRmseMm": 5.032016754150391,
+        "predTo5023TriangleRmseMm": 8.806711435317993,
+        "predictedRatio": 1.145334243774414,
+        "refRatioApePercent": 6.963223312918254,
+        "baryRefApePercent": 4.816685314793389
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.346759796142578,
+        "noseRmseMm": 5.102939605712891,
+        "predTo5023TriangleRmseMm": 8.848496079444885,
+        "predictedRatio": 1.1459035873413086,
+        "refRatioApePercent": 6.9169749006496755,
+        "baryRefApePercent": 4.769369862394857
+      }
+    },
+    {
+      "subject": 151,
+      "refRatio": 0.9128475189208984,
+      "baryRef": 1.0759550333023071,
+      "raw": {
+        "wholeRmseMm": 7.912534713745117,
+        "noseRmseMm": 4.807019233703613,
+        "predTo5023TriangleRmseMm": 8.338673114776611,
+        "predictedRatio": 1.0961400270462036,
+        "refRatioApePercent": 20.079203188499672,
+        "baryRefApePercent": 1.876007186094486
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.809185028076172,
+        "noseRmseMm": 4.54387092590332,
+        "predTo5023TriangleRmseMm": 8.182743191719055,
+        "predictedRatio": 1.0809553861618042,
+        "refRatioApePercent": 18.41576646224887,
+        "baryRefApePercent": 0.46473623011455967
+      }
+    },
+    {
+      "subject": 152,
+      "refRatio": 0.9733550548553467,
+      "baryRef": 1.0328912734985352,
+      "raw": {
+        "wholeRmseMm": 13.695429801940918,
+        "noseRmseMm": 4.596681594848633,
+        "predTo5023TriangleRmseMm": 14.536569118499756,
+        "predictedRatio": 1.1476356983184814,
+        "refRatioApePercent": 17.905145978723567,
+        "baryRefApePercent": 11.10905162663367
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 13.469500541687012,
+        "noseRmseMm": 4.603709697723389,
+        "predTo5023TriangleRmseMm": 14.250699281692505,
+        "predictedRatio": 1.1217882633209229,
+        "refRatioApePercent": 15.24964685036081,
+        "baryRefApePercent": 8.606616408064149
+      }
+    },
+    {
+      "subject": 153,
+      "refRatio": 1.0697035789489746,
+      "baryRef": 1.122804045677185,
+      "raw": {
+        "wholeRmseMm": 10.093600273132324,
+        "noseRmseMm": 4.153400421142578,
+        "predTo5023TriangleRmseMm": 10.42210340499878,
+        "predictedRatio": 1.1403610706329346,
+        "refRatioApePercent": 6.60533376483452,
+        "baryRefApePercent": 1.5636766738901908
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.988486289978027,
+        "noseRmseMm": 4.042916774749756,
+        "predTo5023TriangleRmseMm": 10.297365188598633,
+        "predictedRatio": 1.1556087732315063,
+        "refRatioApePercent": 8.03074758027238,
+        "baryRefApePercent": 2.9216787809609457
+      }
+    },
+    {
+      "subject": 154,
+      "refRatio": 0.9265559911727905,
+      "baryRef": 1.0279700756072998,
+      "raw": {
+        "wholeRmseMm": 9.724078178405762,
+        "noseRmseMm": 3.9086148738861084,
+        "predTo5023TriangleRmseMm": 10.796283483505249,
+        "predictedRatio": 1.1653705835342407,
+        "refRatioApePercent": 25.774437231706848,
+        "baryRefApePercent": 13.366197245164745
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.084786415100098,
+        "noseRmseMm": 4.142360687255859,
+        "predTo5023TriangleRmseMm": 11.237261295318604,
+        "predictedRatio": 1.1675434112548828,
+        "refRatioApePercent": 26.00894305125174,
+        "baryRefApePercent": 13.577567962289795
+      }
+    },
+    {
+      "subject": 155,
+      "refRatio": 0.9142221808433533,
+      "baryRef": 1.0274533033370972,
+      "raw": {
+        "wholeRmseMm": 7.779746055603027,
+        "noseRmseMm": 3.7712502479553223,
+        "predTo5023TriangleRmseMm": 8.14914882183075,
+        "predictedRatio": 1.0864592790603638,
+        "refRatioApePercent": 18.839741785538934,
+        "baryRefApePercent": 5.742935034771834
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.920013427734375,
+        "noseRmseMm": 3.8247270584106445,
+        "predTo5023TriangleRmseMm": 8.320735692977905,
+        "predictedRatio": 1.0991135835647583,
+        "refRatioApePercent": 20.223902525625228,
+        "baryRefApePercent": 6.97455349015994
+      }
+    },
+    {
+      "subject": 156,
+      "refRatio": 1.2273648977279663,
+      "baryRef": 1.188095211982727,
+      "raw": {
+        "wholeRmseMm": 10.54898452758789,
+        "noseRmseMm": 3.8671011924743652,
+        "predTo5023TriangleRmseMm": 9.999868273735046,
+        "predictedRatio": 1.1128325462341309,
+        "refRatioApePercent": 9.331564859468589,
+        "baryRefApePercent": 6.334733528889124
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.295707702636719,
+        "noseRmseMm": 4.024717330932617,
+        "predTo5023TriangleRmseMm": 9.671098589897156,
+        "predictedRatio": 1.1109769344329834,
+        "refRatioApePercent": 9.482751503683563,
+        "baryRefApePercent": 6.490917291135823
+      }
+    },
+    {
+      "subject": 157,
+      "refRatio": 1.0622295141220093,
+      "baryRef": 1.087296485900879,
+      "raw": {
+        "wholeRmseMm": 10.33677864074707,
+        "noseRmseMm": 4.173040390014648,
+        "predTo5023TriangleRmseMm": 10.325911045074463,
+        "predictedRatio": 1.1012121438980103,
+        "refRatioApePercent": 3.669887652125947,
+        "baryRefApePercent": 1.2798402439056389
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.192773818969727,
+        "noseRmseMm": 4.155017375946045,
+        "predTo5023TriangleRmseMm": 10.110229253768921,
+        "predictedRatio": 1.098949909210205,
+        "refRatioApePercent": 3.4569172292813866,
+        "baryRefApePercent": 1.0717797270972218
+      }
+    },
+    {
+      "subject": 158,
+      "refRatio": 1.1216598749160767,
+      "baryRef": 1.172542929649353,
+      "raw": {
+        "wholeRmseMm": 10.190364837646484,
+        "noseRmseMm": 3.3996927738189697,
+        "predTo5023TriangleRmseMm": 10.176388025283813,
+        "predictedRatio": 1.1648081541061401,
+        "refRatioApePercent": 3.8468238148656075,
+        "baryRefApePercent": 0.6596581965255588
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.2343111038208,
+        "noseRmseMm": 3.471208095550537,
+        "predTo5023TriangleRmseMm": 10.209444761276245,
+        "predictedRatio": 1.1774141788482666,
+        "refRatioApePercent": 4.970696124470142,
+        "baryRefApePercent": 0.41544314291079854
+      }
+    },
+    {
+      "subject": 159,
+      "refRatio": 1.0498046875,
+      "baryRef": 1.14478600025177,
+      "raw": {
+        "wholeRmseMm": 9.888737678527832,
+        "noseRmseMm": 4.443105220794678,
+        "predTo5023TriangleRmseMm": 9.96256411075592,
+        "predictedRatio": 1.1543010473251343,
+        "refRatioApePercent": 9.953885810319774,
+        "baryRefApePercent": 0.8311638219956841
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.065984725952148,
+        "noseRmseMm": 4.366362571716309,
+        "predTo5023TriangleRmseMm": 10.113756656646729,
+        "predictedRatio": 1.1402782201766968,
+        "refRatioApePercent": 8.618129996366285,
+        "baryRefApePercent": 0.39376617761589516
+      }
+    },
+    {
+      "subject": 160,
+      "refRatio": 1.0412856340408325,
+      "baryRef": 1.045297622680664,
+      "raw": {
+        "wholeRmseMm": 12.361868858337402,
+        "noseRmseMm": 5.650898456573486,
+        "predTo5023TriangleRmseMm": 13.300440311431885,
+        "predictedRatio": 1.1361513137817383,
+        "refRatioApePercent": 9.110437774193446,
+        "baryRefApePercent": 8.691657680047161
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.042670249938965,
+        "noseRmseMm": 5.283191204071045,
+        "predTo5023TriangleRmseMm": 12.980823516845703,
+        "predictedRatio": 1.1581368446350098,
+        "refRatioApePercent": 11.221821061788994,
+        "baryRefApePercent": 10.79493720314504
+      }
+    },
+    {
+      "subject": 162,
+      "refRatio": 0.9930508732795715,
+      "baryRef": 1.0532941818237305,
+      "raw": {
+        "wholeRmseMm": 8.45411491394043,
+        "noseRmseMm": 5.233747482299805,
+        "predTo5023TriangleRmseMm": 9.033229351043701,
+        "predictedRatio": 1.1306384801864624,
+        "refRatioApePercent": 13.855041127198731,
+        "baryRefApePercent": 7.34308607200449
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.317002296447754,
+        "noseRmseMm": 4.981716156005859,
+        "predTo5023TriangleRmseMm": 8.854259252548218,
+        "predictedRatio": 1.1422405242919922,
+        "refRatioApePercent": 15.02336436397449,
+        "baryRefApePercent": 8.444586897295414
+      }
+    },
+    {
+      "subject": 163,
+      "refRatio": 0.9110814929008484,
+      "baryRef": 1.0140130519866943,
+      "raw": {
+        "wholeRmseMm": 12.765697479248047,
+        "noseRmseMm": 3.360828161239624,
+        "predTo5023TriangleRmseMm": 14.018760919570923,
+        "predictedRatio": 1.1794147491455078,
+        "refRatioApePercent": 29.45216847620258,
+        "baryRefApePercent": 16.311594494247572
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.618013381958008,
+        "noseRmseMm": 3.4970545768737793,
+        "predTo5023TriangleRmseMm": 13.843733072280884,
+        "predictedRatio": 1.1751956939697266,
+        "refRatioApePercent": 28.9890863909384,
+        "baryRefApePercent": 15.895519457785756
+      }
+    },
+    {
+      "subject": 164,
+      "refRatio": 1.1462424993515015,
+      "baryRef": 1.216430902481079,
+      "raw": {
+        "wholeRmseMm": 10.60857105255127,
+        "noseRmseMm": 3.576409101486206,
+        "predTo5023TriangleRmseMm": 10.590628385543823,
+        "predictedRatio": 1.205906867980957,
+        "refRatioApePercent": 5.205213439844658,
+        "baryRefApePercent": 0.8651567860251563
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.525324821472168,
+        "noseRmseMm": 3.437366485595703,
+        "predTo5023TriangleRmseMm": 10.506075620651245,
+        "predictedRatio": 1.2204862833023071,
+        "refRatioApePercent": 6.477144582652428,
+        "baryRefApePercent": 0.3333835742709734
+      }
+    },
+    {
+      "subject": 165,
+      "refRatio": 1.097273588180542,
+      "baryRef": 1.1367313861846924,
+      "raw": {
+        "wholeRmseMm": 10.26637077331543,
+        "noseRmseMm": 3.1837968826293945,
+        "predTo5023TriangleRmseMm": 10.11437177658081,
+        "predictedRatio": 1.1222569942474365,
+        "refRatioApePercent": 2.2768620639380455,
+        "baryRefApePercent": 1.2733344141959035
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.998900413513184,
+        "noseRmseMm": 2.9854276180267334,
+        "predTo5023TriangleRmseMm": 9.757038354873657,
+        "predictedRatio": 1.127860426902771,
+        "refRatioApePercent": 2.7875307536515903,
+        "baryRefApePercent": 0.780391866516128
+      }
+    },
+    {
+      "subject": 166,
+      "refRatio": 1.1876059770584106,
+      "baryRef": 1.2379473447799683,
+      "raw": {
+        "wholeRmseMm": 8.155497550964355,
+        "noseRmseMm": 4.383421421051025,
+        "predTo5023TriangleRmseMm": 7.848506569862366,
+        "predictedRatio": 1.1691924333572388,
+        "refRatioApePercent": 1.550475835999121,
+        "baryRefApePercent": 5.553944738655259
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.018938064575195,
+        "noseRmseMm": 3.8010847568511963,
+        "predTo5023TriangleRmseMm": 7.747822999954224,
+        "predictedRatio": 1.1590043306350708,
+        "refRatioApePercent": 2.40834476887557,
+        "baryRefApePercent": 6.37692826579217
+      }
+    },
+    {
+      "subject": 167,
+      "refRatio": 1.0557948350906372,
+      "baryRef": 1.1898950338363647,
+      "raw": {
+        "wholeRmseMm": 9.400894165039062,
+        "noseRmseMm": 3.689603090286255,
+        "predTo5023TriangleRmseMm": 9.514408707618713,
+        "predictedRatio": 1.171895146369934,
+        "refRatioApePercent": 10.996484110412407,
+        "baryRefApePercent": 1.5127290184913877
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.603192329406738,
+        "noseRmseMm": 3.820042610168457,
+        "predTo5023TriangleRmseMm": 9.709556698799133,
+        "predictedRatio": 1.173246145248413,
+        "refRatioApePercent": 11.124444471040906,
+        "baryRefApePercent": 1.399189686024127
+      }
+    },
+    {
+      "subject": 168,
+      "refRatio": 1.015782356262207,
+      "baryRef": 1.0844556093215942,
+      "raw": {
+        "wholeRmseMm": 8.99418830871582,
+        "noseRmseMm": 3.5475096702575684,
+        "predTo5023TriangleRmseMm": 8.927932381629944,
+        "predictedRatio": 1.07045578956604,
+        "refRatioApePercent": 5.382396432343617,
+        "baryRefApePercent": 1.290953694666408
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.179317474365234,
+        "noseRmseMm": 3.203120708465576,
+        "predTo5023TriangleRmseMm": 9.095290899276733,
+        "predictedRatio": 1.05712890625,
+        "refRatioApePercent": 4.070414270625511,
+        "baryRefApePercent": 2.519854463078397
+      }
+    },
+    {
+      "subject": 169,
+      "refRatio": 1.0581797361373901,
+      "baryRef": 1.0883537530899048,
+      "raw": {
+        "wholeRmseMm": 10.725502967834473,
+        "noseRmseMm": 4.444995403289795,
+        "predTo5023TriangleRmseMm": 11.328479051589966,
+        "predictedRatio": 1.1348621845245361,
+        "refRatioApePercent": 7.246637387619548,
+        "baryRefApePercent": 4.273282588734673
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.276601791381836,
+        "noseRmseMm": 3.93074369430542,
+        "predTo5023TriangleRmseMm": 10.710539817810059,
+        "predictedRatio": 1.135762333869934,
+        "refRatioApePercent": 7.331703214780783,
+        "baryRefApePercent": 4.355990012018918
+      }
+    },
+    {
+      "subject": 170,
+      "refRatio": 0.9660733342170715,
+      "baryRef": 1.0766056776046753,
+      "raw": {
+        "wholeRmseMm": 7.76461935043335,
+        "noseRmseMm": 4.503661155700684,
+        "predTo5023TriangleRmseMm": 7.985256314277649,
+        "predictedRatio": 1.0944483280181885,
+        "refRatioApePercent": 13.288328044491049,
+        "baryRefApePercent": 1.6573059927764033
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.121743202209473,
+        "noseRmseMm": 5.485928535461426,
+        "predTo5023TriangleRmseMm": 8.385137915611267,
+        "predictedRatio": 1.0789819955825806,
+        "refRatioApePercent": 11.687379970694757,
+        "baryRefApePercent": 0.22072315122769748
+      }
+    },
+    {
+      "subject": 171,
+      "refRatio": 0.9808505773544312,
+      "baryRef": 1.0839074850082397,
+      "raw": {
+        "wholeRmseMm": 7.742307186126709,
+        "noseRmseMm": 4.221418857574463,
+        "predTo5023TriangleRmseMm": 8.09287965297699,
+        "predictedRatio": 1.1597635746002197,
+        "refRatioApePercent": 18.2405966185345,
+        "baryRefApePercent": 6.998391527059455
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.8085808753967285,
+        "noseRmseMm": 4.6181864738464355,
+        "predTo5023TriangleRmseMm": 8.196524977684021,
+        "predictedRatio": 1.1493338346481323,
+        "refRatioApePercent": 17.17726034766043,
+        "baryRefApePercent": 6.036156272082138
+      }
+    },
+    {
+      "subject": 172,
+      "refRatio": 0.9493059515953064,
+      "baryRef": 1.093644380569458,
+      "raw": {
+        "wholeRmseMm": 9.934283256530762,
+        "noseRmseMm": 6.403298854827881,
+        "predTo5023TriangleRmseMm": 11.01648211479187,
+        "predictedRatio": 1.199931263923645,
+        "refRatioApePercent": 26.400899721229322,
+        "baryRefApePercent": 9.718596395918366
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.922272682189941,
+        "noseRmseMm": 6.675796031951904,
+        "predTo5023TriangleRmseMm": 10.99184274673462,
+        "predictedRatio": 1.188869833946228,
+        "refRatioApePercent": 25.23568739333564,
+        "baryRefApePercent": 8.70716798518969
+      }
+    },
+    {
+      "subject": 173,
+      "refRatio": 1.202530026435852,
+      "baryRef": 1.2477797269821167,
+      "raw": {
+        "wholeRmseMm": 8.615313529968262,
+        "noseRmseMm": 3.67134952545166,
+        "predTo5023TriangleRmseMm": 8.39872121810913,
+        "predictedRatio": 1.211333990097046,
+        "refRatioApePercent": 0.7321200691585039,
+        "baryRefApePercent": 2.9208470130556274
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.644883155822754,
+        "noseRmseMm": 3.792933464050293,
+        "predTo5023TriangleRmseMm": 8.384193778038025,
+        "predictedRatio": 1.205224871635437,
+        "refRatioApePercent": 0.22409795517306375,
+        "baryRefApePercent": 3.410446124942501
+      }
+    },
+    {
+      "subject": 174,
+      "refRatio": 1.1101295948028564,
+      "baryRef": 1.1792465448379517,
+      "raw": {
+        "wholeRmseMm": 11.406822204589844,
+        "noseRmseMm": 4.416918754577637,
+        "predTo5023TriangleRmseMm": 11.852269172668457,
+        "predictedRatio": 1.2251805067062378,
+        "refRatioApePercent": 10.363737030523247,
+        "baryRefApePercent": 3.8951957984831864
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.56344223022461,
+        "noseRmseMm": 5.665713787078857,
+        "predTo5023TriangleRmseMm": 10.512601137161255,
+        "predictedRatio": 1.2054246664047241,
+        "refRatioApePercent": 8.584139369673395,
+        "baryRefApePercent": 2.2199023335166768
+      }
+    },
+    {
+      "subject": 176,
+      "refRatio": 1.0142302513122559,
+      "baryRef": 1.0937275886535645,
+      "raw": {
+        "wholeRmseMm": 11.133662223815918,
+        "noseRmseMm": 3.882172107696533,
+        "predTo5023TriangleRmseMm": 11.649775505065918,
+        "predictedRatio": 1.1112452745437622,
+        "refRatioApePercent": 9.565384497847894,
+        "baryRefApePercent": 1.6016498140787538
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.66578197479248,
+        "noseRmseMm": 3.7278800010681152,
+        "predTo5023TriangleRmseMm": 11.139588356018066,
+        "predictedRatio": 1.1072449684143066,
+        "refRatioApePercent": 9.170966551402326,
+        "baryRefApePercent": 1.2359000450361535
+      }
+    },
+    {
+      "subject": 177,
+      "refRatio": 0.8945301175117493,
+      "baryRef": 1.0165921449661255,
+      "raw": {
+        "wholeRmseMm": 12.279444694519043,
+        "noseRmseMm": 4.978483200073242,
+        "predTo5023TriangleRmseMm": 13.36735486984253,
+        "predictedRatio": 1.1134434938430786,
+        "refRatioApePercent": 24.472443358337117,
+        "baryRefApePercent": 9.527060518471785
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.29997730255127,
+        "noseRmseMm": 5.045006275177002,
+        "predTo5023TriangleRmseMm": 13.416646718978882,
+        "predictedRatio": 1.1072689294815063,
+        "refRatioApePercent": 23.782185507796825,
+        "baryRefApePercent": 8.919681798092416
+      }
+    },
+    {
+      "subject": 178,
+      "refRatio": 1.1179739236831665,
+      "baryRef": 1.1467528343200684,
+      "raw": {
+        "wholeRmseMm": 8.439878463745117,
+        "noseRmseMm": 5.304908752441406,
+        "predTo5023TriangleRmseMm": 8.347607851028442,
+        "predictedRatio": 1.1559184789657593,
+        "refRatioApePercent": 3.3940465406907094,
+        "baryRefApePercent": 0.7992694128482691
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.236669540405273,
+        "noseRmseMm": 5.930255889892578,
+        "predTo5023TriangleRmseMm": 9.03778612613678,
+        "predictedRatio": 1.172703742980957,
+        "refRatioApePercent": 4.895446855994923,
+        "baryRefApePercent": 2.2629905838667863
+      }
+    },
+    {
+      "subject": 179,
+      "refRatio": 0.9445518851280212,
+      "baryRef": 1.050488829612732,
+      "raw": {
+        "wholeRmseMm": 10.901177406311035,
+        "noseRmseMm": 4.977315902709961,
+        "predTo5023TriangleRmseMm": 12.325478792190552,
+        "predictedRatio": 1.2233551740646362,
+        "refRatioApePercent": 29.5169903661594,
+        "baryRefApePercent": 16.455800345409898
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.920234680175781,
+        "noseRmseMm": 4.952214241027832,
+        "predTo5023TriangleRmseMm": 12.344439029693604,
+        "predictedRatio": 1.2203216552734375,
+        "refRatioApePercent": 29.19583079420136,
+        "baryRefApePercent": 16.16702823230547
+      }
+    },
+    {
+      "subject": 180,
+      "refRatio": 0.9813578724861145,
+      "baryRef": 1.0053348541259766,
+      "raw": {
+        "wholeRmseMm": 10.643169403076172,
+        "noseRmseMm": 3.982969284057617,
+        "predTo5023TriangleRmseMm": 11.251493692398071,
+        "predictedRatio": 1.108215570449829,
+        "refRatioApePercent": 12.926751954650427,
+        "baryRefApePercent": 10.233477522600708
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.328429222106934,
+        "noseRmseMm": 3.920487403869629,
+        "predTo5023TriangleRmseMm": 10.90025544166565,
+        "predictedRatio": 1.1041357517242432,
+        "refRatioApePercent": 12.51101995310746,
+        "baryRefApePercent": 9.827660623998025
+      }
+    },
+    {
+      "subject": 181,
+      "refRatio": 0.9099107384681702,
+      "baryRef": 0.9834005236625671,
+      "raw": {
+        "wholeRmseMm": 10.523834228515625,
+        "noseRmseMm": 4.625022888183594,
+        "predTo5023TriangleRmseMm": 11.250814199447632,
+        "predictedRatio": 1.0916365385055542,
+        "refRatioApePercent": 19.971827164422564,
+        "baryRefApePercent": 11.00630030578731
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.178746223449707,
+        "noseRmseMm": 4.108329772949219,
+        "predTo5023TriangleRmseMm": 10.883065462112427,
+        "predictedRatio": 1.103241205215454,
+        "refRatioApePercent": 21.24719036427185,
+        "baryRefApePercent": 12.186355271253424
+      }
+    },
+    {
+      "subject": 182,
+      "refRatio": 0.9335280656814575,
+      "baryRef": 1.0242060422897339,
+      "raw": {
+        "wholeRmseMm": 10.009387969970703,
+        "noseRmseMm": 4.0868611335754395,
+        "predTo5023TriangleRmseMm": 10.601638555526733,
+        "predictedRatio": 1.1088002920150757,
+        "refRatioApePercent": 18.775249805229244,
+        "baryRefApePercent": 8.259495280482954
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.985483169555664,
+        "noseRmseMm": 4.069504737854004,
+        "predTo5023TriangleRmseMm": 10.5724036693573,
+        "predictedRatio": 1.0974849462509155,
+        "refRatioApePercent": 17.563144226389447,
+        "baryRefApePercent": 7.154703344393276
+      }
+    },
+    {
+      "subject": 183,
+      "refRatio": 0.916520893573761,
+      "baryRef": 1.1177277565002441,
+      "raw": {
+        "wholeRmseMm": 8.918624877929688,
+        "noseRmseMm": 5.107099533081055,
+        "predTo5023TriangleRmseMm": 9.267628192901611,
+        "predictedRatio": 1.1425790786743164,
+        "refRatioApePercent": 24.664815247047333,
+        "baryRefApePercent": 2.22337881738619
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.95708179473877,
+        "noseRmseMm": 3.4088146686553955,
+        "predTo5023TriangleRmseMm": 8.7399822473526,
+        "predictedRatio": 1.1423110961914062,
+        "refRatioApePercent": 24.635576144612337,
+        "baryRefApePercent": 2.199403168454528
+      }
+    },
+    {
+      "subject": 184,
+      "refRatio": 0.9469502568244934,
+      "baryRef": 1.0511760711669922,
+      "raw": {
+        "wholeRmseMm": 10.756608963012695,
+        "noseRmseMm": 4.788461208343506,
+        "predTo5023TriangleRmseMm": 11.32660984992981,
+        "predictedRatio": 1.141987919807434,
+        "refRatioApePercent": 20.596400030238193,
+        "baryRefApePercent": 8.639071144344502
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.15401840209961,
+        "noseRmseMm": 3.935976028442383,
+        "predTo5023TriangleRmseMm": 10.673829317092896,
+        "predictedRatio": 1.126510500907898,
+        "refRatioApePercent": 18.961951041181678,
+        "baryRefApePercent": 7.166680426550354
+      }
+    },
+    {
+      "subject": 185,
+      "refRatio": 0.9118055701255798,
+      "baryRef": 0.9920644164085388,
+      "raw": {
+        "wholeRmseMm": 8.274996757507324,
+        "noseRmseMm": 3.8046634197235107,
+        "predTo5023TriangleRmseMm": 9.035049676895142,
+        "predictedRatio": 1.096089243888855,
+        "refRatioApePercent": 20.210851940495857,
+        "baryRefApePercent": 10.485692840078453
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.31318473815918,
+        "noseRmseMm": 3.82053804397583,
+        "predTo5023TriangleRmseMm": 8.941388130187988,
+        "predictedRatio": 1.0751194953918457,
+        "refRatioApePercent": 17.911047115425415,
+        "baryRefApePercent": 8.371944161043698
+      }
+    },
+    {
+      "subject": 186,
+      "refRatio": 0.9964913725852966,
+      "baryRef": 1.097249984741211,
+      "raw": {
+        "wholeRmseMm": 8.540335655212402,
+        "noseRmseMm": 4.458909034729004,
+        "predTo5023TriangleRmseMm": 8.979432582855225,
+        "predictedRatio": 1.1140835285186768,
+        "refRatioApePercent": 11.800619570674176,
+        "baryRefApePercent": 1.5341575768110793
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.697517395019531,
+        "noseRmseMm": 5.321725845336914,
+        "predTo5023TriangleRmseMm": 9.158872961997986,
+        "predictedRatio": 1.1046279668807983,
+        "refRatioApePercent": 10.851734121385537,
+        "baryRefApePercent": 0.6724066750684488
+      }
+    },
+    {
+      "subject": 187,
+      "refRatio": 0.895355224609375,
+      "baryRef": 0.9815561175346375,
+      "raw": {
+        "wholeRmseMm": 7.991287708282471,
+        "noseRmseMm": 4.4379353523254395,
+        "predTo5023TriangleRmseMm": 8.812255263328552,
+        "predictedRatio": 1.0887084007263184,
+        "refRatioApePercent": 21.59513574082279,
+        "baryRefApePercent": 10.916572295511129
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.233505249023438,
+        "noseRmseMm": 5.115548610687256,
+        "predTo5023TriangleRmseMm": 9.078735709190369,
+        "predictedRatio": 1.0854474306106567,
+        "refRatioApePercent": 21.2309260924026,
+        "baryRefApePercent": 10.58434777391657
+      }
+    },
+    {
+      "subject": 188,
+      "refRatio": 1.0224244594573975,
+      "baryRef": 1.10250723361969,
+      "raw": {
+        "wholeRmseMm": 11.644330978393555,
+        "noseRmseMm": 3.9427108764648438,
+        "predTo5023TriangleRmseMm": 12.236595153808594,
+        "predictedRatio": 1.190208077430725,
+        "refRatioApePercent": 16.41036816180734,
+        "baryRefApePercent": 7.954672870771162
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.926935195922852,
+        "noseRmseMm": 3.9366843700408936,
+        "predTo5023TriangleRmseMm": 11.274622678756714,
+        "predictedRatio": 1.1903002262115479,
+        "refRatioApePercent": 16.41938093335935,
+        "baryRefApePercent": 7.963030981993735
+      }
+    },
+    {
+      "subject": 189,
+      "refRatio": 0.850212037563324,
+      "baryRef": 0.9371654987335205,
+      "raw": {
+        "wholeRmseMm": 11.321589469909668,
+        "noseRmseMm": 4.475605010986328,
+        "predTo5023TriangleRmseMm": 12.26655125617981,
+        "predictedRatio": 1.0560680627822876,
+        "refRatioApePercent": 24.212316001657584,
+        "baryRefApePercent": 12.687467070592252
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.760322570800781,
+        "noseRmseMm": 4.224033355712891,
+        "predTo5023TriangleRmseMm": 11.673636436462402,
+        "predictedRatio": 1.0570446252822876,
+        "refRatioApePercent": 24.327177054766015,
+        "baryRefApePercent": 12.791670917332198
+      }
+    },
+    {
+      "subject": 190,
+      "refRatio": 1.0476574897766113,
+      "baryRef": 1.0737923383712769,
+      "raw": {
+        "wholeRmseMm": 11.308650016784668,
+        "noseRmseMm": 4.5776143074035645,
+        "predTo5023TriangleRmseMm": 11.321182250976562,
+        "predictedRatio": 1.0760549306869507,
+        "refRatioApePercent": 2.7105653505512084,
+        "baryRefApePercent": 0.2107104171655605
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.306448936462402,
+        "noseRmseMm": 4.763542652130127,
+        "predTo5023TriangleRmseMm": 11.290768384933472,
+        "predictedRatio": 1.075810432434082,
+        "refRatioApePercent": 2.6872277373279463,
+        "baryRefApePercent": 0.1879408141304273
+      }
+    },
+    {
+      "subject": 191,
+      "refRatio": 1.0149222612380981,
+      "baryRef": 1.0815035104751587,
+      "raw": {
+        "wholeRmseMm": 10.122429847717285,
+        "noseRmseMm": 4.494117259979248,
+        "predTo5023TriangleRmseMm": 10.45749306678772,
+        "predictedRatio": 1.1163930892944336,
+        "refRatioApePercent": 9.997891654534374,
+        "baryRefApePercent": 3.2260254803931465
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.182425498962402,
+        "noseRmseMm": 4.4810075759887695,
+        "predTo5023TriangleRmseMm": 10.517001152038574,
+        "predictedRatio": 1.1176625490188599,
+        "refRatioApePercent": 10.122971157951488,
+        "baryRefApePercent": 3.3434046393260974
+      }
+    },
+    {
+      "subject": 192,
+      "refRatio": 1.1020581722259521,
+      "baryRef": 1.118524193763733,
+      "raw": {
+        "wholeRmseMm": 13.428661346435547,
+        "noseRmseMm": 4.132944583892822,
+        "predTo5023TriangleRmseMm": 13.981688022613525,
+        "predictedRatio": 1.1742854118347168,
+        "refRatioApePercent": 6.553850008015383,
+        "baryRefApePercent": 4.985249168670403
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.226090431213379,
+        "noseRmseMm": 4.589234352111816,
+        "predTo5023TriangleRmseMm": 12.339444160461426,
+        "predictedRatio": 1.1511679887771606,
+        "refRatioApePercent": 4.45619095151899,
+        "baryRefApePercent": 2.9184701766337584
+      }
+    },
+    {
+      "subject": 193,
+      "refRatio": 1.0249385833740234,
+      "baryRef": 1.117713451385498,
+      "raw": {
+        "wholeRmseMm": 9.968856811523438,
+        "noseRmseMm": 4.344741344451904,
+        "predTo5023TriangleRmseMm": 10.692306756973267,
+        "predictedRatio": 1.1769155263900757,
+        "refRatioApePercent": 14.827907299162767,
+        "baryRefApePercent": 5.29671311830342
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.961507797241211,
+        "noseRmseMm": 4.587553024291992,
+        "predTo5023TriangleRmseMm": 10.691055059432983,
+        "predictedRatio": 1.1756008863449097,
+        "refRatioApePercent": 14.699642048298834,
+        "baryRefApePercent": 5.179094417057906
+      }
+    },
+    {
+      "subject": 194,
+      "refRatio": 1.0004994869232178,
+      "baryRef": 1.0445760488510132,
+      "raw": {
+        "wholeRmseMm": 10.82194709777832,
+        "noseRmseMm": 3.6571238040924072,
+        "predTo5023TriangleRmseMm": 11.479734182357788,
+        "predictedRatio": 1.1267582178115845,
+        "refRatioApePercent": 12.619569778755558,
+        "baryRefApePercent": 7.867514198795567
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.70128345489502,
+        "noseRmseMm": 3.666151523590088,
+        "predTo5023TriangleRmseMm": 11.346007585525513,
+        "predictedRatio": 1.1147745847702026,
+        "refRatioApePercent": 11.421804742590025,
+        "baryRefApePercent": 6.720289632947707
+      }
+    },
+    {
+      "subject": 195,
+      "refRatio": 1.0784605741500854,
+      "baryRef": 1.1348309516906738,
+      "raw": {
+        "wholeRmseMm": 10.362192153930664,
+        "noseRmseMm": 4.108171463012695,
+        "predTo5023TriangleRmseMm": 10.617411136627197,
+        "predictedRatio": 1.1557050943374634,
+        "refRatioApePercent": 7.162479745562589,
+        "baryRefApePercent": 1.8394054740656474
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.073800086975098,
+        "noseRmseMm": 4.876683235168457,
+        "predTo5023TriangleRmseMm": 11.291264295578003,
+        "predictedRatio": 1.1525417566299438,
+        "refRatioApePercent": 6.869160009696262,
+        "baryRefApePercent": 1.5606557886779893
+      }
+    },
+    {
+      "subject": 196,
+      "refRatio": 1.1617019176483154,
+      "baryRef": 1.2049823999404907,
+      "raw": {
+        "wholeRmseMm": 12.076931953430176,
+        "noseRmseMm": 4.014493942260742,
+        "predTo5023TriangleRmseMm": 12.464649677276611,
+        "predictedRatio": 1.2451262474060059,
+        "refRatioApePercent": 7.181216497134657,
+        "baryRefApePercent": 3.3314882829406978
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.138862609863281,
+        "noseRmseMm": 3.863058090209961,
+        "predTo5023TriangleRmseMm": 12.517977952957153,
+        "predictedRatio": 1.2373136281967163,
+        "refRatioApePercent": 6.508701535198025,
+        "baryRefApePercent": 2.6831286712421853
+      }
+    },
+    {
+      "subject": 197,
+      "refRatio": 0.9561253190040588,
+      "baryRef": 1.000815987586975,
+      "raw": {
+        "wholeRmseMm": 9.359142303466797,
+        "noseRmseMm": 4.084811687469482,
+        "predTo5023TriangleRmseMm": 10.441639423370361,
+        "predictedRatio": 1.169087290763855,
+        "refRatioApePercent": 22.273437124500205,
+        "baryRefApePercent": 16.813410783194183
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.1629056930542,
+        "noseRmseMm": 3.9143638610839844,
+        "predTo5023TriangleRmseMm": 10.080891847610474,
+        "predictedRatio": 1.1729075908660889,
+        "refRatioApePercent": 22.67299772877469,
+        "baryRefApePercent": 17.195129315833224
+      }
+    },
+    {
+      "subject": 198,
+      "refRatio": 0.9529755711555481,
+      "baryRef": 1.0671039819717407,
+      "raw": {
+        "wholeRmseMm": 10.655797958374023,
+        "noseRmseMm": 4.3938727378845215,
+        "predTo5023TriangleRmseMm": 12.220606803894043,
+        "predictedRatio": 1.2288061380386353,
+        "refRatioApePercent": 28.944138258300136,
+        "baryRefApePercent": 15.153364507937583
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.714645385742188,
+        "noseRmseMm": 4.4511332511901855,
+        "predTo5023TriangleRmseMm": 12.290410995483398,
+        "predictedRatio": 1.2335236072540283,
+        "refRatioApePercent": 29.439163457075445,
+        "baryRefApePercent": 15.595446000940406
+      }
+    },
+    {
+      "subject": 199,
+      "refRatio": 0.8634459376335144,
+      "baryRef": 1.0055811405181885,
+      "raw": {
+        "wholeRmseMm": 7.644827842712402,
+        "noseRmseMm": 4.707297325134277,
+        "predTo5023TriangleRmseMm": 8.452834486961365,
+        "predictedRatio": 1.0968390703201294,
+        "refRatioApePercent": 27.030428022660715,
+        "baryRefApePercent": 9.075143330046398
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.59787130355835,
+        "noseRmseMm": 4.605959892272949,
+        "predTo5023TriangleRmseMm": 8.40120255947113,
+        "predictedRatio": 1.092818260192871,
+        "refRatioApePercent": 26.564757857105437,
+        "baryRefApePercent": 8.675293932991647
+      }
+    },
+    {
+      "subject": 200,
+      "refRatio": 0.9803782105445862,
+      "baryRef": 1.0832602977752686,
+      "raw": {
+        "wholeRmseMm": 11.003901481628418,
+        "noseRmseMm": 4.908358097076416,
+        "predTo5023TriangleRmseMm": 11.469942331314087,
+        "predictedRatio": 1.1419588327407837,
+        "refRatioApePercent": 16.481457916781082,
+        "baryRefApePercent": 5.418691618816496
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.20115852355957,
+        "noseRmseMm": 5.040863513946533,
+        "predTo5023TriangleRmseMm": 11.729446649551392,
+        "predictedRatio": 1.1436777114868164,
+        "refRatioApePercent": 16.6567860429619,
+        "baryRefApePercent": 5.5773680467777975
+      }
+    },
+    {
+      "subject": 201,
+      "refRatio": 1.0403856039047241,
+      "baryRef": 1.061482548713684,
+      "raw": {
+        "wholeRmseMm": 10.523119926452637,
+        "noseRmseMm": 4.147299289703369,
+        "predTo5023TriangleRmseMm": 11.406883001327515,
+        "predictedRatio": 1.1570496559143066,
+        "refRatioApePercent": 11.213539631048786,
+        "baryRefApePercent": 9.003172715032548
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.747480392456055,
+        "noseRmseMm": 4.480160236358643,
+        "predTo5023TriangleRmseMm": 11.60224437713623,
+        "predictedRatio": 1.139525294303894,
+        "refRatioApePercent": 9.529129394628665,
+        "baryRefApePercent": 7.352240098980722
+      }
+    },
+    {
+      "subject": 202,
+      "refRatio": 0.9553660750389099,
+      "baryRef": 0.9993384480476379,
+      "raw": {
+        "wholeRmseMm": 11.330093383789062,
+        "noseRmseMm": 4.43701696395874,
+        "predTo5023TriangleRmseMm": 11.862132549285889,
+        "predictedRatio": 1.073981523513794,
+        "refRatioApePercent": 12.415706562539718,
+        "baryRefApePercent": 7.469248842770204
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.547557830810547,
+        "noseRmseMm": 4.594836235046387,
+        "predTo5023TriangleRmseMm": 12.104233503341675,
+        "predictedRatio": 1.0615055561065674,
+        "refRatioApePercent": 11.10982311815234,
+        "baryRefApePercent": 6.220826205614571
+      }
+    },
+    {
+      "subject": 203,
+      "refRatio": 1.1274875402450562,
+      "baryRef": 1.165452241897583,
+      "raw": {
+        "wholeRmseMm": 12.254903793334961,
+        "noseRmseMm": 4.403985977172852,
+        "predTo5023TriangleRmseMm": 11.926454305648804,
+        "predictedRatio": 1.1222708225250244,
+        "refRatioApePercent": 0.4626851768932072,
+        "baryRefApePercent": 3.705121310011883
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.753828048706055,
+        "noseRmseMm": 3.8614792823791504,
+        "predTo5023TriangleRmseMm": 11.377935409545898,
+        "predictedRatio": 1.1490168571472168,
+        "refRatioApePercent": 1.9094948843054516,
+        "baryRefApePercent": 1.410215207412202
+      }
+    },
+    {
+      "subject": 204,
+      "refRatio": 1.1052905321121216,
+      "baryRef": 1.1402696371078491,
+      "raw": {
+        "wholeRmseMm": 11.300896644592285,
+        "noseRmseMm": 4.085667610168457,
+        "predTo5023TriangleRmseMm": 12.086443901062012,
+        "predictedRatio": 1.2193270921707153,
+        "refRatioApePercent": 10.317337998062737,
+        "baryRefApePercent": 6.933224606715438
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.274897575378418,
+        "noseRmseMm": 4.055502891540527,
+        "predTo5023TriangleRmseMm": 12.00682520866394,
+        "predictedRatio": 1.2185500860214233,
+        "refRatioApePercent": 10.247039182799455,
+        "baryRefApePercent": 6.865082289845303
+      }
+    },
+    {
+      "subject": 205,
+      "refRatio": 0.8449280261993408,
+      "baryRef": 0.9393137693405151,
+      "raw": {
+        "wholeRmseMm": 11.583118438720703,
+        "noseRmseMm": 3.7301290035247803,
+        "predTo5023TriangleRmseMm": 12.663555145263672,
+        "predictedRatio": 1.1168080568313599,
+        "refRatioApePercent": 32.177892341314696,
+        "baryRefApePercent": 18.896165827044364
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.910582542419434,
+        "noseRmseMm": 3.691190004348755,
+        "predTo5023TriangleRmseMm": 13.023902177810669,
+        "predictedRatio": 1.1080808639526367,
+        "refRatioApePercent": 31.145000472645123,
+        "baryRefApePercent": 17.967062777181653
+      }
+    },
+    {
+      "subject": 206,
+      "refRatio": 1.0607562065124512,
+      "baryRef": 1.1250873804092407,
+      "raw": {
+        "wholeRmseMm": 8.918500900268555,
+        "noseRmseMm": 5.445012092590332,
+        "predTo5023TriangleRmseMm": 9.403054118156433,
+        "predictedRatio": 1.1896182298660278,
+        "refRatioApePercent": 12.148128152579796,
+        "baryRefApePercent": 5.7356300124275394
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.947150230407715,
+        "noseRmseMm": 5.0677571296691895,
+        "predTo5023TriangleRmseMm": 9.393616318702698,
+        "predictedRatio": 1.2090376615524292,
+        "refRatioApePercent": 13.97884397278213,
+        "baryRefApePercent": 7.461667653996118
+      }
+    },
+    {
+      "subject": 207,
+      "refRatio": 0.9694677591323853,
+      "baryRef": 1.0101603269577026,
+      "raw": {
+        "wholeRmseMm": 12.848177909851074,
+        "noseRmseMm": 3.7769811153411865,
+        "predTo5023TriangleRmseMm": 13.698633909225464,
+        "predictedRatio": 1.103531837463379,
+        "refRatioApePercent": 13.828626797344224,
+        "baryRefApePercent": 9.243236743110185
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.616191864013672,
+        "noseRmseMm": 3.5678610801696777,
+        "predTo5023TriangleRmseMm": 13.445979356765747,
+        "predictedRatio": 1.132288932800293,
+        "refRatioApePercent": 16.79490340283443,
+        "baryRefApePercent": 12.090022007734635
+      }
+    },
+    {
+      "subject": 208,
+      "refRatio": 1.027136206626892,
+      "baryRef": 1.1025055646896362,
+      "raw": {
+        "wholeRmseMm": 11.528473854064941,
+        "noseRmseMm": 3.883455991744995,
+        "predTo5023TriangleRmseMm": 12.532817125320435,
+        "predictedRatio": 1.1931838989257812,
+        "refRatioApePercent": 16.166083059635163,
+        "baryRefApePercent": 8.224750707872541
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.324966430664062,
+        "noseRmseMm": 4.590090751647949,
+        "predTo5023TriangleRmseMm": 13.342927694320679,
+        "predictedRatio": 1.181060552597046,
+        "refRatioApePercent": 14.98577744383487,
+        "baryRefApePercent": 7.1251330082423125
+      }
+    },
+    {
+      "subject": 209,
+      "refRatio": 1.1618740558624268,
+      "baryRef": 1.1726922988891602,
+      "raw": {
+        "wholeRmseMm": 10.51686954498291,
+        "noseRmseMm": 3.899383783340454,
+        "predTo5023TriangleRmseMm": 10.370354652404785,
+        "predictedRatio": 1.1300193071365356,
+        "refRatioApePercent": 2.741669681422243,
+        "baryRefApePercent": 3.638890763847158
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.603333473205566,
+        "noseRmseMm": 4.116008281707764,
+        "predTo5023TriangleRmseMm": 10.454339981079102,
+        "predictedRatio": 1.1218961477279663,
+        "refRatioApePercent": 3.4408125332298534,
+        "baryRefApePercent": 4.331583929502292
+      }
+    },
+    {
+      "subject": 210,
+      "refRatio": 1.0876023769378662,
+      "baryRef": 1.178101897239685,
+      "raw": {
+        "wholeRmseMm": 12.285463333129883,
+        "noseRmseMm": 4.300649642944336,
+        "predTo5023TriangleRmseMm": 12.02444076538086,
+        "predictedRatio": 1.1518268585205078,
+        "refRatioApePercent": 5.905143547356428,
+        "baryRefApePercent": 2.230285748689498
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.340785026550293,
+        "noseRmseMm": 4.087045192718506,
+        "predTo5023TriangleRmseMm": 12.071377038955688,
+        "predictedRatio": 1.1532070636749268,
+        "refRatioApePercent": 6.032047017198505,
+        "baryRefApePercent": 2.1131307591548243
+      }
+    },
+    {
+      "subject": 211,
+      "refRatio": 1.0091378688812256,
+      "baryRef": 1.1320784091949463,
+      "raw": {
+        "wholeRmseMm": 10.410380363464355,
+        "noseRmseMm": 3.802623748779297,
+        "predTo5023TriangleRmseMm": 10.496745109558105,
+        "predictedRatio": 1.1062203645706177,
+        "refRatioApePercent": 9.620340161946551,
+        "baryRefApePercent": 2.2841213483363765
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.378803253173828,
+        "noseRmseMm": 3.9517228603363037,
+        "predTo5023TriangleRmseMm": 10.399023294448853,
+        "predictedRatio": 1.1194384098052979,
+        "refRatioApePercent": 10.930175581098368,
+        "baryRefApePercent": 1.1165303822583406
+      }
+    },
+    {
+      "subject": 212,
+      "refRatio": 0.9249370098114014,
+      "baryRef": 0.998296856880188,
+      "raw": {
+        "wholeRmseMm": 12.4168062210083,
+        "noseRmseMm": 4.17796516418457,
+        "predTo5023TriangleRmseMm": 13.57287049293518,
+        "predictedRatio": 1.1242446899414062,
+        "refRatioApePercent": 21.548243611815753,
+        "baryRefApePercent": 12.616270620627024
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.56690788269043,
+        "noseRmseMm": 4.359548091888428,
+        "predTo5023TriangleRmseMm": 13.742738962173462,
+        "predictedRatio": 1.1225897073745728,
+        "refRatioApePercent": 21.36931439293077,
+        "baryRefApePercent": 12.45049001584726
+      }
+    },
+    {
+      "subject": 213,
+      "refRatio": 1.1551979780197144,
+      "baryRef": 1.1883424520492554,
+      "raw": {
+        "wholeRmseMm": 8.50511360168457,
+        "noseRmseMm": 4.163088798522949,
+        "predTo5023TriangleRmseMm": 8.100024461746216,
+        "predictedRatio": 1.1571755409240723,
+        "refRatioApePercent": 0.17118822418196178,
+        "baryRefApePercent": 2.622721343619161
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.395759582519531,
+        "noseRmseMm": 3.85925030708313,
+        "predTo5023TriangleRmseMm": 7.984423637390137,
+        "predictedRatio": 1.1595631837844849,
+        "refRatioApePercent": 0.3778751216526155,
+        "baryRefApePercent": 2.4217992225340157
+      }
+    },
+    {
+      "subject": 215,
+      "refRatio": 1.1787790060043335,
+      "baryRef": 1.1952004432678223,
+      "raw": {
+        "wholeRmseMm": 10.779376029968262,
+        "noseRmseMm": 4.316207408905029,
+        "predTo5023TriangleRmseMm": 10.122007131576538,
+        "predictedRatio": 1.107278823852539,
+        "refRatioApePercent": 6.065613807812554,
+        "baryRefApePercent": 7.356223795809081
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.605790138244629,
+        "noseRmseMm": 4.267950057983398,
+        "predTo5023TriangleRmseMm": 9.938911199569702,
+        "predictedRatio": 1.1098071336746216,
+        "refRatioApePercent": 5.851128326716937,
+        "baryRefApePercent": 7.144685234530623
+      }
+    },
+    {
+      "subject": 216,
+      "refRatio": 1.0192664861679077,
+      "baryRef": 1.1670128107070923,
+      "raw": {
+        "wholeRmseMm": 8.774209022521973,
+        "noseRmseMm": 6.828402042388916,
+        "predTo5023TriangleRmseMm": 8.844177722930908,
+        "predictedRatio": 1.162803292274475,
+        "refRatioApePercent": 14.08236295948635,
+        "baryRefApePercent": 0.36070884518111246
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.711357116699219,
+        "noseRmseMm": 5.412303447723389,
+        "predTo5023TriangleRmseMm": 8.558390140533447,
+        "predictedRatio": 1.165148138999939,
+        "refRatioApePercent": 14.312415331195293,
+        "baryRefApePercent": 0.15978159708662787
+      }
+    },
+    {
+      "subject": 217,
+      "refRatio": 0.825266420841217,
+      "baryRef": 0.9364899396896362,
+      "raw": {
+        "wholeRmseMm": 11.449066162109375,
+        "noseRmseMm": 6.133636951446533,
+        "predTo5023TriangleRmseMm": 13.591010570526123,
+        "predictedRatio": 1.1188987493515015,
+        "refRatioApePercent": 35.580307291671566,
+        "baryRefApePercent": 19.47792516834912
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.09378719329834,
+        "noseRmseMm": 5.649792194366455,
+        "predTo5023TriangleRmseMm": 13.192671537399292,
+        "predictedRatio": 1.1385254859924316,
+        "refRatioApePercent": 37.95853766010509,
+        "baryRefApePercent": 21.573701728152294
+      }
+    },
+    {
+      "subject": 218,
+      "refRatio": 1.0453448295593262,
+      "baryRef": 1.115147590637207,
+      "raw": {
+        "wholeRmseMm": 9.141356468200684,
+        "noseRmseMm": 4.299523830413818,
+        "predTo5023TriangleRmseMm": 9.829189777374268,
+        "predictedRatio": 1.192399024963379,
+        "refRatioApePercent": 14.067529799333744,
+        "baryRefApePercent": 6.927462783830229
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.042283058166504,
+        "noseRmseMm": 4.218411922454834,
+        "predTo5023TriangleRmseMm": 9.706891179084778,
+        "predictedRatio": 1.177175521850586,
+        "refRatioApePercent": 12.61121579821982,
+        "baryRefApePercent": 5.562306885130375
+      }
+    },
+    {
+      "subject": 219,
+      "refRatio": 1.1417317390441895,
+      "baryRef": 1.1548852920532227,
+      "raw": {
+        "wholeRmseMm": 12.014578819274902,
+        "noseRmseMm": 4.022406578063965,
+        "predTo5023TriangleRmseMm": 12.051023244857788,
+        "predictedRatio": 1.136336326599121,
+        "refRatioApePercent": 0.4725639360420364,
+        "baryRefApePercent": 1.6061305466211429
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.3836088180542,
+        "noseRmseMm": 3.665271043777466,
+        "predTo5023TriangleRmseMm": 11.36401653289795,
+        "predictedRatio": 1.138010025024414,
+        "refRatioApePercent": 0.3259709695809132,
+        "baryRefApePercent": 1.4612071990982578
+      }
+    },
+    {
+      "subject": 220,
+      "refRatio": 0.9483453631401062,
+      "baryRef": 1.0169835090637207,
+      "raw": {
+        "wholeRmseMm": 8.519306182861328,
+        "noseRmseMm": 4.183879375457764,
+        "predTo5023TriangleRmseMm": 8.97617757320404,
+        "predictedRatio": 1.0836141109466553,
+        "refRatioApePercent": 14.263658901505561,
+        "baryRefApePercent": 6.551787840127088
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.585532188415527,
+        "noseRmseMm": 3.6205801963806152,
+        "predTo5023TriangleRmseMm": 9.019845724105835,
+        "predictedRatio": 1.0857248306274414,
+        "refRatioApePercent": 14.486227573513123,
+        "baryRefApePercent": 6.759334930318284
+      }
+    },
+    {
+      "subject": 221,
+      "refRatio": 0.8807650208473206,
+      "baryRef": 0.988914430141449,
+      "raw": {
+        "wholeRmseMm": 8.816091537475586,
+        "noseRmseMm": 5.672557830810547,
+        "predTo5023TriangleRmseMm": 9.770731329917908,
+        "predictedRatio": 1.0921518802642822,
+        "refRatioApePercent": 24.00036949850728,
+        "baryRefApePercent": 10.439472514125093
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.889556884765625,
+        "noseRmseMm": 5.759270668029785,
+        "predTo5023TriangleRmseMm": 9.848659634590149,
+        "predictedRatio": 1.0904057025909424,
+        "refRatioApePercent": 23.80211257049487,
+        "baryRefApePercent": 10.262897310030827
+      }
+    },
+    {
+      "subject": 222,
+      "refRatio": 1.0700676441192627,
+      "baryRef": 1.2078657150268555,
+      "raw": {
+        "wholeRmseMm": 8.374292373657227,
+        "noseRmseMm": 5.319715976715088,
+        "predTo5023TriangleRmseMm": 9.023929238319397,
+        "predictedRatio": 1.2569628953933716,
+        "refRatioApePercent": 17.465741750180296,
+        "baryRefApePercent": 4.0647879773145545
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.897510051727295,
+        "noseRmseMm": 4.284353256225586,
+        "predTo5023TriangleRmseMm": 8.469330668449402,
+        "predictedRatio": 1.253333568572998,
+        "refRatioApePercent": 17.126573769509257,
+        "baryRefApePercent": 3.764313613714232
+      }
+    },
+    {
+      "subject": 223,
+      "refRatio": 1.000853419303894,
+      "baryRef": 1.1731387376785278,
+      "raw": {
+        "wholeRmseMm": 7.547306060791016,
+        "noseRmseMm": 5.941649913787842,
+        "predTo5023TriangleRmseMm": 7.383105754852295,
+        "predictedRatio": 1.1043099164962769,
+        "refRatioApePercent": 10.336828070621774,
+        "baryRefApePercent": 5.867065758859291
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 7.198787212371826,
+        "noseRmseMm": 5.042974948883057,
+        "predTo5023TriangleRmseMm": 6.9886380434036255,
+        "predictedRatio": 1.1087568998336792,
+        "refRatioApePercent": 10.781147213828103,
+        "baryRefApePercent": 5.48799862940772
+      }
+    },
+    {
+      "subject": 224,
+      "refRatio": 1.1291086673736572,
+      "baryRef": 1.1595871448516846,
+      "raw": {
+        "wholeRmseMm": 6.974569797515869,
+        "noseRmseMm": 5.538665771484375,
+        "predTo5023TriangleRmseMm": 7.085427641868591,
+        "predictedRatio": 1.1697767972946167,
+        "refRatioApePercent": 3.6017906067052685,
+        "baryRefApePercent": 0.8787310628763034
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 6.7064337730407715,
+        "noseRmseMm": 4.7994890213012695,
+        "predTo5023TriangleRmseMm": 6.79106593132019,
+        "predictedRatio": 1.1784132719039917,
+        "refRatioApePercent": 4.366683735146459,
+        "baryRefApePercent": 1.6235198135725382
+      }
+    },
+    {
+      "subject": 225,
+      "refRatio": 1.0668201446533203,
+      "baryRef": 1.1206680536270142,
+      "raw": {
+        "wholeRmseMm": 12.590208053588867,
+        "noseRmseMm": 5.268048286437988,
+        "predTo5023TriangleRmseMm": 13.34088921546936,
+        "predictedRatio": 1.187596321105957,
+        "refRatioApePercent": 11.32113759361797,
+        "baryRefApePercent": 5.972175905463817
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.409936904907227,
+        "noseRmseMm": 5.279553413391113,
+        "predTo5023TriangleRmseMm": 13.169668912887573,
+        "predictedRatio": 1.1655893325805664,
+        "refRatioApePercent": 9.258279235001021,
+        "baryRefApePercent": 4.008437539391396
+      }
+    },
+    {
+      "subject": 227,
+      "refRatio": 1.0194073915481567,
+      "baryRef": 1.0943994522094727,
+      "raw": {
+        "wholeRmseMm": 10.010992050170898,
+        "noseRmseMm": 5.274173259735107,
+        "predTo5023TriangleRmseMm": 10.49702763557434,
+        "predictedRatio": 1.1560986042022705,
+        "refRatioApePercent": 13.408889692914938,
+        "baryRefApePercent": 5.6377177335235285
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.352570533752441,
+        "noseRmseMm": 5.597878932952881,
+        "predTo5023TriangleRmseMm": 10.816445350646973,
+        "predictedRatio": 1.1593760251998901,
+        "refRatioApePercent": 13.730392266350488,
+        "baryRefApePercent": 5.937189831303091
+      }
+    },
+    {
+      "subject": 228,
+      "refRatio": 1.0316940546035767,
+      "baryRef": 1.1248196363449097,
+      "raw": {
+        "wholeRmseMm": 10.018735885620117,
+        "noseRmseMm": 3.8750109672546387,
+        "predTo5023TriangleRmseMm": 10.301806926727295,
+        "predictedRatio": 1.181226134300232,
+        "refRatioApePercent": 14.493839431313994,
+        "baryRefApePercent": 5.014714904748163
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.13149356842041,
+        "noseRmseMm": 3.8141708374023438,
+        "predTo5023TriangleRmseMm": 10.429384708404541,
+        "predictedRatio": 1.1901272535324097,
+        "refRatioApePercent": 15.356606759715241,
+        "baryRefApePercent": 5.806052372957904
+      }
+    },
+    {
+      "subject": 229,
+      "refRatio": 1.1074144840240479,
+      "baryRef": 1.1842795610427856,
+      "raw": {
+        "wholeRmseMm": 8.124558448791504,
+        "noseRmseMm": 5.195047855377197,
+        "predTo5023TriangleRmseMm": 8.153367638587952,
+        "predictedRatio": 1.1664702892303467,
+        "refRatioApePercent": 5.332764385716349,
+        "baryRefApePercent": 1.5038063982762195
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.260783195495605,
+        "noseRmseMm": 4.914614677429199,
+        "predTo5023TriangleRmseMm": 8.254863619804382,
+        "predictedRatio": 1.1728202104568481,
+        "refRatioApePercent": 5.906164979451356,
+        "baryRefApePercent": 0.9676220854345607
+      }
+    },
+    {
+      "subject": 230,
+      "refRatio": 0.9549855589866638,
+      "baryRef": 1.1234935522079468,
+      "raw": {
+        "wholeRmseMm": 9.404827117919922,
+        "noseRmseMm": 4.128084182739258,
+        "predTo5023TriangleRmseMm": 10.058839321136475,
+        "predictedRatio": 1.1676191091537476,
+        "refRatioApePercent": 22.265629900488705,
+        "baryRefApePercent": 3.927530946580249
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.300812721252441,
+        "noseRmseMm": 3.947197675704956,
+        "predTo5023TriangleRmseMm": 9.904593825340271,
+        "predictedRatio": 1.1383637189865112,
+        "refRatioApePercent": 19.20219193622468,
+        "baryRefApePercent": 1.323564941635924
+      }
+    },
+    {
+      "subject": 231,
+      "refRatio": 1.2942086458206177,
+      "baryRef": 1.2915008068084717,
+      "raw": {
+        "wholeRmseMm": 11.71288776397705,
+        "noseRmseMm": 6.883951663970947,
+        "predTo5023TriangleRmseMm": 10.093462467193604,
+        "predictedRatio": 1.1950494050979614,
+        "refRatioApePercent": 7.661766210793807,
+        "baryRefApePercent": 7.468164263006449
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.387640953063965,
+        "noseRmseMm": 6.635855674743652,
+        "predTo5023TriangleRmseMm": 9.769812822341919,
+        "predictedRatio": 1.2071378231048584,
+        "refRatioApePercent": 6.727726862043204,
+        "baryRefApePercent": 6.532166550641905
+      }
+    },
+    {
+      "subject": 232,
+      "refRatio": 1.062352180480957,
+      "baryRef": 1.1259374618530273,
+      "raw": {
+        "wholeRmseMm": 9.037975311279297,
+        "noseRmseMm": 3.9044246673583984,
+        "predTo5023TriangleRmseMm": 9.789463877677917,
+        "predictedRatio": 1.1958633661270142,
+        "refRatioApePercent": 12.567507094079943,
+        "baryRefApePercent": 6.210460762084002
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.870381355285645,
+        "noseRmseMm": 4.035258769989014,
+        "predTo5023TriangleRmseMm": 9.589200019836426,
+        "predictedRatio": 1.2115386724472046,
+        "refRatioApePercent": 14.043035323625608,
+        "baryRefApePercent": 7.602661204051064
+      }
+    },
+    {
+      "subject": 233,
+      "refRatio": 1.013758897781372,
+      "baryRef": 1.0385246276855469,
+      "raw": {
+        "wholeRmseMm": 11.753694534301758,
+        "noseRmseMm": 4.208674430847168,
+        "predTo5023TriangleRmseMm": 12.298218011856079,
+        "predictedRatio": 1.1172325611114502,
+        "refRatioApePercent": 10.206930223402422,
+        "baryRefApePercent": 7.578822045011258
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 11.19699764251709,
+        "noseRmseMm": 3.649064302444458,
+        "predTo5023TriangleRmseMm": 11.712489128112793,
+        "predictedRatio": 1.1211851835250854,
+        "refRatioApePercent": 10.596827902454663,
+        "baryRefApePercent": 7.959421821681367
+      }
+    },
+    {
+      "subject": 234,
+      "refRatio": 0.9964386820793152,
+      "baryRef": 1.1450064182281494,
+      "raw": {
+        "wholeRmseMm": 6.8715949058532715,
+        "noseRmseMm": 6.5785603523254395,
+        "predTo5023TriangleRmseMm": 7.1412622928619385,
+        "predictedRatio": 1.1628540754318237,
+        "refRatioApePercent": 16.70101696626649,
+        "baryRefApePercent": 1.5587386166177941
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 6.966363430023193,
+        "noseRmseMm": 6.724496841430664,
+        "predTo5023TriangleRmseMm": 7.210744619369507,
+        "predictedRatio": 1.1489789485931396,
+        "refRatioApePercent": 15.308545247913452,
+        "baryRefApePercent": 0.3469439386320161
+      }
+    },
+    {
+      "subject": 235,
+      "refRatio": 1.0665497779846191,
+      "baryRef": 1.2144595384597778,
+      "raw": {
+        "wholeRmseMm": 8.604730606079102,
+        "noseRmseMm": 5.785196781158447,
+        "predTo5023TriangleRmseMm": 8.955856561660767,
+        "predictedRatio": 1.2569222450256348,
+        "refRatioApePercent": 17.849374775619808,
+        "baryRefApePercent": 3.4964282646838596
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.587615013122559,
+        "noseRmseMm": 5.756954669952393,
+        "predTo5023TriangleRmseMm": 8.936072587966919,
+        "predictedRatio": 1.2623101472854614,
+        "refRatioApePercent": 18.354545970724057,
+        "baryRefApePercent": 3.940074354915901
+      }
+    },
+    {
+      "subject": 236,
+      "refRatio": 1.341275691986084,
+      "baryRef": 1.31992769241333,
+      "raw": {
+        "wholeRmseMm": 8.960227966308594,
+        "noseRmseMm": 6.027529716491699,
+        "predTo5023TriangleRmseMm": 8.216174840927124,
+        "predictedRatio": 1.2707782983779907,
+        "refRatioApePercent": 5.25599576800686,
+        "baryRefApePercent": 3.7236429175506958
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.134093284606934,
+        "noseRmseMm": 4.5128021240234375,
+        "predTo5023TriangleRmseMm": 7.357735633850098,
+        "predictedRatio": 1.2578184604644775,
+        "refRatioApePercent": 6.222227989387308,
+        "baryRefApePercent": 4.705502604865663
+      }
+    },
+    {
+      "subject": 237,
+      "refRatio": 1.0045617818832397,
+      "baryRef": 1.1199558973312378,
+      "raw": {
+        "wholeRmseMm": 8.141748428344727,
+        "noseRmseMm": 6.752184867858887,
+        "predTo5023TriangleRmseMm": 8.33579421043396,
+        "predictedRatio": 1.115722894668579,
+        "refRatioApePercent": 11.065632277683001,
+        "baryRefApePercent": 0.377961549445438
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 8.068085670471191,
+        "noseRmseMm": 6.6310715675354,
+        "predTo5023TriangleRmseMm": 8.237550854682922,
+        "predictedRatio": 1.1174100637435913,
+        "refRatioApePercent": 11.23358303048283,
+        "baryRefApePercent": 0.22731552141588285
+      }
+    },
+    {
+      "subject": 238,
+      "refRatio": 1.026180624961853,
+      "baryRef": 1.0913972854614258,
+      "raw": {
+        "wholeRmseMm": 9.384967803955078,
+        "noseRmseMm": 4.090849876403809,
+        "predTo5023TriangleRmseMm": 9.507091045379639,
+        "predictedRatio": 1.114728569984436,
+        "refRatioApePercent": 8.628884902779621,
+        "baryRefApePercent": 2.1377444156960745
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.697956085205078,
+        "noseRmseMm": 3.9855990409851074,
+        "predTo5023TriangleRmseMm": 9.840840697288513,
+        "predictedRatio": 1.1334792375564575,
+        "refRatioApePercent": 10.45611366893555,
+        "baryRefApePercent": 3.8557867657917244
+      }
+    },
+    {
+      "subject": 239,
+      "refRatio": 1.2714461088180542,
+      "baryRef": 1.2546902894973755,
+      "raw": {
+        "wholeRmseMm": 9.36294174194336,
+        "noseRmseMm": 5.1266303062438965,
+        "predTo5023TriangleRmseMm": 8.65555226802826,
+        "predictedRatio": 1.1588044166564941,
+        "refRatioApePercent": 8.85933673321574,
+        "baryRefApePercent": 7.642194543427361
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 9.010754585266113,
+        "noseRmseMm": 4.8188300132751465,
+        "predTo5023TriangleRmseMm": 8.288657069206238,
+        "predictedRatio": 1.1510151624679565,
+        "refRatioApePercent": 9.471966252824604,
+        "baryRefApePercent": 8.263005452202144
+      }
+    },
+    {
+      "subject": 240,
+      "refRatio": 1.0677411556243896,
+      "baryRef": 1.1124199628829956,
+      "raw": {
+        "wholeRmseMm": 13.573288917541504,
+        "noseRmseMm": 4.185980796813965,
+        "predTo5023TriangleRmseMm": 14.121237993240356,
+        "predictedRatio": 1.1449570655822754,
+        "refRatioApePercent": 7.231706818749695,
+        "baryRefApePercent": 2.9248938157272253
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 13.455116271972656,
+        "noseRmseMm": 4.1452860832214355,
+        "predTo5023TriangleRmseMm": 13.971513509750366,
+        "predictedRatio": 1.1441034078598022,
+        "refRatioApePercent": 7.151756943447385,
+        "baryRefApePercent": 2.8481550164467073
+      }
+    },
+    {
+      "subject": 241,
+      "refRatio": 1.080693006515503,
+      "baryRef": 1.1094493865966797,
+      "raw": {
+        "wholeRmseMm": 14.954954147338867,
+        "noseRmseMm": 4.014881134033203,
+        "predTo5023TriangleRmseMm": 15.48197627067566,
+        "predictedRatio": 1.1742594242095947,
+        "refRatioApePercent": 8.658001590644094,
+        "baryRefApePercent": 5.841639861708758
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 14.2937593460083,
+        "noseRmseMm": 3.9578001499176025,
+        "predTo5023TriangleRmseMm": 14.787178039550781,
+        "predictedRatio": 1.1790257692337036,
+        "refRatioApePercent": 9.099046826929769,
+        "baryRefApePercent": 6.271253423326928
+      }
+    },
+    {
+      "subject": 242,
+      "refRatio": 1.2312242984771729,
+      "baryRef": 1.2030576467514038,
+      "raw": {
+        "wholeRmseMm": 12.230047225952148,
+        "noseRmseMm": 5.174266338348389,
+        "predTo5023TriangleRmseMm": 11.72972559928894,
+        "predictedRatio": 1.175047516822815,
+        "refRatioApePercent": 4.5626764939450615,
+        "baryRefApePercent": 2.3282450349926376
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 12.534204483032227,
+        "noseRmseMm": 4.992569446563721,
+        "predTo5023TriangleRmseMm": 12.019997835159302,
+        "predictedRatio": 1.1792607307434082,
+        "refRatioApePercent": 4.220479387714748,
+        "baryRefApePercent": 1.9780362206461177
+      }
+    },
+    {
+      "subject": 243,
+      "refRatio": 1.1571977138519287,
+      "baryRef": 1.2113745212554932,
+      "raw": {
+        "wholeRmseMm": 11.65112018585205,
+        "noseRmseMm": 5.8856120109558105,
+        "predTo5023TriangleRmseMm": 11.900051832199097,
+        "predictedRatio": 1.2257572412490845,
+        "refRatioApePercent": 5.924616560893803,
+        "baryRefApePercent": 1.1873058035499096
+      },
+      "ttaGuarded": {
+        "wholeRmseMm": 10.827153205871582,
+        "noseRmseMm": 4.865426063537598,
+        "predTo5023TriangleRmseMm": 10.956971645355225,
+        "predictedRatio": 1.2217634916305542,
+        "refRatioApePercent": 5.579494066204749,
+        "baryRefApePercent": 0.8576183659776637
+      }
+    }
+  ]
+}

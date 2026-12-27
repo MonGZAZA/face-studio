@@ -99,6 +99,9 @@ def main() -> int:
     elif mode=="rdf11":
         payload_manifest="agent2_wave1_rdf11_fuseshape_payload_manifest.json";payload_name="agent2_wave1_rdf11_fuseshape_payload.zip"
         input_name="agent2_wave1_flip_tta_rdf11_landmarks.npz";prefix="agent2_wave1_flip_tta_rdf11"
+    elif mode=="rdf232":
+        payload_manifest="agent2_wave1_rdf232_fuseshape_payload_manifest.json";payload_name="agent2_wave1_rdf232_fuseshape_payload.zip"
+        input_name="agent2_wave1_flip_tta_rdf232_landmarks.npz";prefix="agent2_wave1_flip_tta_rdf232"
     else: raise ValueError(f"Unknown Wave 1 fusion mode: {mode}")
     unpack_verified(payload_manifest,payload_name)
     in_path = ARTIFACTS / input_name
