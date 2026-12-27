@@ -1,4 +1,5 @@
 /** "Analysis" tab: facial proportions of the original vs the edited face, against typical ranges. */
+import type { FaceModel } from '../core/types';
 import type { Metric } from '../analysis/metrics';
 import { metricStatus } from '../analysis/metrics';
 import { getLang } from '../i18n';
@@ -10,10 +11,39 @@ export interface RecoveryProps { idx: number; onIdx(i: number): void; note: stri
 
 export interface GuidesProps { available: boolean; on: boolean; toggle(): void }
 
-export function AnalysisPanel({ before, after, recovery, guides, depthNote }: { before: Metric[]; after: Metric[]; recovery: RecoveryProps; guides: GuidesProps; depthNote?: string | null }) {
+export function AnalysisPanel({ before, after, recovery, guides, depthNote, stats }: { before: Metric[]; after: Metric[]; recovery: RecoveryProps; guides: GuidesProps; depthNote?: string | null; stats?: FaceModel['stats'] }) {
   const th = getLang() === 'th';
+  const cm = stats?.clinicalMetrics;
+  const rel = stats?.reliability ?? 'moderate';
   return (
     <div className="analysis">
+      {cm && (
+        <section className="clinical-card" aria-label={th ? 'ค่าการวัด 3 มิติระดับคลินิก' : 'Clinical 3D measurements'}>
+          <div className="clinical-card__head">
+            <h3>{th ? 'ค่าการวัดจมูก 3 มิติ (CGF-Net)' : '3D Nasal Measurements (CGF-Net)'}</h3>
+            <span className={`clinical-badge is-${rel}`}>
+              {rel === 'high'
+                ? (th ? 'ความน่าเชื่อถือสูง' : 'High reliability')
+                : rel === 'moderate'
+                  ? (th ? 'ความน่าเชื่อถือปานกลาง' : 'Moderate')
+                  : (th ? 'ควรสแกนซ้ำ' : 'Caution')}
+            </span>
+          </div>
+          <div className="clinical-grid">
+            <div className="clinical-stat"><span>{th ? 'ความกว้างปีกจมูก' : 'Alar width'}</span><strong>{cm.alarWidthMm.toFixed(1)} mm</strong></div>
+            <div className="clinical-stat"><span>{th ? 'ระยะหัวตา (ICD)' : 'Inner canthus'}</span><strong>{cm.icdMm.toFixed(1)} mm</strong></div>
+            <div className="clinical-stat"><span>{th ? 'อัตราส่วนโค้ง PN' : 'PN-Curved ratio'}</span><strong>{cm.pnCurvedRatio.toFixed(2)}</strong></div>
+            <div className="clinical-stat"><span>{th ? 'ความยาวจมูก' : 'Nasal length'}</span><strong>{cm.nasalLengthMm.toFixed(1)} mm</strong></div>
+            <div className="clinical-stat"><span>{th ? 'ความโด่งปลาย' : 'Tip projection'}</span><strong>{cm.tipProjectionMm.toFixed(1)} mm</strong></div>
+            <div className="clinical-stat"><span>{th ? 'ช่วงความเชื่อมั่น 90%' : '90% bound'}</span><strong>±{cm.conformalQ90Mm.toFixed(1)} mm</strong></div>
+          </div>
+          <p className="metric-note">
+            {th
+              ? `ใช้มุมมองสะอาด ${cm.cleanViewsUsed}/5 ภาพ · ประมวลผล ${cm.latencyMs.toFixed(0)} ms · แนวทางสำหรับปรึกษาแพทย์`
+              : `${cm.cleanViewsUsed}/5 clean views used · ${cm.latencyMs.toFixed(0)} ms · Guidance for consultation`}
+          </p>
+        </section>
+      )}
       <button type="button" className={`guides-toggle${guides.on ? ' is-on' : ''}`} onClick={guides.toggle} disabled={!guides.available} aria-pressed={guides.on}>
         <span>{th ? (guides.on ? 'ซ่อนเส้นแนวสัดส่วน' : 'แสดงเส้นแนวสัดส่วนบนรูป') : guides.on ? 'Hide proportion guides' : 'Show proportion guides on the photo'}</span>
         <small>{guides.available ? (th ? 'สัดส่วน 3 ส่วน · 5 ส่วน · จมูก · ปาก ตามการปรับล่าสุด' : 'Thirds, fifths, nose and mouth, following your edits') : (th ? 'ต้องใช้รูปถ่าย (สแกนหรืออัปโหลด)' : 'Needs a photo (scan or upload)')}</small>

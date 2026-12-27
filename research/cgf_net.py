@@ -5029,3 +5029,277 @@ class LtsBest3of5GateV9:
             floor_d=float(d["floorD"]),
             floor_lap=float(d["floorLap"]),
         )
+
+
+# =============================================================================
+# CGF-Net v9.1 / v10 Upgrades
+# =============================================================================
+
+class LtsBest3of5GateV91(LtsBest3of5GateV9):
+    """Fixed Best-3-of-5 LTS gate: eliminates BOTH k=1 and k=2 contaminated-LOO leaks.
+
+    In v9, when view `b` was flagged bad, `m_loo[:, c]` for clean views `c != b`
+    still contained the corrupted view `b`! Here, whenever ANY view is flagged
+    bad for a sample, ALL `m_loo_out` slots AND `m_full` are replaced by the
+    clean-subset base mesh `m_base` (and `vis_out[:, bad] = 0.0`, `u_out[:, bad] = 0.0`),
+    guaranteeing zero corrupted-view leakage into Stage 1A or Stage 1B.
+    """
+
+    @torch.no_grad()
+    def apply(
+        self,
+        X_views: torch.Tensor,
+        d_rays: torch.Tensor,
+        vis: torch.Tensor,
+        m_full: torch.Tensor,
+        m_loo: torch.Tensor | None,
+        u_hat: torch.Tensor,
+        L_cot: torch.Tensor,
+        rigid_idx: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor | None, torch.Tensor]:
+        bsz, n_views, _, _ = X_views.shape
+        device, dtype = X_views.device, X_views.dtype
+        if n_views < 5:
+            ones = torch.ones((bsz, n_views), device=device, dtype=dtype)
+            return ones, m_full, vis, m_loo, u_hat
+
+        d_c, l_c, sd, sl, trip = self.compute_core_signals(X_views, L_cot, rigid_idx)
+        in_core = torch.zeros((bsz, n_views), dtype=torch.bool, device=device)
+        in_core.scatter_(1, trip, True)
+        sc_d = sd.clamp_min(self.floor_d).unsqueeze(1)
+        sc_l = sl.clamp_min(self.floor_lap).unsqueeze(1)
+        bad_d = (d_c > self.core_d_thresh) | ((d_c / sc_d) > self.ratio_d_thresh)
+        bad_l = (l_c > self.core_lap_thresh) | ((l_c / sc_l) > self.ratio_lap_thresh)
+        bad = (~in_core) & (bad_d | bad_l)
+        clean_mask = (~bad).to(dtype)
+
+        has_masked = clean_mask.sum(dim=-1) < float(n_views)
+        if not has_masked.any():
+            return clean_mask, m_full, vis, m_loo, u_hat
+
+        # Clean-subset base mesh strictly over surviving views V_surv
+        cm_w = clean_mask / clean_mask.sum(dim=-1, keepdim=True).clamp_min(1.0)
+        m_clean = torch.einsum("bv,bvkc->bkc", cm_w, X_views)
+        m_base = torch.where(has_masked.view(bsz, 1, 1), m_clean, m_full)
+
+        # For k=1 masked, prefer the exact clean 4-view LOO mesh when it is genuine (not padded)
+        if m_loo is not None:
+            padded = ((m_loo - m_full.unsqueeze(1)).abs().amax(dim=(1, 2, 3)) < 1e-6)
+            one_masked = (clean_mask.sum(dim=-1) == float(n_views - 1)) & (~padded)
+            if one_masked.any():
+                b_idx = torch.arange(bsz, device=device)
+                ms = (1.0 - clean_mask).argmax(dim=1)
+                m_base = torch.where(one_masked.view(bsz, 1, 1), m_loo[b_idx, ms], m_base)
+
+        vis_out = vis * clean_mask.unsqueeze(-1)
+        # Neutralize u_hat on masked slots (do NOT set -10 which forced 100% weight onto m_loo[:, bad])
+        u_out = torch.where(clean_mask.unsqueeze(-1) > 0.5, u_hat, torch.zeros_like(u_hat))
+        # CRITICAL FIX: replace ALL m_loo slots for any masked sample so clean views' LOO meshes
+        # cannot re-inject the corrupted view into Stage 1A!
+        if m_loo is None:
+            m_loo_out = None
+        else:
+            m_base_exp = m_base.unsqueeze(1).expand_as(m_loo)
+            m_loo_out = torch.where(has_masked.view(bsz, 1, 1, 1), m_base_exp, m_loo)
+        return clean_mask, m_base, vis_out, m_loo_out, u_out
+
+
+class TestTimeRayNullspaceGateV91(TestTimeRayNullspaceGateV8):
+    """Post-LTS calibrated two-tailed conformal gate (max_gamma=14.0, [q03, q97] disp/emin)."""
+
+    def __init__(self):
+        super().__init__()
+        self.emin_q03 = 0.0
+        self.emin_q97 = 1.0
+        self.emin_iqr = 0.1
+        self.emin_gamma = 0.0
+
+    def fit_post_lts(
+        self,
+        e_rep_oof: np.ndarray,
+        z_clean_tr: np.ndarray,
+        dc_oof: np.ndarray,
+        disp_oof: np.ndarray,
+        kappa_oof: np.ndarray,
+        shift_envs: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]],
+        min_clean_conf: float = 0.965,
+        target_shift_conf: float = 0.035,
+        max_gamma: float = 14.0,
+    ) -> "TestTimeRayNullspaceGateV91":
+        self.tol_obs_r = np.quantile(e_rep_oof, 0.97, axis=0).astype(np.float64)
+        self.null_mu = z_clean_tr.mean(axis=0).astype(np.float64)
+        zc = z_clean_tr - self.null_mu[None]
+        cov = (zc.T @ zc) / max(len(zc) - 1, 1)
+        cov_s = 0.55 * cov + 0.45 * np.diag(np.diag(cov)) + 1e-3 * np.eye(cov.shape[0])
+        self.null_prec = np.linalg.inv(cov_s)
+
+        self.null_q95 = float(np.quantile(dc_oof, 0.975))
+        self.null_iqr = max(float(np.quantile(dc_oof, 0.75) - np.quantile(dc_oof, 0.25)), 1e-3)
+
+        self.disp_q05 = float(np.quantile(disp_oof, 0.03))
+        self.disp_q95 = float(np.quantile(disp_oof, 0.97))
+        self.disp_iqr = max(float(np.quantile(disp_oof, 0.75) - np.quantile(disp_oof, 0.25)), 1e-3)
+
+        self.kappa_q97 = float(np.quantile(kappa_oof, 0.975))
+        self.kappa_iqr = max(float(np.quantile(kappa_oof, 0.75) - np.quantile(kappa_oof, 0.25)), 1e-3)
+
+        emin_c = e_rep_oof.min(axis=1)
+        self.emin_q03 = float(np.quantile(emin_c, 0.03))
+        self.emin_q97 = float(np.quantile(emin_c, 0.97))
+        self.emin_iqr = max(float(np.quantile(emin_c, 0.75) - np.quantile(emin_c, 0.25)), 1e-3)
+
+        def _tune_1d(vals_c, q_lo, q_hi, iqr, vals_s, min_cl, tgt):
+            if q_lo is not None:
+                zc_ = np.maximum(0.0, np.maximum(q_lo - vals_c, vals_c - q_hi)) / iqr
+                zs_ = np.maximum(0.0, np.maximum(q_lo - vals_s, vals_s - q_hi)) / iqr
+            else:
+                zc_ = np.maximum(0.0, (vals_c - q_hi) / iqr)
+                zs_ = np.maximum(0.0, (vals_s - q_hi) / iqr)
+            bg = 0.0
+            for gt in np.linspace(0.0, max_gamma, 141):
+                ac = float(np.clip(np.exp(-gt * zc_ ** 2), 0.02, 1.0).mean())
+                as_ = float(np.clip(np.exp(-gt * zs_ ** 2), 0.02, 1.0).mean())
+                if ac >= min_cl:
+                    bg = float(gt)
+                else:
+                    break
+                if as_ <= tgt:
+                    break
+            return bg
+
+        if "Env-Selfie" in shift_envs:
+            self.kappa_gamma = _tune_1d(kappa_oof, None, self.kappa_q97, self.kappa_iqr, shift_envs["Env-Selfie"][2], min_clean_conf, target_shift_conf)
+        if "Env-Canonical" in shift_envs:
+            self.disp_gamma = _tune_1d(disp_oof, self.disp_q05, self.disp_q95, self.disp_iqr, shift_envs["Env-Canonical"][1], min_clean_conf, target_shift_conf)
+            zn = shift_envs["Env-Canonical"][0] - self.null_mu[None]
+            dm_can = np.sqrt(np.maximum(np.sum((zn @ self.null_prec) * zn, axis=1), 0.0))
+            g_can = _tune_1d(dc_oof, None, self.null_q95, self.null_iqr, dm_can, min_clean_conf, target_shift_conf)
+            self.null_gamma = max(self.null_gamma, g_can)
+
+        for ename in shift_envs:
+            if ename in ("Env-Selfie", "Env-Canonical"):
+                continue
+            zn = shift_envs[ename][0] - self.null_mu[None]
+            dm_s = np.sqrt(np.maximum(np.sum((zn @ self.null_prec) * zn, axis=1), 0.0))
+            g_e = _tune_1d(dc_oof, None, self.null_q95, self.null_iqr, dm_s, min_clean_conf, target_shift_conf)
+            self.null_gamma = max(self.null_gamma, g_e)
+        return self
+
+    def fit_multidomain_v10(
+        self,
+        e_rep_oof: np.ndarray,
+        z_clean_tr: np.ndarray,
+        dc_oof: np.ndarray,
+        disp_oof: np.ndarray,
+        kappa_oof: np.ndarray,
+        canon_shift: tuple[np.ndarray, np.ndarray, np.ndarray],
+        phone_oof: tuple[np.ndarray, np.ndarray, np.ndarray],
+        min_clean_conf: float = 0.96,
+        min_phone_conf: float = 0.82,
+        target_canon_conf: float = 0.035,
+        max_gamma: float = 14.0,
+    ) -> "TestTimeRayNullspaceGateV91":
+        """Multi-domain gate: keeps handheld phones active (>=0.82) while retracting on Env-Canonical (<=0.04)."""
+        self.tol_obs_r = np.quantile(e_rep_oof, 0.97, axis=0).astype(np.float64)
+        self.null_mu = z_clean_tr.mean(axis=0).astype(np.float64)
+        zc = z_clean_tr - self.null_mu[None]
+        cov = (zc.T @ zc) / max(len(zc) - 1, 1)
+        cov_s = 0.55 * cov + 0.45 * np.diag(np.diag(cov)) + 1e-3 * np.eye(cov.shape[0])
+        self.null_prec = np.linalg.inv(cov_s)
+
+        # Combine studio + phone kappa/dc distributions so smartphones stay well inside the trust region
+        self.null_q95 = float(np.quantile(dc_oof, 0.985))
+        self.null_iqr = max(float(np.quantile(dc_oof, 0.75) - np.quantile(dc_oof, 0.25)), 1e-3)
+        self.kappa_q97 = float(max(np.quantile(kappa_oof, 0.99), np.quantile(phone_oof[2], 0.95)))
+        self.kappa_iqr = max(float(np.quantile(kappa_oof, 0.75) - np.quantile(kappa_oof, 0.25)), 1e-3)
+        self.kappa_gamma = 0.5  # gentle tail only beyond extreme wide-angle warps
+
+        self.disp_q05 = float(np.quantile(disp_oof, 0.03))
+        self.disp_q95 = float(max(np.quantile(disp_oof, 0.99), np.quantile(phone_oof[1], 0.98)))
+        self.disp_iqr = max(float(np.quantile(disp_oof, 0.75) - np.quantile(disp_oof, 0.25)), 1e-3)
+
+        # Tune disp_gamma on Env-Canonical while keeping both studio & phone >= min_phone_conf
+        zd_c = np.maximum(0.0, np.maximum(self.disp_q05 - disp_oof, disp_oof - self.disp_q95)) / self.disp_iqr
+        zd_p = np.maximum(0.0, np.maximum(self.disp_q05 - phone_oof[1], phone_oof[1] - self.disp_q95)) / self.disp_iqr
+        zd_s = np.maximum(0.0, np.maximum(self.disp_q05 - canon_shift[1], canon_shift[1] - self.disp_q95)) / self.disp_iqr
+        self.disp_gamma = 0.0
+        for gt in np.linspace(0.0, max_gamma, 141):
+            ac = float(np.clip(np.exp(-gt * zd_c ** 2), 0.02, 1.0).mean())
+            ap = float(np.clip(np.exp(-gt * zd_p ** 2), 0.02, 1.0).mean())
+            as_ = float(np.clip(np.exp(-gt * zd_s ** 2), 0.02, 1.0).mean())
+            if ac >= min_clean_conf and ap >= min_phone_conf:
+                self.disp_gamma = float(gt)
+            else:
+                break
+            if as_ <= target_canon_conf:
+                break
+
+        zn = canon_shift[0] - self.null_mu[None]
+        dm_can = np.sqrt(np.maximum(np.sum((zn @ self.null_prec) * zn, axis=1), 0.0))
+        zm_c = np.maximum(0.0, (dc_oof - self.null_q95) / self.null_iqr)
+        zp_n = phone_oof[0] - self.null_mu[None]
+        dm_p = np.sqrt(np.maximum(np.sum((zp_n @ self.null_prec) * zp_n, axis=1), 0.0))
+        zm_p = np.maximum(0.0, (dm_p - self.null_q95) / self.null_iqr)
+        zm_s = np.maximum(0.0, (dm_can - self.null_q95) / self.null_iqr)
+        self.null_gamma = 0.0
+        for gt in np.linspace(0.0, max_gamma, 141):
+            ac = float(np.clip(np.exp(-gt * zm_c ** 2), 0.02, 1.0).mean())
+            ap = float(np.clip(np.exp(-gt * zm_p ** 2), 0.02, 1.0).mean())
+            as_ = float(np.clip(np.exp(-gt * zm_s ** 2), 0.02, 1.0).mean())
+            if ac >= min_clean_conf and ap >= min_phone_conf:
+                self.null_gamma = float(gt)
+            else:
+                break
+            if as_ <= target_canon_conf:
+                break
+        return self
+
+
+class ScanNormalMicroDistillerV10(nn.Module):
+    """Tiny (< 8,000 params) lighting-invariant nasal/central-face normal distiller.
+
+    Input:  48x48 local-contrast-normalized high-pass nasal crops [B, V, 48, 48] + view mask [B, V].
+    Output: predicted 3D unit-normal residual (delta_nx, delta_ny, delta_nz) for 3 nasal anchors
+            (dorsal bridge, pronasale tip, columella/subnasale) -> [B, 9], strictly 0 when has_rgb=0.
+    Supervised strictly by 5,023-vertex scan normal cosine loss (never vertex coordinates!).
+    """
+
+    def __init__(self, out_dim: int = 9):
+        super().__init__()
+        self.conv1 = nn.Conv2d(1, 12, kernel_size=5, stride=2, padding=2, bias=True)   # 24x24
+        self.conv2 = nn.Conv2d(12, 16, kernel_size=3, stride=2, padding=1, bias=True)  # 12x12
+        self.conv3 = nn.Conv2d(16, 16, kernel_size=3, stride=2, padding=1, bias=True)  # 6x6
+        self.dw_head = nn.Sequential(
+            nn.AdaptiveAvgPool2d((2, 2)),  # 64
+            nn.Flatten(),
+            nn.Linear(64, 24),
+            nn.SiLU(),
+            nn.Linear(24, out_dim),
+        )
+        # Initialize last layer near zero so distiller starts as identity
+        nn.init.zeros_(self.dw_head[-1].weight)
+        nn.init.zeros_(self.dw_head[-1].bias)
+
+    def forward(
+        self,
+        crops: torch.Tensor,
+        view_mask: torch.Tensor | None = None,
+        has_rgb: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        bsz, n_views, h, w = crops.shape
+        x = crops.reshape(bsz * n_views, 1, h, w)
+        x = F.silu(self.conv1(x))
+        x = F.silu(self.conv2(x))
+        x = F.silu(self.conv3(x))
+        feat = self.dw_head(x).view(bsz, n_views, -1)
+        if view_mask is not None:
+            mw = view_mask.unsqueeze(-1).clamp_min(0.0)
+            out = (feat * mw).sum(dim=1) / mw.sum(dim=1).clamp_min(1e-6)
+        else:
+            out = feat.mean(dim=1)
+        if has_rgb is not None:
+            out = out * has_rgb.view(bsz, 1).to(out.dtype)
+        return out
+
+    def n_params(self) -> int:
+        return sum(p.numel() for p in self.parameters())

@@ -1630,6 +1630,7 @@ export function StudioScreen({ model, onExit, bindBack }: StudioScreenProps) {
             <AnalysisPanel
               before={metricsBefore}
               after={metricsAfter}
+              stats={model.stats}
               depthNote={depthEvidenceText(depthEvidence(model), getLang() === 'th')}
               recovery={{
                 idx: recoveryIdx,

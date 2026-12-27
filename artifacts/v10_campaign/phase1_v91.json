@@ -1,0 +1,47 @@
+{
+  "phase": 1,
+  "model": "CGF-Net v9.1",
+  "elapsedSec": 194.37,
+  "cv_n232": {
+    "stage1WholeMm": 8.950124173328794,
+    "wholeRmseMm": 5.597778149719896,
+    "noseRmseMm": 2.2241177558898926,
+    "scan5023RmsMm": 4.565111591384329,
+    "conformalQ90Mm": 7.103071498870849,
+    "totalFlips": 0
+  },
+  "hvid478Test": {
+    "validTrainSubjects": 232,
+    "meanHvidIpdMm": 66.14866638183594,
+    "wholeWithHvidMm": 5.591227984633939,
+    "pairedBootVsIpd": {
+      "meanDelta": -0.006550165085956968,
+      "ci95": [
+        -0.013731239838846799,
+        0.0005083158869167849
+      ]
+    },
+    "promoted": false
+  },
+  "gateCheck": {
+    "cleanAlphaNull": 0.9665674703548951,
+    "envCanonicalAlphaNull": 0.019999999552965164
+  },
+  "corruptionOOF": {
+    "k=0": {
+      "v91WholeMm": 5.597778149719896
+    },
+    "k=1": {
+      "v91WholeMm": 8.560738380612998,
+      "v9GateWholeMm": 8.556453624676013
+    },
+    "k=2": {
+      "v91WholeMm": 7.977119188884209,
+      "v9GateWholeMm": 7.978241314148081
+    },
+    "k=3": {
+      "v91WholeMm": 9.811479103976282
+    }
+  },
+  "checkpoint": "artifacts/cgf_v9_1_checkpoints/CGF-v9.1-Full.pt"
+}

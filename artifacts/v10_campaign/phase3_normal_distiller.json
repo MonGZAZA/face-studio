@@ -1,0 +1,27 @@
+{
+  "phase": 3,
+  "params": 6161,
+  "sizeKb": 24.07,
+  "elapsedSec": 1025.97,
+  "baseCosine": 0.905607103530703,
+  "cleanRdfCosine": 0.9672274676890209,
+  "harshLightCosine": 0.9671887380295786,
+  "wildPhoneCosine": 0.9672098872733528,
+  "ciCleanVsBase": {
+    "meanDelta": 0.06162036415831796,
+    "ci95": [
+      0.05768646450135215,
+      0.06559763111431023
+    ]
+  },
+  "ciHarshVsBase": {
+    "meanDelta": 0.061581634498875715,
+    "ci95": [
+      0.05765023317573399,
+      0.06554946270610752
+    ]
+  },
+  "modalityDropMaxDiff": 0.0,
+  "promoted": true,
+  "checkpoint": "artifacts/cgf_v10_checkpoints/scan_normal_distiller_v10.pt"
+}

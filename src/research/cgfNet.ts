@@ -3608,3 +3608,150 @@ export function runCgfNetV9(input: CgfV9Input, model: CgfV9Export): CgfV9Output 
     pnCurvedRatio: computePnCurvedRatio(out8.positions, model.triangles, model.pnReadout),
   };
 }
+
+// =============================================================================
+// CGF-Net v10 (LtsBest3of5GateV91 clean-subset fix + clinical CI readout)
+// =============================================================================
+
+export interface CgfV10Export extends CgfV9Export {
+  version: string;
+}
+
+export interface CgfV10ClinicalMetrics {
+  alarWidthMm: number;
+  icdMm: number;
+  alarIcdRatio: number;
+  pnCurvedRatio: number;
+  nasalLengthMm: number;
+  tipProjectionMm: number;
+  conformalQ90Mm: number;
+  reliability: 'high' | 'moderate' | 'caution';
+  cleanViewsUsed: number;
+}
+
+export interface CgfV10Output extends CgfV9Output {
+  clinical: CgfV10ClinicalMetrics;
+}
+
+/**
+ * Browser-safe zero-dependency CGF-Net v10 forward pass.
+ * Fixes the v9 k=1/k=2 leak by replacing ALL m_loo slots with the clean-subset
+ * base mesh `mBase` whenever any view is flagged corrupted by Best-3-of-5 LTS.
+ */
+export function runCgfNetV10(input: CgfV9Input, model: CgfV10Export): CgfV10Output {
+  const V = input.X.length;
+  const N = model.vertexCount;
+  let cleanMask: number[] = new Array(V).fill(1);
+  let mBase = input.m_full;
+  let visE = input.vis;
+  let mLooE = input.m_loo;
+
+  if (V >= 5) {
+    const Dmat: number[][] = Array.from({ length: V }, () => new Array(V).fill(0));
+    for (let i = 0; i < V; i++) for (let j = i + 1; j < V; j++) {
+      let s = 0;
+      for (const idx of model.rigidIdx) {
+        s += Math.hypot(
+          input.X_views[i][idx][0] - input.X_views[j][idx][0],
+          input.X_views[i][idx][1] - input.X_views[j][idx][1],
+          input.X_views[i][idx][2] - input.X_views[j][idx][2],
+        );
+      }
+      const d = s / model.rigidIdx.length;
+      Dmat[i][j] = d; Dmat[j][i] = d;
+    }
+    let bestSc = 1e9;
+    let bestTrip: [number, number, number] = [0, 1, 2];
+    for (let i = 0; i < V; i++) for (let j = i + 1; j < V; j++) for (let k = j + 1; k < V; k++) {
+      const sc = (Dmat[i][j] + Dmat[i][k] + Dmat[j][k]) / 3;
+      if (sc < bestSc) { bestSc = sc; bestTrip = [i, j, k]; }
+    }
+    const mCore: number[][] = Array.from({ length: N }, (_, k) => [
+      (input.X_views[bestTrip[0]][k][0] + input.X_views[bestTrip[1]][k][0] + input.X_views[bestTrip[2]][k][0]) / 3,
+      (input.X_views[bestTrip[0]][k][1] + input.X_views[bestTrip[1]][k][1] + input.X_views[bestTrip[2]][k][1]) / 3,
+      (input.X_views[bestTrip[0]][k][2] + input.X_views[bestTrip[1]][k][2] + input.X_views[bestTrip[2]][k][2]) / 3,
+    ]);
+    const dToCore = new Array(V).fill(0);
+    const lapToCore = new Array(V).fill(0);
+    const diffBuf = new Float64Array(N * 3);
+    const lapBuf = new Float64Array(N * 3);
+    for (let v = 0; v < V; v++) {
+      let ds = 0;
+      for (const idx of model.rigidIdx) ds += dist3(input.X_views[v][idx], mCore[idx]);
+      dToCore[v] = ds / model.rigidIdx.length;
+      for (let k = 0; k < N; k++) for (let c = 0; c < 3; c++) diffBuf[k * 3 + c] = input.X_views[v][k][c] - mCore[k][c];
+      lapBuf.fill(0);
+      for (const [ri, ci, val] of model.lCotSparse) {
+        lapBuf[ri * 3] += val * diffBuf[ci * 3];
+        lapBuf[ri * 3 + 1] += val * diffBuf[ci * 3 + 1];
+        lapBuf[ri * 3 + 2] += val * diffBuf[ci * 3 + 2];
+      }
+      let ss = 0;
+      for (let k = 0; k < N; k++) ss += lapBuf[k * 3] * lapBuf[k * 3] + lapBuf[k * 3 + 1] * lapBuf[k * 3 + 1] + lapBuf[k * 3 + 2] * lapBuf[k * 3 + 2];
+      lapToCore[v] = Math.sqrt(ss / N);
+    }
+    const coreD = [dToCore[bestTrip[0]], dToCore[bestTrip[1]], dToCore[bestTrip[2]]].sort((a, b) => a - b)[1];
+    const coreL = [lapToCore[bestTrip[0]], lapToCore[bestTrip[1]], lapToCore[bestTrip[2]]].sort((a, b) => a - b)[1];
+    const lg = model.ltsGate;
+    const scD = Math.max(coreD, lg.floorD);
+    const scL = Math.max(coreL, lg.floorLap);
+    const inCore = new Set(bestTrip);
+    cleanMask = Array.from({ length: V }, (_, v) => {
+      if (inCore.has(v)) return 1;
+      const badD = dToCore[v] > lg.coreDThresh || dToCore[v] / scD > lg.ratioDThresh;
+      const badL = lapToCore[v] > lg.coreLapThresh || lapToCore[v] / scL > lg.ratioLapThresh;
+      return badD || badL ? 0 : 1;
+    });
+    const surv = cleanMask.reduce((a, b) => a + b, 0);
+    if (surv < V) {
+      mBase = Array.from({ length: N }, (_, k) => {
+        let sx = 0, sy = 0, sz = 0;
+        for (let v = 0; v < V; v++) if (cleanMask[v] > 0.5) { sx += input.X_views[v][k][0]; sy += input.X_views[v][k][1]; sz += input.X_views[v][k][2]; }
+        return [sx / surv, sy / surv, sz / surv];
+      });
+      if (input.m_loo && surv === V - 1) {
+        const ms = cleanMask.findIndex((c) => c < 0.5);
+        if (ms >= 0) mBase = input.m_loo[ms];
+      }
+      visE = input.vis.map((row, v) => (cleanMask[v] > 0.5 ? row : row.map(() => 0)));
+      // CRITICAL v9.1/v10 FIX: replace ALL m_loo slots with mBase so clean views'
+      // LOO meshes cannot re-inject a corrupted view into Stage 1A!
+      mLooE = input.m_loo ? input.m_loo.map(() => mBase) : undefined;
+    }
+  }
+
+  const v8Adapter: CgfV8Export = {
+    ...model,
+    format: 'cgf-net-v8',
+    outlierGate: { q99DmMm: 1e9, uThresh: -1e9, dCore4Sigma: 1e9, lap4Sigma: 1e9 },
+  };
+  const out8 = runCgfNetV8({ ...input, m_full: mBase, vis: visE, m_loo: mLooE }, v8Adapter);
+  const pnCurvedRatio = computePnCurvedRatio(out8.positions, model.triangles, model.pnReadout);
+  const pos = out8.positions;
+  const alarWidthMm = dist3(pos[129], pos[358]) * 10;
+  const icdMm = Math.max(dist3(pos[133], pos[362]) * 10, 1e-4);
+  const nasalLengthMm = dist3(pos[168], pos[1]) * 10;
+  const tipProjectionMm = dist3(pos[1], pos[2]) * 10;
+  const cleanViewsUsed = cleanMask.reduce((a, b) => a + (b > 0.5 ? 1 : 0), 0);
+  const reliability: 'high' | 'moderate' | 'caution' =
+    cleanViewsUsed >= 5 && out8.alphaNull >= 0.75 ? 'high'
+      : cleanViewsUsed >= 4 && out8.alphaNull >= 0.30 ? 'moderate'
+        : 'caution';
+
+  return {
+    ...out8,
+    cleanMask,
+    pnCurvedRatio,
+    clinical: {
+      alarWidthMm,
+      icdMm,
+      alarIcdRatio: alarWidthMm / icdMm,
+      pnCurvedRatio,
+      nasalLengthMm,
+      tipProjectionMm,
+      conformalQ90Mm: model.conformalQ90Scale,
+      reliability,
+      cleanViewsUsed,
+    },
+  };
+}

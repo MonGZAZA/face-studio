@@ -1,0 +1,27 @@
+{
+  "phase": 2,
+  "model": "CGF-Net v10 (Multi-Domain)",
+  "elapsedSec": 460.52,
+  "trainingPool": {
+    "rdfStudio": 232,
+    "wildPhone3d": 464,
+    "total": 696
+  },
+  "cv_rdf232": {
+    "wholeRmseMm": 7.052319820584922,
+    "noseRmseMm": 3.795882225036621,
+    "scan5023RmsMm": 6.62352354747468,
+    "conformalQ90Mm": 8.675758457183838
+  },
+  "cv_wildPhone464": {
+    "wholeRmseMm": 7.4977802274556,
+    "noseRmseMm": 3.938507556915283
+  },
+  "gateAlphaNull": {
+    "rdfClean": 0.9862576181004787,
+    "wildPhone": 0.9846654657017568,
+    "envCanonical": 0.019999999552965164
+  },
+  "totalFlips": 0,
+  "checkpoint": "artifacts/cgf_v10_checkpoints/CGF-v10-Full.pt"
+}

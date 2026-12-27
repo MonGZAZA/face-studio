@@ -92,6 +92,25 @@ export interface FaceModel {
     profileFit?: { views: number; maxCorrectionMm: number };
     /** Vertical field of view of the scan camera, measured from the scan itself (absent when the scan could not tell). */
     cameraVfovDeg?: number;
+    /** Active 3D shape engine used for reconstruction. */
+    engine?: 'baseline' | 'cgf-net-v10';
+    /** Conformal 90% 3D surface uncertainty bound in mm (from CGF-Net). */
+    conformalQ90Mm?: number;
+    /** Capture reliability tier from Best-3-of-5 LTS & conformal ray gate. */
+    reliability?: 'high' | 'moderate' | 'caution';
+    /** Calibrated clinical nasal morphometrics derived from the CGF-Net mesh. */
+    clinicalMetrics?: {
+      alarWidthMm: number;
+      icdMm: number;
+      alarIcdRatio: number;
+      pnCurvedRatio: number;
+      nasalLengthMm: number;
+      tipProjectionMm: number;
+      conformalQ90Mm: number;
+      cleanViewsUsed: number;
+      alphaNull: number;
+      latencyMs: number;
+    };
   };
 }
 

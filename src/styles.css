@@ -1055,3 +1055,46 @@ details.chom-note ul { margin: 0 0 6px; padding-left: 18px; }
   .slider-thumb, .switch-knob { forced-color-adjust: none; background: ButtonText; border: 2px solid Highlight; }
   :focus-visible { outline-color: Highlight; }
 }
+
+/* Clinical 3D Nasal Measurements Card (CGF-Net v10) */
+.clinical-card {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.clinical-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.clinical-card__head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.clinical-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.clinical-badge.is-high { background: rgba(74, 222, 128, 0.16); color: #86efac; }
+.clinical-badge.is-moderate { background: rgba(250, 204, 21, 0.16); color: #fde047; }
+.clinical-badge.is-caution { background: rgba(248, 113, 113, 0.18); color: #fca5a5; }
+.clinical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.clinical-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.clinical-stat span { font-size: 11px; opacity: 0.72; }
+.clinical-stat strong { font-size: 14px; font-weight: 600; }

@@ -14,6 +14,8 @@ import { ScanLogger, downloadScanLog, isDebugEnabled } from './scanLog';
 import type { ScanResult } from '../core/types';
 import { getLang, tr, useLang } from '../i18n';
 import { CaptureController, scanDetail, type ScanStatus, type TurnDirection } from './captureController';
+import { BurstMedianBuffer } from './burstMedian';
+import { MIN_RECOMMENDED_DISTANCE_CM } from './liveGuidanceBridge';
 import { playCue, playDone, playProblem, playTick, setScanVoice, speak, stopSpeaking, unlockScanSounds } from './scanSounds';
 import { acquireVideo, detectVideoFrame, leaseVideo, preloadDetector, unpackResult, subscribeDetectorProgress, type DetectorProgress } from './detector';
 import { grabCrop, grabFrame, grabThumb } from './frameGrab';
@@ -78,6 +80,7 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
   const [trackerStalled, setTrackerStalled] = useState(false);
   useEffect(() => subscribeDetectorProgress(setLoad), []);
   const [status, setStatus] = useState<ScanStatus | null>(null);
+  const [tooCloseWarn, setTooCloseWarn] = useState(false);
   const [pulseBin, setPulseBin] = useState(0);
   const [alertPulse, setAlertPulse] = useState(0); // bumps whenever the user should look back at the screen (flashes the frame)
   const [voice, setVoice] = useState(() => { try { return localStorage.getItem('chom.scanVoice') !== '0'; } catch { return true; } });
@@ -249,6 +252,7 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
     let lastCueKey = '', lastCueAt = 0, lastProblem = '';
     let lastDevLog = 0; // DEV ONLY: once a second, a status line to the dev-phone server console
     let nullSince = 0, trackerWait = false, lastHeal = 0;
+    const burstBuf = new BurstMedianBuffer(3, 180);
     let stopped = false;
 
     const updateGuide = (vw: number, vh: number) => {
@@ -341,7 +345,12 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
       }
       if (trackerWait) { trackerWait = false; setTrackerStalled(false); }
       nullSince = 0;
-      const { faceCount, landmarks, transform } = unpackResult(res);
+      const { faceCount, landmarks: rawLandmarks, transform } = unpackResult(res);
+      if (!rawLandmarks) burstBuf.reset();
+      const landmarks = rawLandmarks ? burstBuf.push(rawLandmarks, now) : null;
+      const distCm = transform && transform.length >= 16 ? -transform[14] : NaN;
+      const nextTooClose = Number.isFinite(distCm) && distCm > 8 && distCm < MIN_RECOMMENDED_DISTANCE_CM;
+      setTooCloseWarn((prev) => (prev === nextTooClose ? prev : nextTooClose));
       const crop = landmarks ? grabCrop(video, faceRect(landmarks, vw, vh), QUALITY_CROP_SIDE) : null;
       const quality = crop ? measureFace(crop) : null;
       const st = ctrl.update(
@@ -488,6 +497,11 @@ export function ScanScreen({ onComplete, onCancel }: ScanScreenProps) {
                 const d = scanDetail(status);
                 return <span className={`scan-detail scan-detail--${d.level}`}>{d.en}<small>{d.th}</small></span>;
               })()}
+              {stage.kind === 'scanning' && tooCloseWarn && (
+                <span className="scan-distance-warn" role="status">
+                  {getLang() === 'th' ? 'ขยับออกห่างจากกล้องเล็กน้อย (< 35 ซม.)' : 'Move slightly farther back (< 35 cm)'}
+                </span>
+              )}
             </div>
             {stage.kind === 'scanning' && status?.canFinish && !status.done ? (
               <button type="button" className="scan-pill" onClick={finishNow}>Finish</button>

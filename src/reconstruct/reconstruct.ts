@@ -22,6 +22,7 @@ import { setAssumedVfovDeg } from '../cameraModel';
 import { estimateFov } from './focal';
 import { applyCounterfactualGraphRefinerToMesh } from '../research/counterfactualGraphRefiner';
 import { counterfactualGraphRefinerModel } from '../research/counterfactualGraphRefinerModel';
+import { maybeApplyCgfNetV10 } from './cgfProduction';
 
 export interface ReconstructOptions {
   /** Texture side in texels (default TEXTURE_SIZE). */
@@ -285,9 +286,10 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   // Keep this opt-in: the checkpoint is a research transfer model and has not
   // replaced the validated default correction path. Baking uses the same
   // positions that are returned so geometry and texture remain consistent.
-  const shapePositions = opts.counterfactualGraphRefiner
-    ? applyCounterfactualGraphRefinerToMesh(fused.positions, counterfactualGraphRefinerModel)
-    : fused.positions;
+  const cgfRes = opts.counterfactualGraphRefiner
+    ? { positions: applyCounterfactualGraphRefinerToMesh(fused.positions, counterfactualGraphRefinerModel), statsPatch: { engine: 'baseline' as const } }
+    : await maybeApplyCgfNetV10(observations, fused, ref, scan.source !== 'photo');
+  const shapePositions = cgfRes.positions;
   report('Building 3D shape', 0.25);
   await yieldToEventLoop();
 
@@ -334,6 +336,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
       meanResidualCm: fused.meanResidualCm,
       profilePrior: thinProfile ? 'thai' as const : 'generic' as const,
       ...(cameraVfovDeg !== undefined ? { cameraVfovDeg } : {}),
+      ...cgfRes.statsPatch,
     },
   };
   // Perspective distance per view (same rule as the fusion) so later steps can re-project like the photo.
