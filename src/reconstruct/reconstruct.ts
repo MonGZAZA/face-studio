@@ -288,7 +288,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   // positions that are returned so geometry and texture remain consistent.
   const cgfRes = opts.counterfactualGraphRefiner
     ? { positions: applyCounterfactualGraphRefinerToMesh(fused.positions, counterfactualGraphRefinerModel), statsPatch: { engine: 'baseline' as const } }
-    : await maybeApplyCgfNetV10(observations, fused, ref, scan.source !== 'photo');
+    : await maybeApplyCgfNetV10(observations, fused, ref, scan.source !== 'photo', undefined, views.map((v) => v.image));
   const shapePositions = cgfRes.positions;
   report('Building 3D shape', 0.25);
   await yieldToEventLoop();

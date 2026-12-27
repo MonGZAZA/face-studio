@@ -1,0 +1,43 @@
+{
+  "model": "CGF-Net v11",
+  "elapsedSec": 228.37,
+  "rdf232_5fold_CV": {
+    "wholeRgbMm": 6.191423206493773,
+    "noseRgbMm": 2.914120674133301,
+    "scan5023RgbMm": 5.060281573698439,
+    "wholeLmMm": 6.159877903502563,
+    "noseLmMm": 2.718946695327759,
+    "distillerNoseDelta": {
+      "meanDelta": 0.19517361706700817,
+      "ci95": [
+        0.1431273107256355,
+        0.24806574273469117
+      ]
+    },
+    "conformalQ90Mm": 8.563270950317383
+  },
+  "wildPhone3d_n464": {
+    "wholeMm": 9.5148267766525,
+    "gWildRdf": 0.277117449444945,
+    "gWildPhone": 0.5012216256160674
+  },
+  "envTurntableMP": {
+    "stage1Mm": 10.058383584022522,
+    "fullMm": 10.053319690556362,
+    "alphaGauge": 0.02786153847961847
+  },
+  "corruptionPure": {
+    "k=0": 6.644718236964325,
+    "k=1": 6.853897129667216,
+    "k=2": 7.222183994178114,
+    "k=3": 9.345811379366907
+  },
+  "corruptionCompound": {
+    "k=0": 7.130589437895808,
+    "k=1": 7.340563095849136,
+    "k=2": 7.504050308260425,
+    "k=3": 9.516364447001752
+  },
+  "totalFlips": 0,
+  "checkpoint": "artifacts/cgf_v11_checkpoints/CGF-v11-Full.pt"
+}

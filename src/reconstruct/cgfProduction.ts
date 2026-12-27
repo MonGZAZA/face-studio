@@ -9,9 +9,12 @@
 import { publicUrl } from '../basePath';
 import type { FaceModel } from '../core/types';
 import { MESH_VERTEX_COUNT } from '../core/types';
+import type { RGBAImage } from '../core/image';
 import {
   runCgfNetV10,
+  runCgfNetV11,
   type CgfV10Export,
+  type CgfV11Export,
   type CgfV9Input,
 } from '../research/cgfNet';
 import { fuseShape, type FusionResult, type ViewObservation } from './fusion';
@@ -279,12 +282,68 @@ export interface CgfProductionResult {
  * Attempt CGF-Net v10 refinement on a completed `fuseShape` baseline result.
  * Guaranteed safe: returns `fused.positions` unchanged on any fallback condition.
  */
+/**
+ * Pure zero-dependency 48x48 local-contrast-normalized high-pass nasal crop extractor.
+ * Works identically in Browser, Web Worker, and Node (< 0.5 ms per view).
+ */
+export function extractHighPassNasalCrop(image: RGBAImage, landmarks: Float32Array, outSz = 48): number[][] | null {
+  if (!image || image.width < 16 || image.height < 16 || !landmarks || landmarks.length < MESH_VERTEX_COUNT * 3) {
+    return null;
+  }
+  const w = image.width, h = image.height;
+  const cx = landmarks[1 * 3] * w;
+  const cy = 0.5 * (landmarks[1 * 3 + 1] + landmarks[168 * 3 + 1]) * h;
+  const noseH = Math.hypot((landmarks[1 * 3] - landmarks[168 * 3]) * w, (landmarks[1 * 3 + 1] - landmarks[168 * 3 + 1]) * h);
+  const rad = Math.max(Math.round(noseH * 1.15), 16);
+  const x0 = cx - rad, y0 = cy - rad;
+  const step = (2 * rad) / outSz;
+  const gray = new Float32Array(outSz * outSz);
+  for (let r = 0; r < outSz; r++) {
+    const sy = Math.max(0, Math.min(h - 1, Math.round(y0 + (r + 0.5) * step)));
+    for (let c = 0; c < outSz; c++) {
+      const sx = Math.max(0, Math.min(w - 1, Math.round(x0 + (c + 0.5) * step)));
+      const o = (sy * w + sx) * 4;
+      gray[r * outSz + c] = (0.299 * image.data[o] + 0.587 * image.data[o + 1] + 0.114 * image.data[o + 2]) / 255;
+    }
+  }
+  // Separable 5x5 box-approx high-pass Weber normalization (lighting-invariant)
+  const hp = new Float32Array(outSz * outSz);
+  let mean = 0;
+  for (let r = 0; r < outSz; r++) {
+    for (let c = 0; c < outSz; c++) {
+      let acc = 0, cnt = 0;
+      for (let dr = -2; dr <= 2; dr++) {
+        const rr = r + dr; if (rr < 0 || rr >= outSz) continue;
+        for (let dc = -2; dc <= 2; dc++) {
+          const cc = c + dc; if (cc < 0 || cc >= outSz) continue;
+          acc += gray[rr * outSz + cc]; cnt++;
+        }
+      }
+      const val = gray[r * outSz + c] - acc / Math.max(cnt, 1);
+      hp[r * outSz + c] = val; mean += val;
+    }
+  }
+  mean /= outSz * outSz;
+  let vSum = 0;
+  for (let i = 0; i < hp.length; i++) vSum += (hp[i] - mean) ** 2;
+  const std = Math.sqrt(vSum / hp.length);
+  const inv = std > 1e-4 ? 1 / (std * 2.5) : 1;
+  const out: number[][] = new Array(outSz);
+  for (let r = 0; r < outSz; r++) {
+    const row = new Array(outSz);
+    for (let c = 0; c < outSz; c++) row[c] = Math.max(-1.5, Math.min(1.5, hp[r * outSz + c] * inv));
+    out[r] = row;
+  }
+  return out;
+}
+
 export async function maybeApplyCgfNetV10(
   observations: ViewObservation[],
   fusedAll: FusionResult,
   refIndex: number,
   perspective: boolean,
   explicitModel?: CgfV10Export | null,
+  viewImages?: ReadonlyArray<RGBAImage>,
 ): Promise<CgfProductionResult> {
   const baseline: CgfProductionResult = {
     positions: fusedAll.positions,
@@ -313,7 +372,15 @@ export async function maybeApplyCgfNetV10(
     }
 
     const input = buildCgfV10Input(obs5, fused5, mLoo5, model);
-    const out = runCgfNetV10(input, model);
+    const isV11 = model.format === 'cgf-net-v11' && 'distiller' in model;
+    let hpCrops: number[][][] | undefined;
+    if (isV11 && viewImages) {
+      const extracted = pick.map((i) => (viewImages[i] ? extractHighPassNasalCrop(viewImages[i], observations[i].landmarks, 48) : null));
+      if (extracted.every((x): x is number[][] => x !== null)) hpCrops = extracted;
+    }
+    const out = isV11
+      ? runCgfNetV11({ ...input, hpCrops }, model as CgfV11Export)
+      : runCgfNetV10(input, model);
     if (!out || out.flips !== 0) return baseline;
 
     const flat = triplesToFlat(out.positions);
@@ -322,6 +389,8 @@ export async function maybeApplyCgfNetV10(
     }
 
     const latencyMs = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10;
+    const baryRatio = 'baryRatio' in out ? (out as { baryRatio: number }).baryRatio : undefined;
+    const usedRgbDistiller = 'usedRgbDistiller' in out ? (out as { usedRgbDistiller: boolean }).usedRgbDistiller : false;
     return {
       positions: flat,
       engine: 'cgf-net-v10',
@@ -333,11 +402,13 @@ export async function maybeApplyCgfNetV10(
           alarWidthMm: out.clinical.alarWidthMm,
           icdMm: out.clinical.icdMm,
           alarIcdRatio: out.clinical.alarIcdRatio,
+          ...(baryRatio !== undefined ? { baryRatio } : {}),
           pnCurvedRatio: out.clinical.pnCurvedRatio,
           nasalLengthMm: out.clinical.nasalLengthMm,
           tipProjectionMm: out.clinical.tipProjectionMm,
           conformalQ90Mm: out.clinical.conformalQ90Mm,
           cleanViewsUsed: out.clinical.cleanViewsUsed,
+          usedRgbDistiller,
           alphaNull: out.alphaNull,
           latencyMs,
         },

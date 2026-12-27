@@ -32,15 +32,16 @@ export function AnalysisPanel({ before, after, recovery, guides, depthNote, stat
           <div className="clinical-grid">
             <div className="clinical-stat"><span>{th ? 'ความกว้างปีกจมูก' : 'Alar width'}</span><strong>{cm.alarWidthMm.toFixed(1)} mm</strong></div>
             <div className="clinical-stat"><span>{th ? 'ระยะหัวตา (ICD)' : 'Inner canthus'}</span><strong>{cm.icdMm.toFixed(1)} mm</strong></div>
-            <div className="clinical-stat"><span>{th ? 'อัตราส่วนโค้ง PN' : 'PN-Curved ratio'}</span><strong>{cm.pnCurvedRatio.toFixed(2)}</strong></div>
+            <div className="clinical-stat"><span>{th ? 'อัตราส่วนปีก/หัวตา' : 'Alar/ICD (baryRef)'}</span><strong>{(cm.baryRatio ?? cm.alarIcdRatio).toFixed(2)}</strong></div>
+            <div className="clinical-stat"><span>{th ? 'อัตราส่วนโค้ง PN*' : 'PN-Curved (studio)'}</span><strong>{cm.pnCurvedRatio.toFixed(2)}</strong></div>
             <div className="clinical-stat"><span>{th ? 'ความยาวจมูก' : 'Nasal length'}</span><strong>{cm.nasalLengthMm.toFixed(1)} mm</strong></div>
             <div className="clinical-stat"><span>{th ? 'ความโด่งปลาย' : 'Tip projection'}</span><strong>{cm.tipProjectionMm.toFixed(1)} mm</strong></div>
             <div className="clinical-stat"><span>{th ? 'ช่วงความเชื่อมั่น 90%' : '90% bound'}</span><strong>±{cm.conformalQ90Mm.toFixed(1)} mm</strong></div>
           </div>
           <p className="metric-note">
             {th
-              ? `ใช้มุมมองสะอาด ${cm.cleanViewsUsed}/5 ภาพ · ประมวลผล ${cm.latencyMs.toFixed(0)} ms · แนวทางสำหรับปรึกษาแพทย์`
-              : `${cm.cleanViewsUsed}/5 clean views used · ${cm.latencyMs.toFixed(0)} ms · Guidance for consultation`}
+              ? `ใช้มุมมองสะอาด ${cm.cleanViewsUsed}/5 ภาพ${cm.usedRgbDistiller ? ' · RGB normal cue' : ''} · ประมวลผล ${cm.latencyMs.toFixed(0)} ms · แนวทางสำหรับปรึกษาแพทย์`
+              : `${cm.cleanViewsUsed}/5 clean views used${cm.usedRgbDistiller ? ' · RGB normal cue' : ''} · ${cm.latencyMs.toFixed(0)} ms · Guidance for consultation`}
           </p>
         </section>
       )}

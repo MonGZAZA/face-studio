@@ -1,0 +1,93 @@
+{
+  "model": "CGF-Net v11",
+  "elapsedSec": 3.9,
+  "compositeRankScore": 5.9800781786659165,
+  "rdf11Val": {
+    "wholeRmseMm": 6.185472249984741,
+    "noseRmseMm": 2.9525094032287598,
+    "scan5023RmsMm": 5.140271539037878,
+    "alphaNull": 0.9974010586738586,
+    "alphaGauge": 1.0,
+    "gWild": 0.23605944216251373,
+    "totalFlips": 0
+  },
+  "corruptionPureRDF11": {
+    "k=0": {
+      "wholeRmseMm": 6.709509719501842,
+      "alphaNull": 0.9974706768989563,
+      "totalFlips": 0
+    },
+    "k=1": {
+      "wholeRmseMm": 6.424765543504194,
+      "alphaNull": 1.0,
+      "totalFlips": 0
+    },
+    "k=2": {
+      "wholeRmseMm": 7.498865300958807,
+      "alphaNull": 1.0,
+      "totalFlips": 0
+    },
+    "k=3": {
+      "wholeRmseMm": 9.027627034620805,
+      "alphaNull": 0.6678362488746643,
+      "totalFlips": 0
+    }
+  },
+  "corruptionCompoundRDF11": {
+    "k=0": {
+      "wholeRmseMm": 7.683614644137296,
+      "alphaNull": 0.994123637676239,
+      "totalFlips": 0
+    },
+    "k=1": {
+      "wholeRmseMm": 7.69346436587247,
+      "alphaNull": 1.0,
+      "totalFlips": 0
+    },
+    "k=2": {
+      "wholeRmseMm": 8.475121541456742,
+      "alphaNull": 1.0,
+      "totalFlips": 0
+    },
+    "k=3": {
+      "wholeRmseMm": 9.13714955069802,
+      "alphaNull": 0.7564110159873962,
+      "totalFlips": 0
+    }
+  },
+  "blindExternalZeroShot": {
+    "multiface_n8": {
+      "refRatioMape": 11.639063470739124,
+      "baryRefMape": 11.019124551547458,
+      "pnCurvedMape": 20.80705729723306,
+      "alphaNull": 0.8568836450576782,
+      "alphaGauge": 0.9406009912490845,
+      "gWild": 0.14217045903205872,
+      "totalFlips": 0
+    },
+    "ibug3dmdlab_8scans": {
+      "ratioMape": 6.742754907543274,
+      "nasalSurfaceIwd": 6.863558894430603,
+      "alphaNull": 0.019999999552965164,
+      "alphaGauge": 0.07873720675706863,
+      "gWild": 0.4118395447731018,
+      "totalFlips": 0
+    },
+    "panshot_n15": {
+      "ratioMape": 14.532492403514764,
+      "alphaNull": 0.02461797185242176,
+      "alphaGauge": 0.8725122213363647,
+      "gWild": 0.015302975662052631,
+      "totalFlips": 0
+    },
+    "astFace_n96": {
+      "wholeRmseMm": 3.350579055647055,
+      "noseRmseMm": 1.9605671167373657,
+      "alphaNull": 0.06305543333292007,
+      "alphaGauge": 0.1909317970275879,
+      "gWild": 0.011721372604370117,
+      "totalFlips": 0
+    }
+  },
+  "conformalQ90Scale": 8.563270950317383
+}

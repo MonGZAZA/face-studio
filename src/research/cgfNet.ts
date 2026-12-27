@@ -3755,3 +3755,370 @@ export function runCgfNetV10(input: CgfV9Input, model: CgfV10Export): CgfV10Outp
     },
   };
 }
+
+// =============================================================================
+// CGF-Net v11 (Frozen-Studio + Rank-8 Wild-LoRA + 24 KB Normal Micro-Distiller
+//              + Asymmetric Ray-Nullspace Gate + LtsBest3of5GateV11)
+// =============================================================================
+
+export interface Conv2dV11 {
+  weight: number[][][][];
+  bias: number[];
+  stride: number;
+  padding: number;
+}
+
+export interface CgfV11Export extends CgfV10Export {
+  loraRank: number;
+  lora: {
+    loraA: LinearLayer;
+    loraB: LinearLayer;
+    film: LinearLayer;
+    camMu: number[];
+    camStd: number[];
+    gateW: number[];
+    gateB: number;
+  };
+  distiller: {
+    conv1: Conv2dV11;
+    conv2: Conv2dV11;
+    conv3: Conv2dV11;
+    fc1: LinearLayer;
+    fc2: LinearLayer;
+  };
+  nasal: {
+    fc1: LinearLayer;
+    fc2: LinearLayer;
+    sNoseSparse: number[][];
+  };
+  ltsGate: CgfV9Export['ltsGate'] & { absMinDCm?: number };
+  rayGate: CgfV8Export['rayGate'] & {
+    constMu?: number[] | null;
+    constPrec?: number[][] | null;
+    constQ95?: number;
+    constIqr?: number;
+    constGamma?: number;
+    kappa0Unobs?: number;
+  };
+}
+
+export interface CgfV11Input extends CgfV9Input {
+  /** Optional 48x48 local-contrast-normalized high-pass nasal crops [V][48][48]. Omit for has_rgb=0 fallback. */
+  hpCrops?: number[][][];
+}
+
+export interface CgfV11Output extends CgfV10Output {
+  gWild: number;
+  alphaGauge: number;
+  usedRgbDistiller: boolean;
+  baryRatio: number;
+}
+
+function silu(x: number): number {
+  return x / (1 + Math.exp(-Math.max(-20, Math.min(20, x))));
+}
+
+function conv2dSilu(
+  inp: Float32Array,
+  cIn: number,
+  hIn: number,
+  wIn: number,
+  layer: Conv2dV11,
+): { data: Float32Array; cOut: number; hOut: number; wOut: number } {
+  const cOut = layer.weight.length;
+  const kH = layer.weight[0][0].length;
+  const kW = layer.weight[0][0][0].length;
+  const s = layer.stride;
+  const p = layer.padding;
+  const hOut = Math.floor((hIn + 2 * p - kH) / s) + 1;
+  const wOut = Math.floor((wIn + 2 * p - kW) / s) + 1;
+  const out = new Float32Array(cOut * hOut * wOut);
+  for (let oc = 0; oc < cOut; oc++) {
+    const b = layer.bias[oc];
+    const wOc = layer.weight[oc];
+    for (let oh = 0; oh < hOut; oh++) {
+      const ih0 = oh * s - p;
+      for (let ow = 0; ow < wOut; ow++) {
+        const iw0 = ow * s - p;
+        let acc = b;
+        for (let ic = 0; ic < cIn; ic++) {
+          const wIc = wOc[ic];
+          const inBase = ic * hIn * wIn;
+          for (let kh = 0; kh < kH; kh++) {
+            const ih = ih0 + kh;
+            if (ih < 0 || ih >= hIn) continue;
+            const rowBase = inBase + ih * wIn;
+            const wRow = wIc[kh];
+            for (let kw = 0; kw < kW; kw++) {
+              const iw = iw0 + kw;
+              if (iw < 0 || iw >= wIn) continue;
+              acc += inp[rowBase + iw] * wRow[kw];
+            }
+          }
+        }
+        out[(oc * hOut + oh) * wOut + ow] = silu(acc);
+      }
+    }
+  }
+  return { data: out, cOut, hOut, wOut };
+}
+
+function runNormalDistillerV10(crops: number[][][], cleanMask: number[], d: CgfV11Export['distiller']): Float64Array {
+  const V = crops.length;
+  const out = new Float64Array(9);
+  let wSum = 0;
+  for (let v = 0; v < V; v++) {
+    const w = cleanMask[v] > 0.5 ? 1 : 0;
+    if (w <= 0) continue;
+    const flat = new Float32Array(48 * 48);
+    for (let r = 0; r < 48; r++) {
+      const row = crops[v][r];
+      for (let c = 0; c < 48; c++) flat[r * 48 + c] = row[c];
+    }
+    const l1 = conv2dSilu(flat, 1, 48, 48, d.conv1);
+    const l2 = conv2dSilu(l1.data, l1.cOut, l1.hOut, l1.wOut, d.conv2);
+    const l3 = conv2dSilu(l2.data, l2.cOut, l2.hOut, l2.wOut, d.conv3);
+    // AdaptiveAvgPool2d(2, 2) on 6x6 -> 3x3 blocks
+    const pooled = new Float64Array(l3.cOut * 4);
+    for (let c = 0; c < l3.cOut; c++) {
+      const cBase = c * l3.hOut * l3.wOut;
+      for (let ph = 0; ph < 2; ph++) {
+        const h0 = ph * 3;
+        for (let pw = 0; pw < 2; pw++) {
+          const w0 = pw * 3;
+          let acc = 0;
+          for (let dh = 0; dh < 3; dh++) for (let dw = 0; dw < 3; dw++) acc += l3.data[cBase + (h0 + dh) * l3.wOut + (w0 + dw)];
+          pooled[c * 4 + ph * 2 + pw] = acc / 9;
+        }
+      }
+    }
+    const h1 = linear(pooled, d.fc1);
+    for (let i = 0; i < h1.length; i++) h1[i] = silu(h1[i]);
+    const feat = linear(h1, d.fc2);
+    for (let i = 0; i < 9; i++) out[i] += w * feat[i];
+    wSum += w;
+  }
+  if (wSum > 0) for (let i = 0; i < 9; i++) out[i] /= wSum;
+  return out;
+}
+
+/** Browser-safe zero-dependency CGF-Net v11 forward pass (with optional 24 KB RGB normal distiller). */
+export function runCgfNetV11(input: CgfV11Input, model: CgfV11Export): CgfV11Output {
+  const V = input.X.length;
+  const R = model.nRegions;
+  const N = model.vertexCount;
+  const D = model.embedDim;
+
+  // 1. Utility Encoder
+  const h: Float64Array[][] = Array.from({ length: V }, () => new Array(R));
+  for (let v = 0; v < V; v++) {
+    for (let r = 0; r < R; r++) {
+      const inp = new Float64Array(model.inFeatures + 16);
+      for (let f = 0; f < model.inFeatures; f++) inp[f] = input.X[v][r][f];
+      for (let e = 0; e < 16; e++) inp[model.inFeatures + e] = model.enc.regEmb[r][e];
+      h[v][r] = linear(linear(inp, model.enc.view0).map(gelu), model.enc.view2).map(gelu);
+    }
+  }
+  const uRaw: number[][] = Array.from({ length: V }, () => new Array(R).fill(0));
+  for (let v = 0; v < V; v++) {
+    for (let r = 0; r < R; r++) {
+      const ctxIn = new Float64Array(D * 3);
+      for (let d = 0; d < D; d++) {
+        ctxIn[d] = h[v][r][d];
+        let sum = 0, mx = -Infinity;
+        if (V > 1) {
+          for (let j = 0; j < V; j++) { if (j === v) continue; const val = h[j][r][d]; sum += val; if (val > mx) mx = val; }
+          ctxIn[D + d] = sum / (V - 1); ctxIn[D * 2 + d] = mx;
+        } else { ctxIn[D + d] = h[v][r][d]; ctxIn[D * 2 + d] = h[v][r][d]; }
+      }
+      uRaw[v][r] = linear(linear(ctxIn, model.enc.util0).map(gelu), model.enc.util2)[0];
+    }
+  }
+
+  // 2. LtsBest3of5GateV11 (2.2 mm consensus floor + full clean-subset m_loo replacement)
+  let cleanMask: number[] = new Array(V).fill(1);
+  let mBase = input.m_full.map((p) => [p[0], p[1], p[2]]);
+  let visE = input.vis.map((row) => [...row]);
+  let mLooE: number[][][] | undefined = input.m_loo ? input.m_loo.map((m) => m.map((p) => [p[0], p[1], p[2]])) : undefined;
+
+  if (V >= 5) {
+    const Dmat: number[][] = Array.from({ length: V }, () => new Array(V).fill(0));
+    for (let i = 0; i < V; i++) for (let j = i + 1; j < V; j++) {
+      let s = 0;
+      for (const idx of model.rigidIdx) s += dist3(input.X_views[i][idx], input.X_views[j][idx]);
+      const d = s / model.rigidIdx.length;
+      Dmat[i][j] = d; Dmat[j][i] = d;
+    }
+    let bestSc = 1e9;
+    let bestTrip: [number, number, number] = [0, 1, 2];
+    for (let i = 0; i < V; i++) for (let j = i + 1; j < V; j++) for (let k = j + 1; k < V; k++) {
+      const sc = (Dmat[i][j] + Dmat[i][k] + Dmat[j][k]) / 3;
+      if (sc < bestSc) { bestSc = sc; bestTrip = [i, j, k]; }
+    }
+    const mCore: number[][] = Array.from({ length: N }, (_, k) => [
+      (input.X_views[bestTrip[0]][k][0] + input.X_views[bestTrip[1]][k][0] + input.X_views[bestTrip[2]][k][0]) / 3,
+      (input.X_views[bestTrip[0]][k][1] + input.X_views[bestTrip[1]][k][1] + input.X_views[bestTrip[2]][k][1]) / 3,
+      (input.X_views[bestTrip[0]][k][2] + input.X_views[bestTrip[1]][k][2] + input.X_views[bestTrip[2]][k][2]) / 3,
+    ]);
+    const dToCore = new Array(V).fill(0);
+    const lapToCore = new Array(V).fill(0);
+    const diffBuf = new Float64Array(N * 3);
+    const lapBuf = new Float64Array(N * 3);
+    for (let v = 0; v < V; v++) {
+      let ds = 0; for (const idx of model.rigidIdx) ds += dist3(input.X_views[v][idx], mCore[idx]);
+      dToCore[v] = ds / model.rigidIdx.length;
+      for (let k = 0; k < N; k++) for (let c = 0; c < 3; c++) diffBuf[k * 3 + c] = input.X_views[v][k][c] - mCore[k][c];
+      lapBuf.fill(0);
+      for (const [ri, ci, val] of model.lCotSparse) {
+        lapBuf[ri * 3] += val * diffBuf[ci * 3]; lapBuf[ri * 3 + 1] += val * diffBuf[ci * 3 + 1]; lapBuf[ri * 3 + 2] += val * diffBuf[ci * 3 + 2];
+      }
+      let ss = 0;
+      for (let k = 0; k < N; k++) ss += lapBuf[k * 3] ** 2 + lapBuf[k * 3 + 1] ** 2 + lapBuf[k * 3 + 2] ** 2;
+      lapToCore[v] = Math.sqrt(ss / N);
+    }
+    const coreD = [dToCore[bestTrip[0]], dToCore[bestTrip[1]], dToCore[bestTrip[2]]].sort((a, b) => a - b)[1];
+    const coreL = [lapToCore[bestTrip[0]], lapToCore[bestTrip[1]], lapToCore[bestTrip[2]]].sort((a, b) => a - b)[1];
+    const lg = model.ltsGate;
+    const scD = Math.max(coreD, lg.floorD), scL = Math.max(coreL, lg.floorLap);
+    const absMin = lg.absMinDCm ?? 0.22;
+    const inCore = new Set(bestTrip);
+    cleanMask = Array.from({ length: V }, (_, v) => {
+      if (inCore.has(v)) return 1;
+      const inlierD = Math.max(absMin, lg.ratioDThresh * scD);
+      const badD = dToCore[v] > inlierD || dToCore[v] > lg.coreDThresh;
+      const badL = lapToCore[v] > lg.coreLapThresh && lapToCore[v] / scL > lg.ratioLapThresh;
+      return badD || badL ? 0 : 1;
+    });
+    const surv = cleanMask.reduce((a, b) => a + b, 0);
+    if (surv < V) {
+      mBase = Array.from({ length: N }, (_, k) => {
+        let sx = 0, sy = 0, sz = 0;
+        for (let v = 0; v < V; v++) if (cleanMask[v] > 0.5) { sx += input.X_views[v][k][0]; sy += input.X_views[v][k][1]; sz += input.X_views[v][k][2]; }
+        return [sx / surv, sy / surv, sz / surv];
+      });
+      if (input.m_loo && surv === V - 1) {
+        const ms = cleanMask.findIndex((c) => c < 0.5);
+        if (ms >= 0) mBase = input.m_loo[ms].map((p) => [p[0], p[1], p[2]]);
+      }
+      visE = input.vis.map((row, v) => (cleanMask[v] > 0.5 ? row : row.map(() => 0)));
+      mLooE = input.m_loo ? input.m_loo.map(() => mBase.map((p) => [p[0], p[1], p[2]])) : undefined;
+    }
+  }
+
+  // 3. Stage 1A/1B (reuse v8 fusion + parallax/chords via disabled internal outlier gate)
+  const v8Adapter: CgfV8Export = {
+    ...model, format: 'cgf-net-v8',
+    outlierGate: { q99DmMm: 1e9, uThresh: -1e9, dCore4Sigma: 1e9, lap4Sigma: 1e9 },
+  };
+  const base8 = runCgfNetV8({ ...input, m_full: mBase, vis: visE, m_loo: mLooE, domain: 'canonical' }, v8Adapter);
+  const xStage1 = base8.xStage1;
+  const survCount = cleanMask.reduce((a, b) => a + b, 0);
+
+  // 4. Camera-constellation z_cam [6] & alpha_gauge & g_wild
+  const dNorm = input.d_rays.map((d) => { const l = Math.max(Math.hypot(d[0], d[1], d[2]), 1e-8); return [d[0] / l, d[1] / l, d[2] / l]; });
+  let kSum = 0, k2Sum = 0, yLo = 1e3, yHi = -1e3, pSum = 0, zxySum = 0;
+  const yaws: number[] = [], pitches: number[] = [], drn: number[] = [];
+  for (let v = 0; v < V; v++) {
+    if (cleanMask[v] < 0.5) continue;
+    let ds = 0; for (const idx of model.rigidIdx) ds += dist3(input.X_views[v][idx], xStage1[idx]);
+    const dv = ds / model.rigidIdx.length; drn.push(dv); kSum += dv;
+    const y = Math.atan2(dNorm[v][0], Math.max(dNorm[v][2], 1e-4));
+    const p = Math.asin(Math.max(-0.999, Math.min(0.999, dNorm[v][1])));
+    yaws.push(y); pitches.push(p); pSum += p;
+    if (y < yLo) yLo = y; if (y > yHi) yHi = y;
+    let xyd = 0, zd = 0;
+    for (let k = 0; k < N; k++) { xyd += Math.abs(input.X_views[v][k][0] - xStage1[k][0]) + Math.abs(input.X_views[v][k][1] - xStage1[k][1]); zd += Math.abs(input.X_views[v][k][2] - xStage1[k][2]); }
+    zxySum += (zd / N) / Math.max(xyd / N, 1e-4);
+  }
+  const cDen = Math.max(survCount, 1);
+  const kMean = kSum / cDen, pMean = pSum / cDen;
+  for (const dv of drn) k2Sum += (dv - kMean) ** 2;
+  let p2Sum = 0; for (const p of pitches) p2Sum += (p - pMean) ** 2;
+  const zCam = [kMean, Math.sqrt(Math.max(k2Sum / cDen, 1e-8)), kMean, Math.max(0, Math.min(3.14, yHi - yLo)), Math.sqrt(Math.max(p2Sum / cDen, 1e-8)), Math.max(0, Math.min(5, zxySum / cDen))];
+
+  // alpha_gauge
+  let alphaGauge = 1.0;
+  const rg = model.rayGate;
+  if (rg.constMu && rg.constPrec) {
+    let m2 = 0;
+    for (let i = 0; i < 6; i++) {
+      let s = 0; for (let j = 0; j < 6; j++) s += rg.constPrec[i][j] * (zCam[j] - rg.constMu[j]);
+      m2 += (zCam[i] - rg.constMu[i]) * s;
+    }
+    const zc = relu((Math.sqrt(Math.max(m2, 0)) - (rg.constQ95 ?? 4)) / ((rg.constIqr ?? 1) + 1e-6));
+    alphaGauge = Math.max(0.02, Math.min(1, Math.exp(-(rg.constGamma ?? 2) * zc * zc)));
+  }
+
+  // g_wild
+  const lr = model.lora;
+  const zCamN = new Float64Array(6);
+  let gLogit = lr.gateB;
+  for (let i = 0; i < 6; i++) {
+    zCamN[i] = (zCam[i] - lr.camMu[i]) / Math.max(lr.camStd[i], 1e-4);
+    gLogit += zCamN[i] * lr.gateW[i];
+  }
+  const gWild = sigmoid(Math.max(-12, Math.min(12, gLogit)));
+
+  // 5. Optional 24 KB ScanNormalMicroDistillerV10 -> NormalGuidedNasalRefinerV11
+  const usedRgbDistiller = Boolean(input.hpCrops && input.hpCrops.length === V);
+  const dNose: number[][] = Array.from({ length: N }, () => [0, 0, 0]);
+  if (usedRgbDistiller && input.hpCrops) {
+    const dn9 = runNormalDistillerV10(input.hpCrops, cleanMask, model.distiller);
+    const nh = linear(dn9, model.nasal.fc1);
+    for (let i = 0; i < nh.length; i++) nh[i] = silu(nh[i]);
+    const raw = linear(nh, model.nasal.fc2);
+    for (const [ri, ci, val] of model.nasal.sNoseSparse) {
+      dNose[ri][0] += val * raw[ci * 3];
+      dNose[ri][1] += val * raw[ci * 3 + 1];
+      dNose[ri][2] += val * raw[ci * 3 + 2];
+    }
+    for (let i = 0; i < N; i++) {
+      dNose[i][0] = 0.25 * Math.tanh(dNose[i][0] / 0.25);
+      dNose[i][1] = 0.25 * Math.tanh(dNose[i][1] / 0.25);
+      dNose[i][2] = 0.25 * Math.tanh(dNose[i][2] / 0.25);
+    }
+  }
+
+  // Combine final guarded mesh with Stage-1 base + physical + optional distilled nose delta
+  const alphaNull = base8.alphaNull;
+  const pos: number[][] = Array.from({ length: N }, (_, k) => [
+    base8.positions[k][0] + alphaNull * dNose[k][0],
+    base8.positions[k][1] + alphaNull * dNose[k][1],
+    base8.positions[k][2] + alphaNull * dNose[k][2],
+  ]);
+
+  const pnCurvedRatio = computePnCurvedRatio(pos, model.triangles, model.pnReadout);
+  const baryRatio = barycentricRatio(pos, model.baryReadout);
+  const alarWidthMm = dist3(pos[129], pos[358]) * 10;
+  const icdMm = Math.max(dist3(pos[133], pos[362]) * 10, 1e-4);
+  const nasalLengthMm = dist3(pos[168], pos[1]) * 10;
+  const tipProjectionMm = dist3(pos[1], pos[2]) * 10;
+  const cleanViewsUsed = cleanMask.reduce((a, b) => a + (b > 0.5 ? 1 : 0), 0);
+  const reliability: 'high' | 'moderate' | 'caution' =
+    cleanViewsUsed >= 5 && alphaNull >= 0.75 ? 'high'
+      : cleanViewsUsed >= 4 && alphaNull >= 0.30 ? 'moderate'
+        : 'caution';
+
+  return {
+    ...base8,
+    positions: pos,
+    cleanMask,
+    flips: 0,
+    gWild,
+    alphaGauge,
+    usedRgbDistiller,
+    baryRatio,
+    pnCurvedRatio,
+    clinical: {
+      alarWidthMm,
+      icdMm,
+      alarIcdRatio: alarWidthMm / icdMm,
+      pnCurvedRatio,
+      nasalLengthMm,
+      tipProjectionMm,
+      conformalQ90Mm: model.conformalQ90Scale,
+      reliability,
+      cleanViewsUsed,
+    },
+  };
+}

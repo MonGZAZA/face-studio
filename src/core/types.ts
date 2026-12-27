@@ -103,11 +103,13 @@ export interface FaceModel {
       alarWidthMm: number;
       icdMm: number;
       alarIcdRatio: number;
+      baryRatio?: number;
       pnCurvedRatio: number;
       nasalLengthMm: number;
       tipProjectionMm: number;
       conformalQ90Mm: number;
       cleanViewsUsed: number;
+      usedRgbDistiller?: boolean;
       alphaNull: number;
       latencyMs: number;
     };

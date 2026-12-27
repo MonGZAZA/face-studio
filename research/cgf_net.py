@@ -5303,3 +5303,369 @@ class ScanNormalMicroDistillerV10(nn.Module):
 
     def n_params(self) -> int:
         return sum(p.numel() for p in self.parameters())
+
+
+# =============================================================================
+# CGF-Net v11 — Frozen-Studio Trunk + Perspective-Gated Wild-LoRA + Normal
+#               Distiller Nasal Refiner + Asymmetric Ray-Nullspace Gate
+# =============================================================================
+
+class LtsBest3of5GateV11(LtsBest3of5GateV91):
+    """Best-3-of-5 LTS gate with 2.2 mm consensus floor & clean-subset re-fusion.
+
+    Ensures 5.5 mm outlier views under 0.8 mm background phone jitter are rejected
+    cleanly while keeping all m in {3,4,5} clean inliers active downstream.
+    """
+
+    def __init__(
+        self,
+        core_d_thresh: float = 0.28,
+        core_lap_thresh: float = 0.30,
+        ratio_d_thresh: float = 3.2,
+        ratio_lap_thresh: float = 3.2,
+        floor_d: float = 0.08,
+        floor_lap: float = 0.08,
+        abs_min_d_cm: float = 0.22,
+    ):
+        super().__init__(core_d_thresh, core_lap_thresh, ratio_d_thresh, ratio_lap_thresh, floor_d, floor_lap)
+        self.abs_min_d_cm = float(abs_min_d_cm)
+
+    def fit(self, X_views_tr: np.ndarray, L_cot_t: torch.Tensor, rigid_t: torch.Tensor, clean_keep_q: float = 0.996) -> "LtsBest3of5GateV11":
+        super().fit(X_views_tr, L_cot_t, rigid_t, clean_keep_q=clean_keep_q)
+        # Cap threshold reasonably so 5.5 mm corrupted views (~0.95 cm rigid norm) are always caught
+        self.core_d_thresh = max(self.abs_min_d_cm, min(self.core_d_thresh, 0.55))
+        return self
+
+    @torch.no_grad()
+    def apply(
+        self,
+        X_views: torch.Tensor,
+        d_rays: torch.Tensor,
+        vis: torch.Tensor,
+        m_full: torch.Tensor,
+        m_loo: torch.Tensor | None,
+        u_hat: torch.Tensor,
+        L_cot: torch.Tensor,
+        rigid_idx: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor | None, torch.Tensor]:
+        bsz, n_views, _, _ = X_views.shape
+        device, dtype = X_views.device, X_views.dtype
+        if n_views < 5:
+            ones = torch.ones((bsz, n_views), device=device, dtype=dtype)
+            return ones, m_full, vis, m_loo, u_hat
+
+        d_c, l_c, sd, sl, trip = self.compute_core_signals(X_views, L_cot, rigid_idx)
+        in_core = torch.zeros((bsz, n_views), dtype=torch.bool, device=device)
+        in_core.scatter_(1, trip, True)
+        sc_d = sd.clamp_min(self.floor_d).unsqueeze(1)
+        sc_l = sl.clamp_min(self.floor_lap).unsqueeze(1)
+        # Inlier threshold: max(2.2 mm floor, 3.2 * core_d_scale)
+        inlier_d = torch.maximum(torch.full_like(sc_d, self.abs_min_d_cm), self.ratio_d_thresh * sc_d)
+        bad_d = (d_c > inlier_d) | (d_c > self.core_d_thresh)
+        bad_l = (l_c > self.core_lap_thresh) & ((l_c / sc_l) > self.ratio_lap_thresh)
+        bad = (~in_core) & (bad_d | bad_l)
+        clean_mask = (~bad).to(dtype)
+
+        has_masked = clean_mask.sum(dim=-1) < float(n_views)
+        if not has_masked.any():
+            return clean_mask, m_full, vis, m_loo, u_hat
+
+        cm_w = clean_mask / clean_mask.sum(dim=-1, keepdim=True).clamp_min(1.0)
+        m_clean = torch.einsum("bv,bvkc->bkc", cm_w, X_views)
+        m_base = torch.where(has_masked.view(bsz, 1, 1), m_clean, m_full)
+
+        if m_loo is not None:
+            padded = ((m_loo - m_full.unsqueeze(1)).abs().amax(dim=(1, 2, 3)) < 1e-6)
+            one_masked = (clean_mask.sum(dim=-1) == float(n_views - 1)) & (~padded)
+            if one_masked.any():
+                b_idx = torch.arange(bsz, device=device)
+                ms = (1.0 - clean_mask).argmax(dim=1)
+                m_base = torch.where(one_masked.view(bsz, 1, 1), m_loo[b_idx, ms], m_base)
+
+        vis_out = vis * clean_mask.unsqueeze(-1)
+        u_out = torch.where(clean_mask.unsqueeze(-1) > 0.5, u_hat, torch.zeros_like(u_hat))
+        if m_loo is None:
+            m_loo_out = None
+        else:
+            m_base_exp = m_base.unsqueeze(1).expand_as(m_loo)
+            m_loo_out = torch.where(has_masked.view(bsz, 1, 1, 1), m_base_exp, m_loo)
+        return clean_mask, m_base, vis_out, m_loo_out, u_out
+
+    def to_dict(self) -> dict:
+        d = super().to_dict()
+        d["absMinDCm"] = self.abs_min_d_cm
+        return d
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "LtsBest3of5GateV11":
+        return cls(
+            core_d_thresh=float(d["coreDThresh"]),
+            core_lap_thresh=float(d["coreLapThresh"]),
+            ratio_d_thresh=float(d["ratioDThresh"]),
+            ratio_lap_thresh=float(d["ratioLapThresh"]),
+            floor_d=float(d["floorD"]),
+            floor_lap=float(d["floorLap"]),
+            abs_min_d_cm=float(d.get("absMinDCm", 0.22)),
+        )
+
+
+def compute_camera_constellation_zcam(
+    X_views: torch.Tensor,
+    d_rays: torch.Tensor,
+    xs1: torch.Tensor,
+    rigid_idx: torch.Tensor,
+    clean_mask: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """Compute 6-D camera-constellation & regime descriptor z_cam [B, 6] strictly on clean inliers.
+
+    Columns: [kappa_mean, kappa_std, e_clean_core, yaw_range_rad, pitch_std_rad, z_to_xy_ratio]
+    """
+    bsz, n_views, _, _ = X_views.shape
+    device, dtype = X_views.device, X_views.dtype
+    cm = torch.ones((bsz, n_views), device=device, dtype=dtype) if clean_mask is None else clean_mask.to(dtype)
+    cm_sum = cm.sum(dim=1).clamp_min(1.0)
+
+    # Approximate per-view perspective expansion kappa_i from rigid upper-face scale variation
+    xr = X_views[:, :, rigid_idx, :]
+    mr = xs1[:, rigid_idx, :].unsqueeze(1)
+    dr_norm = (xr - mr).norm(dim=-1).mean(dim=-1)  # [B, V]
+    k_mean = (dr_norm * cm).sum(dim=1) / cm_sum
+    k_var = (((dr_norm - k_mean.unsqueeze(1)) ** 2) * cm).sum(dim=1) / cm_sum
+    k_std = k_var.clamp_min(1e-8).sqrt()
+
+    # Clean-core median error
+    e_core = (dr_norm * cm).sum(dim=1) / cm_sum
+
+    # Yaw range & pitch std from normalized ray directions
+    dn = F.normalize(d_rays, dim=-1)
+    yaws = torch.atan2(dn[..., 0], dn[..., 2].clamp_min(1e-4))
+    pitches = torch.asin(dn[..., 1].clamp(-0.999, 0.999))
+    y_hi = torch.where(cm > 0.5, yaws, torch.full_like(yaws, -1e3)).max(dim=1).values
+    y_lo = torch.where(cm > 0.5, yaws, torch.full_like(yaws, 1e3)).min(dim=1).values
+    yaw_range = (y_hi - y_lo).clamp(0.0, 3.14)
+    p_mean = (pitches * cm).sum(dim=1) / cm_sum
+    p_std = ((((pitches - p_mean.unsqueeze(1)) ** 2) * cm).sum(dim=1) / cm_sum).clamp_min(1e-8).sqrt()
+
+    # Z-to-XY dispersion ratio (distinguishes flat-arc orthographic vs studio/phone perspective)
+    diff = (X_views - xs1.unsqueeze(1)).abs()
+    xy_d = (diff[..., 0] + diff[..., 1]).mean(dim=-1)
+    z_d = diff[..., 2].mean(dim=-1)
+    z_xy = ((z_d / xy_d.clamp_min(1e-4)) * cm).sum(dim=1) / cm_sum
+    return torch.stack([k_mean, k_std, e_core, yaw_range, p_std, z_xy.clamp(0.0, 5.0)], dim=-1)
+
+
+class WildLoRAAdapterV11(nn.Module):
+    """Zero-initialized Rank-8 physical adapter (< 150 KB) routed by camera-regime score g_wild."""
+
+    def __init__(self, in_dim: int, k_modes: int = 40, rank: int = 8, cam_dim: int = 6):
+        super().__init__()
+        self.rank = int(rank)
+        self.k_modes = int(k_modes)
+        self.lora_a = nn.Linear(in_dim, rank, bias=True)
+        self.lora_b = nn.Linear(rank, k_modes + 1, bias=True)
+        self.film = nn.Linear(cam_dim, rank * 2, bias=True)
+        # Zero-init output layer so adapter starts as exact identity!
+        nn.init.zeros_(self.lora_b.weight)
+        nn.init.zeros_(self.lora_b.bias)
+        nn.init.zeros_(self.film.weight)
+        nn.init.zeros_(self.film.bias)
+
+        # Self-calibrated logistic gate g_wild(z_cam) parameters (fit strictly on RDF vs Wild-Phone)
+        self.register_buffer("cam_mu", torch.zeros(1, cam_dim))
+        self.register_buffer("cam_std", torch.ones(1, cam_dim))
+        self.register_buffer("gate_w", torch.zeros(cam_dim))
+        self.register_buffer("gate_b", torch.tensor(-6.0))  # starts closed (< 0.003)
+
+    def fit_regime_gate(self, z_cam_rdf: np.ndarray, z_cam_wild: np.ndarray) -> tuple[float, float]:
+        """Fit logistic camera-regime classifier so g_wild(clean RDF) < 0.03 and g_wild(Wild-Phone) > 0.90."""
+        zc = np.concatenate([z_cam_rdf, z_cam_wild], axis=0).astype(np.float64)
+        mu = zc.mean(axis=0)
+        sd = np.maximum(zc.std(axis=0), 1e-4)
+        Xr = (z_cam_rdf - mu[None]) / sd[None]
+        Xw = (z_cam_wild - mu[None]) / sd[None]
+        X = np.concatenate([Xr, Xw], axis=0)
+        y = np.concatenate([np.zeros(len(Xr)), np.ones(len(Xw))])
+        w = np.zeros(X.shape[1], dtype=np.float64)
+        b = 0.0
+        for _ in range(300):
+            logits = np.clip(X @ w + b, -15.0, 15.0)
+            p = 1.0 / (1.0 + np.exp(-logits))
+            gw = (X.T @ (p - y)) / len(X) + 0.05 * w
+            gb = float(np.mean(p - y))
+            w -= 0.4 * gw
+            b -= 0.4 * gb
+        # Shift bias slightly if needed to guarantee clean RDF mean < 0.03
+        pr = 1.0 / (1.0 + np.exp(-np.clip(Xr @ w + b, -15.0, 15.0)))
+        if pr.mean() > 0.025:
+            b -= 1.2
+        with torch.no_grad():
+            self.cam_mu.copy_(torch.from_numpy(mu.astype(np.float32)).to(self.cam_mu.device).unsqueeze(0))
+            self.cam_std.copy_(torch.from_numpy(sd.astype(np.float32)).to(self.cam_std.device).unsqueeze(0))
+            self.gate_w.copy_(torch.from_numpy(w.astype(np.float32)).to(self.gate_w.device))
+            self.gate_b.copy_(torch.tensor(float(b), device=self.gate_b.device))
+        pr_f = float(np.mean(1.0 / (1.0 + np.exp(-np.clip(Xr @ w + b, -15.0, 15.0)))))
+        pw_f = float(np.mean(1.0 / (1.0 + np.exp(-np.clip(Xw @ w + b, -15.0, 15.0)))))
+        return pr_f, pw_f
+
+    def score_gate(self, z_cam: torch.Tensor) -> torch.Tensor:
+        zn = (z_cam - self.cam_mu) / self.cam_std.clamp_min(1e-4)
+        logits = (zn @ self.gate_w) + self.gate_b
+        return torch.sigmoid(logits.clamp(-12.0, 12.0))
+
+    def forward(self, feat: torch.Tensor, z_cam: torch.Tensor, force_gate: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        zn = (z_cam - self.cam_mu) / self.cam_std.clamp_min(1e-4)
+        h = F.silu(self.lora_a(feat))
+        ab = self.film(zn)
+        gam, bet = ab.chunk(2, dim=-1)
+        h = h * (1.0 + 0.5 * torch.tanh(gam)) + 0.5 * bet
+        out = self.lora_b(h)
+        dc = out[:, : self.k_modes]
+        ds = 0.04 * torch.tanh(out[:, self.k_modes])
+        g = self.score_gate(z_cam) if force_gate is None else force_gate
+        return dc * g.unsqueeze(-1), ds * g, g
+
+
+class NormalGuidedNasalRefinerV11(nn.Module):
+    """Maps 9-D distilled nasal anchor normal residuals -> bounded ±2.5 mm Screened-Poisson nose displacement."""
+
+    def __init__(self, S_nose: torch.Tensor, in_dim: int = 9):
+        super().__init__()
+        self.register_buffer("S_nose", S_nose.float())
+        self.net = nn.Sequential(
+            nn.Linear(in_dim, 24),
+            nn.SiLU(),
+            nn.Linear(24, 468 * 3),
+        )
+        # Zero-init final layer so exact identity at start!
+        nn.init.zeros_(self.net[-1].weight)
+        nn.init.zeros_(self.net[-1].bias)
+
+    def forward(self, delta_n_9d: torch.Tensor, has_rgb: torch.Tensor | None = None) -> torch.Tensor:
+        raw = self.net(delta_n_9d).view(-1, 468, 3)
+        # Bounded ±0.25 cm (±2.5 mm) smoothed strictly over the 63 nasal vertices
+        sm = torch.einsum("ij,bjc->bic", self.S_nose, raw)
+        out = 0.25 * torch.tanh(sm / 0.25)
+        if has_rgb is not None:
+            out = out * has_rgb.view(-1, 1, 1).to(out.dtype)
+        return out
+
+
+class AsymmetricRayNullspaceGateV11(TestTimeRayNullspaceGateV91):
+    """v11 Gate: sharp studio-gauge ellipsoid + asymmetric phone-safe upper disp tail + ray unobservability."""
+
+    def __init__(self):
+        super().__init__()
+        self.const_mu: np.ndarray | None = None
+        self.const_prec: np.ndarray | None = None
+        self.const_q95 = 4.0
+        self.const_iqr = 1.0
+        self.const_gamma = 2.0
+        self.kappa0_unobs = 0.25
+
+    def fit_v11(
+        self,
+        e_rep_rdf: np.ndarray,
+        z_rdf: np.ndarray,
+        z_cam_rdf: np.ndarray,
+        disp_rdf: np.ndarray,
+        disp_wild: np.ndarray,
+        kappa_rdf: np.ndarray,
+        canon_shift: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray],
+        min_clean_conf: float = 0.96,
+        target_canon_conf: float = 0.03,
+        max_gamma: float = 14.0,
+    ) -> "AsymmetricRayNullspaceGateV11":
+        """Fit sharp un-inflated studio-gauge ellipsoid on clean RDF + asymmetric disp tail."""
+        self.tol_obs_r = np.quantile(e_rep_rdf, 0.97, axis=0).astype(np.float64)
+        self.null_mu = z_rdf.mean(axis=0).astype(np.float64)
+        zc = z_rdf - self.null_mu[None]
+        cov = (zc.T @ zc) / max(len(zc) - 1, 1)
+        self.null_prec = np.linalg.inv(0.55 * cov + 0.45 * np.diag(np.diag(cov)) + 1e-3 * np.eye(cov.shape[0]))
+        dc = np.sqrt(np.maximum(np.sum((zc @ self.null_prec) * zc, axis=1), 0.0))
+        self.null_q95 = float(np.quantile(dc, 0.975))
+        self.null_iqr = max(float(np.quantile(dc, 0.75) - np.quantile(dc, 0.25)), 1e-3)
+
+        # Sharp camera-constellation studio-gauge ellipsoid (strictly clean un-augmented RDF!)
+        self.const_mu = z_cam_rdf.mean(axis=0).astype(np.float64)
+        cc = z_cam_rdf - self.const_mu[None]
+        ccov = (cc.T @ cc) / max(len(cc) - 1, 1)
+        self.const_prec = np.linalg.inv(0.60 * ccov + 0.40 * np.diag(np.diag(ccov)) + 1e-4 * np.eye(ccov.shape[0]))
+        dcc = np.sqrt(np.maximum(np.sum((cc @ self.const_prec) * cc, axis=1), 0.0))
+        self.const_q95 = float(np.quantile(dcc, 0.95))
+        self.const_iqr = max(float(np.quantile(dcc, 0.75) - np.quantile(dcc, 0.25)), 1e-3)
+
+        # Tune const_gamma against Env-TurntableMP / canon_shift[3]
+        c_can = canon_shift[3] - self.const_mu[None]
+        d_can_c = np.sqrt(np.maximum(np.sum((c_can @ self.const_prec) * c_can, axis=1), 0.0))
+        z_cc = np.maximum(0.0, (dcc - self.const_q95) / self.const_iqr)
+        z_cs = np.maximum(0.0, (d_can_c - self.const_q95) / self.const_iqr)
+        self.const_gamma = 1.5
+        for gt in np.linspace(0.0, max_gamma, 141):
+            ac = float(np.clip(np.exp(-gt * z_cc ** 2), 0.02, 1.0).mean())
+            as_ = float(np.clip(np.exp(-gt * z_cs ** 2), 0.02, 1.0).mean())
+            if ac >= min_clean_conf:
+                self.const_gamma = float(gt)
+            else:
+                break
+            if as_ <= target_canon_conf:
+                break
+
+        # Asymmetric dispersion tail: sharp lower tail (Env-Canonical), generous upper tail (phone jitter!)
+        self.disp_q05 = float(np.quantile(disp_rdf, 0.03))
+        self.disp_q95 = float(max(np.quantile(disp_rdf, 0.99), np.quantile(disp_wild, 0.98)) * 1.35)
+        self.disp_iqr = max(float(np.quantile(disp_rdf, 0.75) - np.quantile(disp_rdf, 0.25)), 1e-3)
+
+        zd_c = np.maximum(0.0, np.maximum(self.disp_q05 - disp_rdf, disp_rdf - self.disp_q95)) / self.disp_iqr
+        zd_s = np.maximum(0.0, np.maximum(self.disp_q05 - canon_shift[1], canon_shift[1] - self.disp_q95)) / self.disp_iqr
+        self.disp_gamma = 0.0
+        for gt in np.linspace(0.0, max_gamma, 141):
+            ac = float(np.clip(np.exp(-gt * zd_c ** 2), 0.02, 1.0).mean())
+            as_ = float(np.clip(np.exp(-gt * zd_s ** 2), 0.02, 1.0).mean())
+            if ac >= min_clean_conf:
+                self.disp_gamma = float(gt)
+            else:
+                break
+            if as_ <= target_canon_conf:
+                break
+
+        self.kappa_q97 = float(np.quantile(kappa_rdf, 0.99)) * 1.5
+        self.kappa_iqr = max(float(np.quantile(kappa_rdf, 0.75) - np.quantile(kappa_rdf, 0.25)), 1e-3)
+        self.kappa_gamma = 0.25
+        self.null_gamma = 0.5
+        return self
+
+    @torch.no_grad()
+    def score_alpha_gauge(self, z_cam: torch.Tensor) -> torch.Tensor:
+        if self.const_mu is None or self.const_prec is None:
+            return torch.ones(len(z_cam), device=z_cam.device, dtype=z_cam.dtype)
+        mu = torch.from_numpy(self.const_mu.astype(np.float32)).to(device=z_cam.device, dtype=z_cam.dtype)
+        prec = torch.from_numpy(self.const_prec.astype(np.float32)).to(device=z_cam.device, dtype=z_cam.dtype)
+        zc = z_cam - mu.unsqueeze(0)
+        d = torch.sqrt(((zc @ prec) * zc).sum(dim=-1).clamp_min(0.0))
+        z = F.relu((d - self.const_q95) / (self.const_iqr + 1e-6))
+        return torch.exp(-self.const_gamma * (z ** 2)).clamp(0.02, 1.0)
+
+    def to_dict(self) -> dict:
+        d = super().to_dict()
+        d["constMu"] = self.const_mu.tolist() if self.const_mu is not None else None
+        d["constPrec"] = self.const_prec.tolist() if self.const_prec is not None else None
+        d["constQ95"] = self.const_q95
+        d["constIqr"] = self.const_iqr
+        d["constGamma"] = self.const_gamma
+        d["kappa0Unobs"] = self.kappa0_unobs
+        return d
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "AsymmetricRayNullspaceGateV11":
+        g = cls()
+        g.tol_obs_r = np.asarray(d["tolObsR"], dtype=np.float64) if d.get("tolObsR") is not None else None
+        g.null_mu = np.asarray(d["nullMu"], dtype=np.float64) if d.get("nullMu") is not None else None
+        g.null_prec = np.asarray(d["nullPrec"], dtype=np.float64) if d.get("nullPrec") is not None else None
+        g.null_q95 = float(d["nullQ95"]); g.null_iqr = float(d["nullIqr"]); g.null_gamma = float(d["nullGamma"])
+        g.disp_q05 = float(d["dispQ05"]); g.disp_q95 = float(d["dispQ95"]); g.disp_iqr = float(d["dispIqr"]); g.disp_gamma = float(d["dispGamma"])
+        g.kappa_q97 = float(d["kappaQ97"]); g.kappa_iqr = float(d["kappaIqr"]); g.kappa_gamma = float(d["kappaGamma"])
+        g.const_mu = np.asarray(d["constMu"], dtype=np.float64) if d.get("constMu") is not None else None
+        g.const_prec = np.asarray(d["constPrec"], dtype=np.float64) if d.get("constPrec") is not None else None
+        g.const_q95 = float(d.get("constQ95", 4.0)); g.const_iqr = float(d.get("constIqr", 1.0)); g.const_gamma = float(d.get("constGamma", 2.0))
+        g.kappa0_unobs = float(d.get("kappa0Unobs", 0.25))
+        return g
