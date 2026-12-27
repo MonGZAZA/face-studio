@@ -121,6 +121,21 @@ def main():
               "modelCoverage": coverage, "rdfDenoiserB0": compare_denoising(),
               "priorDenseStudy": {"artifact": "artifacts/rnd_signals/m3dfb_dense_metrology.json",
                                   "peakCudaAllocatedMiB": prior["peakCudaAllocatedMiB"]}}
+    trifocal_path = OUT / "trifocal_landmark_denoising.json"
+    if trifocal_path.is_file():
+        trifocal = load(trifocal_path)
+        assert trifocal["selfTest"]["passed"]
+        assert trifocal["peakCudaAllocatedMiB"] < 2500 and trifocal["allTriangleFlips"] == 0
+        assert {name: block["subjects"] for name, block in trifocal["summary"].items()} == {
+            "rdf232": 232, "rdf11": 11, "cafca_mini": 5}
+        assert all(row["retainedTriangleFlips"] == 0
+                   for variants in trifocal["rows"].values()
+                   for rows in variants.values() for row in rows)
+        output["trifocalLandmarkDenoising"] = {
+            "artifact": "artifacts/external_benchmarks/trifocal_landmark_denoising.json",
+            "selfTest": trifocal["selfTest"], "bootstrapResamples": trifocal["bootstrapResamples"],
+            "peakCudaAllocatedMiB": trifocal["peakCudaAllocatedMiB"],
+            "allTriangleFlips": trifocal["allTriangleFlips"], "summary": trifocal["summary"]}
     consensus_artifact = OUT / "rdf_mica_ray_consensus.json"
     if consensus_artifact.exists():
         consensus = load(consensus_artifact)

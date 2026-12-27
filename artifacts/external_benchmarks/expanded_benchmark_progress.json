@@ -1105,6 +1105,188 @@
     "artifact": "artifacts/rnd_signals/m3dfb_dense_metrology.json",
     "peakCudaAllocatedMiB": 173.150390625
   },
+  "trifocalLandmarkDenoising": {
+    "artifact": "artifacts/external_benchmarks/trifocal_landmark_denoising.json",
+    "selfTest": {
+      "knownCameraThreeViewPoints": 120,
+      "heldOutPoints": 24,
+      "maxTransferError": 2.624262887475154e-14,
+      "passed": true
+    },
+    "bootstrapResamples": 10000,
+    "peakCudaAllocatedMiB": 173.150390625,
+    "allTriangleFlips": 0,
+    "summary": {
+      "rdf232": {
+        "subjects": 232,
+        "variants": {
+          "raw": {
+            "symmetricMeanMm": 19.71704517561814,
+            "centralSymmetricMeanMm": 4.227898170208109,
+            "fixedAlignmentSymmetricMeanMm": 19.71704517561814,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 0
+          },
+          "rank4": {
+            "symmetricMeanMm": 19.76922234173479,
+            "centralSymmetricMeanMm": 4.213583069628682,
+            "fixedAlignmentSymmetricMeanMm": 19.76858956238319,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 45,
+            "pairedDeltaVsRawMm": 0.05217716611664871,
+            "pairedDeltaVsRaw95CiMm": [
+              0.04043741452282872,
+              0.0640351794917008
+            ],
+            "centralDeltaVsRawMm": -0.014315100579426206,
+            "centralDeltaVsRaw95CiMm": [
+              -0.02131116616314855,
+              -0.007254579432051758
+            ],
+            "fixedAlignmentDeltaVsRawMm": 0.05154438676505253,
+            "fixedAlignmentDeltaVsRaw95CiMm": [
+              0.045281736398565364,
+              0.05781420469284057
+            ]
+          },
+          "trifocal": {
+            "symmetricMeanMm": 19.607911874508037,
+            "centralSymmetricMeanMm": 4.225228489472948,
+            "fixedAlignmentSymmetricMeanMm": 19.729658735209497,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 66,
+            "pairedDeltaVsRawMm": -0.1091333011101032,
+            "pairedDeltaVsRaw95CiMm": [
+              -0.1284297234025495,
+              -0.09033119390750753
+            ],
+            "centralDeltaVsRawMm": -0.0026696807351605646,
+            "centralDeltaVsRaw95CiMm": [
+              -0.013593488006756223,
+              0.008695588106739106
+            ],
+            "fixedAlignmentDeltaVsRawMm": 0.012613559591359106,
+            "fixedAlignmentDeltaVsRaw95CiMm": [
+              0.004445043925581307,
+              0.020821663017930654
+            ]
+          }
+        }
+      },
+      "rdf11": {
+        "subjects": 11,
+        "variants": {
+          "raw": {
+            "symmetricMeanMm": 19.479564666748047,
+            "centralSymmetricMeanMm": 4.167522192001343,
+            "fixedAlignmentSymmetricMeanMm": 19.479564666748047,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 0
+          },
+          "rank4": {
+            "symmetricMeanMm": 19.528209339488637,
+            "centralSymmetricMeanMm": 4.157214034687389,
+            "fixedAlignmentSymmetricMeanMm": 19.531192432750355,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 3,
+            "pairedDeltaVsRawMm": 0.048644672740589485,
+            "pairedDeltaVsRaw95CiMm": [
+              0.01532036607915705,
+              0.08396460793235085
+            ],
+            "centralDeltaVsRawMm": -0.010308157313953747,
+            "centralDeltaVsRaw95CiMm": [
+              -0.03600677956234325,
+              0.016106721487912264
+            ],
+            "fixedAlignmentDeltaVsRawMm": 0.051627766002308235,
+            "fixedAlignmentDeltaVsRaw95CiMm": [
+              0.02476474155079235,
+              0.07871249372308904
+            ]
+          },
+          "trifocal": {
+            "symmetricMeanMm": 19.391253731467508,
+            "centralSymmetricMeanMm": 4.173674670132724,
+            "fixedAlignmentSymmetricMeanMm": 19.509434266523883,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 4,
+            "pairedDeltaVsRawMm": -0.08831093528053978,
+            "pairedDeltaVsRaw95CiMm": [
+              -0.1785669283433394,
+              -0.010148364847356633
+            ],
+            "centralDeltaVsRawMm": 0.006152478131380948,
+            "centralDeltaVsRaw95CiMm": [
+              -0.014855208180167457,
+              0.03141095421530984
+            ],
+            "fixedAlignmentDeltaVsRawMm": 0.02986959977583452,
+            "fixedAlignmentDeltaVsRaw95CiMm": [
+              0.002136750654740767,
+              0.0680459586056796
+            ]
+          }
+        }
+      },
+      "cafca_mini": {
+        "subjects": 5,
+        "variants": {
+          "raw": {
+            "symmetricMeanMm": 16.396587371826172,
+            "centralSymmetricMeanMm": 6.168890857696534,
+            "fixedAlignmentSymmetricMeanMm": 16.396587371826172,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 0
+          },
+          "rank4": {
+            "symmetricMeanMm": 16.338625717163087,
+            "centralSymmetricMeanMm": 6.125547409057617,
+            "fixedAlignmentSymmetricMeanMm": 16.344933891296385,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 0,
+            "pairedDeltaVsRawMm": -0.057961654663085935,
+            "pairedDeltaVsRaw95CiMm": [
+              -0.21571693420410157,
+              0.10310592651367187
+            ],
+            "centralDeltaVsRawMm": -0.04334344863891602,
+            "centralDeltaVsRaw95CiMm": [
+              -0.08627395629882813,
+              -0.00807018280029297
+            ],
+            "fixedAlignmentDeltaVsRawMm": -0.051653480529785155,
+            "fixedAlignmentDeltaVsRaw95CiMm": [
+              -0.2165496826171875,
+              0.10773162841796875
+            ]
+          },
+          "trifocal": {
+            "symmetricMeanMm": 16.23251094818115,
+            "centralSymmetricMeanMm": 6.1162670135498045,
+            "fixedAlignmentSymmetricMeanMm": 16.33914432525635,
+            "allTriangleFlips": 0,
+            "rawFallbackSubjects": 3,
+            "pairedDeltaVsRawMm": -0.16407642364501954,
+            "pairedDeltaVsRaw95CiMm": [
+              -0.40397891998291013,
+              0.0
+            ],
+            "centralDeltaVsRawMm": -0.052623844146728514,
+            "centralDeltaVsRaw95CiMm": [
+              -0.11535615921020508,
+              0.0
+            ],
+            "fixedAlignmentDeltaVsRawMm": -0.05744304656982422,
+            "fixedAlignmentDeltaVsRaw95CiMm": [
+              -0.15220241546630858,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
   "rdfMicaConsensus": {
     "study": "Frozen v5 Full + uniform MICA four-anchor prior",
     "cohort": "RDF-11 locked, five hash-matched images per subject",
