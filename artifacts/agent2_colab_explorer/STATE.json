@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "idle NVIDIA L4 22.03 GiB, queue 0, heartbeat 2026-12-27T16:51:59Z",
-  "activeJobId": null,
-  "currentWave": 1,
-  "currentExperiment": "agent2_w1_rank4_cgf_oof_rdf232",
-  "experimentStatus": "COMPLETE_MIXED_NO_PROMOTION",
+  "lastVerifiedBridgeStatus": "STALE: worker reports running job 20261227_175515_agent2_w2_depth_align_consensus_oof_rdf232_r3; heartbeat unchanged at 2026-12-27T17:55:35Z",
+  "activeJobId": "20261227_175515_agent2_w2_depth_align_consensus_oof_rdf232_r3",
+  "currentWave": 2,
+  "currentExperiment": "agent2_w2_depth_align_consensus_oof_rdf232",
+  "experimentStatus": "RUNNING_HEARTBEAT_STALE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -17,7 +17,9 @@
     "agent2_w4_hf_dataset_hunter: 16 Hugging Face search terms, 19 unique repository metadata audits, zero data payloads downloaded; no qualifying five-view clinical dataset established",
     "agent2_w1_rdf232_tta_b0_surface: deterministic production B0 only, 232 identities, 10000 paired bootstrap; exact predicted-to-5023-scan distance improved by 0.072 mm [0.011, 0.132] lower; zero retained flips; not a learned CGF OOF result",
     "agent2_w1_tta_cgf_oof_rdf232: v9 Stage 1 and 5023-scan Stage 2 retrained within five subject-disjoint folds; TTA worsened whole and nose RMSE with CIs above zero; scan and ratio CIs crossed zero; zero retained flips",
-    "agent2_w1_rank4_cgf_oof_rdf232: per-subject rank-4/Sampson denoising, exact fuseShape replay, and fold-local v9 5023-scan retraining on five subject-disjoint folds; whole RMSE and scan distance worsened, native reference-ratio APE improved, other metrics crossed zero; zero retained flips"
+    "agent2_w1_rank4_cgf_oof_rdf232: per-subject rank-4/Sampson denoising, exact fuseShape replay, and fold-local v9 5023-scan retraining on five subject-disjoint folds; whole RMSE and scan distance worsened, native reference-ratio APE improved, other metrics crossed zero; zero retained flips",
+    "agent2_w1_rank4_lts_cgf_oof_rdf232: four-of-five per-subject LTS rank-4/Sampson denoising; exact fuseShape had 31,931 candidate canonical flips and fold-guarded CGF v9 worsened every measured metric; zero retained flips",
+    "agent2_w1_2dfan_cgf_oof_rdf232: open 2D-FAN/SFD detections on 1,160 RDF-232 and 55 RDF-11 views; fold-local 68-to-468 mapping and exact fusion; CGF v9 whole/nose/scan errors and baryRef APE worsened; zero retained flips"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -32,7 +34,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_164758_agent2_w1_rank4_cgf_oof_rdf232",
+  "successfulJobId": "20261227_172924_agent2_w1_2dfan_cgf_oof_rdf232",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -63,7 +65,7 @@
       "crossDatasetIdentityOverlap": "not verifiable from anonymized source IDs"
     }
   },
-  "completionBoundary": "Wave 1 TTA and rank-4/Sampson denoising have fold-isolated RDF-232 CGF-v9 OOF results. TTA hurt whole and nose RMSE; rank-4 hurt whole RMSE and exact scan distance but improved native reference-ratio APE. Neither is promoted as a general accuracy improvement. Independent detector consensus remains in Wave 1. Waves 2, 3, 5, 6 remain. Wave 4 metadata search found no qualifying new dataset. Six-wave R&D objective active.",
+  "completionBoundary": "Wave 1 completed TTA, non-LTS rank-4, four-of-five LTS and 2D-FAN OOF experiments; only non-LTS rank-4 native refRatio APE improved while whole/scan worsened, LTS and 2D-FAN were negative. Wave 2 Depth Anything V2 Small preflight and full RDF-232/RDF-11 depth extraction completed. The L4 depth-alignment OOF job is stalled with stale heartbeat; no Wave 2 score is accepted. SPIGA, remaining Waves 2, 3, 5 and 6 remain. Resume only after worker heartbeat recovers.",
   "wave1Experiments": {
     "agent2_w1_flip_tta_3dwf": {
       "status": "COMPLETE",
@@ -331,35 +333,206 @@
       "rank4CandidateFlips": 352,
       "retainedTriangleFlips": 0,
       "result": "artifacts/agent2_colab_explorer/agent2_wave1_rdf232_rank4_cgf_oof_result.json"
+    },
+    "agent2_w1_rank4_lts_cgf_oof_rdf232": {
+      "status": "COMPLETE_NEGATIVE",
+      "dataset": "RDF-232 subject-disjoint GroupKFold; RDF-11 excluded",
+      "subjects": 232,
+      "foldSizes": [
+        47,
+        47,
+        46,
+        46,
+        46
+      ],
+      "foldTrainSizes": [
+        185,
+        185,
+        186,
+        186,
+        186
+      ],
+      "training": "v9 Stage 1 and 5,023-scan Stage 2 retrained within fold on raw training inputs; four-of-five LTS rank-4/Sampson only at held-out inference",
+      "successfulJobIds": [
+        "20261227_165947_agent2_w1_rank4_lts_epipolar_rdf232",
+        "20261227_170110_agent2_w1_rank4_lts_fuseshape_rdf232",
+        "20261227_170546_agent2_w1_rank4_lts_cgf_oof_rdf232"
+      ],
+      "elapsedSec": 218.86,
+      "bootstrapResamples": 10000,
+      "pairedRank4LtsMinusRaw": {
+        "wholeRmseMm": {
+          "mean": 4.8944998815,
+          "ci95": [
+            4.6575931515,
+            5.1374305572
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 2.5430858685,
+          "ci95": [
+            2.3882402113,
+            2.700821182
+          ]
+        },
+        "predTo5023TriangleRmseMm": {
+          "mean": 5.8236125112,
+          "ci95": [
+            5.5380546763,
+            6.1063921413
+          ]
+        },
+        "refRatioApePp": {
+          "mean": 2.0556822867,
+          "ci95": [
+            1.6298832977,
+            2.4666068864
+          ]
+        },
+        "baryRefApePp": {
+          "mean": 1.0169412176,
+          "ci95": [
+            0.5950519803,
+            1.4388197228
+          ]
+        }
+      },
+      "fuseShapeCandidateCanonicalFlips": 31931,
+      "candidateTopologyGuardFlips": 30900,
+      "guardedSubjects": 232,
+      "meanRetainedAlpha": 0.0302302643,
+      "retainedTriangleFlips": 0,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave1_rdf232_rank4_lts_cgf_oof_result.json"
+    },
+    "agent2_w1_2dfan_cgf_oof_rdf232": {
+      "status": "COMPLETE_NEGATIVE",
+      "dataset": "RDF-232 subject-disjoint GroupKFold; RDF-11 excluded from mapping fit",
+      "subjects": 232,
+      "foldSizes": [
+        47,
+        47,
+        46,
+        46,
+        46
+      ],
+      "foldTrainSizes": [
+        185,
+        185,
+        186,
+        186,
+        186
+      ],
+      "detector": "2D-FAN through face-alignment 1.5.0 and SFD; 1,160/1,160 RDF-232 views and 55/55 RDF-11 preflight detections valid",
+      "mapping": "fold-local ridge linear map from 68×2 normalized FAN landmarks to MediaPipe 468×2 targets; RDF-11 not used for mapping",
+      "meanHeldoutMappingMaePxVsMediaPipe": 3.5219357335,
+      "successfulJobIds": [
+        "20261227_171350_agent2_w1_2dfan_preflight_rdf232_rdf11",
+        "20261227_172219_agent2_w1_2dfan_fold_mapping_rdf232_r3",
+        "20261227_172442_agent2_w1_2dfan_fuseshape_rdf232",
+        "20261227_172924_agent2_w1_2dfan_cgf_oof_rdf232"
+      ],
+      "elapsedSec": 216.47,
+      "bootstrapResamples": 10000,
+      "pairedFanMinusRaw": {
+        "wholeRmseMm": {
+          "mean": 0.3997061263,
+          "ci95": [
+            0.2591069502,
+            0.5430812036
+          ]
+        },
+        "noseRmseMm": {
+          "mean": 0.2543702172,
+          "ci95": [
+            0.1521597928,
+            0.3592687768
+          ]
+        },
+        "predTo5023TriangleRmseMm": {
+          "mean": 0.3666864631,
+          "ci95": [
+            0.1700822356,
+            0.5711770456
+          ]
+        },
+        "refRatioApePp": {
+          "mean": 0.2015821844,
+          "ci95": [
+            -0.2471373286,
+            0.6459601379
+          ]
+        },
+        "baryRefApePp": {
+          "mean": 0.6743257509,
+          "ci95": [
+            0.2961383299,
+            1.0601423069
+          ]
+        }
+      },
+      "candidateTopologyGuardFlips": 421,
+      "guardedSubjects": 120,
+      "meanRetainedAlpha": 0.7693825107,
+      "retainedTriangleFlips": 0,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave1_rdf232_fan_cgf_oof_result.json"
     }
   },
-  "lastError": "The first RDF-232 OOF scorer launch failed on a missing scripts import path; explicit scripts/research paths were added and the retry completed all five folds successfully.",
+  "lastError": "Wave 2 depth scorer first failed on importing DEVICE from cgf_net; retry 2 exited 137 after 377.7 seconds; retry 3 has stale worker heartbeat at 2026-12-27T17:55:35Z and no streamed log progress. No score result is accepted.",
   "lastResult": {
-    "dataset": "RDF-232 subject-disjoint GroupKFold",
-    "model": "fold-trained CGF-v9 with 5,023-scan Stage 2; rank-4/Sampson held-out inference",
-    "subjects": 232,
-    "folds": 5,
-    "pairedRank4MinusRawWholeRmseMm": 0.2069244559,
-    "ci95WholeRmseMm": [
-      0.068715171,
-      0.3456065044
+    "experiment": "agent2_w2_depth_anything_extract",
+    "status": "COMPLETE_EXTRACTION_SCORE_PENDING",
+    "model": "Depth Anything V2 Small relative monocular depth",
+    "views": 1215,
+    "grid": [
+      128,
+      128
     ],
-    "pairedRank4MinusRawNoseRmseMm": -0.0128472848,
-    "ci95NoseRmseMm": [
-      -0.0900678322,
-      0.0643650562
-    ],
-    "pairedRank4MinusRawPredTo5023TriangleRmseMm": 0.2443236402,
-    "ci95PredTo5023TriangleRmseMm": [
-      0.0569334763,
-      0.4332719231
-    ],
-    "pairedRank4MinusRawRefRatioApePp": -0.3527123929,
-    "ci95RefRatioApePp": [
-      -0.6005652856,
-      -0.1051616278
-    ],
-    "retainedTriangleFlips": 0,
-    "conclusion": "Mixed result: whole RMSE and scan distance worsened; native refRatio APE improved; remaining intervals cross zero; no general promotion"
+    "cohorts": {
+      "rdf232": 1160,
+      "rdf11": 55
+    },
+    "gpu": "NVIDIA L4 22.03 GiB",
+    "elapsedSec": 46.4,
+    "cameraCalibrationOrIdsUsed": false,
+    "scanTargetsUsedForExtraction": false,
+    "conclusion": "Depth maps extracted successfully; alignment and accuracy scoring remain pending due to stale Colab worker"
+  },
+  "wave2Experiments": {
+    "agent2_w2_depth_anything_preflight_extract": {
+      "status": "COMPLETE_EXTRACTION_SCORE_PENDING",
+      "model": "depth-anything/Depth-Anything-V2-Small-hf",
+      "license": "Apache-2.0 model card",
+      "preflightJobId": "20261227_173709_agent2_w2_depth_anything_preflight_l4",
+      "extractJobId": "20261227_174024_agent2_w2_depth_anything_extract_rdf232_rdf11",
+      "preflightSubjects": 3,
+      "preflightViews": 15,
+      "preflightSeconds": 7.11,
+      "fullCohorts": {
+        "rdf232": {
+          "subjects": 232,
+          "views": 1160,
+          "role": "training cohort RGB-only depth inference"
+        },
+        "rdf11": {
+          "subjects": 11,
+          "views": 55,
+          "role": "locked evaluation only"
+        }
+      },
+      "grid": [
+        128,
+        128
+      ],
+      "precision": "bfloat16",
+      "cameraCalibrationOrIdsUsed": false,
+      "scanTargetsUsedForExtraction": false,
+      "alignmentOofJobIds": [
+        "20261227_174623_agent2_w2_depth_align_consensus_oof_rdf232",
+        "20261227_174712_agent2_w2_depth_align_consensus_oof_rdf232_r2",
+        "20261227_175515_agent2_w2_depth_align_consensus_oof_rdf232_r3"
+      ],
+      "alignmentStatus": "No valid result. First attempt import error; second exit 137; third stale running heartbeat, no output.",
+      "extractResult": "artifacts/agent2_colab_explorer/agent2_wave2_depth_anything_rdf232_rdf11_result.json"
+    }
   }
 }

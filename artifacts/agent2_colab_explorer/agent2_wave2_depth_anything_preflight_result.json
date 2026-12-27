@@ -1,0 +1,155 @@
+{
+  "status": "COMPLETE",
+  "model": "depth-anything/Depth-Anything-V2-Small-hf",
+  "license": "Apache-2.0 (model card)",
+  "subjects": 3,
+  "views": 15,
+  "grid": [
+    128,
+    128
+  ],
+  "precision": "bfloat16 inference",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "elapsedSeconds": 7.110044782006298,
+  "records": [
+    {
+      "identity": "rdf232_001",
+      "viewIndex": 0,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.024860206991434097,
+      "depthMax": 5.398421764373779,
+      "depthStd": 2.0022833347320557
+    },
+    {
+      "identity": "rdf232_001",
+      "viewIndex": 1,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.07375560700893402,
+      "depthMax": 6.133723735809326,
+      "depthStd": 1.6513010263442993
+    },
+    {
+      "identity": "rdf232_001",
+      "viewIndex": 2,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.00428903941065073,
+      "depthMax": 7.1722846031188965,
+      "depthStd": 1.9570704698562622
+    },
+    {
+      "identity": "rdf232_001",
+      "viewIndex": 3,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.0814184844493866,
+      "depthMax": 6.036623001098633,
+      "depthStd": 1.715834617614746
+    },
+    {
+      "identity": "rdf232_001",
+      "viewIndex": 4,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.20528919994831085,
+      "depthMax": 9.196778297424316,
+      "depthStd": 2.283328056335449
+    },
+    {
+      "identity": "rdf232_121",
+      "viewIndex": 0,
+      "width": 667,
+      "height": 1024,
+      "depthMin": 0.1217782199382782,
+      "depthMax": 5.942115783691406,
+      "depthStd": 1.6518405675888062
+    },
+    {
+      "identity": "rdf232_121",
+      "viewIndex": 1,
+      "width": 667,
+      "height": 1024,
+      "depthMin": 0.2888217270374298,
+      "depthMax": 5.504344463348389,
+      "depthStd": 1.5343446731567383
+    },
+    {
+      "identity": "rdf232_121",
+      "viewIndex": 2,
+      "width": 667,
+      "height": 1024,
+      "depthMin": 0.2544427812099457,
+      "depthMax": 5.660251140594482,
+      "depthStd": 1.6291730403900146
+    },
+    {
+      "identity": "rdf232_121",
+      "viewIndex": 3,
+      "width": 667,
+      "height": 1024,
+      "depthMin": 0.13157540559768677,
+      "depthMax": 5.72216796875,
+      "depthStd": 1.6466624736785889
+    },
+    {
+      "identity": "rdf232_121",
+      "viewIndex": 4,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.013577613048255444,
+      "depthMax": 5.5055646896362305,
+      "depthStd": 1.8470791578292847
+    },
+    {
+      "identity": "rdf232_243",
+      "viewIndex": 0,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.27203863859176636,
+      "depthMax": 5.378981590270996,
+      "depthStd": 1.9698683023452759
+    },
+    {
+      "identity": "rdf232_243",
+      "viewIndex": 1,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.3638298809528351,
+      "depthMax": 5.630880832672119,
+      "depthStd": 1.6971629858016968
+    },
+    {
+      "identity": "rdf232_243",
+      "viewIndex": 2,
+      "width": 667,
+      "height": 1024,
+      "depthMin": 0.10255745053291321,
+      "depthMax": 5.721502780914307,
+      "depthStd": 1.508968472480774
+    },
+    {
+      "identity": "rdf232_243",
+      "viewIndex": 3,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.11847223341464996,
+      "depthMax": 6.004493713378906,
+      "depthStd": 1.856357455253601
+    },
+    {
+      "identity": "rdf232_243",
+      "viewIndex": 4,
+      "width": 667,
+      "height": 1024,
+      "depthMin": -0.2005942463874817,
+      "depthMax": 6.007264137268066,
+      "depthStd": 2.0460386276245117
+    }
+  ],
+  "claimBoundary": "Relative monocular depth preflight only; no metric depth or accuracy claim."
+}

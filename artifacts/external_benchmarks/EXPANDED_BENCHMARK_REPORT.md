@@ -323,3 +323,43 @@ Five subject-disjoint GroupKFold v9 models were retrained from raw cache inputs 
 `refRatio` means the native scan reference, `baryRef` the ratio on the registered mapped 468 target, and `tgtRatio` the ratio on each predicted mesh, all at the declared four anchors. The two APE outcomes use `tgtRatio` against each reference separately. Whole error and scan distance worsened significantly, native reference-ratio APE improved, and nose plus `baryRef` intervals crossed zero. Rank-4 is therefore mixed and not promoted as a general accuracy gain. Before guarding, raw proposals had 277 candidate flips and rank-4 proposals had 352; rank-4 invoked the guard for 102 subjects. Fold-weighted mean retained alpha was 0.835 raw and 0.804 rank-4. Both conditions retained zero flips.
 
 The L4 job IDs were `20261227_164132_agent2_w1_rank4_epipolar_rdf232_payload2`, `20261227_164310_agent2_w1_rank4_fuseshape_rdf232`, and `20261227_164758_agent2_w1_rank4_cgf_oof_rdf232`. CGF/scoring runtime was 212.8 seconds. Detailed subject/fold data are in `artifacts/agent2_colab_explorer/agent2_wave1_rdf232_rank4_cgf_oof_result.json`. This is not a locked RDF-11 result; that validation remains outstanding. Independent detector consensus and Waves 2, 3, 5, and 6 remain.
+
+### Wave 1: four-of-five LTS rank-4/Sampson challenger
+
+To test the requested view-level least-trimmed-squares safeguard, a subject-wise four-of-five selector minimized robust rank-4 residual, then used Sampson and Huber weights on the selected views. It projected all five views into the selected basis. The selected view was most often 0 or 4 (81 subjects each). Mean centered cross-view RMS increased from 0.03054 to 0.03555 normalized units. Exact production `fuseShape` generated 31,931 candidate canonical orientation changes on the rank-4 meshes versus 345 raw B0 changes.
+
+Five fold-local v9 models were retrained only on raw training-subject inputs and 5,023-scan Stage 2 data; LTS rank-4 ran only on each held-out fold. RDF-11 was excluded. All changes are candidate minus raw; intervals are 10,000 paired subject-bootstrap draws.
+
+| Metric | Raw fold model | Guarded LTS rank-4 | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole mapped-468 RMSE, mm | 6.085 | 10.980 | +4.894 [+4.658, +5.137] |
+| Nose mapped-468 RMSE, mm | 2.663 | 5.206 | +2.543 [+2.388, +2.701] |
+| Predicted vertex to exact 5,023-scan triangle RMS, mm | 5.375 | 11.199 | +5.824 [+5.538, +6.106] |
+| `refRatio` APE, % | 10.571 | 12.627 | +2.056 [+1.630, +2.467] |
+| `baryRef` APE, % | 4.695 | 5.712 | +1.017 [+0.595, +1.439] |
+
+All five metrics worsened with intervals above zero. The CGF topology guard processed 30,900 proposal flips, activated on all 232 subjects, and retained mean alpha 0.0302; zero flips remained. The LTS implementation is rejected. Job IDs were `20261227_165947_agent2_w1_rank4_lts_epipolar_rdf232`, `20261227_170110_agent2_w1_rank4_lts_fuseshape_rdf232`, and `20261227_170546_agent2_w1_rank4_lts_cgf_oof_rdf232`. Final fold runtime was 218.9 seconds. Open 2DFAN/SPIGA consensus and later waves remain.
+
+### Wave 1: four-of-five LTS rank-4/Sampson challenger
+
+The LTS denoiser selected four views by minimum robust rank-4 residual, applied Huber/Sampson weights on that subset, and projected all five views into the selected basis. It omitted view 0 or 4 for 81 subjects each. Centered cross-view RMS rose from 0.03054 to 0.03555 normalized units. Exact `fuseShape` reported 31,931 candidate canonical flips (345 raw). Fold-local v9 was retrained on raw subjects and scored LTS only at held-out inference. All five 10,000-bootstrap paired deltas were regressions: whole RMSE +4.894 mm [+4.658, +5.137], nose +2.543 mm [+2.388, +2.701], exact scan distance +5.824 mm [+5.538, +6.106], native `refRatio` APE +2.056 pp [+1.630, +2.467], and `baryRef` APE +1.017 pp [+0.595, +1.439]. The guard handled 30,900 proposal flips, activated on all subjects, and retained mean alpha 0.0302; retained flips were zero. LTS was rejected.
+
+### Wave 1: open 2D-FAN mapped to MediaPipe-468 indices
+
+`face-alignment` 1.5.0 2D-FAN/SFD detected all 1,160 RDF-232 training views and 55 RDF-11 locked views on L4. A ridge-linear 68-to-468 mapping was fit separately inside each of five subject-disjoint RDF-232 folds. RDF-11 was never used for fitting. Held-out 2D error against MediaPipe was 3.522 px, a detector agreement measure. Exact `fuseShape` used 2,784 raw/candidate full and leave-one-view-out calls.
+
+| Metric | Raw fold model | Guarded FAN-mapped fold model | Paired delta [95% CI] |
+|---|---:|---:|---:|
+| Whole mapped-468 RMSE, mm | 6.085 | 6.485 | +0.400 [+0.259, +0.543] |
+| Nose mapped-468 RMSE, mm | 2.663 | 2.917 | +0.254 [+0.152, +0.359] |
+| Predicted vertex to exact 5,023-scan triangle RMS, mm | 5.375 | 5.742 | +0.367 [+0.170, +0.571] |
+| `refRatio` APE, % | 10.571 | 10.772 | +0.202 [−0.247, +0.646] |
+| `baryRef` APE, % | 4.695 | 5.369 | +0.674 [+0.296, +1.060] |
+
+Whole/nose error, scan distance, and `baryRef` APE worsened with intervals above zero; `refRatio` APE was inconclusive. The guard handled 421 candidate flips on 120 subjects, retained mean alpha 0.769, and left zero flips. The candidate was rejected. Job IDs: `20261227_171350_agent2_w1_2dfan_preflight_rdf232_rdf11`, `20261227_172219_agent2_w1_2dfan_fold_mapping_rdf232_r3`, `20261227_172442_agent2_w1_2dfan_fuseshape_rdf232`, and `20261227_172924_agent2_w1_2dfan_cgf_oof_rdf232`. Fold runtime was 216.5 seconds. The locked RDF-11 outputs have not yet been accuracy-scored.
+
+### Wave 2: Depth Anything V2 Small preflight and RGB-only extraction
+
+The Apache-2.0 `depth-anything/Depth-Anything-V2-Small-hf` Transformers model ([Hugging Face model card](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf)) loaded on L4 in bfloat16 and passed a 15-view finite/nonconstant 128×128 output preflight (7.1 seconds). Full extraction produced 128×128 relative-depth maps for all 1,160 RDF-232 training views and all 55 RDF-11 locked views. Extraction used RGB only; no camera IDs, calibration, or scan targets. Outputs are identity-indexed in `agent2_wave2_depth_anything_rdf232_rdf11_maps.npz`.
+
+Depth alignment and fold-isolated scan scoring are pending. The first attempt stopped on an import error, the second exited 137 at 377.7 seconds, and a retry has a stale worker heartbeat at 2026-12-27T17:55:35Z with no progress log. No accuracy result has been accepted. Do not submit more jobs until the worker heartbeat is fresh and idle. SPIGA's official source is BSD-3-Clause and documents on-demand weight downloads ([repository](https://github.com/andresprados/SPIGA)); SPIGA preflight remains outstanding.

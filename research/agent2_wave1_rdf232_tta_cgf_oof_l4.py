@@ -83,9 +83,9 @@ def main() -> int:
     started = time.monotonic()
     gpu = require_l4()
     mode = sys.argv[1] if len(sys.argv) > 1 else 'tta'
-    if mode not in ('tta', 'rank4'):
+    if mode not in ('tta', 'rank4', 'rank4_lts', 'fan'):
         raise ValueError(f'Unknown detector condition: {mode}')
-    condition = 'rank4' if mode == 'rank4' else 'tta'
+    condition = mode if mode in ('rank4', 'rank4_lts', 'fan') else 'tta'
     out_path = ART / f'agent2_wave1_rdf232_{condition}_cgf_oof_result.json'
     pred_path = ART / f'agent2_wave1_rdf232_{condition}_cgf_oof_predictions.npz'
     checkpoint_dir = ART / f'agent2_wave1_rdf232_{condition}_cgf_oof_folds'
@@ -93,13 +93,18 @@ def main() -> int:
     scans = np.load(ROOT / 'artifacts/v9_campaign/rdf_5023_scan_cache.npz', allow_pickle=False)
     manifest = json.loads((ROOT / 'data/external_bench/agent2_rdf232/input_manifest.json').read_text(encoding='utf-8'))
     image_root = ROOT / 'data/external_bench/agent2_rdf232'
-    landmark_path = ART / ('agent2_wave1_rdf232_rank4_landmarks.npz' if mode == 'rank4' else 'agent2_wave1_flip_tta_rdf232_landmarks.npz')
+    landmark_name = {'rank4': 'agent2_wave1_rdf232_rank4_landmarks.npz',
+                     'rank4_lts': 'agent2_wave1_rdf232_rank4_lts_landmarks.npz',
+                     'fan': 'agent2_wave1_rdf232_2dfan_landmarks.npz',
+                     'tta': 'agent2_wave1_flip_tta_rdf232_landmarks.npz'}[condition]
+    landmark_path = ART / landmark_name
     with np.load(landmark_path, allow_pickle=False) as z:
         detector_ids = z['identity'].astype(str).tolist()
-        candidate_lm = z['rank4_l4' if mode == 'rank4' else 'tta'].astype(np.float32)
+        candidate_key = {'rank4': 'rank4_l4', 'rank4_lts': 'rank4_l4', 'fan': 'fan_l4', 'tta': 'tta'}[condition]
+        candidate_lm = z[candidate_key].astype(np.float32)
         raw_lm = z['raw_l4'].astype(np.float32)
         sizes = z['view_sizes'].astype(np.int32)
-    fusion_path = ART / ('agent2_wave1_rdf232_rank4_fuseshape.npz' if mode == 'rank4' else 'agent2_wave1_flip_tta_rdf232_fuseshape.npz')
+    fusion_path = ART / (f'agent2_wave1_rdf232_{condition}_fuseshape.npz' if condition in ('rank4', 'rank4_lts', 'fan') else 'agent2_wave1_flip_tta_rdf232_fuseshape.npz')
     with np.load(fusion_path, allow_pickle=False) as z:
         fusion_ids = z['identity'].astype(str).tolist()
         candidate_b0 = z['tta_b0'].astype(np.float32)

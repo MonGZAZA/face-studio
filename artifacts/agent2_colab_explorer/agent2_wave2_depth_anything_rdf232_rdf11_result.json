@@ -1,0 +1,32 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave2_depth_anything_extract",
+  "model": "depth-anything/Depth-Anything-V2-Small-hf",
+  "license": "Apache-2.0 (model card)",
+  "cohorts": {
+    "rdf232": {
+      "subjects": 232,
+      "views": 1160,
+      "role": "training cohort; depth is RGB-only inference"
+    },
+    "rdf11": {
+      "subjects": 11,
+      "views": 55,
+      "role": "locked evaluation only; no fitting/tuning"
+    }
+  },
+  "grid": [
+    128,
+    128
+  ],
+  "batchSize": 8,
+  "precision": "bfloat16 inference",
+  "cameraCalibrationOrIdsUsed": false,
+  "scanTargetsUsed": false,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "elapsedSeconds": 46.39753154400387,
+  "claimBoundary": "Relative monocular depth only. Outputs are not metric depth and have not been aligned/scored."
+}

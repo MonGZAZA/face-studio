@@ -1,0 +1,72 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave1_rdf232_2dfan_mapping",
+  "dataset": "RDF-232 subject-disjoint GroupKFold; RDF-11 excluded from mapping fit",
+  "subjects": 232,
+  "viewsPerSubject": 5,
+  "sourceDetector": "2D-FAN (face-alignment 1.5.0, SFD)",
+  "targetIndices": "Face Studio MediaPipe 468 indices; raw L4 detections are mapping targets for training only",
+  "mapping": "fold-local ridge-linear map from flattened normalized 68\u00d72 coordinates plus intercept to normalized 468\u00d72 coordinates; lambda=1e-3; trained on all five views from fold-training identities",
+  "heldoutMappingErrorIsDetectorAgreementOnly": true,
+  "inferenceUsesCameraCalibrationOrCameraIds": false,
+  "folds": [
+    {
+      "fold": 0,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.038322410695573905,
+      "heldout2dMapMaePxVsMediaPipe": 3.4935256230461462,
+      "status": "COMPLETE",
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.004308718256652355
+    },
+    {
+      "fold": 1,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.03885324904798153,
+      "heldout2dMapMaePxVsMediaPipe": 3.4997230412038833,
+      "status": "COMPLETE",
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.004319076891988516
+    },
+    {
+      "fold": 2,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.03924899788211903,
+      "heldout2dMapMaePxVsMediaPipe": 3.5130560378081603,
+      "status": "COMPLETE",
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.004357809200882912
+    },
+    {
+      "fold": 3,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.039875665791884035,
+      "heldout2dMapMaePxVsMediaPipe": 3.59013277373172,
+      "status": "COMPLETE",
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.00443603377789259
+    },
+    {
+      "fold": 4,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "ridge": 0.001,
+      "mappingCoefficientFrobenius": 0.03876684814473357,
+      "heldout2dMapMaePxVsMediaPipe": 3.5132411919471522,
+      "status": "COMPLETE",
+      "heldout2dMapMaeNormalizedVsMediaPipe": 0.004321487154811621
+    }
+  ],
+  "meanHeldout2dMapMaePxVsMediaPipe": 3.521935733547412,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "elapsedSeconds": 0.2419688850059174,
+  "claimBoundary": "Detector-to-detector cross-fit only; accuracy is measured by exact fuseShape and fold-local CGF/registered scan scoring.",
+  "meanHeldout2dMapMaeNormalizedVsMediaPipe": 0.004348625056445598
+}

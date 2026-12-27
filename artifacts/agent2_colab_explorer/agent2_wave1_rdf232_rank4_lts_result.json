@@ -1,0 +1,4204 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave1_rdf232_rank4_lts_epipolar",
+  "dataset": "RDF-232 training identities; independent per-subject four-of-five LTS; no cross-subject fit",
+  "subjects": 232,
+  "viewsPerSubject": 5,
+  "rank": 4,
+  "ltsSubsetViews": 4,
+  "method": "choose the four-view rank-4 subset with the smallest median robust residual, then fit its weighted basis using Huber and pairwise normalized-eight-point/Sampson weights; project all five views to the selected basis",
+  "inferenceUsesCameraCalibrationOrCameraIds": false,
+  "omittedViewCounts": {
+    "0": 81,
+    "1": 21,
+    "2": 21,
+    "3": 28,
+    "4": 81
+  },
+  "meanRawCrossViewCenteredRms": 0.030537838174778734,
+  "meanDenoisedCrossViewCenteredRms": 0.035554494098599614,
+  "claimBoundary": "Consistency and trim diagnostics only; accuracy requires exact fuseShape and fold-isolated CGF/scan scoring.",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "elapsedSeconds": 10.021431335997477,
+  "rows": [
+    {
+      "identity": "rdf232_001",
+      "subject": 1,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0029526149779418075,
+      "ltsNextBestScore": 0.0030428338676289756,
+      "ltsViewScores": [
+        0.003749754552621453,
+        0.0030428338676289756,
+        0.0029526149779418075,
+        0.0037892446260856276,
+        0.00360757425532352
+      ],
+      "selectedPairwiseSampsonP95": 0.0038330703232560396,
+      "downweightedLandmarks": 107,
+      "rawCrossViewCenteredRms": 0.03074991141019865,
+      "denoisedCrossViewCenteredRms": 0.044501908123493195
+    },
+    {
+      "identity": "rdf232_002",
+      "subject": 2,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002844705078385173,
+      "ltsNextBestScore": 0.0030950478295747133,
+      "ltsViewScores": [
+        0.002844705078385173,
+        0.003385215607706711,
+        0.00341398514140684,
+        0.0030950478295747133,
+        0.0031325117086404737
+      ],
+      "selectedPairwiseSampsonP95": 0.004915470831177716,
+      "downweightedLandmarks": 96,
+      "rawCrossViewCenteredRms": 0.031866856398948144,
+      "denoisedCrossViewCenteredRms": 0.03292028605937958
+    },
+    {
+      "identity": "rdf232_003",
+      "subject": 3,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002687537649441894,
+      "ltsNextBestScore": 0.0033067665935949423,
+      "ltsViewScores": [
+        0.002687537649441894,
+        0.004158209197103199,
+        0.004032271837668278,
+        0.003754120312161123,
+        0.0033067665935949423
+      ],
+      "selectedPairwiseSampsonP95": 0.006917907620109031,
+      "downweightedLandmarks": 117,
+      "rawCrossViewCenteredRms": 0.03139986123523613,
+      "denoisedCrossViewCenteredRms": 0.0372292622923851
+    },
+    {
+      "identity": "rdf232_004",
+      "subject": 4,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.00346189087278888,
+      "ltsNextBestScore": 0.003522679630237751,
+      "ltsViewScores": [
+        0.00346189087278888,
+        0.003522679630237751,
+        0.005145974347165995,
+        0.004687994868212061,
+        0.004847380562163322
+      ],
+      "selectedPairwiseSampsonP95": 0.008448570338904485,
+      "downweightedLandmarks": 134,
+      "rawCrossViewCenteredRms": 0.03228443266450494,
+      "denoisedCrossViewCenteredRms": 0.039223868399858475
+    },
+    {
+      "identity": "rdf232_005",
+      "subject": 5,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0033152724374179254,
+      "ltsNextBestScore": 0.003946490602174745,
+      "ltsViewScores": [
+        0.0045701350254498995,
+        0.004179987901782865,
+        0.003946490602174745,
+        0.00475910966387457,
+        0.0033152724374179254
+      ],
+      "selectedPairwiseSampsonP95": 0.005202461459625629,
+      "downweightedLandmarks": 85,
+      "rawCrossViewCenteredRms": 0.03075367619045251,
+      "denoisedCrossViewCenteredRms": 0.032374411821365356
+    },
+    {
+      "identity": "rdf232_006",
+      "subject": 6,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002264915139135485,
+      "ltsNextBestScore": 0.00247632749200242,
+      "ltsViewScores": [
+        0.0028585917528271597,
+        0.002969456887421903,
+        0.0030196699467269464,
+        0.00247632749200242,
+        0.002264915139135485
+      ],
+      "selectedPairwiseSampsonP95": 0.0046909935627366004,
+      "downweightedLandmarks": 81,
+      "rawCrossViewCenteredRms": 0.029847641877210056,
+      "denoisedCrossViewCenteredRms": 0.03451557084918022
+    },
+    {
+      "identity": "rdf232_007",
+      "subject": 7,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002376025063800171,
+      "ltsNextBestScore": 0.0023891935337070104,
+      "ltsViewScores": [
+        0.002376025063800171,
+        0.0025128005214627167,
+        0.0023891935337070104,
+        0.0027419495031285935,
+        0.0030121333212928623
+      ],
+      "selectedPairwiseSampsonP95": 0.0040940792055013464,
+      "downweightedLandmarks": 153,
+      "rawCrossViewCenteredRms": 0.025653620738806997,
+      "denoisedCrossViewCenteredRms": 0.0339713990688324
+    },
+    {
+      "identity": "rdf232_008",
+      "subject": 8,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.004194806250732529,
+      "ltsNextBestScore": 0.004864772323623281,
+      "ltsViewScores": [
+        0.005564346103642897,
+        0.005980092186471802,
+        0.005508510707854274,
+        0.004194806250732529,
+        0.004864772323623281
+      ],
+      "selectedPairwiseSampsonP95": 0.009376304705638902,
+      "downweightedLandmarks": 128,
+      "rawCrossViewCenteredRms": 0.03286704185699998,
+      "denoisedCrossViewCenteredRms": 0.03629261255264282
+    },
+    {
+      "identity": "rdf232_009",
+      "subject": 9,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.003385296842296872,
+      "ltsNextBestScore": 0.003747021531790863,
+      "ltsViewScores": [
+        0.003385296842296872,
+        0.004352432153350428,
+        0.003747021531790863,
+        0.004814181592850448,
+        0.004591184741849229
+      ],
+      "selectedPairwiseSampsonP95": 0.006090636776710692,
+      "downweightedLandmarks": 133,
+      "rawCrossViewCenteredRms": 0.03433882771846565,
+      "denoisedCrossViewCenteredRms": 0.03653950244188309
+    },
+    {
+      "identity": "rdf232_010",
+      "subject": 10,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0033651198061980148,
+      "ltsNextBestScore": 0.004157711966433134,
+      "ltsViewScores": [
+        0.004195001866596516,
+        0.00452119862154255,
+        0.0045396816260761435,
+        0.004157711966433134,
+        0.0033651198061980148
+      ],
+      "selectedPairwiseSampsonP95": 0.005098308846071462,
+      "downweightedLandmarks": 71,
+      "rawCrossViewCenteredRms": 0.03813525867590518,
+      "denoisedCrossViewCenteredRms": 0.04076480492949486
+    },
+    {
+      "identity": "rdf232_011",
+      "subject": 11,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002455873734104599,
+      "ltsNextBestScore": 0.002631955460832556,
+      "ltsViewScores": [
+        0.0034676217170098557,
+        0.0036719809197062045,
+        0.0036591868737235714,
+        0.002631955460832556,
+        0.002455873734104599
+      ],
+      "selectedPairwiseSampsonP95": 0.0043753687629710806,
+      "downweightedLandmarks": 83,
+      "rawCrossViewCenteredRms": 0.027261350294577966,
+      "denoisedCrossViewCenteredRms": 0.029996609315276146
+    },
+    {
+      "identity": "rdf232_012",
+      "subject": 12,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0025774751571618856,
+      "ltsNextBestScore": 0.003215375217314723,
+      "ltsViewScores": [
+        0.003324966236874175,
+        0.003668943804692373,
+        0.003526324864727866,
+        0.003215375217314723,
+        0.0025774751571618856
+      ],
+      "selectedPairwiseSampsonP95": 0.0037366656384021212,
+      "downweightedLandmarks": 106,
+      "rawCrossViewCenteredRms": 0.03213095180822767,
+      "denoisedCrossViewCenteredRms": 0.0397825762629509
+    },
+    {
+      "identity": "rdf232_013",
+      "subject": 13,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0024763458825935018,
+      "ltsNextBestScore": 0.0026952355061384057,
+      "ltsViewScores": [
+        0.0026952355061384057,
+        0.0029353857453782374,
+        0.002846240903389726,
+        0.0028226272627947927,
+        0.0024763458825935018
+      ],
+      "selectedPairwiseSampsonP95": 0.00464234459237563,
+      "downweightedLandmarks": 117,
+      "rawCrossViewCenteredRms": 0.02981017426939131,
+      "denoisedCrossViewCenteredRms": 0.03769555687904358
+    },
+    {
+      "identity": "rdf232_015",
+      "subject": 15,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0025822623226674645,
+      "ltsNextBestScore": 0.00316424941789489,
+      "ltsViewScores": [
+        0.0033657577605474332,
+        0.0034793314032844497,
+        0.003425678971968448,
+        0.00316424941789489,
+        0.0025822623226674645
+      ],
+      "selectedPairwiseSampsonP95": 0.0034420102680994447,
+      "downweightedLandmarks": 94,
+      "rawCrossViewCenteredRms": 0.03327563461673316,
+      "denoisedCrossViewCenteredRms": 0.03221724554896355
+    },
+    {
+      "identity": "rdf232_016",
+      "subject": 16,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0033296204113671267,
+      "ltsNextBestScore": 0.003430449276300658,
+      "ltsViewScores": [
+        0.0033296204113671267,
+        0.004038261484091809,
+        0.004401922523950791,
+        0.003955899415579687,
+        0.003430449276300658
+      ],
+      "selectedPairwiseSampsonP95": 0.006871174901475676,
+      "downweightedLandmarks": 102,
+      "rawCrossViewCenteredRms": 0.028590734958972113,
+      "denoisedCrossViewCenteredRms": 0.030251700431108475
+    },
+    {
+      "identity": "rdf232_017",
+      "subject": 17,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002969845098272562,
+      "ltsNextBestScore": 0.0030003130717306302,
+      "ltsViewScores": [
+        0.002969845098272562,
+        0.00365262120302957,
+        0.0030003130717306302,
+        0.003522296081518698,
+        0.0033208734305810307
+      ],
+      "selectedPairwiseSampsonP95": 0.004757661858073877,
+      "downweightedLandmarks": 114,
+      "rawCrossViewCenteredRms": 0.03137748188295837,
+      "denoisedCrossViewCenteredRms": 0.034336864948272705
+    },
+    {
+      "identity": "rdf232_018",
+      "subject": 18,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002689546959436376,
+      "ltsNextBestScore": 0.00427694183714231,
+      "ltsViewScores": [
+        0.00427694183714231,
+        0.0046445310723122355,
+        0.0045514455894183565,
+        0.002689546959436376,
+        0.0042909291355599935
+      ],
+      "selectedPairwiseSampsonP95": 0.007053903586296359,
+      "downweightedLandmarks": 140,
+      "rawCrossViewCenteredRms": 0.03356522562410161,
+      "denoisedCrossViewCenteredRms": 0.04497198015451431
+    },
+    {
+      "identity": "rdf232_019",
+      "subject": 19,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0026934155339005885,
+      "ltsNextBestScore": 0.002802958391810516,
+      "ltsViewScores": [
+        0.002802958391810516,
+        0.0026934155339005885,
+        0.0028922919265652264,
+        0.0029958537194016595,
+        0.003055165046379551
+      ],
+      "selectedPairwiseSampsonP95": 0.004305721908426975,
+      "downweightedLandmarks": 101,
+      "rawCrossViewCenteredRms": 0.0327389700215484,
+      "denoisedCrossViewCenteredRms": 0.03359284996986389
+    },
+    {
+      "identity": "rdf232_020",
+      "subject": 20,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0023527755691368944,
+      "ltsNextBestScore": 0.0029163171154828966,
+      "ltsViewScores": [
+        0.0023527755691368944,
+        0.003223540182725013,
+        0.0029163171154828966,
+        0.0033012121619358805,
+        0.0032052004948489045
+      ],
+      "selectedPairwiseSampsonP95": 0.004218253192486168,
+      "downweightedLandmarks": 118,
+      "rawCrossViewCenteredRms": 0.029426823057445806,
+      "denoisedCrossViewCenteredRms": 0.030786622315645218
+    },
+    {
+      "identity": "rdf232_021",
+      "subject": 21,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0027729023373114646,
+      "ltsNextBestScore": 0.003036510521373093,
+      "ltsViewScores": [
+        0.0030760296210746887,
+        0.0034035340137749366,
+        0.0027729023373114646,
+        0.003036510521373093,
+        0.0031253008174326135
+      ],
+      "selectedPairwiseSampsonP95": 0.004034434745658395,
+      "downweightedLandmarks": 84,
+      "rawCrossViewCenteredRms": 0.029404964410749555,
+      "denoisedCrossViewCenteredRms": 0.030136365443468094
+    },
+    {
+      "identity": "rdf232_022",
+      "subject": 22,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002631284614657115,
+      "ltsNextBestScore": 0.0031012372789121466,
+      "ltsViewScores": [
+        0.0031012372789121466,
+        0.0034209637411967268,
+        0.003316777609458883,
+        0.003212784489394442,
+        0.002631284614657115
+      ],
+      "selectedPairwiseSampsonP95": 0.004150473040323138,
+      "downweightedLandmarks": 96,
+      "rawCrossViewCenteredRms": 0.03157242827111677,
+      "denoisedCrossViewCenteredRms": 0.032732512801885605
+    },
+    {
+      "identity": "rdf232_023",
+      "subject": 23,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.001928763339094658,
+      "ltsNextBestScore": 0.002181892019443632,
+      "ltsViewScores": [
+        0.0024231387615429737,
+        0.002593612722741828,
+        0.001928763339094658,
+        0.002339434089807952,
+        0.002181892019443632
+      ],
+      "selectedPairwiseSampsonP95": 0.003996252164820891,
+      "downweightedLandmarks": 122,
+      "rawCrossViewCenteredRms": 0.030192489258442833,
+      "denoisedCrossViewCenteredRms": 0.0350852906703949
+    },
+    {
+      "identity": "rdf232_024",
+      "subject": 24,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0022948316560383944,
+      "ltsNextBestScore": 0.0033816198690314876,
+      "ltsViewScores": [
+        0.0033816198690314876,
+        0.0022948316560383944,
+        0.003649392430299877,
+        0.0038200253732687804,
+        0.0034206371768175574
+      ],
+      "selectedPairwiseSampsonP95": 0.0043965261952987255,
+      "downweightedLandmarks": 125,
+      "rawCrossViewCenteredRms": 0.034407318595092565,
+      "denoisedCrossViewCenteredRms": 0.03841620311141014
+    },
+    {
+      "identity": "rdf232_025",
+      "subject": 25,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.003563345299285137,
+      "ltsNextBestScore": 0.0035887825375425743,
+      "ltsViewScores": [
+        0.003607322843938553,
+        0.003563345299285137,
+        0.003939688290634962,
+        0.004118129894245491,
+        0.0035887825375425743
+      ],
+      "selectedPairwiseSampsonP95": 0.0055607343594452074,
+      "downweightedLandmarks": 91,
+      "rawCrossViewCenteredRms": 0.03399761286245591,
+      "denoisedCrossViewCenteredRms": 0.03917986899614334
+    },
+    {
+      "identity": "rdf232_026",
+      "subject": 26,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0025748127915896537,
+      "ltsNextBestScore": 0.002963100439921662,
+      "ltsViewScores": [
+        0.003226926527931632,
+        0.003593104927969109,
+        0.002963100439921662,
+        0.0031344974876213894,
+        0.0025748127915896537
+      ],
+      "selectedPairwiseSampsonP95": 0.00546653866257146,
+      "downweightedLandmarks": 125,
+      "rawCrossViewCenteredRms": 0.02904803390010646,
+      "denoisedCrossViewCenteredRms": 0.032129183411598206
+    },
+    {
+      "identity": "rdf232_027",
+      "subject": 27,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0019579098976214813,
+      "ltsNextBestScore": 0.0021759895015267057,
+      "ltsViewScores": [
+        0.0019579098976214813,
+        0.0028394547496017,
+        0.002930203274467932,
+        0.0024401205967926154,
+        0.0021759895015267057
+      ],
+      "selectedPairwiseSampsonP95": 0.0037644514480384196,
+      "downweightedLandmarks": 104,
+      "rawCrossViewCenteredRms": 0.028344099522788862,
+      "denoisedCrossViewCenteredRms": 0.038431793451309204
+    },
+    {
+      "identity": "rdf232_028",
+      "subject": 28,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0024854623167408487,
+      "ltsNextBestScore": 0.002689942680544281,
+      "ltsViewScores": [
+        0.0027815364637953483,
+        0.0024854623167408487,
+        0.002689942680544281,
+        0.0034335089968261824,
+        0.0030804062979239498
+      ],
+      "selectedPairwiseSampsonP95": 0.004026767730636676,
+      "downweightedLandmarks": 79,
+      "rawCrossViewCenteredRms": 0.030401480444094412,
+      "denoisedCrossViewCenteredRms": 0.03243362158536911
+    },
+    {
+      "identity": "rdf232_029",
+      "subject": 29,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0027118363020016685,
+      "ltsNextBestScore": 0.0031655420641224924,
+      "ltsViewScores": [
+        0.0035829826230672685,
+        0.0038062496600806167,
+        0.004170815687204388,
+        0.0031655420641224924,
+        0.0027118363020016685
+      ],
+      "selectedPairwiseSampsonP95": 0.0045350518483255635,
+      "downweightedLandmarks": 132,
+      "rawCrossViewCenteredRms": 0.030559371182991634,
+      "denoisedCrossViewCenteredRms": 0.036334119737148285
+    },
+    {
+      "identity": "rdf232_030",
+      "subject": 30,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0015063326641838934,
+      "ltsNextBestScore": 0.0020087510038909843,
+      "ltsViewScores": [
+        0.0024169762672478735,
+        0.0022945702333621544,
+        0.002102748405843781,
+        0.0020087510038909843,
+        0.0015063326641838934
+      ],
+      "selectedPairwiseSampsonP95": 0.002816848581260655,
+      "downweightedLandmarks": 118,
+      "rawCrossViewCenteredRms": 0.030814926214862714,
+      "denoisedCrossViewCenteredRms": 0.04399190470576286
+    },
+    {
+      "identity": "rdf232_031",
+      "subject": 31,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002979249871783473,
+      "ltsNextBestScore": 0.003105809501181675,
+      "ltsViewScores": [
+        0.002979249871783473,
+        0.003105809501181675,
+        0.0037821920671141872,
+        0.00394152230829103,
+        0.003339080790460032
+      ],
+      "selectedPairwiseSampsonP95": 0.005959200650561001,
+      "downweightedLandmarks": 86,
+      "rawCrossViewCenteredRms": 0.03340507865516744,
+      "denoisedCrossViewCenteredRms": 0.03647666424512863
+    },
+    {
+      "identity": "rdf232_032",
+      "subject": 32,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0023058343907982628,
+      "ltsNextBestScore": 0.0028102442278099275,
+      "ltsViewScores": [
+        0.0028692047159002572,
+        0.003602072125933345,
+        0.0033606507217723096,
+        0.0028102442278099275,
+        0.0023058343907982628
+      ],
+      "selectedPairwiseSampsonP95": 0.004566947180160906,
+      "downweightedLandmarks": 148,
+      "rawCrossViewCenteredRms": 0.03202173489596421,
+      "denoisedCrossViewCenteredRms": 0.036801908165216446
+    },
+    {
+      "identity": "rdf232_034",
+      "subject": 34,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002645765238955113,
+      "ltsNextBestScore": 0.0028505305484789857,
+      "ltsViewScores": [
+        0.0029720483588837657,
+        0.0028505305484789857,
+        0.00288375359856355,
+        0.0030443107128026135,
+        0.002645765238955113
+      ],
+      "selectedPairwiseSampsonP95": 0.003933315518655188,
+      "downweightedLandmarks": 123,
+      "rawCrossViewCenteredRms": 0.03221315722763744,
+      "denoisedCrossViewCenteredRms": 0.04306596517562866
+    },
+    {
+      "identity": "rdf232_035",
+      "subject": 35,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0023703614102228605,
+      "ltsNextBestScore": 0.00278057433213599,
+      "ltsViewScores": [
+        0.0030003594353685183,
+        0.0032642755354059865,
+        0.0029983587390442308,
+        0.00278057433213599,
+        0.0023703614102228605
+      ],
+      "selectedPairwiseSampsonP95": 0.003538683664569235,
+      "downweightedLandmarks": 94,
+      "rawCrossViewCenteredRms": 0.03608398105306173,
+      "denoisedCrossViewCenteredRms": 0.037875089794397354
+    },
+    {
+      "identity": "rdf232_036",
+      "subject": 36,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002270688219479429,
+      "ltsNextBestScore": 0.0023601095108421533,
+      "ltsViewScores": [
+        0.002430683020109197,
+        0.0023601095108421533,
+        0.002888202353388179,
+        0.0028310352553544407,
+        0.002270688219479429
+      ],
+      "selectedPairwiseSampsonP95": 0.0038006377587091887,
+      "downweightedLandmarks": 144,
+      "rawCrossViewCenteredRms": 0.028641373156118317,
+      "denoisedCrossViewCenteredRms": 0.03325904905796051
+    },
+    {
+      "identity": "rdf232_037",
+      "subject": 37,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002232122641839368,
+      "ltsNextBestScore": 0.0026959101047511684,
+      "ltsViewScores": [
+        0.002232122641839368,
+        0.0026959101047511684,
+        0.0034002969116606534,
+        0.0036611086812251095,
+        0.0031735870753034985
+      ],
+      "selectedPairwiseSampsonP95": 0.006930051872191779,
+      "downweightedLandmarks": 95,
+      "rawCrossViewCenteredRms": 0.029898656537566633,
+      "denoisedCrossViewCenteredRms": 0.03232260420918465
+    },
+    {
+      "identity": "rdf232_038",
+      "subject": 38,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0019903914181490182,
+      "ltsNextBestScore": 0.0024794846583120547,
+      "ltsViewScores": [
+        0.0027905995803827587,
+        0.002980061865546523,
+        0.002659330378602161,
+        0.0024794846583120547,
+        0.0019903914181490182
+      ],
+      "selectedPairwiseSampsonP95": 0.0030437829696388966,
+      "downweightedLandmarks": 86,
+      "rawCrossViewCenteredRms": 0.02845160102132557,
+      "denoisedCrossViewCenteredRms": 0.030111974105238914
+    },
+    {
+      "identity": "rdf232_039",
+      "subject": 39,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0027747615885076143,
+      "ltsNextBestScore": 0.003610763039706992,
+      "ltsViewScores": [
+        0.003610763039706992,
+        0.0027747615885076143,
+        0.003996981995332699,
+        0.00419480770875656,
+        0.004322673408285587
+      ],
+      "selectedPairwiseSampsonP95": 0.005351870790548514,
+      "downweightedLandmarks": 129,
+      "rawCrossViewCenteredRms": 0.0318862562856708,
+      "denoisedCrossViewCenteredRms": 0.03331460803747177
+    },
+    {
+      "identity": "rdf232_040",
+      "subject": 40,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.002647810436392643,
+      "ltsNextBestScore": 0.002788048716648342,
+      "ltsViewScores": [
+        0.002788048716648342,
+        0.0028061692326308615,
+        0.002647810436392643,
+        0.002964134854372993,
+        0.0029049097792592194
+      ],
+      "selectedPairwiseSampsonP95": 0.005613784582514367,
+      "downweightedLandmarks": 113,
+      "rawCrossViewCenteredRms": 0.02985145163145122,
+      "denoisedCrossViewCenteredRms": 0.0389862060546875
+    },
+    {
+      "identity": "rdf232_041",
+      "subject": 41,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0023145580919780714,
+      "ltsNextBestScore": 0.002510372255546858,
+      "ltsViewScores": [
+        0.0023145580919780714,
+        0.0029429184885935897,
+        0.002875937670337493,
+        0.002737929508158284,
+        0.002510372255546858
+      ],
+      "selectedPairwiseSampsonP95": 0.003707071511699978,
+      "downweightedLandmarks": 111,
+      "rawCrossViewCenteredRms": 0.031395438271703435,
+      "denoisedCrossViewCenteredRms": 0.03364558890461922
+    },
+    {
+      "identity": "rdf232_042",
+      "subject": 42,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0017285987388124674,
+      "ltsNextBestScore": 0.0026069947975223815,
+      "ltsViewScores": [
+        0.002637113633326049,
+        0.0027818101088832848,
+        0.002917588436643255,
+        0.0026069947975223815,
+        0.0017285987388124674
+      ],
+      "selectedPairwiseSampsonP95": 0.003437333248956445,
+      "downweightedLandmarks": 117,
+      "rawCrossViewCenteredRms": 0.032698356128285776,
+      "denoisedCrossViewCenteredRms": 0.03297233581542969
+    },
+    {
+      "identity": "rdf232_043",
+      "subject": 43,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0017502622814715317,
+      "ltsNextBestScore": 0.0020681190604047947,
+      "ltsViewScores": [
+        0.002096580784360719,
+        0.0021242945417798424,
+        0.0021382853941583355,
+        0.0020681190604047947,
+        0.0017502622814715317
+      ],
+      "selectedPairwiseSampsonP95": 0.0030366983394157798,
+      "downweightedLandmarks": 91,
+      "rawCrossViewCenteredRms": 0.028569131004162737,
+      "denoisedCrossViewCenteredRms": 0.03251591697335243
+    },
+    {
+      "identity": "rdf232_044",
+      "subject": 44,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0020107403241135793,
+      "ltsNextBestScore": 0.0033103439241559743,
+      "ltsViewScores": [
+        0.004233006140997912,
+        0.004837261009669842,
+        0.004826845210716993,
+        0.0033103439241559743,
+        0.0020107403241135793
+      ],
+      "selectedPairwiseSampsonP95": 0.0029007958183842257,
+      "downweightedLandmarks": 115,
+      "rawCrossViewCenteredRms": 0.030078290186509125,
+      "denoisedCrossViewCenteredRms": 0.034549862146377563
+    },
+    {
+      "identity": "rdf232_045",
+      "subject": 45,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002300108266250328,
+      "ltsNextBestScore": 0.002488236843525085,
+      "ltsViewScores": [
+        0.0028867394049464784,
+        0.0030755297065281208,
+        0.002661859911305646,
+        0.002488236843525085,
+        0.002300108266250328
+      ],
+      "selectedPairwiseSampsonP95": 0.0050172188419909105,
+      "downweightedLandmarks": 91,
+      "rawCrossViewCenteredRms": 0.032075317212997195,
+      "denoisedCrossViewCenteredRms": 0.034903399646282196
+    },
+    {
+      "identity": "rdf232_046",
+      "subject": 46,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.001986045911883426,
+      "ltsNextBestScore": 0.0027830384844875337,
+      "ltsViewScores": [
+        0.001986045911883426,
+        0.0030189786015093257,
+        0.003386416189891565,
+        0.0030852558801197283,
+        0.0027830384844875337
+      ],
+      "selectedPairwiseSampsonP95": 0.003030590756914034,
+      "downweightedLandmarks": 118,
+      "rawCrossViewCenteredRms": 0.02638597003919228,
+      "denoisedCrossViewCenteredRms": 0.03203289955854416
+    },
+    {
+      "identity": "rdf232_047",
+      "subject": 47,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0023796429112847538,
+      "ltsNextBestScore": 0.0026021188890787235,
+      "ltsViewScores": [
+        0.0023796429112847538,
+        0.0029574042324480403,
+        0.0028422986833475253,
+        0.0026021188890787235,
+        0.002816299615107845
+      ],
+      "selectedPairwiseSampsonP95": 0.004259004033585634,
+      "downweightedLandmarks": 112,
+      "rawCrossViewCenteredRms": 0.02924216134755581,
+      "denoisedCrossViewCenteredRms": 0.02892792597413063
+    },
+    {
+      "identity": "rdf232_048",
+      "subject": 48,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0024386351106013408,
+      "ltsNextBestScore": 0.002731515718447751,
+      "ltsViewScores": [
+        0.0024386351106013408,
+        0.003109027501787232,
+        0.002731515718447751,
+        0.0030392545417585355,
+        0.0030135711132349683
+      ],
+      "selectedPairwiseSampsonP95": 0.004052339266157834,
+      "downweightedLandmarks": 76,
+      "rawCrossViewCenteredRms": 0.028763502432816872,
+      "denoisedCrossViewCenteredRms": 0.02909710630774498
+    },
+    {
+      "identity": "rdf232_049",
+      "subject": 49,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0019459417029580237,
+      "ltsNextBestScore": 0.0026894550505473804,
+      "ltsViewScores": [
+        0.0019459417029580237,
+        0.0026894550505473804,
+        0.003033374851624814,
+        0.00304565822849758,
+        0.0029296018418187458
+      ],
+      "selectedPairwiseSampsonP95": 0.0035667759860847324,
+      "downweightedLandmarks": 158,
+      "rawCrossViewCenteredRms": 0.031062657037364386,
+      "denoisedCrossViewCenteredRms": 0.036351338028907776
+    },
+    {
+      "identity": "rdf232_050",
+      "subject": 50,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.002389818145887914,
+      "ltsNextBestScore": 0.0027499032386566658,
+      "ltsViewScores": [
+        0.0027499032386566658,
+        0.002389818145887914,
+        0.002982258819839132,
+        0.0032899550557146714,
+        0.0030884433041474266
+      ],
+      "selectedPairwiseSampsonP95": 0.0038664548467938677,
+      "downweightedLandmarks": 114,
+      "rawCrossViewCenteredRms": 0.03290681737656811,
+      "denoisedCrossViewCenteredRms": 0.03419322893023491
+    },
+    {
+      "identity": "rdf232_051",
+      "subject": 51,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0021706116843761185,
+      "ltsNextBestScore": 0.0024720409669808452,
+      "ltsViewScores": [
+        0.0025358195493029863,
+        0.0026728284523304395,
+        0.0028502418030102463,
+        0.0024720409669808452,
+        0.0021706116843761185
+      ],
+      "selectedPairwiseSampsonP95": 0.004212177405523868,
+      "downweightedLandmarks": 125,
+      "rawCrossViewCenteredRms": 0.02734720712152775,
+      "denoisedCrossViewCenteredRms": 0.03680602088570595
+    },
+    {
+      "identity": "rdf232_052",
+      "subject": 52,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002567054567356953,
+      "ltsNextBestScore": 0.004073938012000214,
+      "ltsViewScores": [
+        0.004073938012000214,
+        0.004283890904359003,
+        0.0042604073298992354,
+        0.004143207804264411,
+        0.002567054567356953
+      ],
+      "selectedPairwiseSampsonP95": 0.0054540462117703805,
+      "downweightedLandmarks": 111,
+      "rawCrossViewCenteredRms": 0.03349442512024263,
+      "denoisedCrossViewCenteredRms": 0.03658314794301987
+    },
+    {
+      "identity": "rdf232_053",
+      "subject": 53,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0025227103699905526,
+      "ltsNextBestScore": 0.0026715336227585164,
+      "ltsViewScores": [
+        0.0026715336227585164,
+        0.003071025547950086,
+        0.0032094401370328786,
+        0.0029810028041683833,
+        0.0025227103699905526
+      ],
+      "selectedPairwiseSampsonP95": 0.005529282504470426,
+      "downweightedLandmarks": 98,
+      "rawCrossViewCenteredRms": 0.031245165560235027,
+      "denoisedCrossViewCenteredRms": 0.03655606880784035
+    },
+    {
+      "identity": "rdf232_054",
+      "subject": 54,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0034923165165066873,
+      "ltsNextBestScore": 0.003801210013762267,
+      "ltsViewScores": [
+        0.003911731773325288,
+        0.0038865679519198434,
+        0.004118447197368152,
+        0.003801210013762267,
+        0.0034923165165066873
+      ],
+      "selectedPairwiseSampsonP95": 0.004777779703483772,
+      "downweightedLandmarks": 124,
+      "rawCrossViewCenteredRms": 0.03423405327076082,
+      "denoisedCrossViewCenteredRms": 0.03505813330411911
+    },
+    {
+      "identity": "rdf232_055",
+      "subject": 55,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.002556746411423617,
+      "ltsNextBestScore": 0.002783570715431911,
+      "ltsViewScores": [
+        0.0031119803237921245,
+        0.002783570715431911,
+        0.002556746411423617,
+        0.002903759292222304,
+        0.002812657686527743
+      ],
+      "selectedPairwiseSampsonP95": 0.004935751919335229,
+      "downweightedLandmarks": 138,
+      "rawCrossViewCenteredRms": 0.028835344952900306,
+      "denoisedCrossViewCenteredRms": 0.03370313718914986
+    },
+    {
+      "identity": "rdf232_056",
+      "subject": 56,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.001937495343306325,
+      "ltsNextBestScore": 0.0020081178179499103,
+      "ltsViewScores": [
+        0.001937495343306325,
+        0.0022007964693945255,
+        0.0020081178179499103,
+        0.0025252665804231774,
+        0.0021061693923626647
+      ],
+      "selectedPairwiseSampsonP95": 0.00393131218627329,
+      "downweightedLandmarks": 168,
+      "rawCrossViewCenteredRms": 0.031241872978082893,
+      "denoisedCrossViewCenteredRms": 0.0426134392619133
+    },
+    {
+      "identity": "rdf232_057",
+      "subject": 57,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002175132429179482,
+      "ltsNextBestScore": 0.0021897724829661727,
+      "ltsViewScores": [
+        0.0021897724829661727,
+        0.0028697438337522713,
+        0.0027485141953190813,
+        0.0029374918932112185,
+        0.002175132429179482
+      ],
+      "selectedPairwiseSampsonP95": 0.005870467748929373,
+      "downweightedLandmarks": 124,
+      "rawCrossViewCenteredRms": 0.03143090156141215,
+      "denoisedCrossViewCenteredRms": 0.03975430503487587
+    },
+    {
+      "identity": "rdf232_058",
+      "subject": 58,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002703096513277976,
+      "ltsNextBestScore": 0.0031335674581747957,
+      "ltsViewScores": [
+        0.002703096513277976,
+        0.003283444888833721,
+        0.0031335674581747957,
+        0.003598463759445472,
+        0.003164650163871188
+      ],
+      "selectedPairwiseSampsonP95": 0.004746718090424444,
+      "downweightedLandmarks": 140,
+      "rawCrossViewCenteredRms": 0.02976380284348512,
+      "denoisedCrossViewCenteredRms": 0.0397137813270092
+    },
+    {
+      "identity": "rdf232_059",
+      "subject": 59,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0013920709066672144,
+      "ltsNextBestScore": 0.0018094049631998041,
+      "ltsViewScores": [
+        0.0018094049631998041,
+        0.002117665313487747,
+        0.002131040619330878,
+        0.0019799627081683938,
+        0.0013920709066672144
+      ],
+      "selectedPairwiseSampsonP95": 0.002291923143067419,
+      "downweightedLandmarks": 111,
+      "rawCrossViewCenteredRms": 0.0338221587527756,
+      "denoisedCrossViewCenteredRms": 0.03529758006334305
+    },
+    {
+      "identity": "rdf232_060",
+      "subject": 60,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0019472161226356801,
+      "ltsNextBestScore": 0.002364120572026766,
+      "ltsViewScores": [
+        0.0019472161226356801,
+        0.0023852575673069367,
+        0.002364120572026766,
+        0.00250128473184552,
+        0.0024737563866148483
+      ],
+      "selectedPairwiseSampsonP95": 0.004873248234366797,
+      "downweightedLandmarks": 123,
+      "rawCrossViewCenteredRms": 0.02711282591509522,
+      "denoisedCrossViewCenteredRms": 0.0340677835047245
+    },
+    {
+      "identity": "rdf232_061",
+      "subject": 61,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0023106926517941955,
+      "ltsNextBestScore": 0.0023567178132514106,
+      "ltsViewScores": [
+        0.0023106926517941955,
+        0.0023567178132514106,
+        0.0023948532527575993,
+        0.0030049357642521275,
+        0.00261719718730448
+      ],
+      "selectedPairwiseSampsonP95": 0.0056697630178584564,
+      "downweightedLandmarks": 92,
+      "rawCrossViewCenteredRms": 0.028733880498328358,
+      "denoisedCrossViewCenteredRms": 0.032929692417383194
+    },
+    {
+      "identity": "rdf232_062",
+      "subject": 62,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0026602474939161065,
+      "ltsNextBestScore": 0.002729353174601783,
+      "ltsViewScores": [
+        0.0026602474939161065,
+        0.002729353174601783,
+        0.0035949621522698115,
+        0.0037233532246323557,
+        0.003689551253520702
+      ],
+      "selectedPairwiseSampsonP95": 0.005708564439828566,
+      "downweightedLandmarks": 116,
+      "rawCrossViewCenteredRms": 0.024763761786332116,
+      "denoisedCrossViewCenteredRms": 0.02657022327184677
+    },
+    {
+      "identity": "rdf232_063",
+      "subject": 63,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002097569483556994,
+      "ltsNextBestScore": 0.002334525597827312,
+      "ltsViewScores": [
+        0.002097569483556994,
+        0.0027248200099332705,
+        0.003126613284888393,
+        0.0027355290415930194,
+        0.002334525597827312
+      ],
+      "selectedPairwiseSampsonP95": 0.003706233552809379,
+      "downweightedLandmarks": 116,
+      "rawCrossViewCenteredRms": 0.03387338148110833,
+      "denoisedCrossViewCenteredRms": 0.036512572318315506
+    },
+    {
+      "identity": "rdf232_064",
+      "subject": 64,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.001588104791383617,
+      "ltsNextBestScore": 0.0025362170537440924,
+      "ltsViewScores": [
+        0.001588104791383617,
+        0.002981083075387227,
+        0.0025362170537440924,
+        0.00311093392659338,
+        0.003192264154985381
+      ],
+      "selectedPairwiseSampsonP95": 0.0029405354857825303,
+      "downweightedLandmarks": 101,
+      "rawCrossViewCenteredRms": 0.028415557512606944,
+      "denoisedCrossViewCenteredRms": 0.04104335978627205
+    },
+    {
+      "identity": "rdf232_065",
+      "subject": 65,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0026047191794783373,
+      "ltsNextBestScore": 0.00279425778953852,
+      "ltsViewScores": [
+        0.002996803905537117,
+        0.0029959661099364762,
+        0.00279425778953852,
+        0.0026047191794783373,
+        0.0028116905480436256
+      ],
+      "selectedPairwiseSampsonP95": 0.004481672319090022,
+      "downweightedLandmarks": 132,
+      "rawCrossViewCenteredRms": 0.03048790023383624,
+      "denoisedCrossViewCenteredRms": 0.04090600460767746
+    },
+    {
+      "identity": "rdf232_066",
+      "subject": 66,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.001885409935975744,
+      "ltsNextBestScore": 0.0020535191237941817,
+      "ltsViewScores": [
+        0.001885409935975744,
+        0.002764475034698375,
+        0.0028207037087872545,
+        0.0025813059307477817,
+        0.0020535191237941817
+      ],
+      "selectedPairwiseSampsonP95": 0.004348064081199115,
+      "downweightedLandmarks": 115,
+      "rawCrossViewCenteredRms": 0.031161540533264528,
+      "denoisedCrossViewCenteredRms": 0.035806797444820404
+    },
+    {
+      "identity": "rdf232_067",
+      "subject": 67,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0023316988195612397,
+      "ltsNextBestScore": 0.0025186970844307,
+      "ltsViewScores": [
+        0.0025186970844307,
+        0.0023316988195612397,
+        0.002827979186515124,
+        0.0031347966793659064,
+        0.002519700619157596
+      ],
+      "selectedPairwiseSampsonP95": 0.003209232311457885,
+      "downweightedLandmarks": 101,
+      "rawCrossViewCenteredRms": 0.026723453396891677,
+      "denoisedCrossViewCenteredRms": 0.03863443806767464
+    },
+    {
+      "identity": "rdf232_068",
+      "subject": 68,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0032095032650299774,
+      "ltsNextBestScore": 0.0034680837216119857,
+      "ltsViewScores": [
+        0.00393417530511974,
+        0.0037442181081154225,
+        0.0037520187341612433,
+        0.0034680837216119857,
+        0.0032095032650299774
+      ],
+      "selectedPairwiseSampsonP95": 0.0056362533539124566,
+      "downweightedLandmarks": 95,
+      "rawCrossViewCenteredRms": 0.034784286515693805,
+      "denoisedCrossViewCenteredRms": 0.03566450998187065
+    },
+    {
+      "identity": "rdf232_069",
+      "subject": 69,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.003179674901472789,
+      "ltsNextBestScore": 0.0036825985481301056,
+      "ltsViewScores": [
+        0.003179674901472789,
+        0.0036825985481301056,
+        0.0043788582793211125,
+        0.004371815007000662,
+        0.004704837095066433
+      ],
+      "selectedPairwiseSampsonP95": 0.004817302682250485,
+      "downweightedLandmarks": 133,
+      "rawCrossViewCenteredRms": 0.025468301263504124,
+      "denoisedCrossViewCenteredRms": 0.03409651666879654
+    },
+    {
+      "identity": "rdf232_070",
+      "subject": 70,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002402913424676797,
+      "ltsNextBestScore": 0.0024052015877489767,
+      "ltsViewScores": [
+        0.0024052015877489767,
+        0.0029931473646476383,
+        0.0027127206388111126,
+        0.003079828548989088,
+        0.002402913424676797
+      ],
+      "selectedPairwiseSampsonP95": 0.002837271364396614,
+      "downweightedLandmarks": 99,
+      "rawCrossViewCenteredRms": 0.030989522605600357,
+      "denoisedCrossViewCenteredRms": 0.03603009879589081
+    },
+    {
+      "identity": "rdf232_071",
+      "subject": 71,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022220374042336843,
+      "ltsNextBestScore": 0.002284140140655459,
+      "ltsViewScores": [
+        0.002284140140655459,
+        0.0024844667560404983,
+        0.0024244127055506612,
+        0.0027146101602298794,
+        0.0022220374042336843
+      ],
+      "selectedPairwiseSampsonP95": 0.0038042527493325827,
+      "downweightedLandmarks": 94,
+      "rawCrossViewCenteredRms": 0.023196074734097127,
+      "denoisedCrossViewCenteredRms": 0.026014473289251328
+    },
+    {
+      "identity": "rdf232_072",
+      "subject": 72,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002733687385486493,
+      "ltsNextBestScore": 0.0029607257096914193,
+      "ltsViewScores": [
+        0.0029607257096914193,
+        0.0033108813649799836,
+        0.003181439472025626,
+        0.0030187540147667423,
+        0.002733687385486493
+      ],
+      "selectedPairwiseSampsonP95": 0.0050195427497378466,
+      "downweightedLandmarks": 107,
+      "rawCrossViewCenteredRms": 0.033434995853287394,
+      "denoisedCrossViewCenteredRms": 0.04504874721169472
+    },
+    {
+      "identity": "rdf232_073",
+      "subject": 73,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.002327817543210294,
+      "ltsNextBestScore": 0.002823243516328616,
+      "ltsViewScores": [
+        0.0030101785360939367,
+        0.002327817543210294,
+        0.0030264619509150496,
+        0.002894518730428412,
+        0.002823243516328616
+      ],
+      "selectedPairwiseSampsonP95": 0.004243469826951649,
+      "downweightedLandmarks": 111,
+      "rawCrossViewCenteredRms": 0.02403507626427424,
+      "denoisedCrossViewCenteredRms": 0.0256647951900959
+    },
+    {
+      "identity": "rdf232_074",
+      "subject": 74,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0028667056456141418,
+      "ltsNextBestScore": 0.0030522665587299964,
+      "ltsViewScores": [
+        0.0032720077138866516,
+        0.003839787695454132,
+        0.0028667056456141418,
+        0.003687035634440565,
+        0.0030522665587299964
+      ],
+      "selectedPairwiseSampsonP95": 0.0048967421045373926,
+      "downweightedLandmarks": 130,
+      "rawCrossViewCenteredRms": 0.0324627888986259,
+      "denoisedCrossViewCenteredRms": 0.041041597723960876
+    },
+    {
+      "identity": "rdf232_075",
+      "subject": 75,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0019200922563884614,
+      "ltsNextBestScore": 0.0021481266873309337,
+      "ltsViewScores": [
+        0.0027959508724974933,
+        0.0026940229997747755,
+        0.0026091188524833583,
+        0.0019200922563884614,
+        0.0021481266873309337
+      ],
+      "selectedPairwiseSampsonP95": 0.004381945141878439,
+      "downweightedLandmarks": 114,
+      "rawCrossViewCenteredRms": 0.025619031039699033,
+      "denoisedCrossViewCenteredRms": 0.02653074450790882
+    },
+    {
+      "identity": "rdf232_076",
+      "subject": 76,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0025788658394270514,
+      "ltsNextBestScore": 0.0026064939985505496,
+      "ltsViewScores": [
+        0.0025788658394270514,
+        0.0026064939985505496,
+        0.002658451033094762,
+        0.0026730908447349625,
+        0.002889451295371929
+      ],
+      "selectedPairwiseSampsonP95": 0.0032218373070525184,
+      "downweightedLandmarks": 101,
+      "rawCrossViewCenteredRms": 0.028897126162225832,
+      "denoisedCrossViewCenteredRms": 0.036448780447244644
+    },
+    {
+      "identity": "rdf232_077",
+      "subject": 77,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0035204736427850106,
+      "ltsNextBestScore": 0.0035299295548937757,
+      "ltsViewScores": [
+        0.003587304782250555,
+        0.0035299295548937757,
+        0.0035204736427850106,
+        0.004018275901698144,
+        0.0037807206210627073
+      ],
+      "selectedPairwiseSampsonP95": 0.005689332900367879,
+      "downweightedLandmarks": 98,
+      "rawCrossViewCenteredRms": 0.035717170101545716,
+      "denoisedCrossViewCenteredRms": 0.039785321801900864
+    },
+    {
+      "identity": "rdf232_078",
+      "subject": 78,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0029401430797216725,
+      "ltsNextBestScore": 0.0034617748894713147,
+      "ltsViewScores": [
+        0.003759455401852409,
+        0.0029401430797216725,
+        0.0038468444669000333,
+        0.00391402777342452,
+        0.0034617748894713147
+      ],
+      "selectedPairwiseSampsonP95": 0.004867901435558836,
+      "downweightedLandmarks": 101,
+      "rawCrossViewCenteredRms": 0.03305136311141678,
+      "denoisedCrossViewCenteredRms": 0.03836847096681595
+    },
+    {
+      "identity": "rdf232_079",
+      "subject": 79,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002418381212095104,
+      "ltsNextBestScore": 0.0025146775933389143,
+      "ltsViewScores": [
+        0.002418381212095104,
+        0.0025146775933389143,
+        0.0028649571865855925,
+        0.0030386105048693605,
+        0.002908955839976697
+      ],
+      "selectedPairwiseSampsonP95": 0.005280697521555386,
+      "downweightedLandmarks": 113,
+      "rawCrossViewCenteredRms": 0.03174365707716127,
+      "denoisedCrossViewCenteredRms": 0.03591301292181015
+    },
+    {
+      "identity": "rdf232_080",
+      "subject": 80,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0018110824836550749,
+      "ltsNextBestScore": 0.0018655057228118348,
+      "ltsViewScores": [
+        0.0019123970279855019,
+        0.0021388332189407095,
+        0.0018655057228118348,
+        0.0021313588623758117,
+        0.0018110824836550749
+      ],
+      "selectedPairwiseSampsonP95": 0.0033838751920651985,
+      "downweightedLandmarks": 136,
+      "rawCrossViewCenteredRms": 0.030547170579169756,
+      "denoisedCrossViewCenteredRms": 0.03303615748882294
+    },
+    {
+      "identity": "rdf232_081",
+      "subject": 81,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.004334403079253558,
+      "ltsNextBestScore": 0.00464867172489189,
+      "ltsViewScores": [
+        0.004334403079253558,
+        0.005302835999079266,
+        0.005918700933288425,
+        0.004737270523892062,
+        0.00464867172489189
+      ],
+      "selectedPairwiseSampsonP95": 0.00807591668613321,
+      "downweightedLandmarks": 90,
+      "rawCrossViewCenteredRms": 0.03208472860788929,
+      "denoisedCrossViewCenteredRms": 0.034073349088430405
+    },
+    {
+      "identity": "rdf232_082",
+      "subject": 82,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.003105751005282527,
+      "ltsNextBestScore": 0.0032405076725098144,
+      "ltsViewScores": [
+        0.003105751005282527,
+        0.00410146301934485,
+        0.004811035501707281,
+        0.0040968474161703905,
+        0.0032405076725098144
+      ],
+      "selectedPairwiseSampsonP95": 0.00482433091930217,
+      "downweightedLandmarks": 135,
+      "rawCrossViewCenteredRms": 0.02789498905073981,
+      "denoisedCrossViewCenteredRms": 0.03222681209445
+    },
+    {
+      "identity": "rdf232_083",
+      "subject": 83,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0024093136710761813,
+      "ltsNextBestScore": 0.0026917394205217713,
+      "ltsViewScores": [
+        0.0028170436487728948,
+        0.0031982547722344368,
+        0.0028480703235869613,
+        0.0024093136710761813,
+        0.0026917394205217713
+      ],
+      "selectedPairwiseSampsonP95": 0.003063099133070846,
+      "downweightedLandmarks": 102,
+      "rawCrossViewCenteredRms": 0.03112936841648157,
+      "denoisedCrossViewCenteredRms": 0.032241493463516235
+    },
+    {
+      "identity": "rdf232_084",
+      "subject": 84,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002415503654041008,
+      "ltsNextBestScore": 0.0025837268936934384,
+      "ltsViewScores": [
+        0.002415503654041008,
+        0.0030882422666196297,
+        0.0029675090866521075,
+        0.0031775510864979865,
+        0.0025837268936934384
+      ],
+      "selectedPairwiseSampsonP95": 0.005597973106677294,
+      "downweightedLandmarks": 100,
+      "rawCrossViewCenteredRms": 0.0309976068562336,
+      "denoisedCrossViewCenteredRms": 0.04495250806212425
+    },
+    {
+      "identity": "rdf232_085",
+      "subject": 85,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002533429964802522,
+      "ltsNextBestScore": 0.0030118811552856456,
+      "ltsViewScores": [
+        0.0030118811552856456,
+        0.003350682876882723,
+        0.003044033368568733,
+        0.0030838465426679673,
+        0.002533429964802522
+      ],
+      "selectedPairwiseSampsonP95": 0.005004060831600348,
+      "downweightedLandmarks": 117,
+      "rawCrossViewCenteredRms": 0.0322048516747979,
+      "denoisedCrossViewCenteredRms": 0.034158386290073395
+    },
+    {
+      "identity": "rdf232_086",
+      "subject": 86,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002639220485417863,
+      "ltsNextBestScore": 0.0028169945864633377,
+      "ltsViewScores": [
+        0.003628690795309939,
+        0.003706999133651162,
+        0.0035351982331233802,
+        0.0028169945864633377,
+        0.002639220485417863
+      ],
+      "selectedPairwiseSampsonP95": 0.004175030853976595,
+      "downweightedLandmarks": 99,
+      "rawCrossViewCenteredRms": 0.027987313750173416,
+      "denoisedCrossViewCenteredRms": 0.02838101051747799
+    },
+    {
+      "identity": "rdf232_087",
+      "subject": 87,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0020625652485799454,
+      "ltsNextBestScore": 0.002807229835787892,
+      "ltsViewScores": [
+        0.0020625652485799454,
+        0.002807229835787892,
+        0.002975988334350054,
+        0.0033050387240851015,
+        0.0031819138860241414
+      ],
+      "selectedPairwiseSampsonP95": 0.002835210790176488,
+      "downweightedLandmarks": 131,
+      "rawCrossViewCenteredRms": 0.02929661325917252,
+      "denoisedCrossViewCenteredRms": 0.03441227972507477
+    },
+    {
+      "identity": "rdf232_088",
+      "subject": 88,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.003834701496449154,
+      "ltsNextBestScore": 0.003984618683696466,
+      "ltsViewScores": [
+        0.003834701496449154,
+        0.0041077972620159695,
+        0.0041251182306804345,
+        0.004703633244159899,
+        0.003984618683696466
+      ],
+      "selectedPairwiseSampsonP95": 0.007042454251650313,
+      "downweightedLandmarks": 88,
+      "rawCrossViewCenteredRms": 0.033471652315846034,
+      "denoisedCrossViewCenteredRms": 0.03733986243605614
+    },
+    {
+      "identity": "rdf232_089",
+      "subject": 89,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0023950006914512942,
+      "ltsNextBestScore": 0.0024875036757674228,
+      "ltsViewScores": [
+        0.002581346727083418,
+        0.0024875036757674228,
+        0.002781478561755989,
+        0.0025510765170834184,
+        0.0023950006914512942
+      ],
+      "selectedPairwiseSampsonP95": 0.004020648446519895,
+      "downweightedLandmarks": 102,
+      "rawCrossViewCenteredRms": 0.028246228240717514,
+      "denoisedCrossViewCenteredRms": 0.030461128801107407
+    },
+    {
+      "identity": "rdf232_090",
+      "subject": 90,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0018193509017241471,
+      "ltsNextBestScore": 0.0021665197365396383,
+      "ltsViewScores": [
+        0.0018193509017241471,
+        0.002473723034022323,
+        0.0026876453863752046,
+        0.0024459401413396416,
+        0.0021665197365396383
+      ],
+      "selectedPairwiseSampsonP95": 0.003290345328409086,
+      "downweightedLandmarks": 99,
+      "rawCrossViewCenteredRms": 0.02787953114738013,
+      "denoisedCrossViewCenteredRms": 0.029357703402638435
+    },
+    {
+      "identity": "rdf232_091",
+      "subject": 91,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0026903308464694604,
+      "ltsNextBestScore": 0.0031151564929091133,
+      "ltsViewScores": [
+        0.0026903308464694604,
+        0.003404076120617656,
+        0.0036567924419350813,
+        0.003483201891387946,
+        0.0031151564929091133
+      ],
+      "selectedPairwiseSampsonP95": 0.004041745238338682,
+      "downweightedLandmarks": 102,
+      "rawCrossViewCenteredRms": 0.030074135909504748,
+      "denoisedCrossViewCenteredRms": 0.03838840499520302
+    },
+    {
+      "identity": "rdf232_092",
+      "subject": 92,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0025575908208077206,
+      "ltsNextBestScore": 0.002871748331184374,
+      "ltsViewScores": [
+        0.0030111096128814987,
+        0.0025575908208077206,
+        0.003389795286492763,
+        0.0028993036543586287,
+        0.002871748331184374
+      ],
+      "selectedPairwiseSampsonP95": 0.004159015386379608,
+      "downweightedLandmarks": 114,
+      "rawCrossViewCenteredRms": 0.033330087890472385,
+      "denoisedCrossViewCenteredRms": 0.03374616801738739
+    },
+    {
+      "identity": "rdf232_093",
+      "subject": 93,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0033091173475952715,
+      "ltsNextBestScore": 0.003333327358813341,
+      "ltsViewScores": [
+        0.003333327358813341,
+        0.0033091173475952715,
+        0.004593036691010156,
+        0.004357240185204324,
+        0.003922465087372475
+      ],
+      "selectedPairwiseSampsonP95": 0.004659689260294505,
+      "downweightedLandmarks": 147,
+      "rawCrossViewCenteredRms": 0.028353815338069785,
+      "denoisedCrossViewCenteredRms": 0.03812433406710625
+    },
+    {
+      "identity": "rdf232_094",
+      "subject": 94,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0024595384146749322,
+      "ltsNextBestScore": 0.0025264437751021883,
+      "ltsViewScores": [
+        0.0027289659061754644,
+        0.0027332015594021116,
+        0.0027060803629408766,
+        0.0024595384146749322,
+        0.0025264437751021883
+      ],
+      "selectedPairwiseSampsonP95": 0.004804322252427287,
+      "downweightedLandmarks": 100,
+      "rawCrossViewCenteredRms": 0.026503745329151847,
+      "denoisedCrossViewCenteredRms": 0.02673393301665783
+    },
+    {
+      "identity": "rdf232_095",
+      "subject": 95,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0026472429340561373,
+      "ltsNextBestScore": 0.002873158335536586,
+      "ltsViewScores": [
+        0.0035170847790016455,
+        0.0026472429340561373,
+        0.00333928286817363,
+        0.003431755410918975,
+        0.002873158335536586
+      ],
+      "selectedPairwiseSampsonP95": 0.00464877888920069,
+      "downweightedLandmarks": 106,
+      "rawCrossViewCenteredRms": 0.028380431087552303,
+      "denoisedCrossViewCenteredRms": 0.03257191553711891
+    },
+    {
+      "identity": "rdf232_096",
+      "subject": 96,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0029402463758793724,
+      "ltsNextBestScore": 0.0034472344033396173,
+      "ltsViewScores": [
+        0.0029402463758793724,
+        0.003667723026791668,
+        0.0034472344033396173,
+        0.004463025950275835,
+        0.0044913881942268185
+      ],
+      "selectedPairwiseSampsonP95": 0.006321406233846155,
+      "downweightedLandmarks": 107,
+      "rawCrossViewCenteredRms": 0.03650443920414693,
+      "denoisedCrossViewCenteredRms": 0.04124298691749573
+    },
+    {
+      "identity": "rdf232_098",
+      "subject": 98,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0022740846542679935,
+      "ltsNextBestScore": 0.002513674522488343,
+      "ltsViewScores": [
+        0.0030338793666181093,
+        0.002728207005818263,
+        0.0022740846542679935,
+        0.002513674522488343,
+        0.0026038406605916565
+      ],
+      "selectedPairwiseSampsonP95": 0.004730281716155092,
+      "downweightedLandmarks": 77,
+      "rawCrossViewCenteredRms": 0.02715309722026337,
+      "denoisedCrossViewCenteredRms": 0.029225235804915428
+    },
+    {
+      "identity": "rdf232_099",
+      "subject": 99,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002233940225839549,
+      "ltsNextBestScore": 0.0022572594188347214,
+      "ltsViewScores": [
+        0.0029075237120768233,
+        0.0026855584101293487,
+        0.003042931529578627,
+        0.002233940225839549,
+        0.0022572594188347214
+      ],
+      "selectedPairwiseSampsonP95": 0.003912091743949116,
+      "downweightedLandmarks": 106,
+      "rawCrossViewCenteredRms": 0.03274121001996573,
+      "denoisedCrossViewCenteredRms": 0.040670279413461685
+    },
+    {
+      "identity": "rdf232_101",
+      "subject": 101,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022754687035572113,
+      "ltsNextBestScore": 0.0024302803474933374,
+      "ltsViewScores": [
+        0.0026576366486966395,
+        0.0025253247029301275,
+        0.0024302803474933374,
+        0.0028806795882568214,
+        0.0022754687035572113
+      ],
+      "selectedPairwiseSampsonP95": 0.00416415034775797,
+      "downweightedLandmarks": 157,
+      "rawCrossViewCenteredRms": 0.027845133842796757,
+      "denoisedCrossViewCenteredRms": 0.028503352776169777
+    },
+    {
+      "identity": "rdf232_102",
+      "subject": 102,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.003265562625633078,
+      "ltsNextBestScore": 0.00332489635566611,
+      "ltsViewScores": [
+        0.00332489635566611,
+        0.004178180486020941,
+        0.004245364130326091,
+        0.003265562625633078,
+        0.004165430878275961
+      ],
+      "selectedPairwiseSampsonP95": 0.005936596208192247,
+      "downweightedLandmarks": 147,
+      "rawCrossViewCenteredRms": 0.031051625045926404,
+      "denoisedCrossViewCenteredRms": 0.03872470557689667
+    },
+    {
+      "identity": "rdf232_103",
+      "subject": 103,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0033773890181002493,
+      "ltsNextBestScore": 0.0037244698953396386,
+      "ltsViewScores": [
+        0.004253916185149756,
+        0.0037244698953396386,
+        0.004161653076492226,
+        0.0033773890181002493,
+        0.0038456271979441527
+      ],
+      "selectedPairwiseSampsonP95": 0.0053533731327191775,
+      "downweightedLandmarks": 139,
+      "rawCrossViewCenteredRms": 0.03190676269130093,
+      "denoisedCrossViewCenteredRms": 0.03858674690127373
+    },
+    {
+      "identity": "rdf232_104",
+      "subject": 104,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.002022042793366649,
+      "ltsNextBestScore": 0.0021144508303523545,
+      "ltsViewScores": [
+        0.0023033261192081564,
+        0.00230224966723128,
+        0.002022042793366649,
+        0.002172187736904935,
+        0.0021144508303523545
+      ],
+      "selectedPairwiseSampsonP95": 0.00260100915976407,
+      "downweightedLandmarks": 133,
+      "rawCrossViewCenteredRms": 0.026687365011400756,
+      "denoisedCrossViewCenteredRms": 0.02765204943716526
+    },
+    {
+      "identity": "rdf232_105",
+      "subject": 105,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0023309644783466857,
+      "ltsNextBestScore": 0.0024218241805176576,
+      "ltsViewScores": [
+        0.0023309644783466857,
+        0.0029375973128651367,
+        0.002997369387664318,
+        0.002450033736652524,
+        0.0024218241805176576
+      ],
+      "selectedPairwiseSampsonP95": 0.003991611091676942,
+      "downweightedLandmarks": 122,
+      "rawCrossViewCenteredRms": 0.026044682916486008,
+      "denoisedCrossViewCenteredRms": 0.03006456419825554
+    },
+    {
+      "identity": "rdf232_106",
+      "subject": 106,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022407422569296694,
+      "ltsNextBestScore": 0.002379641976855288,
+      "ltsViewScores": [
+        0.002379641976855288,
+        0.002777119401471371,
+        0.0024743710679006694,
+        0.0024670782663442537,
+        0.0022407422569296694
+      ],
+      "selectedPairwiseSampsonP95": 0.005239034766416671,
+      "downweightedLandmarks": 92,
+      "rawCrossViewCenteredRms": 0.02947794742149875,
+      "denoisedCrossViewCenteredRms": 0.032675448805093765
+    },
+    {
+      "identity": "rdf232_107",
+      "subject": 107,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0022755023009668547,
+      "ltsNextBestScore": 0.0027668159333825554,
+      "ltsViewScores": [
+        0.0022755023009668547,
+        0.003401800939977856,
+        0.003431515407254248,
+        0.0033811579100601194,
+        0.0027668159333825554
+      ],
+      "selectedPairwiseSampsonP95": 0.00444760914686071,
+      "downweightedLandmarks": 109,
+      "rawCrossViewCenteredRms": 0.031816221339411345,
+      "denoisedCrossViewCenteredRms": 0.03833852708339691
+    },
+    {
+      "identity": "rdf232_108",
+      "subject": 108,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.003122931684737935,
+      "ltsNextBestScore": 0.003483490527128113,
+      "ltsViewScores": [
+        0.003122931684737935,
+        0.004961091857291458,
+        0.004966318682935823,
+        0.0050970179998470295,
+        0.003483490527128113
+      ],
+      "selectedPairwiseSampsonP95": 0.005780367212605389,
+      "downweightedLandmarks": 108,
+      "rawCrossViewCenteredRms": 0.028028572489643286,
+      "denoisedCrossViewCenteredRms": 0.034387994557619095
+    },
+    {
+      "identity": "rdf232_109",
+      "subject": 109,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002474767468668624,
+      "ltsNextBestScore": 0.0025261544888060404,
+      "ltsViewScores": [
+        0.0025261544888060404,
+        0.0030414246562813683,
+        0.002789869292389967,
+        0.0026640692868940483,
+        0.002474767468668624
+      ],
+      "selectedPairwiseSampsonP95": 0.0039928503239516685,
+      "downweightedLandmarks": 95,
+      "rawCrossViewCenteredRms": 0.03080099750819613,
+      "denoisedCrossViewCenteredRms": 0.035939428955316544
+    },
+    {
+      "identity": "rdf232_110",
+      "subject": 110,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002972429044730863,
+      "ltsNextBestScore": 0.0030120312638055226,
+      "ltsViewScores": [
+        0.002972429044730863,
+        0.0030120312638055226,
+        0.003451198105125853,
+        0.0032525236313975677,
+        0.003033631080584806
+      ],
+      "selectedPairwiseSampsonP95": 0.0047919897488131165,
+      "downweightedLandmarks": 146,
+      "rawCrossViewCenteredRms": 0.029470453102212295,
+      "denoisedCrossViewCenteredRms": 0.031244566664099693
+    },
+    {
+      "identity": "rdf232_111",
+      "subject": 111,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0020223639499904068,
+      "ltsNextBestScore": 0.0037457193920158232,
+      "ltsViewScores": [
+        0.0020223639499904068,
+        0.0037457193920158232,
+        0.0037535017383121295,
+        0.004189361370480216,
+        0.00442462905546128
+      ],
+      "selectedPairwiseSampsonP95": 0.00444394250341383,
+      "downweightedLandmarks": 108,
+      "rawCrossViewCenteredRms": 0.02411747753854545,
+      "denoisedCrossViewCenteredRms": 0.03205743432044983
+    },
+    {
+      "identity": "rdf232_112",
+      "subject": 112,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0024152660077464963,
+      "ltsNextBestScore": 0.0028061684676876563,
+      "ltsViewScores": [
+        0.0033545541489919317,
+        0.0031195260553504734,
+        0.003325838575215127,
+        0.0028061684676876563,
+        0.0024152660077464963
+      ],
+      "selectedPairwiseSampsonP95": 0.00432271253172703,
+      "downweightedLandmarks": 94,
+      "rawCrossViewCenteredRms": 0.0318404966096884,
+      "denoisedCrossViewCenteredRms": 0.0399923212826252
+    },
+    {
+      "identity": "rdf232_113",
+      "subject": 113,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0030039424764212157,
+      "ltsNextBestScore": 0.0030610785616265452,
+      "ltsViewScores": [
+        0.0030610785616265452,
+        0.0032493637024617996,
+        0.0034323724817087965,
+        0.0030039424764212157,
+        0.00323682920962553
+      ],
+      "selectedPairwiseSampsonP95": 0.005352095583766159,
+      "downweightedLandmarks": 84,
+      "rawCrossViewCenteredRms": 0.031406760618923855,
+      "denoisedCrossViewCenteredRms": 0.03487832099199295
+    },
+    {
+      "identity": "rdf232_114",
+      "subject": 114,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.00308970488494857,
+      "ltsNextBestScore": 0.0031313515475772484,
+      "ltsViewScores": [
+        0.0032466276475402716,
+        0.00308970488494857,
+        0.0031313515475772484,
+        0.0032359317890308767,
+        0.0034033926296830807
+      ],
+      "selectedPairwiseSampsonP95": 0.004267019621816439,
+      "downweightedLandmarks": 107,
+      "rawCrossViewCenteredRms": 0.030303113429144615,
+      "denoisedCrossViewCenteredRms": 0.03431360051035881
+    },
+    {
+      "identity": "rdf232_115",
+      "subject": 115,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0025113686734429745,
+      "ltsNextBestScore": 0.0030240630917495346,
+      "ltsViewScores": [
+        0.00329450077986703,
+        0.003864733454681443,
+        0.004032605594808952,
+        0.0025113686734429745,
+        0.0030240630917495346
+      ],
+      "selectedPairwiseSampsonP95": 0.004358293187354829,
+      "downweightedLandmarks": 77,
+      "rawCrossViewCenteredRms": 0.03580998355801834,
+      "denoisedCrossViewCenteredRms": 0.03696034848690033
+    },
+    {
+      "identity": "rdf232_116",
+      "subject": 116,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0017166760177126242,
+      "ltsNextBestScore": 0.001749052697087893,
+      "ltsViewScores": [
+        0.001749052697087893,
+        0.0021963057679660024,
+        0.00203247965842162,
+        0.002143099707808188,
+        0.0017166760177126242
+      ],
+      "selectedPairwiseSampsonP95": 0.0029886586723146167,
+      "downweightedLandmarks": 152,
+      "rawCrossViewCenteredRms": 0.030149295528821965,
+      "denoisedCrossViewCenteredRms": 0.032786112278699875
+    },
+    {
+      "identity": "rdf232_117",
+      "subject": 117,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0024653287014460177,
+      "ltsNextBestScore": 0.0026181080563323807,
+      "ltsViewScores": [
+        0.0024653287014460177,
+        0.0026181080563323807,
+        0.0031397419272509437,
+        0.002813957804259283,
+        0.0031766070824278897
+      ],
+      "selectedPairwiseSampsonP95": 0.004693033214456465,
+      "downweightedLandmarks": 95,
+      "rawCrossViewCenteredRms": 0.02790781850077709,
+      "denoisedCrossViewCenteredRms": 0.03782070800662041
+    },
+    {
+      "identity": "rdf232_118",
+      "subject": 118,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0015478315023029342,
+      "ltsNextBestScore": 0.0015626424932291417,
+      "ltsViewScores": [
+        0.0015478315023029342,
+        0.0015626424932291417,
+        0.0016231004077079116,
+        0.0017001130126926833,
+        0.0015918060020309421
+      ],
+      "selectedPairwiseSampsonP95": 0.003157485818086151,
+      "downweightedLandmarks": 116,
+      "rawCrossViewCenteredRms": 0.0251050338097745,
+      "denoisedCrossViewCenteredRms": 0.024721652269363403
+    },
+    {
+      "identity": "rdf232_119",
+      "subject": 119,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0030361596754819604,
+      "ltsNextBestScore": 0.0035602697060957353,
+      "ltsViewScores": [
+        0.0035602697060957353,
+        0.004365093011700634,
+        0.004007114404729636,
+        0.004028788329420739,
+        0.0030361596754819604
+      ],
+      "selectedPairwiseSampsonP95": 0.007353684978790079,
+      "downweightedLandmarks": 147,
+      "rawCrossViewCenteredRms": 0.03696159385430117,
+      "denoisedCrossViewCenteredRms": 0.05663806200027466
+    },
+    {
+      "identity": "rdf232_120",
+      "subject": 120,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.002005750618127682,
+      "ltsNextBestScore": 0.002338431944974075,
+      "ltsViewScores": [
+        0.0024391060464199277,
+        0.002611519276632428,
+        0.002005750618127682,
+        0.0025342736786836033,
+        0.002338431944974075
+      ],
+      "selectedPairwiseSampsonP95": 0.0032051295454915024,
+      "downweightedLandmarks": 128,
+      "rawCrossViewCenteredRms": 0.0321216630481442,
+      "denoisedCrossViewCenteredRms": 0.037177711725234985
+    },
+    {
+      "identity": "rdf232_121",
+      "subject": 121,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.003104311408554108,
+      "ltsNextBestScore": 0.0031646685062353243,
+      "ltsViewScores": [
+        0.003189862114914235,
+        0.003104311408554108,
+        0.003173161532083129,
+        0.0031646685062353243,
+        0.003190366870175197
+      ],
+      "selectedPairwiseSampsonP95": 0.005246973980986297,
+      "downweightedLandmarks": 99,
+      "rawCrossViewCenteredRms": 0.031511910515515905,
+      "denoisedCrossViewCenteredRms": 0.03473815321922302
+    },
+    {
+      "identity": "rdf232_122",
+      "subject": 122,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0028094721720659057,
+      "ltsNextBestScore": 0.0032026135383970197,
+      "ltsViewScores": [
+        0.0028094721720659057,
+        0.0032026135383970197,
+        0.003971904848524644,
+        0.003623699919733825,
+        0.004030777446085969
+      ],
+      "selectedPairwiseSampsonP95": 0.004197039814215213,
+      "downweightedLandmarks": 128,
+      "rawCrossViewCenteredRms": 0.028171121904562908,
+      "denoisedCrossViewCenteredRms": 0.03809714317321777
+    },
+    {
+      "identity": "rdf232_123",
+      "subject": 123,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002560941715766081,
+      "ltsNextBestScore": 0.0030511304798754657,
+      "ltsViewScores": [
+        0.002560941715766081,
+        0.0030511304798754657,
+        0.003067746493782222,
+        0.003141390937718171,
+        0.00344163373576079
+      ],
+      "selectedPairwiseSampsonP95": 0.00406987760120405,
+      "downweightedLandmarks": 123,
+      "rawCrossViewCenteredRms": 0.026297545534529284,
+      "denoisedCrossViewCenteredRms": 0.034976691007614136
+    },
+    {
+      "identity": "rdf232_124",
+      "subject": 124,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0028776288186396553,
+      "ltsNextBestScore": 0.003083757062016188,
+      "ltsViewScores": [
+        0.0036468639030454836,
+        0.003555623596364791,
+        0.003083757062016188,
+        0.0032403564708603162,
+        0.0028776288186396553
+      ],
+      "selectedPairwiseSampsonP95": 0.005654652785659152,
+      "downweightedLandmarks": 109,
+      "rawCrossViewCenteredRms": 0.03072009658523053,
+      "denoisedCrossViewCenteredRms": 0.035164784640073776
+    },
+    {
+      "identity": "rdf232_125",
+      "subject": 125,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0029417399221133675,
+      "ltsNextBestScore": 0.0029688025951738767,
+      "ltsViewScores": [
+        0.003471510003132666,
+        0.0034283665782965187,
+        0.0029417399221133675,
+        0.0029688025951738767,
+        0.003284202817765577
+      ],
+      "selectedPairwiseSampsonP95": 0.004443853172210092,
+      "downweightedLandmarks": 100,
+      "rawCrossViewCenteredRms": 0.03506791311689784,
+      "denoisedCrossViewCenteredRms": 0.04078802093863487
+    },
+    {
+      "identity": "rdf232_126",
+      "subject": 126,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002861100835746252,
+      "ltsNextBestScore": 0.003433519246822199,
+      "ltsViewScores": [
+        0.002861100835746252,
+        0.004046034443048791,
+        0.00403228666412712,
+        0.003433519246822199,
+        0.0037843046702500543
+      ],
+      "selectedPairwiseSampsonP95": 0.005558877069677875,
+      "downweightedLandmarks": 96,
+      "rawCrossViewCenteredRms": 0.030619556713511475,
+      "denoisedCrossViewCenteredRms": 0.034628912806510925
+    },
+    {
+      "identity": "rdf232_127",
+      "subject": 127,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002854997552117963,
+      "ltsNextBestScore": 0.0028757051231925058,
+      "ltsViewScores": [
+        0.0028757051231925058,
+        0.003226753010176336,
+        0.0035898960702854562,
+        0.0030294639912622073,
+        0.002854997552117963
+      ],
+      "selectedPairwiseSampsonP95": 0.003897768997860858,
+      "downweightedLandmarks": 110,
+      "rawCrossViewCenteredRms": 0.041457345294907966,
+      "denoisedCrossViewCenteredRms": 0.04682585597038269
+    },
+    {
+      "identity": "rdf232_128",
+      "subject": 128,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002091361938144593,
+      "ltsNextBestScore": 0.0023147816672274705,
+      "ltsViewScores": [
+        0.0025162074984897828,
+        0.002783636763699463,
+        0.002819374887885899,
+        0.0023147816672274705,
+        0.002091361938144593
+      ],
+      "selectedPairwiseSampsonP95": 0.0029730395444737714,
+      "downweightedLandmarks": 89,
+      "rawCrossViewCenteredRms": 0.035778096609267285,
+      "denoisedCrossViewCenteredRms": 0.03781583160161972
+    },
+    {
+      "identity": "rdf232_129",
+      "subject": 129,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0029346233916445856,
+      "ltsNextBestScore": 0.0031791834658306656,
+      "ltsViewScores": [
+        0.0031791834658306656,
+        0.0037479417921688386,
+        0.0040994625545751244,
+        0.0032175200502755122,
+        0.0029346233916445856
+      ],
+      "selectedPairwiseSampsonP95": 0.005348336117545601,
+      "downweightedLandmarks": 141,
+      "rawCrossViewCenteredRms": 0.023744279144848383,
+      "denoisedCrossViewCenteredRms": 0.0280664823949337
+    },
+    {
+      "identity": "rdf232_130",
+      "subject": 130,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022269911074167107,
+      "ltsNextBestScore": 0.002385694287284468,
+      "ltsViewScores": [
+        0.002972187159005775,
+        0.00313060221787664,
+        0.0028564287878367067,
+        0.002385694287284468,
+        0.0022269911074167107
+      ],
+      "selectedPairwiseSampsonP95": 0.004520887567257552,
+      "downweightedLandmarks": 101,
+      "rawCrossViewCenteredRms": 0.0320834293519924,
+      "denoisedCrossViewCenteredRms": 0.03675159439444542
+    },
+    {
+      "identity": "rdf232_131",
+      "subject": 131,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.00317427201783191,
+      "ltsNextBestScore": 0.0033284943243574202,
+      "ltsViewScores": [
+        0.003382859970414942,
+        0.004104341691042029,
+        0.004583008192456035,
+        0.0033284943243574202,
+        0.00317427201783191
+      ],
+      "selectedPairwiseSampsonP95": 0.006159356073411718,
+      "downweightedLandmarks": 106,
+      "rawCrossViewCenteredRms": 0.027156910215264653,
+      "denoisedCrossViewCenteredRms": 0.030271299183368683
+    },
+    {
+      "identity": "rdf232_132",
+      "subject": 132,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0027935533461798208,
+      "ltsNextBestScore": 0.0028713590111662276,
+      "ltsViewScores": [
+        0.0032791632334553547,
+        0.0031319936493163342,
+        0.0027935533461798208,
+        0.0028713590111662276,
+        0.0030927849367238
+      ],
+      "selectedPairwiseSampsonP95": 0.00412373411115046,
+      "downweightedLandmarks": 105,
+      "rawCrossViewCenteredRms": 0.032020702330474465,
+      "denoisedCrossViewCenteredRms": 0.03559025004506111
+    },
+    {
+      "identity": "rdf232_134",
+      "subject": 134,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0023858484180880675,
+      "ltsNextBestScore": 0.003307966448910111,
+      "ltsViewScores": [
+        0.003307966448910111,
+        0.0023858484180880675,
+        0.004259604398214895,
+        0.004106697010773363,
+        0.004606720030000411
+      ],
+      "selectedPairwiseSampsonP95": 0.0047293146475626095,
+      "downweightedLandmarks": 94,
+      "rawCrossViewCenteredRms": 0.028502307628467213,
+      "denoisedCrossViewCenteredRms": 0.039837419986724854
+    },
+    {
+      "identity": "rdf232_135",
+      "subject": 135,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.001786034291940625,
+      "ltsNextBestScore": 0.0023700191642708557,
+      "ltsViewScores": [
+        0.003449684480239991,
+        0.0033479607465559825,
+        0.003135720276194224,
+        0.0023700191642708557,
+        0.001786034291940625
+      ],
+      "selectedPairwiseSampsonP95": 0.0036771335963576273,
+      "downweightedLandmarks": 99,
+      "rawCrossViewCenteredRms": 0.02922677457888568,
+      "denoisedCrossViewCenteredRms": 0.032488953322172165
+    },
+    {
+      "identity": "rdf232_136",
+      "subject": 136,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0023699021972433667,
+      "ltsNextBestScore": 0.0024021008975182306,
+      "ltsViewScores": [
+        0.0024021008975182306,
+        0.002642315220914834,
+        0.002735592732101767,
+        0.002506178131521617,
+        0.0023699021972433667
+      ],
+      "selectedPairwiseSampsonP95": 0.003636241526277933,
+      "downweightedLandmarks": 112,
+      "rawCrossViewCenteredRms": 0.030163680636129748,
+      "denoisedCrossViewCenteredRms": 0.030328623950481415
+    },
+    {
+      "identity": "rdf232_137",
+      "subject": 137,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002308451024661647,
+      "ltsNextBestScore": 0.0027190373581876346,
+      "ltsViewScores": [
+        0.0027190373581876346,
+        0.00371687417792813,
+        0.0034312014458134908,
+        0.0032126241678559933,
+        0.002308451024661647
+      ],
+      "selectedPairwiseSampsonP95": 0.005163556467839079,
+      "downweightedLandmarks": 139,
+      "rawCrossViewCenteredRms": 0.031932398950852696,
+      "denoisedCrossViewCenteredRms": 0.04329390823841095
+    },
+    {
+      "identity": "rdf232_138",
+      "subject": 138,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0026894025383293672,
+      "ltsNextBestScore": 0.002720389909479977,
+      "ltsViewScores": [
+        0.0026894025383293672,
+        0.0028393808759635706,
+        0.002853272373090751,
+        0.00299362785630047,
+        0.002720389909479977
+      ],
+      "selectedPairwiseSampsonP95": 0.00423712538917822,
+      "downweightedLandmarks": 113,
+      "rawCrossViewCenteredRms": 0.030861703374338086,
+      "denoisedCrossViewCenteredRms": 0.03235069662332535
+    },
+    {
+      "identity": "rdf232_139",
+      "subject": 139,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002147562120120675,
+      "ltsNextBestScore": 0.002371007855873125,
+      "ltsViewScores": [
+        0.0025998095537097783,
+        0.0028859519386714542,
+        0.0028681692149302184,
+        0.002371007855873125,
+        0.002147562120120675
+      ],
+      "selectedPairwiseSampsonP95": 0.0035535535343225095,
+      "downweightedLandmarks": 136,
+      "rawCrossViewCenteredRms": 0.032316231663565446,
+      "denoisedCrossViewCenteredRms": 0.040254857391119
+    },
+    {
+      "identity": "rdf232_140",
+      "subject": 140,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002594641979980019,
+      "ltsNextBestScore": 0.0026512925357498962,
+      "ltsViewScores": [
+        0.0026512925357498962,
+        0.0034177004872304514,
+        0.003795561346018211,
+        0.0027809281311827563,
+        0.002594641979980019
+      ],
+      "selectedPairwiseSampsonP95": 0.004016425052795624,
+      "downweightedLandmarks": 115,
+      "rawCrossViewCenteredRms": 0.024570837816183154,
+      "denoisedCrossViewCenteredRms": 0.026762891560792923
+    },
+    {
+      "identity": "rdf232_141",
+      "subject": 141,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002470670330826063,
+      "ltsNextBestScore": 0.002742160609503091,
+      "ltsViewScores": [
+        0.002742160609503091,
+        0.0029401978039702552,
+        0.0029951335212041793,
+        0.002470670330826063,
+        0.003044247876018297
+      ],
+      "selectedPairwiseSampsonP95": 0.0050386250823935665,
+      "downweightedLandmarks": 139,
+      "rawCrossViewCenteredRms": 0.030245840456522788,
+      "denoisedCrossViewCenteredRms": 0.03692588582634926
+    },
+    {
+      "identity": "rdf232_142",
+      "subject": 142,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.003150712606881612,
+      "ltsNextBestScore": 0.00323925387836003,
+      "ltsViewScores": [
+        0.003150712606881612,
+        0.0033195662000809496,
+        0.0032737703932720257,
+        0.00323925387836003,
+        0.003317542958469957
+      ],
+      "selectedPairwiseSampsonP95": 0.005623688807222146,
+      "downweightedLandmarks": 113,
+      "rawCrossViewCenteredRms": 0.02981821541553171,
+      "denoisedCrossViewCenteredRms": 0.03414755314588547
+    },
+    {
+      "identity": "rdf232_144",
+      "subject": 144,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0029852933914832295,
+      "ltsNextBestScore": 0.003218439459450121,
+      "ltsViewScores": [
+        0.00356631523008297,
+        0.003218439459450121,
+        0.0033268058624941967,
+        0.003445351596409026,
+        0.0029852933914832295
+      ],
+      "selectedPairwiseSampsonP95": 0.005009162677641504,
+      "downweightedLandmarks": 84,
+      "rawCrossViewCenteredRms": 0.03238555469558028,
+      "denoisedCrossViewCenteredRms": 0.04732271283864975
+    },
+    {
+      "identity": "rdf232_145",
+      "subject": 145,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022701379742906414,
+      "ltsNextBestScore": 0.0023804206876131616,
+      "ltsViewScores": [
+        0.0032300954243056172,
+        0.003593924744494427,
+        0.003569396044728948,
+        0.0023804206876131616,
+        0.0022701379742906414
+      ],
+      "selectedPairwiseSampsonP95": 0.003285593218278727,
+      "downweightedLandmarks": 137,
+      "rawCrossViewCenteredRms": 0.02918048307375147,
+      "denoisedCrossViewCenteredRms": 0.03271805867552757
+    },
+    {
+      "identity": "rdf232_146",
+      "subject": 146,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0023773703269000506,
+      "ltsNextBestScore": 0.00304659055008172,
+      "ltsViewScores": [
+        0.003577975506212498,
+        0.0039391938416602525,
+        0.0042586669724005415,
+        0.0023773703269000506,
+        0.00304659055008172
+      ],
+      "selectedPairwiseSampsonP95": 0.005181726209509034,
+      "downweightedLandmarks": 98,
+      "rawCrossViewCenteredRms": 0.03337498147280249,
+      "denoisedCrossViewCenteredRms": 0.03527180105447769
+    },
+    {
+      "identity": "rdf232_148",
+      "subject": 148,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0020363709191351595,
+      "ltsNextBestScore": 0.0020468226201257505,
+      "ltsViewScores": [
+        0.002543228628183095,
+        0.0028025232544273606,
+        0.0026666587372514805,
+        0.0020468226201257505,
+        0.0020363709191351595
+      ],
+      "selectedPairwiseSampsonP95": 0.004244475587087992,
+      "downweightedLandmarks": 132,
+      "rawCrossViewCenteredRms": 0.031055680586769076,
+      "denoisedCrossViewCenteredRms": 0.03344310075044632
+    },
+    {
+      "identity": "rdf232_149",
+      "subject": 149,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002338955254055977,
+      "ltsNextBestScore": 0.0029570716187925167,
+      "ltsViewScores": [
+        0.002338955254055977,
+        0.0032834532824337764,
+        0.0030472677642363164,
+        0.0030841219263860655,
+        0.0029570716187925167
+      ],
+      "selectedPairwiseSampsonP95": 0.003734183832057246,
+      "downweightedLandmarks": 137,
+      "rawCrossViewCenteredRms": 0.028629545462250324,
+      "denoisedCrossViewCenteredRms": 0.04023352637887001
+    },
+    {
+      "identity": "rdf232_150",
+      "subject": 150,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002772323432336331,
+      "ltsNextBestScore": 0.0028541805812458305,
+      "ltsViewScores": [
+        0.003363757969393285,
+        0.004381038784911216,
+        0.004009226065654717,
+        0.0028541805812458305,
+        0.002772323432336331
+      ],
+      "selectedPairwiseSampsonP95": 0.0055972775774571154,
+      "downweightedLandmarks": 124,
+      "rawCrossViewCenteredRms": 0.027871384018749147,
+      "denoisedCrossViewCenteredRms": 0.03331546112895012
+    },
+    {
+      "identity": "rdf232_151",
+      "subject": 151,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002351884648975929,
+      "ltsNextBestScore": 0.0025975156561335033,
+      "ltsViewScores": [
+        0.003070620035686661,
+        0.00305271770882375,
+        0.0030828245451983843,
+        0.002351884648975929,
+        0.0025975156561335033
+      ],
+      "selectedPairwiseSampsonP95": 0.0053287074430270085,
+      "downweightedLandmarks": 96,
+      "rawCrossViewCenteredRms": 0.026056001599069876,
+      "denoisedCrossViewCenteredRms": 0.030557984486222267
+    },
+    {
+      "identity": "rdf232_152",
+      "subject": 152,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0030644148925770285,
+      "ltsNextBestScore": 0.0031477902462729098,
+      "ltsViewScores": [
+        0.0030644148925770285,
+        0.0031477902462729098,
+        0.003871413933307349,
+        0.0035112430840905486,
+        0.003427738780698313
+      ],
+      "selectedPairwiseSampsonP95": 0.006387784095516414,
+      "downweightedLandmarks": 134,
+      "rawCrossViewCenteredRms": 0.02931447162070551,
+      "denoisedCrossViewCenteredRms": 0.03414473682641983
+    },
+    {
+      "identity": "rdf232_153",
+      "subject": 153,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0028081760193716192,
+      "ltsNextBestScore": 0.003087335337714284,
+      "ltsViewScores": [
+        0.003087335337714284,
+        0.0028081760193716192,
+        0.0036814704496628643,
+        0.0032792058678091903,
+        0.0035706780179386812
+      ],
+      "selectedPairwiseSampsonP95": 0.0041543384893700875,
+      "downweightedLandmarks": 133,
+      "rawCrossViewCenteredRms": 0.03161492859326362,
+      "denoisedCrossViewCenteredRms": 0.03386534005403519
+    },
+    {
+      "identity": "rdf232_154",
+      "subject": 154,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002748344994740789,
+      "ltsNextBestScore": 0.0028179169302384455,
+      "ltsViewScores": [
+        0.002748344994740789,
+        0.00328887074962066,
+        0.003703712145316734,
+        0.0030701544321972783,
+        0.0028179169302384455
+      ],
+      "selectedPairwiseSampsonP95": 0.0047375352406110035,
+      "downweightedLandmarks": 96,
+      "rawCrossViewCenteredRms": 0.03447894402125254,
+      "denoisedCrossViewCenteredRms": 0.03749491274356842
+    },
+    {
+      "identity": "rdf232_155",
+      "subject": 155,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0018805246561009166,
+      "ltsNextBestScore": 0.002686508265417573,
+      "ltsViewScores": [
+        0.002686508265417573,
+        0.0027618476609653103,
+        0.0018805246561009166,
+        0.0028893345838430073,
+        0.0028832274702929634
+      ],
+      "selectedPairwiseSampsonP95": 0.0037415382906472745,
+      "downweightedLandmarks": 131,
+      "rawCrossViewCenteredRms": 0.027456006976972407,
+      "denoisedCrossViewCenteredRms": 0.032379910349845886
+    },
+    {
+      "identity": "rdf232_156",
+      "subject": 156,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0028452078330747266,
+      "ltsNextBestScore": 0.0032309104084312203,
+      "ltsViewScores": [
+        0.003262171559017561,
+        0.003457698555733508,
+        0.003649516429338725,
+        0.0032309104084312203,
+        0.0028452078330747266
+      ],
+      "selectedPairwiseSampsonP95": 0.004178998789567385,
+      "downweightedLandmarks": 110,
+      "rawCrossViewCenteredRms": 0.031784722212300685,
+      "denoisedCrossViewCenteredRms": 0.03634228557348251
+    },
+    {
+      "identity": "rdf232_157",
+      "subject": 157,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002832877036917739,
+      "ltsNextBestScore": 0.0030606979085978083,
+      "ltsViewScores": [
+        0.004494299802879892,
+        0.0042779935092241515,
+        0.003949794738626463,
+        0.002832877036917739,
+        0.0030606979085978083
+      ],
+      "selectedPairwiseSampsonP95": 0.00620594125721505,
+      "downweightedLandmarks": 100,
+      "rawCrossViewCenteredRms": 0.026433012030330126,
+      "denoisedCrossViewCenteredRms": 0.027807580307126045
+    },
+    {
+      "identity": "rdf232_158",
+      "subject": 158,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0029047584661078523,
+      "ltsNextBestScore": 0.0029481267039235086,
+      "ltsViewScores": [
+        0.0029047584661078523,
+        0.0029481267039235086,
+        0.004026874062284568,
+        0.0034731777327657184,
+        0.003458941167709589
+      ],
+      "selectedPairwiseSampsonP95": 0.004006443190181113,
+      "downweightedLandmarks": 127,
+      "rawCrossViewCenteredRms": 0.032331148471634534,
+      "denoisedCrossViewCenteredRms": 0.03580932691693306
+    },
+    {
+      "identity": "rdf232_159",
+      "subject": 159,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0026231499420894516,
+      "ltsNextBestScore": 0.0032310067443749703,
+      "ltsViewScores": [
+        0.003265150950043313,
+        0.0032310067443749703,
+        0.0026231499420894516,
+        0.003243102478851233,
+        0.0033080383980792485
+      ],
+      "selectedPairwiseSampsonP95": 0.004565437293426707,
+      "downweightedLandmarks": 96,
+      "rawCrossViewCenteredRms": 0.02873042236728105,
+      "denoisedCrossViewCenteredRms": 0.029460547491908073
+    },
+    {
+      "identity": "rdf232_160",
+      "subject": 160,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0031926373980988272,
+      "ltsNextBestScore": 0.0032196699209249297,
+      "ltsViewScores": [
+        0.0031926373980988272,
+        0.00362381733207944,
+        0.0032196699209249297,
+        0.0033550216153443824,
+        0.003820710728716167
+      ],
+      "selectedPairwiseSampsonP95": 0.005054733730584257,
+      "downweightedLandmarks": 72,
+      "rawCrossViewCenteredRms": 0.03272260546483317,
+      "denoisedCrossViewCenteredRms": 0.03822843357920647
+    },
+    {
+      "identity": "rdf232_162",
+      "subject": 162,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0023849667180155286,
+      "ltsNextBestScore": 0.0035577552339314117,
+      "ltsViewScores": [
+        0.0040058735912929045,
+        0.0035577552339314117,
+        0.004190818935235035,
+        0.0023849667180155286,
+        0.003583648926900903
+      ],
+      "selectedPairwiseSampsonP95": 0.004353475720268761,
+      "downweightedLandmarks": 175,
+      "rawCrossViewCenteredRms": 0.031204945315716475,
+      "denoisedCrossViewCenteredRms": 0.035433411598205566
+    },
+    {
+      "identity": "rdf232_163",
+      "subject": 163,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002670055696995531,
+      "ltsNextBestScore": 0.003071746756043406,
+      "ltsViewScores": [
+        0.003071746756043406,
+        0.0036003623798701112,
+        0.003716033953380002,
+        0.003470666683216454,
+        0.002670055696995531
+      ],
+      "selectedPairwiseSampsonP95": 0.005262722190175679,
+      "downweightedLandmarks": 104,
+      "rawCrossViewCenteredRms": 0.02846122902234688,
+      "denoisedCrossViewCenteredRms": 0.03032783605158329
+    },
+    {
+      "identity": "rdf232_164",
+      "subject": 164,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0019938855245658508,
+      "ltsNextBestScore": 0.0022182119207135396,
+      "ltsViewScores": [
+        0.0019938855245658508,
+        0.00260153193138236,
+        0.0024808534402574675,
+        0.002871783966892976,
+        0.0022182119207135396
+      ],
+      "selectedPairwiseSampsonP95": 0.0026306015370093014,
+      "downweightedLandmarks": 130,
+      "rawCrossViewCenteredRms": 0.03841685099672098,
+      "denoisedCrossViewCenteredRms": 0.04523284360766411
+    },
+    {
+      "identity": "rdf232_165",
+      "subject": 165,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.003466400526747318,
+      "ltsNextBestScore": 0.00448724922747517,
+      "ltsViewScores": [
+        0.004537001732922313,
+        0.0049354856034621196,
+        0.005370566253118527,
+        0.003466400526747318,
+        0.00448724922747517
+      ],
+      "selectedPairwiseSampsonP95": 0.005385315257458932,
+      "downweightedLandmarks": 120,
+      "rawCrossViewCenteredRms": 0.03730207727773828,
+      "denoisedCrossViewCenteredRms": 0.04120146483182907
+    },
+    {
+      "identity": "rdf232_166",
+      "subject": 166,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0024839882314851786,
+      "ltsNextBestScore": 0.0034435182617470208,
+      "ltsViewScores": [
+        0.0024839882314851786,
+        0.0034435182617470208,
+        0.004253555593722289,
+        0.003603116857738686,
+        0.003464590358807479
+      ],
+      "selectedPairwiseSampsonP95": 0.004176194333597062,
+      "downweightedLandmarks": 121,
+      "rawCrossViewCenteredRms": 0.0302455383706881,
+      "denoisedCrossViewCenteredRms": 0.03866777941584587
+    },
+    {
+      "identity": "rdf232_167",
+      "subject": 167,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022616771060938617,
+      "ltsNextBestScore": 0.0030315018783986995,
+      "ltsViewScores": [
+        0.0036249981664911403,
+        0.003777389023664811,
+        0.004099574398058558,
+        0.0030315018783986995,
+        0.0022616771060938617
+      ],
+      "selectedPairwiseSampsonP95": 0.0034693280047968255,
+      "downweightedLandmarks": 132,
+      "rawCrossViewCenteredRms": 0.03936252126183918,
+      "denoisedCrossViewCenteredRms": 0.041474927216768265
+    },
+    {
+      "identity": "rdf232_168",
+      "subject": 168,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0017392284534282602,
+      "ltsNextBestScore": 0.0028392479016770083,
+      "ltsViewScores": [
+        0.0017392284534282602,
+        0.00290981928714614,
+        0.0033152222871529096,
+        0.0032052455834084073,
+        0.0028392479016770083
+      ],
+      "selectedPairwiseSampsonP95": 0.0034716031870852117,
+      "downweightedLandmarks": 152,
+      "rawCrossViewCenteredRms": 0.028085624845048077,
+      "denoisedCrossViewCenteredRms": 0.03753085434436798
+    },
+    {
+      "identity": "rdf232_169",
+      "subject": 169,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002318595833033029,
+      "ltsNextBestScore": 0.0032342244247505958,
+      "ltsViewScores": [
+        0.003857619764741205,
+        0.004011775863405405,
+        0.0032342244247505958,
+        0.002318595833033029,
+        0.003368600868333955
+      ],
+      "selectedPairwiseSampsonP95": 0.0032984660757441222,
+      "downweightedLandmarks": 124,
+      "rawCrossViewCenteredRms": 0.03145776500707491,
+      "denoisedCrossViewCenteredRms": 0.034741465002298355
+    },
+    {
+      "identity": "rdf232_170",
+      "subject": 170,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0030875490573279538,
+      "ltsNextBestScore": 0.0032193207572233378,
+      "ltsViewScores": [
+        0.0030875490573279538,
+        0.003226724561192846,
+        0.004067288679355731,
+        0.0037294753279089963,
+        0.0032193207572233378
+      ],
+      "selectedPairwiseSampsonP95": 0.005449446887595363,
+      "downweightedLandmarks": 119,
+      "rawCrossViewCenteredRms": 0.02768972424040699,
+      "denoisedCrossViewCenteredRms": 0.04346166551113129
+    },
+    {
+      "identity": "rdf232_171",
+      "subject": 171,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0030611114499192473,
+      "ltsNextBestScore": 0.0032722382923125277,
+      "ltsViewScores": [
+        0.0032722382923125277,
+        0.003532628373829972,
+        0.0030611114499192473,
+        0.00385020594814461,
+        0.0035016975284792974
+      ],
+      "selectedPairwiseSampsonP95": 0.0048164052158459585,
+      "downweightedLandmarks": 92,
+      "rawCrossViewCenteredRms": 0.03379016976904152,
+      "denoisedCrossViewCenteredRms": 0.0372215211391449
+    },
+    {
+      "identity": "rdf232_172",
+      "subject": 172,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0023722666324518414,
+      "ltsNextBestScore": 0.002909677177787892,
+      "ltsViewScores": [
+        0.0029963990444205886,
+        0.0032985814720091545,
+        0.002909677177787892,
+        0.0032065341068866493,
+        0.0023722666324518414
+      ],
+      "selectedPairwiseSampsonP95": 0.0035524709169086816,
+      "downweightedLandmarks": 103,
+      "rawCrossViewCenteredRms": 0.029426274578480578,
+      "denoisedCrossViewCenteredRms": 0.03656849265098572
+    },
+    {
+      "identity": "rdf232_173",
+      "subject": 173,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.003166163246595233,
+      "ltsNextBestScore": 0.004109494577116103,
+      "ltsViewScores": [
+        0.003166163246595233,
+        0.0044120484331785885,
+        0.004717779174504687,
+        0.004215289586518539,
+        0.004109494577116103
+      ],
+      "selectedPairwiseSampsonP95": 0.004473481339414461,
+      "downweightedLandmarks": 78,
+      "rawCrossViewCenteredRms": 0.032035706566854935,
+      "denoisedCrossViewCenteredRms": 0.041504401713609695
+    },
+    {
+      "identity": "rdf232_174",
+      "subject": 174,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0023240059060844567,
+      "ltsNextBestScore": 0.0030025600884977604,
+      "ltsViewScores": [
+        0.0031221566105365545,
+        0.003206631886464625,
+        0.0031462544856086182,
+        0.0030025600884977604,
+        0.0023240059060844567
+      ],
+      "selectedPairwiseSampsonP95": 0.004287372589112332,
+      "downweightedLandmarks": 98,
+      "rawCrossViewCenteredRms": 0.03640018580914071,
+      "denoisedCrossViewCenteredRms": 0.041356444358825684
+    },
+    {
+      "identity": "rdf232_176",
+      "subject": 176,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0019799886035924297,
+      "ltsNextBestScore": 0.002412668372382853,
+      "ltsViewScores": [
+        0.0026923689091214835,
+        0.0029586685788106503,
+        0.0030871428164833898,
+        0.002412668372382853,
+        0.0019799886035924297
+      ],
+      "selectedPairwiseSampsonP95": 0.003395878421775118,
+      "downweightedLandmarks": 101,
+      "rawCrossViewCenteredRms": 0.029380773193019218,
+      "denoisedCrossViewCenteredRms": 0.031171871349215508
+    },
+    {
+      "identity": "rdf232_177",
+      "subject": 177,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0018985791265212339,
+      "ltsNextBestScore": 0.0022587304870465646,
+      "ltsViewScores": [
+        0.0018985791265212339,
+        0.0022587304870465646,
+        0.0026393298954657494,
+        0.00255800133146906,
+        0.0026179796287527073
+      ],
+      "selectedPairwiseSampsonP95": 0.00351488910793236,
+      "downweightedLandmarks": 117,
+      "rawCrossViewCenteredRms": 0.02853309408768415,
+      "denoisedCrossViewCenteredRms": 0.027494871988892555
+    },
+    {
+      "identity": "rdf232_178",
+      "subject": 178,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0037304413077750356,
+      "ltsNextBestScore": 0.003793733319343555,
+      "ltsViewScores": [
+        0.003793733319343555,
+        0.0045559267862949615,
+        0.00442809691352165,
+        0.0037304413077750356,
+        0.00395482748541927
+      ],
+      "selectedPairwiseSampsonP95": 0.006409170188322665,
+      "downweightedLandmarks": 76,
+      "rawCrossViewCenteredRms": 0.032058804274383,
+      "denoisedCrossViewCenteredRms": 0.035042714327573776
+    },
+    {
+      "identity": "rdf232_179",
+      "subject": 179,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0017994071967942444,
+      "ltsNextBestScore": 0.00289872346507051,
+      "ltsViewScores": [
+        0.0017994071967942444,
+        0.00289872346507051,
+        0.003004410699935628,
+        0.003023746767266406,
+        0.002921444170139804
+      ],
+      "selectedPairwiseSampsonP95": 0.003902788685611051,
+      "downweightedLandmarks": 109,
+      "rawCrossViewCenteredRms": 0.026407834415223753,
+      "denoisedCrossViewCenteredRms": 0.03270280361175537
+    },
+    {
+      "identity": "rdf232_180",
+      "subject": 180,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002202891521815955,
+      "ltsNextBestScore": 0.00289653120330793,
+      "ltsViewScores": [
+        0.0032749528879844315,
+        0.0035859579366156386,
+        0.003296991855769249,
+        0.00289653120330793,
+        0.002202891521815955
+      ],
+      "selectedPairwiseSampsonP95": 0.002625449982285987,
+      "downweightedLandmarks": 141,
+      "rawCrossViewCenteredRms": 0.025776640017648723,
+      "denoisedCrossViewCenteredRms": 0.027297453954815865
+    },
+    {
+      "identity": "rdf232_181",
+      "subject": 181,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002836745278679281,
+      "ltsNextBestScore": 0.003821221343147758,
+      "ltsViewScores": [
+        0.002836745278679281,
+        0.004393173985582098,
+        0.004065882049156914,
+        0.0042609451023965005,
+        0.003821221343147758
+      ],
+      "selectedPairwiseSampsonP95": 0.005292751647723143,
+      "downweightedLandmarks": 141,
+      "rawCrossViewCenteredRms": 0.03134346555911833,
+      "denoisedCrossViewCenteredRms": 0.03537927195429802
+    },
+    {
+      "identity": "rdf232_182",
+      "subject": 182,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0027310603208633094,
+      "ltsNextBestScore": 0.0027904784321686645,
+      "ltsViewScores": [
+        0.0027310603208633094,
+        0.00352026700489716,
+        0.0034908122737879643,
+        0.0029963348272231656,
+        0.0027904784321686645
+      ],
+      "selectedPairwiseSampsonP95": 0.004378994514935722,
+      "downweightedLandmarks": 121,
+      "rawCrossViewCenteredRms": 0.034525883222300206,
+      "denoisedCrossViewCenteredRms": 0.03731318935751915
+    },
+    {
+      "identity": "rdf232_183",
+      "subject": 183,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0030261510081000336,
+      "ltsNextBestScore": 0.0031989961036398714,
+      "ltsViewScores": [
+        0.00437940191575235,
+        0.004477688397714963,
+        0.004402028058401894,
+        0.0030261510081000336,
+        0.0031989961036398714
+      ],
+      "selectedPairwiseSampsonP95": 0.006459638983255879,
+      "downweightedLandmarks": 112,
+      "rawCrossViewCenteredRms": 0.030160105061706903,
+      "denoisedCrossViewCenteredRms": 0.036489635705947876
+    },
+    {
+      "identity": "rdf232_184",
+      "subject": 184,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0018529461688538847,
+      "ltsNextBestScore": 0.0026038650531428945,
+      "ltsViewScores": [
+        0.0018529461688538847,
+        0.0026038650531428945,
+        0.0029982781324410374,
+        0.0027269180010507967,
+        0.00288888993497028
+      ],
+      "selectedPairwiseSampsonP95": 0.003315972438800698,
+      "downweightedLandmarks": 119,
+      "rawCrossViewCenteredRms": 0.03073813266776468,
+      "denoisedCrossViewCenteredRms": 0.03278103470802307
+    },
+    {
+      "identity": "rdf232_185",
+      "subject": 185,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.003120825593538866,
+      "ltsNextBestScore": 0.003789166436693941,
+      "ltsViewScores": [
+        0.004490153779375814,
+        0.005315797082906848,
+        0.005290068178233477,
+        0.003120825593538866,
+        0.003789166436693941
+      ],
+      "selectedPairwiseSampsonP95": 0.006282266861509952,
+      "downweightedLandmarks": 104,
+      "rawCrossViewCenteredRms": 0.0293026210508015,
+      "denoisedCrossViewCenteredRms": 0.03320065513253212
+    },
+    {
+      "identity": "rdf232_186",
+      "subject": 186,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0023675881198727973,
+      "ltsNextBestScore": 0.002631241884819555,
+      "ltsViewScores": [
+        0.0023675881198727973,
+        0.0030528919170548104,
+        0.0035580644154906945,
+        0.003437226998234079,
+        0.002631241884819555
+      ],
+      "selectedPairwiseSampsonP95": 0.005886364837957868,
+      "downweightedLandmarks": 122,
+      "rawCrossViewCenteredRms": 0.02981485518167147,
+      "denoisedCrossViewCenteredRms": 0.03641882911324501
+    },
+    {
+      "identity": "rdf232_187",
+      "subject": 187,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0029122667183454393,
+      "ltsNextBestScore": 0.003120027229455837,
+      "ltsViewScores": [
+        0.0029122667183454393,
+        0.0034118505833063174,
+        0.0034069267443978344,
+        0.0035716471057226228,
+        0.003120027229455837
+      ],
+      "selectedPairwiseSampsonP95": 0.005283381948172277,
+      "downweightedLandmarks": 126,
+      "rawCrossViewCenteredRms": 0.029378674643492766,
+      "denoisedCrossViewCenteredRms": 0.030628038570284843
+    },
+    {
+      "identity": "rdf232_188",
+      "subject": 188,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022270868166205486,
+      "ltsNextBestScore": 0.00289832206526652,
+      "ltsViewScores": [
+        0.00289832206526652,
+        0.003758413849466337,
+        0.0035667598009266293,
+        0.0031827602258409637,
+        0.0022270868166205486
+      ],
+      "selectedPairwiseSampsonP95": 0.003801272226205136,
+      "downweightedLandmarks": 123,
+      "rawCrossViewCenteredRms": 0.030848756907940977,
+      "denoisedCrossViewCenteredRms": 0.037468552589416504
+    },
+    {
+      "identity": "rdf232_189",
+      "subject": 189,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0032569644849254607,
+      "ltsNextBestScore": 0.0035686035081518726,
+      "ltsViewScores": [
+        0.0038695278802632757,
+        0.0042960615117927144,
+        0.00440458706748883,
+        0.0032569644849254607,
+        0.0035686035081518726
+      ],
+      "selectedPairwiseSampsonP95": 0.006418658003249315,
+      "downweightedLandmarks": 90,
+      "rawCrossViewCenteredRms": 0.03499186976259185,
+      "denoisedCrossViewCenteredRms": 0.03877194970846176
+    },
+    {
+      "identity": "rdf232_190",
+      "subject": 190,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0031091604958687694,
+      "ltsNextBestScore": 0.0038603254743322366,
+      "ltsViewScores": [
+        0.0038603254743322366,
+        0.004488682077489414,
+        0.005061038958204729,
+        0.004509873732849509,
+        0.0031091604958687694
+      ],
+      "selectedPairwiseSampsonP95": 0.006527958487591356,
+      "downweightedLandmarks": 149,
+      "rawCrossViewCenteredRms": 0.03010142575711823,
+      "denoisedCrossViewCenteredRms": 0.037049442529678345
+    },
+    {
+      "identity": "rdf232_191",
+      "subject": 191,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0025533084848072814,
+      "ltsNextBestScore": 0.002756566496678515,
+      "ltsViewScores": [
+        0.0025533084848072814,
+        0.002756566496678515,
+        0.0032541295220844375,
+        0.002960896781621287,
+        0.003243441702467487
+      ],
+      "selectedPairwiseSampsonP95": 0.004210257166290336,
+      "downweightedLandmarks": 126,
+      "rawCrossViewCenteredRms": 0.02735743783532453,
+      "denoisedCrossViewCenteredRms": 0.031410716474056244
+    },
+    {
+      "identity": "rdf232_192",
+      "subject": 192,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0018755540611035822,
+      "ltsNextBestScore": 0.0024114522327840036,
+      "ltsViewScores": [
+        0.0026885809099312153,
+        0.0030774318336587734,
+        0.002846790528016496,
+        0.0024114522327840036,
+        0.0018755540611035822
+      ],
+      "selectedPairwiseSampsonP95": 0.0028564808572442667,
+      "downweightedLandmarks": 130,
+      "rawCrossViewCenteredRms": 0.02942093232618018,
+      "denoisedCrossViewCenteredRms": 0.02965584211051464
+    },
+    {
+      "identity": "rdf232_193",
+      "subject": 193,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.00227818732667151,
+      "ltsNextBestScore": 0.0034306980808631307,
+      "ltsViewScores": [
+        0.0034306980808631307,
+        0.00227818732667151,
+        0.004037941634457876,
+        0.004069194278218328,
+        0.0034752996684171136
+      ],
+      "selectedPairwiseSampsonP95": 0.005228019481260134,
+      "downweightedLandmarks": 93,
+      "rawCrossViewCenteredRms": 0.029993096328943862,
+      "denoisedCrossViewCenteredRms": 0.03278420865535736
+    },
+    {
+      "identity": "rdf232_194",
+      "subject": 194,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0020333659067619018,
+      "ltsNextBestScore": 0.00241854855244625,
+      "ltsViewScores": [
+        0.002548610309224037,
+        0.0028272783316199515,
+        0.0027680292802427014,
+        0.00241854855244625,
+        0.0020333659067619018
+      ],
+      "selectedPairwiseSampsonP95": 0.0032253343836017474,
+      "downweightedLandmarks": 108,
+      "rawCrossViewCenteredRms": 0.02678740925432132,
+      "denoisedCrossViewCenteredRms": 0.02801111713051796
+    },
+    {
+      "identity": "rdf232_195",
+      "subject": 195,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0026933842333560468,
+      "ltsNextBestScore": 0.002771090536203612,
+      "ltsViewScores": [
+        0.0034864222349869508,
+        0.003897817464178145,
+        0.0036543130463377333,
+        0.0026933842333560468,
+        0.002771090536203612
+      ],
+      "selectedPairwiseSampsonP95": 0.004636127427700156,
+      "downweightedLandmarks": 93,
+      "rawCrossViewCenteredRms": 0.037048954306350024,
+      "denoisedCrossViewCenteredRms": 0.04842387139797211
+    },
+    {
+      "identity": "rdf232_196",
+      "subject": 196,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002260400794431732,
+      "ltsNextBestScore": 0.0023856677012951983,
+      "ltsViewScores": [
+        0.002260400794431732,
+        0.00275695556523745,
+        0.0028416782980529454,
+        0.002741146536085387,
+        0.0023856677012951983
+      ],
+      "selectedPairwiseSampsonP95": 0.0035109474581011477,
+      "downweightedLandmarks": 104,
+      "rawCrossViewCenteredRms": 0.03290358191946346,
+      "denoisedCrossViewCenteredRms": 0.03661026060581207
+    },
+    {
+      "identity": "rdf232_197",
+      "subject": 197,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0033413802587223445,
+      "ltsNextBestScore": 0.003781528505461243,
+      "ltsViewScores": [
+        0.0033413802587223445,
+        0.00418322895777402,
+        0.004951785419664227,
+        0.003781528505461243,
+        0.004377705757187275
+      ],
+      "selectedPairwiseSampsonP95": 0.00568739416367933,
+      "downweightedLandmarks": 102,
+      "rawCrossViewCenteredRms": 0.02567087270058435,
+      "denoisedCrossViewCenteredRms": 0.03486185520887375
+    },
+    {
+      "identity": "rdf232_198",
+      "subject": 198,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0017310225829323355,
+      "ltsNextBestScore": 0.0019301709695626825,
+      "ltsViewScores": [
+        0.0029032653962496996,
+        0.0029535946476848813,
+        0.0024277607928502396,
+        0.0019301709695626825,
+        0.0017310225829323355
+      ],
+      "selectedPairwiseSampsonP95": 0.002933339523772422,
+      "downweightedLandmarks": 117,
+      "rawCrossViewCenteredRms": 0.02864239720315632,
+      "denoisedCrossViewCenteredRms": 0.042856696993112564
+    },
+    {
+      "identity": "rdf232_199",
+      "subject": 199,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022539611391957097,
+      "ltsNextBestScore": 0.0024788561809705087,
+      "ltsViewScores": [
+        0.0024788561809705087,
+        0.002670573331944942,
+        0.0031574145366674244,
+        0.002587152868283737,
+        0.0022539611391957097
+      ],
+      "selectedPairwiseSampsonP95": 0.004087884182368581,
+      "downweightedLandmarks": 104,
+      "rawCrossViewCenteredRms": 0.026896785779438426,
+      "denoisedCrossViewCenteredRms": 0.03496159240603447
+    },
+    {
+      "identity": "rdf232_200",
+      "subject": 200,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002558406127626608,
+      "ltsNextBestScore": 0.0026483045084231315,
+      "ltsViewScores": [
+        0.0026483045084231315,
+        0.002660732056630053,
+        0.003029255608809441,
+        0.002558406127626608,
+        0.0027260586655860858
+      ],
+      "selectedPairwiseSampsonP95": 0.004798539607376311,
+      "downweightedLandmarks": 114,
+      "rawCrossViewCenteredRms": 0.026687493560931617,
+      "denoisedCrossViewCenteredRms": 0.032057181000709534
+    },
+    {
+      "identity": "rdf232_201",
+      "subject": 201,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022853698857615594,
+      "ltsNextBestScore": 0.003109651962611646,
+      "ltsViewScores": [
+        0.0031877534129532677,
+        0.003109651962611646,
+        0.0032266289591763218,
+        0.0031798585355377147,
+        0.0022853698857615594
+      ],
+      "selectedPairwiseSampsonP95": 0.003670359490130284,
+      "downweightedLandmarks": 91,
+      "rawCrossViewCenteredRms": 0.02903945448115197,
+      "denoisedCrossViewCenteredRms": 0.03496169671416283
+    },
+    {
+      "identity": "rdf232_202",
+      "subject": 202,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0021910393831604696,
+      "ltsNextBestScore": 0.0032979669946444474,
+      "ltsViewScores": [
+        0.0032979669946444474,
+        0.003837873642830643,
+        0.0021910393831604696,
+        0.0033053489923039864,
+        0.003386770587661992
+      ],
+      "selectedPairwiseSampsonP95": 0.005098674557082267,
+      "downweightedLandmarks": 107,
+      "rawCrossViewCenteredRms": 0.02945549718759615,
+      "denoisedCrossViewCenteredRms": 0.031416408717632294
+    },
+    {
+      "identity": "rdf232_203",
+      "subject": 203,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0026096343129126546,
+      "ltsNextBestScore": 0.003012509879311687,
+      "ltsViewScores": [
+        0.0026096343129126546,
+        0.0035818272257955074,
+        0.003218036630112956,
+        0.003622539181347005,
+        0.003012509879311687
+      ],
+      "selectedPairwiseSampsonP95": 0.004684728094472985,
+      "downweightedLandmarks": 106,
+      "rawCrossViewCenteredRms": 0.029730050530351916,
+      "denoisedCrossViewCenteredRms": 0.03112359717488289
+    },
+    {
+      "identity": "rdf232_204",
+      "subject": 204,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0018956190572573767,
+      "ltsNextBestScore": 0.0020062897437591837,
+      "ltsViewScores": [
+        0.0018956190572573767,
+        0.002186006232829538,
+        0.0024937416306557727,
+        0.002406587277844223,
+        0.0020062897437591837
+      ],
+      "selectedPairwiseSampsonP95": 0.0030824615321427325,
+      "downweightedLandmarks": 149,
+      "rawCrossViewCenteredRms": 0.02309165019114759,
+      "denoisedCrossViewCenteredRms": 0.028190363198518753
+    },
+    {
+      "identity": "rdf232_205",
+      "subject": 205,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.002698986202726173,
+      "ltsNextBestScore": 0.003138681728225168,
+      "ltsViewScores": [
+        0.003138681728225168,
+        0.002698986202726173,
+        0.0034271913174344824,
+        0.003252541604944559,
+        0.0031488193758858634
+      ],
+      "selectedPairwiseSampsonP95": 0.005594429868892893,
+      "downweightedLandmarks": 123,
+      "rawCrossViewCenteredRms": 0.02995740931730651,
+      "denoisedCrossViewCenteredRms": 0.04153617471456528
+    },
+    {
+      "identity": "rdf232_206",
+      "subject": 206,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0017260127873083096,
+      "ltsNextBestScore": 0.0019275243266976137,
+      "ltsViewScores": [
+        0.002048435761740245,
+        0.0019621531412725027,
+        0.0017260127873083096,
+        0.002034485439084144,
+        0.0019275243266976137
+      ],
+      "selectedPairwiseSampsonP95": 0.004439166844861061,
+      "downweightedLandmarks": 141,
+      "rawCrossViewCenteredRms": 0.027359631304912032,
+      "denoisedCrossViewCenteredRms": 0.030129972845315933
+    },
+    {
+      "identity": "rdf232_207",
+      "subject": 207,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002412371274144769,
+      "ltsNextBestScore": 0.003589834519287218,
+      "ltsViewScores": [
+        0.002412371274144769,
+        0.0038382506752802255,
+        0.003997646740989218,
+        0.0042537260018992015,
+        0.003589834519287218
+      ],
+      "selectedPairwiseSampsonP95": 0.0035340878170937815,
+      "downweightedLandmarks": 94,
+      "rawCrossViewCenteredRms": 0.03522394864623481,
+      "denoisedCrossViewCenteredRms": 0.04216688498854637
+    },
+    {
+      "identity": "rdf232_208",
+      "subject": 208,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002797720471318219,
+      "ltsNextBestScore": 0.0031813207339386643,
+      "ltsViewScores": [
+        0.0043614958743319,
+        0.004067742548340338,
+        0.003687189135147044,
+        0.0031813207339386643,
+        0.002797720471318219
+      ],
+      "selectedPairwiseSampsonP95": 0.007172278371022148,
+      "downweightedLandmarks": 109,
+      "rawCrossViewCenteredRms": 0.03103695132448652,
+      "denoisedCrossViewCenteredRms": 0.03217880055308342
+    },
+    {
+      "identity": "rdf232_209",
+      "subject": 209,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0044098476031195055,
+      "ltsNextBestScore": 0.004472790250810218,
+      "ltsViewScores": [
+        0.0044098476031195055,
+        0.005655828863499398,
+        0.005322291936952762,
+        0.005673241255373996,
+        0.004472790250810218
+      ],
+      "selectedPairwiseSampsonP95": 0.007977576668279786,
+      "downweightedLandmarks": 113,
+      "rawCrossViewCenteredRms": 0.029511869618239317,
+      "denoisedCrossViewCenteredRms": 0.039079003036022186
+    },
+    {
+      "identity": "rdf232_210",
+      "subject": 210,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002598941929049121,
+      "ltsNextBestScore": 0.0027137976588580666,
+      "ltsViewScores": [
+        0.002598941929049121,
+        0.0032269865258302186,
+        0.0034577251442495,
+        0.0030510422516679702,
+        0.0027137976588580666
+      ],
+      "selectedPairwiseSampsonP95": 0.0036870775990937,
+      "downweightedLandmarks": 89,
+      "rawCrossViewCenteredRms": 0.029334726643912706,
+      "denoisedCrossViewCenteredRms": 0.033941470086574554
+    },
+    {
+      "identity": "rdf232_211",
+      "subject": 211,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0031678879653861086,
+      "ltsNextBestScore": 0.003194133039942221,
+      "ltsViewScores": [
+        0.003421150443945257,
+        0.0031678879653861086,
+        0.003194133039942221,
+        0.004004995345255787,
+        0.0040332215518768845
+      ],
+      "selectedPairwiseSampsonP95": 0.004435005333733352,
+      "downweightedLandmarks": 125,
+      "rawCrossViewCenteredRms": 0.03287447106040278,
+      "denoisedCrossViewCenteredRms": 0.03614235669374466
+    },
+    {
+      "identity": "rdf232_212",
+      "subject": 212,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0019623752003463044,
+      "ltsNextBestScore": 0.002073974657637729,
+      "ltsViewScores": [
+        0.0027250173785476647,
+        0.002797711039910593,
+        0.0019623752003463044,
+        0.002414090896445504,
+        0.002073974657637729
+      ],
+      "selectedPairwiseSampsonP95": 0.004747652587767238,
+      "downweightedLandmarks": 128,
+      "rawCrossViewCenteredRms": 0.02816946648802941,
+      "denoisedCrossViewCenteredRms": 0.0327957421541214
+    },
+    {
+      "identity": "rdf232_213",
+      "subject": 213,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.003585031912191106,
+      "ltsNextBestScore": 0.004096752202528621,
+      "ltsViewScores": [
+        0.0053082389775449814,
+        0.005627348928209578,
+        0.005623357519033736,
+        0.003585031912191106,
+        0.004096752202528621
+      ],
+      "selectedPairwiseSampsonP95": 0.008628652509956,
+      "downweightedLandmarks": 134,
+      "rawCrossViewCenteredRms": 0.032050879330470204,
+      "denoisedCrossViewCenteredRms": 0.035936061292886734
+    },
+    {
+      "identity": "rdf232_215",
+      "subject": 215,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.001925055415509275,
+      "ltsNextBestScore": 0.0020815435491770336,
+      "ltsViewScores": [
+        0.0020815435491770336,
+        0.0027441617088232034,
+        0.002679079751506431,
+        0.0025241755857318983,
+        0.001925055415509275
+      ],
+      "selectedPairwiseSampsonP95": 0.002664382936796069,
+      "downweightedLandmarks": 104,
+      "rawCrossViewCenteredRms": 0.03535991979020468,
+      "denoisedCrossViewCenteredRms": 0.03992178663611412
+    },
+    {
+      "identity": "rdf232_216",
+      "subject": 216,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002734032465384623,
+      "ltsNextBestScore": 0.0027614654179587647,
+      "ltsViewScores": [
+        0.002734032465384623,
+        0.004368930306056502,
+        0.004351431380324187,
+        0.004112993883265375,
+        0.0027614654179587647
+      ],
+      "selectedPairwiseSampsonP95": 0.006524700393175986,
+      "downweightedLandmarks": 88,
+      "rawCrossViewCenteredRms": 0.030675492238578347,
+      "denoisedCrossViewCenteredRms": 0.041618362069129944
+    },
+    {
+      "identity": "rdf232_217",
+      "subject": 217,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0028860222849336208,
+      "ltsNextBestScore": 0.0029852002590648866,
+      "ltsViewScores": [
+        0.0029852002590648866,
+        0.0028860222849336208,
+        0.0039297955762265455,
+        0.0039632090912642024,
+        0.003805520518104076
+      ],
+      "selectedPairwiseSampsonP95": 0.0044287462427791855,
+      "downweightedLandmarks": 141,
+      "rawCrossViewCenteredRms": 0.030244845731770015,
+      "denoisedCrossViewCenteredRms": 0.04273228347301483
+    },
+    {
+      "identity": "rdf232_218",
+      "subject": 218,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0028398181578303135,
+      "ltsNextBestScore": 0.0031323999911548593,
+      "ltsViewScores": [
+        0.0031323999911548593,
+        0.003958150197828627,
+        0.004062432626963122,
+        0.0038062112106785743,
+        0.0028398181578303135
+      ],
+      "selectedPairwiseSampsonP95": 0.009354461707104493,
+      "downweightedLandmarks": 136,
+      "rawCrossViewCenteredRms": 0.0304340991220504,
+      "denoisedCrossViewCenteredRms": 0.040828887373209
+    },
+    {
+      "identity": "rdf232_219",
+      "subject": 219,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0027533011669501947,
+      "ltsNextBestScore": 0.0033823812960171134,
+      "ltsViewScores": [
+        0.00351584153039776,
+        0.0033823812960171134,
+        0.003926682778295741,
+        0.003539165057412664,
+        0.0027533011669501947
+      ],
+      "selectedPairwiseSampsonP95": 0.0047825684294849685,
+      "downweightedLandmarks": 112,
+      "rawCrossViewCenteredRms": 0.03461658057709551,
+      "denoisedCrossViewCenteredRms": 0.041932232677936554
+    },
+    {
+      "identity": "rdf232_220",
+      "subject": 220,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0025754423917036967,
+      "ltsNextBestScore": 0.003791247052753433,
+      "ltsViewScores": [
+        0.0025754423917036967,
+        0.004011285625648302,
+        0.004195921307439618,
+        0.003859799907494304,
+        0.003791247052753433
+      ],
+      "selectedPairwiseSampsonP95": 0.004393112772682491,
+      "downweightedLandmarks": 133,
+      "rawCrossViewCenteredRms": 0.03286249104519035,
+      "denoisedCrossViewCenteredRms": 0.04362401366233826
+    },
+    {
+      "identity": "rdf232_221",
+      "subject": 221,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.0017918854230936033,
+      "ltsNextBestScore": 0.0024809241131979725,
+      "ltsViewScores": [
+        0.0029768670569305725,
+        0.0024809241131979725,
+        0.0017918854230936033,
+        0.0028064493487804467,
+        0.002769565036299838
+      ],
+      "selectedPairwiseSampsonP95": 0.006442149658650826,
+      "downweightedLandmarks": 127,
+      "rawCrossViewCenteredRms": 0.024535276534116492,
+      "denoisedCrossViewCenteredRms": 0.02655155211687088
+    },
+    {
+      "identity": "rdf232_222",
+      "subject": 222,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0019735873330100056,
+      "ltsNextBestScore": 0.002101717559186331,
+      "ltsViewScores": [
+        0.0019735873330100056,
+        0.002101717559186331,
+        0.0023496453808919036,
+        0.002351179908159647,
+        0.0022070426810827533
+      ],
+      "selectedPairwiseSampsonP95": 0.00362653252539579,
+      "downweightedLandmarks": 84,
+      "rawCrossViewCenteredRms": 0.026997149055734696,
+      "denoisedCrossViewCenteredRms": 0.0331687331199646
+    },
+    {
+      "identity": "rdf232_223",
+      "subject": 223,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0024471549288494284,
+      "ltsNextBestScore": 0.003392638403197661,
+      "ltsViewScores": [
+        0.0024471549288494284,
+        0.0036665655954745196,
+        0.0034862667395917837,
+        0.003392638403197661,
+        0.0035137513716745478
+      ],
+      "selectedPairwiseSampsonP95": 0.0031656282557387602,
+      "downweightedLandmarks": 114,
+      "rawCrossViewCenteredRms": 0.028403453254912617,
+      "denoisedCrossViewCenteredRms": 0.03719421848654747
+    },
+    {
+      "identity": "rdf232_224",
+      "subject": 224,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.003393925530347084,
+      "ltsNextBestScore": 0.0035718086265798562,
+      "ltsViewScores": [
+        0.0037193388874085386,
+        0.004798926648839739,
+        0.003393925530347084,
+        0.0035718086265798562,
+        0.003862137828685694
+      ],
+      "selectedPairwiseSampsonP95": 0.004869355689965864,
+      "downweightedLandmarks": 136,
+      "rawCrossViewCenteredRms": 0.031138339086617853,
+      "denoisedCrossViewCenteredRms": 0.039274316281080246
+    },
+    {
+      "identity": "rdf232_225",
+      "subject": 225,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0023858359190519034,
+      "ltsNextBestScore": 0.002770865509281956,
+      "ltsViewScores": [
+        0.0029980595155642896,
+        0.0029993389986733236,
+        0.0031522800666835306,
+        0.002770865509281956,
+        0.0023858359190519034
+      ],
+      "selectedPairwiseSampsonP95": 0.0030861329884687093,
+      "downweightedLandmarks": 135,
+      "rawCrossViewCenteredRms": 0.03029742085249268,
+      "denoisedCrossViewCenteredRms": 0.03269530087709427
+    },
+    {
+      "identity": "rdf232_227",
+      "subject": 227,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002223213416773911,
+      "ltsNextBestScore": 0.0036708784043634696,
+      "ltsViewScores": [
+        0.002223213416773911,
+        0.0037784879219082534,
+        0.003700051959916217,
+        0.0037675340420141664,
+        0.0036708784043634696
+      ],
+      "selectedPairwiseSampsonP95": 0.003988574227126521,
+      "downweightedLandmarks": 99,
+      "rawCrossViewCenteredRms": 0.03198677857801665,
+      "denoisedCrossViewCenteredRms": 0.032172080129384995
+    },
+    {
+      "identity": "rdf232_228",
+      "subject": 228,
+      "ltsOmittedViewIndex": 1,
+      "ltsOmittedViewScore": 0.0029304707864714276,
+      "ltsNextBestScore": 0.0033534795120913484,
+      "ltsViewScores": [
+        0.0033534795120913484,
+        0.0029304707864714276,
+        0.0033641094747783305,
+        0.0036695142087115116,
+        0.0035622219100811836
+      ],
+      "selectedPairwiseSampsonP95": 0.003965786992445785,
+      "downweightedLandmarks": 80,
+      "rawCrossViewCenteredRms": 0.031488247197447444,
+      "denoisedCrossViewCenteredRms": 0.03405746817588806
+    },
+    {
+      "identity": "rdf232_229",
+      "subject": 229,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002960648202611257,
+      "ltsNextBestScore": 0.0031268288751975983,
+      "ltsViewScores": [
+        0.004389969419331539,
+        0.004190513705093535,
+        0.0034702419818097344,
+        0.002960648202611257,
+        0.0031268288751975983
+      ],
+      "selectedPairwiseSampsonP95": 0.005149993785935838,
+      "downweightedLandmarks": 84,
+      "rawCrossViewCenteredRms": 0.03550271959699684,
+      "denoisedCrossViewCenteredRms": 0.0419885478913784
+    },
+    {
+      "identity": "rdf232_230",
+      "subject": 230,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022737753136420776,
+      "ltsNextBestScore": 0.002733383485248137,
+      "ltsViewScores": [
+        0.003589045856644545,
+        0.003514200811632846,
+        0.0035028592640580385,
+        0.002733383485248137,
+        0.0022737753136420776
+      ],
+      "selectedPairwiseSampsonP95": 0.003984141479837169,
+      "downweightedLandmarks": 102,
+      "rawCrossViewCenteredRms": 0.030351930549567443,
+      "denoisedCrossViewCenteredRms": 0.03546158969402313
+    },
+    {
+      "identity": "rdf232_231",
+      "subject": 231,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.002686912086429547,
+      "ltsNextBestScore": 0.0029237096193458567,
+      "ltsViewScores": [
+        0.0029237096193458567,
+        0.003356943472272713,
+        0.0036049567331916618,
+        0.003075045464145236,
+        0.002686912086429547
+      ],
+      "selectedPairwiseSampsonP95": 0.006820667315305705,
+      "downweightedLandmarks": 112,
+      "rawCrossViewCenteredRms": 0.030008150008898338,
+      "denoisedCrossViewCenteredRms": 0.034838248044252396
+    },
+    {
+      "identity": "rdf232_232",
+      "subject": 232,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002668132894068038,
+      "ltsNextBestScore": 0.0028589081797509926,
+      "ltsViewScores": [
+        0.002668132894068038,
+        0.0028589081797509926,
+        0.0038726723964305943,
+        0.00412294050103188,
+        0.0037293233955019325
+      ],
+      "selectedPairwiseSampsonP95": 0.004581163972624866,
+      "downweightedLandmarks": 123,
+      "rawCrossViewCenteredRms": 0.03148055202890172,
+      "denoisedCrossViewCenteredRms": 0.04284229129552841
+    },
+    {
+      "identity": "rdf232_233",
+      "subject": 233,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002238623422264264,
+      "ltsNextBestScore": 0.003001117864127362,
+      "ltsViewScores": [
+        0.002238623422264264,
+        0.003140720116112256,
+        0.003453425087516458,
+        0.0030228183822717147,
+        0.003001117864127362
+      ],
+      "selectedPairwiseSampsonP95": 0.0038891675356060944,
+      "downweightedLandmarks": 125,
+      "rawCrossViewCenteredRms": 0.030702730240253325,
+      "denoisedCrossViewCenteredRms": 0.031207291409373283
+    },
+    {
+      "identity": "rdf232_234",
+      "subject": 234,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.002558613447686723,
+      "ltsNextBestScore": 0.0029813107611477633,
+      "ltsViewScores": [
+        0.003359794079524925,
+        0.00376152262762185,
+        0.0036988998947989084,
+        0.002558613447686723,
+        0.0029813107611477633
+      ],
+      "selectedPairwiseSampsonP95": 0.005651185873197135,
+      "downweightedLandmarks": 150,
+      "rawCrossViewCenteredRms": 0.03211028380014149,
+      "denoisedCrossViewCenteredRms": 0.034707412123680115
+    },
+    {
+      "identity": "rdf232_235",
+      "subject": 235,
+      "ltsOmittedViewIndex": 2,
+      "ltsOmittedViewScore": 0.002297671783977119,
+      "ltsNextBestScore": 0.0023581913230005113,
+      "ltsViewScores": [
+        0.00243258808236511,
+        0.0023581913230005113,
+        0.002297671783977119,
+        0.0026915699779817264,
+        0.0027033637948485714
+      ],
+      "selectedPairwiseSampsonP95": 0.0035523051949890544,
+      "downweightedLandmarks": 138,
+      "rawCrossViewCenteredRms": 0.03394367812885995,
+      "denoisedCrossViewCenteredRms": 0.03627429157495499
+    },
+    {
+      "identity": "rdf232_236",
+      "subject": 236,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.002857438935648389,
+      "ltsNextBestScore": 0.0039304478149199224,
+      "ltsViewScores": [
+        0.002857438935648389,
+        0.0044155268660555965,
+        0.0039304478149199224,
+        0.0051870050006725885,
+        0.00493696361389038
+      ],
+      "selectedPairwiseSampsonP95": 0.006331292789846166,
+      "downweightedLandmarks": 149,
+      "rawCrossViewCenteredRms": 0.033318732197459004,
+      "denoisedCrossViewCenteredRms": 0.04398878663778305
+    },
+    {
+      "identity": "rdf232_237",
+      "subject": 237,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022664661322156403,
+      "ltsNextBestScore": 0.002660026842370524,
+      "ltsViewScores": [
+        0.002811166309505374,
+        0.003192438031885231,
+        0.0029311979956003586,
+        0.002660026842370524,
+        0.0022664661322156403
+      ],
+      "selectedPairwiseSampsonP95": 0.003687731488307646,
+      "downweightedLandmarks": 99,
+      "rawCrossViewCenteredRms": 0.03165754566329966,
+      "denoisedCrossViewCenteredRms": 0.03792869672179222
+    },
+    {
+      "identity": "rdf232_238",
+      "subject": 238,
+      "ltsOmittedViewIndex": 3,
+      "ltsOmittedViewScore": 0.0021268861911286382,
+      "ltsNextBestScore": 0.003141827902359623,
+      "ltsViewScores": [
+        0.0031898831353444476,
+        0.0035717577135805927,
+        0.0035965950747448203,
+        0.0021268861911286382,
+        0.003141827902359623
+      ],
+      "selectedPairwiseSampsonP95": 0.00403124907221114,
+      "downweightedLandmarks": 103,
+      "rawCrossViewCenteredRms": 0.031635327840596576,
+      "denoisedCrossViewCenteredRms": 0.03550392761826515
+    },
+    {
+      "identity": "rdf232_239",
+      "subject": 239,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0027618818766738593,
+      "ltsNextBestScore": 0.003321499250950696,
+      "ltsViewScores": [
+        0.003321499250950696,
+        0.00387759802649419,
+        0.004423497716638144,
+        0.003755570376587412,
+        0.0027618818766738593
+      ],
+      "selectedPairwiseSampsonP95": 0.005318875500620667,
+      "downweightedLandmarks": 99,
+      "rawCrossViewCenteredRms": 0.02918442674337897,
+      "denoisedCrossViewCenteredRms": 0.029632996767759323
+    },
+    {
+      "identity": "rdf232_240",
+      "subject": 240,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.0022123081277160748,
+      "ltsNextBestScore": 0.0024904571082754465,
+      "ltsViewScores": [
+        0.0030077107369364383,
+        0.003222280867851303,
+        0.003196845572801979,
+        0.0024904571082754465,
+        0.0022123081277160748
+      ],
+      "selectedPairwiseSampsonP95": 0.003720952745578642,
+      "downweightedLandmarks": 96,
+      "rawCrossViewCenteredRms": 0.030614731637041582,
+      "denoisedCrossViewCenteredRms": 0.03518834337592125
+    },
+    {
+      "identity": "rdf232_241",
+      "subject": 241,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.00143838109105052,
+      "ltsNextBestScore": 0.0020523735861701377,
+      "ltsViewScores": [
+        0.0023399263087451453,
+        0.002391752346964446,
+        0.0022972509433976194,
+        0.0020523735861701377,
+        0.00143838109105052
+      ],
+      "selectedPairwiseSampsonP95": 0.0038531060500190868,
+      "downweightedLandmarks": 131,
+      "rawCrossViewCenteredRms": 0.031199659967329936,
+      "denoisedCrossViewCenteredRms": 0.0382237508893013
+    },
+    {
+      "identity": "rdf232_242",
+      "subject": 242,
+      "ltsOmittedViewIndex": 0,
+      "ltsOmittedViewScore": 0.0023399558688899846,
+      "ltsNextBestScore": 0.004405136242111156,
+      "ltsViewScores": [
+        0.0023399558688899846,
+        0.004405136242111156,
+        0.004600885487976357,
+        0.0047958972770980835,
+        0.004570877445632617
+      ],
+      "selectedPairwiseSampsonP95": 0.0031104332105180016,
+      "downweightedLandmarks": 157,
+      "rawCrossViewCenteredRms": 0.030460307137226195,
+      "denoisedCrossViewCenteredRms": 0.04053742066025734
+    },
+    {
+      "identity": "rdf232_243",
+      "subject": 243,
+      "ltsOmittedViewIndex": 4,
+      "ltsOmittedViewScore": 0.001659332689239839,
+      "ltsNextBestScore": 0.0017320344260518118,
+      "ltsViewScores": [
+        0.001759523511237447,
+        0.0017320344260518118,
+        0.001913530722711916,
+        0.0017451389909819807,
+        0.001659332689239839
+      ],
+      "selectedPairwiseSampsonP95": 0.0038372370483298855,
+      "downweightedLandmarks": 114,
+      "rawCrossViewCenteredRms": 0.026225508863698767,
+      "denoisedCrossViewCenteredRms": 0.030669648200273514
+    }
+  ]
+}
