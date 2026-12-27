@@ -55,7 +55,7 @@ import { computeMetrics, setMetricsCalibration } from '../analysis/metrics';
 import { CANONICAL_POSITIONS } from '../data/canonicalFace';
 import { thaiProfilePrior } from '../reconstruct/populationPrior';
 import { downloadScanLog, getLastScanLog, isDebugEnabled } from '../scan/scanLog';
-import { FeatureTabs, LooksPanel, PanelHeader, ShapePanel, SkinPanel, tabLabel, type TabId } from './panels';
+import { LooksPanel, PanelHeader, RefineSubnav, ShapePanel, SkinPanel, tabLabel, type TabId } from './panels';
 import type { SliderPhase } from '../ui/Slider';
 import { Dialog } from '../ui/Dialog';
 import { Toast, useToasts } from '../ui/Toast';
@@ -197,9 +197,20 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
   const cancelTween = () => { tween.current?.cancel(); tween.current = null; };
 
   // ---- UI state -----------------------------------------------------------------------
-  const [tab, setTab] = useState<TabId>(() => tabs[0]);
-  // Photo-based faces open in the photo view: edits on the real photo are the most lifelike preview.
-  const [mode, setMode] = useState<ViewMode>(() => (photo ? 'photo' : '3d'));
+  const refineTabs = useMemo<TabId[]>(() => {
+    const shape = tabs.filter((t) => t !== 'looks' && t !== 'analysis' && t !== 'skin');
+    const ordered: TabId[] = [...shape];
+    if (tabs.includes('skin')) ordered.push('skin');
+    if (tabs.includes('looks')) ordered.push('looks');
+    return ordered;
+  }, [tabs]);
+  const [tab, setTab] = useState<TabId>(() => (tabs.includes('analysis') ? 'analysis' : tabs[0]));
+  const [lastRefineTab, setLastRefineTab] = useState<TabId>(() => (refineTabs.includes('nose') ? 'nose' : refineTabs[0] ?? tabs[0]));
+  useEffect(() => {
+    if (tab !== 'analysis') setLastRefineTab(tab);
+  }, [tab]);
+  // Sculpted 3D plaster/model on the warm limestone gallery stage is the centerpiece on arrival.
+  const [mode, setMode] = useState<ViewMode>('3d');
   const [liveOn, setLiveOn] = useState(false);
   /** Phones: the 3D view options (head / hair / display / camera views) live in a panel behind a "View" button. */
   const [viewOpen, setViewOpen] = useState(false);
@@ -1434,11 +1445,13 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
         )}
 
         <div className="stage-row" ref={stageRowRef}>
-          <NaturalnessMeter value={result.naturalness} limitsOn={natural} expanded={meterOpen} onClick={() => setMeterOpen((o) => !o)} />
+          {(!pristine || meterOpen) && (
+            <NaturalnessMeter value={result.naturalness} limitsOn={natural} expanded={meterOpen} onClick={() => setMeterOpen((o) => !o)} />
+          )}
           {mode === '3d' && (
-            <button type="button" className={`hair-chip view-toggle${viewOpen ? ' is-on' : ''}`} aria-expanded={viewOpen}
+            <button type="button" className={`atelier-stage-chip view-toggle${viewOpen ? ' is-on' : ''}`} aria-expanded={viewOpen}
               aria-controls="view-panel" onClick={() => setViewOpen((o) => !o)}>
-              <IconCube size={15} /> {tr('View')}
+              <IconCube size={14} /> {tr('View')}
             </button>
           )}
           {photoAvailable && (
@@ -1447,8 +1460,8 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
               value={mode}
               onChange={(m) => { setMode(m); if (m === 'photo') setHealMode(false); }}
               options={[
-                { value: '3d', label: '3D', icon: <IconCube size={16} /> },
-                { value: 'photo', label: tr('Photo'), icon: <IconPhoto size={16} /> },
+                { value: '3d', label: '3D', icon: <IconCube size={15} /> },
+                { value: 'photo', label: tr('Photo'), icon: <IconPhoto size={15} /> },
               ]}
             />
           )}
@@ -1566,10 +1579,35 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
         >
           <span />
         </button>
-        <FeatureTabs tabs={tabs} active={tab} edited={editedTabs} onSelect={(t) => selectTab(t)} />
+        <nav className="dossier-nav" aria-label={getLang() === 'th' ? 'โหมดหน้าต่าง' : 'Studio mode'}>
+          <button
+            type="button"
+            id="tab-analysis"
+            className={`dossier-nav__btn${tab === 'analysis' ? ' is-on' : ''}`}
+            aria-pressed={tab === 'analysis'}
+            onClick={() => selectTab('analysis')}
+          >
+            <span className="dossier-nav__num">01</span>
+            <span>{getLang() === 'th' ? 'สัดส่วน' : 'Proportions'}</span>
+          </button>
+          <button
+            type="button"
+            className={`dossier-nav__btn${tab !== 'analysis' ? ' is-on' : ''}`}
+            aria-pressed={tab !== 'analysis'}
+            onClick={() => selectTab(lastRefineTab)}
+          >
+            <span className="dossier-nav__num">02</span>
+            <span>{getLang() === 'th' ? 'ปรับแต่งและวางแผน' : 'Refine & Plan'}</span>
+            {editedTabs.size > 0 && <span className="dossier-nav__dot" aria-hidden="true" />}
+          </button>
+        </nav>
+        {tab !== 'analysis' && (
+          <RefineSubnav tabs={refineTabs} active={tab} edited={editedTabs} onSelect={(t) => selectTab(t)} />
+        )}
         <div className="sheet-panel" id="sheet-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab}>
           {tab === 'looks' ? (
             <>
+              <LooksPanel presets={engine.presets} params={doc.params} onPick={applyPreset} />
               <PlannerSection
                 params={doc.params}
                 compareIds={compareSel.map((t) => t.id)}
@@ -1583,7 +1621,6 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
                 }}
                 onApply={(t) => { track('look_apply', { technique: t.id }); applyPreset({ id: t.id, label: getLang() === 'th' ? t.th : t.en, description: t.noteEn, params: t.params }); }}
               />
-              <LooksPanel presets={engine.presets} params={doc.params} onPick={applyPreset} />
               <SavedLooksSection
                 looks={savedLooks}
                 canSave={!pristine && !viewerError}
@@ -1592,30 +1629,20 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
                 onApply={applySaved}
                 onRemove={(l) => void removeSaved(l)}
               />
-              {chomWindow ? (
-                <button type="button" className="btn btn-primary btn-chom" onClick={() => setConfirmSend(true)} disabled={sending || procedures.matches.length === 0}>
-                  {sending ? tr('Saving…') : getLang() === 'th' ? 'ส่งลุคนี้ให้ CHOM' : 'Send this look to CHOM'}
-                </button>
-              ) : (
-                <a className={`btn btn-primary btn-chom${procedures.matches.length === 0 ? ' is-disabled' : ''}`}
-                  href={procedures.matches.length ? chomPlanUrl(procedures.matches.map((m) => m.procedure.id)) : undefined}
-                  target="_blank" rel="noopener" aria-disabled={procedures.matches.length === 0}
-                  onClick={() => track('procedure_view', { to: 'chom-plan' })}>
-                  {getLang() === 'th' ? 'วางแผนลุคนี้บน CHOM' : 'Plan this look on CHOM'}
-                </a>
+              {procedures.matches.length > 0 && (
+                chomWindow ? (
+                  <button type="button" className="atelier-btn-obsidian btn-chom" onClick={() => setConfirmSend(true)} disabled={sending}>
+                    {sending ? tr('Saving…') : getLang() === 'th' ? 'ส่งลุคนี้ให้ CHOM' : 'Send this look to CHOM'}
+                  </button>
+                ) : (
+                  <a className="atelier-btn-obsidian btn-chom"
+                    href={chomPlanUrl(procedures.matches.map((m) => m.procedure.id))}
+                    target="_blank" rel="noopener"
+                    onClick={() => track('procedure_view', { to: 'chom-plan' })}>
+                    {getLang() === 'th' ? 'วางแผนลุคนี้บน CHOM' : 'Plan this look on CHOM'}
+                  </a>
+                )
               )}
-              <button type="button" className="btn btn-secondary btn-report" onClick={() => void makeReport()} disabled={busyReport || pristine}>
-                {busyReport ? tr('Saving…') : getLang() === 'th' ? 'บันทึกสรุปก่อนปรึกษาแพทย์' : 'Save consultation summary'}
-              </button>
-              <button type="button" className="btn btn-secondary btn-report" onClick={() => void makeClinicalReport()} disabled={busyReport || pristine}>
-                {busyReport ? tr('Saving…') : getLang() === 'th' ? 'บันทึกรายงาน 3 มิติ (มุมมองมาตรฐาน + การวัด)' : 'Save 3D report (standard views + measurements)'}
-              </button>
-              <button type="button" className="btn btn-secondary btn-report" onClick={() => downloadText(faceMeshPly(result.positions, model.triangles), 'face-studio-mesh.ply', 'application/octet-stream')} disabled={pristine}>
-                {getLang() === 'th' ? 'ส่งออกโมเดลใบหน้า (.PLY)' : 'Export face mesh (.PLY)'}
-              </button>
-              <button type="button" className="btn btn-secondary btn-report" onClick={() => downloadText(faceMeasurementsJson({ ...model, positions: result.positions }, metricsAfter), 'face-studio-measurements.json', 'application/json')} disabled={pristine}>
-                {getLang() === 'th' ? 'ส่งออกอัตราส่วนและการวัด (.JSON)' : 'Export ratios and measurements (.JSON)'}
-              </button>
               <ProceduresSection
                 matches={procedures.matches}
                 notAchievable={procedures.notAchievable}
@@ -1665,7 +1692,7 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
                 <div className="shape-presets" role="group" aria-label={tr('Nose shapes')}>
                   <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the nose measurements into their typical ranges. The ranges are general and the nose depth is estimated, so treat it as a starting point, not a plan')}
                     onClick={() => applyBalanced(NOSE_BALANCE.controls, NOSE_BALANCE.targets, tr('Balanced proportions'), 'nose-balance')}>
-                    ✨ {tr('Balance proportions')}
+                    {tr('Balance proportions')}
                   </button>
                   {NOSE_SHAPES.map((p) => {
                     const on = presetActive(p.params, doc.params);
@@ -1680,7 +1707,7 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
                 <div className="shape-presets">
                   <button type="button" className="hair-chip hair-chip--accent" title={tr('Smallest natural change that brings the E-line and facial thirds into their typical ranges. The ranges are general and the profile is estimated, so treat it as a starting point, not a plan')}
                     onClick={() => applyBalanced(PROFILE_BALANCE.controls, PROFILE_BALANCE.targets, tr('Balanced profile'), 'profile-balance')}>
-                    ✨ {tr('Balance profile')}
+                    {tr('Balance profile')}
                   </button>
                 </div>
               )}
@@ -1692,6 +1719,27 @@ export function StudioScreen({ model, onExit, onRetake, bindBack }: StudioScreen
             </>
           )}
         </div>
+        <footer className="dossier-footer" aria-label={getLang() === 'th' ? 'ส่งออก' : 'Export'}>
+          <span className="dossier-footer__label">{getLang() === 'th' ? 'ส่งออก' : 'Export'}</span>
+          <div className="dossier-footer__actions">
+            <button type="button" className="dossier-export-btn" onClick={() => void makeReport()} disabled={busyReport || pristine}
+              title={pristine ? (getLang() === 'th' ? 'ปรับใบหน้าก่อนเพื่อเปรียบเทียบก่อน-หลัง' : 'Make an edit first for a before/after summary') : undefined}>
+              {getLang() === 'th' ? 'สรุป' : 'Summary'}
+            </button>
+            <button type="button" className="dossier-export-btn" onClick={() => void makeClinicalReport()} disabled={busyReport || pristine}
+              title={pristine ? (getLang() === 'th' ? 'ปรับใบหน้าก่อนเพื่อเปรียบเทียบก่อน-หลัง' : 'Make an edit first for a before/after 3D report') : undefined}>
+              {getLang() === 'th' ? 'รายงาน 3D' : '3D Report'}
+            </button>
+            <button type="button" className="dossier-export-btn is-mono"
+              onClick={() => downloadText(faceMeshPly(result.positions, model.triangles), 'face-studio-mesh.ply', 'application/octet-stream')}>
+              .PLY
+            </button>
+            <button type="button" className="dossier-export-btn is-mono"
+              onClick={() => downloadText(faceMeasurementsJson({ ...model, positions: result.positions }, metricsAfter), 'face-studio-measurements.json', 'application/json')}>
+              .JSON
+            </button>
+          </div>
+        </footer>
         {finePointer && (
           <p className="shortcuts" aria-label={tr('Keyboard and mouse shortcuts')}>
             <span><kbd>Drag</kbd> feature to reshape</span>

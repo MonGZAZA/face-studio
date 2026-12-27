@@ -615,29 +615,714 @@
   color: var(--ink-2);
 }
 
-/* Override legacy `.sheet`, `.tabs`, `.metric` inside dossier for calm cohesion */
-.atelier-dossier .tabs {
-  padding: 10px 16px 8px;
+/* ------------------------------------------------------------------------------------------
+   Stage 03 — Architectural Dossier Navigation (01 Proportions · 02 Refine & Plan)
+   ------------------------------------------------------------------------------------------ */
+
+.dossier-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+}
+.dossier-nav__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 150ms var(--ease-atelier), border-color 150ms var(--ease-atelier), background-color 150ms var(--ease-atelier);
+}
+.dossier-nav__btn:hover { color: var(--ink); background: rgba(20, 20, 18, 0.02); }
+.dossier-nav__btn.is-on {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--obsidian);
+}
+.dossier-nav__num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.dossier-nav__btn.is-on .dossier-nav__num { color: var(--mineral); }
+.dossier-nav__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mineral);
+  flex: none;
+}
+
+/* Quiet single-row text-only sub-navigation strip inside 02 Refine & Plan */
+.refine-subnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+}
+.refine-subnav::-webkit-scrollbar { display: none; }
+.atelier-dossier .tab.refine-subnav__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
+  width: auto;
+  min-width: auto;
+  height: 42px;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+  transition: color 150ms var(--ease-atelier), border-color 150ms var(--ease-atelier);
+}
+.atelier-dossier .tab.refine-subnav__btn:hover { color: var(--ink); }
+.atelier-dossier .tab.refine-subnav__btn.is-on {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--mineral);
+  color: var(--mineral);
+  font-weight: 600;
+}
+.refine-subnav__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mineral);
+}
+
+/* Scrollable body inside dossier */
+.atelier-dossier .sheet-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 28px;
+  background: var(--paper);
+}
+
+/* Persistent quiet horizontal export footer */
+.dossier-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 10px 20px;
+  border-top: 1px solid var(--hairline);
+  background: var(--paper);
+}
+.dossier-footer__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  flex: none;
+}
+.dossier-footer__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dossier-footer__actions::-webkit-scrollbar { display: none; }
+.dossier-export-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color 140ms var(--ease-atelier), background-color 140ms var(--ease-atelier);
+}
+.dossier-export-btn.is-mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+.dossier-export-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.dossier-export-btn:disabled { opacity: 0.36; cursor: not-allowed; }
+
+/* Hide keyboard hint clutter inside dossier to keep instrument calm */
+.atelier-dossier .shortcuts {
+  display: none;
+}
+
+/* ------------------------------------------------------------------------------------------
+   Open Warm-Paper Hairline Typography (Zero Gray Card Soup Anywhere Inside Dossier)
+   ------------------------------------------------------------------------------------------ */
+
+.dossier-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 6px;
+}
+
+.atelier-dossier .panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 14px;
+  margin-bottom: 6px;
   border-bottom: 1px solid var(--hairline);
 }
-.atelier-dossier .tab {
-  width: auto;
-  min-width: 58px;
-  height: 40px;
-  padding: 0 10px;
-  flex-direction: row;
+.atelier-dossier .panel-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.atelier-reset-link {
+  display: inline-flex;
+  align-items: center;
   gap: 5px;
+  font-size: 12.5px;
+}
+.atelier-dossier .panel-intro {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 14px;
+}
+
+/* Shape presets row (quiet hairline pills) */
+.atelier-dossier .shape-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 6px;
+}
+.atelier-dossier .hair-chip {
+  min-height: 32px;
+  padding: 0 12px;
   border-radius: 999px;
   background: transparent;
-  border: 1px solid transparent;
+  border: 1px solid var(--hairline);
   color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 140ms var(--ease-atelier), border-color 140ms var(--ease-atelier), color 140ms var(--ease-atelier);
 }
-.atelier-dossier .tab.is-on {
+.atelier-dossier .hair-chip:hover { color: var(--ink); border-color: #C8C3B7; }
+.atelier-dossier .hair-chip.is-on,
+.atelier-dossier .hair-chip--accent {
+  background: var(--mineral-soft);
+  border-color: rgba(29, 78, 62, 0.35);
+  color: var(--mineral);
+}
+
+/* Precision Instrument Sliders (Leica / Teenage Engineering) */
+.atelier-dossier .sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.atelier-dossier .slider-group {
+  margin-top: 14px;
+}
+.atelier-dossier .slider-group__title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hairline);
+}
+.atelier-dossier .slider {
+  padding: 13px 0 11px;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  border-radius: 0;
+}
+.atelier-dossier .slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.atelier-dossier .slider-label {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.atelier-dossier .slider-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mineral);
+  white-space: nowrap;
+}
+.atelier-dossier .slider-track {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  background: transparent;
+}
+.atelier-dossier .slider-rail {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--hairline);
+}
+.atelier-dossier .slider-fill {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--mineral);
+}
+.atelier-dossier .slider-center {
+  width: 1px;
+  height: 10px;
+  background: #B8B3A6;
+}
+.atelier-dossier .slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--obsidian);
+  border: 2px solid var(--paper);
+  box-shadow: 0 1px 4px rgba(20, 20, 18, 0.28);
+}
+.atelier-dossier .slider-thumb.is-active {
+  background: var(--mineral);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+.atelier-dossier .slider-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+/* More options toggle (clean hairline button) */
+.atelier-dossier .more-toggle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 0;
+  margin-top: 4px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+}
+.atelier-dossier .more-toggle:hover:not(:disabled) { color: var(--ink); }
+.atelier-dossier .more-toggle small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+/* Presets (Looks) — single-column numbered hairline editorial list */
+.atelier-dossier .looks-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--hairline);
+  margin-bottom: 18px;
+}
+.atelier-dossier .look {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 0;
+  padding: 13px 8px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  transition: background-color 140ms var(--ease-atelier), border-left-color 140ms var(--ease-atelier);
+}
+.atelier-dossier .look:hover { background: rgba(29, 78, 62, 0.04); }
+.atelier-dossier .look.is-on {
+  background: var(--mineral-soft);
+  border-left-color: var(--mineral);
+}
+.look-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  align-self: start;
+  padding-top: 2px;
+}
+.atelier-dossier .look.is-on .look-index { color: var(--mineral); font-weight: 500; }
+.look-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.atelier-dossier .look-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.atelier-dossier .look-desc { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+.atelier-dossier .look-check {
+  position: static;
+  color: var(--mineral);
+  background: transparent;
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  justify-content: flex-end;
+}
+
+/* Skin tools — hairline 2-column action bar */
+.atelier-dossier .skin-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 10px;
+}
+.atelier-dossier .tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 140ms var(--ease-atelier);
+}
+.atelier-dossier .tool-btn:first-child { border-right: 1px solid var(--hairline); }
+.atelier-dossier .tool-btn:hover { background: rgba(29, 78, 62, 0.04); }
+.atelier-dossier .tool-btn.is-on { background: var(--mineral-soft); color: var(--mineral); }
+.atelier-dossier .tool-btn svg { color: var(--mineral); flex: none; }
+.atelier-dossier .tool-btn strong { font-size: 13px; font-weight: 600; color: var(--ink); display: block; }
+.atelier-dossier .tool-btn small { font-size: 11.5px; color: var(--ink-2); display: block; }
+
+/* Guides toggle, Recovery, Metrics inside Proportions Dossier (Zero Box Soup) */
+.atelier-dossier .guides-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 14px 4px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 140ms var(--ease-atelier);
+}
+.atelier-dossier .guides-toggle:hover:not(:disabled) { background: rgba(29, 78, 62, 0.04); }
+.atelier-dossier .guides-toggle.is-on { background: var(--mineral-soft); color: var(--mineral); }
+.atelier-dossier .guides-toggle small { font-size: 12px; color: var(--ink-2); font-weight: 400; }
+.atelier-dossier .guides-toggle:disabled { opacity: 0.45; }
+
+.atelier-dossier .recovery {
+  padding: 16px 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+.atelier-dossier .chom-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.atelier-dossier .chom-section-head h3 {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.atelier-dossier .recovery-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.atelier-dossier .recovery-stage {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+.atelier-dossier .recovery-stage.is-on {
   background: var(--obsidian);
   border-color: var(--obsidian);
   color: var(--paper);
 }
-.atelier-dossier .tab-label { font-size: 12.5px; font-weight: 500; }
-.atelier-dossier .tab-icon svg { width: 15px; height: 15px; }
-.atelier-dossier .sheet-panel { padding: 16px 22px 28px; }
+.atelier-dossier .recovery-note { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); margin-bottom: 4px; }
+
+.atelier-dossier .metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.atelier-dossier .metric {
+  padding: 14px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+.atelier-dossier .metric-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.atelier-dossier .metric-name { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+.atelier-dossier .metric-value { font-family: var(--font-mono); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.atelier-dossier .metric-bar { height: 4px; background: var(--surface-2); border-radius: 999px; margin: 9px 0 7px; }
+.atelier-dossier .metric-range { background: rgba(29, 78, 62, 0.25); }
+.atelier-dossier .metric-dot { background: var(--mineral); border: 2px solid var(--paper); }
+.atelier-dossier .metric.is-low .metric-dot,
+.atelier-dossier .metric.is-high .metric-dot { background: var(--ochre); }
+.atelier-dossier .metric-note { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-3); }
+.atelier-dossier .metric-chip {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  background: var(--mineral-soft);
+  color: var(--mineral);
+}
+.atelier-dossier .metric-chip.is-low,
+.atelier-dossier .metric-chip.is-high {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+}
+
+/* Accordions & CHOM hairline sections */
+.atelier-accordion {
+  margin: 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.atelier-accordion__sum {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+.atelier-accordion__sum::-webkit-details-marker { display: none; }
+.atelier-accordion__sum:hover { color: var(--ink); }
+.atelier-accordion__body { padding: 8px 0 16px; }
+
+.atelier-dossier .planner-procs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.atelier-dossier .planner-proc {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.atelier-dossier .planner-proc.is-on {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--paper);
+}
+.atelier-dossier .planner-techs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+.atelier-dossier .planner-tech-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.atelier-dossier .planner-cmp {
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+.atelier-dossier .planner-cmp.is-on { background: var(--mineral); border-color: var(--mineral); color: var(--paper); }
+.atelier-dossier .planner-tech {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.atelier-dossier .planner-tech-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.atelier-dossier .planner-tech.is-on .planner-tech-name { color: var(--mineral); }
+.atelier-dossier .planner-tech-facts { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); display: flex; gap: 10px; flex-wrap: wrap; }
+.atelier-dossier .planner-tech-note { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+
+.atelier-dossier .chom-section {
+  padding: 18px 0 4px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.atelier-dossier .chom-empty { font-size: 12.5px; color: var(--ink-3); margin: 0 0 8px; }
+.atelier-dossier .chom-note { font-size: 12px; line-height: 1.5; color: var(--ink-2); padding: 8px 0; }
+.atelier-dossier .saved-looks,
+.atelier-dossier .procedures { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+.atelier-dossier .saved-look,
+.atelier-dossier .procedure,
+.atelier-dossier .feature-proc {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+}
+.atelier-dossier .saved-look { display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+.atelier-dossier .saved-look-main { background: transparent; border: 0; padding: 0; }
+.atelier-dossier .procedure { width: 100%; padding: 12px 0; text-align: left; }
+.atelier-dossier .procedure-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.atelier-dossier .procedure-th { font-size: 12px; color: var(--ink-3); }
+.atelier-dossier .procedure-meta { font-family: var(--font-mono); font-size: 11px; color: var(--mineral); }
+.atelier-dossier .feature-procs {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.atelier-dossier .feature-procs-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.atelier-dossier .feature-proc {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--ink);
+  text-align: left;
+}
+.atelier-dossier .feature-proc small { font-family: var(--font-mono); font-size: 11px; color: var(--mineral); }
+.atelier-dossier .btn-chom { margin-top: 14px; text-decoration: none; }
+
+/* Whisper-quiet 3D Stage Chrome */
+.atelier-stage-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(250, 248, 243, 0.92);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(20, 20, 18, 0.06);
+}
+.atelier-stage-chip.is-on {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--paper);
+}
+.atelier-stage .stage-actions {
+  gap: 6px;
+}
+.atelier-stage .stage-actions .icon-btn,
+.atelier-stage .stage-actions .pill-btn {
+  background: rgba(250, 248, 243, 0.94);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(20, 20, 18, 0.06);
+}
+.atelier-stage .stage-actions .pill-btn.is-on {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--paper);
+}
+.atelier-stage .history-group {
+  background: rgba(250, 248, 243, 0.94);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 4px 14px rgba(20, 20, 18, 0.06);
+}
+.atelier-stage .history-group .icon-btn {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}

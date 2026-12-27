@@ -13,8 +13,14 @@ export function PlannerSection({ params, onApply, compareIds, onToggleCompare, o
   const proc = PLANNER.find((p) => p.id === procId) ?? PLANNER[0];
   const isOn = (t: Technique) => Object.entries(t.params).every(([k, v]) => Math.abs((params[k] ?? 0) - v) <= 0.02);
   return (
-    <section className="chom-section planner" aria-label={th ? 'วางแผนตามหัตถการ' : 'Plan by procedure'}>
-      <div className="chom-section-head"><h3>{th ? 'วางแผนตามหัตถการ' : 'Plan by procedure'}</h3></div>
+    <details className="atelier-accordion planner" aria-label={th ? 'วางแผนตามหัตถการ' : 'Plan by procedure'}>
+      <summary className="atelier-accordion__sum">
+        <span>{th ? 'วางแผนตามหัตถการ' : 'Plan by procedure'}</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+      </summary>
+      <div className="atelier-accordion__body">
       <div className="planner-procs" role="tablist">
         {PLANNER.map((p) => (
           <button key={p.id} type="button" role="tab" aria-selected={p.id === procId}
@@ -46,12 +52,13 @@ export function PlannerSection({ params, onApply, compareIds, onToggleCompare, o
         })}
       </ul>
       {compareIds.length > 0 && (
-        <button type="button" className="btn btn-primary planner-compare-go" disabled={compareIds.length < 2} onClick={onCompare}>
+        <button type="button" className="atelier-btn-obsidian planner-compare-go" disabled={compareIds.length < 2} onClick={onCompare}>
           {compareIds.length < 2
             ? (th ? 'เลือกอีก 1 เทคนิคเพื่อเปรียบเทียบ' : 'Pick one more technique to compare')
             : (th ? 'เปรียบเทียบ A กับ B แบบเคียงข้าง' : 'Compare A and B side by side')}
         </button>
       )}
-    </section>
+      </div>
+    </details>
   );
 }

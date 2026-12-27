@@ -1,7 +1,7 @@
 /** Bottom-sheet content: feature tabs, Looks, shape sliders, skin tools. */
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { ControlDef, EditParams, FeatureId, Preset, SkinParams } from '../core/types';
-import { FeatureIcon, IconBrush, IconCheck, IconLeaf, IconReset, IconWand } from '../ui/icons';
+import { IconBrush, IconCheck, IconLeaf, IconReset, IconWand } from '../ui/icons';
 import { Slider, type SliderPhase } from '../ui/Slider';
 import { describeStrength, describeValue, formatAmount, valueText, wordsFor } from './descriptors';
 import { getLang, tr, trDescriptor } from '../i18n';
@@ -20,16 +20,15 @@ import { FEATURE_LABEL } from './featureViews';
 export type TabId = FeatureId | 'looks' | 'analysis';
 
 export function tabLabel(t: TabId): { en: string; th: string } {
-  return t === 'looks' ? { en: 'Looks', th: 'ลุค' } : t === 'analysis' ? { en: 'Analysis', th: 'วิเคราะห์' } : FEATURE_LABEL[t];
+  return t === 'looks' ? { en: 'Presets', th: 'ลุค' } : t === 'analysis' ? { en: 'Analysis', th: 'วิเคราะห์' } : FEATURE_LABEL[t];
 }
 
 // ---------------------------------------------------------------------------------------
 
-export function FeatureTabs({ tabs, active, edited, onSelect }: {
+export function RefineSubnav({ tabs, active, edited, onSelect }: {
   tabs: TabId[]; active: TabId; edited: Set<TabId>; onSelect(t: TabId): void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  // Keep the active chip in view when selection comes from tapping the face.
   useEffect(() => {
     const el = ref.current?.querySelector<HTMLElement>(`[data-tab="${active}"]`);
     el?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
@@ -45,27 +44,27 @@ export function FeatureTabs({ tabs, active, edited, onSelect }: {
   };
 
   return (
-    <div className="tabs" role="tablist" aria-label={tr('Features')} ref={ref} onKeyDown={onKeyDown}>
+    <div className="refine-subnav" role="tablist" aria-label={tr('Features')} ref={ref} onKeyDown={onKeyDown}>
       {tabs.map((t) => {
         const l = tabLabel(t);
         const on = t === active;
         return (
           <button
             key={t}
+            type="button"
             data-tab={t}
             role="tab"
             id={`tab-${t}`}
             aria-selected={on}
             aria-controls="sheet-panel"
             tabIndex={on ? 0 : -1}
-            className={`tab${on ? ' is-on' : ''}`}
+            className={`tab refine-subnav__btn${on ? ' is-on' : ''}`}
             onClick={() => onSelect(t)}
             aria-label={`${getLang() === 'th' ? l.th : l.en}${edited.has(t) ? tr(', edited') : ''}`}
             title={`${l.en} · ${l.th}`}
           >
-            <span className="tab-icon"><FeatureIcon feature={t} size={24} /></span>
-            <span className="tab-label">{getLang() === 'th' ? l.th : l.en}</span>
-            {edited.has(t) && <span className="tab-dot" aria-hidden="true" />}
+            <span className="refine-subnav__label">{getLang() === 'th' ? l.th : l.en}</span>
+            {edited.has(t) && <span className="refine-subnav__dot" aria-hidden="true" />}
           </button>
         );
       })}
@@ -85,22 +84,27 @@ export function LooksPanel({ presets, params, onPick }: { presets: Preset[]; par
   const naturalOn = Object.values(params).every((v) => Math.abs(v) <= 0.02);
   return (
     <div className="looks">
+      <p className="dossier-kicker">{getLang() === 'th' ? 'เลือกหรือผสมลุค' : 'Preset combinations'}</p>
       <p className="panel-intro">{tr('Mix looks, tap again to remove one, then fine-tune any feature.')}</p>
       <div className="looks-grid">
-        <button className={`look${naturalOn ? ' is-on' : ''}`} onClick={() => onPick(null)} aria-pressed={naturalOn}>
-          <span className="look-icon"><IconLeaf size={20} /></span>
-          <span className="look-name">{tr('Natural you')}</span>
-          <span className="look-desc">{tr('Your scan, untouched')}</span>
-          {naturalOn && <span className="look-check"><IconCheck size={16} /></span>}
+        <button type="button" className={`look${naturalOn ? ' is-on' : ''}`} onClick={() => onPick(null)} aria-pressed={naturalOn}>
+          <span className="look-index">00</span>
+          <span className="look-meta">
+            <span className="look-name">{tr('Natural you')}</span>
+            <span className="look-desc">{tr('Your scan, untouched')}</span>
+          </span>
+          <span className="look-check" aria-hidden="true">{naturalOn ? <IconCheck size={15} /> : <IconLeaf size={14} />}</span>
         </button>
-        {presets.map((p) => {
+        {presets.map((p, idx) => {
           const on = isActive(p.params);
           return (
-            <button key={p.id} className={`look${on ? ' is-on' : ''}`} onClick={() => onPick(p)} aria-pressed={on}>
-              <span className="look-icon"><FeatureIcon feature="looks" size={20} /></span>
-              <span className="look-name">{tr(p.label)}</span>
-              <span className="look-desc">{tr(p.description)}</span>
-              {on && <span className="look-check"><IconCheck size={16} /></span>}
+            <button key={p.id} type="button" className={`look${on ? ' is-on' : ''}`} onClick={() => onPick(p)} aria-pressed={on}>
+              <span className="look-index">{String(idx + 1).padStart(2, '0')}</span>
+              <span className="look-meta">
+                <span className="look-name">{tr(p.label)}</span>
+                <span className="look-desc">{tr(p.description)}</span>
+              </span>
+              <span className="look-check" aria-hidden="true">{on ? <IconCheck size={15} /> : null}</span>
             </button>
           );
         })}
@@ -115,10 +119,10 @@ export function PanelHeader({ tab, canReset, onReset }: { tab: TabId; canReset: 
   const l = tabLabel(tab);
   return (
     <div className="panel-head">
-      <h2 className="panel-title">{getLang() === 'th' ? <>{l.th} <span lang="en">{l.en}</span></> : <>{l.en} <span lang="th">{l.th}</span></>}</h2>
+      <h2 className="panel-title">{getLang() === 'th' ? l.th : l.en}</h2>
       {canReset && (
-        <button className="chip-btn" onClick={onReset}>
-          <IconReset size={15} /> {getLang() === 'th' ? `รีเซ็ต${l.th}` : `Reset ${l.en.toLowerCase()}`}
+        <button type="button" className="atelier-link atelier-reset-link" onClick={onReset}>
+          <IconReset size={13} /> {getLang() === 'th' ? `รีเซ็ต${l.th}` : `Reset ${l.en.toLowerCase()}`}
         </button>
       )}
     </div>

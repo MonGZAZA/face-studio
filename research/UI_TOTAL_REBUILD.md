@@ -32,3 +32,11 @@
 - Zero edits to `src/research/cgfNet.ts`, `src/research/cgfNetProd.ts`, `src/reconstruct/reconstruct.ts`, `src/reconstruct/cgfProduction.ts`, `src/scan/burstMedian.ts`, or `src/research/captureGuidance.ts`.
 - All fonts bundled locally (`indexHtml.test.ts` green).
 - `?engine=baseline` and 100% local in-browser processing preserved.
+
+## Stage 03 Right Toolbar & Dossier Total Rebuild
+
+- **Defaults fixed (`src/studio/StudioScreen.tsx`):** Stage 03 now opens directly in **`3D`** mode (instead of legacy photo view) and on **`01 Proportions`** (instead of legacy `Looks`).
+- **2-Mode Architectural Dossier Header:** Replaced the legacy 9-icon `FeatureTabs` bar with a calm two-mode segmented bar (`01 Proportions` | `02 Refine & Plan`) and a quiet single-row text-only sub-navigation strip (`Face · Eyes · Brows · Nose · Lips · Jaw · Skin · Presets`) with mineral-green underline and zero icons.
+- **Persistent Horizontal Export Footer:** Replaced the 4 stacked gray `.btn-report` buttons inside `Looks` with a quiet pinned bottom strip (`EXPORT  Summary · 3D Report · .PLY · .JSON`), enabling `.PLY` and `.JSON` immediately on pristine scans.
+- **Zero Box Soup (`src/studio/panels.tsx`, `src/studio/PlannerSection.tsx`, `src/styles/atelier.css`):** Converted `LooksPanel` to a numbered single-column hairline editorial list (`00 Natural you`, `01 ...`), collapsed `PlannerSection` into an accordion by default, restyled `SkinPanel`, `AnalysisPanel`, `SavedLooksSection`, `ProceduresSection`, and `FeatureProcedures` as open warm-paper (`#FAF8F3`) hairline rows (`1px solid #DFDBD0`), redesigned `.slider` into precision `2px` instrument tracks with mineral-green fills and `JetBrains Mono` readouts, and removed remaining `✨` emojis.
+- **Decluttered 3D Stage:** `NaturalnessMeter` now appears only when edits are active (`!pristine || meterOpen`), keeping fresh scans visually unobstructed.
