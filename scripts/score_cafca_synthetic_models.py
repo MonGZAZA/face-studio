@@ -8,8 +8,13 @@ is used only by the downstream evaluation scorer for alignment and distances.
 from __future__ import annotations
 
 import json
+import hashlib
+import os
+import pickle
 import subprocess
 import sys
+import tempfile
+from types import SimpleNamespace
 from pathlib import Path
 
 import cv2
@@ -50,6 +55,82 @@ def production_fuse(rows: list[dict]) -> list[dict]:
         capture_output=True, check=True,
     )
     return json.loads(result.stdout)
+
+
+def mica_four_anchor_predictions(manifest: dict, landmarks: np.ndarray,
+                                 device: torch.device) -> np.ndarray:
+    """Run the official MICA checkpoint on each staged view and return four anchors in mm."""
+    sys.path.insert(0, str(ROOT / "research-data/MICA"))
+    from models.arcface import Arcface
+    from models.generator import Generator
+
+    checkpoint_path = ROOT / "data/external_bench/model_weights/mica.tar"
+    if not checkpoint_path.is_file():
+        raise FileNotFoundError(f"Official MICA checkpoint required: {checkpoint_path}")
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    flame_state = checkpoint["flameModel"]
+    parents = flame_state["generator.parents"].numpy().astype(np.int64)
+    flame_file = tempfile.NamedTemporaryFile(suffix=".pkl", delete=False)
+    flame_path = flame_file.name
+    try:
+        pickle.dump({
+            "f": flame_state["generator.faces_tensor"].numpy(),
+            "v_template": flame_state["generator.v_template"].numpy(),
+            "shapedirs": flame_state["generator.shapedirs"].numpy(),
+            "posedirs": flame_state["generator.posedirs"].numpy().T.reshape(5023, 3, -1),
+            "J_regressor": flame_state["generator.J_regressor"].numpy(),
+            "kintree_table": np.stack((parents, np.arange(len(parents)))),
+            "weights": flame_state["generator.lbs_weights"].numpy(),
+        }, flame_file)
+        flame_file.close()
+        cfg = SimpleNamespace(n_shape=300, flame_model_path=flame_path,
+                              flame_lmk_embedding_path=str(
+                                  ROOT / "research-data/MICA/data/FLAME2020/landmark_embedding.npy"))
+        generator = Generator(512, 300, 300, 3, cfg, device).eval()
+        generator.load_state_dict(flame_state, strict=True)
+        arcface = Arcface().eval().to(device)
+        arcface.load_state_dict(checkpoint["arcface"], strict=True)
+        template = np.float32([[38.2946, 51.6963], [73.5318, 51.5014],
+                               [56.0252, 71.7366], [41.5493, 92.3655],
+                               [70.7299, 92.2041]])
+        predictions = []
+        with torch.inference_mode():
+            for subject_index, row in enumerate(manifest["rows"]):
+                per_view = []
+                for view_index, relative in enumerate(row["rgb"]):
+                    image_path = DATASET / relative
+                    image_bytes = image_path.read_bytes()
+                    digest = hashlib.sha256(image_bytes).hexdigest()
+                    if digest != row["rgbSha256"][view_index]:
+                        raise ValueError(f"CAFCA image hash mismatch: {relative}")
+                    image = cv2.imdecode(np.frombuffer(image_bytes, np.uint8), cv2.IMREAD_COLOR)
+                    if image is None:
+                        raise ValueError(f"Could not decode CAFCA image: {relative}")
+                    pts = landmarks[subject_index, view_index]
+                    source = np.float32([
+                        pts[[33, 133], :2].mean(axis=0),
+                        pts[[362, 263], :2].mean(axis=0),
+                        pts[1, :2], pts[61, :2], pts[291, :2],
+                    ])
+                    transform, _ = cv2.estimateAffinePartial2D(source, template, method=cv2.LMEDS)
+                    if transform is None:
+                        raise RuntimeError(f"MICA alignment failed for {relative}")
+                    crop = cv2.warpAffine(image, transform, (112, 112))
+                    crop = cv2.cvtColor(crop, cv2.COLOR_BGR2RGB).astype(np.float32)
+                    crop = (crop / 255.0 - 0.5) / 0.5
+                    tensor = torch.from_numpy(crop.transpose(2, 0, 1)).unsqueeze(0).to(device)
+                    embedding = arcface(tensor)
+                    shape = generator.regressor(embedding)
+                    _, _, lmk68 = generator.generator(shape_params=shape)
+                    per_view.append(lmk68[0, [31, 35, 39, 42]].cpu().numpy() * 1000.0)
+                predictions.append(np.mean(per_view, axis=0))
+        assert np.asarray(predictions).shape == (len(manifest["rows"]), 4, 3)
+        return np.asarray(predictions, dtype=np.float64)
+    finally:
+        if not flame_file.closed:
+            flame_file.close()
+        if os.path.exists(flame_path):
+            os.unlink(flame_path)
 
 
 def bootstrap_mean_ci(values: np.ndarray, seed: int) -> list[float]:
@@ -275,6 +356,48 @@ def main() -> None:
                                 "maxVertexDisplacementMm": float(np.linalg.norm(candidate-cgf_meshes[i], axis=1).max()*10)})
     add_guarded_model("CGF-v9-Full + UV-GeoMLP ray consensus", consensus_meshes)
 
+    # MICA contributes only its four alar/inner-eye predictions. Its official
+    # checkpoint is frozen; CAFCA pixels and pseudo-ground-truth do not update it.
+    # The correction follows the same visibility-weighted weakest-ray procedure
+    # as the UV pilot and is screened against B0 for face orientation.
+    from eval_dense_scan_surface import similarity
+    mica_anchors = mica_four_anchor_predictions(manifest, lm_array, DEVICE)
+    mica_consensus = np.empty_like(cgf_meshes)
+    mica_audit = []
+    anchor_vertices = np.asarray([129, 358, 133, 362], dtype=np.int64)
+    for i in range(5):
+        mesh_mm = cgf_meshes[i].astype(np.float64) * 10.0
+        rotation, scale, offset = similarity(mica_anchors[i], mesh_mm[anchor_vertices])
+        aligned_mica = scale * mica_anchors[i] @ rotation + offset
+        rays = model_inputs["d_rays"][i].astype(np.float64)
+        rays /= np.maximum(np.linalg.norm(rays, axis=1, keepdims=True), 1e-12)
+        weights = model_inputs["vis"][i][:, anchor_vertices].mean(axis=1).astype(np.float64)
+        weights /= max(float(weights.sum()), 1e-12)
+        information = np.eye(3) - np.einsum("v,vi,vj->ij", weights, rays, rays)
+        eigenvalues, axes = np.linalg.eigh(information)
+        axis = axes[:, 0]
+        gain = float(np.clip(1.0 - eigenvalues[0] / max(eigenvalues[1], 1e-12), 0.0, 1.0))
+        residual = (aligned_mica - mesh_mm[anchor_vertices]) @ axis
+        depth = np.zeros(468, dtype=np.float64)
+        depth[anchor_vertices] = gain * residual
+        unknown = np.setdiff1d(np.arange(468), anchor_vertices)
+        system = graph_laplacian + .1 * sparse.eye(468, format="csr")
+        depth[unknown] = sparse.linalg.spsolve(
+            system[unknown][:, unknown], -system[unknown][:, anchor_vertices] @ depth[anchor_vertices])
+        proposal = depth[:, None] * axis / 10.0
+        retained = 1.0
+        for retained in (1.0, .5, .25, .125, .0625, 0.0):
+            candidate = cgf_meshes[i] + retained * proposal
+            if flip_count(candidate, base[i]) == 0:
+                break
+        else:
+            raise AssertionError(f"MICA ray consensus topology failed for {identities[i]}")
+        mica_consensus[i] = candidate
+        mica_audit.append({"identity": identities[i], "observabilityGain": gain,
+                           "topologyRetention": retained,
+                           "maxVertexDisplacementMm": float(np.linalg.norm(retained*proposal*10, axis=1).max())})
+    add_guarded_model("CGF-v9-Full + MICA ray consensus", mica_consensus)
+
     # Use the scorer's exact point-to-triangle surface metrics. Four evaluation
     # anchors initialize a similarity transform and are not exposed to inference.
     rows_by_model: dict[str, list[dict]] = {}
@@ -318,16 +441,21 @@ def main() -> None:
             paired[model][metric] = {"meanDeltaModelMinusB0": float(delta.mean()),
                                      "bootstrap95Ci": bootstrap_mean_ci(delta, 611)}
     paired_v9 = {}
-    if "CGF-v9-Full + UV-GeoMLP ray consensus" in rows_by_model:
+    for consensus_name in ("CGF-v9-Full + UV-GeoMLP ray consensus",
+                           "CGF-v9-Full + MICA ray consensus"):
+        if consensus_name not in rows_by_model:
+            continue
+        paired_v9[consensus_name] = {}
         for metric in ("symmetricMeanMm", "centralSymmetricMeanMm", "anchorRatioApePercent"):
             delta = np.asarray([
                 consensus_row[metric] - v9_row[metric]
                 for consensus_row, v9_row in zip(
-                    rows_by_model["CGF-v9-Full + UV-GeoMLP ray consensus"],
+                    rows_by_model[consensus_name],
                     rows_by_model["CGF-v9-Full"], strict=True)
             ])
-            paired_v9[metric] = {"meanDeltaConsensusMinusCGFv9": float(delta.mean()),
-                                 "bootstrap95Ci": bootstrap_mean_ci(delta, 612)}
+            paired_v9[consensus_name][metric] = {
+                "meanDeltaConsensusMinusCGFv9": float(delta.mean()),
+                "bootstrap95Ci": bootstrap_mean_ci(delta, 612)}
     peak = float(torch.cuda.max_memory_allocated(DEVICE) / 1024**2) if DEVICE.type == "cuda" else 0.0
     assert peak < 2500
     output = {"study": "CAFCA mini synthetic perspective transfer; auxiliary pseudo-ground-truth only",
@@ -340,6 +468,9 @@ def main() -> None:
               "inferenceProtocol": "Production fuseShape with perspective=false for B0 and exact four-view leave-one-out contexts; frozen RDF CGF checkpoints and locked RDF feature transforms; no CAFCA fitting or target access before scoring.",
               "surfaceProtocol": "Exact point-to-triangle distances in both directions after four pseudo-anchor similarity alignment; target geometry used only for evaluation; orientation checked against B0; zero flips required.",
               "uvRayConsensusAudit": consensus_audit,
+              "micaRayConsensusAudit": mica_audit,
+              "micaCheckpointSha256": hashlib.sha256((ROOT / "data/external_bench/model_weights/mica.tar").read_bytes()).hexdigest(),
+              "micaInferenceProtocol": "Official frozen MICA ArcFace and bundled FLAME checkpoint; five SHA-256-verified selected CAFCA images per identity, aligned from MediaPipe eyes/nose/mouth to the standard 112px ArcFace template; four MICA landmarks averaged per identity; only their residual projected to CGF-v9's weakest visibility-weighted ray-information axis and graph-propagated. MICA weights, image alignment variant, and consensus settings are fixed; CAFCA target geometry is scoring-only.",
               "summary": model_summary, "pairedDeltasVsB0": paired,
               "pairedDeltasRayConsensusVsCGFv9": paired_v9,
               "flipAudit": {"B0": {"retainedTriangleFlips": 0}, **model_flip_audit},

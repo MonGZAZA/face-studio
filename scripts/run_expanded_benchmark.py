@@ -108,7 +108,10 @@ def main():
                                           "pairedDeltasVsB0": cafca_scores["pairedDeltasVsB0"],
                                           "pairedDeltasRayConsensusVsCGFv9":
                                               cafca_scores["pairedDeltasRayConsensusVsCGFv9"],
-                                          "flipAudit": cafca_scores["flipAudit"]}
+                                          "flipAudit": cafca_scores["flipAudit"],
+                                          "micaRayConsensusAudit": cafca_scores["micaRayConsensusAudit"],
+                                          "micaCheckpointSha256": cafca_scores["micaCheckpointSha256"],
+                                          "micaInferenceProtocol": cafca_scores["micaInferenceProtocol"]}
         for record in staged_external:
             if record["dataset"] == "cafca_mini":
                 record["scoredModels"] = cafca_scores["modelsScored"]

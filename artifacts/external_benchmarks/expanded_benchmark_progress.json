@@ -18,7 +18,8 @@
         "VGGTFace-LapBA",
         "Wood-Prob3DMM-MV",
         "UV-GeoMLP-Fusion",
-        "CGF-v9-Full + UV-GeoMLP ray consensus"
+        "CGF-v9-Full + UV-GeoMLP ray consensus",
+        "CGF-v9-Full + MICA ray consensus"
       ]
     }
   ],
@@ -32,10 +33,11 @@
         "VGGTFace-LapBA",
         "Wood-Prob3DMM-MV",
         "UV-GeoMLP-Fusion",
-        "CGF-v9-Full + UV-GeoMLP ray consensus"
+        "CGF-v9-Full + UV-GeoMLP ray consensus",
+        "CGF-v9-Full + MICA ray consensus"
       ],
       "bootstrapResamples": 10000,
-      "peakCudaAllocatedMiB": 204.341796875,
+      "peakCudaAllocatedMiB": 324.7138671875,
       "summary": {
         "B0": {
           "predToScanMeanMm": {
@@ -388,6 +390,50 @@
               71.80129760925688
             ]
           }
+        },
+        "CGF-v9-Full + MICA ray consensus": {
+          "predToScanMeanMm": {
+            "mean": 7.550396823883057,
+            "bootstrap95Ci": [
+              6.553285408020019,
+              8.628789520263672
+            ]
+          },
+          "scanToPredMeanMm": {
+            "mean": 25.2204647064209,
+            "bootstrap95Ci": [
+              23.938985061645507,
+              26.555888366699218
+            ]
+          },
+          "symmetricMeanMm": {
+            "mean": 16.38543109893799,
+            "bootstrap95Ci": [
+              15.894521141052246,
+              16.984112548828126
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "mean": 6.359937953948974,
+            "bootstrap95Ci": [
+              5.636869621276856,
+              7.1542689323425295
+            ]
+          },
+          "centralMeanCurvatureAbsErrorPerMm": {
+            "mean": 0.2590982857335722,
+            "bootstrap95Ci": [
+              0.23263637158522227,
+              0.2834670302631512
+            ]
+          },
+          "anchorRatioApePercent": {
+            "mean": 69.31110476403823,
+            "bootstrap95Ci": [
+              64.66379960943506,
+              73.97506346417441
+            ]
+          }
         }
       },
       "pairedDeltasVsB0": {
@@ -551,29 +597,77 @@
               -0.8162285962257385
             ]
           }
+        },
+        "CGF-v9-Full + MICA ray consensus": {
+          "symmetricMeanMm": {
+            "meanDeltaModelMinusB0": -0.011156463623046875,
+            "bootstrap95Ci": [
+              -0.9884143829345703,
+              0.9437610626220703
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaModelMinusB0": 0.19104719161987305,
+            "bootstrap95Ci": [
+              -0.3194232940673828,
+              0.769996166229248
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaModelMinusB0": -1.5283564471294824,
+            "bootstrap95Ci": [
+              -4.581118419754458,
+              1.5199215876000238
+            ]
+          }
         }
       },
       "pairedDeltasRayConsensusVsCGFv9": {
-        "symmetricMeanMm": {
-          "meanDeltaConsensusMinusCGFv9": 0.04787139892578125,
-          "bootstrap95Ci": [
-            -0.03628044128417969,
-            0.13053474426269532
-          ]
+        "CGF-v9-Full + UV-GeoMLP ray consensus": {
+          "symmetricMeanMm": {
+            "meanDeltaConsensusMinusCGFv9": 0.04787139892578125,
+            "bootstrap95Ci": [
+              -0.03628044128417969,
+              0.13053474426269532
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaConsensusMinusCGFv9": -0.009709453582763672,
+            "bootstrap95Ci": [
+              -0.04901390075683594,
+              0.01965951919555664
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaConsensusMinusCGFv9": -0.26566460239339307,
+            "bootstrap95Ci": [
+              -0.716336192643395,
+              0.09622725018072628
+            ]
+          }
         },
-        "centralSymmetricMeanMm": {
-          "meanDeltaConsensusMinusCGFv9": -0.009709453582763672,
-          "bootstrap95Ci": [
-            -0.04901390075683594,
-            0.01965951919555664
-          ]
-        },
-        "anchorRatioApePercent": {
-          "meanDeltaConsensusMinusCGFv9": -0.26566460239339307,
-          "bootstrap95Ci": [
-            -0.716336192643395,
-            0.09622725018072628
-          ]
+        "CGF-v9-Full + MICA ray consensus": {
+          "symmetricMeanMm": {
+            "meanDeltaConsensusMinusCGFv9": -0.044921875,
+            "bootstrap95Ci": [
+              -0.21685943603515626,
+              0.2263713836669922
+            ]
+          },
+          "centralSymmetricMeanMm": {
+            "meanDeltaConsensusMinusCGFv9": -0.04633493423461914,
+            "bootstrap95Ci": [
+              -0.21647930145263672,
+              0.13242063522338868
+            ]
+          },
+          "anchorRatioApePercent": {
+            "meanDeltaConsensusMinusCGFv9": 1.272793371469551,
+            "bootstrap95Ci": [
+              -0.5082452984150351,
+              3.001745915757726
+            ]
+          }
         }
       },
       "flipAudit": {
@@ -621,8 +715,48 @@
           "b0FallbackSubjects": 0,
           "meanGuardRetentionOnRepairedSubjects": 1.0,
           "retainedTriangleFlips": 0
+        },
+        "CGF-v9-Full + MICA ray consensus": {
+          "originalFlipsRelativeToB0": 0,
+          "b0FallbackSubjects": 0,
+          "meanGuardRetentionOnRepairedSubjects": 1.0,
+          "retainedTriangleFlips": 0
         }
-      }
+      },
+      "micaRayConsensusAudit": [
+        {
+          "identity": "00000",
+          "observabilityGain": 0.8132699713505995,
+          "topologyRetention": 1.0,
+          "maxVertexDisplacementMm": 2.9657918244389485
+        },
+        {
+          "identity": "00001",
+          "observabilityGain": 0.45334699358224906,
+          "topologyRetention": 1.0,
+          "maxVertexDisplacementMm": 2.011564487067436
+        },
+        {
+          "identity": "00002",
+          "observabilityGain": 0.6724711167322459,
+          "topologyRetention": 1.0,
+          "maxVertexDisplacementMm": 1.6065291735710356
+        },
+        {
+          "identity": "00003",
+          "observabilityGain": 0.714648174202879,
+          "topologyRetention": 1.0,
+          "maxVertexDisplacementMm": 1.037272474497902
+        },
+        {
+          "identity": "00004",
+          "observabilityGain": 0.8191628573699267,
+          "topologyRetention": 1.0,
+          "maxVertexDisplacementMm": 3.40730621899703
+        }
+      ],
+      "micaCheckpointSha256": "4542a467d9e8f7521474a1d00eac89552bebef0b331b72bf7fbd6f065ff64d7b",
+      "micaInferenceProtocol": "Official frozen MICA ArcFace and bundled FLAME checkpoint; five SHA-256-verified selected CAFCA images per identity, aligned from MediaPipe eyes/nose/mouth to the standard 112px ArcFace template; four MICA landmarks averaged per identity; only their residual projected to CGF-v9's weakest visibility-weighted ray-information axis and graph-propagated. MICA weights, image alignment variant, and consensus settings are fixed; CAFCA target geometry is scoring-only."
     }
   },
   "modelCoverage": {
