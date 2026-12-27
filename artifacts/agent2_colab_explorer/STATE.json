@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "goalStatus": "active",
+  "workspace": "D:/chom/face-studio",
+  "branch": "research/accuracy-noncommercial",
+  "colabTarget": "NVIDIA L4 22.03 GB VRAM",
+  "lastVerifiedBridgeStatus": "idle before successful submission; job completed exit 0",
+  "activeJobId": null,
+  "currentWave": 1,
+  "currentExperiment": "agent2_3dwf_surface_models",
+  "experimentStatus": "COMPLETE",
+  "completedExperiments": [
+    "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips"
+  ],
+  "skippedGated": [
+    "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
+  ],
+  "retriesUsed": {
+    "agent2_3dwf_surface_models": 4
+  },
+  "successfulJobId": "20261227_144913_agent2_3dwf_surface_models_bridge2",
+  "invariants": {
+    "views": 5,
+    "calibrationPassedToInference": false,
+    "dataSplit": "subject-disjoint GroupKFold over RDF-232; RDF-11 and external cohorts evaluation-only",
+    "triangleFlipsRequired": 0,
+    "bootstrapResamples": 10000,
+    "texas3DFRD": "excluded"
+  },
+  "externalData": {
+    "3DWF": {
+      "status": "complete auxiliary surface evaluation",
+      "subjects": 92,
+      "viewsPerSubject": 5,
+      "nativeTargetsPerSubject": 5,
+      "clinicalAnchors": false,
+      "registered5023VertexTopology": false,
+      "trainingUse": "none; Wood and UV used RDF-232 training split only",
+      "result": "artifacts/agent2_colab_explorer/agent2_3dwf_surface_result.json"
+    },
+    "ASTFacePublic": {
+      "status": "mesh-only public tier staged; required synchronized five-view RGB/clinical ground truth not available; no qualifying clinical evaluation",
+      "developmentSubjectsExcluded": [
+        "ast001",
+        "ast002"
+      ],
+      "evaluationSubjects": 96,
+      "source": "OSF xk4f6 public anonymized tier",
+      "crossDatasetIdentityOverlap": "not verifiable from anonymized source IDs"
+    }
+  },
+  "completionBoundary": "RDF ratio-gap decomposition and documented model studies complete; qualifying external clinical-anchor cohort remains unavailable. 3DWF is auxiliary and does not close Task 1."
+}

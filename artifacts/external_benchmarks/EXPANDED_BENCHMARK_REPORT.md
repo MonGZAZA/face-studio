@@ -215,3 +215,25 @@ Task 2 is complete for the available RDF-243 ground-truth cohort: the saved ledg
 For Task 3, rank-4 SVD plus robust pairwise epipolar weighting, cross-fitted trifocal point transfer, exact production fuseShape replay, frozen v5.1 ratio scoring on the existing Multiface and Pan Shot cohorts, CGF plus UV ray-cone consensus on RDF-232 and RDF-11, and the B0/comparator/UV and MICA ray-cone rows on the five-identity CAFCA synthetic cohort are complete. CAFCA's UV ray-cone pilot did not improve surface distance over CGF-v9. The CAFCA comparison remains auxiliary and does not establish clinical or broad-domain improvement. The official MICA checkpoint has now been run on CAFCA; neither its ray-cone fusion nor the UV fusion demonstrates a dense-surface gain. The existing MICA pilot also covers RDF-11. A held-out trifocal-tensor landmark-transfer solver was implemented and scored; the measured dense-surface result is alignment-sensitive and does not establish a geometry gain. A genuinely new clinical-anchor cohort is still needed for full Task 1 completion.
 
 Task 1 remains incomplete. DAD-3DHeads val/test access returns HTTP 401 pending manual approval; no Hugging Face token or local archive is available in this environment. Florence and several other candidate scan datasets require signed license or registration. AST-Face has an open mesh-only tier, but its identifiable RGB and textured meshes are DUA-controlled and its synchronized subset contains three views. CAFCA mini is structurally staged and scored as a five-identity synthetic auxiliary cohort, but its FLAME-derived anchors are pseudo-ground-truth. The locally available 4DMaja and 3dMDLab material also cannot meet the registered 5,023-vertex plus independent clinical-anchor contract. No synthetic camera render is counted as an independent real capture or clinical ground truth. The registered-input stager accepts authorized, fully documented source manifests.
+
+## Agent 2: 3DWF five-view auxiliary evaluation (Colab L4)
+
+The official 3DWF deposit was staged from the [dataset DOI](https://doi.org/10.21950/UBTZOR) under its CC BY-NC-SA 4.0 terms. The staged subset contains 92 identities, five distinct RGB captures per identity, and five marker-specific registered 2K point clouds with the source's five 3D marker points. RGB camera calibration was not passed to inference. Wood and UV were trained only on the existing RDF-232 training split; no 3DWF target entered training. This cohort is evaluation-only. It has neither the project's registered 5,023-vertex topology nor clinical ratio anchors, so the metric below is an auxiliary symmetric point-cloud-to-sampled-mesh distance, normalized by the source eye-point distance. It is not the exact point-to-triangle RDF metric and cannot support clinical-ratio conclusions.
+
+The job ran through `research/colab_bridge.py` on an NVIDIA L4 with 22.03 GiB reported VRAM. All 92 subjects and all seven model rows completed; each paired delta uses 10,000 subject-bootstrap resamples. The topology guard retained zero flipped triangles in every model. Raw candidate flips before the guard were 65 for v6, 88 for v8, 97 for v9, 6 for LapBA, 1,132 for Wood, and 1,841 for UV; there were no subject fallbacks. Peak CUDA allocation was 149.7 MiB.
+
+| Model | Symmetric distance, % source eye-point distance | Surface → cloud | Cloud → surface | Paired delta vs B0, pp [95% CI] |
+|---|---:|---:|---:|---:|
+| B0 | 11.499 | 9.841 | 13.158 | reference |
+| VGGTFace-LapBA | 11.356 | 9.564 | 13.148 | −0.143 [−0.175, −0.113] |
+| CGF-v6 Full | 12.284 | 10.276 | 14.292 | +0.785 [+0.568, +1.008] |
+| Wood-Prob3DMM-MV | 12.481 | 10.314 | 14.648 | +0.982 [+0.822, +1.139] |
+| CGF-v8 Full | 12.704 | 10.567 | 14.841 | +1.205 [+1.036, +1.375] |
+| CGF-v9 Full | 12.928 | 10.772 | 15.085 | +1.429 [+1.237, +1.617] |
+| UV-GeoMLP-Fusion | 13.833 | 11.526 | 16.140 | +2.334 [+2.164, +2.495] |
+
+On this auxiliary cohort, LapBA had a small statistically separated distance reduction versus B0; each dense model had higher distance than B0 under the stated metric. These findings are cohort- and metric-specific and do not establish production or clinical accuracy. The retained topology invariant passed, but raw flips show that the guard materially changed comparator outputs and must be considered when interpreting the table.
+
+Artifacts: `artifacts/agent2_colab_explorer/agent2_3dwf_surface_result.json` (per-subject score, uncertainty and protocol), `agent2_3dwf_model_predictions.npz` (predictions), and the staged manifest `data/external_bench/3dwf/five_view_auxiliary_manifest.json`. The evaluation entrypoint is `research/agent2_3dwf_l4.py`; payload preparation and scoring are under `scripts/agent2_colab/`. The bridge job completed with exit code 0 as `20261227_144913_agent2_3dwf_surface_models_bridge2`.
+
+The complete Agent 2 handoff and access/status ledger is in `artifacts/agent2_colab_explorer/AGENT2_FINAL_SUMMARY.md`.
