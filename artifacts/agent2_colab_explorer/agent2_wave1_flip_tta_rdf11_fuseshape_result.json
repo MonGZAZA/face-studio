@@ -1,0 +1,85 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave1_flip_tta_rdf11",
+  "subjects": 11,
+  "viewsPerSubject": 5,
+  "model": "exact src/reconstruct/fusion.ts::fuseShape, perspective=false",
+  "fuseShapeCalls": 132,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "rows": [
+    {
+      "identity": "rdf11_001",
+      "rawCanonicalFlips": 1,
+      "ttaCanonicalFlips": 0,
+      "ttaVsRawFlips": 0
+    },
+    {
+      "identity": "rdf11_002",
+      "rawCanonicalFlips": 0,
+      "ttaCanonicalFlips": 0,
+      "ttaVsRawFlips": 0
+    },
+    {
+      "identity": "rdf11_005",
+      "rawCanonicalFlips": 1,
+      "ttaCanonicalFlips": 0,
+      "ttaVsRawFlips": 0
+    },
+    {
+      "identity": "rdf11_006",
+      "rawCanonicalFlips": 0,
+      "ttaCanonicalFlips": 0,
+      "ttaVsRawFlips": 0
+    },
+    {
+      "identity": "rdf11_007",
+      "rawCanonicalFlips": 9,
+      "ttaCanonicalFlips": 4,
+      "ttaVsRawFlips": 5
+    },
+    {
+      "identity": "rdf11_008",
+      "rawCanonicalFlips": 7,
+      "ttaCanonicalFlips": 3,
+      "ttaVsRawFlips": 4
+    },
+    {
+      "identity": "rdf11_009",
+      "rawCanonicalFlips": 0,
+      "ttaCanonicalFlips": 6,
+      "ttaVsRawFlips": 4
+    },
+    {
+      "identity": "rdf11_010",
+      "rawCanonicalFlips": 0,
+      "ttaCanonicalFlips": 0,
+      "ttaVsRawFlips": 0
+    },
+    {
+      "identity": "rdf11_011",
+      "rawCanonicalFlips": 0,
+      "ttaCanonicalFlips": 0,
+      "ttaVsRawFlips": 0
+    },
+    {
+      "identity": "rdf11_012",
+      "rawCanonicalFlips": 1,
+      "ttaCanonicalFlips": 0,
+      "ttaVsRawFlips": 0
+    },
+    {
+      "identity": "rdf11_013",
+      "rawCanonicalFlips": 4,
+      "ttaCanonicalFlips": 0,
+      "ttaVsRawFlips": 4
+    }
+  ],
+  "rawCanonicalFlips": 23,
+  "ttaCanonicalFlips": 13,
+  "ttaVsRawFlips": 17,
+  "retainedFlipsAfterGuard": null,
+  "note": "Per-subject topology guard and point-cloud scoring run in the next L4 stage."
+}

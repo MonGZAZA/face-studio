@@ -237,3 +237,39 @@ On this auxiliary cohort, LapBA had a small statistically separated distance red
 Artifacts: `artifacts/agent2_colab_explorer/agent2_3dwf_surface_result.json` (per-subject score, uncertainty and protocol), `agent2_3dwf_model_predictions.npz` (predictions), and the staged manifest `data/external_bench/3dwf/five_view_auxiliary_manifest.json`. The evaluation entrypoint is `research/agent2_3dwf_l4.py`; payload preparation and scoring are under `scripts/agent2_colab/`. The bridge job completed with exit code 0 as `20261227_144913_agent2_3dwf_surface_models_bridge2`.
 
 The complete Agent 2 handoff and access/status ledger is in `artifacts/agent2_colab_explorer/AGENT2_FINAL_SUMMARY.md`.
+
+### Wave 1: mirror-equivariant multi-scale landmark TTA on 3DWF
+
+Ran MediaPipe on the Colab L4 worker against all 460 selected RGB views. Each image received three center scales (0.85, 1.00, 1.15), each in original and horizontal-mirror orientation. Coordinates were mapped back to the original image before aggregation. The exact involutive 468-point `MIRROR_MAP` from the generated canonical face topology was used for flipped mesh landmarks; iris points were aggregated only from unflipped scales. Camera IDs, intrinsics, and extrinsics were not given to inference. The retry achieved 460/460 baseline detections; 373 views had all six augmentation detections, 87 had incomplete augmentation coverage, and 7 had no complete mirrored pair at any scale and therefore used their baseline. The augmentation coverage is recorded per view.
+
+The L4 detector TTA consensus shifted landmarks by a mean 0.947 px RMS from the same-worker, same-model baseline and showed 1.390 px mean detected-variant RMS disagreement. These are consistency diagnostics, not accuracy measurements. Both raw and TTA detections were replayed through the exact production `src/reconstruct/fusion.ts::fuseShape` operator for full and all five leave-one-view-out meshes. Frozen B0, CGF-v6/v8/v9, and VGGTFace-LapBA predictions were then evaluated on the same five native 3DWF point clouds per subject. The table reports paired TTA-minus-raw model deltas; negative is lower distance. Intervals use 10,000 subject-level paired bootstrap resamples.
+
+| Model family | Raw distance, % eye-point distance | TTA distance, % eye-point distance | TTA − raw, pp [95% CI] |
+|---|---:|---:|---:|
+| B0 | 11.499 | 11.429 | −0.070 [−0.103, −0.037] |
+| CGF-v6 Full | 11.965 | 11.789 | −0.176 [−0.303, −0.051] |
+| CGF-v8 Full | 12.256 | 12.128 | −0.128 [−0.261, −0.0002] |
+| CGF-v9 Full | 12.434 | 12.335 | −0.099 [−0.243, +0.042] |
+| VGGTFace-LapBA | 11.358 | 11.302 | −0.056 [−0.087, −0.024] |
+
+The topology guard retained zero flips. Before guarding, TTA B0 had 45 flipped triangles across 26 subjects relative to raw B0; mean retained displacement scale was 0.877. Raw-model candidate flips were also guarded per subject. This measurable guard activity matters: the table scores guarded meshes, not the unconstrained proposals. The study is limited to the 92-person auxiliary 3DWF point-cloud metric; there are no clinical anchors or registered 5,023-vertex surfaces in this dataset. It does not establish a gain on RDF 5,023-scan RMSE, nose RMSE, clinical ratio error, or the project’s full target cohort. The next required test is the same protocol on subject-disjoint RDF-232 with the 11 locked RDF subjects kept evaluation-only and exact dense-scan scoring.
+
+Successful jobs: `20261227_151117_agent2_w1_flip_tta_3dwf_r2` (MediaPipe TTA), `20261227_151935_agent2_w1_tta_fuseshape_3dwf` (exact B0 and leave-one-out production replay), and `20261227_152614_agent2_w1_tta_surface_3dwf_r2` (frozen B0/CGF/LapBA surface comparison). The first TTA attempt failed its all-six coverage gate and was fixed to use successful symmetric pairs; the first surface attempt stopped before scoring on a missing Python import path and was rerun successfully. Machine-readable outputs are `agent2_wave1_flip_tta_3dwf_result.json`, `agent2_wave1_flip_tta_3dwf_fuseshape_result.json`, and `agent2_wave1_flip_tta_3dwf_surface_result.json` under `artifacts/agent2_colab_explorer/`.
+
+### Wave 1: locked RDF-11 TTA and exact dense-scan evaluation
+
+The same full-resolution 0.85/1.00/1.15 scale and horizontal-mirror TTA was run on the separate 11-subject locked RDF cohort. All 55 baseline views were detected; 53 had all six variants, and two had incomplete augmented coverage. Mean baseline-to-TTA landmark RMS shift was 2.447 px. Exact production `fuseShape` raw/TTA replay covered full and five leave-one-view-out cases (132 calls). Frozen B0, CGF-v6/v8/v9, and VGGTFace-LapBA predictions were evaluated with zero retained triangle flips. These are paired TTA-minus-raw changes; units are mm for mesh/surface errors and percentage points for APE. Each interval uses 10,000 paired subject resamples.
+
+| Model | Whole RMSE delta [95% CI] | Nose RMSE delta [95% CI] | Predicted-to-5,023-triangle RMS delta [95% CI] | Reference-ratio APE delta [95% CI] | Mapped-target-ratio APE delta [95% CI] |
+|---|---:|---:|---:|---:|---:|
+| B0 | +0.000 [−0.072, +0.072] | +0.052 [−0.052, +0.165] | −0.004 [−0.081, +0.074] | −0.462 [−1.044, +0.084] | +0.020 [−0.530, +0.625] |
+| CGF-v6 | −0.176 [−0.881, +0.507] | +0.020 [−0.410, +0.412] | −0.173 [−1.065, +0.668] | −0.161 [−1.187, +0.841] | +0.039 [−0.920, +0.978] |
+| CGF-v8 | −0.083 [−0.702, +0.510] | +0.052 [−0.263, +0.323] | −0.055 [−0.851, +0.621] | −0.263 [−1.151, +0.579] | +0.133 [−0.712, +0.879] |
+| CGF-v9 | −0.461 [−1.397, +0.352] | −0.111 [−0.625, +0.339] | −0.599 [−1.865, +0.450] | −0.434 [−1.468, +0.566] | +0.376 [−0.675, +1.305] |
+| VGGTFace-LapBA | +0.023 [−0.123, +0.169] | +0.067 [−0.115, +0.251] | −0.007 [−0.167, +0.152] | −0.575 [−1.410, +0.185] | −0.076 [−0.901, +0.699] |
+
+Every interval crosses zero. The locked RDF-11 result does not demonstrate an accuracy gain from TTA. The scan metric is specifically one-way predicted-vertex-to-scan-triangle RMS. Full per-subject results are in `artifacts/agent2_colab_explorer/agent2_wave1_flip_tta_rdf11_surface_result.json`. MediaPipe LiteRT/XNNPACK ran on CPU on the L4 host; frozen CGF and triangle-distance computations used CUDA. The corrected detector job followed an aggregation failure caused by a hardcoded 92-subject buffer.
+
+### Wave 4: Hugging Face dataset metadata search
+
+The L4 metadata-only search queried 16 terms and inspected 19 unique repositories without downloading dataset payloads. The corrected run completed with zero errors after the first pass exposed an encoded-slash HTTP 400 in detail URLs. No new qualifying five-view clinical dataset was verified. `WestonBond/3D-FaceShell` lists 150 PNG/PLY pairs and 3D/image modality tags but has no license metadata and only one image per listed identity; it remains an auxiliary lead pending rights and source verification. `csbhr/FFHQ-UV` advertises MIT metadata but lists UV/latent archives rather than registered scan surfaces. `t-martyniuk/DAD-3DHeadsDataset` is manually gated. The full metadata sample is `artifacts/agent2_colab_explorer/agent2_wave4_hf_dataset_audit.json`; do not treat repository visibility as a license or benchmark qualification.

@@ -4,21 +4,28 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "idle before successful submission; job completed exit 0",
+  "lastVerifiedBridgeStatus": "idle NVIDIA L4 22.03 GiB, queue 0, heartbeat 2026-12-27T15:45:33Z",
   "activeJobId": null,
-  "currentWave": 1,
-  "currentExperiment": "agent2_3dwf_surface_models",
+  "currentWave": 4,
+  "currentExperiment": "agent2_w4_hf_dataset_hunter",
   "experimentStatus": "COMPLETE",
   "completedExperiments": [
-    "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips"
+    "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
+    "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
+    "agent2_w1_flip_tta_rdf11: locked 11-subject detector TTA and exact production fusion replay",
+    "agent2_w1_tta_surface_rdf11: 11-subject locked raw/TTA comparison across B0, CGF-v6/v8/v9, and LapBA; 10000 paired bootstrap; all intervals cross zero; zero retained flips",
+    "agent2_w4_hf_dataset_hunter: 16 Hugging Face search terms, 19 unique repository metadata audits, zero data payloads downloaded; no qualifying five-view clinical dataset established"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
   ],
   "retriesUsed": {
-    "agent2_3dwf_surface_models": 4
+    "agent2_3dwf_surface_models": 4,
+    "agent2_w1_flip_tta_3dwf": 2,
+    "agent2_w1_tta_surface_3dwf": 2,
+    "agent2_w1_flip_tta_rdf11": 2
   },
-  "successfulJobId": "20261227_144913_agent2_3dwf_surface_models_bridge2",
+  "successfulJobId": "20261227_154458_agent2_w1_tta_surface_rdf11",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -49,5 +56,124 @@
       "crossDatasetIdentityOverlap": "not verifiable from anonymized source IDs"
     }
   },
-  "completionBoundary": "RDF ratio-gap decomposition and documented model studies complete; qualifying external clinical-anchor cohort remains unavailable. 3DWF is auxiliary and does not close Task 1."
+  "completionBoundary": "RDF-11 locked exact dense-scan TTA evaluation complete; RDF-232 TTA OOF and Waves 2, 3, 5, 6 remain. Wave 4 metadata discovery found no qualifying new dataset. Six-wave R&D objective active.",
+  "wave1Experiments": {
+    "agent2_w1_flip_tta_3dwf": {
+      "status": "COMPLETE",
+      "dataset": "3DWF auxiliary",
+      "subjects": 92,
+      "viewsPerSubject": 5,
+      "variantsPerView": 6,
+      "scales": [
+        0.85,
+        1.0,
+        1.15
+      ],
+      "flipIndexMap": "canonical 468 involution",
+      "payloadSha256": "0211a6aaa77de9dfcb36d92501f3e9f2d12d14ed174c048013fc73a285240ef9",
+      "firstJobId": "20261227_150609_agent2_w1_flip_tta_3dwf",
+      "firstPassValidViews": 373,
+      "successfulJobId": "20261227_151117_agent2_w1_flip_tta_3dwf_r2",
+      "surfaceJobId": "20261227_152614_agent2_w1_tta_surface_3dwf_r2",
+      "fullSixVariantViews": 373,
+      "validViews": 460,
+      "retainedTriangleFlips": 0
+    },
+    "agent2_w1_tta_surface_3dwf": {
+      "status": "COMPLETE",
+      "successfulJobId": "20261227_152614_agent2_w1_tta_surface_3dwf_r2",
+      "subjects": 92,
+      "frozenModels": 5,
+      "bootstrapResamples": 10000,
+      "retainedTriangleFlips": 0
+    },
+    "agent2_w1_tta_fuseshape_3dwf": {
+      "status": "COMPLETE",
+      "successfulJobId": "20261227_151935_agent2_w1_tta_fuseshape_3dwf",
+      "fuseShapeCalls": 1104,
+      "ttaVsRawPreGuardFlips": 45
+    },
+    "agent2_w1_flip_tta_rdf11": {
+      "status": "TTA_COMPLETE",
+      "dataset": "RDF-11 locked",
+      "subjects": 11,
+      "viewsPerSubject": 5,
+      "scales": [
+        0.85,
+        1.0,
+        1.15
+      ],
+      "payloadSha256": "04c314892a55f1d9a676d7fff0e0d198bab1cae75f1121f18f26613e9e986ead",
+      "firstJobId": "20261227_153621_agent2_w1_flip_tta_rdf11",
+      "successfulJobId": "20261227_153757_agent2_w1_flip_tta_rdf11_r2",
+      "validViews": 55,
+      "fullSixVariantViews": 53,
+      "meanBaselineToTtaRmsShiftPx": 2.4469954371
+    },
+    "agent2_w1_tta_fuseshape_rdf11": {
+      "status": "COMPLETE",
+      "dataset": "RDF-11 locked",
+      "subjects": 11,
+      "fuseShapeCalls": 132,
+      "payloadSha256": "99ef986ef57292a9207739c89429f1ac8ab47e3abe4039977ecf7b5c2d0cf0f4",
+      "successfulJobId": "20261227_153920_agent2_w1_tta_fuseshape_rdf11",
+      "retainedTriangleFlips": 0
+    },
+    "agent2_w1_tta_surface_rdf11": {
+      "status": "COMPLETE",
+      "dataset": "RDF-11 locked",
+      "subjects": 11,
+      "successfulJobId": "20261227_154458_agent2_w1_tta_surface_rdf11",
+      "models": ["B0", "CGF-v6", "CGF-v8", "CGF-v9", "VGGTFace-LapBA"],
+      "bootstrapResamples": 10000,
+      "allPairedIntervalsCrossZero": true,
+      "retainedTriangleFlips": 0,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave1_flip_tta_rdf11_surface_result.json"
+    },
+    "agent2_w4_hf_dataset_hunter": {
+      "status": "COMPLETE_METADATA_AUDIT",
+      "queries": 16,
+      "uniqueRepositories": 19,
+      "queryOrDetailErrors": 0,
+      "payloadsDownloaded": 0,
+      "candidateNotQualified": "WestonBond/3D-FaceShell: one image/PLY pair per identity, no license metadata, no clinical anchors",
+      "gated": ["t-martyniuk/DAD-3DHeadsDataset"],
+      "firstJobId": "20261227_154939_agent2_w4_hf_dataset_hunter",
+      "successfulJobId": "20261227_155110_agent2_w4_hf_dataset_hunter_r2",
+      "result": "artifacts/agent2_colab_explorer/agent2_wave4_hf_dataset_audit.json"
+    }
+  },
+  "lastError": "RDF-11 TTA detector completed, but its result aggregation used a hardcoded 92-row buffer and failed while converting pixel shifts. Fixed the buffer to the manifest subject count.",
+  "lastResult": {
+    "dataset": "3DWF auxiliary",
+    "subjects": 92,
+    "validViews": 460,
+    "allSixVariantViews": 373,
+    "meanBaselineToTtaRmsShiftPx": 0.9471938667,
+    "pairedTtaVsRawPp": {
+      "B0": -0.0700802319,
+      "CGFv6": -0.1762779372,
+      "CGFv8": -0.1282312451,
+      "CGFv9": -0.0987420453,
+      "LapBA": -0.0557212411
+    },
+    "ci95B0": [
+      -0.1032403666,
+      -0.0371411661
+    ],
+    "ci95CGFv6": [
+      -0.3026548488,
+      -0.0505382169
+    ],
+    "ci95CGFv8": [
+      -0.2611631106,
+      -0.0001923614
+    ],
+    "ci95CGFv9": [
+      -0.2427501212,
+      0.0419331182
+    ],
+    "retainedTriangleFlips": 0,
+    "peakCudaAllocatedMiB": 111.232421875
+  }
 }

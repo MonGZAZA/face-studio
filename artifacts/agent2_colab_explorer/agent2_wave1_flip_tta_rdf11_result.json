@@ -1,0 +1,967 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_wave1_flip_tta_rdf11",
+  "dataset": "RDF-11",
+  "subjects": 11,
+  "viewsPerSubject": 5,
+  "validViews": 55,
+  "failedViews": 0,
+  "incompleteAugmentationViews": 2,
+  "viewsWithoutAnyCompleteFlipPair": 0,
+  "method": "full-resolution RGB; 0.85/1.00/1.15 center scale; original and horizontal mirror; inverse image transform; exact canonical 468-point MIRROR_MAP; componentwise median. Iris points use unflipped scales only.",
+  "inferenceUsesCameraCalibrationOrCameraIds": false,
+  "metricBoundary": "TTA detector self-consistency only; 3DWF has no clinical anchors or registered 5023 topology. This is not a 2D accuracy or 3D reconstruction gain claim.",
+  "mirrorMapSource": "src/data/canonicalFace.ts MIRROR_MAP",
+  "mirrorMapSize": 468,
+  "mirrorMapInvolutionVerified": true,
+  "faceLandmarkerSha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "scaleValues": [
+    0.85,
+    1.0,
+    1.15
+  ],
+  "variantsPerImage": 6,
+  "fullSixVariantViews": 53,
+  "meanBaselineToTtaRmsShiftPx": 2.446995437145233,
+  "meanDetectedVariantRmsDisagreementPx": 2.9954095346458023,
+  "medianPerLandmarkTtaShiftPx": 1.3508009817451239,
+  "elapsedSeconds": 9.349920745000418,
+  "gpu": {
+    "gpu": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "rows": [
+    {
+      "identity": "rdf11_001",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 4.688177108764648,
+          "baselineToTtaRmsShiftPx": 5.236634254455566,
+          "baselineToTtaMeanShiftPercentFaceWidth": 1.2890815734863281,
+          "detectedVariantMeanRmsDisagreementPx": 6.0559539794921875
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.531785488128662,
+          "baselineToTtaRmsShiftPx": 1.8723176717758179,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.411165326833725,
+          "detectedVariantMeanRmsDisagreementPx": 2.465707540512085
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.7525334358215332,
+          "baselineToTtaRmsShiftPx": 2.3538739681243896,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.4476882517337799,
+          "detectedVariantMeanRmsDisagreementPx": 2.5244515339533486
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 2.0489253997802734,
+          "baselineToTtaRmsShiftPx": 2.316546678543091,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.549226701259613,
+          "detectedVariantMeanRmsDisagreementPx": 2.439289093017578
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 3.0360310077667236,
+          "baselineToTtaRmsShiftPx": 3.4501988887786865,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.8275772333145142,
+          "detectedVariantMeanRmsDisagreementPx": 3.6445522805054984
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_002",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 2.10127854347229,
+          "baselineToTtaRmsShiftPx": 2.814243793487549,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.6895445585250854,
+          "detectedVariantMeanRmsDisagreementPx": 5.223526159922282
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.032254695892334,
+          "baselineToTtaRmsShiftPx": 1.222744345664978,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.331267774105072,
+          "detectedVariantMeanRmsDisagreementPx": 1.5656629800796509
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.011116623878479,
+          "baselineToTtaRmsShiftPx": 1.1930177211761475,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.289764940738678,
+          "detectedVariantMeanRmsDisagreementPx": 1.7731739083925884
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.177600622177124,
+          "baselineToTtaRmsShiftPx": 1.5269982814788818,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.3825141191482544,
+          "detectedVariantMeanRmsDisagreementPx": 1.9606546958287556
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 3.344491720199585,
+          "baselineToTtaRmsShiftPx": 4.061569690704346,
+          "baselineToTtaMeanShiftPercentFaceWidth": 1.0732558965682983,
+          "detectedVariantMeanRmsDisagreementPx": 5.147774378458659
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_005",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.5162301063537598,
+          "baselineToTtaRmsShiftPx": 1.753049373626709,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.5248209238052368,
+          "detectedVariantMeanRmsDisagreementPx": 2.163662572701772
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 0.9311890602111816,
+          "baselineToTtaRmsShiftPx": 1.0688632726669312,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.2919892966747284,
+          "detectedVariantMeanRmsDisagreementPx": 1.3796840906143188
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.8485462665557861,
+          "baselineToTtaRmsShiftPx": 2.3293166160583496,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.5209566950798035,
+          "detectedVariantMeanRmsDisagreementPx": 2.140828291575114
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.2660306692123413,
+          "baselineToTtaRmsShiftPx": 1.513503909111023,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.4129635989665985,
+          "detectedVariantMeanRmsDisagreementPx": 2.3722426891326904
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.6773858070373535,
+          "baselineToTtaRmsShiftPx": 2.0461370944976807,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.577470600605011,
+          "detectedVariantMeanRmsDisagreementPx": 2.9184362093607583
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_006",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 2.582610607147217,
+          "baselineToTtaRmsShiftPx": 4.268065452575684,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.7815095782279968,
+          "detectedVariantMeanRmsDisagreementPx": 4.402133186658223
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 0.9917625784873962,
+          "baselineToTtaRmsShiftPx": 1.197190761566162,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.2933727502822876,
+          "detectedVariantMeanRmsDisagreementPx": 1.674686074256897
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 0.7181610465049744,
+          "baselineToTtaRmsShiftPx": 0.9026193618774414,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.19719374179840088,
+          "detectedVariantMeanRmsDisagreementPx": 1.216153050462405
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.625169038772583,
+          "baselineToTtaRmsShiftPx": 1.8329745531082153,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.4762939214706421,
+          "detectedVariantMeanRmsDisagreementPx": 2.2609992027282715
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.7390942573547363,
+          "baselineToTtaRmsShiftPx": 2.075590133666992,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.5387685894966125,
+          "detectedVariantMeanRmsDisagreementPx": 2.419022182623545
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_007",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 4.7106475830078125,
+          "baselineToTtaRmsShiftPx": 6.295181751251221,
+          "baselineToTtaMeanShiftPercentFaceWidth": 1.534663438796997,
+          "detectedVariantMeanRmsDisagreementPx": 6.630836447079976
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 0.8093518018722534,
+          "baselineToTtaRmsShiftPx": 0.9495528340339661,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.23847094178199768,
+          "detectedVariantMeanRmsDisagreementPx": 1.6314708193143208
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 0.7558352947235107,
+          "baselineToTtaRmsShiftPx": 0.9199409484863281,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.19676992297172546,
+          "detectedVariantMeanRmsDisagreementPx": 1.4494704405466716
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.1552767753601074,
+          "baselineToTtaRmsShiftPx": 1.368789553642273,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.33843883872032166,
+          "detectedVariantMeanRmsDisagreementPx": 2.359578768412272
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 2.0097243785858154,
+          "baselineToTtaRmsShiftPx": 2.572953939437866,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.6462751626968384,
+          "detectedVariantMeanRmsDisagreementPx": 2.920396407445272
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_008",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": false,
+          "detectedVariants": 4,
+          "pairedScales": [
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 10.035831451416016,
+          "baselineToTtaRmsShiftPx": 11.405843734741211,
+          "baselineToTtaMeanShiftPercentFaceWidth": 2.952558755874634,
+          "detectedVariantMeanRmsDisagreementPx": 9.998542308807373
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.0242000818252563,
+          "baselineToTtaRmsShiftPx": 1.262634515762329,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.2967943549156189,
+          "detectedVariantMeanRmsDisagreementPx": 1.4713773330052693
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 0.8947958946228027,
+          "baselineToTtaRmsShiftPx": 1.0215517282485962,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.24856846034526825,
+          "detectedVariantMeanRmsDisagreementPx": 1.233140468597412
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 2.321625232696533,
+          "baselineToTtaRmsShiftPx": 2.8781583309173584,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.74366694688797,
+          "detectedVariantMeanRmsDisagreementPx": 4.203458269437154
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.8704111576080322,
+          "baselineToTtaRmsShiftPx": 2.95176100730896,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.6334874033927917,
+          "detectedVariantMeanRmsDisagreementPx": 5.3317471742630005
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_009",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 2.606802225112915,
+          "baselineToTtaRmsShiftPx": 2.9189772605895996,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.7505654692649841,
+          "detectedVariantMeanRmsDisagreementPx": 3.2563639879226685
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.0300753116607666,
+          "baselineToTtaRmsShiftPx": 1.308056354522705,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.2683008909225464,
+          "detectedVariantMeanRmsDisagreementPx": 1.4872873326142628
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.266911506652832,
+          "baselineToTtaRmsShiftPx": 1.4445867538452148,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.31046438217163086,
+          "detectedVariantMeanRmsDisagreementPx": 1.6021023790041606
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.433181643486023,
+          "baselineToTtaRmsShiftPx": 1.6598381996154785,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.38952183723449707,
+          "detectedVariantMeanRmsDisagreementPx": 2.2160395979881287
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 5.521352767944336,
+          "baselineToTtaRmsShiftPx": 7.105019569396973,
+          "baselineToTtaMeanShiftPercentFaceWidth": 1.5842673778533936,
+          "detectedVariantMeanRmsDisagreementPx": 7.347476323445638
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_010",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.0312029123306274,
+          "baselineToTtaRmsShiftPx": 1.2929043769836426,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.329689621925354,
+          "detectedVariantMeanRmsDisagreementPx": 1.87657231092453
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.6094623804092407,
+          "baselineToTtaRmsShiftPx": 1.8406269550323486,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.46819570660591125,
+          "detectedVariantMeanRmsDisagreementPx": 1.9554795225461323
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 0.6187322735786438,
+          "baselineToTtaRmsShiftPx": 0.6918216943740845,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.18598635494709015,
+          "detectedVariantMeanRmsDisagreementPx": 0.9276566207408905
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 0.8796705007553101,
+          "baselineToTtaRmsShiftPx": 1.0873146057128906,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.26152825355529785,
+          "detectedVariantMeanRmsDisagreementPx": 1.7344364126523335
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 5.082190990447998,
+          "baselineToTtaRmsShiftPx": 5.536868095397949,
+          "baselineToTtaMeanShiftPercentFaceWidth": 1.4800597429275513,
+          "detectedVariantMeanRmsDisagreementPx": 5.832909901936849
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_011",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.7590018510818481,
+          "baselineToTtaRmsShiftPx": 2.0110714435577393,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.5145186185836792,
+          "detectedVariantMeanRmsDisagreementPx": 2.9526908795038858
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.3387573957443237,
+          "baselineToTtaRmsShiftPx": 1.4905261993408203,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.377193808555603,
+          "detectedVariantMeanRmsDisagreementPx": 1.9396508932113647
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.2935402393341064,
+          "baselineToTtaRmsShiftPx": 1.4973677396774292,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.3366895914077759,
+          "detectedVariantMeanRmsDisagreementPx": 1.9591153065363567
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.9994055032730103,
+          "baselineToTtaRmsShiftPx": 2.320133686065674,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.5766827464103699,
+          "detectedVariantMeanRmsDisagreementPx": 2.737828274567922
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 3.072176456451416,
+          "baselineToTtaRmsShiftPx": 3.632312059402466,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.8915064930915833,
+          "detectedVariantMeanRmsDisagreementPx": 5.913469711939494
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_012",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.7732726335525513,
+          "baselineToTtaRmsShiftPx": 2.1329505443573,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.535181999206543,
+          "detectedVariantMeanRmsDisagreementPx": 2.486223876476288
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.8752248287200928,
+          "baselineToTtaRmsShiftPx": 2.0483901500701904,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.5250078439712524,
+          "detectedVariantMeanRmsDisagreementPx": 2.354155421257019
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.0589864253997803,
+          "baselineToTtaRmsShiftPx": 1.1743401288986206,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.3121376037597656,
+          "detectedVariantMeanRmsDisagreementPx": 1.5216186344623566
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.7281243801116943,
+          "baselineToTtaRmsShiftPx": 2.1782679557800293,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.5058512687683105,
+          "detectedVariantMeanRmsDisagreementPx": 2.530176818370819
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.9366053342819214,
+          "baselineToTtaRmsShiftPx": 2.3108763694763184,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.6171342730522156,
+          "detectedVariantMeanRmsDisagreementPx": 2.940676828225454
+        }
+      ]
+    },
+    {
+      "identity": "rdf11_013",
+      "views": [
+        {
+          "view": 0,
+          "baselineDetected": true,
+          "allSixDetected": false,
+          "detectedVariants": 4,
+          "pairedScales": [
+            0.85,
+            1.0
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 2.0204520225524902,
+          "baselineToTtaRmsShiftPx": 2.619229555130005,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.8013905882835388,
+          "detectedVariantMeanRmsDisagreementPx": 4.236392617225647
+        },
+        {
+          "view": 1,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.611739993095398,
+          "baselineToTtaRmsShiftPx": 1.9576054811477661,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.42685866355895996,
+          "detectedVariantMeanRmsDisagreementPx": 2.607014775276184
+        },
+        {
+          "view": 2,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.2497786283493042,
+          "baselineToTtaRmsShiftPx": 1.5961145162582397,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.3639190196990967,
+          "detectedVariantMeanRmsDisagreementPx": 1.9716662565867107
+        },
+        {
+          "view": 3,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 1.3781192302703857,
+          "baselineToTtaRmsShiftPx": 1.6230320930480957,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.4129753112792969,
+          "detectedVariantMeanRmsDisagreementPx": 2.1031890312830606
+        },
+        {
+          "view": 4,
+          "baselineDetected": true,
+          "allSixDetected": true,
+          "detectedVariants": 6,
+          "pairedScales": [
+            0.85,
+            1.0,
+            1.15
+          ],
+          "usedBaselineFallback": false,
+          "baselineToTtaMeanShiftPx": 3.2325165271759033,
+          "baselineToTtaRmsShiftPx": 4.444693088531494,
+          "baselineToTtaMeanShiftPercentFaceWidth": 0.9905757308006287,
+          "detectedVariantMeanRmsDisagreementPx": 5.278718153635661
+        }
+      ]
+    }
+  ]
+}

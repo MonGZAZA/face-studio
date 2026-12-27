@@ -1,0 +1,1276 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w1_flip_tta_rdf11",
+  "dataset": "RDF-11 locked",
+  "subjects": 11,
+  "viewsPerSubject": 5,
+  "training": "Frozen CGF-v6/v8/v9 only; RDF-11 and external cohorts remain evaluation-only; no target geometry used by inference.",
+  "inferenceUsesCameraCalibrationOrCameraIds": false,
+  "metricDefinitions": {
+    "refRatio": "native locked scan reference ratio from the existing CGF cache",
+    "baryRef": "ratio of the registered mapped 468 target at the declared four production ratio anchors",
+    "tgtRatio": "ratio measured from each predicted mesh at those same four anchors",
+    "predTo5023TriangleRmseMm": "RMS distance from each predicted 468 vertex to the exact registered 5,023-scan triangle surface; nearest points computed on Colab L4"
+  },
+  "pairedTtaMinusRaw": {
+    "B0": {
+      "wholeRmseMm": {
+        "pairedDeltaTtaMinusRaw": 6.025487726384943e-05,
+        "ci95": [
+          -0.07192582433873958,
+          0.07170136408372359
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "noseRmseMm": {
+        "pairedDeltaTtaMinusRaw": 0.05187457258051092,
+        "ci95": [
+          -0.05238008499145508,
+          0.16480353582989085
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "predTo5023TriangleRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.003501827066594904,
+        "ci95": [
+          -0.08050570840185339,
+          0.07360295138575813
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApe": {
+        "pairedDeltaTtaMinusRaw": -0.46156511813079426,
+        "ci95": [
+          -1.0442372546837648,
+          0.08373847034871164
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApe": {
+        "pairedDeltaTtaMinusRaw": 0.020293351525991585,
+        "ci95": [
+          -0.5302289369464449,
+          0.6252126834332026
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      }
+    },
+    "CGF-v6": {
+      "wholeRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.17551591179587625,
+        "ci95": [
+          -0.8813476215709339,
+          0.5073783646930348
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "noseRmseMm": {
+        "pairedDeltaTtaMinusRaw": 0.019597942178899593,
+        "ci95": [
+          -0.40981561216441065,
+          0.41199907714670336
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "predTo5023TriangleRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.1731388677250255,
+        "ci95": [
+          -1.0648539499803023,
+          0.66809191351587
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApe": {
+        "pairedDeltaTtaMinusRaw": -0.16091505699257339,
+        "ci95": [
+          -1.187012601380674,
+          0.8410104580730919
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApe": {
+        "pairedDeltaTtaMinusRaw": 0.039326799614504034,
+        "ci95": [
+          -0.9196640870848458,
+          0.9780430606939454
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      }
+    },
+    "CGF-v8": {
+      "wholeRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.08260380138050426,
+        "ci95": [
+          -0.7017723961309954,
+          0.510381462357261
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "noseRmseMm": {
+        "pairedDeltaTtaMinusRaw": 0.051667614416642624,
+        "ci95": [
+          -0.2628479743545705,
+          0.32323375127532267
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "predTo5023TriangleRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.054706253788687965,
+        "ci95": [
+          -0.8505336892875758,
+          0.6213816709139127
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApe": {
+        "pairedDeltaTtaMinusRaw": -0.2632821867440738,
+        "ci95": [
+          -1.1514992825257797,
+          0.5790557514734079
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApe": {
+        "pairedDeltaTtaMinusRaw": 0.13255552876864476,
+        "ci95": [
+          -0.7119958550797908,
+          0.8790302112425512
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      }
+    },
+    "CGF-v9": {
+      "wholeRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.4614075747403232,
+        "ci95": [
+          -1.3966935168613088,
+          0.35247829719023255
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "noseRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.11094566908749667,
+        "ci95": [
+          -0.6251702056689696,
+          0.3394526801326055
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "predTo5023TriangleRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.5990522558038885,
+        "ci95": [
+          -1.8651092350482938,
+          0.45005609569224386
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApe": {
+        "pairedDeltaTtaMinusRaw": -0.43387110612010443,
+        "ci95": [
+          -1.4678124358163667,
+          0.5655770314184894
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApe": {
+        "pairedDeltaTtaMinusRaw": 0.37599102779541144,
+        "ci95": [
+          -0.6748538122999826,
+          1.3047012704234426
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      }
+    },
+    "VGGTFace-LapBA": {
+      "wholeRmseMm": {
+        "pairedDeltaTtaMinusRaw": 0.023148970170454544,
+        "ci95": [
+          -0.12310015505010431,
+          0.16852528181943027
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "noseRmseMm": {
+        "pairedDeltaTtaMinusRaw": 0.06681082465431908,
+        "ci95": [
+          -0.11521440094167536,
+          0.25144994475624777
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "predTo5023TriangleRmseMm": {
+        "pairedDeltaTtaMinusRaw": -0.007248683409257369,
+        "ci95": [
+          -0.16694427078420465,
+          0.151789746501229
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApe": {
+        "pairedDeltaTtaMinusRaw": -0.5754481246111468,
+        "ci95": [
+          -1.409647905733368,
+          0.18520383621680267
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApe": {
+        "pairedDeltaTtaMinusRaw": -0.0756658050699691,
+        "ci95": [
+          -0.9012056350565326,
+          0.6985675960734475
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "topologyGuard": {
+    "B0": {
+      "retainedTriangleFlips": 0
+    },
+    "B0_TTA": {
+      "rawProposalFlips": 17,
+      "guardedSubjects": 4,
+      "meanRetainedAlpha": 0.7548616528511047,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v6-raw": {
+      "rawProposalFlips": 10,
+      "guardedSubjects": 5,
+      "meanRetainedAlpha": 0.8292720913887024,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v8-raw": {
+      "rawProposalFlips": 10,
+      "guardedSubjects": 4,
+      "meanRetainedAlpha": 0.8220443725585938,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v9-raw": {
+      "rawProposalFlips": 17,
+      "guardedSubjects": 5,
+      "meanRetainedAlpha": 0.7666174173355103,
+      "retainedTriangleFlips": 0
+    },
+    "VGGTFace-LapBA-raw": {
+      "rawProposalFlips": 1,
+      "guardedSubjects": 1,
+      "meanRetainedAlpha": 0.9884018301963806,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v6-tta": {
+      "rawProposalFlips": 7,
+      "guardedSubjects": 3,
+      "meanRetainedAlpha": 0.8350889682769775,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v8-tta": {
+      "rawProposalFlips": 11,
+      "guardedSubjects": 3,
+      "meanRetainedAlpha": 0.8290103673934937,
+      "retainedTriangleFlips": 0
+    },
+    "CGF-v9-tta": {
+      "rawProposalFlips": 8,
+      "guardedSubjects": 3,
+      "meanRetainedAlpha": 0.8375066518783569,
+      "retainedTriangleFlips": 0
+    },
+    "VGGTFace-LapBA-tta": {
+      "rawProposalFlips": 0,
+      "guardedSubjects": 0,
+      "meanRetainedAlpha": 1.0,
+      "retainedTriangleFlips": 0
+    }
+  },
+  "retainedTriangleFlips": 0,
+  "peakCudaAllocatedMiB": 106.912109375,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "rows": [
+    {
+      "subject": 1,
+      "refRatio": 0.9034749865531921,
+      "baryRef": 1.0380058288574219,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.1562455892562866,
+          "refRatioApePercent": 27.977598324822317,
+          "baryRefApePercent": 11.391049752487081,
+          "wholeRmseMm": 11.01037311553955,
+          "noseRmseMm": 3.818152904510498,
+          "predTo5023TriangleRmseMm": 11.99867844581604
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1167113780975342,
+          "refRatioApePercent": 23.601803560478295,
+          "baryRefApePercent": 7.582380276876366,
+          "wholeRmseMm": 5.782036781311035,
+          "noseRmseMm": 3.189444065093994,
+          "predTo5023TriangleRmseMm": 4.411159157752991
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.1263093948364258,
+          "refRatioApePercent": 24.66414805055748,
+          "baryRefApePercent": 8.507039510192671,
+          "wholeRmseMm": 6.076844215393066,
+          "noseRmseMm": 2.9466562271118164,
+          "predTo5023TriangleRmseMm": 4.864279925823212
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.125596284866333,
+          "refRatioApePercent": 24.58521836454444,
+          "baryRefApePercent": 8.438339513500214,
+          "wholeRmseMm": 6.071516513824463,
+          "noseRmseMm": 2.8310976028442383,
+          "predTo5023TriangleRmseMm": 4.378393888473511
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.152950406074524,
+          "refRatioApePercent": 27.612875091660747,
+          "baryRefApePercent": 11.073596507991335,
+          "wholeRmseMm": 11.37010383605957,
+          "noseRmseMm": 3.982877731323242,
+          "predTo5023TriangleRmseMm": 12.432248592376709
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.1539117097854614,
+          "refRatioApePercent": 27.719275791762588,
+          "baryRefApePercent": 11.166207135428351,
+          "wholeRmseMm": 11.13241958618164,
+          "noseRmseMm": 4.099644184112549,
+          "predTo5023TriangleRmseMm": 12.15680480003357
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.1083592176437378,
+          "refRatioApePercent": 22.67735511662481,
+          "baryRefApePercent": 6.777745059847784,
+          "wholeRmseMm": 5.619982719421387,
+          "noseRmseMm": 2.7920491695404053,
+          "predTo5023TriangleRmseMm": 4.340073466300964
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.1197932958602905,
+          "refRatioApePercent": 23.942921777211,
+          "baryRefApePercent": 7.879287835300075,
+          "wholeRmseMm": 6.104930877685547,
+          "noseRmseMm": 3.0363621711730957,
+          "predTo5023TriangleRmseMm": 4.968898892402649
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.1190211772918701,
+          "refRatioApePercent": 23.857460798222952,
+          "baryRefApePercent": 7.804903034468058,
+          "wholeRmseMm": 6.104441165924072,
+          "noseRmseMm": 2.8967435359954834,
+          "predTo5023TriangleRmseMm": 4.461744427680969
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.1494535207748413,
+          "refRatioApePercent": 27.225826711602853,
+          "baryRefApePercent": 10.73671156934588,
+          "wholeRmseMm": 11.672563552856445,
+          "noseRmseMm": 4.362497806549072,
+          "predTo5023TriangleRmseMm": 12.75205135345459
+        }
+      }
+    },
+    {
+      "subject": 2,
+      "refRatio": 0.933651864528656,
+      "baryRef": 1.01039457321167,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.2155814170837402,
+          "refRatioApePercent": 30.1964322319876,
+          "baryRefApePercent": 20.30759559801052,
+          "wholeRmseMm": 13.128232955932617,
+          "noseRmseMm": 4.066258430480957,
+          "predTo5023TriangleRmseMm": 14.785436391830444
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1909536123275757,
+          "refRatioApePercent": 27.5586391003263,
+          "baryRefApePercent": 17.870151315438633,
+          "wholeRmseMm": 5.808605194091797,
+          "noseRmseMm": 1.7418843507766724,
+          "predTo5023TriangleRmseMm": 5.68842887878418
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.2008436918258667,
+          "refRatioApePercent": 28.617928957074334,
+          "baryRefApePercent": 18.84898470988712,
+          "wholeRmseMm": 6.133987903594971,
+          "noseRmseMm": 1.7978737354278564,
+          "predTo5023TriangleRmseMm": 5.866890549659729
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.1885626316070557,
+          "refRatioApePercent": 27.302549993523396,
+          "baryRefApePercent": 17.63351299770499,
+          "wholeRmseMm": 6.170966625213623,
+          "noseRmseMm": 1.815342903137207,
+          "predTo5023TriangleRmseMm": 5.624672770500183
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.2193881273269653,
+          "refRatioApePercent": 30.604154894775483,
+          "baryRefApePercent": 20.684350416786422,
+          "wholeRmseMm": 12.867182731628418,
+          "noseRmseMm": 4.016842365264893,
+          "predTo5023TriangleRmseMm": 14.4376802444458
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.2033336162567139,
+          "refRatioApePercent": 28.88461555894859,
+          "baryRefApePercent": 19.095415608949896,
+          "wholeRmseMm": 13.0147066116333,
+          "noseRmseMm": 4.183137893676758,
+          "predTo5023TriangleRmseMm": 14.66281533241272
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.1745086908340454,
+          "refRatioApePercent": 25.79728434719972,
+          "baryRefApePercent": 16.242577105369584,
+          "wholeRmseMm": 5.723509311676025,
+          "noseRmseMm": 1.900937557220459,
+          "predTo5023TriangleRmseMm": 5.459959506988525
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.189309000968933,
+          "refRatioApePercent": 27.382490856947285,
+          "baryRefApePercent": 17.70738209614098,
+          "wholeRmseMm": 6.08865213394165,
+          "noseRmseMm": 1.9090098142623901,
+          "predTo5023TriangleRmseMm": 5.896155834197998
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.1775461435317993,
+          "refRatioApePercent": 26.12261467782433,
+          "baryRefApePercent": 16.54319755388398,
+          "wholeRmseMm": 6.015718936920166,
+          "noseRmseMm": 1.9477511644363403,
+          "predTo5023TriangleRmseMm": 5.498111844062805
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.204876184463501,
+          "refRatioApePercent": 29.049834337531124,
+          "baryRefApePercent": 19.2480854913587,
+          "wholeRmseMm": 13.188385963439941,
+          "noseRmseMm": 4.106129169464111,
+          "predTo5023TriangleRmseMm": 14.812203645706177
+        }
+      }
+    },
+    {
+      "subject": 5,
+      "refRatio": 1.0900580883026123,
+      "baryRef": 1.2047641277313232,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.1565699577331543,
+          "refRatioApePercent": 6.101681198853459,
+          "baryRefApePercent": 4.000299219476499,
+          "wholeRmseMm": 9.15395736694336,
+          "noseRmseMm": 5.266695022583008,
+          "predTo5023TriangleRmseMm": 8.956543207168579
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1417502164840698,
+          "refRatioApePercent": 4.742144362411915,
+          "baryRefApePercent": 5.23039404949035,
+          "wholeRmseMm": 5.1879119873046875,
+          "noseRmseMm": 2.423595905303955,
+          "predTo5023TriangleRmseMm": 3.922176957130432
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.133821964263916,
+          "refRatioApePercent": 4.014820533963537,
+          "baryRefApePercent": 5.888469106479588,
+          "wholeRmseMm": 6.438067436218262,
+          "noseRmseMm": 3.919208526611328,
+          "predTo5023TriangleRmseMm": 5.3950440883636475
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.1563382148742676,
+          "refRatioApePercent": 6.080421519082857,
+          "baryRefApePercent": 4.019534757251275,
+          "wholeRmseMm": 5.5090460777282715,
+          "noseRmseMm": 2.7999536991119385,
+          "predTo5023TriangleRmseMm": 4.6179041266441345
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.1586589813232422,
+          "refRatioApePercent": 6.293324526168331,
+          "baryRefApePercent": 3.8269023244326794,
+          "wholeRmseMm": 10.04582405090332,
+          "noseRmseMm": 6.795688152313232,
+          "predTo5023TriangleRmseMm": 9.641166925430298
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.129716396331787,
+          "refRatioApePercent": 3.6381829972867763,
+          "baryRefApePercent": 6.229246843600633,
+          "wholeRmseMm": 9.300318717956543,
+          "noseRmseMm": 5.697865009307861,
+          "predTo5023TriangleRmseMm": 9.084252715110779
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.1200066804885864,
+          "refRatioApePercent": 2.7474308486264976,
+          "baryRefApePercent": 7.03519014982149,
+          "wholeRmseMm": 6.240535736083984,
+          "noseRmseMm": 3.814396858215332,
+          "predTo5023TriangleRmseMm": 5.655946731567383
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.1165533065795898,
+          "refRatioApePercent": 2.430624437476969,
+          "baryRefApePercent": 7.321833305067116,
+          "wholeRmseMm": 6.705747604370117,
+          "noseRmseMm": 4.779540538787842,
+          "predTo5023TriangleRmseMm": 6.21951699256897
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.1284053325653076,
+          "refRatioApePercent": 3.517908327473429,
+          "baryRefApePercent": 6.338070117493122,
+          "wholeRmseMm": 6.338257789611816,
+          "noseRmseMm": 4.01270055770874,
+          "predTo5023TriangleRmseMm": 5.763502717018127
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.1329034566879272,
+          "refRatioApePercent": 3.9305582743789147,
+          "baryRefApePercent": 5.964708725077661,
+          "wholeRmseMm": 10.381290435791016,
+          "noseRmseMm": 7.4737091064453125,
+          "predTo5023TriangleRmseMm": 9.880576133728027
+        }
+      }
+    },
+    {
+      "subject": 6,
+      "refRatio": 1.1447855234146118,
+      "baryRef": 1.1722654104232788,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.1838897466659546,
+          "refRatioApePercent": 3.4158558482382473,
+          "baryRefApePercent": 0.9916130032770143,
+          "wholeRmseMm": 13.961478233337402,
+          "noseRmseMm": 6.408377647399902,
+          "predTo5023TriangleRmseMm": 14.264954328536987
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1550158262252808,
+          "refRatioApePercent": 0.8936436215715382,
+          "baryRefApePercent": 1.4714742962320781,
+          "wholeRmseMm": 7.818089485168457,
+          "noseRmseMm": 3.88519024848938,
+          "predTo5023TriangleRmseMm": 6.663411855697632
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.152109146118164,
+          "refRatioApePercent": 0.6397375363122793,
+          "baryRefApePercent": 1.7194283927422838,
+          "wholeRmseMm": 8.440421104431152,
+          "noseRmseMm": 2.6452558040618896,
+          "predTo5023TriangleRmseMm": 7.239444255828857
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.1658693552017212,
+          "refRatioApePercent": 1.8417276735140264,
+          "baryRefApePercent": 0.5456149404978294,
+          "wholeRmseMm": 10.396284103393555,
+          "noseRmseMm": 4.989980220794678,
+          "predTo5023TriangleRmseMm": 10.505342483520508
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.1825039386749268,
+          "refRatioApePercent": 3.294801907331091,
+          "baryRefApePercent": 0.873396771807089,
+          "wholeRmseMm": 15.392120361328125,
+          "noseRmseMm": 6.480716705322266,
+          "predTo5023TriangleRmseMm": 15.673604011535645
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.1858595609664917,
+          "refRatioApePercent": 3.58792426282315,
+          "baryRefApePercent": 1.159647842744449,
+          "wholeRmseMm": 13.948524475097656,
+          "noseRmseMm": 6.275595188140869,
+          "predTo5023TriangleRmseMm": 14.23628568649292
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.1555322408676147,
+          "refRatioApePercent": 0.9387537869057105,
+          "baryRefApePercent": 1.4274215895888398,
+          "wholeRmseMm": 6.584990501403809,
+          "noseRmseMm": 3.846066474914551,
+          "predTo5023TriangleRmseMm": 5.193006992340088
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.1545568704605103,
+          "refRatioApePercent": 0.8535526389915393,
+          "baryRefApePercent": 1.51062547826728,
+          "wholeRmseMm": 7.601440906524658,
+          "noseRmseMm": 2.5882787704467773,
+          "predTo5023TriangleRmseMm": 6.391838788986206
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.141371488571167,
+          "refRatioApePercent": 0.2982248441840585,
+          "baryRefApePercent": 2.6354033461549187,
+          "wholeRmseMm": 6.567368984222412,
+          "noseRmseMm": 3.169517755508423,
+          "predTo5023TriangleRmseMm": 5.109655857086182
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.1852037906646729,
+          "refRatioApePercent": 3.530641017323788,
+          "baryRefApePercent": 1.1037074135559655,
+          "wholeRmseMm": 15.169496536254883,
+          "noseRmseMm": 6.2986979484558105,
+          "predTo5023TriangleRmseMm": 15.451500415802002
+        }
+      }
+    },
+    {
+      "subject": 7,
+      "refRatio": 1.230777621269226,
+      "baryRef": 1.1744351387023926,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.1318038702011108,
+          "refRatioApePercent": 8.041562452691464,
+          "baryRefApePercent": 3.6299380950389537,
+          "wholeRmseMm": 11.384488105773926,
+          "noseRmseMm": 4.696205139160156,
+          "predTo5023TriangleRmseMm": 10.711597204208374
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1185033321380615,
+          "refRatioApePercent": 9.12222380314186,
+          "baryRefApePercent": 4.76244321386099,
+          "wholeRmseMm": 8.53893756866455,
+          "noseRmseMm": 3.430009365081787,
+          "predTo5023TriangleRmseMm": 7.7341532707214355
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.1124742031097412,
+          "refRatioApePercent": 9.61208719715636,
+          "baryRefApePercent": 5.275807369073671,
+          "wholeRmseMm": 8.045465469360352,
+          "noseRmseMm": 2.9945902824401855,
+          "predTo5023TriangleRmseMm": 7.175753712654114
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.1133320331573486,
+          "refRatioApePercent": 9.542388980940597,
+          "baryRefApePercent": 5.202765442845603,
+          "wholeRmseMm": 8.281609535217285,
+          "noseRmseMm": 3.1765072345733643,
+          "predTo5023TriangleRmseMm": 7.447710037231445
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.1314542293548584,
+          "refRatioApePercent": 8.069970577783291,
+          "baryRefApePercent": 3.6597090746980587,
+          "wholeRmseMm": 11.761296272277832,
+          "noseRmseMm": 4.717656135559082,
+          "predTo5023TriangleRmseMm": 11.001136302947998
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.1333706378936768,
+          "refRatioApePercent": 7.914263445503622,
+          "baryRefApePercent": 3.4965320310568315,
+          "wholeRmseMm": 11.326567649841309,
+          "noseRmseMm": 4.546375751495361,
+          "predTo5023TriangleRmseMm": 10.65361738204956
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.0986601114273071,
+          "refRatioApePercent": 10.734474494724255,
+          "baryRefApePercent": 6.452040200262365,
+          "wholeRmseMm": 5.738970756530762,
+          "noseRmseMm": 1.8422839641571045,
+          "predTo5023TriangleRmseMm": 4.200158715248108
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.095811367034912,
+          "refRatioApePercent": 10.965933398685902,
+          "baryRefApePercent": 6.694603139544187,
+          "wholeRmseMm": 5.532814025878906,
+          "noseRmseMm": 1.8123801946640015,
+          "predTo5023TriangleRmseMm": 3.9200276136398315
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.0937086343765259,
+          "refRatioApePercent": 11.136779262475482,
+          "baryRefApePercent": 6.873645181892263,
+          "wholeRmseMm": 5.569136142730713,
+          "noseRmseMm": 1.7768926620483398,
+          "predTo5023TriangleRmseMm": 4.027353525161743
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.1364285945892334,
+          "refRatioApePercent": 7.665806157792854,
+          "baryRefApePercent": 3.2361552256646386,
+          "wholeRmseMm": 11.496426582336426,
+          "noseRmseMm": 4.443121433258057,
+          "predTo5023TriangleRmseMm": 10.673630237579346
+        }
+      }
+    },
+    {
+      "subject": 8,
+      "refRatio": 0.8858615756034851,
+      "baryRef": 0.988832950592041,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.1760849952697754,
+          "refRatioApePercent": 32.76171217479189,
+          "baryRefApePercent": 18.9366712108068,
+          "wholeRmseMm": 11.119112014770508,
+          "noseRmseMm": 5.481616020202637,
+          "predTo5023TriangleRmseMm": 12.865110635757446
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1612000465393066,
+          "refRatioApePercent": 31.08143286926626,
+          "baryRefApePercent": 17.431366525970304,
+          "wholeRmseMm": 7.874322414398193,
+          "noseRmseMm": 3.6291561126708984,
+          "predTo5023TriangleRmseMm": 9.648138880729675
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.1575727462768555,
+          "refRatioApePercent": 30.671967060798355,
+          "baryRefApePercent": 17.064540131251228,
+          "wholeRmseMm": 7.658656120300293,
+          "noseRmseMm": 3.670973062515259,
+          "predTo5023TriangleRmseMm": 9.391962885856628
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.165812611579895,
+          "refRatioApePercent": 31.602119753946422,
+          "baryRefApePercent": 17.89783207384943,
+          "wholeRmseMm": 8.045180320739746,
+          "noseRmseMm": 3.4468445777893066,
+          "predTo5023TriangleRmseMm": 9.772924780845642
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.1831527948379517,
+          "refRatioApePercent": 33.55955686778034,
+          "baryRefApePercent": 19.651432947250203,
+          "wholeRmseMm": 11.532987594604492,
+          "noseRmseMm": 5.342250347137451,
+          "predTo5023TriangleRmseMm": 12.897782325744629
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.163398027420044,
+          "refRatioApePercent": 31.32955074019208,
+          "baryRefApePercent": 17.65364682917232,
+          "wholeRmseMm": 10.88367748260498,
+          "noseRmseMm": 5.462840557098389,
+          "predTo5023TriangleRmseMm": 12.623257637023926
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.132227897644043,
+          "refRatioApePercent": 27.81092766922677,
+          "baryRefApePercent": 14.501432923139102,
+          "wholeRmseMm": 7.689869403839111,
+          "noseRmseMm": 3.727847099304199,
+          "predTo5023TriangleRmseMm": 9.420962929725647
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.128883957862854,
+          "refRatioApePercent": 27.43344885388128,
+          "baryRefApePercent": 14.163262580091063,
+          "wholeRmseMm": 7.571846008300781,
+          "noseRmseMm": 3.469489574432373,
+          "predTo5023TriangleRmseMm": 9.272215962409973
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.1334470510482788,
+          "refRatioApePercent": 27.948551135218658,
+          "baryRefApePercent": 14.624725073092826,
+          "wholeRmseMm": 7.567715644836426,
+          "noseRmseMm": 3.3234291076660156,
+          "predTo5023TriangleRmseMm": 9.252930879592896
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.1543331146240234,
+          "refRatioApePercent": 30.306263011537048,
+          "baryRefApePercent": 16.736918397884402,
+          "wholeRmseMm": 11.20553207397461,
+          "noseRmseMm": 5.3628950119018555,
+          "predTo5023TriangleRmseMm": 12.447470426559448
+        }
+      }
+    },
+    {
+      "subject": 9,
+      "refRatio": 1.0768870115280151,
+      "baryRef": 1.1264479160308838,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.1281843185424805,
+          "refRatioApePercent": 4.763480891247696,
+          "baryRefApePercent": 0.15414849518431417,
+          "wholeRmseMm": 8.541025161743164,
+          "noseRmseMm": 5.6062116622924805,
+          "predTo5023TriangleRmseMm": 8.551352620124817
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.112806797027588,
+          "refRatioApePercent": 3.3355203577583703,
+          "baryRefApePercent": 1.2109853291185746,
+          "wholeRmseMm": 5.940554141998291,
+          "noseRmseMm": 2.7378182411193848,
+          "predTo5023TriangleRmseMm": 4.4265782833099365
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.1080881357192993,
+          "refRatioApePercent": 2.8973442763519097,
+          "baryRefApePercent": 1.629882753592049,
+          "wholeRmseMm": 6.985579967498779,
+          "noseRmseMm": 2.9356229305267334,
+          "predTo5023TriangleRmseMm": 4.660435914993286
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.105066180229187,
+          "refRatioApePercent": 2.6167247259476056,
+          "baryRefApePercent": 1.8981557422589779,
+          "wholeRmseMm": 6.26917839050293,
+          "noseRmseMm": 3.08815598487854,
+          "predTo5023TriangleRmseMm": 4.598411321640015
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.1270350217819214,
+          "refRatioApePercent": 4.656756903656056,
+          "baryRefApePercent": 0.05212009740374057,
+          "wholeRmseMm": 9.279838562011719,
+          "noseRmseMm": 6.420388221740723,
+          "predTo5023TriangleRmseMm": 9.257997870445251
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.1324423551559448,
+          "refRatioApePercent": 5.158883247101409,
+          "baryRefApePercent": 0.5321541315627565,
+          "wholeRmseMm": 8.55128288269043,
+          "noseRmseMm": 5.477333068847656,
+          "predTo5023TriangleRmseMm": 8.578363060951233
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.1272177696228027,
+          "refRatioApePercent": 4.673726914337317,
+          "baryRefApePercent": 0.06834346985447048,
+          "wholeRmseMm": 5.470777988433838,
+          "noseRmseMm": 2.2263314723968506,
+          "predTo5023TriangleRmseMm": 3.962184488773346
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.1157042980194092,
+          "refRatioApePercent": 3.604583032004016,
+          "baryRefApePercent": 0.9537607428251493,
+          "wholeRmseMm": 6.620013236999512,
+          "noseRmseMm": 2.6857247352600098,
+          "predTo5023TriangleRmseMm": 4.5259809494018555
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.1194396018981934,
+          "refRatioApePercent": 3.951444294030404,
+          "baryRefApePercent": 0.6221605129675845,
+          "wholeRmseMm": 5.627023696899414,
+          "noseRmseMm": 2.5892131328582764,
+          "predTo5023TriangleRmseMm": 4.1039809584617615
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.139562726020813,
+          "refRatioApePercent": 5.820082684799588,
+          "baryRefApePercent": 1.1642624397708579,
+          "wholeRmseMm": 9.143293380737305,
+          "noseRmseMm": 5.934544563293457,
+          "predTo5023TriangleRmseMm": 9.117434620857239
+        }
+      }
+    },
+    {
+      "subject": 10,
+      "refRatio": 1.0884639024734497,
+      "baryRef": 1.1305418014526367,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.2089449167251587,
+          "refRatioApePercent": 11.06890306402677,
+          "baryRefApePercent": 6.9350036568114115,
+          "wholeRmseMm": 12.477470397949219,
+          "noseRmseMm": 4.630735874176025,
+          "predTo5023TriangleRmseMm": 13.222712278366089
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1688671112060547,
+          "refRatioApePercent": 7.386851190002264,
+          "baryRefApePercent": 3.389994930233775,
+          "wholeRmseMm": 6.208102226257324,
+          "noseRmseMm": 2.1226468086242676,
+          "predTo5023TriangleRmseMm": 6.158502697944641
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.182359218597412,
+          "refRatioApePercent": 8.626406067357184,
+          "baryRefApePercent": 4.583414525512897,
+          "wholeRmseMm": 5.7646484375,
+          "noseRmseMm": 2.1824615001678467,
+          "predTo5023TriangleRmseMm": 5.725969672203064
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.1718957424163818,
+          "refRatioApePercent": 7.665099389455143,
+          "baryRefApePercent": 3.657886945056732,
+          "wholeRmseMm": 5.34457540512085,
+          "noseRmseMm": 2.0445568561553955,
+          "predTo5023TriangleRmseMm": 5.194335579872131
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.205414891242981,
+          "refRatioApePercent": 10.744590473213611,
+          "baryRefApePercent": 6.622761731953619,
+          "wholeRmseMm": 12.937575340270996,
+          "noseRmseMm": 4.364826679229736,
+          "predTo5023TriangleRmseMm": 13.695794343948364
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.2199187278747559,
+          "refRatioApePercent": 12.077095538270521,
+          "baryRefApePercent": 7.905671980220319,
+          "wholeRmseMm": 12.387900352478027,
+          "noseRmseMm": 4.539401531219482,
+          "predTo5023TriangleRmseMm": 13.088518381118774
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.184844732284546,
+          "refRatioApePercent": 8.854756652203012,
+          "baryRefApePercent": 4.803266076684221,
+          "wholeRmseMm": 6.044058799743652,
+          "noseRmseMm": 2.2897558212280273,
+          "predTo5023TriangleRmseMm": 5.96561074256897
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.1943390369415283,
+          "refRatioApePercent": 9.72702303011479,
+          "baryRefApePercent": 5.6430673688419475,
+          "wholeRmseMm": 6.299413204193115,
+          "noseRmseMm": 2.2744638919830322,
+          "predTo5023TriangleRmseMm": 6.259249448776245
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.1849472522735596,
+          "refRatioApePercent": 8.86417542932374,
+          "baryRefApePercent": 4.812334294142606,
+          "wholeRmseMm": 5.357348918914795,
+          "noseRmseMm": 2.1455798149108887,
+          "predTo5023TriangleRmseMm": 5.07036566734314
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.2148995399475098,
+          "refRatioApePercent": 11.615969733745413,
+          "baryRefApePercent": 7.461708924560018,
+          "wholeRmseMm": 12.83968734741211,
+          "noseRmseMm": 4.423263072967529,
+          "predTo5023TriangleRmseMm": 13.564902544021606
+        }
+      }
+    },
+    {
+      "subject": 11,
+      "refRatio": 0.9918292164802551,
+      "baryRef": 1.109485387802124,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.1418043375015259,
+          "refRatioApePercent": 15.121063034772607,
+          "baryRefApePercent": 2.912967584316295,
+          "wholeRmseMm": 8.769922256469727,
+          "noseRmseMm": 3.980682611465454,
+          "predTo5023TriangleRmseMm": 9.302931427955627
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1196815967559814,
+          "refRatioApePercent": 12.890564035756213,
+          "baryRefApePercent": 0.9190034466389774,
+          "wholeRmseMm": 4.659386157989502,
+          "noseRmseMm": 0.9201124906539917,
+          "predTo5023TriangleRmseMm": 3.5713571310043335
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.1071858406066895,
+          "refRatioApePercent": 11.630694297936195,
+          "baryRefApePercent": 0.20726250392445467,
+          "wholeRmseMm": 5.519018173217773,
+          "noseRmseMm": 1.2511427402496338,
+          "predTo5023TriangleRmseMm": 3.757207989692688
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.1077632904052734,
+          "refRatioApePercent": 11.688914986436716,
+          "baryRefApePercent": 0.15521586996851688,
+          "wholeRmseMm": 5.081788063049316,
+          "noseRmseMm": 1.40474271774292,
+          "predTo5023TriangleRmseMm": 3.591235876083374
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.1436365842819214,
+          "refRatioApePercent": 15.30579713515512,
+          "baryRefApePercent": 3.0781114249238017,
+          "wholeRmseMm": 9.303226470947266,
+          "noseRmseMm": 4.382017135620117,
+          "predTo5023TriangleRmseMm": 9.64261531829834
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.1303616762161255,
+          "refRatioApePercent": 13.967370332917417,
+          "baryRefApePercent": 1.8816190500135388,
+          "wholeRmseMm": 8.983281135559082,
+          "noseRmseMm": 4.245639801025391,
+          "predTo5023TriangleRmseMm": 9.527943134307861
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.112764835357666,
+          "refRatioApePercent": 12.193189802028638,
+          "baryRefApePercent": 0.29558276220640334,
+          "wholeRmseMm": 4.59282922744751,
+          "noseRmseMm": 1.2036538124084473,
+          "predTo5023TriangleRmseMm": 3.6450767517089844
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.0945699214935303,
+          "refRatioApePercent": 10.358709272335753,
+          "baryRefApePercent": 1.3443589679122403,
+          "wholeRmseMm": 5.615746021270752,
+          "noseRmseMm": 1.7410017251968384,
+          "predTo5023TriangleRmseMm": 3.8495925068855286
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.097056269645691,
+          "refRatioApePercent": 10.60939236483267,
+          "baryRefApePercent": 1.1202597432179773,
+          "wholeRmseMm": 4.999724864959717,
+          "noseRmseMm": 1.8610153198242188,
+          "predTo5023TriangleRmseMm": 3.692483603954315
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.1301159858703613,
+          "refRatioApePercent": 13.942598896294879,
+          "baryRefApePercent": 1.859474518101245,
+          "wholeRmseMm": 9.627950668334961,
+          "noseRmseMm": 4.752770900726318,
+          "predTo5023TriangleRmseMm": 9.945352673530579
+        }
+      }
+    },
+    {
+      "subject": 12,
+      "refRatio": 1.066677451133728,
+      "baryRef": 1.2090092897415161,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.1748374700546265,
+          "refRatioApePercent": 10.139899255012796,
+          "baryRefApePercent": 2.826431523466255,
+          "wholeRmseMm": 7.4324049949646,
+          "noseRmseMm": 5.157085418701172,
+          "predTo5023TriangleRmseMm": 7.376315593719482
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1739503145217896,
+          "refRatioApePercent": 10.056729264694365,
+          "baryRefApePercent": 2.899810242750256,
+          "wholeRmseMm": 3.895256519317627,
+          "noseRmseMm": 2.4887948036193848,
+          "predTo5023TriangleRmseMm": 2.9718443751335144
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.1533710956573486,
+          "refRatioApePercent": 8.127447002041466,
+          "baryRefApePercent": 4.601965804254727,
+          "wholeRmseMm": 5.5447516441345215,
+          "noseRmseMm": 3.388115882873535,
+          "predTo5023TriangleRmseMm": 3.79396915435791
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.1779212951660156,
+          "refRatioApePercent": 10.429004936220498,
+          "baryRefApePercent": 2.571361100306102,
+          "wholeRmseMm": 4.065914154052734,
+          "noseRmseMm": 2.409602642059326,
+          "predTo5023TriangleRmseMm": 2.95314759016037
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.175418734550476,
+          "refRatioApePercent": 10.194392250550655,
+          "baryRefApePercent": 2.778353770815245,
+          "wholeRmseMm": 7.577949047088623,
+          "noseRmseMm": 5.487690448760986,
+          "predTo5023TriangleRmseMm": 7.341923713684082
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.1732159852981567,
+          "refRatioApePercent": 9.98788659600831,
+          "baryRefApePercent": 2.9605483387982856,
+          "wholeRmseMm": 7.457263469696045,
+          "noseRmseMm": 5.162944793701172,
+          "predTo5023TriangleRmseMm": 7.384504079818726
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.1712646484375,
+          "refRatioApePercent": 9.804950614884621,
+          "baryRefApePercent": 3.1219479969492925,
+          "wholeRmseMm": 3.9082131385803223,
+          "noseRmseMm": 2.59495210647583,
+          "predTo5023TriangleRmseMm": 3.0068016052246094
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.1515276432037354,
+          "refRatioApePercent": 7.954625081820521,
+          "baryRefApePercent": 4.754442089528544,
+          "wholeRmseMm": 5.6183271408081055,
+          "noseRmseMm": 3.5848805904388428,
+          "predTo5023TriangleRmseMm": 3.8530465960502625
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.1749950647354126,
+          "refRatioApePercent": 10.154673606961339,
+          "baryRefApePercent": 2.8133964970091907,
+          "wholeRmseMm": 4.162476539611816,
+          "noseRmseMm": 2.6364123821258545,
+          "predTo5023TriangleRmseMm": 3.040030002593994
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.1724371910095215,
+          "refRatioApePercent": 9.914875369624232,
+          "baryRefApePercent": 3.0249642448829883,
+          "wholeRmseMm": 7.678965091705322,
+          "noseRmseMm": 5.66574239730835,
+          "predTo5023TriangleRmseMm": 7.40388810634613
+        }
+      }
+    },
+    {
+      "subject": 13,
+      "refRatio": 1.0517910718917847,
+      "baryRef": 1.1332066059112549,
+      "models": {
+        "B0": {
+          "tgtRatio": 1.2239197492599487,
+          "refRatioApePercent": 16.365291735987842,
+          "baryRefApePercent": 8.00499598886011,
+          "wholeRmseMm": 11.440497398376465,
+          "noseRmseMm": 4.2853007316589355,
+          "predTo5023TriangleRmseMm": 12.262282371520996
+        },
+        "CGF-v6-raw": {
+          "tgtRatio": 1.1938835382461548,
+          "refRatioApePercent": 13.509571449280134,
+          "baryRefApePercent": 5.354445695814425,
+          "wholeRmseMm": 7.632805824279785,
+          "noseRmseMm": 3.1943373680114746,
+          "predTo5023TriangleRmseMm": 8.101425170898438
+        },
+        "CGF-v8-raw": {
+          "tgtRatio": 1.2024413347244263,
+          "refRatioApePercent": 14.323211791641977,
+          "baryRefApePercent": 6.109629828489838,
+          "wholeRmseMm": 7.983826160430908,
+          "noseRmseMm": 3.310844659805298,
+          "predTo5023TriangleRmseMm": 8.593681454658508
+        },
+        "CGF-v9-raw": {
+          "tgtRatio": 1.1991455554962158,
+          "refRatioApePercent": 14.009862561334984,
+          "baryRefApePercent": 5.818793258087029,
+          "wholeRmseMm": 8.023628234863281,
+          "noseRmseMm": 3.292356491088867,
+          "predTo5023TriangleRmseMm": 8.57266902923584
+        },
+        "VGGTFace-LapBA-raw": {
+          "tgtRatio": 1.2290444374084473,
+          "refRatioApePercent": 16.85252615786603,
+          "baryRefApePercent": 8.457224922380814,
+          "wholeRmseMm": 11.643242835998535,
+          "noseRmseMm": 4.666956424713135,
+          "predTo5023TriangleRmseMm": 12.191301584243774
+        },
+        "B0_TTA": {
+          "tgtRatio": 1.2265063524246216,
+          "refRatioApePercent": 16.61121540217949,
+          "baryRefApePercent": 8.23325120297378,
+          "wholeRmseMm": 11.433682441711426,
+          "noseRmseMm": 4.277163982391357,
+          "predTo5023TriangleRmseMm": 12.26303219795227
+        },
+        "CGF-v6-tta": {
+          "tgtRatio": 1.221930980682373,
+          "refRatioApePercent": 16.176207741007854,
+          "baryRefApePercent": 7.829496784460721,
+          "wholeRmseMm": 9.801595687866211,
+          "noseRmseMm": 3.74029278755188,
+          "predTo5023TriangleRmseMm": 10.542867183685303
+        },
+        "CGF-v8-tta": {
+          "tgtRatio": 1.2229782342910767,
+          "refRatioApePercent": 16.275776337537206,
+          "baryRefApePercent": 7.921911848337038,
+          "wholeRmseMm": 9.923693656921387,
+          "noseRmseMm": 3.729957103729248,
+          "predTo5023TriangleRmseMm": 10.706347227096558
+        },
+        "CGF-v9-tta": {
+          "tgtRatio": 1.2214473485946655,
+          "refRatioApePercent": 16.13022597707847,
+          "baryRefApePercent": 7.786818592753697,
+          "wholeRmseMm": 9.874991416931152,
+          "noseRmseMm": 3.7194831371307373,
+          "predTo5023TriangleRmseMm": 10.647013187408447
+        },
+        "VGGTFace-LapBA-tta": {
+          "tgtRatio": 1.2396026849746704,
+          "refRatioApePercent": 17.856361220587445,
+          "baryRefApePercent": 9.38893918447099,
+          "wholeRmseMm": 11.562394142150879,
+          "noseRmseMm": 4.5694580078125,
+          "predTo5023TriangleRmseMm": 12.084505558013916
+        }
+      }
+    }
+  ]
+}
