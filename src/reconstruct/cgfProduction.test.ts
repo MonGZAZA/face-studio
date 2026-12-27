@@ -1,9 +1,12 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   _resetCgfModelCacheForTest,
   maybeApplyCgfNetV10,
   selectFivePoseDiverseViews,
 } from './cgfProduction';
+import { parseCgfBinaryModel, type CgfBinaryMetaDoc } from '../research/cgfNetProd';
 import { fuseShape, type ViewObservation } from './fusion';
 import { CANONICAL_POSITIONS } from '../data/canonicalFace';
 import { MESH_VERTEX_COUNT } from '../core/types';
@@ -60,4 +63,37 @@ describe('cgfProduction', () => {
     expect(res.engine).toBe('baseline');
     expect(res.positions).toBe(fused.positions);
   });
+
+  const metaPath = resolve('public/models/cgf-net-v11.2.meta.json');
+  const binPath = resolve('public/models/cgf-net-v11.2.bin');
+  it.skipIf(!existsSync(metaPath) || !existsSync(binPath))(
+    'runs real shipped CGF-Net v11.2 Float16 binary weights end-to-end and respects baseline override',
+    async () => {
+      const meta = JSON.parse(readFileSync(metaPath, 'utf-8')) as CgfBinaryMetaDoc;
+      const binBuf = readFileSync(binPath);
+      const ab = binBuf.buffer.slice(binBuf.byteOffset, binBuf.byteOffset + binBuf.byteLength);
+      const model = parseCgfBinaryModel(meta, ab);
+
+      const obs = [-35, -18, 0, 18, 35].map((y) => makeSyntheticObs(y));
+      const fused = fuseShape(obs, { perspective: false });
+
+      const res = await maybeApplyCgfNetV10(obs, fused, 2, false, model, undefined, 'cgf-net-v10');
+      expect(res.engine).toBe('cgf-net-v10');
+      expect(res.positions.length).toBe(MESH_VERTEX_COUNT * 3);
+      for (let i = 0; i < res.positions.length; i++) {
+        expect(Number.isFinite(res.positions[i])).toBe(true);
+      }
+      const cm = res.statsPatch.clinicalMetrics;
+      expect(cm).toBeDefined();
+      expect(cm!.cleanViewsUsed).toBeGreaterThanOrEqual(3);
+      expect(Number.isFinite(cm!.alarWidthMm)).toBe(true);
+      expect(Number.isFinite(cm!.icdMm)).toBe(true);
+      expect(Number.isFinite(cm!.tipProjectionMm)).toBe(true);
+      expect(cm!.conformalQ90Mm).toBeGreaterThan(0);
+
+      const base = await maybeApplyCgfNetV10(obs, fused, 2, false, model, undefined, 'baseline');
+      expect(base.engine).toBe('baseline');
+      expect(base.positions).toBe(fused.positions);
+    },
+  );
 });

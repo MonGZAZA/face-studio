@@ -20,7 +20,7 @@ import { THIN_PRIOR_DEPTH, thaiProfilePrior } from './populationPrior';
 import { getTexelRaster } from './raster';
 import { setAssumedVfovDeg } from '../cameraModel';
 import { estimateFov } from './focal';
-import { maybeApplyCgfNetV10 } from './cgfProduction';
+import { maybeApplyCgfNetV10, type EngineMode } from './cgfProduction';
 
 export interface ReconstructOptions {
   /** Texture side in texels (default TEXTURE_SIZE). */
@@ -36,6 +36,8 @@ export interface ReconstructOptions {
   measureFov?: boolean;
   /** Research-only: apply the frozen RealDenseFace graph residual to the fused mesh. Default false. */
   counterfactualGraphRefiner?: boolean;
+  /** Engine preference passed from main thread so Web Workers honor `?engine=baseline` / localStorage. */
+  engine?: EngineMode;
 }
 
 const yieldToEventLoop = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
@@ -292,7 +294,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
         ]);
         return { positions: applyCounterfactualGraphRefinerToMesh(fused.positions, counterfactualGraphRefinerModel), statsPatch: { engine: 'baseline' as const } };
       })()
-    : await maybeApplyCgfNetV10(observations, fused, ref, scan.source !== 'photo', undefined, views.map((v) => v.image));
+    : await maybeApplyCgfNetV10(observations, fused, ref, scan.source !== 'photo', undefined, views.map((v) => v.image), opts.engine);
   const shapePositions = cgfRes.positions;
   report('Building 3D shape', 0.25);
   await yieldToEventLoop();

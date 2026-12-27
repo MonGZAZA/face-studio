@@ -67,16 +67,35 @@ export function _resetCgfModelCacheForTest(model: CgfProdExport | null = null): 
   loadPromise = model ? Promise.resolve(model) : null;
 }
 
+function isBrowserOrWorker(): boolean {
+  return (
+    typeof window !== 'undefined' ||
+    typeof (globalThis as { WorkerGlobalScope?: unknown }).WorkerGlobalScope !== 'undefined'
+  );
+}
+
+function resolveModelUrl(relPath: string): string {
+  const url = publicUrl(relPath);
+  if (typeof window === 'undefined' && typeof self !== 'undefined' && self.location?.href) {
+    try {
+      return new URL(url, self.location.href).href;
+    } catch {
+      return url;
+    }
+  }
+  return url;
+}
+
 /** Lazy-fetch and cache production CGF-Net Float16 binary weights in parallel. Returns null cleanly if unavailable. */
 export async function loadCgfProductionModel(): Promise<CgfProdExport | null> {
   if (cachedModel) return cachedModel;
-  if (typeof fetch !== 'function' || typeof window === 'undefined') return null;
+  if (typeof fetch !== 'function' || !isBrowserOrWorker()) return null;
   if (!loadPromise) {
     loadPromise = (async () => {
       try {
         const [metaRes, binRes] = await Promise.all([
-          fetch(publicUrl(MODEL_META_PATH), { cache: 'force-cache' }),
-          fetch(publicUrl(MODEL_BIN_PATH), { cache: 'force-cache' }),
+          fetch(resolveModelUrl(MODEL_META_PATH), { cache: 'force-cache' }),
+          fetch(resolveModelUrl(MODEL_BIN_PATH), { cache: 'force-cache' }),
         ]);
         if (!metaRes.ok || !binRes.ok) return null;
         const [meta, binBuf] = await Promise.all([
@@ -98,6 +117,11 @@ export async function loadCgfProductionModel(): Promise<CgfProdExport | null> {
     })();
   }
   return loadPromise;
+}
+
+/** Warm the browser/SW cache for production CGF-Net weights during idle time. */
+export function prefetchCgfProductionModel(): void {
+  loadCgfProductionModel().catch(() => {});
 }
 
 /** Convert flat Float32Array [N*3] to number[][3]. */
@@ -356,6 +380,7 @@ export async function maybeApplyCgfNetV10(
   perspective: boolean,
   explicitModel?: CgfProdExport | null,
   viewImages?: ReadonlyArray<RGBAImage>,
+  engineOverride?: EngineMode,
 ): Promise<CgfProductionResult> {
   const baseline: CgfProductionResult = {
     positions: fusedAll.positions,
@@ -363,7 +388,7 @@ export async function maybeApplyCgfNetV10(
     statsPatch: { engine: 'baseline' },
   };
 
-  if (getPreferredEngine() === 'baseline') return baseline;
+  if ((engineOverride ?? getPreferredEngine()) === 'baseline') return baseline;
   if (observations.length < 5) return baseline;
 
   const model = explicitModel !== undefined ? explicitModel : await loadCgfProductionModel();

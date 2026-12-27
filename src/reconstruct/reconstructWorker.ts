@@ -6,13 +6,18 @@
  *   out: { type: 'progress', stage, fraction } | { type: 'done', model } | { type: 'error', message }
  */
 import { reconstruct } from './reconstruct';
+import type { EngineMode } from './cgfProduction';
 import type { FaceModel, ScanResult } from '../core/types';
 
 declare const self: DedicatedWorkerGlobalScope;
 
-self.onmessage = async (e: MessageEvent<{ scan: ScanResult }>) => {
+self.onmessage = async (e: MessageEvent<{ scan: ScanResult; engine?: EngineMode }>) => {
   try {
-    const model = await reconstruct(e.data.scan, (stage, fraction) => self.postMessage({ type: 'progress', stage, fraction }));
+    const model = await reconstruct(
+      e.data.scan,
+      (stage, fraction) => self.postMessage({ type: 'progress', stage, fraction }),
+      { engine: e.data.engine },
+    );
     self.postMessage({ type: 'done', model }, modelTransfers(model));
   } catch (err) {
     self.postMessage({ type: 'error', message: err instanceof Error ? err.message : String(err) });

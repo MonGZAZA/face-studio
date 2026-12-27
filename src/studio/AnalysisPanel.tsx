@@ -20,7 +20,7 @@ export function AnalysisPanel({ before, after, recovery, guides, depthNote, stat
       {cm && (
         <section className="clinical-card" aria-label={th ? 'ค่าการวัด 3 มิติระดับคลินิก' : 'Clinical 3D measurements'}>
           <div className="clinical-card__head">
-            <h3>{th ? 'ค่าการวัดจมูก 3 มิติ (CGF-Net)' : '3D Nasal Measurements (CGF-Net)'}</h3>
+            <h3>{th ? 'ค่าการวัดจมูก 3 มิติ (CGF-Net v11.2)' : '3D Nasal Measurements (CGF-Net v11.2)'}</h3>
             <span className={`clinical-badge is-${rel}`}>
               {rel === 'high'
                 ? (th ? 'ความน่าเชื่อถือสูง' : 'High reliability')

@@ -114,7 +114,10 @@ export default function App() {
       if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(cb, { timeout: 2500 });
       else setTimeout(cb, 1200);
     };
-    if (policy.chunks) idle(() => { loadStudio().catch(() => {}); loadReconstruct().catch(() => {}); });
+    if (policy.chunks) idle(() => {
+      loadStudio().catch(() => {});
+      loadReconstruct().then((m) => m.prefetchCgfProductionModel()).catch(() => {});
+    });
     // Prepare the demo face in the background (runs in the reconstruction worker).
     const t = policy.demo ? window.setTimeout(() => idle(() => { buildDemoModel().catch(() => {}); }), 2500) : 0;
     return () => window.clearTimeout(t);

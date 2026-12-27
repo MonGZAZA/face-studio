@@ -10,3 +10,4 @@ export { createSampleFace, sampleBlemishLocations } from './sampleFace';
 export { fuseShape, type FusionResult, type ViewAlignment } from './fusion';
 export { bakeTexture, type BakeView } from './bake';
 export { reconstructOffThread } from './runReconstruct';
+export { prefetchCgfProductionModel } from './cgfProduction';
