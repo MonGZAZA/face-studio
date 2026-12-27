@@ -49,6 +49,19 @@ The terms are the coarse target discrepancy at zero vertex reconstruction error,
 | OOF | 6.664 [5.969, 7.378] | 7.186 [6.619, 7.756] | −0.948 [−1.207, −0.684] | 0.425 [0.148, 0.679] |
 | Locked | 7.775 [5.173, 10.605] | 8.514 [6.157, 10.960] | −1.344 [−2.243, −0.609] | 0.605 [−0.707, 1.840] |
 
+The ledger also reports true 3D reconstruction error as the per-subject corresponding-vertex RMSE between each predicted 468-point mesh and the mapped ground-truth 468-point mesh. This is a geometric measurement in millimeters, with its own 10,000-resample subject bootstrap; it is kept separate from the additive percentage-point identity because those units cannot be summed. It covers all 232 held-out subjects and 11 locked subjects for every prediction family in the ledger.
+
+| Model | RDF-232 vertex RMSE, mm [95% CI] | RDF-11 vertex RMSE, mm [95% CI] |
+|---|---:|---:|
+| B0 | 1.055 [1.031, 1.078] | 1.094 [0.967, 1.214] |
+| CGF-v3 Full | 0.591 [0.576, 0.607] | 0.613 [0.547, 0.669] |
+| CGF-v5 E3-Control | 0.573 [0.558, 0.589] | 0.593 [0.531, 0.652] |
+| CGF-v5 Full | 0.556 [0.541, 0.572] | 0.595 [0.543, 0.646] |
+| CGF-v5 Stage1 | 0.893 [0.873, 0.915] | 0.913 [0.802, 1.025] |
+| CGF-v5.1 E3-Control | 0.576 [0.561, 0.592] | 0.595 [0.531, 0.656] |
+| CGF-v5.1 Full | 0.559 [0.545, 0.575] | 0.604 [0.553, 0.657] |
+| CGF-v5.1 Stage1 | 0.894 [0.873, 0.915] | 0.908 [0.800, 1.019] |
+
 PN interpolates the original mesh vertices. At the original landmark vertices its ratio recovery is therefore zero. The separate interior readout uses a fixed canonical incident face and barycentric weights [0.8, 0.1, 0.1]. Flat-to-PN recovery on the **ground-truth** mesh was −0.164 pp [−0.202, −0.125] OOF and −0.025 pp [−0.169, 0.129] locked. On **B0 predictions** it was +1.172 pp [1.128, 1.212] and +1.070 pp [0.631, 1.340], respectively. The same intervention on v5 Full was −0.102 pp [−0.128, −0.076] OOF and −0.047 pp [−0.145, 0.045] locked. This does not demonstrate that PN corrects the underlying ground-truth endpoint mismatch. The earlier train-only flat baryRef result of 15.002% evaluates a different, fitted endpoint readout.
 
 I also evaluated standard one-step Loop subdivision as a separate endpoint-readout diagnostic. The implementation updates original vertices with the standard Loop weights, creates edge points, and checks the orientation of all four child triangles against each parent. It failed the zero-flip gate: across the 243 unique ground-truth meshes, 24,759 child faces flipped; across 1,944 prediction meshes (eight model variants over both splits), 5,895 child faces flipped. Therefore no Loop ratio-recovery scores are emitted. This is a rejected diagnostic, not a benchmark result. A true 3D surface reconstruction error is measured in geometric units such as millimeters; it cannot also be an additive percentage-point term in this ratio ledger. The final term remains a ratio-score interaction, while dense surface distances are reported separately.
@@ -177,7 +190,7 @@ The continuous-surface scorer now computes the same accumulated vertex normals a
 ## Commands and outputs
 
 - python scripts/stage_new_3d_benchmarks.py --download → source_access.json. The remote rejected the download with HTTP 401.
-- python scripts/resolve_ratio_secant_gap.py → ratio_secant_gap.json. Contains both split ledgers, per-subject output and 10,000-resample intervals.
+- python scripts/resolve_ratio_secant_gap.py → ratio_secant_gap.json. Contains both exact ratio ledgers, corresponding-vertex 3D RMSE in millimeters, per-subject output and 10,000-resample intervals.
 - python scripts/score_cafca_synthetic_models.py → cafca_mini_model_scores.json. Scores B0, six comparator families, and UV/MICA ray-cone consensus on the staged synthetic cohort. MICA inference requires the separately authorized local MICA checkout and official checkpoint.
 - python scripts/rnd_trifocal_landmark_denoiser.py → trifocal_landmark_denoising.json. Fits cross-fitted three-view tensors, replays raw/rank-4/trifocal inputs through exact production fuseShape, and compares exact scan surfaces.
 - python scripts/run_expanded_benchmark.py → expanded_benchmark_progress.json. Recomputes the topology-guarded RDF denoising comparison and audits checkpoint/export coverage, including the trifocal artifact.

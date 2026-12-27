@@ -195,6 +195,11 @@ def main():
                     scan = float(cache[f"{prefix}_b_ref_ratio"][i])
                     sample = ledger(scan, ratio(target[ANCHORS]), ratio(tf), ratio(tp),
                                     ratio(pred[ANCHORS]), ratio(pf), ratio(pp))
+                    # The ratio ledger is in percentage points. Keep the actual
+                    # reconstructed-surface error as a separate, same-topology
+                    # geometric metric in millimeters rather than mixing units.
+                    sample["predictionToMappedTargetVertexRmseMm"] = float(
+                        np.sqrt(np.mean(np.sum((pred - target) ** 2, axis=1))))
                     if target_flips == 0 and pred_flips == 0:
                         sample["targetLoopOnceRatioApe"] = float(ape(ratio(target_loop[ANCHORS]), scan))
                         sample["targetLoopOnceRecoveryPp"] = float(
@@ -220,7 +225,13 @@ def main():
         "loopSubdivision": {"method": "One standard Loop step; original vertex anchors use Loop-updated positions. All four child faces per parent are checked against parent orientation for every target and prediction.",
                             "flipAudit": loop_flip_audit,
                             "scoringStatus": "reported only for rows where both target and prediction have zero child-face flips; missing for any split/model with a flip"},
-        "additiveLedger": "Observed gap = coarse target discrepancy + curvature and chart term + curved reconstruction interaction.",
+        "additiveLedger": "Observed gap = coarse target discrepancy + curvature and chart term + curved reconstruction interaction; these terms are percentage points.",
+        "true3dReconstructionError": {
+            "metric": "Per-subject corresponding-vertex RMSE between predicted 468-point mesh and mapped ground-truth 468-point mesh",
+            "units": "mm",
+            "bootstrapResamples": 10000,
+            "note": "Reported as a separate geometric measure because it cannot be added to percentage-point ratio terms without changing units.",
+        },
         "interpretation": "The chart is fixed without scan fitting. Vertex-interpolating PN preserves the original endpoint vertices exactly. Interior samples are a changed readout; the flat control isolates cubic curvature. The accounting is path-dependent and is not a unique causal allocation.",
         "loopFlipAudit": loop_flip_audit, "splits": rows}, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(OUT)
