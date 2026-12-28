@@ -637,3 +637,24 @@ On the L4, the CRBP project page, DOI redirect, and IEEE DataPort landing page r
 ## Wave 35: Figshare public face dataset audit (2026-12-28)
 
 Eight metadata queries found 161 unique Figshare records; the top 30 article details were inspected with no API failures and no payload downloads. The closest records were a facial plastic surgery paper with no files, a DAD-3DHeads paper-only item, a single figure, and a fetal face mesh record whose source paper says ultrasound images are not public. No record establishes the required adult paired RGB and registered-scan cohort with compatible access. No model was evaluated; **no model improvement was demonstrated**. Full record: `docs/AGENT2_WAVE35_FIGSHARE_DATASET_AUDIT.md`.
+
+## Wave 36: Direct source and rights verification (2026-12-28)
+
+The L4 audit confirmed that DAD-3DHeads is manually gated, requires institutional email, and carries noncommercial, no-sharing and indemnity terms. It supplies single-image FLAME-style annotations rather than independent scans for its full cohort, so it is not the required five-view surface benchmark. The structured-light Figshare article has no attached files. A stronger CMU lead surfaced: 200 iPhone X moving-camera sequences across 100 subjects with Artec Eva scans for 10; its direct public data location and license remain unverified. No payloads or access requests. No model evaluation or improvement claim. Details: `docs/AGENT2_WAVE36_SOURCE_RIGHTS_AUDIT.md`.
+
+## Wave 37: CMU cohort distribution audit (2026-12-28)
+
+The L4 job searched GitHub for the CMU smartphone-video face geometry cohort and inspected 48 author repositories, including 11 potentially relevant repository trees and READMEs. No direct video/scan distribution path or dataset license was found. The thesis source repo contains writing and figures; the `unconstrained_face` repo is a separate photometric-stereo implementation. The cohort remains a strong technical lead (100 subjects, 200 moving-camera iPhone X sequences, 10 Artec Eva scans) but access and rights remain unverified. No payloads or contacts. No model evaluation or improvement claim. Details: `docs/AGENT2_WAVE37_CMU_DATASET_DISTRIBUTION_AUDIT.md`.
+
+## Wave 38: CMU archival metadata search (2026-12-28)
+
+DataCite, Zenodo and Figshare searches found no direct dataset deposit. One DataCite request returned HTTP 500; two Zenodo exact-title searches returned zero, while a broad query returned 124,325 noisy records and is not evidence of absence. Two Figshare searches returned zero. No data payloads or download URLs were fetched. Keep the CMU cohort as a promising but access-unverified lead. No model evaluation or improvement claim. Details: `docs/AGENT2_WAVE38_CMU_ARCHIVE_SEARCH.md`.
+
+
+## Waves 36–38: Dataset access and source-rights audits
+
+Wave 36 verified DAD-3DHeads is manually gated under restrictive noncommercial/no-sharing terms and is unsuitable as independent full-cohort scan truth; a structured-light Figshare record had no attached files. It identified a CMU moving-camera lead (100 people, 200 iPhone X sequences, only 10 Artec Eva scan subjects) without verified access/license. Wave 37 inspected 48 repositories on the author account and 11 relevant trees/READMEs; no dataset link or license. Wave 38 searched DataCite, Zenodo and Figshare metadata; no direct deposit, with one DataCite HTTP 500 and noisy broad Zenodo hits caveated. No payload was accessed. Reports: `docs/AGENT2_WAVE36_SOURCE_RIGHTS_AUDIT.md`, `docs/AGENT2_WAVE37_CMU_DATASET_DISTRIBUTION_AUDIT.md`, `docs/AGENT2_WAVE38_CMU_ARCHIVE_SEARCH.md`.
+
+## Wave 39: Subject-disjoint reliability gate
+
+On condition-policy RDF-232 OOF, a nested five-fold 68-feature Ridge gate selected correction for 183/232 subjects and beat both off fallback and always-on correction for whole/nose/exact-scan error with paired 10,000-resample CIs below zero. Frozen RDF-232 gate on locked RDF-11 selected 5/11 and had the same direction, but the cohort is small. OOF `refRatioApe` increased +0.207 [+0.009,+0.423]; `baryRefApe` was inconclusive. Zero retained flips. This is fixed-photo synthetic correction-gating evidence, not production CGF-Net improvement or real-video validation; not promoted. Report: `docs/AGENT2_WAVE39_OOF_RELIABILITY_GATE.md`.

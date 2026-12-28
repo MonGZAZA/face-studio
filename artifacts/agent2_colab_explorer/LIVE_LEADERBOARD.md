@@ -449,3 +449,19 @@ Wave 33 queried eight GitHub search phrases, inspected five trees, and manually 
 ## Wave 35: Figshare metadata search
 
 Eight public API queries returned 161 unique records; 30 details were inspected. No eligible paired RGB and registered-scan cohort was found. Face-related hits were paper-only, figure-only, or fetal mesh data without public ultrasound images. No payload was downloaded and no model was trained or evaluated. **No model improvement was demonstrated.** See `docs/AGENT2_WAVE35_FIGSHARE_DATASET_AUDIT.md`.
+
+## Wave 36: Source rights and dataset suitability
+
+DAD-3DHeads is manually gated with institutional-email and restrictive noncommercial/no-sharing terms; its fitted FLAME annotation does not provide independent scan truth for the full image cohort. The structured-light Figshare article has no attached files. A CMU moving-camera cohort looks protocol-relevant (100 subjects, 200 iPhone X sequences, 10 Artec Eva scan subjects), but access URL and dataset license are not yet verified. No payloads accessed. No model improvement demonstrated. See `docs/AGENT2_WAVE36_SOURCE_RIGHTS_AUDIT.md`.
+
+## Wave 37: CMU cohort distribution trace
+
+GitHub author-account and repository search found no official data link in the 11 inspected relevant trees. The thesis/source repository is code and figures; a similarly named repo is an unrelated photometric-stereo implementation. The CMU cohort remains a promising 10-scan, 100-subject lead with no verified download path or dataset license. No payload accessed; no model improvement demonstrated. See `docs/AGENT2_WAVE37_CMU_DATASET_DISTRIBUTION_AUDIT.md`.
+
+## Wave 38: CMU archive search
+
+No direct deposit was found through queried DataCite, Zenodo and Figshare metadata. One DataCite query failed with HTTP 500, and broad Zenodo search was noisy; therefore no-deposit status remains provisional. Zero payload downloads, no model experiment. See `docs/AGENT2_WAVE38_CMU_ARCHIVE_SEARCH.md`.
+
+## Wave 39: OOF reliability gate (2026-12-28)
+
+A 68-feature Ridge gate trained with nested subject-grouped RDF-232 folds selected the perspective-on candidate for 183/232 condition-policy subjects. Versus perspective-off, OOF whole/nose/exact-scan deltas were −2.871 [−3.210,−2.543], −2.784 [−3.113,−2.458], and −2.145 [−2.407,−1.885] mm. Versus always-on correction, gate deltas were −0.395 [−0.562,−0.246], −0.369 [−0.541,−0.222], and −0.287 [−0.408,−0.181] mm. Frozen RDF-232 model on locked RDF-11 selected 5/11 and beat off by −1.019/−1.085/−0.769 mm; gate-vs-always-on was −1.815/−1.616/−1.353 mm, all intervals below zero. OOF `refRatioApe` worsened +0.207 [+0.009,+0.423]; `baryRefApe` was inconclusive. Paired subject bootstrap 10,000; zero retained topology flips. Fixed-photo synthetic evidence only, not production CGF-Net or real-video validation; not promoted. Job `20261228_031214_agent2_wave39_oof_reliability_gate_r2`. Full details: `docs/AGENT2_WAVE39_OOF_RELIABILITY_GATE.md`.

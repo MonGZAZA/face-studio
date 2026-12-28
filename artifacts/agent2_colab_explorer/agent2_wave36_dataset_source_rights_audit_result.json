@@ -1,0 +1,109 @@
+{
+  "experiment": "agent2_wave36_dataset_source_rights_audit",
+  "gpuName": "NVIDIA L4",
+  "vramGb": 22.03,
+  "sources": {
+    "huggingface_dataset_api": {
+      "requestedUrl": "https://huggingface.co/api/datasets/t-martyniuk/DAD-3DHeadsDataset",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/api/datasets/t-martyniuk/DAD-3DHeadsDataset",
+      "redirectCount": 0,
+      "contentType": "application/json; charset=utf-8",
+      "contentLength": null,
+      "responseBodyRead": true,
+      "gated": "manual",
+      "private": false,
+      "sha": "3791ea8b457a2bf064dcdd4856959e7e932f3f54",
+      "lastModified": "2026-01-27T14:56:47.000Z",
+      "license": "cc-by-nc-sa-4.0",
+      "extraGatedPrompt": "Please use your institutional email for requesting the dataset access.\n\nThe \"Researcher\" has requested permission to use the DAD-3DHeads dataset (the \"Dataset\") created at Pi\u00f1ata Farms Inc. In exchange for such permission, Researcher hereby agrees to the following terms and conditions:\n\n1. Researcher shall use the Dataset for non-commercial research and educational purposes only.\n2. Researcher accepts full responsibility for them using the Dataset and shall defend and indemnify Pi\u00f1ata Farms Inc., including their employees, Trustees, officers and agents, against any and all claims arising from Researcher's use of the Dataset, including but not limited to Researcher's use of any copies of copyrighted images that they may create from the Dataset.\n3. The Dataset may not be passed to a third party, beyond the immediate research group of the Researcher.\n4. Pi\u00f1ata Farms Inc. reserves the right to terminate Researcher's access to the Dataset at any time.\n5. Researcher understands and is acknowledged that these images are provided 'as is', without any express or implied warranties of fitness for a particular purpose.\n6. All submitted papers (or any publicly available text) that uses the compound or partial images of the database must cite the following paper:\n\nTetiana Martyniuk*, Orest Kupyn*, Yana Kurlyak, Igor Krashenyi, Jiri Matas, Viktoriia Sharmanska: \"DAD-3DHeads: A Large-scale Dense, Accurate and Diverse Dataset for 3D Head Alignment from a Single Image\", CVPR 2022.\n",
+      "siblings": [
+        {
+          "rfilename": ".gitattributes",
+          "size": null,
+          "lfs": null
+        },
+        {
+          "rfilename": "README.md",
+          "size": null,
+          "lfs": null
+        },
+        {
+          "rfilename": "test.tar",
+          "size": null,
+          "lfs": null
+        },
+        {
+          "rfilename": "train.tar",
+          "size": null,
+          "lfs": null
+        },
+        {
+          "rfilename": "val.tar",
+          "size": null,
+          "lfs": null
+        }
+      ]
+    },
+    "huggingface_dataset_page": {
+      "requestedUrl": "https://huggingface.co/datasets/t-martyniuk/DAD-3DHeadsDataset",
+      "status": 200,
+      "finalUrl": "https://huggingface.co/datasets/t-martyniuk/DAD-3DHeadsDataset",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=utf-8",
+      "contentLength": null,
+      "responseBodyRead": false
+    },
+    "pinata_dataset_page": {
+      "requestedUrl": "https://www.pinatafarm.com/research/dad-3dheads/dataset",
+      "status": 200,
+      "finalUrl": "https://www.pinatafarm.com/research/dad-3dheads/dataset",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=utf-8",
+      "contentLength": null,
+      "responseBodyRead": false
+    },
+    "pinata_code_repository": {
+      "requestedUrl": "https://api.github.com/repos/PinataFarms/DAD-3DHeads",
+      "status": 200,
+      "finalUrl": "https://api.github.com/repos/PinataFarms/DAD-3DHeads",
+      "redirectCount": 0,
+      "contentType": "application/json; charset=utf-8",
+      "contentLength": "1658",
+      "responseBodyRead": true,
+      "fullName": "PinataFarms/DAD-3DHeads",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      },
+      "defaultBranch": "main",
+      "updatedAt": "2026-12-20T12:26:18Z"
+    },
+    "figshare_structured_light_record": {
+      "requestedUrl": "https://api.figshare.com/v2/articles/27565959",
+      "status": 200,
+      "finalUrl": "https://api.figshare.com/v2/articles/27565959",
+      "redirectCount": 0,
+      "contentType": "application/json",
+      "contentLength": null,
+      "responseBodyRead": true,
+      "title": "3D Facial Plastic Surgery Simulation: Based on the Structured Light",
+      "doi": "",
+      "license": {
+        "value": 1,
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "files": []
+    }
+  },
+  "requestFailures": [],
+  "datasetPayloadDownloads": 0,
+  "accessRequestSubmitted": false,
+  "researchOnly": true,
+  "runtimeSec": 8.61,
+  "scopeCaveat": "Metadata can establish published access controls and attached-file lists, but not dataset scientific suitability beyond its documented annotations."
+}

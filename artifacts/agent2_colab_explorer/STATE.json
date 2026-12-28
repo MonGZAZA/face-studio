@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 35 completed at 2026-12-28T02:50:25Z; NVIDIA L4 22.03 GB; worker idle after job; Wave 34 smoke test passed",
+  "lastVerifiedBridgeStatus": "Wave 39 completed at 2026-12-28T03:15:31Z; NVIDIA L4 22.03 GB; worker idle",
   "activeJobId": null,
-  "currentWave": 36,
-  "currentExperiment": "trace direct dataset distribution and source terms for high-relevance 3D face cohorts surfaced by public registries, starting with DAD-3DHeads and structured-light facial scan studies; use metadata/source pages only until rights and files are explicit",
-  "experimentStatus": "WAVES33_35: ZERO_ELIGIBLE_SOURCES; ZERO_PAYLOAD_DOWNLOADS; GOAL_ACTIVE",
+  "currentWave": 40,
+  "currentExperiment": "Wave 40: external 3DWF evaluation-only transfer check for the frozen RDF-232 reliability gate, if matching inference-only features and paired candidate/off mesh metrics can be reconstructed from already-staged artifacts; otherwise choose a distinct observable geometric challenger",
+  "experimentStatus": "WAVE39: SUBJECT-GROUPED OOF RELIABILITY GATE COMPLETED; LOCKED RDF-11 CHECK COMPLETED; RATIO TRADEOFF RECORDED; ZERO RETAINED FLIPS; RESEARCH ONLY; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -66,7 +66,11 @@
     "agent2_wave32_zenodo_public_catalog_audit: after API syntax/page-size corrections, 14 focused Zenodo queries inspected 39 unique records; 15 broad metadata leads manually reviewed; zero eligible identity-disjoint five-view RGB plus registered scan sources; zero query failures and payload downloads; one-subject 4D mesh/texture sequence recorded as non-qualifying temporal lead; no model accuracy evaluation",
     "agent2_wave33_github_dataset_source_audit: 8 GitHub queries, 6 unique repositories, 5 trees inspected, 4 manual candidates, zero eligible paired RGB/registered-scan sources, zero payload downloads",
     "agent2_wave34_crbp_access_metadata: Colab L4 checked CRBP project/DOI/DataPort HTTP metadata; 3 landing pages HTTP 200, Bosphorus source host DNS failure; no bodies or data payloads read; access/license eligibility unverified",
-    "agent2_wave35_figshare_metadata: 8 API queries, 161 unique records, 30 details inspected, zero failures, no eligible paired RGB/registered-scan source established, zero payload downloads"
+    "agent2_wave35_figshare_metadata: 8 API queries, 161 unique records, 30 details inspected, zero failures, no eligible paired RGB/registered-scan source established, zero payload downloads",
+    "agent2_wave36_direct_source_rights: L4 confirmed DAD-3DHeads manual gate and noncommercial/no-sharing terms; Figshare structured-light record has zero files; CMU 100-subject/10-scan moving-camera cohort identified, no direct distribution or license established; no payload or access request",
+    "agent2_wave37_cmu_distribution_trace: 48 author repositories listed, 11 relevant trees/READMEs inspected, no cohort payload link or dataset license found, zero data downloads; CMU 100-subject/10-scan cohort retained as unverified high-priority lead",
+    "agent2_wave38_archive_search: 3 DataCite, 3 Zenodo, 2 Figshare metadata queries; no direct CMU cohort deposit; one DataCite 500 and noisy broad Zenodo search caveated; no dataset payloads",
+    "agent2_wave39_oof_reliability_gate: 68 observable features, nested five-fold RDF-232 subject GroupKFold, inner alpha selection; condition OOF gate beats both perspective-off and always-on for whole/nose/exact-scan with 10000 paired bootstrap CIs; frozen RDF-11 selects 5/11 and same geometric direction; OOF refRatioApe worsens, baryRef inconclusive; zero retained flips; fixed-photo synthetic, no production promotion; L4 job 20261228_031214_agent2_wave39_oof_reliability_gate_r2"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -81,7 +85,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_024905_agent2_wave35_figshare_face_dataset_audit",
+  "successfulJobId": "20261228_031214_agent2_wave39_oof_reliability_gate_r2",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -470,7 +474,7 @@
         186
       ],
       "detector": "2D-FAN through face-alignment 1.5.0 and SFD; 1,160/1,160 RDF-232 views and 55/55 RDF-11 preflight detections valid",
-      "mapping": "fold-local ridge linear map from 68Ã—2 normalized FAN landmarks to MediaPipe 468Ã—2 targets; RDF-11 not used for mapping",
+      "mapping": "fold-local ridge linear map from 68\u00c3\u20142 normalized FAN landmarks to MediaPipe 468\u00c3\u20142 targets; RDF-11 not used for mapping",
       "meanHeldoutMappingMaePxVsMediaPipe": 3.5219357335,
       "successfulJobIds": [
         "20261227_171350_agent2_w1_2dfan_preflight_rdf232_rdf11",

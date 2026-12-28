@@ -1,0 +1,332 @@
+{
+  "experiment": "agent2_wave37_cmu_face_dataset_distribution_audit",
+  "gpuName": "NVIDIA L4",
+  "vramGb": 22.03,
+  "searchQueries": [
+    "\"High Accuracy Face Geometry Capture\"",
+    "\"MSR Thesis Shubham Agrawal\"",
+    "\"CMU\" \"face geometry\" dataset video"
+  ],
+  "authorRepoCount": 48,
+  "searchRepositoryCount": 1,
+  "candidateRepositoryCount": 11,
+  "repositories": [
+    {
+      "repository": "shubhamag/unconstrained_face",
+      "url": "https://github.com/shubhamag/unconstrained_face",
+      "description": "dataset prep code in python for being able to use Roth et al 's photo-stereo approach for face reconstruction",
+      "license": null,
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "Python/mesh_lib.py",
+        "Python/meshin.mat",
+        "Python/meshout.mat",
+        "Python/process_mesh.py",
+        "README.md"
+      ],
+      "readmeExcerpt": "# unconstrained_face\n\nPython 3.5 port for the original implentation of Roth et al 's photo-stereo approach for face reconstruction ( http://cvlab.cse.msu.edu/project-face-recon.html )\nFixes and changes for py35, makes it much easier to run in windows w/ conda, since the code is provided as an executable\n\nReadme, for running with Anaconda and python 3.5\n\nMATLAB Compiler\n\n1. Prerequisites for Deployment \n. Python with SciPy and dlib.\n  The easiest installation is to use Anaconda Python for windows: https://www.continuum.io/downloads\n\n\n. Verify the MATLAB Runtime is installed and ensure you    \n  have installed version 9.0 (R2015b).   \n\n. If the MATLAB Runtime is not installed, do the following:\n  (1) enter\n  \n      >>mcrinstaller\n      \n      at MATLAB prompt. The MCRINSTALLER command displays the \n      location of the MATLAB Runtime installer.\n\n  (2) run the MATLAB Runtime installer.\n\nOr download the Windows 64-bit version of the MATLAB Runtime for R2015b \nfrom the MathWorks Web site by navigating to\n\n   http://www.mathworks.com/products/compiler/mcr/index.html\n   \n   \nFor more information about the MATLAB Runtime and the MATLAB Runtime installer, see \nPackage and Distribute in the MATLAB Compiler documentation  \nin the MathWorks Documentation Center.    \n\n\nNOTE: You will need administrator rights to run MCRInstaller. \n\n2. Preprocess photo collection\n\nYour photo collection should be a folder containing *.jpg of the same person.  An example collection is provided.\n\nTo preprocess, run the python script from this folder with the path to the folder.\n\n>>python Python\\detect_landmarks.py Collections\\LDiCaprio\n\nThe script will detect faces, and perform landmark alignment.  The processed faces will be placed inside a folder title 'Export' within the collection folder.\n",
+      "treeCount": 8
+    },
+    {
+      "repository": "shubhamag/MSR_Thesis_Shubham_Agrawal",
+      "url": "https://github.com/shubhamag/MSR_Thesis_Shubham_Agrawal",
+      "description": null,
+      "license": null,
+      "defaultBranch": "master",
+      "queryHits": [
+        "\"MSR Thesis Shubham Agrawal\""
+      ],
+      "treePaths": [
+        "images/mesh_fit_pcl.png",
+        "images/mesh_point_fit.png",
+        "images/meshing_compare.png",
+        "meshfitting.tex"
+      ],
+      "readmeExcerpt": null,
+      "treeCount": 35
+    },
+    {
+      "repository": "shubhamag/depth_fusion_kinectfusion",
+      "url": "https://github.com/shubhamag/depth_fusion_kinectfusion",
+      "description": "fuse noisy depth information from a low cost rgb-d scanner or MVS into a clean mesh , my implementation of \" Near laser-scan quality 3-D face reconstruction from a low-quality depth stream. Image and Vision Computing \"",
+      "license": null,
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "README.md",
+        "mesh_point_cloud.ipynb"
+      ],
+      "readmeExcerpt": "# depth_fusion_kinectfusion\nfuse noisy depth information from a low cost rgb-d scanner or MVS into a clean mesh , my implementation of \"Hernandez, M., Choi, J., & Medioni, G. (2015). Near laser-scan quality 3-D face reconstruction from a low-quality depth stream. Image and Vision Computing, 36, 61-69.\"\n\nThe central ideal is to project a collection of depth images or back-projected point cloud, onto a virtual cyclindrical surface surrounding the object of interest. The cylinder has a discretized surface, analogous to a image wrapped in a cylinder. When multiple depth values ar projected onto a single pixel, their mean is taken. Next, this virtual image is filtered using a bilateral filter. Finally, neighbouring \"pixels\" are connected to form a mesh representation of the surface.\n",
+      "treeCount": 2
+    },
+    {
+      "repository": "shubhamag/3DDFA",
+      "url": "https://github.com/shubhamag/3DDFA",
+      "description": "The pytorch improved re-implementation of TPAMI 2017 paper: Face Alignment in Full Pose Range: A 3D Total Solution.",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "BFM_Remove_Neck/readme.md",
+        "BFM_Remove_Neck/render_face_mesh.m",
+        "LICENSE",
+        "readme.md",
+        "utils/cython/mesh_core.cpp",
+        "utils/cython/mesh_core.h",
+        "utils/cython/mesh_core_cython.pyx",
+        "utils/cython/readme.md",
+        "visualize/readme.md",
+        "visualize/render_face_mesh.m"
+      ],
+      "readmeExcerpt": "# Face Alignment in Full Pose Range: A 3D Total Solution\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)\n\nThis project is authored by [Jianzhu Guo](https://guojianzhu.com/aboutme.html), [Xiangyu Zhu](http://www.cbsr.ia.ac.cn/users/xiangyuzhu/) and partially supervised by [Zhen Lei](http://www.cbsr.ia.ac.cn/users/zlei/).\n\n<p align=\"center\">\n  <img src=\"samples/obama_three_styles.gif\" alt=\"obama\">\n</p>\n\n**\\[Updates\\]**\n\n - `2018.12.23`: **Add several features: depth image estimation, PNCC, PAF feature and obj serialization.** See `dump_depth`, `dump_pncc`, `dump_paf`, `dump_obj` options for more details.\n - `2018.12.2`: Support landmark-free face cropping, see `dlib_landmark` option.\n - `2018.12.1`: Refine code and add pose estimation feature, see [utils/estimate_pose.py](./utils/estimate_pose.py) for more details.\n - `2018.11.17`: Refine code and map the 3d vertex to original image space.\n - `2018.11.11`: **Update end-to-end inference pipeline: infer/serialize 3D face shape and 68 landmarks given one arbitrary image, please see readme.md below for more details.**\n - `2018.10.4`: Add Matlab face mesh rendering demo in [visualize](./visualize).\n - `2018.9.9`: Add pre-process of face cropping in [benchmark](./benchmark).\n\n**\\[Todo\\]**\n\n- [x] Depth image estimation.\n- [x] PNCC (Projected Normalized Coordinate Code).\n- [x] PAF (Pose Adaptive Feature).\n- [x] Obj serialization with sampled texture.\n- [ ] Update the face detector (not Dlib).\n- [ ] Training details.\n- [ ] Face swapping.\n- [ ] Face Profiling.\n\n## Introduction\nThis repo holds the pytorch improved re-implementation of paper [Face Alignment in Full Pose Range: A 3D Total Solution](https://arxiv.org/abs/1804.01005). Several external works are added in this repo, including real-time training, training strategy and so on. Therefore, this repo is far more than re-implementation. One related blog will be published for some important technique details in future.\nAs far, this repo releases the pre-trained first-stage pytorch models of MobileNet-V1 structure, the pre-processed training&testing dataset and codebase.\nIt is worth to note that the inference time is about **0.27ms per image** (input batch with 128 images) on GeForce GTX TITAN X. Why not evaluate it on single image? Because most time for single image is spent on function call. The inference speed is equal to MobileNet-V1 with 120x120x3 tensor as input, therefore it is possible to convert to mobile devices.\n\n**This repo will keep updating in my spare time, and any meaningful issues and PR are welcomed.**\n\nSeveral results on ALFW-2000 dataset (inferenced from model *phase1_wpdc_vdc.pth.tar*) are shown below.\n<p align=\"center\">\n  <img src=\"imgs/landmark_3d.jpg\" alt=\"Landmark 3D\" width=\"1000px\">\n</p>\n\n<p align=\"center\">\n  <img src=\"imgs/vertex_3d.jpg\" alt=\"Vertex 3D\" width=\"750px\">\n</p>\n\n## Applications & Features\n#### 1. Face Alignment\n<p align=\"center\">\n  <img src=\"samples/dapeng_3DDFA_trim.gif\" alt=\"dapeng\">\n</p>\n\n#### 2. Face Reconstruction\n<p align=\"center\">\n  <img src=\"samples/5.png\" alt=\"demo\" width=\"750px\">\n</p>\n\n#### 3. 3D Pose Estimation\n<p align=\"center\">\n  <img src=\"samples/pose.png\" alt=\"tongliya\" width=\"750px\">\n</p>\n\n#### 4. Depth Image Estimation\n<p align=\"center\">\n  <img src=\"samples/demo_depth.jpg\" alt=\"demo_depth\" width=\"750px\">\n</p>\n\n#### 5. PNCC & PAF Features\n<p align=\"center\">\n  <img src=\"samples/demo_pncc_paf.jpg\" alt=\"demo_pncc_paf\" width=\"800px\">\n</p>\n\n## Getting started\n### Requirements\n - PyTorch >= 0.4.1\n - Python >= 3.6 (Numpy, Scipy, Matplotlib)\n - Dlib (Dlib is optionally for face and landmarks detection. There is no need to use Dlib if you can provide face bouding bbox and landmarks. Besides, you can try the two-step inference strategy without initialized landmarks.)\n - OpenCV (Python version, for image IO opertations.)\n - Cython (For accelerating depth and PNCC render.)\n - Platform: Linux or macOS (Windows is not tested.)\n\n ```\n # installation structions\n sudo pip3 install torch torchvision # for cpu version. more option to see https://pytorch.org\n sudo pip3 install numpy scipy matplotlib\n sudo pip3 install dlib==19.5.0 # 19.15+ version may cause conflict with pytorch in Linux, this may take several minutes\n sudo pip3 install opencv-python\n sudo pip3 install cython\n ```\n\nIn addition, I strongly recommend using Python3.6+ instead of older version for its better design.\n\n### Usage\n\n1. Clone this repo (this may take some time as it is a little big)\n    ```\n    git clone https://github.com/cleardusk/3DDFA.git  # or git@github.com:cleardusk/3DDFA.git\n    cd 3DDFA\n    ```\n\n   Then, download dlib landmark pre-trained model in [Google Drive](https://drive.google.com/open?id=1kxgOZSds1HuUIlvo5sRH3PJv377qZAkE) or [Baidu Yun](https://pan.baidu.com/s/1bx-GxGf50-KDk4xz3bCYcw), and put it into `models` directory. (To reduce this repo's size, I remove some large size binary files including this model, so you should download it : ) )\n\n\n2. Build cython module (just one line for building)\n   ```\n   cd utils/cython\n   python3 setup.py build_ext -i\n   ```\n   This is for accelerating depth estimation and PNCC render since Python is too slow in for loop.\n   \n    \n3. Run the `main.py` with arbitrary image as input\n    ```\n    python3 main.py -f samples/test1.jpg\n    ```\n    If you can see these output log in terminal, you run it successfully.\n    ```\n    Dump tp samples/test1_0.ply\n    Save 68 3d landmarks to samples/test1_0.txt\n    Dump obj with sampled texture to samples/test1_0.obj\n    Dump tp samples/test1_1.ply\n    Save 68 3d landmarks to samples/test1_1.txt\n    Dump obj with sampled texture to samples/test1_1.obj\n    Dump to samples/test1_pose.jpg\n    Dump to samples/test1_depth.png\n    Dump to samples/test1_pncc.png\n    Save visualization result to samples/test1_3DDFA.jpg\n    ```\n\n    Because `test1.jpg` has two faces, there are two `.ply` and `.obj` files (can be rendered by Meshlab or Microsoft 3D Builder) predicted. Depth, PNCC, PAF and pose estimation are all set true by default. Please run `python3 main.py -h` or review the code for more details.\n\n    The 68 landmarks visualization result `samples/test1_3DDFA.jpg` and pose estimation result `samples/test1_pose.jpg` are shown below:\n\n<p align=\"center\">\n  <img src=\"samples/test1_3DDFA.jpg\" alt=\"samples\" width=\"650px\">\n</p>\n\n<p align=\"center\">\n  <img src=\"samples/test1_pose.jpg\" alt=\"samples\" width=\"650px\">\n</p>\n\n4. Additional example\n\n    ```\n    python3 ./main.py -f samples/emma_input.jpg --bbox_init=two --dlib_bbox=false\n    ```\n\n<p align=\"center\">\n  <img src=\"samples/emma_input_3DDFA.jpg\" alt=\"samples\" width=\"750px\">\n</p>\n\n<p align=\"center\">\n  <img src=\"samples/emma_input_pose.jpg\" alt=\"samples\" width=\"750px\">\n</p>\n\n## Citation\n    @article{zhu2017face,\n      title={Face Alignment in Full Pose Range: A 3D Total Solution},\n      author={Zhu, Xiangyu and Lei, Zhen and Li, Stan Z and others},\n      journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},\n      year={2017},\n      publisher={IEEE}\n    }\n\n    @misc{3ddfa_cleardusk,\n      author =       {Jianzhu Guo, Xiangyu Zhu and Zhen Lei},\n      title =        {3DDFA},\n      howpublished = {\\url{https://github.com/cleardusk/3DDFA}},\n      year =         {2018}\n    }\n\n    \n## Inference speed\nWhen input batch size is 128, the total inference time of MobileNet-V1 takes about 34.7ms. The average speed is about **0.27ms/pic**.\n\n<p align=\"center\">\n  <img src=\"imgs/inference_speed.png\" alt=\"Inference speed\" width=\"600px\">\n</p>\n\n## Evaluation\nFirst, you should download the cropped testset ALFW and ALFW-2000-3D in [test.data.zip](https://pan.baidu.com/s/1DTVGCG5k0jjjhOc8GcSLOw), then unzip it and put it in the root directory.\nNext, run the benchmark code by providing trained model path.\nI have already provided five pre-trained models in `models` directory (seen in below table). These models are trained using different loss in the first stage. The model size is about 13M due to the high efficiency of MobileNet-V1 structure.\n```\npython3 ./benchmark.py -c models/phase1_wpdc_vdc.pth.tar\n```\n\nThe performances of pre-trained models are shown below. In the first stage, the effectiveness of different loss is in order: WPDC > VDC > PDC. While the strategy using VDC to finetune WPDC achieves the best result.\n\n| Model | AFLW (21 pts) | AFLW 2000-3D (68 pts) | Download Link |\n|:-:|:-:|:-:| :-: |\n| *phase1_pdc.pth.tar*  | 6.956\u00b10.981 | 5.644\u00b11.323 | [Baidu Yun](https://pan.baidu.com/s/1xeyZa4rxVazd_QGWx6QXFw) or [Google Drive](https://drive.google.com/open?id=18UQfDkGNzotKoFV0Lh_O-HnXsp1ABdjl) |\n| *phase1_vdc.pth.tar*  | 6.717\u00b10.924 | 5.030\u00b11.044 | [Baidu Yun](https://pan.baidu.com/s/10-0YpYKj1_efJYqC1q-aNQ) or [Google Drive](https://drive.google.com/open?id=1iHADYNIQR2Jqvt4nwmnh5n3Axe-HXMRR) |\n| *phase1_wpdc.pth.tar* | 6.348\u00b10.929 | 4.759\u00b10.996 | [Baidu Yun](https://pan.baidu.com/s/1yqaJ3S3MNpYBgyA5BYtHuw) or [Google Drive](https://drive.google.com/open?id=1ebwkOWjaQ7U4mpA89ldfmjeQdfDDdFS-) |\n| *phase1_wpdc_vdc.pth.tar* | **5.401\u00b10.754** | **4.252\u00b10.976** | In this repo. |\n\n## Training\nThe training scripts lie in `training` directory. The related resources are in below table.\n\n| Data | Download Link | Description |\n|:-:|:-:|:-:|\n| train.configs | [BaiduYun](https://pan.baidu.com/s/1ozZVs26-xE49sF7nystrKQ) or [Google Drive](https://drive.google.com/open?id=1dzwQNZNMppFVShLYoLEfU3EOj3tCeXOD), 217M | The directory contraining 3DMM params and filelists of training dataset |\n| train_aug_120x120.zip | [BaiduYun](https://pan.baidu.com/s/19QNGst2E1pRKL7Dtx_L1MA) or [Google Drive](https://drive.google.com/open?id=17LfvBZFAeXt0ACPnVckfdrLTMHUpIQqE), 2.15G | The cropped images of augmentation training dataset |\n| test.data.zip | [BaiduYun](https://pan.baidu.com/s/1DTVGCG5k0jjjhOc8GcSLOw) or [Google Drive](https://drive.google.com/file/d/1r_ciJ1M0BSRTwndIBt42GlPFRv6CvvEP/view?usp=sharing), 151M | The cropped images of AFLW and ALFW-2000-3D testset |\n\nAfter preparing the t",
+      "treeCount": 105
+    },
+    {
+      "repository": "shubhamag/mesh-contangent-laplacian-matrix",
+      "url": "https://github.com/shubhamag/mesh-contangent-laplacian-matrix",
+      "description": "Code to calculate a contangent weight laplacian matrix for a mesh given its vertices and triangles (faces)",
+      "license": null,
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "README.md"
+      ],
+      "readmeExcerpt": "# mesh-contangent-laplacian-matrix\nCode to calculate a contangent weight laplacian matrix for a mesh given its vertices and triangles (faces)\n",
+      "treeCount": 1
+    },
+    {
+      "repository": "shubhamag/face_specific_augm",
+      "url": "https://github.com/shubhamag/face_specific_augm",
+      "description": "Face Renderer to perform Domain (Face) Specific Data Augmentation ",
+      "license": null,
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "README.md"
+      ],
+      "readmeExcerpt": "Face Renderer\n===========\n\nThis page contains an improved version of the face renderer from the paper _I. Masi\\*, A. Tran\\*, T. Hassner\\*, J. Leksut, G. Medioni, \"Do We Really Need to Collect Million of Faces for Effective Face Recognition? \", in Proc. of ECCV 2016 [1]_.\n\nThis release is part of an on-going face recognition project [4]. Please, check [this project page](http://www.openu.ac.il/home/hassner/projects/augmented_faces/) for updates and more data.\n\n![Teaser](http://www-bcf.usc.edu/~iacopoma/img/collect2.png)\n\n\nThe code has been ported and extended from the re-implementation provided by [Douglas Souza](https://github.com/dougsouza/face-frontalization) of the MATLAB frontalization code [3] \n\n## Features\n* **Highly customizable** through configuration file.\n* **Highly portable** few dependencies.\n* Render a face **with the head and background**.\n* The code uses pre-computed 3D projection. It is therefore **as fast as interpolating a single image!**\n* The code currently supports rendering of **multiple poses** {0\u00b0, 40\u00b0, 75\u00b0} and multiple **3D shapes** [1...10]\n\n## Dependencies\n\n* [Dlib Python Wrapper](http://dlib.net/)\n* [OpenCV Python Wrapper](http://opencv.org/)\n* [SciPy](http://www.scipy.org/install.html)\n* [Matplotlib](http://matplotlib.org/)\n* [Numpy](http://www.numpy.org/)\n* [Scikit-Learn](http://scikit-learn.org/)\n* [Python2.7](https://www.python.org/download/releases/2.7/)\n\nThe code has been tested on Linux only. On Linux you can rely on the default version of python, installing all the packages needed from the package manager or on Anaconda Python and install required packages through `conda`. \n\n**Importantly:** OpenGL or other 3D rendering libraries are **not** required to run this code.\n\n## Usage\n\n### Run it\n\nThe renderer can be used from the command line in the following, different ways.\n\nTo run it directly on a single image (software will try to detected landmarks using the DLIB facial landmark detector):\n\n```bash\n$ python demo.py <image-path>\n```\nTo run it on a single image with provided landmarks (landmarks are assumed to correspond to the 68 detected by DLIB):\n```bash\n$ python demo.py <image-path> <landmark-path>\n```\n\nThe code can be executed even in batch on a list of files as follows:\n```bash\n$ python demo.py --batch <file-list-path>\n```\nwhere `<file-list-path>` is a csv file where each line contains the following:\n\n`<subj_key>,<image-path>,<landmark-path>` (lines that contain # are skipped)\n\nExample:\n<pre>\n#key,img-path,land-path\niacopo_1,img/iacopo1.jpg,landmarks/iacopo1.pts\niacopo_2,img/iacopo2.jpg,landmarks/iacopo2.pts\niacopo_3,img/iacopo3.jpg,landmarks/iacopo3.pts\n</pre>\n\nGiven an image_key `<subj_key>` the code will create a folder with the subject name `subj` into its `output` folder. \nSo the `image_key` must be something along the lines of `subject_instance`. If not, the code will use the entire key as a folder name.\n\nYou can run our demo with one of the following:\n\n```bash\n$ python demo.py input/input_1.jpg\n$ python demo.py input/input_1.jpg input/input_1.pts\n$ python demo.py --batch input/input.list\n```\nThe result is saved in the provided `output` folder.\n\n### Customize it\nThe renderer reads the configuration file that is specified by a `config.ini` file.\n\nThe following options are available:\n```ini\n[general]\n## Activate this to make rendered images suitable for ResNet-101\n## for Face Recognition available here www.openu.ac.il/home/hassner/projects/augmented_faces/\n## Note: This will automatically disable some of the other options specified here\n## Moreover, you may have to code yourself in-plane alignment which is not provided here\nresnetON = no\n\n## Activate plotting\nplotON = no\n\n## Resize image to be fed into the CNN\nresizeCNN = yes\n\n## ConvNet imag size (used with resizeCNN)\ncnnSize = 160\n\n## Activate saving of rendered images\nsaveON = yes\n\n## Number of total subjects for the 3D models \nnTotSub = 10\n\n[renderer]\n## Activate rendering of the background\nbackground = yes \n\n## Activate soft-symmetry\nsymmetry = yes\n\n## Parameters to get a bit far from the face when sampling the background\nscaleFaceX = 0.5\n\n## Activate Near View Rendering [2]\nnearView = yes\n\n## (used if symmetry is applied)\n[symmetry]\n\n## If we want to flip the background in symmetry or no\nflipBackground = no\n```\n\nA few explanations on some not-so-obvious options:\n* `resnetON` if activated, set some parameters to produce rendered images that best fit [ResNet101 for Face Recognition](http://www.openu.ac.il/home/hassner/projects/augmented_faces/). Note you have still to code in-plane alignment by yourself. You can use the produced images with `resnetON=yes` as reference coordinate systems to do in-plane alignment.\n* `nTotSub` controls how many generic 3D shapes should be used to render the faces. If 10 is specified, all ten 3D generic shapes provide with this distribution are used. If 1, only the first generic shape is used, if 2, the first two are used, and so forth. Note that you need to edit the code if you want to render e.g. _only_ subject 7.\n* `background` if yes the code will try to render the full background (head+background). Otherwise only the face region of the head is renderer and the background is left black.\n* `scaleFaceX` this parameter control how much you want to sample the background when you render a profile faces and the background falls outside of the image. Basically it controls the distance of the projected points on the X-axis to the face part; If you change this param, you can control this behavior.\n* `nearView` if activated, render a faces with a similar strategy of [2]: avoid frontalizing the faces which are near profile. Otherwise render faces to all poses {0,40,75}.\n* `flipBackground` Determines if the background is flipped or not when applying symmetry (you will filp the head and the background as well).\n\n## Sample Results\n![Input](http://www-bcf.usc.edu/~iacopoma/download/input.jpg) ![Pose_0_mulitShape](http://www-bcf.usc.edu/~iacopoma/download/pose1.gif) ![Pose_40_mulitShape](http://www-bcf.usc.edu/~iacopoma/download/pose2.gif) ![Pose_75_mulitShape](http://www-bcf.usc.edu/~iacopoma/download/pose3.gif)\n\n<sub>Respectively: Input image; then frontalization (0) with multi-shapes; render to (40) with multi-shapes; render to (75) with multi-shapes.</sub>\n\n## Current Limitations\nThe renderer currently assumes reasonable landmark detector responses. It will fail if landmarks are not accurately localized. This is partly mitigated by rendering faces to a local pose and exploiting only one side of the face, similarly to [2].\n\n## Citation\n\nPlease cite our paper with the following bibtex if you use our face renderer:\n\n``` latex\n@inproceedings{masi16dowe,\n      title={Do {W}e {R}eally {N}eed to {C}ollect {M}illions of {F}aces \n      for {E}ffective {F}ace {R}ecognition?},\n      booktitle = {European Conference on Computer Vision},\n      author={Iacopo Masi \n      and Anh Tran \n      and Tal Hassner \n      and Jatuporn Toy Leksut \n      and G\\'{e}rard Medioni},\n      year={2016},\n    }\n```\n\n## References\n\n[1] I. Masi\\*, A. Tran\\*, T. Hassner\\*, J. Leksut, G. Medioni, \"Do We Really Need to Collect Million of Faces for Effective Face Recognition? \", ECCV 2016, \n    \\* denotes equal authorship\n\n[2] I. Masi, S. Rawls, G. Medioni, P. Natarajan \"Pose-Aware Face Recognition in the Wild\", CVPR 2016\n\n[3] T. Hassner, S. Harel, E. Paz and R. Enbar \"Effective Face Frontalization in Unconstrained Images\", CVPR 2015\n\n[4] Brendan F. Klare, Ben Klein, Emma Taborsky, Austin Blanton, Jordan Cheney, Kristen Allen, Patrick Grother, Alan Mah, Anil K. Jain, \"Pushing the Frontiers of Unconstrained Face Detection and Recognition: IARPA Janus Benchmark A\", CVPR 2015\n\n## Changelog\n- September 2016, First Release \n\n## Disclaimer\n\n_The SOFTWARE PACKAGE provided in this page is provided \"as is\", without any guarantee made as to its suitability or fitness for any particular use. It may contain bugs, so use of this tool is at your own risk. We take no responsibility for any damage of any sort that may unintentionally be caused through its use._\n\n## Contacts\n\nIf you have any questions, drop an email to _iacopo.masi@usc.edu_ and _hassner@isi.edu_ or leave a message below with GitHub (log-in is needed).\n",
+      "treeCount": 49
+    },
+    {
+      "repository": "shubhamag/face3d",
+      "url": "https://github.com/shubhamag/face3d",
+      "description": "Python tools for 3D face: 3DMM, Mesh processing(transform, camera, light, render), 3D face representations.",
+      "license": null,
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "README.md",
+        "examples/Data/BFM",
+        "examples/Data/BFM/add_tri_mouth.m",
+        "examples/Data/BFM/generate.m",
+        "examples/Data/BFM/readme.md",
+        "examples/Data/BFM/show.m",
+        "examples/Data/IBUG_image_008_1_0.jpg",
+        "examples/Data/IBUG_image_008_1_0.mat",
+        "examples/Data/example1.mat",
+        "examples/Data/uv_texture_map.jpg",
+        "face3d/mesh",
+        "face3d/mesh/__init__.py",
+        "face3d/mesh/cython",
+        "face3d/mesh/cython/mesh_core.cpp",
+        "face3d/mesh/cython/mesh_core.h",
+        "face3d/mesh/cython/mesh_core_cython.pyx",
+        "face3d/mesh/cython/setup.py",
+        "face3d/mesh/io.py",
+        "face3d/mesh/light.py",
+        "face3d/mesh/render.py",
+        "face3d/mesh/transform.py",
+        "face3d/mesh/vis.py",
+        "face3d/mesh_numpy",
+        "face3d/mesh_numpy/__init__.py",
+        "face3d/mesh_numpy/io.py",
+        "face3d/mesh_numpy/light.py",
+        "face3d/mesh_numpy/render.py",
+        "face3d/mesh_numpy/transform.py",
+        "face3d/mesh_numpy/vis.py"
+      ],
+      "readmeExcerpt": "# face3d: Python tools for processing 3D face\n\n## Introduction\n\nThis project implements some basic functions related to 3D faces.\n\nYou can use this to process mesh data, generate 3D faces from morphable model, reconstruct 3D face with a single image and key points as inputs, render faces with difference lightings(for more, please see examples).\n\nIn the beginning, I wrote this project for learning 3D face reconstruction and for personal research use, so all the codes are written in python(numpy). However, some functions(eg. rasterization) can not use vectorization to optimize, writing them in python is too slow to use, then I choose to write these core parts in c++(without any other big libraries, such as opencv, eigen) and compile them with Cython for python use. \nSo the final version is very lightweight and fast.\n\nIn addition, the numpy version is also retained, considering that beginners can focus on algorithms themselves in python and researches can modify and verify their ideas quickly. I also try my best to add references/formulas in each function, so that you can learn basic knowledge and understand the codes. \n\nFor more information and researches related to 3D faces, please see [3D face papers](https://github.com/YadiraF/face3d/blob/master/3D%20Face%20Papers.md).\n\nEnjoy it ^_^ \n\n\n\n## Structure\n\n```python\n# Since triangle mesh is the most popular representation of 3D face, \n# the main part is mesh processing.\nmesh/             # written in python and c++\n|  cython/               # c++ files, use cython to compile \n|  io.py                 # read & write obj\n|  vis.py                # plot mesh\n|  transform.py          # transform mesh & estimate matrix\n|  light.py              # add light & estimate light(to do)\n|  render.py             # obj to image using rasterization render\n\nmesh_numpy/      # the same with mesh/, with each part written in numpy\n                 # slow but easy to learn and modify\n\n# 3DMM is one of the most popular methods to generate & reconstruct 3D face.\nmorphable_model/\n|  morphable_model.py    # morphable model class: generate & fit\n|  fit.py                # estimate shape&expression parameters. 3dmm fitting.\n|  load.py               # load 3dmm data\n```\n\n\n\n## Examples:\n\n`cd ./examples`\n\n* **3dmm**.  `python 2_3dmm.py`\n\n  left:     random example generated by 3dmm\n\n  right:  fitting face with 3dmm using 68 key points\n\n  ![](examples/results/3dmm/generated.jpg) ![](examples/results/3dmm/3dmm.gif)\n\n* **transform.**  `python 3_transform.py`  \n  left:  \n\n  fix camera position & use orthographic projection.  (often used in reconstruction)\n\n  then transform face object: scale, change pitch angle, change yaw angle, change roll angle\n\n  right: \n\n  fix obj position & use perspective projection(fovy=30).  (simulating real views)\n\n  then move camera position and rotate camera: from far to near,  down & up, left & right, rotate camera\n\n  ![](examples/results/transform/obj.gif) ![](examples/results/transform/camera.gif)\n\n* **light**.   `python 4_light.py`  \n\n  single point light: from left to right, from up to down, from near to far\n\n  ![](examples/results/light/position.gif)\n\n* **image map** `python 6_image_map.py`  \n\n  render different attributes in image pixels.\n\n  : depth, pncc, uv coordinates\n\n  ![](examples/results/image_map/depth.jpg) ![](examples/results/image_map/pncc.jpg) ![](examples/results/image_map/uv_coords.jpg)\n\n* **uv map** `python 7_uv_map.py`\n\n  render different attributes in uv coordinates.\n\n  : colors(texture map), position(2d facial image & corresponding position map)\n\n  \n\n  ![](examples/results/uv_map/uv_texture_map.jpg) ![](examples/results/uv_map/image.jpg) ![](examples/results/uv_map/uv_position_map.jpg) \n\n\n\n## Getting Started\n\n### Prerequisite\n\n- Python 2 or Python 3 \n\n- Python packages:\n  * numpy \n  * skimage (for reading&writing image)\n  * scipy (for loading mat)\n  * matplotlib (for show)\n  * Cython (for compiling c++ file)\n\n\n### Usage\n\n1. Clone the repository\n\n    ```bash\n    git clone https://github.com/YadiraF/face3d\n    cd face3d\n    ```\n\n2. Compile c++ files to .so for python use (ignore if you use numpy version)\n\n    ```bash\n    cd face3d/mesh/cython\n    python setup.py build_ext -i \n    ```\n\n3. Prepare **BFM** Data (ignore if you don't use 3dmm)\n\n   see [Data/BFM/readme.md](https://github.com/YadiraF/face3d/blob/master/examples/Data/BFM/readme.md)\n\n4. Run examples\n\n    (examples use cython version, you can change `mesh` into `mesh_numpy` to use numpy version)\n\n    ```bash\n    cd examples\n    python 1_pipeline.py \n    ```\n\n    For beginners who want to continue researches on 3D faces, I strongly recommend you first run examples according to the order, then view the codes in mesh_numpy and read the comments written in the beginning in each file. Hope this helps!  \n\n    Moreover, I am new in computer graphics, so it would be great appreciated if you could point out some of my wrong expressions. Thanks!\n\n\n\n## Changelog\n\n* 2018/10/08 change structure. add comments. add introduction. add paper collections. \n* 2018/07/15 first release\n\n",
+      "treeCount": 70
+    },
+    {
+      "repository": "shubhamag/gipuma",
+      "url": "https://github.com/shubhamag/gipuma",
+      "description": "Massively Parallel Multiview Stereopsis by Surface Normal Diffusion",
+      "license": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0",
+        "node_id": "MDc6TGljZW5zZTk="
+      },
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "LICENSE",
+        "README.md",
+        "data/.gitignore",
+        "data/dtu",
+        "data/dtu/calib",
+        "data/dtu/calib/rect_001_3_r5000.png.P",
+        "data/dtu/calib/rect_001_3_r7000.png.P",
+        "data/dtu/calib/rect_001_6_r5000.png.P",
+        "data/dtu/calib/rect_002_3_r5000.png.P",
+        "data/dtu/calib/rect_002_3_r7000.png.P",
+        "data/dtu/calib/rect_002_6_r5000.png.P",
+        "data/dtu/calib/rect_003_3_r5000.png.P",
+        "data/dtu/calib/rect_003_3_r7000.png.P",
+        "data/dtu/calib/rect_003_6_r5000.png.P",
+        "data/dtu/calib/rect_004_3_r5000.png.P",
+        "data/dtu/calib/rect_004_3_r7000.png.P",
+        "data/dtu/calib/rect_004_6_r5000.png.P",
+        "data/dtu/calib/rect_005_3_r5000.png.P",
+        "data/dtu/calib/rect_005_3_r7000.png.P",
+        "data/dtu/calib/rect_005_6_r5000.png.P",
+        "data/dtu/calib/rect_006_3_r5000.png.P",
+        "data/dtu/calib/rect_006_3_r7000.png.P",
+        "data/dtu/calib/rect_006_6_r5000.png.P",
+        "data/dtu/calib/rect_007_3_r5000.png.P",
+        "data/dtu/calib/rect_007_3_r7000.png.P",
+        "data/dtu/calib/rect_007_6_r5000.png.P",
+        "data/dtu/calib/rect_008_3_r5000.png.P",
+        "data/dtu/calib/rect_008_3_r7000.png.P",
+        "data/dtu/calib/rect_008_6_r5000.png.P",
+        "data/dtu/calib/rect_009_3_r5000.png.P",
+        "data/dtu/calib/rect_009_3_r7000.png.P",
+        "data/dtu/calib/rect_009_6_r5000.png.P",
+        "data/dtu/calib/rect_010_3_r5000.png.P",
+        "data/dtu/calib/rect_010_3_r7000.png.P",
+        "data/dtu/calib/rect_010_6_r5000.png.P",
+        "data/dtu/calib/rect_011_3_r5000.png.P",
+        "data/dtu/calib/rect_011_3_r7000.png.P",
+        "data/dtu/calib/rect_011_6_r5000.png.P",
+        "data/dtu/calib/rect_012_3_r5000.png.P",
+        "data/dtu/calib/rect_012_3_r7000.png.P",
+        "data/dtu/calib/rect_012_6_r5000.png.P",
+        "data/dtu/calib/rect_013_3_r5000.png.P",
+        "data/dtu/calib/rect_013_3_r7000.png.P",
+        "data/dtu/calib/rect_013_6_r5000.png.P",
+        "data/dtu/calib/rect_014_3_r5000.png.P",
+        "data/dtu/calib/rect_014_3_r7000.png.P",
+        "data/dtu/calib/rect_014_6_r5000.png.P",
+        "data/dtu/calib/rect_015_3_r5000.png.P",
+        "data/dtu/calib/rect_015_3_r7000.png.P",
+        "data/dtu/calib/rect_015_6_r5000.png.P",
+        "data/dtu/calib/rect_016_3_r5000.png.P",
+        "data/dtu/calib/rect_016_3_r7000.png.P",
+        "data/dtu/calib/rect_016_6_r5000.png.P",
+        "data/dtu/calib/rect_017_3_r5000.png.P",
+        "data/dtu/calib/rect_017_3_r7000.png.P",
+        "data/dtu/calib/rect_017_6_r5000.png.P",
+        "data/dtu/calib/rect_018_3_r5000.png.P",
+        "data/dtu/calib/rect_018_3_r7000.png.P",
+        "data/dtu/calib/rect_018_6_r5000.png.P",
+        "data/dtu/calib/rect_019_3_r5000.png.P",
+        "data/dtu/calib/rect_019_3_r7000.png.P",
+        "data/dtu/calib/rect_019_6_r5000.png.P",
+        "data/dtu/calib/rect_020_3_r5000.png.P",
+        "data/dtu/calib/rect_020_3_r7000.png.P",
+        "data/dtu/calib/rect_020_6_r5000.png.P",
+        "data/dtu/calib/rect_021_3_r5000.png.P",
+        "data/dtu/calib/rect_021_3_r7000.png.P",
+        "data/dtu/calib/rect_021_6_r5000.png.P",
+        "data/dtu/calib/rect_022_3_r5000.png.P",
+        "data/dtu/calib/rect_022_3_r7000.png.P",
+        "data/dtu/calib/rect_022_6_r5000.png.P",
+        "data/dtu/calib/rect_023_3_r5000.png.P",
+        "data/dtu/calib/rect_023_3_r7000.png.P",
+        "data/dtu/calib/rect_023_6_r5000.png.P",
+        "data/dtu/calib/rect_024_3_r5000.png.P",
+        "data/dtu/calib/rect_024_3_r7000.png.P",
+        "data/dtu/calib/rect_024_6_r5000.png.P",
+        "data/dtu/calib/rect_025_3_r5000.png.P",
+        "data/dtu/calib/rect_025_3_r7000.png.P",
+        "data/dtu/calib/rect_025_6_r5000.png.P"
+      ],
+      "readmeExcerpt": "# Gipuma\n\nSource code for the paper:\n\n_S. Galliani, K. Lasinger and K. Schindler_, [**Massively Parallel Multiview Stereopsis by Surface Normal Diffusion**](http://www.prs.igp.ethz.ch/content/dam/ethz/special-interest/baug/igp/photogrammetry-remote-sensing-dam/documents/pdf/galliani-lasinger-iccv15.pdf) [(**supplementary material**)](http://www.prs.igp.ethz.ch/content/dam/ethz/special-interest/baug/igp/photogrammetry-remote-sensing-dam/documents/pdf/galliani-lasinger-supplementary-iccv15.pdf), [ICCV 2015](http://pamitc.org/iccv15/)\n\n## Documentation and Install\nRefer to the [wiki](https://github.com/kysucix/gipuma/wiki) for detailed documentation and examples.\n\n## Authors\n- [Silvano Galliani](mailto:silvano.galliani@geod.baug.ethz.ch)\n- [Katrin Lasinger](mailto:katrin.lasinger@geod.baug.ethz.ch)\n\n&copy; 2015 Silvano Galliani, Katrin Lasinger, ETH Zurich\n\n&copy; 2016 Silvano Galliani, ETH Zurich\n\n\n**IMPORTANT**: If you use this software please cite the following in any resulting publication:\n```\n@InProceedings{Galliani_2015_ICCV,\n     author  = {Galliani, Silvano and Lasinger, Katrin and Schindler, Konrad},\n     title   = {Massively Parallel Multiview Stereopsis by Surface Normal Diffusion},\n     journal = {The IEEE International Conference on Computer Vision (ICCV)},\n     month   = {June},\n     year    = {2015}\n}\n```\n",
+      "treeCount": 234
+    },
+    {
+      "repository": "shubhamag/awesome_3DReconstruction_list",
+      "url": "https://github.com/shubhamag/awesome_3DReconstruction_list",
+      "description": "A curated list of papers & ressources linked to 3D reconstruction from images.",
+      "license": null,
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "readme.md"
+      ],
+      "readmeExcerpt": "\n# Awesome 3D reconstruction list [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)\n\n> A curated list of papers & resources linked to 3D reconstruction from images.\n\n**Note that:**\n- **This list is not exhaustive,**\n- **Tables use alphabetical order for fairness.**\n\n> If you look to a more generic computer vision awesome list please check [this list](https://github.com/jbhuang0604/awesome-computer-vision)\n\n## Contents\n\n- [Tutorials](#tutorials)\n\n- [Papers](#papers)\n\t- [SLAM](#papers-slam)\n\t- [SFM](#papers-sfm)\n\n\t\t- [Incremental SfM](#papers-sfm-incremental)\n\t\t- [Global SfM](#papers-sfm-global)\n\t\t- [Hierarchical SfM](#papers-sfm-hierarchical)\n\t\t- [Multi-Stage SfM](#papers-sfm-multi-stage)\n\t\t- [Non Rigid SfM](#papers-non-rigid-sfm)\n<br/><br/>\n\t\t- [Viewing graph optimization](#papers-sfm-graph)\n\t\t- [Unordered feature tracking](#papers-sfm-tracking)\n\t\t- [Large scale image matching for SfM](#papers-sfm-large-scale-matching)\n\n\t- [Localization](#papers-localization)\n\t\t- [Real time localization in SfM reconstructions](#papers-localization-in-sfm)\n\n\t- [MVS](#papers-mvs)\n\t\t- [Point cloud computation](#papers-mvs-point-cloud)\n\t\t- [Surface computation & refinements](#papers-mvs-surface)\n\t\t- [Machine Learning MVS](#papers-machine-learning-mvs)\n\t\t- [Multiple View Mesh Texturing](#papers-mvs-texturing)\n\n\t- [UAV Trajectory Optimization for model completeness](#papers-uav-acquisition)\n\n- [OpenSource software resources](#opensource)\n\t- [SfM](#opensource-sfm)\n\t- [Multiple View Geometry Library Solvers](#opensource-solvers)\n\t- [MVS (Multiple View Stereovision)](#opensource-mvs)\n\t- [SLAM](#opensource-slam)\n\t- [Large Scale Image Retrieval](#opensource-cbir)\n\t- [Minimization](#opensource-minimization)\n\t- [Nearest Neighbor Search](#opensource-nn)\n\t- [Mesh storage processing](#opensource-mesh)\n\n- [Feature detection description](#features)\n\n- [Datasets with ground truth - Reproducible research](#dataset)\n\n- [License](#license)\n\n- [Contributing](#contributing)\n\n<a name=\"tutorials\"></a>\n# Tutorials\n\n## SLAM Tutorial & survey\n\n[Micro Flying Robots: from Active Vision to Event-based Vision](https://www.youtube.com/watch?v=Sh0MXi8XTNI) D. Scaramuzza.\n\n[ICRA 2016 Aerial Robotics - (Visual odometry)](http://mrsl.grasp.upenn.edu/loiannog/tutorial_ICRA2016/VO_Tutorial.pdf) D. Scaramuzza\n\n[Simultaneous Localization And Mapping: Present, Future, and the Robust-Perception Age](http://arxiv.org/pdf/1606.05830.pdf). C. Cadena, L. Carlone, H. Carrillo, Y. Latif, D. Scaramuzza, J. Neira, I. D. Reid, J. J. Leonard.\n  - \"The paper summarizes the outcome of the workshop \u201cThe Problem of Mobile Sensors: Setting future goals and indicators of progress for SLAM\u201d held during the Robotics: Science and System (RSS) conference (Rome, July 2015).\"\n\n\n[Visual Odometry: Part I - The First 30 Years and Fundamentals](http://rpg.ifi.uzh.ch/docs/VO_Part_I_Scaramuzza.pdf), D. Scaramuzza and F. Fraundorfer, IEEE Robotics and Automation Magazine, Volume 18, issue 4, 2011\n\n[Visual Odometry: Part II - Matching, robustness, optimization, and applications](http://rpg.ifi.uzh.ch/docs/VO_Part_II_Scaramuzza.pdf), F. Fraundorfer and D. Scaramuzza, IEEE Robotics and Automation Magazine, Volume 19, issue 2, 2012\n\n## SfM tutorial\n[Open Source Structure-from-Motion](http://www.kitware.com/cvpr2015-tutorial.html). M. Leotta, S. Agarwal, F. Dellaert, P. Moulon, V. Rabaud. CVPR 2015 Tutorial.\n\n[Large-scale 3D Reconstruction from Images](https://home.cse.ust.hk/~tshenaa/sub/ACCV2016/ACCV_2016_Tutorial.html). T. Shen, J. Wang, T.Fang, L. Quan. ACCV 2016 Tutorial.\n\n## MVS tutorial\n\n[Multi-View Stereo: A Tutorial](http://www.cse.wustl.edu/~furukawa/papers/fnt_mvs.pdf). Y. Furukawa, C. Hern\u00e1ndez. Foundations and Trends\u00ae in Computer Graphics and Vision, 2015.\n\n[State of the Art 3D Reconstruction Techniques](https://docs.google.com/file/d/0B851Hlh7xL0KNGx3X09VcEYzSjg/preview) N. Snavely, Y. Furukawa, CVPR 2014 tutorial slides. [Introduction](http://www.cse.wustl.edu/~furukawa/papers/cvpr2014_tutorial_intro.pdf) [MVS with priors](http://www.cse.wustl.edu/~furukawa/papers/cvpr2014_tutorial_mvs_prior.pdf) - [Large scale MVS](http://www.cse.wustl.edu/~furukawa/papers/cvpr2014_tutorial_large_scale_mvs.pdf)\n\n## RGB-D mapping\n[3D indoor scene modeling from RGB-D data: a survey](http://cg.cs.tsinghua.edu.cn/papers/CVMJ-2015-scene-moddeling.pdf) K. Chen, YK. Lai and SM. Hu. Computational Visual Media 2015.\n\n## All in one tutorial\n\n[Introduction of Visual SLAM, Structure from Motion and Multiple View Stereo](http://www.slideshare.net/yuhuang/visual-slam-structure-from-motion-multiple-view-stereo). Yu Huang 2014.\n\n## Computer vision books\n\n[Computer Vision: Algorithms and Applications](http://szeliski.org/Book/). R. Szeliski. 2010.\n\n\n\n<a name=\"papers\"></a>\n# Papers\n\n<a name=\"papers-slam\"></a>\n## SLAM/VO\n\n### Visual odometry (image based only)\n\n[Real-time simultaneous localisation and mapping with a single camera](https://www.doc.ic.ac.uk/~ajd/Publications/davison_iccv2003.pdf). A. J. Davison. ICCV 2003.\n\n[Visual odometry](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.137.4025&rep=rep1&type=pdf). D. Nister, O. Naroditsky, and J. Bergen. CVPR 2004.\n\n[Real time localization and 3d reconstruction](http://maxime.lhuillier.free.fr/pCvpr06.pdf). E. Mouragnon, M. Lhuillier, M. Dhome, F. Dekeyser, and P. Sayd. CVPR 2006.\n\n[Parallel Tracking and Mapping for Small AR Workspaces](http://www.robots.ox.ac.uk/~gk/publications/KleinMurray2007ISMAR.pdf). G. Klein, D. Murray. ISMAR 2007.\n\n[Real-Time 6-DOF Monocular Visual SLAM in a Large-scale Environments](http://cvlab.hanyang.ac.kr/~jwlim/files/icra2014vslam.pdf). H. Lim, J. Lim, H. Jin Kim. ICRA 2014.\n\n[Direct Sparse Odometry](https://www.arxiv.org/abs/1607.02565), J. Engel, V. Koltun, D. Cremers, arXiv:1607.02565, 2016.\n\n[Visual SLAM algorithms: a survey from 2010 to 2016](https://link.springer.com/article/10.1186/s41074-017-0027-2), T. Taketomi, H. Uchiyama, S. Ikeda, IPSJ T Comput Vis Appl 2017.\n\n<a name=\"papers-sfm\"></a>\n## SfM papers\n\n<a name=\"papers-sfm-incremental\"></a>\n### Incremental SfM\n[Photo Tourism: Exploring Photo Collections in 3D](http://phototour.cs.washington.edu/Photo_Tourism.pdf). N. Snavely, S. M. Seitz, and R. Szeliski.  SIGGRAPH 2006.\n\n[Towards linear-time incremental structure from motion](http://ccwu.me/vsfm/vsfm.pdf). C. Wu. 3DV 2013.\n\n[Structure-from-Motion Revisited](http://people.inf.ethz.ch/jschoenb/papers/schoenberger2016sfm.pdf). Sch\u00f6enberger, Frahm. CVPR 2016.\n\n<a name=\"papers-sfm-global\"></a>\n### Global SfM\n[Combining two-view constraints for motion estimation](http://www.umiacs.umd.edu/users/venu/cvpr01.pdf) V. M. Govindu. CVPR, 2001.\n\n[Lie-algebraic averaging for globally consistent motion estimation](http://www.umiacs.umd.edu/users/venu/cvpr04final.pdf). V. M. Govindu.  CVPR, 2004.\n\n[Robust rotation and translation estimation in multiview reconstruction](http://imagine.enpc.fr/~monasse/Stereo/Projects/MartinecPajdla07.pdf). D. Martinec and T. Pajdla. CVPR, 2007.\n\n[Non-sequential structure from motion](http://www.maths.lth.se/vision/publdb/reports/pdf/enqvist-kahl-etal-wovcnnc-11.pdf). O. Enqvist, F. Kahl, and C. Olsson. ICCV OMNIVIS Workshops 2011.\n\n[Global motion estimation from point matches](https://web.math.princeton.edu/~amits/publications/sfm_3dimpvt12.pdf). M. Arie-Nachimson, S. Z. Kovalsky, I. KemelmacherShlizerman, A. Singer, and R. Basri. 3DIMPVT 2012.\n\n[Global Fusion of Relative Motions for Robust, Accurate and Scalable Structure from Motion](https://hal-enpc.archives-ouvertes.fr/hal-00873504). P. Moulon, P. Monasse and R. Marlet. ICCV 2013.\n\n[A Global Linear Method for Camera Pose Registration](http://www.cs.sfu.ca/~pingtan/Papers/iccv13_sfm.pdf). N. Jiang, Z. Cui, P. Tan. ICCV 2013.\n\n[Global Structure-from-Motion by Similarity Averaging](http://www.cv-foundation.org/openaccess/content_iccv_2015/papers/Cui_Global_Structure-From-Motion_by_ICCV_2015_paper.pdf). Z. Cui, P. Tan. ICCV 2015.\n\n[Linear Global Translation Estimation from Feature Tracks](http://arxiv.org/abs/1503.01832) Z. Cui, N. Jiang, C. Tang, P. Tan, BMVC 2015.\n\n<a name=\"papers-sfm-hierarchical\"></a>\n### Hierarchical SfM\n[Structure-and-Motion Pipeline on a Hierarchical Cluster Tree](http://www.diegm.uniud.it/fusiello/papers/3dim09.pdf).  A. M.Farenzena, A.Fusiello, R. Gherardi. Workshop on 3-D Digital Imaging and Modeling, 2009.\n\n[Randomized Structure from Motion Based on Atomic 3D Models from Camera Triplets](https://www.researchgate.net/publication/224579249_Randomized_structure_from_motion_based_on_atomic_3D_models_from_camera_triplets). M. Havlena, A. Torii, J. Knopp, and T. Pajdla. CVPR 2009.\n\n[Efficient Structure from Motion by Graph Optimization](https://dspace.cvut.cz/bitstream/handle/10467/62206/Havlena_stat.pdf?sequence=1&isAllowed=y). M. Havlena, A. Torii, and T. Pajdla. ECCV 2010.\n\n[Hierarchical structure-and-motion recovery from uncalibrated images](http://www.diegm.uniud.it/fusiello/papers/cviu15.pdf). Toldo, R., Gherardi, R., Farenzena, M. and Fusiello, A.. CVIU 2015.\n\n<a name=\"papers-sfm-multi-stage\"></a>\n### Multi-Stage SfM\n\n[Parallel Structure from Motion from Local Increment to Global Averaging](https://arxiv.org/abs/1702.08601). S. Zhu, T. Shen, L. Zhou, R. Zhang, J. Wang, T. Fang, L. Quan. arXiv 2017.\n\n[Multistage SFM : Revisiting Incremental Structure from Motion](https://researchweb.iiit.ac.in/~rajvi.shah/projects/multistagesfm/).\nR. Shah, A. Deshpande, P. J. Narayanan. 3DV 2014. -> [Multistage SFM: A Coarse-to-Fine Approach for 3D Reconstruction](http://arxiv.org/abs/1512.06235), arXiv 2016.\n\n[HSfM: Hybrid Structure-from-Motion](http://openaccess.thecvf.com/content_cvpr_2017/papers/Cui_HSfM_Hybrid_Structure-from-Motion_CVPR_2017_paper.pdf). H. Cui, X. Gao, S. Shen and Z. Hu, ICCV 2017.\n\n<a name=\"papers-non-rigid-sfm\"></a>\n### Non Rigid SfM\n\n[Robust Structure from Motion in the Presence of Outliers and Missing Data](http:/",
+      "treeCount": 2
+    },
+    {
+      "repository": "shubhamag/ICCV-_submission_face_reconstruction",
+      "url": "https://github.com/shubhamag/ICCV-_submission_face_reconstruction",
+      "description": null,
+      "license": null,
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "images/mesh_fit_pcl.png",
+        "images/mesh_point_fit.png",
+        "images/meshing_compare.png",
+        "latex/README.txt"
+      ],
+      "readmeExcerpt": null,
+      "treeCount": 27
+    },
+    {
+      "repository": "shubhamag/3DMM_edges_multi_view",
+      "url": "https://github.com/shubhamag/3DMM_edges_multi_view",
+      "description": "Matlab implementation of algorithm for fitting 3D Morphable Model to images using edge features, extended to do fitting on multiple images for a single model (multi view reconstruction)",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "defaultBranch": "master",
+      "queryHits": [
+        "author repository list"
+      ],
+      "treePaths": [
+        "License.md",
+        "README.md",
+        "utils/meshFaceEdges.m"
+      ],
+      "readmeExcerpt": "# Changes planned:\nOriginal version of the paper only does single image ftting. Intent is to modify top level code\nto accept an array of image input, and optiize the same model on all of tehm, i.e to combine multi view inputs and return a single final face shape. Theoretically should lead to significant improvements\n\n\n\n\n# 3DMM_edges\nThis is a Matlab implementation of an algorithm for fully automatically fitting a 3D Morphable Model to a single image using landmarks and edge features.\n\nPlease note, this is in development and we are in the process of uploading the required files. The current version should run and the provided demo.m will execute the basic algorithm. Some of the additional scripts and functions related to using other morphable models are not yet in the repository.\n\n## References\n\nIf you use this code in your research, you should cite [the following paper](http://arxiv.org/abs/1602.01125) ([DOI](http://dx.doi.org/10.1007/978-3-319-54427-4_28)):\n\nA. Bas, W.A.P. Smith, T. Bolkart and S. Wuhrer. \"Fitting a 3D Morphable Model to Edges: A Comparison Between Hard and Soft Correspondences\". In Proc. ACCV Workshop on Facial Informatics, LNCS vol. 10117, pp. 377-391, 2016.\n\nand (for the landmark detector):\n\nX. Zhu and D. Ramanan. \"Face detection, pose estimation and landmark localization in the wild\" in Proceedings of IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2012.\n\n## Running the code\n\nThe easiest way to run the code is to run the demo.m script. This loads the model, loads an image, runs the landmark detector and then calls the edge fitting code.\n\nTo recreate the quantitative experiment in our paper, run the evaluation.m script. Again, you will need to set the base path to the Basel Face Model. The script first renders 9 views of each of the 10 out of sample faces. It then fits the model to each image, computes errors and stores these in a matrix.\n\n## Dependencies\n\nIn order to use this code, you need to provide your own 3D Morphable Model. One such model (and the one we used while developing the code) is the [Basel Face Model](http://faces.cs.unibas.ch/bfm/?nav=1-0&id=basel_face_model). This model is freely available upon signing a license agreement. If you use the Basel Face Model, then all you need to do is set the base path to your model in the demo.m file:\n\n```matlab\nBFMbasedir = '...'; % Set this to your Basel Face Model base directory\n```\n\nIf you wish to use a different morphable model, this should be fine but you will need to follow these steps:\n\n1. Your model must provide four variables:\n  * shapePC is a 3n by k matrix where n is the number of model vertices and k the number of principal components\n  * shapeMU is a 3n by 1 vector containing the vertices of the mean shape\n  * shapeEV is a k by 1 vector containing the sorted standard deviations of each principal component (note: standard deviations not variances as the BFM name would imply)\n  * tl is an f by 3 matrix containing the face list for the model\n2. You need to precompute two structures that allow fast lookup of edges adjacent to vertices and faces. You should save the two structures since they are fixed for a given triangulation. To do so, follow these two steps:\n * First compute the edge/vertex list by doing:\n ```matlab\n TR = triangulation(tl,ones(k,1),ones(k,1),ones(k,1));\n Ev = TR.edges;\n clear TR;\n ```\n * Second, use the provided script to compute the edge/face list by doing:\n ```matlab\n Ef = meshFaceEdges(tl,Ev);\n ```\n3. You need to provide the morphable model indices that correspond to the output of the landmark detector (see below). This is done for the Zhu and Ramanan detector and Basel model in the function ZR2BFM.m function.\n\nThe code also requires a landmark detector. We provide the Zhu and Ramanan detector (see license below) but it would be easy to modify the code to use another detector. You may need to compile the mex files for your platform (we include precompiled mex files for win64 and Mac OS X).\n\n## Third party licenses\n\nThis repository ships with a copy of the [Zhu and Ramanan facial feature detector](https://www.ics.uci.edu/~xzhu/face/), which was released under the following license:\n\n> Copyright (C) 2012 Xiangxin Zhu, Deva Ramanan\n> \n> Permission is hereby granted, free of charge, to any person obtaining\n> a copy of this software and associated documentation files (the\n> \"Software\"), to deal in the Software without restriction, including\n> without limitation the rights to use, copy, modify, merge, publish,\n> distribute, sublicense, and/or sell copies of the Software, and to\n> permit persons to whom the Software is furnished to do so, subject to\n> the following conditions:\n>\n> The above copyright notice and this permission notice shall be\n> included in all copies or substantial portions of the Software.\n>\n> THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\n> EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\n> MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\n> NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\n> LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\n> OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\n> WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n",
+      "treeCount": 58
+    }
+  ],
+  "requestErrors": [],
+  "treeErrors": [],
+  "facePayloadDownloads": 0,
+  "researchOnly": true,
+  "scopeCaveat": "Repository paths and README text can reveal public distribution links but cannot establish dataset rights unless an explicit license or terms are provided."
+}
