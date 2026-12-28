@@ -1,3 +1,5 @@
+**Correction (Wave 49):** Wave 48 marker-specific labels and intervals grouped positions despite varying marker IDs and are invalid. Its subject-average 90/92 result remains valid. See `docs/AGENT2_WAVE49_MARKER_SIGNAL_ASSOCIATIONS.md`.
+
 # Wave 48: Per-marker 3DWF correction effect
 
 **Result:** the fixed-five perspective correction improved the aggregate auxiliary surface metric across almost all subjects and at every marker. **Job:** `20261228_035050_agent2_wave48_3dwf_marker_effect` (exit 0), Colab NVIDIA L4, 22.03 GB. This is evaluation-only; there was no fitting, threshold tuning or model selection on 3DWF.

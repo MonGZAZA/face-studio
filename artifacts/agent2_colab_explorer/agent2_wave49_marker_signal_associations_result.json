@@ -1,0 +1,382 @@
+{
+  "experiment": "agent2_wave49_marker_signal_associations",
+  "protocol": "post-hoc exploratory per-marker associations on evaluation-only 3DWF; match selected input view to target scan by marker ID, excluding missing pairs; no model fit, threshold tuning or correction selection",
+  "markers": {
+    "1": {
+      "subjects": 92,
+      "meanGainPpIod": -0.43686567178072794,
+      "signals": {
+        "absYaw": {
+          "pearsonR": 0.14080365556131227,
+          "pearsonPUnadjusted": 0.18065014841869603,
+          "spearmanRho": 0.1549250188801381,
+          "spearmanPUnadjusted": 0.14032277173051605
+        },
+        "absPitch": {
+          "pearsonR": -0.06942431416084292,
+          "pearsonPUnadjusted": 0.5108053764433294,
+          "spearmanRho": -0.02509131821894795,
+          "spearmanPUnadjusted": 0.8123354194364278
+        },
+        "normalizedIod": {
+          "pearsonR": -0.3043294428197998,
+          "pearsonPUnadjusted": 0.0031837874762181313,
+          "spearmanRho": -0.3355270255691013,
+          "spearmanPUnadjusted": 0.0010770450917905474
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": 0.12491260695402122,
+          "pearsonPUnadjusted": 0.23546777974629418,
+          "spearmanRho": 0.16203011574680581,
+          "spearmanPUnadjusted": 0.12280529628134831
+        },
+        "zStd": {
+          "pearsonR": -0.23967560248455977,
+          "pearsonPUnadjusted": 0.021385736804996152,
+          "spearmanRho": -0.2952082980133471,
+          "spearmanPUnadjusted": 0.004279573233878546
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 88,
+        "worsened": 4
+      }
+    },
+    "2": {
+      "subjects": 84,
+      "meanGainPpIod": -0.45336753307935396,
+      "signals": {
+        "absYaw": {
+          "pearsonR": -0.00551475997696426,
+          "pearsonPUnadjusted": 0.9602924138240876,
+          "spearmanRho": -0.030738078363875668,
+          "spearmanPUnadjusted": 0.7813474652647242
+        },
+        "absPitch": {
+          "pearsonR": 0.25254321419324977,
+          "pearsonPUnadjusted": 0.020470074476737855,
+          "spearmanRho": 0.2759744861800142,
+          "spearmanPUnadjusted": 0.011053553268163405
+        },
+        "normalizedIod": {
+          "pearsonR": -0.08112969212621331,
+          "pearsonPUnadjusted": 0.4631712119820582,
+          "spearmanRho": -0.0823731902399514,
+          "spearmanPUnadjusted": 0.4563214335064363
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": 0.23498370697324159,
+          "pearsonPUnadjusted": 0.03142760599915944,
+          "spearmanRho": 0.19038169484661335,
+          "spearmanPUnadjusted": 0.0828054046397595
+        },
+        "zStd": {
+          "pearsonR": -0.25414142568957415,
+          "pearsonPUnadjusted": 0.01965944196524563,
+          "spearmanRho": -0.22772096790523438,
+          "spearmanPUnadjusted": 0.03722568959326876
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 74,
+        "worsened": 10
+      }
+    },
+    "3": {
+      "subjects": 75,
+      "meanGainPpIod": -0.5097538619172006,
+      "signals": {
+        "absYaw": {
+          "pearsonR": -0.16211402427066152,
+          "pearsonPUnadjusted": 0.16465675531649046,
+          "spearmanRho": -0.13593172119487906,
+          "spearmanPUnadjusted": 0.24489537212689405
+        },
+        "absPitch": {
+          "pearsonR": -0.014073488517755238,
+          "pearsonPUnadjusted": 0.9046108434543721,
+          "spearmanRho": 0.003044096728307255,
+          "spearmanPUnadjusted": 0.9793212131634284
+        },
+        "normalizedIod": {
+          "pearsonR": 0.05016007165196805,
+          "pearsonPUnadjusted": 0.6691083798470348,
+          "spearmanRho": -0.02065433854907539,
+          "spearmanPUnadjusted": 0.8603833245225372
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": -0.04659012309879315,
+          "pearsonPUnadjusted": 0.6914256459853629,
+          "spearmanRho": -0.07260312944523471,
+          "spearmanPUnadjusted": 0.5359040644083943
+        },
+        "zStd": {
+          "pearsonR": -0.20568850157382113,
+          "pearsonPUnadjusted": 0.07666407600378837,
+          "spearmanRho": -0.2564153627311522,
+          "spearmanPUnadjusted": 0.026378551372348843
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 74,
+        "worsened": 1
+      }
+    },
+    "4": {
+      "subjects": 84,
+      "meanGainPpIod": -0.32914760435684254,
+      "signals": {
+        "absYaw": {
+          "pearsonR": 0.1077370894713801,
+          "pearsonPUnadjusted": 0.3293250708638193,
+          "spearmanRho": 0.0998481320238939,
+          "spearmanPUnadjusted": 0.3661692559470229
+        },
+        "absPitch": {
+          "pearsonR": 0.2839748765232139,
+          "pearsonPUnadjusted": 0.008849783959748076,
+          "spearmanRho": 0.21585501670547735,
+          "spearmanPUnadjusted": 0.04860790380517244
+        },
+        "normalizedIod": {
+          "pearsonR": -0.27472519090017294,
+          "pearsonPUnadjusted": 0.011437711587794708,
+          "spearmanRho": -0.29122203098106714,
+          "spearmanPUnadjusted": 0.0071962911657985395
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": 0.3118980103041656,
+          "pearsonPUnadjusted": 0.003874812151465101,
+          "spearmanRho": 0.2655259694239141,
+          "spearmanPUnadjusted": 0.014642098414060662
+        },
+        "zStd": {
+          "pearsonR": -0.11500060255490321,
+          "pearsonPUnadjusted": 0.2975666996914838,
+          "spearmanRho": -0.11337450642907766,
+          "spearmanPUnadjusted": 0.30449573090941034
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 75,
+        "worsened": 9
+      }
+    },
+    "5": {
+      "subjects": 57,
+      "meanGainPpIod": -0.08354208888616785,
+      "signals": {
+        "absYaw": {
+          "pearsonR": -0.1478324195129256,
+          "pearsonPUnadjusted": 0.27245498826170833,
+          "spearmanRho": -0.02404718693284937,
+          "spearmanPUnadjusted": 0.85907193590262
+        },
+        "absPitch": {
+          "pearsonR": 0.29699607545092666,
+          "pearsonPUnadjusted": 0.02486588756956042,
+          "spearmanRho": 0.2641949701840809,
+          "spearmanPUnadjusted": 0.047046969304151316
+        },
+        "normalizedIod": {
+          "pearsonR": 0.10827498023474559,
+          "pearsonPUnadjusted": 0.42272150013958354,
+          "spearmanRho": 0.08588281047446202,
+          "spearmanPUnadjusted": 0.5252906669951273
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": -0.1520686809304154,
+          "pearsonPUnadjusted": 0.2587965142060628,
+          "spearmanRho": -0.1435053150116671,
+          "spearmanPUnadjusted": 0.28689303348089246
+        },
+        "zStd": {
+          "pearsonR": -0.055569184007838696,
+          "pearsonPUnadjusted": 0.6813945155194342,
+          "spearmanRho": 0.05587243971998963,
+          "spearmanPUnadjusted": 0.6797495070357225
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 31,
+        "worsened": 26
+      }
+    },
+    "6": {
+      "subjects": 31,
+      "meanGainPpIod": -0.17913399139688016,
+      "signals": {
+        "absYaw": {
+          "pearsonR": -0.2115161748557184,
+          "pearsonPUnadjusted": 0.2533465093365727,
+          "spearmanRho": -0.35725806451612907,
+          "spearmanPUnadjusted": 0.04849005557206219
+        },
+        "absPitch": {
+          "pearsonR": 0.12393808173170626,
+          "pearsonPUnadjusted": 0.5065181072935486,
+          "spearmanRho": 0.10524193548387097,
+          "spearmanPUnadjusted": 0.5731276749168948
+        },
+        "normalizedIod": {
+          "pearsonR": 0.12315137666251719,
+          "pearsonPUnadjusted": 0.5092409923942974,
+          "spearmanRho": -0.018548387096774192,
+          "spearmanPUnadjusted": 0.9211085369838281
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": -0.10224119827264355,
+          "pearsonPUnadjusted": 0.5841730236233432,
+          "spearmanRho": -0.1407258064516129,
+          "spearmanPUnadjusted": 0.45018943773581577
+        },
+        "zStd": {
+          "pearsonR": -0.1603045797356936,
+          "pearsonPUnadjusted": 0.3889898602613732,
+          "spearmanRho": -0.11169354838709677,
+          "spearmanPUnadjusted": 0.5497036585887941
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 23,
+        "worsened": 8
+      }
+    },
+    "7": {
+      "subjects": 26,
+      "meanGainPpIod": -0.15088335575412573,
+      "signals": {
+        "absYaw": {
+          "pearsonR": 0.27716000405266195,
+          "pearsonPUnadjusted": 0.1704466104728895,
+          "spearmanRho": 0.17538461538461536,
+          "spearmanPUnadjusted": 0.3914568546270284
+        },
+        "absPitch": {
+          "pearsonR": -0.12436790027861067,
+          "pearsonPUnadjusted": 0.5449640120251547,
+          "spearmanRho": -0.21162393162393162,
+          "spearmanPUnadjusted": 0.2993548919542405
+        },
+        "normalizedIod": {
+          "pearsonR": -0.4709677775088247,
+          "pearsonPUnadjusted": 0.015163209066821922,
+          "spearmanRho": -0.3709401709401709,
+          "spearmanPUnadjusted": 0.062097703209687896
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": 0.0511826032869103,
+          "pearsonPUnadjusted": 0.803895918790061,
+          "spearmanRho": 0.07282051282051281,
+          "spearmanPUnadjusted": 0.7236975155869997
+        },
+        "zStd": {
+          "pearsonR": -0.07172093140977781,
+          "pearsonPUnadjusted": 0.7277129529828721,
+          "spearmanRho": -0.16034188034188035,
+          "spearmanPUnadjusted": 0.4339446891481419
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 18,
+        "worsened": 8
+      }
+    },
+    "8": {
+      "subjects": 8,
+      "meanGainPpIod": -0.40698022959717184,
+      "signals": {
+        "absYaw": {
+          "pearsonR": 0.0542646255208175,
+          "pearsonPUnadjusted": 0.8984533885846782,
+          "spearmanRho": 0.0,
+          "spearmanPUnadjusted": 1.0
+        },
+        "absPitch": {
+          "pearsonR": -0.028744779753090147,
+          "pearsonPUnadjusted": 0.946133219015886,
+          "spearmanRho": -0.11904761904761905,
+          "spearmanPUnadjusted": 0.7788857260523797
+        },
+        "normalizedIod": {
+          "pearsonR": -0.6982729899247216,
+          "pearsonPUnadjusted": 0.05406998714786911,
+          "spearmanRho": -0.7619047619047621,
+          "spearmanPUnadjusted": 0.028004939153071794
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": 0.054289529277828076,
+          "pearsonPUnadjusted": 0.898406968759391,
+          "spearmanRho": 0.19047619047619052,
+          "spearmanPUnadjusted": 0.6514014957024814
+        },
+        "zStd": {
+          "pearsonR": -0.707990861851713,
+          "pearsonPUnadjusted": 0.04941188579925919,
+          "spearmanRho": -0.6190476190476191,
+          "spearmanPUnadjusted": 0.1017330374542646
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 7,
+        "worsened": 1
+      }
+    },
+    "9": {
+      "subjects": 3,
+      "meanGainPpIod": -0.5506627464716024,
+      "signals": {
+        "absYaw": {
+          "pearsonR": -0.9032745296953705,
+          "pearsonPUnadjusted": 0.2823123926528937,
+          "spearmanRho": -1.0,
+          "spearmanPUnadjusted": 0.0
+        },
+        "absPitch": {
+          "pearsonR": 0.9341039343427346,
+          "pearsonPUnadjusted": 0.2324015755206349,
+          "spearmanRho": 1.0,
+          "spearmanPUnadjusted": 0.0
+        },
+        "normalizedIod": {
+          "pearsonR": -0.9966908900329885,
+          "pearsonPUnadjusted": 0.05180486592542048,
+          "spearmanRho": -1.0,
+          "spearmanPUnadjusted": 0.0
+        },
+        "eyeApertureOverIod": {
+          "pearsonR": 0.2765731228799332,
+          "pearsonPUnadjusted": 0.8216024002941221,
+          "spearmanRho": 0.5,
+          "spearmanPUnadjusted": 0.6666666666666667
+        },
+        "zStd": {
+          "pearsonR": -0.9962757026752161,
+          "pearsonPUnadjusted": 0.05496068947763885,
+          "spearmanRho": -0.5,
+          "spearmanPUnadjusted": 0.6666666666666667
+        }
+      },
+      "gainWinsLosses": {
+        "improved": 3,
+        "worsened": 0
+      }
+    }
+  },
+  "signals": [
+    "absolute pose proxies yaw/pitch",
+    "IOD/image diagonal",
+    "eye aperture/IOD",
+    "landmark z spread"
+  ],
+  "multipleTesting": "Pearson and Spearman p-values are unadjusted exploratory summaries across 45 marker-signal pairs; small marker samples are unstable.",
+  "retainedFlips": {
+    "off": 0,
+    "candidate": 0
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 12.066,
+  "evaluationOnly": true,
+  "researchOnly": true,
+  "scopeCaveat": "Associations are observational, may reflect correlated scan/camera conditions, and do not establish causal sources of marker-specific gain or phone-domain behavior."
+}

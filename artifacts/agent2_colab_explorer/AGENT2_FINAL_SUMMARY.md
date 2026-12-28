@@ -1,3 +1,5 @@
+**Correction (Wave 49):** Wave 48 marker-specific labels and intervals grouped positions despite varying marker IDs and are invalid. Its subject-average 90/92 result remains valid. See `docs/AGENT2_WAVE49_MARKER_SIGNAL_ASSOCIATIONS.md`.
+
 # Agent 2 Face Studio R&D handoff
 
 Updated: 2026-12-27

@@ -1,3 +1,5 @@
+**Correction (Wave 49):** Wave 48 marker-specific labels and intervals grouped positions despite varying marker IDs and are invalid. Its subject-average 90/92 result remains valid. See `docs/AGENT2_WAVE49_MARKER_SIGNAL_ASSOCIATIONS.md`.
+
 # Agent 2 Colab L4 live leaderboard
 
 ## Wave 25 nested temporal policy selection (2026-12-28)
@@ -501,3 +503,7 @@ RDF OOF predicted-vs-observed subject Chamfer deltas: r=0.041, sign agreement 54
 ## Wave 48: 3DWF marker and subject effect (2026-12-28)
 
 Always-on perspective correction improved 90/92 subjects; mean −0.3550 pp IOD [−0.3946,−0.3157]. All five marker-specific paired means improved with CIs below zero. Marker 5 was weakest (−0.1479 pp [−0.2131,−0.0815], 57 wins/35 losses); markers 1–4 were stronger. Surface-to-cloud and cloud-to-surface both improved at each marker. Zero retained flips; no fitting or tuning on external labels. This is auxiliary 3DWF evidence, not phone validation. Job `20261228_035050_agent2_wave48_3dwf_marker_effect`. Details: `docs/AGENT2_WAVE48_3DWF_MARKER_EFFECT.md`.
+
+## Wave 49: Matched marker association audit
+
+Matched target and input marker IDs; counts vary from 3 to 92. Marker 5 normalized IOD ρ=0.086 (n=57, unadjusted p=0.525); pitch ρ=0.264 (p=0.047). Forty-five exploratory comparisons; no causal or accuracy claim. Wave 48 marker-specific rows are invalid due to varying marker order; its subject-average result remains valid. Zero retained flips. Job `20261228_050544_agent2_wave49_marker_signal_retry2`.

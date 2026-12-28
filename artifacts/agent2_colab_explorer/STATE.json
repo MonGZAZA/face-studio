@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Heartbeat stale since 2026-12-28T03:52:39Z; queue contains agent2 Wave 49 job; no done record or result found at 2026-12-28T03:55Z",
+  "lastVerifiedBridgeStatus": "Wave 49 completed 2026-12-28T05:06:31Z; NVIDIA L4 22.03 GB; worker idle",
   "activeJobId": null,
-  "currentWave": 49,
-  "currentExperiment": "Wave 49: correlate per-marker 3DWF correction gains with observable view pose, normalized scale and landmark quality summaries; use external targets only for post-hoc analysis, then define any challenger for RDF-only grouped evaluation",
-  "experimentStatus": "WAVE49 SCRIPT SUBMITTED; GPU JOB REMAINS QUEUED; COLAB L4 HEARTBEAT STALE; WAITING FOR USER TO RESTART WORKER; GOAL ACTIVE",
+  "currentWave": 50,
+  "currentExperiment": "Wave 50: recompute Wave 48 marker-specific paired effects grouped by actual target marker ID, with subject-level bootstrap and per-marker sample counts; do not use 3DWF for fitting",
+  "experimentStatus": "WAVE49: EXPLORATORY MATCHED-MARKER ASSOCIATIONS COMPLETE; WAVE48 POSITION-BASED MARKER CLAIMS INVALIDATED; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -79,7 +79,8 @@
     "agent2_wave45_mad_support_gate: robust median/MAD support q90/q95/q99; RDF OOF 200/232,212/232,219/232; q90 significantly trails always-on, q95/q99 inconclusive; locked 9/11,10/11,11/11; 3DWF all 92 rejected, B0 fallback trails always-on about +0.355 pp IOD; 10000 bootstrap; zero flips; no promotion; L4 job 20261228_033931_agent2_wave45_mad_support_gate",
     "agent2_wave46_chamfer_metric_gate: trained RDF-only on normalized symmetric scan Chamfer/IOD approximation; RDF OOF selected 186/232 with gate-vs-always-on CI crossing zero; locked 8/11 inconclusive; 3DWF selected 13/92, gate \u22120.0490 pp vs B0 but +0.3060 [+0.2607,+0.3520] vs always-on; 10000 paired bootstrap; distinct scan/anchor protocol caveat; zero flips; no promotion; L4 job 20261228_034409_agent2_wave46_chamfer_metric_gate",
     "agent2_wave47_chamfer_gate_calibration: RDF OOF r=0.0407, sign agreement 54.3%; frozen 3DWF r=-0.0157, sign agreement 14.1%, predicts +0.0405 pp vs observed -0.3550 pp, bias +0.3955 pp; 10000-eligible fixed outcome report, zero flips; no fit on 3DWF; L4 job 20261228_034719_agent2_wave47_chamfer_gate_calibration",
-    "agent2_wave48_3dwf_marker_effect: fixed-five perspective correction vs B0 on 92 evaluation-only identities; mean -0.3550 pp IOD [-0.3946,-0.3157], 90 wins/2 losses; all five marker means CIs below zero, marker5 -0.1479 [-0.2131,-0.0815] with 57/35 wins/losses; both directional Chamfer components improved; zero flips; L4 job 20261228_035050_agent2_wave48_3dwf_marker_effect"
+    "agent2_wave48_3dwf_marker_effect: fixed-five perspective correction vs B0 on 92 evaluation-only identities; mean -0.3550 pp IOD [-0.3946,-0.3157], 90 wins/2 losses; all five marker means CIs below zero, marker5 -0.1479 [-0.2131,-0.0815] with 57/35 wins/losses; both directional Chamfer components improved; zero flips; L4 job 20261228_035050_agent2_wave48_3dwf_marker_effect",
+    "Wave49 matched marker IDs, 45 exploratory associations, n=3\u201392, marker5 IOD rho .086 n57; zero retained flips; invalidated Wave48 position-based marker-specific claims; L4 job 20261228_050544_agent2_wave49_marker_signal_retry2"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -94,7 +95,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_035050_agent2_wave48_3dwf_marker_effect",
+  "successfulJobId": "20261228_050544_agent2_wave49_marker_signal_retry2",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -5348,5 +5349,5 @@
       "claimBoundary": "synthetic replay of fixed source photos, not captured phone video; MediaPipe CPU inside Colab; L4 CUDA for scan and topology; external 3DWF was fixed-five only"
     }
   },
-  "queuedJobId": "20261228_035338_agent2_wave49_marker_signal_associations"
+  "queuedJobId": null
 }
