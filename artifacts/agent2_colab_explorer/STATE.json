@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 34 completed at 2026-12-28T02:46:22Z; NVIDIA L4 22.03 GB; worker idle after job; Wave 34 smoke test passed, required caches present",
+  "lastVerifiedBridgeStatus": "Wave 35 completed at 2026-12-28T02:50:25Z; NVIDIA L4 22.03 GB; worker idle after job; Wave 34 smoke test passed",
   "activeJobId": null,
-  "currentWave": 35,
-  "currentExperiment": "continue evidence-first search for independently accessible paired RGB and registered 3D face cohorts; investigate source terms and public distribution endpoints before any payload access; no dataset use without verified rights",
-  "experimentStatus": "WAVES33_34: ZERO_ELIGIBLE_SOURCES; ZERO_PAYLOAD_DOWNLOADS; CRBP_LANDING_PAGES_REACHABLE_BUT_SOURCE_RIGHTS_AND_FILE_ACCESS_UNVERIFIED; GOAL_ACTIVE",
+  "currentWave": 36,
+  "currentExperiment": "trace direct dataset distribution and source terms for high-relevance 3D face cohorts surfaced by public registries, starting with DAD-3DHeads and structured-light facial scan studies; use metadata/source pages only until rights and files are explicit",
+  "experimentStatus": "WAVES33_35: ZERO_ELIGIBLE_SOURCES; ZERO_PAYLOAD_DOWNLOADS; GOAL_ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -65,7 +65,8 @@
     "agent2_wave31_hf_extended_access_audit: 32 targeted public HF queries; four repository metadata records; zero candidates, gated lookups, API failures, or query errors; zero payloads downloaded; official-source checks found REALY and FaMoS agreement-gated, FaceHD-100 coming soon, and Uniss-MDF without a public payload/access terms; no model evaluation",
     "agent2_wave32_zenodo_public_catalog_audit: after API syntax/page-size corrections, 14 focused Zenodo queries inspected 39 unique records; 15 broad metadata leads manually reviewed; zero eligible identity-disjoint five-view RGB plus registered scan sources; zero query failures and payload downloads; one-subject 4D mesh/texture sequence recorded as non-qualifying temporal lead; no model accuracy evaluation",
     "agent2_wave33_github_dataset_source_audit: 8 GitHub queries, 6 unique repositories, 5 trees inspected, 4 manual candidates, zero eligible paired RGB/registered-scan sources, zero payload downloads",
-    "agent2_wave34_crbp_access_metadata: Colab L4 checked CRBP project/DOI/DataPort HTTP metadata; 3 landing pages HTTP 200, Bosphorus source host DNS failure; no bodies or data payloads read; access/license eligibility unverified"
+    "agent2_wave34_crbp_access_metadata: Colab L4 checked CRBP project/DOI/DataPort HTTP metadata; 3 landing pages HTTP 200, Bosphorus source host DNS failure; no bodies or data payloads read; access/license eligibility unverified",
+    "agent2_wave35_figshare_metadata: 8 API queries, 161 unique records, 30 details inspected, zero failures, no eligible paired RGB/registered-scan source established, zero payload downloads"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -80,7 +81,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_024539_agent2_wave34_crbp_access_audit",
+  "successfulJobId": "20261228_024905_agent2_wave35_figshare_face_dataset_audit",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,

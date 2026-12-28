@@ -445,3 +445,7 @@ Recovered iris landmarks by rerunning MediaPipe on Wave 5’s exact selected fra
 ## Waves 33–34: Public dataset-source audit
 
 Wave 33 queried eight GitHub search phrases, inspected five trees, and manually reviewed four candidates. No candidate met paired RGB, registered-scan, rights, and five-view criteria. Wave 34 checked CRBP project/DOI/DataPort response metadata from Colab L4: all three landing pages returned HTTP 200, while a Bosphorus source URL failed DNS. No response body or dataset payload was read. CRBP remains unqualified because source rights and actual file access were not established. These are dataset-discovery audits, not accuracy experiments; **no model improvement was demonstrated**. Reports: `docs/AGENT2_WAVE33_GITHUB_DATASET_AUDIT.md`, `docs/AGENT2_WAVE34_CRBP_ACCESS_AUDIT.md`.
+
+## Wave 35: Figshare metadata search
+
+Eight public API queries returned 161 unique records; 30 details were inspected. No eligible paired RGB and registered-scan cohort was found. Face-related hits were paper-only, figure-only, or fetal mesh data without public ultrasound images. No payload was downloaded and no model was trained or evaluated. **No model improvement was demonstrated.** See `docs/AGENT2_WAVE35_FIGSHARE_DATASET_AUDIT.md`.

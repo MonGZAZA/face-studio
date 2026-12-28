@@ -633,3 +633,7 @@ Eight public GitHub repository-search queries returned six unique repositories. 
 ## Wave 34: CRBP access metadata audit (2026-12-28)
 
 On the L4, the CRBP project page, DOI redirect, and IEEE DataPort landing page returned HTTP 200. The source-site request failed DNS resolution. Since the script deliberately did not read response bodies, this establishes only landing-page reachability, not dataset download access or license compatibility. The CRBP project page reports six rendered views for 105 Bosphorus subjects and explicitly defers use to the Bosphorus source license. Keep it unqualified pending source access and rights evidence. Zero payload downloads; no model evaluation. **No model improvement was demonstrated.** Details: `docs/AGENT2_WAVE34_CRBP_ACCESS_AUDIT.md`.
+
+## Wave 35: Figshare public face dataset audit (2026-12-28)
+
+Eight metadata queries found 161 unique Figshare records; the top 30 article details were inspected with no API failures and no payload downloads. The closest records were a facial plastic surgery paper with no files, a DAD-3DHeads paper-only item, a single figure, and a fetal face mesh record whose source paper says ultrasound images are not public. No record establishes the required adult paired RGB and registered-scan cohort with compatible access. No model was evaluated; **no model improvement was demonstrated**. Full record: `docs/AGENT2_WAVE35_FIGSHARE_DATASET_AUDIT.md`.
