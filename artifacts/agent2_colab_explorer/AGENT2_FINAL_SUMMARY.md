@@ -740,3 +740,8 @@ Saved five subject-disjoint fold checkpoints and held-out meshes. Independent B0
 ## Wave 56: RDF common-base parity failed
 
 The raw_l4 five-view replay failed geometric-cache B0 parity for 232/232 subjects (max absolute difference 0.52929 native units). No paired correction-vs-OOF metric was computed. Original cache uses earlier alternative-five and 468-landmark inputs; verify those and recover iris information before another comparison. See `docs/AGENT2_WAVE56_COMMON_VIEW_REPLAY.md`.
+
+
+## Wave 57: Original baseline replay
+
+Original 468-point baseline inputs and documented fusion settings still failed cache parity on all 232 subjects (max abs 2.55419 native units). Cause remains unproven; no iris correction or accuracy claim. See `docs/AGENT2_WAVE57_ORIGINAL_BASELINE_REPLAY.md`.

@@ -1,0 +1,17 @@
+{
+  "experiment": "agent2_wave57_original_baseline_replay",
+  "subjects": 232,
+  "protocol": "original 468 landmark detections and baseline view order; first view weight 1.5, perspective off, Thai profile prior and THIN_PRIOR_DEPTH; compare to geometric cache B0",
+  "baselineParity": {
+    "maxAbs": 2.5541858673095703,
+    "meanAbs": 0.26596274971961975,
+    "subjectsOver1e-4": 232,
+    "subjectsAtOrBelow1e-4": 0,
+    "threshold": 0.0001
+  },
+  "status": "PARITY_FAILED",
+  "irisAvailable": false,
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 18.799,
+  "scopeCaveat": "Original 468-point detector inputs do not include iris points. Passing baseline parity alone does not produce an iris correction or validate accuracy."
+}

@@ -535,3 +535,7 @@ Five subject-disjoint folds cover RDF-232 exactly once. Internal stage-relative 
 ## Wave 56: RDF common-view parity gate
 
 Replay of the newer RDF-232 raw_l4 detections failed geometric-cache B0 parity for all 232 subjects (max absolute coordinate difference 0.52929; mean 0.04365; tolerance 0.0001). No correction-vs-OOF accuracy result was computed. Cache source traces to original alternative-five and detector landmark files; the source of mismatch remains to be isolated. Job `20261228_053026_agent2_wave56_common_view_replay`; see `docs/AGENT2_WAVE56_COMMON_VIEW_REPLAY.md`.
+
+## Wave 57: Original landmark baseline replay
+
+Original 468-point detector inputs, baseline ordering, Thai prior and first-view weight 1.5 did not reproduce cached B0: 232/232 fail tolerance 1e-4, max coordinate difference 2.55419, mean 0.26596 native units. No correction comparison; iris points absent. Historical/current source or cache provenance needs further investigation. Job `20261228_053315_agent2_wave57_original_baseline_replay`; see `docs/AGENT2_WAVE57_ORIGINAL_BASELINE_REPLAY.md`.
