@@ -1,0 +1,294 @@
+{
+  "experiment": "agent2_wave31_hf_extended_public_access_audit",
+  "queries": [
+    "FaceHD-100",
+    "FaceHD 100",
+    "Uniss-MDF",
+    "UNISS MDF",
+    "FaMoS",
+    "TEMPEH",
+    "REALY face benchmark",
+    "HeadSpace face",
+    "LYHM face scan",
+    "3D face scan",
+    "multiview face",
+    "multi-view face",
+    "3d face dataset",
+    "3D head scan",
+    "face mesh dataset",
+    "face reconstruction dataset",
+    "RGB-D face scan",
+    "registered face mesh",
+    "dense face correspondence",
+    "3D face video",
+    "mobile 3D face",
+    "synchronized RGB 3D face",
+    "FaceScape",
+    "RenderMe",
+    "H3DS",
+    "MimicMe face",
+    "3DFAW",
+    "BU-3DFE",
+    "FaceWarehouse",
+    "3D facial landmarks mesh",
+    "multiview head capture",
+    "portrait 3D scan"
+  ],
+  "uniqueRepositoriesFound": 4,
+  "repositoriesDetailed": 4,
+  "repositoryAuditCap": 400,
+  "candidateCount": 0,
+  "candidates": [],
+  "auditedRepositories": [
+    {
+      "repoId": "kimjisoobkkai/FAMOSOS_BRASILEIROS",
+      "url": "https://huggingface.co/datasets/kimjisoobkkai/FAMOSOS_BRASILEIROS",
+      "searchHits": [
+        "FaMoS"
+      ],
+      "downloads": 6,
+      "likes": 0,
+      "lastModified": "2024-11-02T01:17:55.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "tags": [
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 136413591,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "r-ai_dahyun_training_300e_default.zip",
+          "sizeBytes": 60738158
+        },
+        {
+          "path": "sabrina-sato-by-ezinxk_dahyun_training_250e_default.zip",
+          "sizeBytes": 75673014
+        }
+      ],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "deyang2000/render_meshfleet",
+      "url": "https://huggingface.co/datasets/deyang2000/render_meshfleet",
+      "searchHits": [
+        "RenderMe"
+      ],
+      "downloads": 9,
+      "likes": 0,
+      "lastModified": "2025-05-21T09:27:43.000Z",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "tags": [
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 1567618072,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "meshfleet_texture_ortho6view_easylight.tar.gz",
+          "sizeBytes": 1567615580
+        }
+      ],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "MahdiGhafourian/rendered_mini_FaceScape_db",
+      "url": "https://huggingface.co/datasets/MahdiGhafourian/rendered_mini_FaceScape_db",
+      "searchHits": [
+        "FaceScape"
+      ],
+      "downloads": 121,
+      "likes": 0,
+      "lastModified": "2025-07-01T13:45:33.000Z",
+      "gated": false,
+      "private": false,
+      "license": "mit",
+      "tags": [
+        "license:mit",
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 694087644,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "mini_Facescape_db.zip",
+          "sizeBytes": 694085159
+        }
+      ],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "AxonData/3d_cloth_face_mask_spoofing_dataset",
+      "url": "https://huggingface.co/datasets/AxonData/3d_cloth_face_mask_spoofing_dataset",
+      "searchHits": [
+        "3d face dataset"
+      ],
+      "downloads": 225,
+      "likes": 1,
+      "lastModified": "2026-03-26T14:21:55.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-nc-4.0",
+      "tags": [
+        "task_categories:video-classification",
+        "license:cc-by-nc-4.0",
+        "size_categories:n<1K",
+        "modality:video",
+        "library:datasets",
+        "library:mlcroissant",
+        "region:us",
+        "liveness detection",
+        "anti-spoofing",
+        "biometrics",
+        "facial recognition",
+        "machine learning",
+        "deep learning",
+        "AI",
+        "paper mask attack",
+        "iBeta certification",
+        "PAD attack",
+        "security",
+        "ibeta",
+        "face recognition",
+        "pad",
+        "authentication",
+        "fraud"
+      ],
+      "fileCount": 25,
+      "knownTotalBytes": 1220668928,
+      "imageFiles": [
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_181931.mp4",
+          "sizeBytes": 60403199
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_182036.mp4",
+          "sizeBytes": 52177209
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_182148.mp4",
+          "sizeBytes": 53318374
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_182424.mp4",
+          "sizeBytes": 56510219
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_183829.mp4",
+          "sizeBytes": 53351917
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_184443.mp4",
+          "sizeBytes": 57974449
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5143.MOV",
+          "sizeBytes": 52807491
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5145.MOV",
+          "sizeBytes": 52859553
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5151.MOV",
+          "sizeBytes": 51922805
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5159.MOV",
+          "sizeBytes": 56461869
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5170.MOV",
+          "sizeBytes": 56199891
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5171.MOV",
+          "sizeBytes": 49699523
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5181.MOV",
+          "sizeBytes": 49885233
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_190425.mp4",
+          "sizeBytes": 52606867
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_190841.mp4",
+          "sizeBytes": 52775313
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_191234.mp4",
+          "sizeBytes": 52641120
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_191333.mp4",
+          "sizeBytes": 53292298
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_191602.mp4",
+          "sizeBytes": 52488022
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5183.MOV",
+          "sizeBytes": 51035553
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5189.MOV",
+          "sizeBytes": 50276967
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5192.MOV",
+          "sizeBytes": 53170755
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5193.MOV",
+          "sizeBytes": 48341624
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5201.MOV",
+          "sizeBytes": 50460994
+        }
+      ],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": true,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    }
+  ],
+  "gatedRepositoriesSkipped": [],
+  "inaccessibleOrFailedRepositories": [],
+  "queryErrors": [],
+  "payloadDownloads": 0,
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 13.84139347076416,
+  "protocol": "anonymous public Hugging Face metadata search for new and previously missed dataset leads; inspect access, license tags, file inventory, geometry and image signals; no payload downloads; gate candidates for separate source/license and synchronized-view review",
+  "scopeCaveat": "HF names, metadata tags and file suffixes do not prove dataset provenance, rights, synchronized RGB or ground-truth geometry; review primary source terms before staging",
+  "texas3dfrdExcluded": true,
+  "researchOnly": true
+}

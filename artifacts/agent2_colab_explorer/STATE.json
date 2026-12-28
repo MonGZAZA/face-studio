@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 29 completed on NVIDIA L4 22.03 GB at 2026-12-28T02:04:57Z; worker idle after job",
+  "lastVerifiedBridgeStatus": "Wave 31 completed at 2026-12-28T02:22:01Z; worker was NVIDIA L4 22.03 GB, idle before submission; required smoke test passed at 02:19:38Z",
   "activeJobId": null,
-  "currentWave": 30,
-  "currentExperiment": "refresh the public 3D face/head dataset access audit through the Colab L4 Hugging Face API; identify newly accessible, licensing-compatible RGB plus 3D ground-truth sources with five-view potential, skip gated repositories without tokens, and stage only a qualifying source",
-  "experimentStatus": "WAVE29_BETA_GRID_BIT_IDENTICAL_ACROSS_STRENGTHS; LOCKED_REGRESSION_PERSISTS; ZERO_FINAL_FLIPS_ON_INCLUDED_RDF; NO_PROMOTION",
+  "currentWave": 32,
+  "currentExperiment": "search official dataset/provider sites and alternate public registries for newly available, licensing-compatible paired RGB and registered 3D face/head data; skip gated sources without existing access; stage only a verified qualifying source",
+  "experimentStatus": "WAVE31_NO_QUALIFYING_PUBLIC_HF_REPOSITORY; WAVES30_31_ZERO_PAYLOAD_DOWNLOADS; NO_NEW_MODEL_EVALUATION; GOAL_ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -60,7 +60,9 @@
     "agent2_wave26_locked_policy_effect_decomposition: Wave18 correction improves RDF232 geometry under all three temporal policies but mean worsens locked RDF11 under all; condition has smallest locked regression but uncertainty crosses zero; off-mode condition-vs-uniform better on RDF232, inconclusive on RDF11; zero final flips; no promotion",
     "agent2_wave27_random_5of30_selector_comparison: random detector-valid five-of-thirty beat uniform on RDF232 and condition beat one random seed on whole/nose/scan; locked selector contrast inconclusive; random correction regressed all three locked geometric metrics; 14 no-face skips/1229 attempts; zero final flips; synthetic only",
     "agent2_wave28_random_seed_stability: across three independent valid-random-five draws, RDF232 condition-minus-random-average was -1.516/-1.738/-1.225mm whole/nose/scan and beat each seed individually; random average beat uniform; locked RDF11 condition-random CIs crossed zero; zero final flips; synthetic only; no promotion",
-    "agent2_wave29_nested_temporal_fallback_shrinkage: nested beta 0/.25/.5/.75/1 sweep across uniform, determinant, condition and three random seeds; all beta candidate meshes bit-identical (max coordinate difference 0); condition and random select beta0 by tie; locked correction regression remains; zero final flips for included RDF rows; external 3DWF fixed-five carried forward; no promotion"
+    "agent2_wave29_nested_temporal_fallback_shrinkage: nested beta 0/.25/.5/.75/1 sweep across uniform, determinant, condition and three random seeds; all beta candidate meshes bit-identical (max coordinate difference 0); condition and random select beta0 by tie; locked correction regression remains; zero final flips for included RDF rows; external 3DWF fixed-five carried forward; no promotion",
+    "agent2_wave30_hf_dataset_refresh: 24 public HF queries; 21 repository metadata records; zero candidates; one gated DAD-3DHeads repository skipped; zero payloads downloaded; no dataset staged",
+    "agent2_wave31_hf_extended_access_audit: 32 targeted public HF queries; four repository metadata records; zero candidates, gated lookups, API failures, or query errors; zero payloads downloaded; official-source checks found REALY and FaMoS agreement-gated, FaceHD-100 coming soon, and Uniss-MDF without a public payload/access terms; no model evaluation"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -75,7 +77,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261227_233848_agent2_wave16_nested_mad_distance_winsorization",
+  "successfulJobId": "20261228_022121_agent2_wave31_hf_extended_access_audit",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -578,24 +580,16 @@
   },
   "lastError": "Depth alignment retries exposed repeated NPZ decompression and a batched solve shape mismatch; both were fixed. Fold-isolated guarded scoring completed with all folds selecting gamma 0, demonstrating no depth-correction gain.",
   "lastResult": {
-    "experiment": "agent2_w2_depth_align_consensus_oof_rdf232",
-    "status": "COMPLETE_NO_GAIN",
-    "model": "Depth Anything V2 Small relative monocular depth with guarded five-ray fusion",
-    "subjects": 232,
-    "folds": 5,
-    "selectedGammaByFold": [
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "pairedDelta": "0.000 across whole, nose, exact scan, refRatio APE and baryRef APE; each 95% CI [0,0], 10000 resamples",
-    "retainedTriangleFlips": 0,
-    "gpu": "NVIDIA L4 22.03 GiB",
-    "elapsedSec": 34.1,
-    "successfulJobId": "20261227_182646_agent2_w2_depth_align_consensus_oof_rdf232_r8",
-    "conclusion": "Nonzero guarded depth corrections increased fold-training whole RMSE; reject and do not distill"
+    "experiment": "agent2_wave31_hf_extended_access_audit",
+    "status": "COMPLETE_NO_QUALIFYING_SOURCE",
+    "repositoriesInspected": 4,
+    "candidateCount": 0,
+    "payloadDownloads": 0,
+    "gpu": "NVIDIA L4 22.03 GB",
+    "elapsedSec": 24.01,
+    "scriptRuntimeSec": 13.84,
+    "successfulJobId": "20261228_022121_agent2_wave31_hf_extended_access_audit",
+    "result": "artifacts/agent2_colab_explorer/agent2_wave31_hf_extended_access_audit_result.json"
   },
   "wave2Experiments": {
     "agent2_w2_dinov2_small_feature_extract": {

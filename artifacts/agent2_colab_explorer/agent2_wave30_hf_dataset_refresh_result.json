@@ -1,0 +1,993 @@
+{
+  "experiment": "agent2_wave30_hf_public_dataset_refresh",
+  "queries": [
+    "3D face scan",
+    "multiview face",
+    "multi-view face",
+    "3d face dataset",
+    "3D head scan",
+    "face mesh",
+    "face reconstruction dataset",
+    "3D facial landmarks",
+    "FaceScape",
+    "Multiface",
+    "3dMD",
+    "Pan Shot face",
+    "DAD-3DHeads",
+    "AST-Face",
+    "FaceWarehouse",
+    "BU-3DFE",
+    "3DFAW",
+    "H3DS",
+    "RenderMe",
+    "HeadNeRF",
+    "FLAME head",
+    "portrait scan",
+    "RGB 3D face",
+    "dense face correspondence"
+  ],
+  "uniqueRepositoriesFound": 21,
+  "repositoriesDetailed": 21,
+  "repositoryAuditCap": 300,
+  "candidateCount": 0,
+  "candidates": [],
+  "auditedRepositories": [
+    {
+      "repoId": "zywang03/Multifaceted-Collection-DPO-desc-clustered",
+      "url": "https://huggingface.co/datasets/zywang03/Multifaceted-Collection-DPO-desc-clustered",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 10,
+      "likes": 0,
+      "lastModified": "2025-03-16T14:44:34.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "licenseOpenHint": false,
+      "tags": [
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:tabular",
+        "modality:text",
+        "library:datasets",
+        "library:dask",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "fileCount": 4,
+      "knownTotalBytes": 337689008,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "zywang03/Multifaceted-Collection-DPO-clustered-simplified",
+      "url": "https://huggingface.co/datasets/zywang03/Multifaceted-Collection-DPO-clustered-simplified",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 11,
+      "likes": 0,
+      "lastModified": "2025-02-27T08:48:25.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "licenseOpenHint": false,
+      "tags": [
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:tabular",
+        "modality:text",
+        "library:datasets",
+        "library:dask",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "fileCount": 4,
+      "knownTotalBytes": 338091418,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "zywang03/Multifaceted-Collection-DPO-clustered",
+      "url": "https://huggingface.co/datasets/zywang03/Multifaceted-Collection-DPO-clustered",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 32,
+      "likes": 0,
+      "lastModified": "2025-02-28T07:06:23.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "licenseOpenHint": false,
+      "tags": [
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:tabular",
+        "modality:text",
+        "library:datasets",
+        "library:dask",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "fileCount": 4,
+      "knownTotalBytes": 439168049,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "zywang03/Multifaceted-Bench-desc-clustered",
+      "url": "https://huggingface.co/datasets/zywang03/Multifaceted-Bench-desc-clustered",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 10,
+      "likes": 0,
+      "lastModified": "2025-03-16T14:44:40.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "licenseOpenHint": false,
+      "tags": [
+        "size_categories:n<1K",
+        "format:parquet",
+        "modality:tabular",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 3980567,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "t-martyniuk/DAD-3DHeadsDataset",
+      "url": "https://huggingface.co/datasets/t-martyniuk/DAD-3DHeadsDataset",
+      "searchHits": [
+        "DAD-3DHeads"
+      ],
+      "downloads": 5008,
+      "likes": 68,
+      "lastModified": "2026-01-27T14:56:47.000Z",
+      "gated": "manual",
+      "private": false,
+      "license": "cc-by-nc-sa-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:image-to-3d",
+        "task_categories:keypoint-detection",
+        "license:cc-by-nc-sa-4.0",
+        "size_categories:10K<n<100K",
+        "arxiv:2204.03688",
+        "region:us",
+        "facial-landmarks",
+        "head-pose-estimation",
+        "keypoints",
+        "3d-dense-head-fitting",
+        "3d-head-estimation",
+        "3d-reconstruction",
+        "face",
+        "head",
+        "face-alignment",
+        "face-keypoints",
+        "head-keypoints",
+        "machine-learning",
+        "deep-learning",
+        "computer-vision",
+        "pytorch",
+        "dataset",
+        "flame",
+        "flame-model",
+        "cvpr",
+        "3dmm",
+        "3d-face-alignment",
+        "3d-computer-vision",
+        "3d-face-reconstruction",
+        "papers-with-code",
+        "face-reenactment",
+        "3d-face-modelling",
+        "first-order-motion-model",
+        "3d-head",
+        "cvpr2022"
+      ],
+      "fileCount": 5,
+      "knownTotalBytes": 39817699796,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "test.tar",
+          "sizeBytes": 2414009344
+        },
+        {
+          "path": "train.tar",
+          "sizeBytes": 34598079488
+        },
+        {
+          "path": "val.tar",
+          "sizeBytes": 2805604864
+        }
+      ],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "passing2961/multifaceted-skill-of-mind",
+      "url": "https://huggingface.co/datasets/passing2961/multifaceted-skill-of-mind",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 198,
+      "likes": 5,
+      "lastModified": "2024-11-08T03:18:32.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-nc-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:text-generation",
+        "task_ids:conversational",
+        "language:en",
+        "license:cc-by-nc-4.0",
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2411.04496",
+        "arxiv:2212.10465",
+        "arxiv:2310.13420",
+        "arxiv:2205.12688",
+        "arxiv:1811.00207",
+        "arxiv:1811.01241",
+        "arxiv:2407.03103",
+        "arxiv:2103.15721",
+        "arxiv:1906.06725",
+        "arxiv:2403.04460",
+        "arxiv:2312.10007",
+        "arxiv:2407.03958",
+        "region:us",
+        "conversation",
+        "conversational skill"
+      ],
+      "fileCount": 5,
+      "knownTotalBytes": 70946081,
+      "imageFiles": [
+        {
+          "path": "thanos.png",
+          "sizeBytes": 29558
+        }
+      ],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "liweijiang/multifaceted_prompt_only_v1",
+      "url": "https://huggingface.co/datasets/liweijiang/multifaceted_prompt_only_v1",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 21,
+      "likes": 0,
+      "lastModified": "2025-04-30T22:27:11.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "licenseOpenHint": false,
+      "tags": [
+        "size_categories:100K<n<1M",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 98592518,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "kaist-ai/Multifaceted-Collection-small",
+      "url": "https://huggingface.co/datasets/kaist-ai/Multifaceted-Collection-small",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 79,
+      "likes": 5,
+      "lastModified": "2024-06-07T04:07:38.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:text-generation",
+        "license:cc-by-4.0",
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2405.17977",
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 207477218,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "kaist-ai/Multifaceted-Collection-RM",
+      "url": "https://huggingface.co/datasets/kaist-ai/Multifaceted-Collection-RM",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 102,
+      "likes": 4,
+      "lastModified": "2024-06-07T03:40:38.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:text-classification",
+        "license:cc-by-4.0",
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2405.17977",
+        "region:us"
+      ],
+      "fileCount": 4,
+      "knownTotalBytes": 256983476,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "kaist-ai/Multifaceted-Collection-ORPO",
+      "url": "https://huggingface.co/datasets/kaist-ai/Multifaceted-Collection-ORPO",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 90,
+      "likes": 10,
+      "lastModified": "2024-07-01T15:18:46.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:text-generation",
+        "license:cc-by-4.0",
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:dask",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2405.17977",
+        "region:us",
+        "dpo"
+      ],
+      "fileCount": 4,
+      "knownTotalBytes": 285662557,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "kaist-ai/Multifaceted-Collection-DPO",
+      "url": "https://huggingface.co/datasets/kaist-ai/Multifaceted-Collection-DPO",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 209,
+      "likes": 14,
+      "lastModified": "2024-07-01T15:18:35.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:text-generation",
+        "language:en",
+        "license:cc-by-4.0",
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:dask",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2405.17977",
+        "region:us",
+        "dpo"
+      ],
+      "fileCount": 4,
+      "knownTotalBytes": 286232919,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "kaist-ai/Multifaceted-Collection",
+      "url": "https://huggingface.co/datasets/kaist-ai/Multifaceted-Collection",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 347,
+      "likes": 18,
+      "lastModified": "2024-06-07T08:35:41.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:text-generation",
+        "license:cc-by-4.0",
+        "size_categories:100K<n<1M",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:dask",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2405.17977",
+        "region:us"
+      ],
+      "fileCount": 5,
+      "knownTotalBytes": 551385637,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "kaist-ai/Multifaceted-Bench",
+      "url": "https://huggingface.co/datasets/kaist-ai/Multifaceted-Bench",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 135,
+      "likes": 8,
+      "lastModified": "2024-06-07T04:02:33.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:text-generation",
+        "language:en",
+        "license:cc-by-4.0",
+        "size_categories:n<1K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:polars",
+        "library:mlcroissant",
+        "arxiv:2405.17977",
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 4003331,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "deyang2000/render_meshfleet",
+      "url": "https://huggingface.co/datasets/deyang2000/render_meshfleet",
+      "searchHits": [
+        "RenderMe"
+      ],
+      "downloads": 9,
+      "likes": 0,
+      "lastModified": "2025-05-21T09:27:43.000Z",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 1567618072,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "meshfleet_texture_ortho6view_easylight.tar.gz",
+          "sizeBytes": 1567615580
+        }
+      ],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "clone3/FaceMesh",
+      "url": "https://huggingface.co/datasets/clone3/FaceMesh",
+      "searchHits": [
+        "face mesh"
+      ],
+      "downloads": 38,
+      "likes": 0,
+      "lastModified": "2025-06-05T18:30:56.000Z",
+      "gated": false,
+      "private": false,
+      "license": "mit",
+      "licenseOpenHint": true,
+      "tags": [
+        "license:mit",
+        "size_categories:n<1K",
+        "format:imagefolder",
+        "modality:image",
+        "modality:text",
+        "library:datasets",
+        "library:mlcroissant",
+        "region:us"
+      ],
+      "fileCount": 8,
+      "knownTotalBytes": 5463478,
+      "imageFiles": [
+        {
+          "path": "images/3ae949e0-b576-40b3-9e3c-0f0062c3cadf.jpg",
+          "sizeBytes": 1624788
+        },
+        {
+          "path": "images/a2d956c3-557d-4312-9f4d-8d4f46c31e54.jpg",
+          "sizeBytes": 765786
+        },
+        {
+          "path": "images/a31f2ee0-1359-4c46-a16b-f1db7193dbb6.jpg",
+          "sizeBytes": 993302
+        },
+        {
+          "path": "images/a4f42fe6-6f66-4bea-8274-22e6b909f8c0.jpg",
+          "sizeBytes": 1435651
+        },
+        {
+          "path": "images/f6b83767-28df-48f2-9d96-be8ac0b158c4.jpg",
+          "sizeBytes": 640566
+        }
+      ],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "alexast2904/multifaceted-skill-of-mind",
+      "url": "https://huggingface.co/datasets/alexast2904/multifaceted-skill-of-mind",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 23,
+      "likes": 0,
+      "lastModified": "2026-04-26T20:22:36.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "licenseOpenHint": false,
+      "tags": [
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "format:optimized-parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:polars",
+        "library:mlcroissant",
+        "region:us"
+      ],
+      "fileCount": 4,
+      "knownTotalBytes": 68963894,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "SiddharthMaramreddy/aahq-face-landmarks-full-mesh",
+      "url": "https://huggingface.co/datasets/SiddharthMaramreddy/aahq-face-landmarks-full-mesh",
+      "searchHits": [
+        "face mesh"
+      ],
+      "downloads": 24,
+      "likes": 0,
+      "lastModified": "2025-12-14T16:10:11.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "licenseOpenHint": false,
+      "tags": [
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:image",
+        "modality:text",
+        "library:datasets",
+        "library:dask",
+        "library:polars",
+        "library:mlcroissant",
+        "region:us"
+      ],
+      "fileCount": 17,
+      "knownTotalBytes": 6652087076,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "MahdiGhafourian/rendered_mini_FaceScape_db",
+      "url": "https://huggingface.co/datasets/MahdiGhafourian/rendered_mini_FaceScape_db",
+      "searchHits": [
+        "FaceScape"
+      ],
+      "downloads": 121,
+      "likes": 0,
+      "lastModified": "2025-07-01T13:45:33.000Z",
+      "gated": false,
+      "private": false,
+      "license": "mit",
+      "licenseOpenHint": true,
+      "tags": [
+        "license:mit",
+        "region:us"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 694087644,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "mini_Facescape_db.zip",
+          "sizeBytes": 694085159
+        }
+      ],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "InriaXagriscienceFM/multifaceted_snake_gourd_leaf_disease_da_classification",
+      "url": "https://huggingface.co/datasets/InriaXagriscienceFM/multifaceted_snake_gourd_leaf_disease_da_classification",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 142,
+      "likes": 0,
+      "lastModified": "2026-11-27T08:26:57.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:image-classification",
+        "license:cc-by-4.0",
+        "size_categories:n<1K",
+        "format:parquet",
+        "modality:image",
+        "library:datasets",
+        "library:pandas",
+        "library:polars",
+        "library:mlcroissant",
+        "region:us",
+        "agml",
+        "agriculture",
+        "observation-level-leaf"
+      ],
+      "fileCount": 3,
+      "knownTotalBytes": 7194074,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "DeepPavlov/multifaceted-skill-of-mind",
+      "url": "https://huggingface.co/datasets/DeepPavlov/multifaceted-skill-of-mind",
+      "searchHits": [
+        "Multiface"
+      ],
+      "downloads": 38,
+      "likes": 0,
+      "lastModified": "2026-04-26T20:23:32.000Z",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "licenseOpenHint": false,
+      "tags": [
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "format:optimized-parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:polars",
+        "library:mlcroissant",
+        "region:us"
+      ],
+      "fileCount": 4,
+      "knownTotalBytes": 68963894,
+      "imageFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": false,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    },
+    {
+      "repoId": "AxonData/3d_cloth_face_mask_spoofing_dataset",
+      "url": "https://huggingface.co/datasets/AxonData/3d_cloth_face_mask_spoofing_dataset",
+      "searchHits": [
+        "3d face dataset"
+      ],
+      "downloads": 225,
+      "likes": 1,
+      "lastModified": "2026-03-26T14:21:55.000Z",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-nc-4.0",
+      "licenseOpenHint": true,
+      "tags": [
+        "task_categories:video-classification",
+        "license:cc-by-nc-4.0",
+        "size_categories:n<1K",
+        "modality:video",
+        "library:datasets",
+        "library:mlcroissant",
+        "region:us",
+        "liveness detection",
+        "anti-spoofing",
+        "biometrics",
+        "facial recognition",
+        "machine learning",
+        "deep learning",
+        "AI",
+        "paper mask attack",
+        "iBeta certification",
+        "PAD attack",
+        "security",
+        "ibeta",
+        "face recognition",
+        "pad",
+        "authentication",
+        "fraud"
+      ],
+      "fileCount": 25,
+      "knownTotalBytes": 1220668928,
+      "imageFiles": [
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_181931.mp4",
+          "sizeBytes": 60403199
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_182036.mp4",
+          "sizeBytes": 52177209
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_182148.mp4",
+          "sizeBytes": 53318374
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_182424.mp4",
+          "sizeBytes": 56510219
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_183829.mp4",
+          "sizeBytes": 53351917
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/Samsung_S23/20250528_184443.mp4",
+          "sizeBytes": 57974449
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5143.MOV",
+          "sizeBytes": 52807491
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5145.MOV",
+          "sizeBytes": 52859553
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5151.MOV",
+          "sizeBytes": 51922805
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5159.MOV",
+          "sizeBytes": 56461869
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5170.MOV",
+          "sizeBytes": 56199891
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5171.MOV",
+          "sizeBytes": 49699523
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id1/iPhone14Pro/IMG_5181.MOV",
+          "sizeBytes": 49885233
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_190425.mp4",
+          "sizeBytes": 52606867
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_190841.mp4",
+          "sizeBytes": 52775313
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_191234.mp4",
+          "sizeBytes": 52641120
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_191333.mp4",
+          "sizeBytes": 53292298
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/Samsung_S23/20250528_191602.mp4",
+          "sizeBytes": 52488022
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5183.MOV",
+          "sizeBytes": 51035553
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5189.MOV",
+          "sizeBytes": 50276967
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5192.MOV",
+          "sizeBytes": 53170755
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5193.MOV",
+          "sizeBytes": 48341624
+        },
+        {
+          "path": "Textile 3D Face Mask Attack Sample/id2/iPhone14Pro/IMG_5201.MOV",
+          "sizeBytes": 50460994
+        }
+      ],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possibleMultiViewSignal": true,
+      "hasSeparateImageAndGeometryFiles": false,
+      "candidateForFiveViewAudit": false,
+      "accessStatus": "public_metadata_accessible",
+      "payloadDownloaded": false
+    }
+  ],
+  "gatedRepositoriesSkipped": [
+    {
+      "repoId": "t-martyniuk/DAD-3DHeadsDataset",
+      "searchHits": [
+        "DAD-3DHeads"
+      ],
+      "accessStatus": "gated=manual",
+      "downloadAttempted": false
+    }
+  ],
+  "inaccessibleOrFailedRepositories": [],
+  "queryErrors": [],
+  "payloadDownloads": 0,
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 17.642879486083984,
+  "protocol": "anonymous public Hugging Face dataset API metadata search; inspect gated/private/license/file metadata; no dataset payload downloaded in discovery phase; any candidate requires license and five-view/registered-geometry audit before staging",
+  "scopeCaveat": "repository names and file suffixes do not prove synchronized RGB views, registered 3D ground truth, or a usable license; each candidate needs README and sample-level audit",
+  "texas3dfrdExcluded": true,
+  "researchOnly": true
+}

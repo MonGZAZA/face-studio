@@ -605,3 +605,17 @@ The selected perspective-on versus off-mode OOF deltas remained −2.476/−2.41
 The topology guard retained zero flips on RDF-232 and RDF-11 for every beta and off mode. Temporal 3DWF rows were absent from this grid; its fixed-five result is explicitly carried from Wave 24 rather than reported as a Wave 29 guard evaluation. L4 job `20261228_014845_agent2_wave29_nested_fallback_shrinkage` completed with exit 0 in 952.89 s (921.84 s analysis). The final result JSON was normalized to strict JSON and its empty 3DWF topology entries were marked not evaluated. Synthetic fixed-photo resampling only; no product change or promotion.
 
 Result: `agent2_wave29_nested_fallback_shrinkage_result.json`; code: `research/agent2_wave29_nested_fallback_shrinkage_l4.py`.
+
+## Wave 30: Public 3D face dataset metadata refresh (2026-12-28)
+
+Queried 24 Hugging Face search terms and inspected 21 public repository metadata records on Colab L4. No payloads were downloaded; one gated repository (DAD-3DHeads) was skipped without an access attempt. Zero candidates met even the metadata screen for separate face geometry plus image/container evidence. Near-misses were the FaceScape repack archive (rights and contents not substantiated by its HF MIT tag), an out-of-scope vehicle mesh archive, an unlicensed Parquet landmark/mesh repository with no verified paired RGB schema, and 3D mask-attack videos without 3D ground truth. No source was staged or evaluated.
+
+Result: `agent2_wave30_hf_dataset_refresh_result.json`; code: `research/agent2_wave30_hf_dataset_refresh_l4.py`.
+
+## Wave 31: Extended public dataset metadata audit (2026-12-28)
+
+Searched 32 additional and targeted terms, including FaceHD-100, Uniss-MDF, FaMoS/TEMPEH, REALY, HeadSpace, LYHM, registered face meshes, and mobile RGB/3D face data. The public Hugging Face API returned four repositories, all inspected; none qualified. No gated lookup, API failure, or query error occurred, and no payload was downloaded. The matches were unrelated celebrity training archives, vehicle meshes, a FaceScape repack, and face-mask attack videos.
+
+Official-source checks found REALY access requires signing an agreement; FaMoS requires signup and license acceptance; FaceHD-100 is still marked “Coming soon”; and Uniss-MDF’s public repository has a dataset description but no payload or access/license instructions. FaceScape also requires a signed agreement and has non-commercial and publication restrictions. These were not accessed or staged. The required Colab smoke test passed on NVIDIA L4 (CUDA available, 74.1 TFLOPS BF16, all three required caches present); the Wave 31 job exited 0 in 24.01 seconds, with 13.84 seconds measured runtime. No model evaluation or improvement claim follows from this source audit.
+
+Full source-by-source record: `docs/AGENT2_WAVE30_31_DATASET_ACCESS_AUDIT.md`. Wave 31 result: `agent2_wave31_hf_extended_access_audit_result.json`; code: `research/agent2_wave31_hf_extended_access_audit_l4.py`.
