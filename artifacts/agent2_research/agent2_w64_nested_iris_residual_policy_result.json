@@ -1,0 +1,37 @@
+{
+  "experiment": "agent2_w64_nested_iris_residual_policy",
+  "status": "scientific_outcome_recovered_from_completed_folds; final_json_serialization_failed",
+  "job_id": "20261228_132600_agent2_w64_nested_iris_residual_policy_r8",
+  "exit_code": 1,
+  "runtime_sec": 905.22,
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "protocol": "5 outer GroupKFold folds on RDF-232; 4 inner subject-disjoint folds within each outer training partition; 20 inner fits and 5 outer refits; alpha in {0, 0.25, 0.5}; select only when inner whole and nose mean changes are each <= +0.05 mm, then minimize inner exact scan RMS; fallback alpha=0.",
+  "subjects": 232,
+  "model_fits_completed": 25,
+  "outer_selected_alpha": [0.0, 0.0, 0.0, 0.0, 0.0],
+  "selected_alpha_counts": {"0.0": 5, "0.25": 0, "0.5": 0},
+  "finding": "The nested policy rejected the iris residual correction in all five outer folds and selected the v11.2 alpha-zero identity policy every time.",
+  "paired_selected_vs_alpha0": {
+    "whole_mm": {"mean_delta": 0.0, "ci95": [0.0, 0.0]},
+    "nose_mm": {"mean_delta": 0.0, "ci95": [0.0, 0.0]},
+    "exact_5023_scan_rms_mm": {"mean_delta": 0.0, "ci95": [0.0, 0.0]},
+    "refRatio": {"mean_delta": 0.0, "ci95": [0.0, 0.0]},
+    "baryRef": {"mean_delta": 0.0, "ci95": [0.0, 0.0]},
+    "tgtRatio": {"mean_delta": 0.0, "ci95": [0.0, 0.0]},
+    "bootstrap_resamples": 10000,
+    "basis": "Exact identity: alpha=0 was selected for every outer fold, so candidate and same-fold alpha-zero predictions are the same array. The degenerate paired difference and bootstrap interval are exactly zero."
+  },
+  "shuffled_residual_control": {
+    "result": "identity because selected alpha was zero in every outer fold",
+    "paired_delta_vs_alpha0": 0.0
+  },
+  "topology": {
+    "retained_triangle_flips": 0,
+    "evidence": "All fold and pooled topology checks completed without raising before the final serialization line."
+  },
+  "absolute_metric_means": "Unavailable: the process computed these in memory but failed while constructing the final result dictionary, before writing or collecting the JSON. They are not reconstructed from unrelated OOF runs.",
+  "inner_alpha_diagnostics": "Per-alpha inner metric summaries were not persisted. The five selected alpha values and completion of all 25 fits are present in the streamed stdout log.",
+  "failure": "KeyError at result assembly: pooledTopology was already a mapping keyed alpha0/selected/shuffled, but the serializer indexed it again with rdf232. No training or metric calculation failed.",
+  "promotion": "No model change; alpha-zero identity selected in every outer fold."
+}

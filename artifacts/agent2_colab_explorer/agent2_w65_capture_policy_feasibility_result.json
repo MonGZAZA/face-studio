@@ -1,0 +1,32 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w65_capture_policy_feasibility",
+  "scope": "metadata and selected-frame file existence only; no source image contents read; no downloads",
+  "checks": {
+    "condition_result": {
+      "exists": false,
+      "path": "/content/workspace/artifacts/agent2_colab_explorer/agent2_wave5_rdf232_condition_sweep_result.json"
+    },
+    "fuseshape_replay": {
+      "exists": false,
+      "path": "/content/workspace/artifacts/agent2_colab_explorer/agent2_wave5_rdf232_condition_fuseshape_output.json"
+    },
+    "manifest": {
+      "exists": false,
+      "path": "/content/workspace/agent2_wave5_rdf232_data/manifest.json"
+    },
+    "trajectory_paths": {
+      "exists": false,
+      "path": "/content/workspace/agent2_wave5_rdf232_data/trajectory_paths.json"
+    }
+  },
+  "gpuName": "NVIDIA L4",
+  "status": "infeasible_missing_artifacts",
+  "missing": [
+    "condition_result",
+    "fuseshape_replay",
+    "manifest",
+    "trajectory_paths"
+  ],
+  "runtimeSec": 0.019
+}

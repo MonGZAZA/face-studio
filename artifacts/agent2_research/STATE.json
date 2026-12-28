@@ -1,0 +1,124 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "owner": "Agent 2",
+  "status": "active",
+  "created_utc": "2026-12-28T10:32:00Z",
+  "branch_expected": "origin/research/accuracy-noncommercial",
+  "worktree": "isolated detached worktree based on commit 41e7b78",
+  "compute_policy": "Colab Pro NVIDIA L4 only for GPU, rendering, and bootstrap workloads",
+  "isolation": {
+    "code_root": "scripts/agent2_research/",
+    "artifact_root": "artifacts/agent2_research/",
+    "external_data_root": "data/external_bench/",
+    "job_prefix": "agent2_",
+    "read_only": ["src/**", "public/models/**", "research/colab_bridge.py", "research/cgf_net.py"]
+  },
+  "protocol": {
+    "input": "exactly five uncalibrated RGB views; no extrinsics, camera IDs, or depth sensor",
+    "development": "RDF-232 subject-disjoint GroupKFold",
+    "locked_validation": "RDF-11",
+    "external": ["AST-Face", "3dMDLab", "Multiface", "Pan Shot", "approved public benchmarks"],
+    "excluded": ["Texas 3DFRD"],
+    "geometry_gate": "zero triangle flips",
+    "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
+  },
+  "active_experiment": null,
+  "next_action": "HumanStereo map-pretraining line is stopped after W69 failed the depth gate; W68 remains gated. Review the separate untested hypotheses in the pasted research brief and existing artifact inventory before defining a new non-duplicative protocol.",
+  "active_job_id": null,
+  "latest_remote_observation": {
+    "observed_utc": "2026-12-28T15:04:56Z",
+    "bridge_wait": "W69 second submission completed normally",
+    "worker_status": "idle",
+    "worker_gpu": "NVIDIA L4",
+    "worker_vram_gb": 22.03,
+    "active_job_id": null,
+    "queue_count": 0,
+    "result_directory": "W69 retry done.json exit_code=0; result, progress, and small weights collected"
+  },
+  "prior_selector_wave_audit": {
+    "verified_utc": "2026-12-28T14:39:21Z",
+    "jobs": [
+      "20261228_012919_agent2_wave27_random_5of30_selector_attempt2",
+      "20261228_013829_agent2_wave28_random_seed_stability",
+      "20261228_014845_agent2_wave29_nested_fallback_shrinkage"
+    ],
+    "evidence": "Each Drive done.json records exit_code 0 and NVIDIA L4. Local and per-job collected JSON files are not byte-identical because their auxiliary fields differ; the independently checked W27 mean/CI, W28 condition-minus-random mean/CI, W29 selected-beta counts, and all three finalFlips values match.",
+    "implication": "Use each per-job collected result as primary run evidence; report the matching local extracts only for the fields verified above."
+  },
+  "prepared_protocols": ["artifacts/agent2_research/W67_PROTOCOL.md", "artifacts/agent2_research/W69_PROTOCOL.md"],
+  "prepared_scripts": ["scripts/agent2_research/agent2_w63_humanstereo_feasibility.py", "scripts/agent2_research/agent2_w63_preview_structure_audit.py", "scripts/agent2_research/agent2_w64_nested_iris_residual_policy.py", "scripts/agent2_research/agent2_w65_capture_policy_feasibility.py", "scripts/agent2_research/agent2_w66_humanstereo_teacher_ingest.py", "scripts/agent2_research/agent2_w67_tiny_geometry_student.py"],
+  "last_colab_check": {
+    "gpu": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "status": "idle",
+    "smoke_test_exit_code": 0,
+    "smoke_test_job_id": "20261228_124923_smoke_test",
+    "scout_submit": "failed before queueing with OSError [Errno 28] No space left on device",
+    "latest_status_attempt": "2026-12-28 15:04 UTC: NVIDIA L4 idle after W69 retry completed; W66 preview remains on Colab ephemeral NVMe and no dataset bytes are staged on C: or Drive Desktop."
+  },
+  "completed_experiments": [
+    {
+      "id": "agent2_w63_humanstereo_size_metadata",
+      "status": "completed on Colab L4; metadata only; no dataset bytes downloaded",
+      "job_id": "20261228_125340_agent2_w63_humanstereo_size_metadata",
+      "exit_code": 0,
+      "evidence": ["artifacts/agent2_research/agent2_w63_humanstereo_feasibility_result_v2.json"],
+      "result": "HumanStereo 1,195,720,483,897 bytes (~1,113.6 GiB); HumanStereoPreview 4,080,972,154 bytes (~3.80 GiB); both public, ungated, CC BY-NC 4.0. Full dataset viewer returned HTTP 501; preview viewer exposes 2,876 metadata rows and no original-file size. Preview not staged."
+    },
+    {
+      "id": "agent2_w63_preview_structure_audit",
+      "status": "completed on Colab L4; metadata only; no files downloaded",
+      "job_id": "20261228_125919_agent2_w63_preview_structure_audit",
+      "exit_code": 0,
+      "evidence": ["artifacts/agent2_research/agent2_w63_preview_structure_result.json"],
+      "result": "103 subjects, 1,438 sessions (5-23 per subject), paired RGB/depth/normal/mask plus calibration for each, and zero mesh files. Possible auxiliary depth/normal teacher only; not a physical-surface benchmark."
+    },
+    {
+      "id": "agent2_w64_nested_iris_residual_policy",
+      "status": "25 Colab L4 fits completed; outcome recovered from stdout after final JSON serialization KeyError",
+      "job_id": "20261228_132600_agent2_w64_nested_iris_residual_policy_r8",
+      "exit_code": 1,
+      "evidence": ["artifacts/agent2_research/agent2_w64_nested_iris_residual_policy_result.json", "artifacts/agent2_research/W64_PROTOCOL.md"],
+      "result": "All five outer folds selected alpha=0. Selected policy is exact identity relative to the same-fold alpha-zero v11.2 model; paired deltas and bootstrap CIs are zero by identity; topology checks passed. No correction promotion."
+    },
+    {
+      "id": "agent2_w65_capture_policy_feasibility",
+      "status": "completed on Colab L4; required assets absent from active workspace at scout time; later worktree/Drive audit found prior selector evidence and archived source parts",
+      "job_id": "20261228_134655_agent2_w65_capture_policy_feasibility",
+      "exit_code": 0,
+      "evidence": ["artifacts/agent2_colab_explorer/agent2_w65_capture_policy_feasibility_result.json"],
+      "result": "The prior Wave 5 frame diagnostics, fusion replay, manifest, and trajectory paths were absent from the current Colab workspace at scout time; no data was fetched. Later audit found archived source parts on the Drive bridge and completed W27-W29 selector evidence, so the workspace finding is not a campaign-wide data-unavailability claim."
+    },
+    {
+      "id": "agent2_w66_humanstereo_teacher_ingest",
+      "status": "completed on Colab L4; final inventory and sample decode passed",
+      "job_id": "20261228_144820_agent2_w66_humanstereo_teacher_ingest_r3",
+      "exit_code": 0,
+      "evidence": ["artifacts/agent2_colab_explorer/agent2_w66_humanstereo_teacher_ingest_result.json", "artifacts/agent2_colab_explorer/agent2_w66_subject_folder_audit.json"],
+      "result": "17,261 files / 4,080,972,154 bytes; 103 subject folders plus manifest metadata; 1,438 matched RGB/depth/normal/mask sessions; feasible for auxiliary supervision design only. Data remains on Colab ephemeral NVMe."
+    },
+    {
+      "id": "agent2_w67_tiny_geometry_student",
+      "status": "completed on Colab L4; joint pretraining gate failed",
+      "job_id": "20261228_145719_agent2_w67_tiny_geometry_student",
+      "exit_code": 0,
+      "evidence": ["artifacts/agent2_colab_explorer/agent2_w67_tiny_geometry_student_result.json", "artifacts/agent2_colab_explorer/agent2_w67_tiny_geometry_student_progress.json"],
+      "result": "On 21 held-out identities, normals improved by 2.709 degrees (95% CI [-3.410, -2.029]) while normalized-depth RMSE worsened by 0.142 (CI [0.120, 0.164]); shuffled control showed no improvement. W68 remains gated."
+    },
+    {
+      "id": "agent2_w69_depth_loss_weight_followup",
+      "status": "completed on Colab L4; depth gate failed and HumanStereo map-pretraining line stopped",
+      "job_id": "20261228_150251_agent2_w69_depth_loss_weight_followup_r2",
+      "exit_code": 0,
+      "evidence": ["artifacts/agent2_colab_explorer/agent2_w69_tiny_geometry_student_result.json", "artifacts/agent2_colab_explorer/agent2_w69_tiny_geometry_student_progress.json"],
+      "result": "With depth loss coefficient 1.0, normal error improved by 1.349 degrees (95% CI [-2.250, -0.478]) but normalized-depth RMSE worsened by 0.0447 (CI [0.0177, 0.0705]); shuffled control showed no gains. W68 stays gated."
+    },
+    {
+      "id": "W1-E1-existing-v11.1-v11.2",
+      "status": "verified from existing project code and result artifacts; not rerun",
+      "evidence": ["research/V11_1_PARETO_LOCK_LOG.md", "research/V11_2_FINAL_AUDIT_LOG.md", "artifacts/cgf_v11_1_summary.json", "artifacts/cgf_v11_2_summary.json"],
+      "result": "Gauge-coupled u_eff and detached-only ScanNormalMicroDistiller were tested in v11.1; v11.2 later improved composite score to 5.7543 with zero reported flips."
+    }
+  ],
+  "blockers": []
+}
