@@ -493,3 +493,23 @@ All five folds chose **β=1**, but this means maximum disagreement weighting, no
 Locked RDF-11 β=1 had whole/nose/scan deltas −0.840/−0.724/−1.050 mm; `refRatio` APE −1.239 pp. `baryRef` remained inconclusive at −0.505 pp [−1.280, +0.246]. External 3DWF surface distance improved −0.353 pp IOD [−0.392, −0.314], marginally weaker than Wave 18’s −0.355 pp. Selected β=1 host timing was p50 68.49 ms and p95 70.63 ms on L4 Node/Vite, not browser/mobile timing. Keep Wave 18 as the better evaluated fallback; no product code changed.
 
 Result: `agent2_wave19_aperture_disagreement_result.json`; code: `research/agent2_wave19_aperture_disagreement_l4.py`; successful L4 job `20261228_000139_agent2_wave19_aperture_disagreement` (210.96 s).
+
+## Wave 20: Condition-selected 3/4-view subsets with Wave 18 correction (2026-12-28)
+
+Selected 3- and 4-view subsets by minimizing `cond(0.12 I + Σ(I−rrᵀ))`, with yaw-derived rays from five uncalibrated landmark views. No targets, camera IDs, or calibration enter selection. Applied the fixed Wave 18 β=1 larger-eyelid-aperture iris-distance correction. For each selected subset, perspective-off and corrected `fuseShape` used identical views; both were guarded against cached B0. RDF-232 and locked RDF-11 metrics use 10,000 paired subject-bootstrap resamples; 3DWF stayed evaluation-only. All 670 meshes (off/candidate for 335 identities) had zero final flips.
+
+On RDF-232, correction vs off on the condition-selected subsets improved whole/nose/exact-scan by −1.317/−1.684/−1.229 mm for 3 views and −1.387/−1.771/−1.300 mm for 4 views. `refRatio` APE improved −0.720/−0.635 pp. `baryRef` was inconclusive for 3 views (−0.166 pp [−0.336, +0.004]) and improved for 4 (−0.235 pp [−0.379, −0.092]). Locked RDF-11 whole/nose/scan improved for both counts; its `refRatio` was inconclusive at 3 and improved at 4, while `baryRef` was inconclusive at both. External 3DWF surface distance improved −0.322 pp IOD [−0.370, −0.277] for 3 views and −0.336 [−0.381, −0.293] for 4.
+
+This is a feasibility result for applying the correction after geometric subset selection. It does **not** establish that condition selection beats random or uniform subset selection, nor whether selected 3/4 views match the corrected five-view result. Wave 21 is set to measure those comparisons. Pair runtime p50/p95 was 108.60/111.29 ms on the Colab L4 Node/Vite host for both off and candidate fusion, not single-candidate browser/mobile latency.
+
+Result: `agent2_wave20_condition_selector_result.json`; code: `research/agent2_wave20_condition_selector_fallback_l4.py`; successful L4 job `20261228_000940_agent2_wave20_condition_selector_fallback` (125.06 s).
+
+## Wave 21: Condition selector vs random and full-five reference (2026-12-28)
+
+Compared the Wave 20 minimum-condition selector with a deterministic per-identity random subset of the same size and the full five-view reference, all using the frozen Wave 18 β=1 eye fallback. The selector minimizes `cond(0.12 I + Σ(I−rrᵀ))`; random seeds depend only on cohort, identity, and subset size. The paired 10,000-resample subject bootstrap compared candidate meshes between policies. All 1,675 off/candidate meshes across 335 identities had zero retained flips.
+
+On RDF-232, condition-selected subsets were worse than random for whole-face RMSE and exact scan distance: condition minus random was +0.536 mm [+0.303, +0.778] and +0.906 mm [+0.661, +1.166] at 3 views; +0.243 mm [+0.135, +0.363] and +0.408 mm [+0.275, +0.550] at 4 views. Nose differences were inconclusive. The condition-selected candidate was also worse than the full-five candidate in whole/nose/scan at both subset sizes. Locked RDF-11 showed the same whole/scan direction, with wide intervals for whole/nose and ratio metrics. External 3DWF differed: at 3 views the condition selector beat random by −0.096 pp IOD [−0.174, −0.019], while at 4 views it was +0.022 [−0.014, +0.058] (inconclusive). Condition-selected 3/4-view external distances were statistically indistinguishable from full-five.
+
+The geometric condition-number selector is not supported as an accuracy-preserving replacement for random or full-five selection on RDF-232. Its 3DWF 3-view result points the other way but does not resolve the training/locked evidence. No promotion. Pair timing p50/p95 was 109.84/137.90 ms on the Colab L4 Node/Vite host; this includes off and candidate fusion and is not single-candidate browser/mobile latency.
+
+Result: `agent2_wave21_selector_comparison_result.json`; code: `research/agent2_wave21_selector_comparison_l4.py`; successful L4 job `20261228_001517_agent2_wave21_selector_comparison` (272.46 s).

@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 19 completed successfully on NVIDIA L4 22.03 GB at 2026-12-28T00:05:30Z; worker status to be checked before next submit",
+  "lastVerifiedBridgeStatus": "Wave 21 completed successfully on NVIDIA L4 22.03 GB at 2026-12-28T00:20:10Z; worker status to be checked before next submit",
   "activeJobId": null,
-  "currentWave": 20,
-  "currentExperiment": "test whether a five-view condition-number selector can improve practical selection efficiency when paired with the Wave 18 more-open-eye distance fallback; preserve subject-group training selection and locked RDF-11/external 3DWF boundaries",
-  "experimentStatus": "WAVE19_ALL_FOLDS_SELECTED_MAX_DISAGREEMENT_WEIGHT; WEAKER_THAN_WAVE18_FULL_FALLBACK; ZERO_FINAL_FLIPS; RESEARCH_ONLY",
+  "currentWave": 22,
+  "currentExperiment": "replace the failing geometry-only selector with a quality-weighted condition selector using per-view eye openness and bilateral agreement as frozen input-only confidence cues; compare to Wave21 condition, random, and full-five policies",
+  "experimentStatus": "WAVE21_GEOMETRY_SELECTOR_WORSE_THAN_RANDOM_AND_FULL5_ON_RDF232; EXTERNAL_3DWF_MIXED; ZERO_FINAL_FLIPS",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -50,7 +50,9 @@
     "agent2_wave16_nested_mad_distance_winsorization: five RDF-232 subject folds selected no clipping from MAD caps 1,1.5,2,3,none under train-only strict whole/nose/scan CI gate; clipped variants slightly attenuated train improvement; locked RDF-11 and external 3DWF evaluated at no clipping; zero final flips; Node/Vite L4 host p95 70.17ms, not browser/mobile",
     "agent2_wave17_nested_bilateral_iris_distance_blend: five RDF-232 subject folds selected beta=0 (existing bilateral harmonic distance); arithmetic per-eye blend slightly attenuated RDF-232 gains; locked RDF-11 baryRef inconclusive; external 3DWF essentially unchanged; zero final flips; Node/Vite L4 host p95 70.31ms, not browser/mobile",
     "agent2_wave18_nested_more_open_eye_distance_fallback: all five RDF-232 folds selected beta=1, estimate from larger-eyelid-aperture eye; modest whole/scan/ref gains vs bilateral Wave17; locked RDF-11 baryRef inconclusive; external 3DWF surface -0.355 pp IOD; zero final flips; Node/Vite L4 host p95 70.56ms, not browser/mobile",
-    "agent2_wave19_nested_aperture_disagreement_weighted_fallback: all five RDF-232 folds chose beta=1 maximum disagreement weighting; OOF near Wave17 and weaker than Wave18 ungated eye fallback; locked RDF-11 baryRef inconclusive; external 3DWF -0.353 pp IOD; zero final flips; Node/Vite L4 host p95 70.63ms, not browser/mobile"
+    "agent2_wave19_nested_aperture_disagreement_weighted_fallback: all five RDF-232 folds chose beta=1 maximum disagreement weighting; OOF near Wave17 and weaker than Wave18 ungated eye fallback; locked RDF-11 baryRef inconclusive; external 3DWF -0.353 pp IOD; zero final flips; Node/Vite L4 host p95 70.63ms, not browser/mobile",
+    "agent2_wave20_condition_number_view_selection_with_wave18_eye_fallback: condition-number selected 3/4-view subsets; Wave18 correction improved matched off-mode in RDF232, locked RDF11 and external 3DWF; all 670 final meshes zero flips; selection itself not compared to random or 5-view reference; Node/Vite pair p95 111.29ms",
+    "agent2_wave21_condition_vs_random_and_full5_with_wave18_fallback: 3/4 view geometric selector compared against deterministic random and full-five; RDF232 selector worse than random and full5 on whole/nose/scan; locked same direction but wider CIs; 3DWF favored condition only at 3 views and was inconclusive at 4; zero final flips; pair Node/Vite L4 p95 137.90ms"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -4962,6 +4964,152 @@
         -0.392169,
         -0.313909
       ]
+    }
+  },
+  "wave20Experiments": {
+    "agent2_wave20_condition_number_view_selection_with_wave18_eye_fallback": {
+      "status": "CONDITION_SELECTED_SUBSETS_EVALUATED; CORRECTION_GAIN_PRESENT; SELECTOR_UTILITY_NOT_ESTABLISHED; ZERO_FINAL_FLIPS",
+      "rows": 670,
+      "successfulJobId": "20261228_000940_agent2_wave20_condition_selector_fallback",
+      "result": "artifacts/agent2_colab_explorer/agent2_wave20_condition_selector_result.json",
+      "script": "research/agent2_wave20_condition_selector_fallback_l4.py",
+      "runtimeSec": 125.06,
+      "selector": "minimum condition number over 3/4 subsets from five uncalibrated landmark rays",
+      "limitations": [
+        "no random or uniform subset comparator",
+        "no corrected full-five-view comparator"
+      ],
+      "rdf232": {
+        "views3": {
+          "wholeMm": [
+            -1.317028,
+            -1.437695,
+            -1.201668
+          ],
+          "noseMm": [
+            -1.683877,
+            -1.913755,
+            -1.454777
+          ],
+          "scanMm": [
+            -1.228772,
+            -1.338571,
+            -1.115045
+          ],
+          "baryRefApePp": [
+            -0.165876,
+            -0.335975,
+            0.00436
+          ]
+        },
+        "views4": {
+          "wholeMm": [
+            -1.386704,
+            -1.5048,
+            -1.273
+          ],
+          "noseMm": [
+            -1.7708,
+            -1.9923,
+            -1.563
+          ],
+          "scanMm": [
+            -1.3001,
+            -1.4309,
+            -1.1512
+          ],
+          "baryRefApePp": [
+            -0.2346,
+            -0.379,
+            -0.0922
+          ]
+        }
+      },
+      "external3dwfSurfaceDeltaPpIod": {
+        "views3": [
+          -0.322356,
+          -0.369574,
+          -0.277036
+        ],
+        "views4": [
+          -0.336473,
+          -0.380837,
+          -0.293074
+        ]
+      },
+      "finalFlips": 0
+    }
+  },
+  "wave21Experiments": {
+    "agent2_wave21_condition_vs_random_and_full5_with_wave18_fallback": {
+      "status": "GEOMETRY_SELECTOR_NOT_SUPPORTED_ON_RDF232; MIXED_EXTERNAL_3DWF; ZERO_FINAL_FLIPS; NO_PROMOTION",
+      "rows": 1675,
+      "successfulJobId": "20261228_001517_agent2_wave21_selector_comparison",
+      "result": "artifacts/agent2_colab_explorer/agent2_wave21_selector_comparison_result.json",
+      "script": "research/agent2_wave21_selector_comparison_l4.py",
+      "runtimeSec": 272.46,
+      "selectorComparisons": {
+        "views3": {
+          "rdf232WholeConditionMinusRandomMm": [
+            0.5357,
+            0.3033,
+            0.7775
+          ],
+          "rdf232ScanConditionMinusRandomMm": [
+            0.9064,
+            0.6609,
+            1.166
+          ],
+          "rdf232WholeConditionMinusFull5Mm": [
+            1.173,
+            0.9646,
+            1.4009
+          ],
+          "externalIodConditionMinusRandomPp": [
+            -0.09584,
+            -0.17397,
+            -0.01892
+          ],
+          "externalIodConditionMinusFull5Pp": [
+            -0.01626,
+            -0.06603,
+            0.03863
+          ]
+        },
+        "views4": {
+          "rdf232WholeConditionMinusRandomMm": [
+            0.2427,
+            0.135,
+            0.363
+          ],
+          "rdf232ScanConditionMinusRandomMm": [
+            0.4078,
+            0.2751,
+            0.5495
+          ],
+          "rdf232WholeConditionMinusFull5Mm": [
+            0.4599,
+            0.3559,
+            0.5697
+          ],
+          "externalIodConditionMinusRandomPp": [
+            0.02199,
+            -0.014,
+            0.05793
+          ],
+          "externalIodConditionMinusFull5Pp": [
+            -9.4e-05,
+            -0.02005,
+            0.02084
+          ]
+        }
+      },
+      "finalFlips": 0,
+      "pairTimingMs": {
+        "p50": 109.842,
+        "p95": 137.903,
+        "singleCandidateOnly": false
+      }
     }
   }
 }
