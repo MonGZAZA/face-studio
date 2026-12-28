@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 31 completed at 2026-12-28T02:22:01Z; worker was NVIDIA L4 22.03 GB, idle before submission; required smoke test passed at 02:19:38Z",
+  "lastVerifiedBridgeStatus": "Wave 32 r3 completed at 2026-12-28T02:35:16Z; successful Colab L4 22.03 GB metadata audit; worker idle after job",
   "activeJobId": null,
-  "currentWave": 32,
-  "currentExperiment": "search official dataset/provider sites and alternate public registries for newly available, licensing-compatible paired RGB and registered 3D face/head data; skip gated sources without existing access; stage only a verified qualifying source",
-  "experimentStatus": "WAVE31_NO_QUALIFYING_PUBLIC_HF_REPOSITORY; WAVES30_31_ZERO_PAYLOAD_DOWNLOADS; NO_NEW_MODEL_EVALUATION; GOAL_ACTIVE",
+  "currentWave": 33,
+  "currentExperiment": "audit public GitHub repository metadata and alternate registry APIs for newly available, licensing-compatible paired RGB and registered 3D face/head cohorts; skip sources requiring access agreements; stage only candidates with direct evidence for the five-view protocol",
+  "experimentStatus": "WAVE32_39_ZENODO_RECORDS_REVIEWED; ZERO_ELIGIBLE_FIVE_VIEW_SOURCES; ZERO_PAYLOAD_DOWNLOADS; GOAL_ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -62,7 +62,8 @@
     "agent2_wave28_random_seed_stability: across three independent valid-random-five draws, RDF232 condition-minus-random-average was -1.516/-1.738/-1.225mm whole/nose/scan and beat each seed individually; random average beat uniform; locked RDF11 condition-random CIs crossed zero; zero final flips; synthetic only; no promotion",
     "agent2_wave29_nested_temporal_fallback_shrinkage: nested beta 0/.25/.5/.75/1 sweep across uniform, determinant, condition and three random seeds; all beta candidate meshes bit-identical (max coordinate difference 0); condition and random select beta0 by tie; locked correction regression remains; zero final flips for included RDF rows; external 3DWF fixed-five carried forward; no promotion",
     "agent2_wave30_hf_dataset_refresh: 24 public HF queries; 21 repository metadata records; zero candidates; one gated DAD-3DHeads repository skipped; zero payloads downloaded; no dataset staged",
-    "agent2_wave31_hf_extended_access_audit: 32 targeted public HF queries; four repository metadata records; zero candidates, gated lookups, API failures, or query errors; zero payloads downloaded; official-source checks found REALY and FaMoS agreement-gated, FaceHD-100 coming soon, and Uniss-MDF without a public payload/access terms; no model evaluation"
+    "agent2_wave31_hf_extended_access_audit: 32 targeted public HF queries; four repository metadata records; zero candidates, gated lookups, API failures, or query errors; zero payloads downloaded; official-source checks found REALY and FaMoS agreement-gated, FaceHD-100 coming soon, and Uniss-MDF without a public payload/access terms; no model evaluation",
+    "agent2_wave32_zenodo_public_catalog_audit: after API syntax/page-size corrections, 14 focused Zenodo queries inspected 39 unique records; 15 broad metadata leads manually reviewed; zero eligible identity-disjoint five-view RGB plus registered scan sources; zero query failures and payload downloads; one-subject 4D mesh/texture sequence recorded as non-qualifying temporal lead; no model accuracy evaluation"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -77,7 +78,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_022121_agent2_wave31_hf_extended_access_audit",
+  "successfulJobId": "20261228_023433_agent2_wave32_zenodo_public_catalog_audit_r3",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
@@ -580,16 +581,17 @@
   },
   "lastError": "Depth alignment retries exposed repeated NPZ decompression and a batched solve shape mismatch; both were fixed. Fold-isolated guarded scoring completed with all folds selecting gamma 0, demonstrating no depth-correction gain.",
   "lastResult": {
-    "experiment": "agent2_wave31_hf_extended_access_audit",
-    "status": "COMPLETE_NO_QUALIFYING_SOURCE",
-    "repositoriesInspected": 4,
-    "candidateCount": 0,
+    "experiment": "agent2_wave32_zenodo_public_catalog_audit",
+    "status": "COMPLETE_NO_ELIGIBLE_FIVE_VIEW_SOURCE",
+    "recordsInspected": 39,
+    "broadMetadataLeads": 15,
+    "eligibleSources": 0,
     "payloadDownloads": 0,
     "gpu": "NVIDIA L4 22.03 GB",
-    "elapsedSec": 24.01,
-    "scriptRuntimeSec": 13.84,
-    "successfulJobId": "20261228_022121_agent2_wave31_hf_extended_access_audit",
-    "result": "artifacts/agent2_colab_explorer/agent2_wave31_hf_extended_access_audit_result.json"
+    "elapsedSec": 26.04,
+    "scriptRuntimeSec": 22.27,
+    "successfulJobId": "20261228_023433_agent2_wave32_zenodo_public_catalog_audit_r3",
+    "result": "artifacts/agent2_colab_explorer/agent2_wave32_zenodo_public_catalog_audit_result.json"
   },
   "wave2Experiments": {
     "agent2_w2_dinov2_small_feature_extract": {

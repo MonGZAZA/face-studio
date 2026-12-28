@@ -24,6 +24,10 @@ Tested β={0,.25,.5,.75,1} for perspective-on iris distance on uniform, determin
 
 Two Colab L4 metadata-only searches covered 24 then 32 Hugging Face queries. Wave 30 inspected 21 repositories; Wave 31 inspected all four returned matches. Neither wave found a candidate with substantiated paired RGB and registered face geometry plus usable access terms. No data payloads were downloaded. Gated DAD-3DHeads was skipped; official checks found REALY and FaMoS require agreements, FaceHD-100 remains “Coming soon,” and Uniss-MDF has no public payload/access terms in its repository. FaceScape requires a signed license and restricts use/publication. No model result or accuracy change is claimed. See `docs/AGENT2_WAVE30_31_DATASET_ACCESS_AUDIT.md`.
 
+## Wave 32 public Zenodo catalog audit
+
+The final L4 API pass inspected 39 Zenodo records from 14 focused queries; manual review rejected all 15 broad metadata leads for the required identity-disjoint five-view RGB plus registered scan benchmark. One CC BY 4.0 3DMD sequence contains 433 mesh/texture frames but only one speaker in a temporal sequence, so it cannot support the project’s multi-view subject-level accuracy evaluation. Other hits used MediaPipe pseudo-labels, synthetic imagery, numeric-only landmarks, non-face anatomy, or unrelated archives. No payload was downloaded or staged, and no model accuracy claim is made. NoW, UEA and Florence require sign-in or signed agreements and were skipped. Details: `docs/AGENT2_WAVE32_ZENODO_DATASET_AUDIT.md`.
+
 ## Wave 12 single-pass perspective approximation
 
 Doubling iris-estimated `distanceCm` halves the perspective lift in one exact `fuseShape` pass. Locked RDF-11 versus cached B0: whole RMSE −0.842 mm [−0.944, −0.737], nose −0.718 [−1.272, −0.143], exact scan −1.056 [−1.185, −0.924], `refRatio` APE −1.240 pp [−1.810, −0.706]. `baryRef` remains inconclusive. Final flips 0 (13 pre-guard). External 3DWF and one-pass runtime are pending.

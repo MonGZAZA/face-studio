@@ -1,0 +1,2581 @@
+{
+  "experiment": "agent2_wave32_zenodo_public_catalog_access_audit",
+  "queries": [
+    "3D face",
+    "face mesh",
+    "facial mesh",
+    "face scan",
+    "facial scan",
+    "head scan",
+    "head mesh",
+    "4D facial",
+    "face texture",
+    "3D facial",
+    "face sequence",
+    "multi-view face",
+    "face reconstruction",
+    "face benchmark"
+  ],
+  "uniqueRecordsFound": 39,
+  "recordsInspected": 39,
+  "candidateCount": 15,
+  "candidateRecords": [
+    {
+      "recordId": "15078557",
+      "doi": "10.5281/zenodo.15078557",
+      "url": null,
+      "title": "Mediapipe based Preprocessed VGGFace2 Dataset",
+      "queryHits": [
+        "3D face",
+        "face mesh"
+      ],
+      "publicationDate": "2025-03-24",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Shah, Syed Taimoor Hussain",
+        "Shah, Syed Adil Hussain",
+        "Zamir, Ammara",
+        "Qayyum, Kainat",
+        "Shah, Syed Baqir Hussain",
+        "Fatima, Syeda Maryam",
+        "Deriu, Marco Agostino"
+      ],
+      "description": "<p><strong>VGGFace2 Dataset and Face Mesh Preprocessing</strong><br><strong>Introduction</strong><br>The VGGFace2 dataset is a large-scale face recognition dataset containing over 3.31 million images of 9,131 identities, with an average of 362 images per identity. The dataset is designed to include extensive variations in pose, age, illumination, ethnicity, and profession, making it one of the most diverse and challenging face recognition datasets available. For more details, please refer to the original publication:<br>VGGFace2: A dataset for recognizing faces across pose and age - DOI: 10.48550/arXiv.1710.08092</p>\n<p><strong>Preprocessing Using MediaPipe 3D Face Mesh</strong><br>On this dataset, we applied the MediaPipe-based 3D face mesh algorithm to accurately detect faces while removing all background elements, including hair. Our preprocessing strictly retained facial landmarks, ensuring that only the essential facial features were preserved. This approach significantly enhanced the accuracy and generalization of our model, as the model was trained exclusively on landmark-based facial data.</p>\n<p><strong>Training and Performance</strong><br>The preprocessed data was utilized to train Xception model, which resulted in remarkably accurate outcomes due to the strictly landmark-based facial representation. The model demonstrated robust performance including explainable-AI, proving that eliminating unnecessary background elements contributed positively to its efficiency and reliability.</p>\n<p><strong>Citation</strong><br>If you use this dataset or the preprocessed version in your work, please cite both of the following:</p>\n<p><strong>VGGFace2 Dataset:</strong></p>\n<p><strong>@article{Cao2018VGGFace2,</strong><br><strong>&nbsp; &nbsp; title={VGGFace2: A dataset for recognizing faces across pose and age},</strong><br><strong>&nbsp; &nbsp; author={Cao, Qiong and Shen, Li and Xie, Weidi and Parkhi, Omkar M and Zisserman, Andrew},</strong><br><strong>&nbsp; &nbsp; journal={arXiv preprint arXiv:1710.08092},</strong><br><strong>&nbsp; &nbsp; year={2018}</strong><br><strong>} &nbsp;</strong></p>\n<p><br><strong>DOI: [10.48550/arXiv.1710.08092](https://doi.org/10.48550/arXiv.1710.08092) &nbsp;</strong><br><strong>Preprocessed Dataset using MediaPipe:@dataset{Shah2025_MediaPipe_FaceMesh,</strong><br><strong>&nbsp; &nbsp; title={MediaPipe-based 3D Face Mesh Preprocessed VGGFace2 Dataset},</strong><br><strong>&nbsp; &nbsp; author={Shah, Syed Taimoor Hussain and Shah, Syed Adil Hussain and Zamir, Ammara and Qayyum, Kainat and Shah, Syed Baqir Hussain and Fatima, Syeda Maryam and Deriu, Marco Agostino},</strong><br><strong>&nbsp; &nbsp; year={2025},</strong><br><strong>&nbsp; &nbsp; doi={10.5281/zenodo.15078557}</strong><br><strong>} &nbsp;</strong><br>DOI: [10.5281/zenodo.15078557](https://doi.org/10.5281/zenodo.15078557) &nbsp;</p>\n<p><br><strong>Contact</strong><br>For any questions or further details, please feel free to contact us.<br>Syed Taimoor Hussain Shah<br>PolitoBIOMed Lab, Department of Mechanical and Aerospace Engineering, Politecnico di Torino, Turin, Italy<br>Email: taimoor.shah@polito.it<br>ORCID: 0000-0002-6010-6777</p>",
+      "fileCount": 3,
+      "knownTotalBytes": 11541438330,
+      "imageFiles": [
+        {
+          "path": "xception_training_history_accuracy.jpg",
+          "sizeBytes": 329929,
+          "checksum": "md5:1151b5f9de7ee9cc45d94a63aa8c76e0"
+        },
+        {
+          "path": "xception_training_history_loss.jpg",
+          "sizeBytes": 301532,
+          "checksum": "md5:9c6ed31d493a6e69073a5a0fac60fbf1"
+        }
+      ],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "VGGFace2.zip",
+          "sizeBytes": 11540806869,
+          "checksum": "md5:6b18eec410a88aa5d0b142b820453b96"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "14334084",
+      "doi": "10.34777/qx4z-mb36",
+      "url": null,
+      "title": "RealDigiFace",
+      "queryHits": [
+        "3D face"
+      ],
+      "publicationDate": "2024-12-09",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": null,
+      "creators": [
+        "Rahimi, Parsa",
+        "Razeghi, Behrooz",
+        "Marcel, Sebastien"
+      ],
+      "description": "<h3><strong>Description</strong></h3>\n<p>The more realistic version of the DigiFace1M.<br><a href=\"https://github.com/microsoft/DigiFace1M\">DigiFace1M</a> originally created by the 3D rendering engines. When this dataset is used to train Face Recognition systems there is OOD problem by evaluating the trained models against real dataset like LFW, IJB-B and IJB-C. In our paper we tried to address this problem by post processing the original images.<br>This type of dataset is generated by simply passing the images from <a href=\"https://github.com/microsoft/DigiFace1M\">DigiFace1M</a> through methods like CodeFormer and VSAIT.</p>\n<p>&nbsp;</p>\n<h3><strong>License</strong></h3>\n<p>RealDigiFace dataset is published for non-commercial research use only, please check the <a href=\"https://www.idiap.ch/dataset/realdigiface/license\">license agreement</a>. &nbsp;</p>\n<p>&nbsp;</p>\n<h3><strong>Reference</strong></h3>\n<p>If you use this dataset, please cite the following publication:</p>\n<p>Rahimi, P., Razeghi, B., &amp; Marcel, S. (2024). <em>Synthetic to Authentic: Transferring Realism to 3D Face Renderings for Boosting Face Recognition.</em> ArXiv, <a href=\"https://arxiv.org/abs/2407.07627\">abs/2407.07627</a>.&nbsp;European Conference on Computer Vision Workshop of Synthetic Data in Computer Vision, September 2024</p>",
+      "fileCount": 5,
+      "knownTotalBytes": 81051283733,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "RealDigiFace_documentation.tar.gz",
+          "sizeBytes": 2733,
+          "checksum": "md5:97edf4346aef2e8647d4214d224caee7"
+        },
+        {
+          "path": "RealDigiFace_VSAIT_rec.tar.gz",
+          "sizeBytes": 13585434843,
+          "checksum": "md5:bf0399402b02c2cb1081ceb2d800f8ab"
+        },
+        {
+          "path": "RealDigiFace_VSAIT_image_folder.tar.gz",
+          "sizeBytes": 33899016810,
+          "checksum": "md5:2d943977d211c5e11f49ae693c17557a"
+        },
+        {
+          "path": "RealDigiFace_CF_rec.tar.gz",
+          "sizeBytes": 11196657736,
+          "checksum": "md5:b2d8c1cc84a4a1e947905eda9e9bb120"
+        },
+        {
+          "path": "RealDigiFace_CF_image_folder.tar.gz",
+          "sizeBytes": 22370171611,
+          "checksum": "md5:381fe5bdd1cf3b9b21b864c6efaa4933"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "25560917",
+      "doi": "10.5281/zenodo.25560917",
+      "url": null,
+      "title": "Synthetic Multi-View Landmark Dataset for Gaze Estimation from 29 Virtual Human Characters",
+      "queryHits": [
+        "face mesh"
+      ],
+      "publicationDate": "2026-12-23",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Agostinelli, Thomas",
+        "Generosi, Andrea",
+        "Mengoni, Maura"
+      ],
+      "description": "<p>This dataset provides exact annotations for gaze estimation, computed from the 3D geometry of 29 virtual human characters (MetaHuman) observed by 25 virtual cameras. Each row contains the 3D gaze direction, the head pose (rotation and translation), the camera intrinsics and the 2D pixel coordinates of 69 facial landmarks indexed as in MediaPipe Face Mesh, including the iris landmarks of both eyes. &nbsp;For each subject, 100 head poses (yaw and pitch, up to about &plusmn;24&deg;) are combined with 432 gaze samples, and every resulting pose is observed from all 25 viewpoints: 1,080,000 rows per subject and 31,320,000 rows in total. Labels are measured on the deformed geometry of the face, not taken from the commanded control values. &nbsp;The dataset contains numeric annotations only: it includes no images and no 3D assets. No real person was recorded. &nbsp;The data are provided as one gzip-compressed CSV file per subject (separator \";\"). README.md documents columns, coordinate conventions, row order and known limitations, with a Python example. camera_viewpoints.csv gives the position and orientation of the cameras. &nbsp;The data were generated with Gaze Dataset Creator 4.2.0 in Blender 5.1.1.</p>",
+      "fileCount": 33,
+      "knownTotalBytes": 14292519119,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "ada_dataset_gaze.csv.gz",
+          "sizeBytes": 492298101,
+          "checksum": "md5:2e2339ef8eb52ef9239074f9659613a0"
+        },
+        {
+          "path": "aoi_dataset_gaze.csv.gz",
+          "sizeBytes": 491222363,
+          "checksum": "md5:0bcd7f8c43ad05d98a6437775ec9b226"
+        },
+        {
+          "path": "asha_dataset_gaze.csv.gz",
+          "sizeBytes": 494352762,
+          "checksum": "md5:36dd7a9b2fda9b2ba6fd9bf1b261193e"
+        },
+        {
+          "path": "grace_dataset_gaze.csv.gz",
+          "sizeBytes": 490373301,
+          "checksum": "md5:b2f27148d0933c852ed6cb963e7257f7"
+        },
+        {
+          "path": "cameron_dataset_gaze.csv.gz",
+          "sizeBytes": 494799949,
+          "checksum": "md5:5d50ebbf0b5b199958735ac6b3d8080d"
+        },
+        {
+          "path": "etta_dataset_gaze.csv.gz",
+          "sizeBytes": 493258365,
+          "checksum": "md5:7734fe5c94ed2b0b444d4e6ebdf16cd1"
+        },
+        {
+          "path": "isaiah_dataset_gaze.csv.gz",
+          "sizeBytes": 491999057,
+          "checksum": "md5:caa9a19918bab68c255a68134a127b76"
+        },
+        {
+          "path": "kelvin_dataset_gaze.csv.gz",
+          "sizeBytes": 492302018,
+          "checksum": "md5:901b2827575f10c2626dbea3529a8bf6"
+        },
+        {
+          "path": "jelena_dataset_gaze.csv.gz",
+          "sizeBytes": 491592895,
+          "checksum": "md5:7cb2f61a645e4635f4a8f5947ac9d904"
+        },
+        {
+          "path": "jorge_dataset_gaze.csv.gz",
+          "sizeBytes": 493506487,
+          "checksum": "md5:9987c644562e4dfcade81bb644311485"
+        },
+        {
+          "path": "lani_dataset_gaze.csv.gz",
+          "sizeBytes": 489030132,
+          "checksum": "md5:7a6f525163ddbb9273e70eb44215cf94"
+        },
+        {
+          "path": "lorenzo_dataset_gaze.csv.gz",
+          "sizeBytes": 493413299,
+          "checksum": "md5:bfebb5e6da8d1f0cb53e3e8d239e5900"
+        },
+        {
+          "path": "mikel_dataset_gaze.csv.gz",
+          "sizeBytes": 496446295,
+          "checksum": "md5:6823195e268938f4fe560a2b4f210da7"
+        },
+        {
+          "path": "mateo_dataset_gaze.csv.gz",
+          "sizeBytes": 494115406,
+          "checksum": "md5:d1264a0aa6557b178af74c7aa9f95688"
+        },
+        {
+          "path": "omari_dataset_gaze.csv.gz",
+          "sizeBytes": 495909641,
+          "checksum": "md5:da70db1572a6d3c2217c1144b756c70b"
+        },
+        {
+          "path": "orlando_dataset_gaze.csv.gz",
+          "sizeBytes": 493376978,
+          "checksum": "md5:ecbb498162444c177956313f7a1f99c0"
+        },
+        {
+          "path": "sunita_dataset_gaze.csv.gz",
+          "sizeBytes": 493603825,
+          "checksum": "md5:d23f8e220e755ba019b8cedecd5e77bd"
+        },
+        {
+          "path": "sook-ja_dataset_gaze.csv.gz",
+          "sizeBytes": 490082140,
+          "checksum": "md5:749615f68179cc7dd4a158931d7e1112"
+        },
+        {
+          "path": "trey_dataset_gaze.csv.gz",
+          "sizeBytes": 492805137,
+          "checksum": "md5:76dd29ce15b621405610bc67cd3d1bb1"
+        },
+        {
+          "path": "tuya_dataset_gaze.csv.gz",
+          "sizeBytes": 491279904,
+          "checksum": "md5:1bcaa1686febff61985fc9510df607d6"
+        },
+        {
+          "path": "vivian_dataset_gaze.csv.gz",
+          "sizeBytes": 492990380,
+          "checksum": "md5:6dac7a0de43ef964e134560d036a1104"
+        },
+        {
+          "path": "waleter_dataset_gaze.csv.gz",
+          "sizeBytes": 491228811,
+          "checksum": "md5:efdef35ca63045fea9b5acc4b134b1b8"
+        },
+        {
+          "path": "zuri_dataset_gaze.csv.gz",
+          "sizeBytes": 494890087,
+          "checksum": "md5:af4fb9d1e18418a72151749bcd8713d6"
+        },
+        {
+          "path": "aera_dataset_gaze.csv.gz",
+          "sizeBytes": 491142671,
+          "checksum": "md5:9bb5deda752dad75055742520f23b46d"
+        },
+        {
+          "path": "bruce_dataset_gaze.csv.gz",
+          "sizeBytes": 493937119,
+          "checksum": "md5:31ac54bad20739512a6302d084169303"
+        },
+        {
+          "path": "bo_dataset_gaze.csv.gz",
+          "sizeBytes": 493716725,
+          "checksum": "md5:6e6d2d03973ba03c4b5212c4b61ba9c9"
+        },
+        {
+          "path": "dominic_dataset_gaze.csv.gz",
+          "sizeBytes": 493981935,
+          "checksum": "md5:3aeffb38277d814a06d5964ab693fc96"
+        },
+        {
+          "path": "celeste_dataset_gaze.csv.gz",
+          "sizeBytes": 492389321,
+          "checksum": "md5:c63ec39d52f95d98919463d0b310f77d"
+        },
+        {
+          "path": "victor_dataset_gaze.csv.gz",
+          "sizeBytes": 492458317,
+          "checksum": "md5:2adbb9f3aacb9384790b144e99f23996"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "20112380",
+      "doi": "10.5281/zenodo.20112380",
+      "url": null,
+      "title": "Chewing event detection dataset: 3D facial landmarks and sEMG-derived labels",
+      "queryHits": [
+        "face mesh",
+        "3D facial"
+      ],
+      "publicationDate": "2026-05-10",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Giulietti, Nicola",
+        "Massotti, Carlotta",
+        "Giberti, Hermes"
+      ],
+      "description": "<p>This dataset contains processed frame-wise data associated with the study &ldquo;A video-based measurement framework for chewing event detection using 3D facial landmark dynamics and sEMG-based reference annotation&rdquo;.</p>\n<p>The release includes 3D facial landmark sequences extracted from frontal videos using MediaPipe Face Mesh and synchronized binary chewing labels derived from bilateral anterior temporalis surface electromyography. Each CSV file corresponds to one acquisition/session and contains 468 landmarks with x, y, and z coordinates, plus a binary chewing_label column. Rows correspond to video frames in temporal order.</p>\n<p>The dataset is intended to support reproducibility of the preprocessing, temporal-window generation, and chewing-event detection workflow described in the associated manuscript. Raw facial videos are not included for privacy reasons. Example Python code is provided to load the CSV files, reshape the landmark coordinates, extract the labels, and generate causal temporal windows.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 800486073,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "dataset.zip",
+          "sizeBytes": 800486073,
+          "checksum": "md5:c875472c4838a5d2ae4cd83d4b2768e5"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "19040257",
+      "doi": "10.5281/zenodo.19040257",
+      "url": null,
+      "title": "Physio-HRC 1.0: A Multimodal Dataset on Cognitive Load and Trust across Different Human-Robot Collaboration Scenarios",
+      "queryHits": [
+        "face mesh"
+      ],
+      "publicationDate": "2026-03-15",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "García Cárdenas, Juan José",
+        "Tapus, Adriana"
+      ],
+      "description": "<p><strong>Physio-HRC 1.0</strong> is an open, multimodal dataset that connects physiological signals with measures of mental workload and trust during human–robot interaction in teleoperation tasks.</p>\n\n<p>The dataset was collected from <strong>112 participants</strong> across <strong>four experimental studies</strong> involving:</p>\n<ol>\n<li>Guiding a simulated quadruped robot (Unitree Go2) across terrains of varying difficulty in NVIDIA Isaac Gym</li>\n<li>Controlling a UR5 robotic arm mounted on a Husky mobile platform with either limited or assisted camera views</li>\n<li>Repeating the same task while introducing robot errors at varying autonomy levels</li>\n<li>Remotely operating a Franka Panda arm from another country using a joystick, touchscreen interface, or one-click autonomous mode</li>\n</ol>\n\n<p>Throughout each trial, multiple data streams were recorded:</p>\n<ul>\n<li><strong>Eye-blink activity</strong> (MediaPipe Face Mesh, ~10 Hz)</li>\n<li><strong>Facial temperature</strong> — nose, cheeks, forehead ROIs (Optris PI 640i thermal camera)</li>\n<li><strong>Skin conductance (GSR)</strong> and <strong>PPG</strong> (Shimmer3 GSR+, 128 Hz)</li>\n<li><strong>NASA-TLX</strong> workload self-reports</li>\n<li><strong>Trust Perception Scale-HRI</strong> questionnaires</li>\n<li><strong>Task performance</strong> metrics (success rate, completion time, task-specific measures)</li>\n</ul>\n\n<p><strong>Five experiments are included:</strong></p>\n<table>\n<tbody><tr><th>Experiment</th><th>Robot</th><th>N</th><th>Conditions</th></tr>\n<tr><td>1. Mobile Manipulation with AI Guidance</td><td>UR5 on Husky</td><td>18</td><td>3 guidance levels</td></tr>\n<tr><td>2. Cross-Border Teleoperation</td><td>Franka Panda</td><td>22</td><td>3 interface types</td></tr>\n<tr><td>3. Legged Robot Simulation</td><td>Unitree Go2</td><td>25</td><td>4 terrains × 2 stages</td></tr>\n<tr><td>4. Autonomy &amp; System Errors</td><td>UR5 on Husky</td><td>19</td><td>3 autonomy/error levels</td></tr>\n<tr><td>5. Information Loss &amp; Guidance</td><td>UR5 on Husky</td><td>28</td><td>3 feedback levels</td></tr>\n</tbody></table>\n\n<p>All data are fully de-identified following GDPR. Ethics approvals from Bristol Robotics Laboratory (Ref. BRL-25-04) and ENSTA Paris.</p>\n\n<p>See the included <code>README.md</code>, <code>dataset_metadata.json</code>, and <code>sensor_metadata.json</code> for full documentation.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 45732484,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "PhysioHRC_1.0.zip",
+          "sizeBytes": 45732484,
+          "checksum": "md5:edeec6ca02e06e3e2a05dd636f443ff7"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "16621998",
+      "doi": "10.5281/zenodo.16621998",
+      "url": null,
+      "title": "Dataset for \"Robust and quality-preserving 4D data watermarking for copyright protection\"",
+      "queryHits": [
+        "facial mesh",
+        "4D facial",
+        "3D facial"
+      ],
+      "publicationDate": "2025-07-30",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Gul, Ertugrul",
+        "Toprak, Ahmet Nusret",
+        "Tam, Gary KL"
+      ],
+      "description": "<p>This dataset contains a 4D facial sequence captured using a 3dMD system, designed to support research in dynamic 3D mesh and texture image watermarking. The sequence features a native Turkish speaker articulating the sentence&nbsp;<em>\"T&uuml;rkiye, d&ouml;rt mevsimin belirgin olarak yaşandığı bir &uuml;lkedir\"</em>, and includes 3D mesh frames and corresponding texture images captured at 48 frames per second.</p>\n<p>The dataset consists of:</p>\n<ul>\n<li>\n<p>433 frames of 3D facial mesh data in OBJ format</p>\n</li>\n<li>\n<p>433 corresponding texture images</p>\n</li>\n<li>corresponding audio data</li>\n</ul>\n<p>This dataset was developed to facilitate experimentation, benchmarking, and reproducibility in the domain of 4D watermarking.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 1155412143,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "4D Face Sequence Dataset for Watermarking.zip",
+          "sizeBytes": 1155412143,
+          "checksum": "md5:190e30d71290d942c820a2771882e9e3"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "10283316",
+      "doi": "10.5281/zenodo.10283316",
+      "url": null,
+      "title": "Seita",
+      "queryHits": [
+        "face scan"
+      ],
+      "publicationDate": "2021-12-17",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "turunmuseokeskus"
+      ],
+      "description": "FI: Wäinö Aaltonen: Seita, 1961, kullattu puu, korkeus 58 cm. \nSeita-veistos kuuluu Aaltosen myöhäistuotannon helmiin. Sen nimi viittaa saamelaiskulttuuriin ja pyhiin luontokohteisiin. Teos tunnetaan myös nimellä Kasvot.\n\nEN: Wäinö Aaltonen: Seita, 1961, gilded wood, height 1'11\"/58cm.\nSeita is one of the greatest pieces of Aaltonen's late production. The name Seita is a reference to Sámi culture and sacred natural sites. The sculpture is also known as \"The Face\"\n\nScan: Artec Leo\n\nPhotogrammetry and textures: Reality Capture\n\nModel and texture cleaning: Blender\n\nRoughness maps etc: Materialize\n\nSource: Objaverse 1.0 / Sketchfab",
+      "fileCount": 6,
+      "knownTotalBytes": 37495960,
+      "imageFiles": [
+        {
+          "path": "thumb2.jpeg",
+          "sizeBytes": 34394,
+          "checksum": "md5:f30b0a079f86da2c578d979d7ac05668"
+        },
+        {
+          "path": "thumb1.jpeg",
+          "sizeBytes": 68535,
+          "checksum": "md5:54651e897eb38b858b366d31162c1ab4"
+        },
+        {
+          "path": "thumb3.jpeg",
+          "sizeBytes": 5668,
+          "checksum": "md5:bcaf6de07069d23591c6c16c65fe3f47"
+        },
+        {
+          "path": "thumb4.jpeg",
+          "sizeBytes": 1158,
+          "checksum": "md5:5b62fe7c5ef72a2e2117336c529f3db3"
+        },
+        {
+          "path": "thumb0.jpeg",
+          "sizeBytes": 271341,
+          "checksum": "md5:92f986d76a7a926cfe0986b5367a5c60"
+        }
+      ],
+      "videoFiles": [],
+      "geometryFiles": [
+        {
+          "path": "a32b9ddc1e2a42468cc6df229647d6d9.glb",
+          "sizeBytes": 37114864,
+          "checksum": "md5:40adbb75f775c01005808dfff99f8cb8"
+        }
+      ],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "24743613",
+      "doi": "10.5281/zenodo.24743613",
+      "url": null,
+      "title": "eSIM Network Atlas: SIM registration laws by country and eSIM networks",
+      "queryHits": [
+        "face scan"
+      ],
+      "publicationDate": "2026-12-02",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "PikaSim"
+      ],
+      "description": "<p>Sourced, dated rules on local SIM card registration (ID, ID plus fingerprint or face scan, or none) for 142 countries, plus VPN legality, telecom data retention and data protection law where a sourced answer exists. Also the mobile networks that issue travel eSIMs, their owners (company statements and government records, linked) and the countries where their traffic reaches the internet.</p><p>Every fact carries its source URLs and the date it was last checked. Browse it at <a href=\"https://pikasim.com/sim-registration-laws-by-country\">pikasim.com/sim-registration-laws-by-country</a> and <a href=\"https://pikasim.com/esim-networks\">pikasim.com/esim-networks</a>; method at <a href=\"https://pikasim.com/esim-networks/method\">pikasim.com/esim-networks/method</a>.</p><p>Published by PikaSim, which sells travel eSIMs.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 103760,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "codebruinc/esim-network-atlas-v2026.12.02.zip",
+          "sizeBytes": 103760,
+          "checksum": "md5:d247e402791893f64744c1953035b65a"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "15676042",
+      "doi": "10.5281/zenodo.15676042",
+      "url": null,
+      "title": "Ear morphology in the Damaraland mole-rat, Fukomys damarensis (Rodentia: Bathyergidae)",
+      "queryHits": [
+        "head scan"
+      ],
+      "publicationDate": "2025-06-16",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Mason, Matthew James"
+      ],
+      "description": "<p>This data-set of 8-bit JPEG files represents CT scans of the basicrania of four <em>Fukomys damarensis </em>mole-rats (DMR0, DMR1, DMR2, DMR3), a whole head scan of DMR1, and a collective scan of the isolated ear regions of three <em>Heterocephalus glaber</em> specimens (NMR1, NMR7 and NMR9). Each folder includes a CT parameter settings text file (.xtekct or .log) which contains the voxel size.</p>\n<p>The DMR scans are of ex-experimental animals from the colony at the University of Illinois in Chicago. The skulls are damaged. The NMR specimens were also from ex-experimental animals, in this case from colonies at the University of Cambridge, UK.&nbsp;</p>\n<p>These CT scans were made by John Peacock (DMR scans) and Matthew J. Mason (NMR scan) as part of a project entitled \"Ear morphology in the Damaraland mole-rat, <em>Fukomys damarensis</em> (Rodentia: Bathyergidae)\". An original journal article of this title has been published in the journal <em>Mammalian Biology</em> (below). Further details of these specimens and the scans made are available in that paper.</p>\n<p>Peacock, J., Smith, E.S., Park, T.J. &amp; Mason, M.J. (2026) Ear morphology in the Damaraland mole-rat,&nbsp;<em>Fukomys damarensis</em>&nbsp;(Rodentia: Bathyergidae).&nbsp;<em>Mammalian Biology&nbsp;</em><strong>106</strong>: 259-268.&nbsp;<a href=\"https://doi.org/10.1007/s42991-025-00510-1\">https://doi.org/10.1007/s42991-025-00510-1</a></p>",
+      "fileCount": 6,
+      "knownTotalBytes": 20597489842,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "DMR1 head.zip",
+          "sizeBytes": 520151229,
+          "checksum": "md5:1ff5a08841158171dc4b53453f533d30"
+        },
+        {
+          "path": "NMR1 7 and 9 bullae.zip",
+          "sizeBytes": 7655633006,
+          "checksum": "md5:cfddb5bd0c14cddee2bea0c546679053"
+        },
+        {
+          "path": "DMR0 basicranium.zip",
+          "sizeBytes": 3467462260,
+          "checksum": "md5:a069448926e99f9cc1a127cb0b004bfc"
+        },
+        {
+          "path": "DMR1 basicranium.zip",
+          "sizeBytes": 4146275057,
+          "checksum": "md5:89834199acb7a1e0b393f29236c1864d"
+        },
+        {
+          "path": "DMR2 basicranium.zip",
+          "sizeBytes": 3089019158,
+          "checksum": "md5:100e906b10f4de8191335900f5a85e94"
+        },
+        {
+          "path": "DMR3 basicranium.zip",
+          "sizeBytes": 1718949132,
+          "checksum": "md5:6d04e6998a8893bbac95235201de07a7"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "23806985",
+      "doi": "10.5281/zenodo.23806985",
+      "url": null,
+      "title": "OPM-Coreg GUI Tutorial Dataset 01",
+      "queryHits": [
+        "head scan"
+      ],
+      "publicationDate": "2026-10-30",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Phalke, Kiran",
+        "Cook, Harry",
+        "Kowalczyk, Anna"
+      ],
+      "description": "<p>The dataset is primarily used in the usage tutorial of OPM-Coreg GUI.</p>\n<p>It contains following files :<br>1. OPM-MEG raw measurement file (.fif)<br>2. Participant 3D head scan (.ply)<br>3. Participant 3D master scan (.ply)<br>4. Helmet landmark points (.csv)<br>5. Scalp surface generated from anatomical MRI (.stl)<br>6. Estimated fiducials coordinates (.fif)</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 63047600,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "opm_coreg_gui_tutorial_dataset_01_fieldline_system.zip",
+          "sizeBytes": 63047600,
+          "checksum": "md5:184430041df8507a57c7e99e56949e9f"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "23729269",
+      "doi": "10.5281/zenodo.23729269",
+      "url": null,
+      "title": "Full-sphere emission and reception directivities of seven echolocating bat species",
+      "queryHits": [
+        "head mesh"
+      ],
+      "publicationDate": "2026-10-28",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Steckel, Jan"
+      ],
+      "description": "<p>Simulated far-field emission and reception directivities of seven echolocating bat species from three families: <em>Phyllostomus discolor</em>, <em>Micronycteris microtis</em> (spelled <em>microtus</em> in the file names), <em>Macrophyllum macrophyllum</em>, <em>Rhinolophus rouxii</em>, <em>Rhinolophus formosae</em>, <em>Eptesicus fuscus</em> and <em>Myotis daubentonii</em>.</p>\n<p>For each species, the record contains:</p>\n<ul>\n<li>a clean, closed head mesh derived from a micro-CT scan of one preserved specimen;</li>\n<li>the landmarks of the ear canal entrances and of the nostrils or the mouth;</li>\n<li>the complex transfer functions of both ears and of the emitter on the full sphere (2.5 degree grid), from 20 to 160 kHz in 0.5 kHz steps, as HDF5, SOFA and MATLAB (.mat) files;</li>\n<li>the transfer functions of up to four alternative ear positions and nostril pairs;</li>\n<li>a skeleton (rig) with which the pinnae and the noseleaf can be posed and simulated again.</li>\n</ul>\n<p>The responses of the ears and of the nasal emitters were computed with a boundary element method (Burton-Miller formulation, GPU implementation) that was verified against NumCalc (Mesh2HRTF) and against analytical solutions. The emitters of the two mouth-emitting species are analytical pistons calibrated to field measurements, with a wide-beam alternative. Meshes, landmarks and directivities share one coordinate frame.</p>\n<p>Each species folder is packed as one zip archive. README.md describes the files, the conventions (frame, directions, referencing, time convention), the provenance of the specimens and meshes, and the metadata that are not available. checksums.txt lists the SHA-256 checksums of the unpacked files. code.zip contains a Python module and Python and MATLAB examples to load the data, interpolate to any direction, compute impulse responses, rotate the head, simulate echoes, and pose the heads.</p>\n<p>The dataset is described in a Data Descriptor (see related works). The code that produced it is archived separately.</p>\n<p>Provenance: The head meshes are legacy meshes from the archive of the University of Antwerp. They are released to preserve them and to make the most of this resource for future research. The meshes in this record are new, cleaned remeshes of the original CT surfaces.</p>",
+      "fileCount": 16,
+      "knownTotalBytes": 3395803001,
+      "imageFiles": [],
+      "videoFiles": [
+        {
+          "path": "supplementary_video_1.mp4",
+          "sizeBytes": 60946652,
+          "checksum": "md5:264e8170675ca56b8e91d04eb92fe31f"
+        }
+      ],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "bat_ertf_code-1.0.0.zip",
+          "sizeBytes": 29536337,
+          "checksum": "md5:2d05bf72a2dfd5a3c3a6d53a25108ea2"
+        },
+        {
+          "path": "code.zip",
+          "sizeBytes": 79488,
+          "checksum": "md5:17cb8905d3759239aa09f669b64607e7"
+        },
+        {
+          "path": "Myotis_daubentonii.zip",
+          "sizeBytes": 506369415,
+          "checksum": "md5:b639d89c73d073b03216d45b37e6d667"
+        },
+        {
+          "path": "Rhinolophus_rouxii.zip",
+          "sizeBytes": 485239777,
+          "checksum": "md5:cc6fc09a5a9c692f361e27d1d0858c98"
+        },
+        {
+          "path": "Micronycteris_microtus.zip",
+          "sizeBytes": 484719839,
+          "checksum": "md5:c77987fe3482743967920c00c5c15cc6"
+        },
+        {
+          "path": "Eptesicus_fuscus.zip",
+          "sizeBytes": 508265226,
+          "checksum": "md5:5f67959781a32a0670af31ab41307cb8"
+        },
+        {
+          "path": "Macrophyllum_macrophyllum.zip",
+          "sizeBytes": 483987449,
+          "checksum": "md5:4ef55518283be148d178259a55a2a5c1"
+        },
+        {
+          "path": "Rhinolophus_formosae.zip",
+          "sizeBytes": 401785478,
+          "checksum": "md5:0dacd1837e6fa8bd5e268219dddd1cc3"
+        },
+        {
+          "path": "Phyllostomus_discolor.zip",
+          "sizeBytes": 434839316,
+          "checksum": "md5:2293768ce99d34aa155d745fba629d23"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "23511725",
+      "doi": "10.5281/zenodo.23511725",
+      "url": null,
+      "title": "CHARM head models of 100 Human Connectome Project subjects with a mesh-resolution ladder, as HDF5 files for cuNIBS",
+      "queryHits": [
+        "head mesh"
+      ],
+      "publicationDate": "2026-10-20",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Achanta, Sriman",
+        "Hadimani, Ravi L."
+      ],
+      "description": "<p>Tetrahedral head models of 100 Human Connectome Project (HCP) Young Adult subjects, built for finite-element simulation of transcranial magnetic stimulation, with a series of remeshed versions of one subject for mesh-convergence studies. The files are the data used by the cuNIBS manuscripts and benchmark suite.</p>\n<p>The subjects are the 100 HCP S1200 subjects selected by Berger et al. (2025). We segmented each subject's T1-weighted and T2-weighted scans, taken from the scans Berger et al. distribute, with SimNIBS 4.6 CHARM at default settings, without manual correction. The one non-default setting is --forceqform, which the HCP scans need because their qform and sform orientations disagree. The meshes have 3.94 to 5.53 million tetrahedra (median 4.79 million) and carry all nine CHARM tissue tags.</p>\n<p>Contents:</p>\n<ul>\n<li>subjects/&lt;id&gt;.h5: one head mesh per subject, with its EEG cap positions. The ID is the HCP subject ID.<br>ladder/&lt;id&gt;_s&lt;NNN&gt;.h5: one subject remeshed at eight resolutions from 1.71 to 21.2 million tetrahedra. Every element length is scaled by NNN/100.<br>Format: HDF5 files written by HeadMesh.save in cuNIBS, uncompressed. The tissue tags follow CHARM and are stored with the mesh.</li>\n</ul>\n<p>The meshes are derived from HCP data and carry no names or other identifying information beyond the HCP subject ID. Use is subject to the HCP Open Access Data Use Terms, in addition to the CC BY 4.0 license.</p>\n<p>Software: cuNIBS (<a href=\"https://github.com/vcubiomag/cunibs\">https://github.com/vcubiomag/cunibs</a>). The code release that reproduces the manuscripts' results is v0.5.0 (DOI to be added).</p>\n<p>Acknowledgement: Data were provided by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657), funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research, and by the McDonnell Center for Systems Neuroscience at Washington University. Those awards funded the acquisition of the data and not this work.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 9892448477,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "heads.tar.gz",
+          "sizeBytes": 9892448477,
+          "checksum": "md5:98f61463c791e68c908e686bd9a96c6f"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "10275614",
+      "doi": "10.5281/zenodo.10275614",
+      "url": null,
+      "title": "Data for \"Multi-scale model of axonal and dendritic polarization by transcranial direct current stimulation in realistic head geometry\"",
+      "queryHits": [
+        "head mesh"
+      ],
+      "publicationDate": "2023-12-06",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Aberra, Aman",
+        "Wang, Ruochen",
+        "Grill, Warren",
+        "Peterchev, Angel"
+      ],
+      "description": "<p>Neural and FEM E-field simulation data generated for Aberra AS, Wang R, Grill WM, Peterchev AV. (2023). \"Multi-scale model of axonal and dendritic polarization by transcranial direct current stimulation in realistic head geometry\". <i>Brain Stimulation</i>. Dataset includes:</p><ul><li><i>cell_data/ </i>- Coordinates and morphology information&nbsp;for all&nbsp;model neurons</li><li><i>nrn_sim_data/</i> - Polarization data from NEURON simulations for all 25 model neurons included in the study, either in response to uniform E-field or tDCS.</li><li><i>layer_data/ - </i>surface meshes used for placing and orienting neuron models and corresponding sampling grids for CNNs</li><li><i>simnibs/</i> - E-field simulation and head mesh data generated within SimNIBS simulation environment</li></ul><p>To generate figures using these data, use the matlab code stored in the tDCSsim_Aberra2023 repository (https://github.com/Aman-A/tDCSsim_Aberra2023)&nbsp;</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 6626962607,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "tDCSsim_Aberra2023_data.zip",
+          "sizeBytes": 6626962607,
+          "checksum": "md5:f189c63a76ae08c21302281a024269ad"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "1313709",
+      "doi": "10.5281/zenodo.1313709",
+      "url": null,
+      "title": "Neonate head mesh for Electrical Impedance Tomography - coarse",
+      "queryHits": [
+        "head mesh"
+      ],
+      "publicationDate": "2018-07-17",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Avery James"
+      ],
+      "description": "<p>A head mesh for EIT made by&nbsp;https://github.com/EIT-team/Mesher for&nbsp;https://github.com/EIT-team/PEITS.</p>\n\n<p>This archive is used for Travis CI</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 18314970,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "NNmesh_small.tar.gz",
+          "sizeBytes": 18314970,
+          "checksum": "md5:b58b360fe479a67d937c68146ee40f1f"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "24391270",
+      "doi": "10.5281/zenodo.24391270",
+      "url": null,
+      "title": "Data for: Mass-conservative and phase-consistent transport of phase-confined scalars in front tracking",
+      "queryHits": [
+        "face reconstruction"
+      ],
+      "publicationDate": "2026-11-20",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "mazloum, ayman",
+        "Gennari, Gabriele",
+        "Denner, Fabian",
+        "van Wachem, Berend"
+      ],
+      "description": "<p><strong>Data repository for</strong></p>\n<p><em>Mass-conservative and phase-consistent transport of phase-confined scalars in front tracking</em></p>\n<p>Corresponding author email: <a href=\"mailto:berend.van.wachem@multiflow.org\">berend.van.wachem@multiflow.org</a></p>\n<p><strong>Description</strong></p>\n<p>This repository contains the result data associated with the paper \"Mass-conservative and phase-consistent transport of phase-confined scalars in front tracking\" by Ayman Mazloum, Gabriele Gennari, Fabian Denner and Berend van Wachem.</p>\n<p>The data provided here supports the figures and tables of four of the test cases presented in the manuscript (Sections 5.1, 5.2, 5.3 and 5.5) and enables reproduction of their plots.</p>\n<p><strong>Data formats</strong></p>\n<p>The repository contains the following file types:</p>\n<ul>\n<li><code>.xmf</code> files (with the <code>.h5</code> files they reference): mesh and field data, suitable for visualization with ParaView or compatible open-source visualization tools.</li>\n<li><code>.vtu</code> and <code>.pvtu</code> files: unstructured front mesh data, visualizable with ParaView.</li>\n<li><code>.csv</code> files: raw numerical data used to generate the plots and tables of the paper.</li>\n<li><code>.py</code> files: Python scripts used to generate the figures from the raw data.</li>\n</ul>\n<p><strong>Fields</strong></p>\n<p>Each calculation folder holds <code>results.xmf</code> (open this file in ParaView), the mesh and field files of the stored time steps (<code>Meshes/</code>, <code>Fields/</code>) and the front at the same time steps (<code>front_mesh/</code>). The fields are cell averages on an adaptively refined Cartesian mesh; the mesh changes in time, so every stored time step has its own mesh file. All quantities are dimensionless. The fields are:</p>\n<ul>\n<li><code>I_FT</code>: phase indicator reconstructed from the front (1 inside the drop or bubble, 0 outside).</li>\n<li><code>I_corrected</code>: volume-preserving indicator of the proposed method (the projected indicator).</li>\n<li><code>C_proposed</code>: cell-averaged concentration <em>C</em> of the scalar transported with the proposed method.</li>\n<li><code>C_standard</code>: cell-averaged concentration <em>C</em> transported directly with the same advection scheme (the standard method of the paper).</li>\n<li><code>Velocity</code>, <code>Pressure</code>, <code>Density</code>: flow fields; in the translation, vortex and source cases the velocity is prescribed.</li>\n</ul>\n<p>Two phase supports can be formed from these fields. For a scalar carried by the drop or bubble they are:</p>\n<ul>\n<li>the front-derived support <em>S</em><sup>FT</sup> = <code>I_FT</code>, which the paper uses as the reference;</li>\n<li>the support of the proposed method, <em>S</em> = <code>I_corrected</code> (<em>S</em><sup>n+1</sup> in the paper), on which the proposed method rebuilds its scalar.</li>\n</ul>\n<p>For a scalar carried by the phase outside the drop (<code>Reversible_vortex/Outer_phase_*</code>), they are <em>S</em><sup>FT</sup> = 1 &minus; <code>I_FT</code> and <em>S</em> = 1 &minus; <code>I_corrected</code>.</p>\n<p>All error measures, profiles and budgets in the paper, and the raw data in the <code>data</code> folders, use the front-derived support <em>S</em><sup>FT</sup> for both methods. In particular, the phase-averaged concentration shown in the paper (Figures 8b and 12b) is <em>q</em> = <em>C</em>/<em>S</em><sup>FT</sup>, given only where <em>S</em><sup>FT</sup> &gt; 10<sup>&minus;2</sup>. Dividing by <code>I_corrected</code> instead gives the concentration carried by the proposed method, which differs from these data in the interfacial cells.</p>\n<p>The times in the <code>.xmf</code> files are the simulation time <em>t</em>. For the rising bubble the paper uses <em>t</em>* = <em>t</em>&radic;<em>g</em>, with <em>L</em> = <em>D</em> = 1, <em>U</em> = &radic;(<em>gD</em>) and <em>g</em> = 9.81.</p>\n<p>Unless stated otherwise, the scalars are advected with the fifth-order WENO-Z face reconstruction and the three-stage strong-stability-preserving Runge&ndash;Kutta method (SSP-RK3), and the proposed method uses the recovery threshold &epsilon;<sub>rec</sub> = 0.03, <em>N</em><sub>ℓ</sub> = 4 extension layers and the pure-cell tolerance &epsilon;<sub>pure</sub> = 10<sup>&minus;5</sup>.</p>\n<p><strong>Repository structure</strong></p>\n<p>The top-level folders correspond to these four subsections of the results section (Section 5) of the paper. Each folder contains one subfolder per calculation, named after its resolution <em>D</em>/<em>h</em> (cells per drop or bubble diameter) and its variant, a <code>data</code> folder with the raw data of the figures and tables, and the Python scripts that reproduce the figures. For the main calculations at <em>D</em>/<em>h</em> = 20, about ten time steps over the period shown in the paper are included; for the other calculations, the time steps shown in the paper or the last stored f",
+      "fileCount": 5,
+      "knownTotalBytes": 1919772995,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "Rising_bubble_surfactant.zip",
+          "sizeBytes": 732991300,
+          "checksum": "md5:c6cf4382000242ec3b433a58faa2e721"
+        },
+        {
+          "path": "Reversible_vortex.zip",
+          "sizeBytes": 608173812,
+          "checksum": "md5:01769425f66c14565c922ff7c266a58a"
+        },
+        {
+          "path": "Localized_source.zip",
+          "sizeBytes": 265433381,
+          "checksum": "md5:a061bffb21bb6273f83595d5e60cc69d"
+        },
+        {
+          "path": "Translation.zip",
+          "sizeBytes": 313166669,
+          "checksum": "md5:7deca7b69154d1c25b71abeffa98699a"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    }
+  ],
+  "auditedRecords": [
+    {
+      "recordId": "18619894",
+      "doi": "10.5281/zenodo.18619894",
+      "url": null,
+      "title": "Head Pose Annotations Used in the LandPose-VLoc paper for 2D and 3D Face and Mouth Localization",
+      "queryHits": [
+        "3D face"
+      ],
+      "publicationDate": "2026-02-12",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-nc-sa-4.0",
+      "creators": [
+        "Sanabria-Macias, Frank",
+        "Prados-Torreblanca, Andrés",
+        "Marrón-Romera, Marta",
+        "Macias-Guarasa, Javier",
+        "Buenaposada, Jose Miguel",
+        "Baumela Molina, Luis",
+        "Palazuelos Cagigas, Sira Elena"
+      ],
+      "description": "<p>This dataset contains the face and mouth landmark annotations used in the experiments reported in:</p>\n<p>\"Landmark-Assisted Face and Mouth 3D Localization in Smart Spaces with a Monocular Camera\" (submitted to Journal of Visual Communication and Image Representation).</p>\n<p>The files include:</p>\n<ul>\n<li>Estimated head pose in MATLAB (.mat) format for the LandFree-VLoc algorithm used in the paper, generated by the img2pose system (code at https://github.com/vitoralbiero/img2pose)</li>\n<li>Estimated facial landmarks in JSON format for the LandPose-VLoc algorithm used in the paper, generated with the system described in the paper \"Multi-Task Head Pose Estimation in-the-Wild\" by R. Valle, J. M. Buenaposada &amp; L. Baumela (MT-HPE-W).</li>\n</ul>\n<p>Data were generated using the methodology described in the paper and were used for mouth position localization in 2D and 3D.</p>\n<p>The repository is intended to ensure full reproducibility of the reported experimental results.</p>",
+      "fileCount": 3,
+      "knownTotalBytes": 166641256,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "15078557",
+      "doi": "10.5281/zenodo.15078557",
+      "url": null,
+      "title": "Mediapipe based Preprocessed VGGFace2 Dataset",
+      "queryHits": [
+        "3D face",
+        "face mesh"
+      ],
+      "publicationDate": "2025-03-24",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Shah, Syed Taimoor Hussain",
+        "Shah, Syed Adil Hussain",
+        "Zamir, Ammara",
+        "Qayyum, Kainat",
+        "Shah, Syed Baqir Hussain",
+        "Fatima, Syeda Maryam",
+        "Deriu, Marco Agostino"
+      ],
+      "description": "<p><strong>VGGFace2 Dataset and Face Mesh Preprocessing</strong><br><strong>Introduction</strong><br>The VGGFace2 dataset is a large-scale face recognition dataset containing over 3.31 million images of 9,131 identities, with an average of 362 images per identity. The dataset is designed to include extensive variations in pose, age, illumination, ethnicity, and profession, making it one of the most diverse and challenging face recognition datasets available. For more details, please refer to the original publication:<br>VGGFace2: A dataset for recognizing faces across pose and age - DOI: 10.48550/arXiv.1710.08092</p>\n<p><strong>Preprocessing Using MediaPipe 3D Face Mesh</strong><br>On this dataset, we applied the MediaPipe-based 3D face mesh algorithm to accurately detect faces while removing all background elements, including hair. Our preprocessing strictly retained facial landmarks, ensuring that only the essential facial features were preserved. This approach significantly enhanced the accuracy and generalization of our model, as the model was trained exclusively on landmark-based facial data.</p>\n<p><strong>Training and Performance</strong><br>The preprocessed data was utilized to train Xception model, which resulted in remarkably accurate outcomes due to the strictly landmark-based facial representation. The model demonstrated robust performance including explainable-AI, proving that eliminating unnecessary background elements contributed positively to its efficiency and reliability.</p>\n<p><strong>Citation</strong><br>If you use this dataset or the preprocessed version in your work, please cite both of the following:</p>\n<p><strong>VGGFace2 Dataset:</strong></p>\n<p><strong>@article{Cao2018VGGFace2,</strong><br><strong>&nbsp; &nbsp; title={VGGFace2: A dataset for recognizing faces across pose and age},</strong><br><strong>&nbsp; &nbsp; author={Cao, Qiong and Shen, Li and Xie, Weidi and Parkhi, Omkar M and Zisserman, Andrew},</strong><br><strong>&nbsp; &nbsp; journal={arXiv preprint arXiv:1710.08092},</strong><br><strong>&nbsp; &nbsp; year={2018}</strong><br><strong>} &nbsp;</strong></p>\n<p><br><strong>DOI: [10.48550/arXiv.1710.08092](https://doi.org/10.48550/arXiv.1710.08092) &nbsp;</strong><br><strong>Preprocessed Dataset using MediaPipe:@dataset{Shah2025_MediaPipe_FaceMesh,</strong><br><strong>&nbsp; &nbsp; title={MediaPipe-based 3D Face Mesh Preprocessed VGGFace2 Dataset},</strong><br><strong>&nbsp; &nbsp; author={Shah, Syed Taimoor Hussain and Shah, Syed Adil Hussain and Zamir, Ammara and Qayyum, Kainat and Shah, Syed Baqir Hussain and Fatima, Syeda Maryam and Deriu, Marco Agostino},</strong><br><strong>&nbsp; &nbsp; year={2025},</strong><br><strong>&nbsp; &nbsp; doi={10.5281/zenodo.15078557}</strong><br><strong>} &nbsp;</strong><br>DOI: [10.5281/zenodo.15078557](https://doi.org/10.5281/zenodo.15078557) &nbsp;</p>\n<p><br><strong>Contact</strong><br>For any questions or further details, please feel free to contact us.<br>Syed Taimoor Hussain Shah<br>PolitoBIOMed Lab, Department of Mechanical and Aerospace Engineering, Politecnico di Torino, Turin, Italy<br>Email: taimoor.shah@polito.it<br>ORCID: 0000-0002-6010-6777</p>",
+      "fileCount": 3,
+      "knownTotalBytes": 11541438330,
+      "imageFiles": [
+        {
+          "path": "xception_training_history_accuracy.jpg",
+          "sizeBytes": 329929,
+          "checksum": "md5:1151b5f9de7ee9cc45d94a63aa8c76e0"
+        },
+        {
+          "path": "xception_training_history_loss.jpg",
+          "sizeBytes": 301532,
+          "checksum": "md5:9c6ed31d493a6e69073a5a0fac60fbf1"
+        }
+      ],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "VGGFace2.zip",
+          "sizeBytes": 11540806869,
+          "checksum": "md5:6b18eec410a88aa5d0b142b820453b96"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "14334084",
+      "doi": "10.34777/qx4z-mb36",
+      "url": null,
+      "title": "RealDigiFace",
+      "queryHits": [
+        "3D face"
+      ],
+      "publicationDate": "2024-12-09",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": null,
+      "creators": [
+        "Rahimi, Parsa",
+        "Razeghi, Behrooz",
+        "Marcel, Sebastien"
+      ],
+      "description": "<h3><strong>Description</strong></h3>\n<p>The more realistic version of the DigiFace1M.<br><a href=\"https://github.com/microsoft/DigiFace1M\">DigiFace1M</a> originally created by the 3D rendering engines. When this dataset is used to train Face Recognition systems there is OOD problem by evaluating the trained models against real dataset like LFW, IJB-B and IJB-C. In our paper we tried to address this problem by post processing the original images.<br>This type of dataset is generated by simply passing the images from <a href=\"https://github.com/microsoft/DigiFace1M\">DigiFace1M</a> through methods like CodeFormer and VSAIT.</p>\n<p>&nbsp;</p>\n<h3><strong>License</strong></h3>\n<p>RealDigiFace dataset is published for non-commercial research use only, please check the <a href=\"https://www.idiap.ch/dataset/realdigiface/license\">license agreement</a>. &nbsp;</p>\n<p>&nbsp;</p>\n<h3><strong>Reference</strong></h3>\n<p>If you use this dataset, please cite the following publication:</p>\n<p>Rahimi, P., Razeghi, B., &amp; Marcel, S. (2024). <em>Synthetic to Authentic: Transferring Realism to 3D Face Renderings for Boosting Face Recognition.</em> ArXiv, <a href=\"https://arxiv.org/abs/2407.07627\">abs/2407.07627</a>.&nbsp;European Conference on Computer Vision Workshop of Synthetic Data in Computer Vision, September 2024</p>",
+      "fileCount": 5,
+      "knownTotalBytes": 81051283733,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "RealDigiFace_documentation.tar.gz",
+          "sizeBytes": 2733,
+          "checksum": "md5:97edf4346aef2e8647d4214d224caee7"
+        },
+        {
+          "path": "RealDigiFace_VSAIT_rec.tar.gz",
+          "sizeBytes": 13585434843,
+          "checksum": "md5:bf0399402b02c2cb1081ceb2d800f8ab"
+        },
+        {
+          "path": "RealDigiFace_VSAIT_image_folder.tar.gz",
+          "sizeBytes": 33899016810,
+          "checksum": "md5:2d943977d211c5e11f49ae693c17557a"
+        },
+        {
+          "path": "RealDigiFace_CF_rec.tar.gz",
+          "sizeBytes": 11196657736,
+          "checksum": "md5:b2d8c1cc84a4a1e947905eda9e9bb120"
+        },
+        {
+          "path": "RealDigiFace_CF_image_folder.tar.gz",
+          "sizeBytes": 22370171611,
+          "checksum": "md5:381fe5bdd1cf3b9b21b864c6efaa4933"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "10548065",
+      "doi": "10.34777/9zsx-a621",
+      "url": null,
+      "title": "GaFaR",
+      "queryHits": [
+        "3D face",
+        "face reconstruction"
+      ],
+      "publicationDate": "2024-01-22",
+      "resourceType": "dataset",
+      "accessRight": "restricted",
+      "license": null,
+      "creators": [
+        "Otroshi Shahreza, Hatef",
+        "Marcel, Sébastien"
+      ],
+      "description": "<p><strong>Description</strong></p>\n<p>This dataset includes the reconstructed face images from facial templates extracted from face images of the MOBIO dataset using template inversion methods proposed in the following paper, including GaFaR, GaFaR+GS, and GaFaR+CO. In addition, as described in the paper, the reconstructed face images were used for practical presentation attacks. To this end, each of the reconstructed face images was printed on a typical paper or shown by a digital tablet (Apple iPad Pro) and presented in front of a camera. The captured image by the camera can then be used as input to the face recognition system. The cameras of three different mobile devices were used for capturing images in this dataset, including Apple iPhone 12, Xiaomi Redmi 9 A, and Samsung Galaxy S9. In addition to the proposed face reconstruction methods, reconstructed face images by two other methods from literature are used for presentation attacks using replay from iPad and captured by iPhone 12 camera.</p>\n<p>You can find more information about the dataset (including source code of reconstructing face images) on the project page: <a href=\"https://www.idiap.ch/paper/gafar/\">https://www.idiap.ch/paper/gafar/</a></p>\n<p>&nbsp;</p>\n<p><strong>Reference</strong></p>\n<p>If you're using this dataset, please cite the following publication</p>\n<pre><code>  </code><code>@article{tpami2023ti3d,</code>\n<code>    </code><code>author    = {Hatef Otroshi Shahreza and S{\\'e}bastien Marcel},</code>\n<code>    </code><code>title     = {Comprehensive Vulnerability Evaluation of Face Recognition Systems to Template Inversion Attacks Via 3D Face Reconstruction},</code>\n<code>    </code><code>journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},</code>\n<code>    </code><code>year      = {2023},</code>\n<code>    </code><code>volume={45},</code>\n<code>    </code><code>number={12},</code>\n<code>    </code><code>pages={14248-14265},</code>\n<code>    </code><code>doi={10.1109/TPAMI.2023.3312123}</code>\n<code>  </code><code>}</code></pre>",
+      "fileCount": 0,
+      "knownTotalBytes": 0,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "25583501",
+      "doi": "10.5281/zenodo.25583501",
+      "url": null,
+      "title": "TENON 2026 Commercial & Narrow-Frame Smart Lock Mortise Compatibility Matrix (CSV + Engineering Guide)",
+      "queryHits": [
+        "3D face"
+      ],
+      "publicationDate": "2026-12-23",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Guangdong AP Tenon Sci-Tech Co., Ltd. (TENON)"
+      ],
+      "description": "<p>Open engineering compatibility matrix published by <strong>Guangdong AP Tenon Sci-Tech Co., Ltd. (TENON)</strong> (founded 2011; 20,000 m&sup2; smart manufacturing base with 4 Yamaha SMT lines in Guangzhou Nansha, China). This package pairs a machine-readable CSV with a pre-survey engineering guide covering door thickness ranges, mortise architectures (J6068, T60XF, 2085&ndash;6085 swing, XX85 double-hook sliding), ingress ratings, and factory-integrated smart entrance doors across eight verified TENON platforms.</p>\n\n<p><strong>Verified Hardware Models &amp; Official Engineering Pages:</strong></p>\n<ul>\n  <li><strong>Commercial Corridor Lever Lock:</strong> <a href=\"https://www.aptenontech.com/products/tenon-t15-commercial-hotel-fingerprint-lever-smart-door-lock/\">TENON T15</a> (45&ndash;100 mm doors, J6068 mechanical mortise, IP55 sheltered corridor rating, 13.56 MHz IC card, 4 &times; AA batteries, Tuya Wi-Fi or TTLock offline management).</li>\n  <li><strong>Narrow-Frame Aluminum &amp; Sliding Lock:</strong> <a href=\"https://www.aptenontech.com/products/tenon-k91-3d-face-palm-vein-narrow-aluminum-door-smart-lock/\">TENON K91</a> (38.5 mm slim IP66 chassis for 35&ndash;60 mm frames; 2085&ndash;6085 swing 240 &times; 22 &times; 2.5 mm 3585 and XX85 double-hook sliding 270 &times; 22 &times; 2.5 mm 3585 faceplates; 3D face + AI palm vein).</li>\n  <li><strong>Automatic Push-Pull Biometric Series:</strong> <a href=\"https://www.aptenontech.com/products/tenon-a9-pro-3d-face-recognition-built-in-wifi-palm-vein-unlock-smart-door-lock-with-display-and-digital-door-viewer/\">TENON A9 Pro</a> (T60XF electronic mortise), <a href=\"https://www.aptenontech.com/products/tenon-d7-pro-3d-face-recognition-built-in-wifi-palm-vein-unlock-smart-door-lock-with-display-and-digital-door-viewer/\">TENON D7 Pro</a> (J6068 mechanical mortise), <a href=\"https://www.aptenontech.com/products/tenon-d2-pro-3d-face-palm-vein-automatic-push-pull-smart-lock/\">TENON D2 Pro</a> (45&ndash;100 mm, 7.4V lithium), and <a href=\"https://www.aptenontech.com/products/tenon-a5-pro-ultra-slim-18mm-automatic-control-built-in-wifi-palm-vein-unlock-smart-door-lock/\">TENON A5 Pro</a> (ultra-slim 18 mm body) &mdash; all pairing 3D face recognition, AI palm vein, built-in Wi-Fi, and 4-inch indoor viewers.</li>\n  <li><strong>Factory-Integrated Smart Entrance Doors:</strong> <a href=\"https://www.aptenontech.com/smart-door/tenon-m6-steel-wood-armored-smart-entrance-door/\">TENON M6</a> (2 mm steel frame, XPS core, 3 concealed hinges, Steel-Wood or Steel-Steel) and <a href=\"https://www.aptenontech.com/smart-door/tenon-m9-dual-cast-aluminum-integrated-smart-entrance-door/\">TENON M9</a> (dual-sided cast-aluminum panels, 2 mm steel frame, XPS core, 3 concealed hinges, factory-installed 3D face &amp; palm vein hardware).</li>\n</ul>\n\n<p><strong>Pre-Handover &amp; Field Engineering Guides:</strong> <a href=\"https://www.aptenontech.com/common-problems-during-the-installation-of-smart-lock.html\">Installation Troubleshooting Guide</a> | <a href=\"https://www.aptenontech.com/the-maintenance-guide-for-mortise-smart-door-locks.html\">Mortise Maintenance Guide</a> | <a href=\"https://www.aptenontech.com/blog/hotel-serviced-apartment-smart-lock-system-sourcing-guide.html\">Hotel &amp; Serviced-Apartment Sourcing Guide</a> | <a href=\"https://www.aptenontech.com/blog/commercial-apartment-hotel-smart-locks-5-year-tco-guide.html\">5-Year Commercial TCO Guide</a> | <a href=\"https://www.aptenontech.com/blog/reducing-smart-lock-after-sales-returns-installation-checks.html\">Pre-Handover Return-Prevention Checks</a></p>\n\n<p>Official Engineering Portal: <a href=\"https://www.aptenontech.com/\">https://www.aptenontech.com/</a></p>",
+      "fileCount": 2,
+      "knownTotalBytes": 8983,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "25554840",
+      "doi": "10.5281/zenodo.25554840",
+      "url": null,
+      "title": "TENON 2026 Smart Entrance Doors and B2B Smart Lock Specification Reference Dataset (10 Models)",
+      "queryHits": [
+        "3D face"
+      ],
+      "publicationDate": "2026-12-23",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Guangdong AP Tenon Sci. & Tech. Co., Ltd. (TENON)"
+      ],
+      "description": "<p>Open pre-survey engineering dataset published by <strong>Guangdong AP Tenon Sci. &amp; Tech. Co., Ltd. (TENON)</strong> (founded 2011; 20,000 m&sup2; smart manufacturing base with 4 Yamaha SMT lines in Guangzhou Nansha, China). This CSV and Markdown package documents verified product construction, mortise compatibility, biometric access modes, and power ratings across 10 TENON smart entrance door and smart lock models.</p>\n\n<p><strong>Included Hardware Categories &amp; Official Product Pages:</strong></p>\n<ul>\n  <li><strong>Factory-Integrated Smart Entrance Doors:</strong> <a href=\"https://tenonsmart.com/product/m9-double-sided-cast-aluminum-smart-entrance-door/\">TENON M9</a> (3+2 mm double-sided cast-aluminum panels, XPS thermal core, 3 concealed hinges, MOQ 1 sample set), <a href=\"https://tenonsmart.com/product/m8-smart-door/\">TENON M8</a> (aluminum alloy automatic smart house entry door), and <a href=\"https://tenonsmart.com/product/m6-smart-steel-entry-doors/\">TENON M6</a> (custom steel smart entry door with polyurethane foam core, C-class cylinder, and MF/ML face &amp; palm vein system). Overview: <a href=\"https://tenonsmart.com/cast-aluminum-smart-security-door-project-sourcing-guide/\">Cast-Aluminum Smart Door Sourcing Guide</a>.</li>\n  <li><strong>Automatic Push-Pull Biometric Smart Locks:</strong> <a href=\"https://tenonsmart.com/product/a9-pro-face-id-home-security-smart-lock/\">TENON A9 Pro</a>, <a href=\"https://tenonsmart.com/product/d7-pro-automatic-smart-fingerprint-door-lock-2/\">TENON D7 Pro</a>, and <a href=\"https://tenonsmart.com/product/d2-pro-face-fingerprint-smart-door-lock/\">TENON D2 Pro</a> combining 3D Face ID, palm vein unlock, RF fingerprint, PIN, IC card, mechanical override key, and indoor video viewer screens.</li>\n  <li><strong>Commercial Corridor &amp; Narrow-Stile Aluminum Locks:</strong> <a href=\"https://tenonsmart.com/product/t15-anti-theft-keyless-electronic-door-lock/\">TENON T15</a> (IP55 commercial lever lock with J6068 mortise) and <a href=\"https://tenonsmart.com/product/k91-3d-face-biometric-fingerprint-smart-lock/\">TENON K91</a> (38.5 mm slim IP66 lock for 35&ndash;60 mm narrow aluminum and patio sliding doors supporting 2085&ndash;6085 and XX85 mortises).</li>\n  <li><strong>Zero-Drill European Cylinder Retrofits:</strong> <a href=\"https://tenonsmart.com/product/l700-euro-cylinder-retrofit-smart-lock/\">TENON L700</a> (33 mm IP65 outdoor fingerprint/PIN keypad) and <a href=\"https://tenonsmart.com/product/l700-pro-euro-cylinder-retrofit-smart-lock/\">TENON L700 Pro</a> (60 mm IP65 wireless 3D face, palm vein, and doorbell keypad) mounting indoors over DIN 18252 BSZ Euro cylinders with 4 &times; AA drive and Tuya Smart Bluetooth 5.2 (optional Tuya Bluetooth gateway). Guide: <a href=\"https://tenonsmart.com/european-renter-smart-lock-demand-tenon-l700-distributor-guide/\">European Renter &amp; L700 Distributor Guide</a>.</li>\n</ul>\n\n<p>Official Global OEM/ODM Hub: <a href=\"https://tenonsmart.com/\">https://tenonsmart.com/</a></p>",
+      "fileCount": 2,
+      "knownTotalBytes": 7572,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "18152382",
+      "doi": "10.5281/zenodo.18152382",
+      "url": null,
+      "title": "Layer-Wise Relevance Propagation Heatmaps for a human-aligned CNN",
+      "queryHits": [
+        "3D face"
+      ],
+      "publicationDate": "2026-01-09",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Gihlein, Lea"
+      ],
+      "description": "<h3>This dataset contains Layer-wise Relevance Propagation (LRP) heatmaps for the VGG-Face Human Judgment model from Hofmann et al. (2024).&nbsp;</h3>\n<p>The model is a human-aligned VGG-Face (Parkhi et al., 2015) architecture fine-tuned by Hofmann et al. (2024) on behavioral data to predict human&nbsp;<em>odd-one-out</em> choices in face triplet similarity judgments. The provided heatmaps highlight facial regions (e.g., eyes, nose, mouth) that contributed to the model&rsquo;s predictions and reflect decision-relevant information aligned with human similarity judgments.</p>\n<p>The dataset includes:</p>\n<ul>\n<li>Relevance maps as .npy files for each odd-one-out prediction of a face triplet.</li>\n<li>Visual previews of each relevance map in .png format.</li>\n<li>Metadata CSV mapping each heatmap to triplet indices, human ground truth, and model predictions.</li>\n</ul>\n<p>&nbsp;</p>\n<p><strong>Heatmap Computation</strong><br>Heatmaps were computed using Layer-wise Relevance Propagation (Bach et al., 2015) implemented with the Zennit library (Anders et al., 2021), using an <em>Epsilon&ndash;Alpha2Beta1&ndash;Flat</em> composite. Relevance was propagated from the model&rsquo;s predicted odd-one-out class, and relevance values were summed across RGB channels to obtain 2D maps.</p>\n<p><strong>Visualization&nbsp;</strong></p>\n<p>PNG previews use a symmetric seismic colormap, normalized to the maximum absolute relevance value of each individual map ($v_{min} = -|max|$, $v_{max} = |max|$), where red indicates positive relevance (supporting the decision) and blue indicates negative relevance.</p>\n<p>&nbsp;</p>\n<p>Please read the README_HUM.txt for more information about how to use the data.</p>\n<p>Source code for model training and heatmap generation is available via the linked GitHub repository <a href=\"https://github.com/lea-33/FaceSimXAI\" target=\"_blank\" rel=\"noopener\">FaceSimXAI.</a></p>",
+      "fileCount": 2,
+      "knownTotalBytes": 40452895561,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "18153823",
+      "doi": "10.5281/zenodo.18153823",
+      "url": null,
+      "title": "Layer-Wise Relevance Propagation Heatmaps for a computationally-aligned CNN",
+      "queryHits": [
+        "3D face"
+      ],
+      "publicationDate": "2026-01-05",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Gihlein, Lea"
+      ],
+      "description": "<h3>This dataset contains Layer-wise Relevance Propagation (LRP) heatmaps for an extended VGG-Face model (Parkhi et al., 2015) aligned to computational similarity scores.</h3>\n<p>The model was built with an architecture developed by (Hofmann et al., 2024) and fine-tuned on similarity metrics derived from activations of the VGG-Face&nbsp;<em>maxpool5-3</em> layer to predict the <em>odd-one-out</em> in face triplets. The resulting heatmaps highlight facial regions (e.g., eyes, nose, mouth) that contributed to predictions matching the computational similarity structure. This dataset serves as a baseline for comparison with a human-aligned model (Hofmann et al., 2024) trained to reproduce human similarity judgments.</p>\n<p>The dataset includes:</p>\n<ul>\n<li>Relevance maps as .npy files for each odd-one-out prediction of a face triplet.</li>\n<li>Visual previews of each relevance map in .png format.</li>\n<li>Metadata CSV mapping each heatmap to triplet indices, computational ground truth, and model predictions.</li>\n</ul>\n<p>&nbsp;</p>\n<p><strong>Heatmap Computation</strong><br>Heatmaps were computed using Layer-wise Relevance Propagation (Bach et al., 2015) implemented with the Zennit library (Anders et al., 2021), using an <em>Epsilon&ndash;Alpha2Beta1&ndash;Flat</em> composite. Relevance was propagated from the model&rsquo;s predicted odd-one-out class, and relevance values were summed across RGB channels to obtain 2D maps.</p>\n<p><strong>Visualization&nbsp;</strong></p>\n<p>PNG previews use a symmetric seismic colormap, normalized to the maximum absolute relevance value of each individual map ($v_{min} = -|max|$, $v_{max} = |max|$), where red indicates positive relevance (supporting the decision) and blue indicates negative relevance.</p>\n<p>&nbsp;</p>\n<p>Please read the README_MAXP.txt for more information about how to use the data.</p>\n<p>Source code for model training and heatmap generation is available via the linked GitHub repository <a href=\"https://github.com/lea-33/FaceSimXAI\" target=\"_blank\" rel=\"noopener\">FaceSimXAI.</a></p>",
+      "fileCount": 2,
+      "knownTotalBytes": 35067079687,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "25560917",
+      "doi": "10.5281/zenodo.25560917",
+      "url": null,
+      "title": "Synthetic Multi-View Landmark Dataset for Gaze Estimation from 29 Virtual Human Characters",
+      "queryHits": [
+        "face mesh"
+      ],
+      "publicationDate": "2026-12-23",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Agostinelli, Thomas",
+        "Generosi, Andrea",
+        "Mengoni, Maura"
+      ],
+      "description": "<p>This dataset provides exact annotations for gaze estimation, computed from the 3D geometry of 29 virtual human characters (MetaHuman) observed by 25 virtual cameras. Each row contains the 3D gaze direction, the head pose (rotation and translation), the camera intrinsics and the 2D pixel coordinates of 69 facial landmarks indexed as in MediaPipe Face Mesh, including the iris landmarks of both eyes. &nbsp;For each subject, 100 head poses (yaw and pitch, up to about &plusmn;24&deg;) are combined with 432 gaze samples, and every resulting pose is observed from all 25 viewpoints: 1,080,000 rows per subject and 31,320,000 rows in total. Labels are measured on the deformed geometry of the face, not taken from the commanded control values. &nbsp;The dataset contains numeric annotations only: it includes no images and no 3D assets. No real person was recorded. &nbsp;The data are provided as one gzip-compressed CSV file per subject (separator \";\"). README.md documents columns, coordinate conventions, row order and known limitations, with a Python example. camera_viewpoints.csv gives the position and orientation of the cameras. &nbsp;The data were generated with Gaze Dataset Creator 4.2.0 in Blender 5.1.1.</p>",
+      "fileCount": 33,
+      "knownTotalBytes": 14292519119,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "ada_dataset_gaze.csv.gz",
+          "sizeBytes": 492298101,
+          "checksum": "md5:2e2339ef8eb52ef9239074f9659613a0"
+        },
+        {
+          "path": "aoi_dataset_gaze.csv.gz",
+          "sizeBytes": 491222363,
+          "checksum": "md5:0bcd7f8c43ad05d98a6437775ec9b226"
+        },
+        {
+          "path": "asha_dataset_gaze.csv.gz",
+          "sizeBytes": 494352762,
+          "checksum": "md5:36dd7a9b2fda9b2ba6fd9bf1b261193e"
+        },
+        {
+          "path": "grace_dataset_gaze.csv.gz",
+          "sizeBytes": 490373301,
+          "checksum": "md5:b2f27148d0933c852ed6cb963e7257f7"
+        },
+        {
+          "path": "cameron_dataset_gaze.csv.gz",
+          "sizeBytes": 494799949,
+          "checksum": "md5:5d50ebbf0b5b199958735ac6b3d8080d"
+        },
+        {
+          "path": "etta_dataset_gaze.csv.gz",
+          "sizeBytes": 493258365,
+          "checksum": "md5:7734fe5c94ed2b0b444d4e6ebdf16cd1"
+        },
+        {
+          "path": "isaiah_dataset_gaze.csv.gz",
+          "sizeBytes": 491999057,
+          "checksum": "md5:caa9a19918bab68c255a68134a127b76"
+        },
+        {
+          "path": "kelvin_dataset_gaze.csv.gz",
+          "sizeBytes": 492302018,
+          "checksum": "md5:901b2827575f10c2626dbea3529a8bf6"
+        },
+        {
+          "path": "jelena_dataset_gaze.csv.gz",
+          "sizeBytes": 491592895,
+          "checksum": "md5:7cb2f61a645e4635f4a8f5947ac9d904"
+        },
+        {
+          "path": "jorge_dataset_gaze.csv.gz",
+          "sizeBytes": 493506487,
+          "checksum": "md5:9987c644562e4dfcade81bb644311485"
+        },
+        {
+          "path": "lani_dataset_gaze.csv.gz",
+          "sizeBytes": 489030132,
+          "checksum": "md5:7a6f525163ddbb9273e70eb44215cf94"
+        },
+        {
+          "path": "lorenzo_dataset_gaze.csv.gz",
+          "sizeBytes": 493413299,
+          "checksum": "md5:bfebb5e6da8d1f0cb53e3e8d239e5900"
+        },
+        {
+          "path": "mikel_dataset_gaze.csv.gz",
+          "sizeBytes": 496446295,
+          "checksum": "md5:6823195e268938f4fe560a2b4f210da7"
+        },
+        {
+          "path": "mateo_dataset_gaze.csv.gz",
+          "sizeBytes": 494115406,
+          "checksum": "md5:d1264a0aa6557b178af74c7aa9f95688"
+        },
+        {
+          "path": "omari_dataset_gaze.csv.gz",
+          "sizeBytes": 495909641,
+          "checksum": "md5:da70db1572a6d3c2217c1144b756c70b"
+        },
+        {
+          "path": "orlando_dataset_gaze.csv.gz",
+          "sizeBytes": 493376978,
+          "checksum": "md5:ecbb498162444c177956313f7a1f99c0"
+        },
+        {
+          "path": "sunita_dataset_gaze.csv.gz",
+          "sizeBytes": 493603825,
+          "checksum": "md5:d23f8e220e755ba019b8cedecd5e77bd"
+        },
+        {
+          "path": "sook-ja_dataset_gaze.csv.gz",
+          "sizeBytes": 490082140,
+          "checksum": "md5:749615f68179cc7dd4a158931d7e1112"
+        },
+        {
+          "path": "trey_dataset_gaze.csv.gz",
+          "sizeBytes": 492805137,
+          "checksum": "md5:76dd29ce15b621405610bc67cd3d1bb1"
+        },
+        {
+          "path": "tuya_dataset_gaze.csv.gz",
+          "sizeBytes": 491279904,
+          "checksum": "md5:1bcaa1686febff61985fc9510df607d6"
+        },
+        {
+          "path": "vivian_dataset_gaze.csv.gz",
+          "sizeBytes": 492990380,
+          "checksum": "md5:6dac7a0de43ef964e134560d036a1104"
+        },
+        {
+          "path": "waleter_dataset_gaze.csv.gz",
+          "sizeBytes": 491228811,
+          "checksum": "md5:efdef35ca63045fea9b5acc4b134b1b8"
+        },
+        {
+          "path": "zuri_dataset_gaze.csv.gz",
+          "sizeBytes": 494890087,
+          "checksum": "md5:af4fb9d1e18418a72151749bcd8713d6"
+        },
+        {
+          "path": "aera_dataset_gaze.csv.gz",
+          "sizeBytes": 491142671,
+          "checksum": "md5:9bb5deda752dad75055742520f23b46d"
+        },
+        {
+          "path": "bruce_dataset_gaze.csv.gz",
+          "sizeBytes": 493937119,
+          "checksum": "md5:31ac54bad20739512a6302d084169303"
+        },
+        {
+          "path": "bo_dataset_gaze.csv.gz",
+          "sizeBytes": 493716725,
+          "checksum": "md5:6e6d2d03973ba03c4b5212c4b61ba9c9"
+        },
+        {
+          "path": "dominic_dataset_gaze.csv.gz",
+          "sizeBytes": 493981935,
+          "checksum": "md5:3aeffb38277d814a06d5964ab693fc96"
+        },
+        {
+          "path": "celeste_dataset_gaze.csv.gz",
+          "sizeBytes": 492389321,
+          "checksum": "md5:c63ec39d52f95d98919463d0b310f77d"
+        },
+        {
+          "path": "victor_dataset_gaze.csv.gz",
+          "sizeBytes": 492458317,
+          "checksum": "md5:2adbb9f3aacb9384790b144e99f23996"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "23817713",
+      "doi": "10.5281/zenodo.23817713",
+      "url": null,
+      "title": "SaccadeJS Training and Development Data",
+      "queryHits": [
+        "face mesh"
+      ],
+      "publicationDate": "2026-11",
+      "resourceType": "dataset",
+      "accessRight": "restricted",
+      "license": "cc-by-nc-sa-4.0",
+      "creators": [
+        "de Leeuw, Joshua",
+        "Mikulski, Colin",
+        "Teabo, Alex",
+        "Chang, Cherrie"
+      ],
+      "description": "<h1>SaccadeJS Dataset: webcam gaze recordings from 2,003 online participants</h1>\n<p>The SaccadeJS dataset contains webcam videos of 2,003 people looking at targets on their own laptop or desktop screens, recorded remotely through their browsers. It was collected to train and evaluate SaccadeJS, an open-source webcam eye tracker that runs in the browser. Participants were recruited on Prolific and agreed to public release of their recordings.</p>\n<h2>Collections</h2>\n<ul>\n<li>Training (eyedata23, 2023): 1,746 participants. A fixation target appeared once at each of the 144 positions of a 16 &times; 9 grid, in three blocks of 48</li>\n<li>Held-out development set (eyedata24, December 2024 and March 2025): 257 participants, none of whom are in the training set. They did the same task twice, in two phases, for 288 trials.&nbsp;</li>\n</ul>\n<p>Target positions run from 5% to 95% of the screen's width (16 columns) and height (9 rows). Each trial's video was recorded from 1000 to 1500 ms after the target appeared, after the saccade to it, so the frames show fixation. On 10 trials per block the target then changed colour, and the participant pressed the space bar.</p>\n<h2>Files</h2>\n<p>Each collection is packaged in two forms. Each form is split by participant into self-contained zip archives of about 10 GB, and an index CSV lists which archive holds each participant.</p>\n<ul>\n<li>Raw videos (saccadejs-training-videos-01&hellip;05.zip, saccadejs-heldout-videos-01&hellip;02.zip; 64.5 GB): the trial videos as recorded, laid out as &lt;collection&gt;/&lt;participant&gt;/&lt;trial&gt;.webm. Video file names give the target position in percent of the screen: &lt;participant&gt;_&lt;x&gt;_&lt;y&gt;.webm in the training set, &lt;participant&gt;_&lt;phase&gt;_&lt;x&gt;_&lt;y&gt;.webm in the held-out set. Videos are H.264 or VP8, depending on the participant's browser. Most are 640 &times; 480.</li>\n<li>Eye crops and landmarks (saccadejs-training-eye-crops-01&hellip;04.zip, saccadejs-heldout-eye-crops-01.zip; 40.3 GB): one NumPy .npz file per participant, &lt;collection&gt;/&lt;participant&gt;.npz. Every frame of every video was decoded and run through MediaPipe Face Mesh with refined eye and iris landmarks. For each frame in which a face was found, the file holds:\n<ul>\n<li>a 144 &times; 36 grayscale image of both eyes, contrast-equalized with CLAHE: the SaccadeJS model's input</li>\n<li>the 478 landmarks</li>\n<li>the frame's timestamp, the crop's size in camera pixels, its sharpness, brightness and contrast, and each eye's aspect ratio</li>\n</ul>\n</li>\n<li>Per-trial arrays give each trial's target position, phase and frame count. eye-crops-README.txt defines every array.</li>\n<li>participants.csv: one row per participant, with collection, trial and frame counts, self-reported webcam type and glasses, browser window size, the videos' codec, frame size, frame rate and clip length, and the participant's median recording conditions (eye-crop size, brightness, contrast, noise, sharpness, eye aspect ratio, blink rate, head position, movement and pose).</li>\n</ul>\n<p>Participants are identified only by the experiment's random 8-character code, which is the same across all files.</p>\n<h2>Consent</h2>\n<p>Participants were told three times that their recordings would be made public: in the study description, in the instructions, where they had to affirmatively consent before the study began, and at the end of the session, where they had to affirmatively consent to include their data after it was recorded. Only those who agreed and whose every trial had a usable video are included.</p>\n<h2>Code</h2>\n<p>The preprocessing and packaging code is in jspsych/eye-tracking, and the SaccadeJS library is in jspsych/saccadejs.</p>",
+      "fileCount": 0,
+      "knownTotalBytes": 0,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "20112380",
+      "doi": "10.5281/zenodo.20112380",
+      "url": null,
+      "title": "Chewing event detection dataset: 3D facial landmarks and sEMG-derived labels",
+      "queryHits": [
+        "face mesh",
+        "3D facial"
+      ],
+      "publicationDate": "2026-05-10",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Giulietti, Nicola",
+        "Massotti, Carlotta",
+        "Giberti, Hermes"
+      ],
+      "description": "<p>This dataset contains processed frame-wise data associated with the study &ldquo;A video-based measurement framework for chewing event detection using 3D facial landmark dynamics and sEMG-based reference annotation&rdquo;.</p>\n<p>The release includes 3D facial landmark sequences extracted from frontal videos using MediaPipe Face Mesh and synchronized binary chewing labels derived from bilateral anterior temporalis surface electromyography. Each CSV file corresponds to one acquisition/session and contains 468 landmarks with x, y, and z coordinates, plus a binary chewing_label column. Rows correspond to video frames in temporal order.</p>\n<p>The dataset is intended to support reproducibility of the preprocessing, temporal-window generation, and chewing-event detection workflow described in the associated manuscript. Raw facial videos are not included for privacy reasons. Example Python code is provided to load the CSV files, reshape the landmark coordinates, extract the labels, and generate causal temporal windows.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 800486073,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "dataset.zip",
+          "sizeBytes": 800486073,
+          "checksum": "md5:c875472c4838a5d2ae4cd83d4b2768e5"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "25622752",
+      "doi": "10.5281/zenodo.25622752",
+      "url": null,
+      "title": "Face-span measurements for distance-dependent cursor gain in camera-based head pointing (Mistey)",
+      "queryHits": [
+        "face mesh"
+      ],
+      "publicationDate": "2026-12-25",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "mit-license",
+      "creators": [
+        "Roy, Partho Protim",
+        "Tiwari, Shivam"
+      ],
+      "description": "<p><span>Landmark measurements supporting the paper \"A Multimodal Integrated AI Framework for Accessibility Enhancement of Disabled Individuals through Human&ndash;Computer Interaction\" (FTNCT-09, Procedia Computer Science). One author sat still in front of a laptop webcam (HP Wide Vision HD Camera, 640 &times; 480 px) at 60, 75, 90, 105 and 120 cm, and at 60 cm while still, speaking and opening the mouth; 150 frames per run. Each CSV gives the MediaPipe Face Mesh eye-corner span (landmarks 33&ndash;263), face-oval width (234&ndash;454), nose position and the distance-correction scale. results.json is the summary used in the paper; measure.py is the capture and analysis script. Only landmark coordinates were stored; no images or video were recorded. No disabled person took part.</span></p>",
+      "fileCount": 12,
+      "knownTotalBytes": 459592,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "24577462",
+      "doi": "10.5281/zenodo.24577462",
+      "url": null,
+      "title": "CLAPE: A Validated Multimodal Dataset for Physiological Student Engagement Prediction Using Low-Cost RGB Webcam-Based Pupil Variation and Contextual Learner Characteristics",
+      "queryHits": [
+        "face mesh"
+      ],
+      "publicationDate": "2026-11-27",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Singh, Simranjit"
+      ],
+      "description": "<div class=\"qMYqUG_convSearchResultHighlightRoot\">\n<div class=\"\">\n\n\n<div class=\"text-base my-auto mx-auto pb-15 [--thread-content-margin:var(--thread-content-margin-xs,calc(var(--spacing)*4))] @w-sm/main:[--thread-content-margin:var(--thread-content-margin-sm,calc(var(--spacing)*6))] @w-lg/main:[--thread-content-margin:var(--thread-content-margin-lg,calc(var(--spacing)*16))] px-(--thread-content-margin)\">\n<div class=\"[--thread-content-max-width:40rem] @w-lg/main:[--thread-content-max-width:48rem] mx-auto max-w-(--thread-content-max-width) flex-1 group/turn-messages focus-visible:outline-hidden relative flex w-full min-w-0 flex-col agent-turn\">\n<div class=\"flex max-w-full flex-col gap-4 grow\">\n<div class=\"min-h-8 text-message relative flex w-full flex-col items-end gap-2 text-start break-words whitespace-normal outline-none keyboard-focused:focus-ring [.text-message+&amp;]:mt-1\">\n<div class=\"flex w-full flex-col gap-1 empty:hidden\">\n<div class=\"markdown prose dark:prose-invert wrap-break-word w-full light markdown-new-styling\">\n<p class=\"PDq2pG_selectionAnchorContainer\">The CLAPE (Contextual Learner Attributes and Pupil Engagement) dataset is a validated multimodal educational dataset designed to support research on physiological student engagement using low-cost, non-invasive RGB webcam technology. The dataset integrates physiological pupil variation measurements with demographic, academic, anthropometric, behavioural, lifestyle, and cultural learner characteristics collected under standardized educational settings.</p>\n<p>The dataset comprises 272 unique undergraduate participants enrolled in Computer Science and related programmes at Amity University Punjab, India. Data collection was conducted through eight standardized laboratory-based experimental sessions, with 34 participants attending each session, resulting in a total of 272 unique participant records. Each participant contributed data during a single experimental session.</p>\n<p>All sessions followed an identical experimental protocol to ensure consistency and reproducibility. Four sessions were conducted in English and four in Hindi, with all participants receiving the same 30-minute Database Management Systems (DBMS) lecture delivered by the same instructor under controlled indoor lighting conditions.</p>\n<p>Before each lecture, a 60-second baseline pupil recording was obtained, followed by continuous real-time pupil monitoring using a minimum 5 MP RGB webcam. Physiological data acquisition was performed using MediaPipe Face Mesh and OpenCV-based pupil localization, integrated within a customized Student Experiment Portal, while a secure Teacher Dashboard stored and managed raw and processed experimental data.</p>\n<p>The dataset includes comprehensive learner metadata, encompassing demographic information, academic performance, height, weight, body mass index (BMI), parental education, newspaper reading frequency, religious reading habits, worship frequency, cultural participation, sleep duration, breakfast status, exercise habits, vision-related information, computer learning interest, and other contextual learner characteristics. Additionally, the dataset provides validated engineered indices, including the Academic Score History (ASH), Awareness Exposure Index (AEI), Cultural Expression Index (CEI), Ritual Participation Index (RPI), and Contextual Influence Score (CIS).</p>\n<p>Physiological engagement is operationalized using participant-specific baseline-normalized pupil variation. A participant is classified as physiologically engaged when pupil variation remains at least 1.25% above the individualized baseline threshold for 12 minutes or more during the 30-minute lecture. The engagement criterion was established through statistical validation and repeated experimental analyses to ensure reproducibility and interpretability.</p>\n<p>The repository includes the processed dataset, metadata, variable dictionary, participant questionnaire, experimental protocol, ethics approval documentation, benchmark machine learning results, Student Experiment Portal, Teacher Dashboard, and supporting documentation required for reproducible research.</p>\n<p>The CLAPE dataset is intended to support research in educational data mining, learning analytics, physiological computing, multimodal learning analytics, computer vision, explainable artificial intelligence, human&ndash;computer interaction, and machine learning. It provides an openly accessible benchmark resource for developing, validating, benchmarking, and comparing computational methods for physiological student engagement prediction while promoting transparency, reproducibility, and reuse within the educational AI research community.</p>\n<p>This version correctly reflects the study design of 272 unique participants distributed across eight laboratory sessions, rather than repeated observations from the same 34 participants.</p>\n</div>\n</div>\n</div>\n</div>\n<div class=\"mt-3 w-full empty:hidden\">&nbsp;</",
+      "fileCount": 1,
+      "knownTotalBytes": 101348,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "19040257",
+      "doi": "10.5281/zenodo.19040257",
+      "url": null,
+      "title": "Physio-HRC 1.0: A Multimodal Dataset on Cognitive Load and Trust across Different Human-Robot Collaboration Scenarios",
+      "queryHits": [
+        "face mesh"
+      ],
+      "publicationDate": "2026-03-15",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "García Cárdenas, Juan José",
+        "Tapus, Adriana"
+      ],
+      "description": "<p><strong>Physio-HRC 1.0</strong> is an open, multimodal dataset that connects physiological signals with measures of mental workload and trust during human–robot interaction in teleoperation tasks.</p>\n\n<p>The dataset was collected from <strong>112 participants</strong> across <strong>four experimental studies</strong> involving:</p>\n<ol>\n<li>Guiding a simulated quadruped robot (Unitree Go2) across terrains of varying difficulty in NVIDIA Isaac Gym</li>\n<li>Controlling a UR5 robotic arm mounted on a Husky mobile platform with either limited or assisted camera views</li>\n<li>Repeating the same task while introducing robot errors at varying autonomy levels</li>\n<li>Remotely operating a Franka Panda arm from another country using a joystick, touchscreen interface, or one-click autonomous mode</li>\n</ol>\n\n<p>Throughout each trial, multiple data streams were recorded:</p>\n<ul>\n<li><strong>Eye-blink activity</strong> (MediaPipe Face Mesh, ~10 Hz)</li>\n<li><strong>Facial temperature</strong> — nose, cheeks, forehead ROIs (Optris PI 640i thermal camera)</li>\n<li><strong>Skin conductance (GSR)</strong> and <strong>PPG</strong> (Shimmer3 GSR+, 128 Hz)</li>\n<li><strong>NASA-TLX</strong> workload self-reports</li>\n<li><strong>Trust Perception Scale-HRI</strong> questionnaires</li>\n<li><strong>Task performance</strong> metrics (success rate, completion time, task-specific measures)</li>\n</ul>\n\n<p><strong>Five experiments are included:</strong></p>\n<table>\n<tbody><tr><th>Experiment</th><th>Robot</th><th>N</th><th>Conditions</th></tr>\n<tr><td>1. Mobile Manipulation with AI Guidance</td><td>UR5 on Husky</td><td>18</td><td>3 guidance levels</td></tr>\n<tr><td>2. Cross-Border Teleoperation</td><td>Franka Panda</td><td>22</td><td>3 interface types</td></tr>\n<tr><td>3. Legged Robot Simulation</td><td>Unitree Go2</td><td>25</td><td>4 terrains × 2 stages</td></tr>\n<tr><td>4. Autonomy &amp; System Errors</td><td>UR5 on Husky</td><td>19</td><td>3 autonomy/error levels</td></tr>\n<tr><td>5. Information Loss &amp; Guidance</td><td>UR5 on Husky</td><td>28</td><td>3 feedback levels</td></tr>\n</tbody></table>\n\n<p>All data are fully de-identified following GDPR. Ethics approvals from Bristol Robotics Laboratory (Ref. BRL-25-04) and ENSTA Paris.</p>\n\n<p>See the included <code>README.md</code>, <code>dataset_metadata.json</code>, and <code>sensor_metadata.json</code> for full documentation.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 45732484,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "PhysioHRC_1.0.zip",
+          "sizeBytes": 45732484,
+          "checksum": "md5:edeec6ca02e06e3e2a05dd636f443ff7"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "16621998",
+      "doi": "10.5281/zenodo.16621998",
+      "url": null,
+      "title": "Dataset for \"Robust and quality-preserving 4D data watermarking for copyright protection\"",
+      "queryHits": [
+        "facial mesh",
+        "4D facial",
+        "3D facial"
+      ],
+      "publicationDate": "2025-07-30",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Gul, Ertugrul",
+        "Toprak, Ahmet Nusret",
+        "Tam, Gary KL"
+      ],
+      "description": "<p>This dataset contains a 4D facial sequence captured using a 3dMD system, designed to support research in dynamic 3D mesh and texture image watermarking. The sequence features a native Turkish speaker articulating the sentence&nbsp;<em>\"T&uuml;rkiye, d&ouml;rt mevsimin belirgin olarak yaşandığı bir &uuml;lkedir\"</em>, and includes 3D mesh frames and corresponding texture images captured at 48 frames per second.</p>\n<p>The dataset consists of:</p>\n<ul>\n<li>\n<p>433 frames of 3D facial mesh data in OBJ format</p>\n</li>\n<li>\n<p>433 corresponding texture images</p>\n</li>\n<li>corresponding audio data</li>\n</ul>\n<p>This dataset was developed to facilitate experimentation, benchmarking, and reproducibility in the domain of 4D watermarking.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 1155412143,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "4D Face Sequence Dataset for Watermarking.zip",
+          "sizeBytes": 1155412143,
+          "checksum": "md5:190e30d71290d942c820a2771882e9e3"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "10283316",
+      "doi": "10.5281/zenodo.10283316",
+      "url": null,
+      "title": "Seita",
+      "queryHits": [
+        "face scan"
+      ],
+      "publicationDate": "2021-12-17",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "turunmuseokeskus"
+      ],
+      "description": "FI: Wäinö Aaltonen: Seita, 1961, kullattu puu, korkeus 58 cm. \nSeita-veistos kuuluu Aaltosen myöhäistuotannon helmiin. Sen nimi viittaa saamelaiskulttuuriin ja pyhiin luontokohteisiin. Teos tunnetaan myös nimellä Kasvot.\n\nEN: Wäinö Aaltonen: Seita, 1961, gilded wood, height 1'11\"/58cm.\nSeita is one of the greatest pieces of Aaltonen's late production. The name Seita is a reference to Sámi culture and sacred natural sites. The sculpture is also known as \"The Face\"\n\nScan: Artec Leo\n\nPhotogrammetry and textures: Reality Capture\n\nModel and texture cleaning: Blender\n\nRoughness maps etc: Materialize\n\nSource: Objaverse 1.0 / Sketchfab",
+      "fileCount": 6,
+      "knownTotalBytes": 37495960,
+      "imageFiles": [
+        {
+          "path": "thumb2.jpeg",
+          "sizeBytes": 34394,
+          "checksum": "md5:f30b0a079f86da2c578d979d7ac05668"
+        },
+        {
+          "path": "thumb1.jpeg",
+          "sizeBytes": 68535,
+          "checksum": "md5:54651e897eb38b858b366d31162c1ab4"
+        },
+        {
+          "path": "thumb3.jpeg",
+          "sizeBytes": 5668,
+          "checksum": "md5:bcaf6de07069d23591c6c16c65fe3f47"
+        },
+        {
+          "path": "thumb4.jpeg",
+          "sizeBytes": 1158,
+          "checksum": "md5:5b62fe7c5ef72a2e2117336c529f3db3"
+        },
+        {
+          "path": "thumb0.jpeg",
+          "sizeBytes": 271341,
+          "checksum": "md5:92f986d76a7a926cfe0986b5367a5c60"
+        }
+      ],
+      "videoFiles": [],
+      "geometryFiles": [
+        {
+          "path": "a32b9ddc1e2a42468cc6df229647d6d9.glb",
+          "sizeBytes": 37114864,
+          "checksum": "md5:40adbb75f775c01005808dfff99f8cb8"
+        }
+      ],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "24743613",
+      "doi": "10.5281/zenodo.24743613",
+      "url": null,
+      "title": "eSIM Network Atlas: SIM registration laws by country and eSIM networks",
+      "queryHits": [
+        "face scan"
+      ],
+      "publicationDate": "2026-12-02",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "PikaSim"
+      ],
+      "description": "<p>Sourced, dated rules on local SIM card registration (ID, ID plus fingerprint or face scan, or none) for 142 countries, plus VPN legality, telecom data retention and data protection law where a sourced answer exists. Also the mobile networks that issue travel eSIMs, their owners (company statements and government records, linked) and the countries where their traffic reaches the internet.</p><p>Every fact carries its source URLs and the date it was last checked. Browse it at <a href=\"https://pikasim.com/sim-registration-laws-by-country\">pikasim.com/sim-registration-laws-by-country</a> and <a href=\"https://pikasim.com/esim-networks\">pikasim.com/esim-networks</a>; method at <a href=\"https://pikasim.com/esim-networks/method\">pikasim.com/esim-networks/method</a>.</p><p>Published by PikaSim, which sells travel eSIMs.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 103760,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "codebruinc/esim-network-atlas-v2026.12.02.zip",
+          "sizeBytes": 103760,
+          "checksum": "md5:d247e402791893f64744c1953035b65a"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "16939726",
+      "doi": "10.5281/zenodo.16939726",
+      "url": null,
+      "title": "HTX Referral Code TOPTOP – Claim 1,500 USDT Bonus & 50% Fee Discount Today",
+      "queryHits": [
+        "facial scan"
+      ],
+      "publicationDate": "2025-08-25",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Code, TOPTOP"
+      ],
+      "description": "<h1>HTX Referral Code TOPTOP &ndash; Claim 1,500 USDT Bonus &amp; 50% Fee Discount Today</h1>\n<p dir=\"ltr\">Unlocking unparalleled value in the cryptocurrency market starts with the right access, and the HTX Referral Code TOPTOP is your key to an extraordinary welcome. This exclusive code grants new users a promotion up to 1,500 USDT and a discount up to 50% on trading fees, instantly enhancing your trading journey on one of the world's leading crypto exchanges. Whether you're a seasoned trader or just beginning your foray into digital assets, leveraging the HTX referral code TOPTOP ensures you begin with a significant advantage, setting you up for success from day one.</p>\n<h3>What is an HTX Referral Code and How Does it Work?</h3>\n<p dir=\"ltr\">An HTX referral code is a unique identifier that allows new users to register on the HTX platform while simultaneously gaining access to special promotional benefits. Its fundamental purpose is to attract new members to the exchange by offering incentives that enhance their initial experience. When you register using an HTX referral code, you essentially enter into a promotional agreement where both you, the new user, and sometimes the referrer, benefit. The mechanism is straightforward: during the sign-up process, you'll be prompted to enter the code. Once successfully applied, it unlocks specific bonuses, such as trading fee discounts or welcome rewards, making your entry into crypto trading more advantageous. This system serves as a gateway to exclusive perks designed to give new users a head start on the HTX platform.</p>\n<h3>What is the Best HTX Referral Code in 2025? (Spoiler: It's TOPTOP!)</h3>\n<p dir=\"ltr\">In the dynamic world of cryptocurrency, finding the best promotional offer can significantly impact your trading profitability and overall experience. As we look towards 2025, the HTX Referral Code TOPTOP clearly stands out as the optimal choice for new users. This crucial section will directly address why this specific HTX referral code is positioned as the most advantageous. Unlike other potential codes that might offer limited benefits, TOPTOP is designed to provide maximum value. It delivers a generous promotion up to 1,500 USDT in welcome bonuses and an unparalleled discount up to 50% on trading fees. These superior benefits are exclusively linked to the HTX Referral Code TOPTOP, ensuring that users who choose this path receive a comprehensive and substantial head start on their crypto trading journey.</p>\n<h3>How to Claim Your HTX Referral Code Bonus with TOPTOP</h3>\n<p dir=\"ltr\">Claiming your exclusive bonuses with the HTX Referral Code TOPTOP is a straightforward process designed to get you trading with an advantage as quickly as possible. This section provides a clear, step-by-step guide on the registration process on HTX, specifically detailing how to input the HTX referral code TOPTOP to ensure you successfully receive all advertised promotions and discounts. Adhering to these steps is vital for user experience and conversion, guaranteeing you don't miss out on any of the fantastic benefits.</p>\n<h2>Step-by-Step Guide to Applying Your HTX Referral Code</h2>\n<p dir=\"ltr\">To begin your enhanced crypto journey with HTX and claim your benefits using the HTX Referral Code TOPTOP, follow these simple, detailed steps:</p>\n<ol>\n<li>\n<p dir=\"ltr\">Visit the HTX Registration Page: Start by navigating to the official HTX registration page. For direct access and to ensure the referral code is pre-filled, use this dedicated link: <a href=\"https://www.htx.com.ve/invite/en-us/1h?invite_code=toptop\">https://www.htx.com.ve/invite/en-us/1h?invite_code=toptop</a>.</p>\n</li>\n<li>\n<p dir=\"ltr\">Choose Your Registration Method: You can sign up using either your email address or mobile phone number. Select your preferred method.</p>\n</li>\n<li>\n<p dir=\"ltr\">Enter Your Details: Provide the necessary information, such as your email or phone number, and create a strong, secure password.</p>\n</li>\n<li>\n<p dir=\"ltr\">Input the HTX Referral Code: Look for the \"Referral Code\" or \"Invitation Code\" field. It should automatically be populated with TOPTOP if you used the provided link. If not, manually enter TOPTOP into this field to ensure your eligibility for the exclusive bonuses.</p>\n</li>\n<li>\n<p dir=\"ltr\">Agree to Terms and Conditions: Read and accept HTX's User Agreement and Privacy Policy.</p>\n</li>\n<li>\n<p dir=\"ltr\">Complete Registration: Click on the \"Sign Up\" or \"Register\" button to finalize your account creation. You might need to complete a quick captcha or email/SMS verification.</p>\n</li>\n</ol>\n<h2>Verifying Your Account and Activating Your HTX Referral Code Benefits</h2>\n<p dir=\"ltr\">After successfully registering with the HTX Referral Code TOPTOP, the next crucial step is to verify your account to fully unlock and activate your promotion up to 1,500 USDT and discount up to 50% trading fee. This process is known as Know Your Customer (KYC) verification and is a standa",
+      "fileCount": 1,
+      "knownTotalBytes": 1743443,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "15676042",
+      "doi": "10.5281/zenodo.15676042",
+      "url": null,
+      "title": "Ear morphology in the Damaraland mole-rat, Fukomys damarensis (Rodentia: Bathyergidae)",
+      "queryHits": [
+        "head scan"
+      ],
+      "publicationDate": "2025-06-16",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Mason, Matthew James"
+      ],
+      "description": "<p>This data-set of 8-bit JPEG files represents CT scans of the basicrania of four <em>Fukomys damarensis </em>mole-rats (DMR0, DMR1, DMR2, DMR3), a whole head scan of DMR1, and a collective scan of the isolated ear regions of three <em>Heterocephalus glaber</em> specimens (NMR1, NMR7 and NMR9). Each folder includes a CT parameter settings text file (.xtekct or .log) which contains the voxel size.</p>\n<p>The DMR scans are of ex-experimental animals from the colony at the University of Illinois in Chicago. The skulls are damaged. The NMR specimens were also from ex-experimental animals, in this case from colonies at the University of Cambridge, UK.&nbsp;</p>\n<p>These CT scans were made by John Peacock (DMR scans) and Matthew J. Mason (NMR scan) as part of a project entitled \"Ear morphology in the Damaraland mole-rat, <em>Fukomys damarensis</em> (Rodentia: Bathyergidae)\". An original journal article of this title has been published in the journal <em>Mammalian Biology</em> (below). Further details of these specimens and the scans made are available in that paper.</p>\n<p>Peacock, J., Smith, E.S., Park, T.J. &amp; Mason, M.J. (2026) Ear morphology in the Damaraland mole-rat,&nbsp;<em>Fukomys damarensis</em>&nbsp;(Rodentia: Bathyergidae).&nbsp;<em>Mammalian Biology&nbsp;</em><strong>106</strong>: 259-268.&nbsp;<a href=\"https://doi.org/10.1007/s42991-025-00510-1\">https://doi.org/10.1007/s42991-025-00510-1</a></p>",
+      "fileCount": 6,
+      "knownTotalBytes": 20597489842,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "DMR1 head.zip",
+          "sizeBytes": 520151229,
+          "checksum": "md5:1ff5a08841158171dc4b53453f533d30"
+        },
+        {
+          "path": "NMR1 7 and 9 bullae.zip",
+          "sizeBytes": 7655633006,
+          "checksum": "md5:cfddb5bd0c14cddee2bea0c546679053"
+        },
+        {
+          "path": "DMR0 basicranium.zip",
+          "sizeBytes": 3467462260,
+          "checksum": "md5:a069448926e99f9cc1a127cb0b004bfc"
+        },
+        {
+          "path": "DMR1 basicranium.zip",
+          "sizeBytes": 4146275057,
+          "checksum": "md5:89834199acb7a1e0b393f29236c1864d"
+        },
+        {
+          "path": "DMR2 basicranium.zip",
+          "sizeBytes": 3089019158,
+          "checksum": "md5:100e906b10f4de8191335900f5a85e94"
+        },
+        {
+          "path": "DMR3 basicranium.zip",
+          "sizeBytes": 1718949132,
+          "checksum": "md5:6d04e6998a8893bbac95235201de07a7"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "23806985",
+      "doi": "10.5281/zenodo.23806985",
+      "url": null,
+      "title": "OPM-Coreg GUI Tutorial Dataset 01",
+      "queryHits": [
+        "head scan"
+      ],
+      "publicationDate": "2026-10-30",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Phalke, Kiran",
+        "Cook, Harry",
+        "Kowalczyk, Anna"
+      ],
+      "description": "<p>The dataset is primarily used in the usage tutorial of OPM-Coreg GUI.</p>\n<p>It contains following files :<br>1. OPM-MEG raw measurement file (.fif)<br>2. Participant 3D head scan (.ply)<br>3. Participant 3D master scan (.ply)<br>4. Helmet landmark points (.csv)<br>5. Scalp surface generated from anatomical MRI (.stl)<br>6. Estimated fiducials coordinates (.fif)</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 63047600,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "opm_coreg_gui_tutorial_dataset_01_fieldline_system.zip",
+          "sizeBytes": 63047600,
+          "checksum": "md5:184430041df8507a57c7e99e56949e9f"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "23729269",
+      "doi": "10.5281/zenodo.23729269",
+      "url": null,
+      "title": "Full-sphere emission and reception directivities of seven echolocating bat species",
+      "queryHits": [
+        "head mesh"
+      ],
+      "publicationDate": "2026-10-28",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Steckel, Jan"
+      ],
+      "description": "<p>Simulated far-field emission and reception directivities of seven echolocating bat species from three families: <em>Phyllostomus discolor</em>, <em>Micronycteris microtis</em> (spelled <em>microtus</em> in the file names), <em>Macrophyllum macrophyllum</em>, <em>Rhinolophus rouxii</em>, <em>Rhinolophus formosae</em>, <em>Eptesicus fuscus</em> and <em>Myotis daubentonii</em>.</p>\n<p>For each species, the record contains:</p>\n<ul>\n<li>a clean, closed head mesh derived from a micro-CT scan of one preserved specimen;</li>\n<li>the landmarks of the ear canal entrances and of the nostrils or the mouth;</li>\n<li>the complex transfer functions of both ears and of the emitter on the full sphere (2.5 degree grid), from 20 to 160 kHz in 0.5 kHz steps, as HDF5, SOFA and MATLAB (.mat) files;</li>\n<li>the transfer functions of up to four alternative ear positions and nostril pairs;</li>\n<li>a skeleton (rig) with which the pinnae and the noseleaf can be posed and simulated again.</li>\n</ul>\n<p>The responses of the ears and of the nasal emitters were computed with a boundary element method (Burton-Miller formulation, GPU implementation) that was verified against NumCalc (Mesh2HRTF) and against analytical solutions. The emitters of the two mouth-emitting species are analytical pistons calibrated to field measurements, with a wide-beam alternative. Meshes, landmarks and directivities share one coordinate frame.</p>\n<p>Each species folder is packed as one zip archive. README.md describes the files, the conventions (frame, directions, referencing, time convention), the provenance of the specimens and meshes, and the metadata that are not available. checksums.txt lists the SHA-256 checksums of the unpacked files. code.zip contains a Python module and Python and MATLAB examples to load the data, interpolate to any direction, compute impulse responses, rotate the head, simulate echoes, and pose the heads.</p>\n<p>The dataset is described in a Data Descriptor (see related works). The code that produced it is archived separately.</p>\n<p>Provenance: The head meshes are legacy meshes from the archive of the University of Antwerp. They are released to preserve them and to make the most of this resource for future research. The meshes in this record are new, cleaned remeshes of the original CT surfaces.</p>",
+      "fileCount": 16,
+      "knownTotalBytes": 3395803001,
+      "imageFiles": [],
+      "videoFiles": [
+        {
+          "path": "supplementary_video_1.mp4",
+          "sizeBytes": 60946652,
+          "checksum": "md5:264e8170675ca56b8e91d04eb92fe31f"
+        }
+      ],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "bat_ertf_code-1.0.0.zip",
+          "sizeBytes": 29536337,
+          "checksum": "md5:2d05bf72a2dfd5a3c3a6d53a25108ea2"
+        },
+        {
+          "path": "code.zip",
+          "sizeBytes": 79488,
+          "checksum": "md5:17cb8905d3759239aa09f669b64607e7"
+        },
+        {
+          "path": "Myotis_daubentonii.zip",
+          "sizeBytes": 506369415,
+          "checksum": "md5:b639d89c73d073b03216d45b37e6d667"
+        },
+        {
+          "path": "Rhinolophus_rouxii.zip",
+          "sizeBytes": 485239777,
+          "checksum": "md5:cc6fc09a5a9c692f361e27d1d0858c98"
+        },
+        {
+          "path": "Micronycteris_microtus.zip",
+          "sizeBytes": 484719839,
+          "checksum": "md5:c77987fe3482743967920c00c5c15cc6"
+        },
+        {
+          "path": "Eptesicus_fuscus.zip",
+          "sizeBytes": 508265226,
+          "checksum": "md5:5f67959781a32a0670af31ab41307cb8"
+        },
+        {
+          "path": "Macrophyllum_macrophyllum.zip",
+          "sizeBytes": 483987449,
+          "checksum": "md5:4ef55518283be148d178259a55a2a5c1"
+        },
+        {
+          "path": "Rhinolophus_formosae.zip",
+          "sizeBytes": 401785478,
+          "checksum": "md5:0dacd1837e6fa8bd5e268219dddd1cc3"
+        },
+        {
+          "path": "Phyllostomus_discolor.zip",
+          "sizeBytes": 434839316,
+          "checksum": "md5:2293768ce99d34aa155d745fba629d23"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "23511725",
+      "doi": "10.5281/zenodo.23511725",
+      "url": null,
+      "title": "CHARM head models of 100 Human Connectome Project subjects with a mesh-resolution ladder, as HDF5 files for cuNIBS",
+      "queryHits": [
+        "head mesh"
+      ],
+      "publicationDate": "2026-10-20",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Achanta, Sriman",
+        "Hadimani, Ravi L."
+      ],
+      "description": "<p>Tetrahedral head models of 100 Human Connectome Project (HCP) Young Adult subjects, built for finite-element simulation of transcranial magnetic stimulation, with a series of remeshed versions of one subject for mesh-convergence studies. The files are the data used by the cuNIBS manuscripts and benchmark suite.</p>\n<p>The subjects are the 100 HCP S1200 subjects selected by Berger et al. (2025). We segmented each subject's T1-weighted and T2-weighted scans, taken from the scans Berger et al. distribute, with SimNIBS 4.6 CHARM at default settings, without manual correction. The one non-default setting is --forceqform, which the HCP scans need because their qform and sform orientations disagree. The meshes have 3.94 to 5.53 million tetrahedra (median 4.79 million) and carry all nine CHARM tissue tags.</p>\n<p>Contents:</p>\n<ul>\n<li>subjects/&lt;id&gt;.h5: one head mesh per subject, with its EEG cap positions. The ID is the HCP subject ID.<br>ladder/&lt;id&gt;_s&lt;NNN&gt;.h5: one subject remeshed at eight resolutions from 1.71 to 21.2 million tetrahedra. Every element length is scaled by NNN/100.<br>Format: HDF5 files written by HeadMesh.save in cuNIBS, uncompressed. The tissue tags follow CHARM and are stored with the mesh.</li>\n</ul>\n<p>The meshes are derived from HCP data and carry no names or other identifying information beyond the HCP subject ID. Use is subject to the HCP Open Access Data Use Terms, in addition to the CC BY 4.0 license.</p>\n<p>Software: cuNIBS (<a href=\"https://github.com/vcubiomag/cunibs\">https://github.com/vcubiomag/cunibs</a>). The code release that reproduces the manuscripts' results is v0.5.0 (DOI to be added).</p>\n<p>Acknowledgement: Data were provided by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657), funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research, and by the McDonnell Center for Systems Neuroscience at Washington University. Those awards funded the acquisition of the data and not this work.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 9892448477,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "heads.tar.gz",
+          "sizeBytes": 9892448477,
+          "checksum": "md5:98f61463c791e68c908e686bd9a96c6f"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "10275614",
+      "doi": "10.5281/zenodo.10275614",
+      "url": null,
+      "title": "Data for \"Multi-scale model of axonal and dendritic polarization by transcranial direct current stimulation in realistic head geometry\"",
+      "queryHits": [
+        "head mesh"
+      ],
+      "publicationDate": "2023-12-06",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Aberra, Aman",
+        "Wang, Ruochen",
+        "Grill, Warren",
+        "Peterchev, Angel"
+      ],
+      "description": "<p>Neural and FEM E-field simulation data generated for Aberra AS, Wang R, Grill WM, Peterchev AV. (2023). \"Multi-scale model of axonal and dendritic polarization by transcranial direct current stimulation in realistic head geometry\". <i>Brain Stimulation</i>. Dataset includes:</p><ul><li><i>cell_data/ </i>- Coordinates and morphology information&nbsp;for all&nbsp;model neurons</li><li><i>nrn_sim_data/</i> - Polarization data from NEURON simulations for all 25 model neurons included in the study, either in response to uniform E-field or tDCS.</li><li><i>layer_data/ - </i>surface meshes used for placing and orienting neuron models and corresponding sampling grids for CNNs</li><li><i>simnibs/</i> - E-field simulation and head mesh data generated within SimNIBS simulation environment</li></ul><p>To generate figures using these data, use the matlab code stored in the tDCSsim_Aberra2023 repository (https://github.com/Aman-A/tDCSsim_Aberra2023)&nbsp;</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 6626962607,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "tDCSsim_Aberra2023_data.zip",
+          "sizeBytes": 6626962607,
+          "checksum": "md5:f189c63a76ae08c21302281a024269ad"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "1313709",
+      "doi": "10.5281/zenodo.1313709",
+      "url": null,
+      "title": "Neonate head mesh for Electrical Impedance Tomography - coarse",
+      "queryHits": [
+        "head mesh"
+      ],
+      "publicationDate": "2018-07-17",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Avery James"
+      ],
+      "description": "<p>A head mesh for EIT made by&nbsp;https://github.com/EIT-team/Mesher for&nbsp;https://github.com/EIT-team/PEITS.</p>\n\n<p>This archive is used for Travis CI</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 18314970,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "NNmesh_small.tar.gz",
+          "sizeBytes": 18314970,
+          "checksum": "md5:b58b360fe479a67d937c68146ee40f1f"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "23350484",
+      "doi": "10.1016/j.eswa.2020.114179",
+      "url": null,
+      "title": "LIBRAS-UFOP: A Multimodal Brazilian Sign Language Dataset of Minimal Pairs",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2021-04-01",
+      "resourceType": "dataset",
+      "accessRight": "restricted",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Ramírez Cerna, Lourdes",
+        "Escobedo Cardenas, Edwin"
+      ],
+      "description": "<h2>Dataset Description</h2>\n<p>LIBRAS-UFOP is a multimodal Brazilian Sign Language (Libras) dataset designed to support research in sign language recognition, gesture recognition, computer vision, and multimodal machine learning.</p>\n<p>The dataset was introduced in the article&nbsp;<strong><em>A multimodal LIBRAS-UFOP Brazilian sign language dataset of minimal pairs using a Microsoft Kinect sensor</em>, published in <em>Expert Systems with Applications</em>, Volume 167 (2021), Article 114179.</strong></p>\n<p>The dataset contains <strong>3,040 annotated sign sequences representing 56 distinct signs</strong>, performed by five participants (three female and two male). The signs are organized into four categories based on the linguistic concept of minimal pairs, where visually similar signs differ in specific parameters such as hand configuration, movement, articulation point, or facial expression.</p>\n<p>The original data were captured using a Microsoft Kinect V1 sensor at 30 frames per second, providing RGB video, depth video, and 3D skeletal joint information.</p>\n<h2>Processed Dataset Release</h2>\n<p>This release provides a reorganized and processed distribution of the original LIBRAS-UFOP dataset.</p>\n<p>The processing includes:</p>\n<ul>\n<li>\n<p>Temporal segmentation of sign instances from the original recordings.</p>\n</li>\n<li>\n<p>Organization of samples by participant and sign class.</p>\n</li>\n<li>Standardization of class names according to the original publication.</li>\n<li>\n<p>Association of each segmented video with its corresponding skeletal frame data.</p>\n</li>\n<li>\n<p>A consistent directory structure intended to facilitate dataset loading, training, and evaluation.</p>\n</li>\n</ul>\n<h2>Dataset Characteristics</h2>\n<table>\n<tbody>\n<tr>\n<th>Property</th>\n<th>Description</th>\n</tr>\n<tr>\n<td>Sign language</td>\n<td>Brazilian Sign Language (Libras)</td>\n</tr>\n<tr>\n<td>Number of classes</td>\n<td>56</td>\n</tr>\n<tr>\n<td>Number of sign sequences in the original dataset</td>\n<td>3,040</td>\n</tr>\n<tr>\n<td>Number of participants</td>\n<td>5</td>\n</tr>\n<tr>\n<td>Female participants</td>\n<td>3</td>\n</tr>\n<tr>\n<td>Male participants</td>\n<td>2</td>\n</tr>\n<tr>\n<td>Categories</td>\n<td>4</td>\n</tr>\n<tr>\n<td>Original acquisition sensor</td>\n<td>Microsoft Kinect V1</td>\n</tr>\n<tr>\n<td>Original acquisition frame rate</td>\n<td>30 FPS</td>\n</tr>\n<tr>\n<td>Original modalities</td>\n<td>RGB, depth, and 3D skeleton</td>\n</tr>\n<tr>\n<td>Processed modalities</td>\n<td>Segmented video and corresponding skeleton files</td>\n</tr>\n<tr>\n<td>Annotation level</td>\n<td>Individual sign sequences</td>\n</tr>\n<tr>\n<td>Dataset organization</td>\n<td>Subject / class / sample</td>\n</tr>\n<tr>\n<td>Label reference</td>\n<td>Original publication, Table 2</td>\n</tr>\n</tbody>\n</table>\n<h2>Minimal-Pair Categories</h2>\n<p>The dataset is organized into four linguistic categories:</p>\n<p><strong>Category 1 (C1):</strong> Signs with the same movement and articulation point but different hand configurations.</p>\n<p><strong>Category 2 (C2):</strong> Signs with different movements but the same articulation point and hand configuration.</p>\n<p><strong>Category 3 (C3):</strong> Signs with the same movement and hand configuration but different articulation points.</p>\n<p><strong>Category 4 (C4):</strong> Signs involving facial expressions and similar movements.</p>\n<p>Some signs are shared between categories in the original classification scheme. Specifically, <em>Day 1</em> belongs to Categories 1 and 2, while <em>Close</em> belongs to Categories 2 and 4.</p>\n<h2>Recommended Applications</h2>\n<p>LIBRAS-UFOP can be used for:</p>\n<ul>\n<li>\n<p>Isolated sign language recognition.</p>\n</li>\n<li>\n<p>Skeleton-based action recognition.</p>\n</li>\n<li>\n<p>Video-based gesture classification.</p>\n</li>\n<li>\n<p>Multimodal feature extraction and fusion.</p>\n</li>\n<li>\n<p>Signer-independent model evaluation.</p>\n</li>\n<li>\n<p>Recognition of visually similar signs.</p>\n</li>\n<li>\n<p>Spatiotemporal representation learning.</p>\n</li>\n</ul>\n<h2>Dataset Access and Usage Agreement</h2>\n<p>Researchers interested in using the LIBRAS-UFOP dataset are requested to review and complete the&nbsp;<strong>Dataset Usage Agreement</strong>.</p>\n<p><strong>Agreement:</strong> <a href=\"https://docs.google.com/document/d/1AkoTPo8QFh2U-7PWdOJyKP8tLM4PF9u2/edit?usp=sharing&amp;ouid=106403407838314405346&amp;rtpof=true&amp;sd=true\">LIBRAS-UFOP Dataset Usage Agreement</a></p>\n<p>The completed and signed agreement should be sent to any of the following email addresses:</p>\n<ul>\n<li>\n<p><a href=\"mailto:edu.escobedo88@gmail.com\">edu.escobedo88@gmail.com</a></p>\n</li>\n<li>\n<p><a href=\"mailto:eescobed@ulima.edu.pe\">eescobed@ulima.edu.pe</a></p>\n</li>\n<li>\n<p><a href=\"mailto:lramirec@ulima.edu.pe\">lramirec@ulima.edu.pe</a></p>\n</li>\n</ul>\n<h2>Original Publication</h2>\n<p>Ramirez Cerna, L., Escobedo Cardenas, E., Garcia Miranda, D., Menotti, D., &amp; Camara-Chavez, G. (2021). <em>A multimodal LIBRAS-UFOP Br",
+      "fileCount": 0,
+      "knownTotalBytes": 0,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "20310208",
+      "doi": "10.5281/zenodo.20310208",
+      "url": null,
+      "title": "AI-SPEAK: Serbian Audio-Visual Facial Animation Dataset",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2026-05-20",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Stojicic, Nikola",
+        "Bosnjak, Milica",
+        "Petrovic, Tijana",
+        "Jovanovic, Iva",
+        "Suzic, Sinisa",
+        "Nosek, Tijana"
+      ],
+      "description": "<p>AI-SPEAK is a multimodal dataset specifically designed for speech-driven facial animation in the Serbian language. It contains synchronized audio (16 kHz) and 3D facial motion data (52 ARKit blendshape coefficients) captured at 60 fps.</p>\n<h3>Dataset Statistics</h3>\n<ul>\n<li>Language: Serbian (South Slavic)</li>\n<li>Speakers: 5 native speakers</li>\n<li>Total Duration: ~76 minutes (4,580 seconds)</li>\n<li>Total Utterances: 808</li>\n<li>Data Formats: .wav (audio), .csv (blendshapes), .xlsx (transcripts), .txt (alignments)</li>\n</ul>\n<h3>Phoneme Inventory</h3>\n<p>30 Serbian phonemes + silence token (sil), total 31 labels:<br>a, b, v, g, d, đ, e, ž, z, i, j, k, l, lj, m, n, nj, o, p, r, s, t, ć, u, f, h, c, č, dž, &scaron;, sil</p>\n<h3>Train/Validation Split</h3>\n<p>The dataset is split into training (626 utterances) and validation (182 utterances). For the 30 shared sentences recorded by all speakers, the first 20 per speaker are assigned to training and the remaining 10 to validation.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 329365682,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "AI-SPEAK_Serbian_Dataset.zip",
+          "sizeBytes": 329365682,
+          "checksum": "md5:678d43a58f4c3deccb4404b1b51529f2"
+        }
+      ],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "18641107",
+      "doi": "10.5281/zenodo.18641107",
+      "url": null,
+      "title": "TRAVMADAN KEYINGI YUZ REKONSTRUKSIYASI: ZAMONAVIY PLASTIK JARROHLIK USULLARINING KLINIK SAMARADORLIGI VA REABILITATSION NATIJALARI",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2026-02-14",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Toxirjonova Yulduzxon Dilmurod qizi",
+        "Worldly Knowledge Publishing Centre"
+      ],
+      "description": "<p>Ushbu maqola travmadan keyingi yuz rekonstruksiyasining zamonaviy plastik jarrohlik usullari, ularning klinik samaradorligi hamda estetik va funksional tiklanishdagi o&lsquo;rni haqida ma&rsquo;lumot beradi. Travmatik shikastlanishlar &mdash; yo&lsquo;l-transport hodisalari, ishlab chiqarish baxtsiz holatlari, sport jarohatlari yoki turli mexanik zarbalar natijasida yuz tuzilmasining buzilishi bilan kechadi. Bunday hollarda rekonstruktiv jarrohlikning asosiy maqsadi &mdash; nafaqat tashqi ko&lsquo;rinishni, balki yuz mushaklari, nervlari va suyak tuzilmalari funksiyalarini tiklashdir.</p>\n<p>Tadqiqotda mikrovaskulyar transplantatsiya, autotransplantatsiya, kompozit to&lsquo;qima transplantatsiyasi, 3D bioprinting texnologiyasi va lazer yordamida regeneratsiya kabi ilg&lsquo;or usullar tahlil qilinadi. Shuningdek, operatsiyadan keyingi reabilitatsiya, psixologik moslashuv, chandiq to&lsquo;qimalarini kamaytirish hamda minimal invaziv texnikalarning afzalliklari yoritiladi.</p>\n<p>Maqolada klinik kuzatuv natijalari va xalqaro tajribalarga asoslangan dalillar orqali har bir usulning samaradorligi, bemorlarning tiklanish davri, estetik baholash mezonlari va asoratlar chastotasi solishtiriladi. Tadqiqot natijalari shuni ko&lsquo;rsatadiki, integratsiyalashgan yondashuv &mdash; ya&rsquo;ni jarrohlik, fizioterapiya va psixologik yordamning uyg&lsquo;un qo&lsquo;llanishi bemorlarning hayot sifatini 78&ndash;92% gacha yaxshilaydi.</p>\n<p>Xulosa sifatida, travmadan keyingi yuz rekonstruksiyasi sohasida 3D biotibbiyot texnologiyalari va mikrovaskulyar jarrohlikning uyg&lsquo;unlashuvi kelajakda yanada aniq, individual va barqaror natijalarni ta&rsquo;minlashi kutilmoqda.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 164437,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "17978727",
+      "doi": "10.5281/zenodo.17978727",
+      "url": null,
+      "title": "UL-DD: A multimodal drowsiness dataset using video, biometric, and behavioral data",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2025-12-18",
+      "resourceType": "dataset",
+      "accessRight": "restricted",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Bodaghi, Morteza",
+        "Hosseini, Majid",
+        "Gottumukkala, Raju",
+        "Bhupatiraju, Ravi Teja",
+        "Ahmad, Iftikhar",
+        "Gabbouj, Moncef"
+      ],
+      "description": "<p>We present a comprehensive public dataset for driver drowsiness detection, integrating multimodal signals of facial, behavioral,&nbsp;and biometric indicators. Our dataset includes 3D facial video, infrared footage, posture videos, and biometric signals like heart&nbsp;rate, electrodermal activity, blood oxygen saturation, skin temperature, and accelerometer data. This data set provides grip&nbsp;sensor data and telemetry data to provide more information about drivers&rsquo; behavior while they are alert and drowsy. Drowsiness&nbsp;levels were self-reported every four minutes using the Karolinska Sleepiness Scale (KSS). Data were collected from 19 subjects&nbsp;in two conditions: when they were fully alert and when they exhibited signs of sleepiness. Unlike other datasets, our multimodal&nbsp;dataset has a continuous duration of 40 minutes for each data collection session per subject, contributing to a total length of&nbsp;1,400 minutes. We recorded gradual changes in the driver state rather than discrete alert/drowsy labels. This study aims to&nbsp;create a publicly available multimodal dataset of driver drowsiness that captures a wider range of physiological, behavioral, and&nbsp;driving-related signals.</p>",
+      "fileCount": 0,
+      "knownTotalBytes": 0,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "10437615",
+      "doi": "10.5061/dryad.6m905qg5w",
+      "url": null,
+      "title": "Data from: facial growth and development trajectories based on 3D images: geometric morphometrics with a deformation perspective",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2023-12-27",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-zero",
+      "creators": [
+        "Zhong, Yu Jie",
+        "Cui, Dan",
+        "Wen, Patrick Yi Feng",
+        "Wong, Hai Ming"
+      ],
+      "description": "<p>Developmental changes of facial shape are commonly investigated through geometric morphometrics. A limitation with this approach is the inability to investigate patterns of morphological changes at local scale. This could be addressed through quantifying the deformation required to deform one shape to another. This study aimed to investigate changes in mean, rate, and variance of facial shape at local scale using geometric morphometrics through deformation perspective. 2112 Europeans 3 to 40 years-old from the 3D Facial Norms project were included. Shape and rate trajectories from partial least-squares regressions revealed that the developmentally protrusive nasal bridge was due to local expansion in surrounding tissues as opposed to shape changes in nasal bridge per-ser. Local expansion of the supraorbital region, in particular the medial part in males, resulted in the sloping forehead and deep-situated eyes with development. Facial shape variation increased non-linearly with age (p &lt; 0.05), with features having larger rate of change becoming more developmentally diversified. In summary, our deformation perspective facilitates unravelling morphogenetic processes underlying shape changes. Our extended analytical scope inspires novel measures worthy of consideration while establishing facial growth charts. The analytical framework in this study is broadly applicable for analysis of shape changes in general.</p>",
+      "fileCount": 2,
+      "knownTotalBytes": 4072,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "4955856",
+      "doi": "10.5061/dryad.vh17k68",
+      "url": null,
+      "title": "Data from: Functional decline in facial expression generation in older women: a cross-sectional study using three-dimensional morphometry",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2019-09-11",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-zero",
+      "creators": [
+        "Tanikawa, Chihiro",
+        "Takata, Sadaki",
+        "Takano, Ruriko",
+        "Yamanami, Haruna",
+        "Edlira, Zere",
+        "Takada, Kenji"
+      ],
+      "description": "Elderly people show a decline in the ability to decode facial expressions, but also experience age-related facial structure changes that may render their facial expressions harder to decode. However, to date there is no empirical evidence to support the latter mechanism. The objective of this study was to assess the effects of age on facial morphology at rest and during smiling, in younger (n = 100; age range, 18–32 years) and older (n = 30; age range, 55–65 years) Japanese women. Three-dimensional images of each subject's face at rest and during smiling were obtained and wire mesh fitting was performed on each image to quantify the facial surface morphology. The mean node coordinates in each facial posture were compared between the groups using t-tests. Further, the node coordinates of the fitted mesh were entered into a principal component analysis (PCA) and a multifactor analysis of variance (MANOVA) to examine the direct interactions of aging and facial postures on the 3D facial morphology. The results indicated that there were significant age-related 3D facial changes in facial expression generation and the transition from resting to smiling produced a smaller amount of soft tissue movement in the older group than in the younger group. Further, 185 surface configuration variables were extracted and the variables were used to create four discriminant functions: the age-group discrimination for each facial expression, and the facial expression discrimination for each age group. For facial expression discrimination, the older group showed 80% accuracy with 2 of 66 significant variables, whereas the younger group showed 99% accuracy with 15 of 144 significant variables. These results indicate that in both facial expressions, the facial morphology was distinctly different in the younger and older subjects, and that in the older group, the facial morphology during smiling could not be as easily discriminated from the morphology at rest as in the younger group. These results may help to explain one aspect of the communication dysfunction observed in older people.",
+      "fileCount": 4,
+      "knownTotalBytes": 1127623,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "22715615",
+      "doi": "10.5281/zenodo.22715615",
+      "url": null,
+      "title": "SIGNO-PERU-FER: A Multimodal RGB-D Dataset of Visuo-Gestural Facial Expressions in Peruvian Sign Language (LSP) for Computer Vision and Sign Language Recognition",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2026-09-11",
+      "resourceType": "dataset",
+      "accessRight": "restricted",
+      "license": null,
+      "creators": [
+        "Escobedo Cardenas, Edwin",
+        "RAMIREZ CERNA, LOURDES",
+        "Luis Angel, Pumayucra Chauca"
+      ],
+      "description": "<div class=\"n6owBd awi2gc\"><strong class=\"rQesXe MPyX\">SIGNO-PERU-FER</strong> is a high-quality multimodal RGB-D dataset of dynamic Visuo-Gestural Facial Expressions (VGFEs) in Peruvian Sign Language (LSP / Lengua de Se&ntilde;as Peruana). This benchmark dataset is explicitly designed to train, validate, and support research on <strong class=\"rQesXe MPyX\">Facial Expression Recognition (FER)</strong>, non-manual sign language recognition (SLR), multimodal facial behavior modeling, human-computer interaction (HCI), and inclusive AI systems.</div>\n<div class=\"n6owBd awi2gc\">&nbsp;</div>\n<div class=\"n6owBd awi2gc\"><strong class=\"rQesXe MPyX\">Applications &amp; Use Cases:</strong><br>This dataset can be used to develop advanced <strong class=\"rQesXe MPyX\">machine learning</strong> and <strong class=\"rQesXe MPyX\">deep learning models</strong> (such as CNNs, LSTMs, and Transformers) for <strong class=\"rQesXe MPyX\">computer vision tasks</strong>, automatic sign language translation, and <strong class=\"rQesXe MPyX\">facial emotion recognition</strong>. It provides critical baseline data for engineering <strong class=\"rQesXe MPyX\">facial expression analysis</strong>, <strong class=\"rQesXe MPyX\">3D facial tracking</strong>, <strong class=\"rQesXe MPyX\">biometric gesture recognition</strong>, and <strong class=\"rQesXe MPyX\">sensor fusion algorithms</strong> aimed at accessibility technologies.</div>\n<div>&nbsp;</div>\n<div class=\"n6owBd awi2gc\">The repository comprises&nbsp;<strong class=\"rQesXe MPyX\">1,256 synchronized RGB-D video sequences</strong> from 16 native LSP signers across 14 VGFE categories, specifically selected for their visual similarity and minimal pair classification challenges. Each sequence includes high-definition RGB video (1920&times;1080, 30 fps), structural depth maps (512&times;512), and 468 3D facial landmark points, captured with an <strong class=\"rQesXe MPyX\">Azure Kinect DK</strong> depth sensor under controlled laboratory conditions.</div>\n<div class=\"yhAwj\"></div>\n\n\n<div class=\"yhAwj\"></div>\n<div class=\"otQkpb\">&nbsp;</div>\n<table>\n<tbody>\n<tr>\n<td>#</td>\n<td>Category</td>\n<td>#</td>\n<td>Category</td>\n</tr>\n<tr>\n<td>1</td>\n<td>Annoyed</td>\n<td>8</td>\n<td>No</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Bored</td>\n<td>9</td>\n<td>Sad</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Crying</td>\n<td>10</td>\n<td>Smells bad</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Disgust</td>\n<td>11</td>\n<td>Surprise</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Happy</td>\n<td>12</td>\n<td>Thief</td>\n</tr>\n<tr>\n<td>6</td>\n<td>I don't know</td>\n<td>13</td>\n<td>Tired</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Let's see</td>\n<td>14</td>\n<td>Yes</td>\n</tr>\n</tbody>\n</table>\n<p>The SIGNO-PERU-FER dataset is archived in Zenodo under restricted access due to the re-identification risk inherent to audiovisual recordings. Access is provided via Zenodo's access-request workflow and requires acceptance of the SIGNO-PERU-FER Data Use Agreement (DUA), which includes named-user registration and data protection terms. To request access, <strong>DOWNLOAD </strong>the</p>\n<p><strong><a title=\"SIGNO-PERU-FER Data Use Agreement (DUA) and Access Request (Controlled Access)\" href=\"https://docs.google.com/document/d/1ibT7A7E6VP3ekKpv1oksN1vbuzTTkYtC/edit?usp=sharing&amp;ouid=113387116931261457345&amp;rtpof=true&amp;sd=true\" rel=\"noopener\">SIGNO-PERU-FER_AccessRequestForm_DUA</a></strong></p>\n<p>from this record, complete it, and email the signed form to <a href=\"mailto:eescobed@ulima.edu.pe\">eescobed@ulima.edu.pe</a> or <a href=\"mailto:lramirec@ulima.edu.pe\">lramirec@ulima.edu.pe</a>.&nbsp;</p>\n<p><strong>If you use this dataset in your research, please cite the following paper:</strong></p>\n<p>Escobedo Cardenas, E.J., Ramirez Cerna, L., Maia Sampaio, P.N.&nbsp;<em>et al.</em>&nbsp;A Multimodal RGB-D Dataset of Visuo-Gestural Facial Expressions in Peruvian Sign Language.&nbsp;<em>Sci Data</em> (2026). <a href=\"https://doi.org/10.1038/s41597-026-08269-x\">https://doi.org/10.1038/s41597-026-08269-x</a></p>",
+      "fileCount": 0,
+      "knownTotalBytes": 0,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "19215781",
+      "doi": "10.5281/zenodo.19215781",
+      "url": null,
+      "title": "RGB-D Facial Dataset of Young Adults with 9-Directional Gaze and Expression Variations for 3D Biometrics and Computer Vision",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2026-03-24",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Duarte, Rafael",
+        "Jiménez-Hernández, Hugo"
+      ],
+      "description": "<p>This work presents a specialized RGB-D facial dataset developed to provide a robust benchmark for 3D biometric analysis and computer vision research. The collection comprises&nbsp;synchronized color and depth information from 57 subjects within the 18&ndash;30 age demographic. The core of the dataset is structured around a comprehensive 3&times;3 orientation&nbsp;matrix, capturing nine distinct gaze directions that combine horizontal and vertical facial&nbsp;poses. To address physiological and behavioral variability, each pose was recorded across three emotional states: neutral, smile, and scowl. Furthermore, the dataset implements a multi-frame burst acquisition strategy (9 samples per state at 0.1s intervals), resulting in a dense repository of facial geometry and texture. By providing raw per-pixel distance&nbsp;measurements in an accessible plain-text format, this database facilitates the development of expression-invariant and pose-robust recognition algorithms. The complete dataset, including structured metadata and a standardized visualization pipeline, is openly availble to the scientific community to support the advancement of 3D facial modeling and identification.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 1896141185,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "root.zip",
+          "sizeBytes": 1896141185,
+          "checksum": "md5:6ce490bf24ccc51a5226b88ce4899d5e"
+        }
+      ],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "17188950",
+      "doi": "10.5281/zenodo.17188950",
+      "url": null,
+      "title": "AST-Face",
+      "queryHits": [
+        "3D facial"
+      ],
+      "publicationDate": "2025-09-24",
+      "resourceType": "dataset",
+      "accessRight": "restricted",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Zhao, Yaopu",
+        "Gong, Guanghong",
+        "Li, Ni"
+      ],
+      "description": "<p><strong>AST-Face : A Topology-Standardized 3D Facial Dataset with Emotion and AU Diversity for East Asians</strong></p>\n<p><strong>Dataset Description</strong><br>This dataset, AST-Face, contains high-quality 3D human face scans and synchronized multi-view RGB images from 98 adult East Asian participants. Each participant performed a neutral baseline, six basic expressions, and nine Action Units, resulting in a total of 16 facial conditions per subject. Data are provided in both raw and processed forms, including topology-unified meshes, verified AU annotations, and 3D landmarks.</p>\n<p><strong>Ethics and Consent</strong><br>All participants were 18 years or older, provided written informed consent for participation and controlled data sharing, and the study was approved by the Institutional Review Board of Biological and Medical Ethics Committee of Beihang University, Approval No. BM20250316. All data have been anonymized by removing direct identifiers, with only randomized subject IDs retained.</p>",
+      "fileCount": 0,
+      "knownTotalBytes": 0,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "158963",
+      "doi": "10.5281/zenodo.158963",
+      "url": null,
+      "title": "VidTIMIT Audio-Video Dataset",
+      "queryHits": [
+        "multi-view face"
+      ],
+      "publicationDate": "2001-01-01",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-nc-nd-4.0",
+      "creators": [
+        "Sanderson, Conrad"
+      ],
+      "description": "<p>See http://conradsanderson.id.au/vidtimit/ for details.<br>\n<br>\nSummary: Video and corresponding audio recordings of 43 people, reciting short sentences. Useful for research on topics such as automatic lip reading, multi-view face recognition, multi-modal speech recognition and person identification.</p>\n\n<p> </p>",
+      "fileCount": 44,
+      "knownTotalBytes": 3216822372,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "mjsw0.zip",
+          "sizeBytes": 56682605,
+          "checksum": "md5:ed7e28bfffe7b90d201a1516181e0a1f"
+        },
+        {
+          "path": "mbjk0.zip",
+          "sizeBytes": 83298267,
+          "checksum": "md5:2056437af7de8a65282794d814c6c14c"
+        },
+        {
+          "path": "mtas1.zip",
+          "sizeBytes": 57720493,
+          "checksum": "md5:f42d542b59fee784a1ba99f2d4b89125"
+        },
+        {
+          "path": "mbdg0.zip",
+          "sizeBytes": 65785847,
+          "checksum": "md5:da2a4b8051a41c97d6181c7d53ad218d"
+        },
+        {
+          "path": "mabw0.zip",
+          "sizeBytes": 86958066,
+          "checksum": "md5:adf8448fcc9a7c70e6c24cf50bcf4ca6"
+        },
+        {
+          "path": "fram1.zip",
+          "sizeBytes": 84009906,
+          "checksum": "md5:618b79d4dd3717717e6d90a850d61dd0"
+        },
+        {
+          "path": "fpkt0.zip",
+          "sizeBytes": 70530298,
+          "checksum": "md5:1e81aecb3f76493582cb02bdbcc9054d"
+        },
+        {
+          "path": "fkms0.zip",
+          "sizeBytes": 74789903,
+          "checksum": "md5:6901ecd76007ae445f74d9991a0dd0e0"
+        },
+        {
+          "path": "fjwb0.zip",
+          "sizeBytes": 69257641,
+          "checksum": "md5:f0743033c1de8d39fc430d77b4f076f0"
+        },
+        {
+          "path": "fjre0.zip",
+          "sizeBytes": 71333365,
+          "checksum": "md5:456f21746ee3f492226786b77d7adae7"
+        },
+        {
+          "path": "fjem0.zip",
+          "sizeBytes": 95783621,
+          "checksum": "md5:65317e7da5ffb16dbf3b272e1cffdab4"
+        },
+        {
+          "path": "fjas0.zip",
+          "sizeBytes": 65810619,
+          "checksum": "md5:daf064d7fee3933ba63085a47eea5027"
+        },
+        {
+          "path": "fgjd0.zip",
+          "sizeBytes": 68070085,
+          "checksum": "md5:d92d0d95328a7ecb0298147206057352"
+        },
+        {
+          "path": "felc0.zip",
+          "sizeBytes": 71806912,
+          "checksum": "md5:e3d99d9392149b5e3b0550aafa284f11"
+        },
+        {
+          "path": "fedw0.zip",
+          "sizeBytes": 66293813,
+          "checksum": "md5:74356104e7a73a4fad7cc7709b512294"
+        },
+        {
+          "path": "fdrd1.zip",
+          "sizeBytes": 72428600,
+          "checksum": "md5:82b2478595d2725a6833ce5bb51f8820"
+        },
+        {
+          "path": "fdms0.zip",
+          "sizeBytes": 80667596,
+          "checksum": "md5:bf8c2069b5d215784d0e2b718e34f0ab"
+        },
+        {
+          "path": "fadg0.zip",
+          "sizeBytes": 81593138,
+          "checksum": "md5:4a35bcb6afec65ba9c8c7af256a1d73b"
+        },
+        {
+          "path": "faks0.zip",
+          "sizeBytes": 64235553,
+          "checksum": "md5:58c1bfa976d3eba4de6757a38092bb22"
+        },
+        {
+          "path": "fcft0.zip",
+          "sizeBytes": 58967069,
+          "checksum": "md5:0d173fc9e7ba2d299daf90ce6cc79eca"
+        },
+        {
+          "path": "fcmh0.zip",
+          "sizeBytes": 64922607,
+          "checksum": "md5:f0e170d0730140611f5cf7581c8e5b70"
+        },
+        {
+          "path": "fcmr0.zip",
+          "sizeBytes": 82921432,
+          "checksum": "md5:2ef4ef27719a49ab1ba6ee50193541ce"
+        },
+        {
+          "path": "fcrh0.zip",
+          "sizeBytes": 76471862,
+          "checksum": "md5:47bc8bba6d4baee32029d44dfde4b567"
+        },
+        {
+          "path": "fdac1.zip",
+          "sizeBytes": 56825481,
+          "checksum": "md5:6f5c14fd57e3bd24ecccab16ab76a824"
+        },
+        {
+          "path": "mstk0.zip",
+          "sizeBytes": 55906787,
+          "checksum": "md5:8127c8bf2d50e1d130e59ec653bdc6a3"
+        },
+        {
+          "path": "msjs1.zip",
+          "sizeBytes": 72683248,
+          "checksum": "md5:35139b3cc29974294c06a28bc5c884a8"
+        },
+        {
+          "path": "mrjo0.zip",
+          "sizeBytes": 80340891,
+          "checksum": "md5:c1238ece252e142ebf83850f17f505d2"
+        },
+        {
+          "path": "mrgg0.zip",
+          "sizeBytes": 132596196,
+          "checksum": "md5:1131fa69e58431affacccf57fbb00b57"
+        },
+        {
+          "path": "mreb0.zip",
+          "sizeBytes": 71939701,
+          "checksum": "md5:0a796588246d28d0bd1ea5c188349e52"
+        },
+        {
+          "path": "mrcz0.zip",
+          "sizeBytes": 73380524,
+          "checksum": "md5:33c88c080be64f867519b15a9fe971e3"
+        },
+        {
+          "path": "mpgl0.zip",
+          "sizeBytes": 66985382,
+          "checksum": "md5:55203c36ea5011e32cc7ee4f20598889"
+        },
+        {
+          "path": "mpdf0.zip",
+          "sizeBytes": 73730774,
+          "checksum": "md5:27e5d0c8238ba3c75e6c4647334d0cb7"
+        },
+        {
+          "path": "mmdm2.zip",
+          "sizeBytes": 95782882,
+          "checksum": "md5:6763a84c0e8c50d89b4364e6d8d50651"
+        },
+        {
+          "path": "mmdb1.zip",
+          "sizeBytes": 75273964,
+          "checksum": "md5:be3f739455de421609976c335b39b876"
+        },
+        {
+          "path": "mjar0.zip",
+          "sizeBytes": 74092174,
+          "checksum": "md5:3fb48e4a589f85e18f2a40f7370514f3"
+        },
+        {
+          "path": "mgwt0.zip",
+          "sizeBytes": 72583716,
+          "checksum": "md5:e77e67cbb7b9c8b25263459360924dc1"
+        },
+        {
+          "path": "mwbt0.zip",
+          "sizeBytes": 59747297,
+          "checksum": "md5:63753f056f83c1d230159a4e40651b82"
+        },
+        {
+          "path": "mdld0.zip",
+          "sizeBytes": 92044258,
+          "checksum": "md5:bb678a3a97673bc9bfd061683bc9c93b"
+        },
+        {
+          "path": "mdbb0.zip",
+          "sizeBytes": 71336578,
+          "checksum": "md5:a659c5b162597e505c6fa8d0813b713e"
+        },
+        {
+          "path": "mdab0.zip",
+          "sizeBytes": 81653359,
+          "checksum": "md5:702ab592049f8c571993cd02186df61d"
+        }
+      ],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "24391270",
+      "doi": "10.5281/zenodo.24391270",
+      "url": null,
+      "title": "Data for: Mass-conservative and phase-consistent transport of phase-confined scalars in front tracking",
+      "queryHits": [
+        "face reconstruction"
+      ],
+      "publicationDate": "2026-11-20",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "mazloum, ayman",
+        "Gennari, Gabriele",
+        "Denner, Fabian",
+        "van Wachem, Berend"
+      ],
+      "description": "<p><strong>Data repository for</strong></p>\n<p><em>Mass-conservative and phase-consistent transport of phase-confined scalars in front tracking</em></p>\n<p>Corresponding author email: <a href=\"mailto:berend.van.wachem@multiflow.org\">berend.van.wachem@multiflow.org</a></p>\n<p><strong>Description</strong></p>\n<p>This repository contains the result data associated with the paper \"Mass-conservative and phase-consistent transport of phase-confined scalars in front tracking\" by Ayman Mazloum, Gabriele Gennari, Fabian Denner and Berend van Wachem.</p>\n<p>The data provided here supports the figures and tables of four of the test cases presented in the manuscript (Sections 5.1, 5.2, 5.3 and 5.5) and enables reproduction of their plots.</p>\n<p><strong>Data formats</strong></p>\n<p>The repository contains the following file types:</p>\n<ul>\n<li><code>.xmf</code> files (with the <code>.h5</code> files they reference): mesh and field data, suitable for visualization with ParaView or compatible open-source visualization tools.</li>\n<li><code>.vtu</code> and <code>.pvtu</code> files: unstructured front mesh data, visualizable with ParaView.</li>\n<li><code>.csv</code> files: raw numerical data used to generate the plots and tables of the paper.</li>\n<li><code>.py</code> files: Python scripts used to generate the figures from the raw data.</li>\n</ul>\n<p><strong>Fields</strong></p>\n<p>Each calculation folder holds <code>results.xmf</code> (open this file in ParaView), the mesh and field files of the stored time steps (<code>Meshes/</code>, <code>Fields/</code>) and the front at the same time steps (<code>front_mesh/</code>). The fields are cell averages on an adaptively refined Cartesian mesh; the mesh changes in time, so every stored time step has its own mesh file. All quantities are dimensionless. The fields are:</p>\n<ul>\n<li><code>I_FT</code>: phase indicator reconstructed from the front (1 inside the drop or bubble, 0 outside).</li>\n<li><code>I_corrected</code>: volume-preserving indicator of the proposed method (the projected indicator).</li>\n<li><code>C_proposed</code>: cell-averaged concentration <em>C</em> of the scalar transported with the proposed method.</li>\n<li><code>C_standard</code>: cell-averaged concentration <em>C</em> transported directly with the same advection scheme (the standard method of the paper).</li>\n<li><code>Velocity</code>, <code>Pressure</code>, <code>Density</code>: flow fields; in the translation, vortex and source cases the velocity is prescribed.</li>\n</ul>\n<p>Two phase supports can be formed from these fields. For a scalar carried by the drop or bubble they are:</p>\n<ul>\n<li>the front-derived support <em>S</em><sup>FT</sup> = <code>I_FT</code>, which the paper uses as the reference;</li>\n<li>the support of the proposed method, <em>S</em> = <code>I_corrected</code> (<em>S</em><sup>n+1</sup> in the paper), on which the proposed method rebuilds its scalar.</li>\n</ul>\n<p>For a scalar carried by the phase outside the drop (<code>Reversible_vortex/Outer_phase_*</code>), they are <em>S</em><sup>FT</sup> = 1 &minus; <code>I_FT</code> and <em>S</em> = 1 &minus; <code>I_corrected</code>.</p>\n<p>All error measures, profiles and budgets in the paper, and the raw data in the <code>data</code> folders, use the front-derived support <em>S</em><sup>FT</sup> for both methods. In particular, the phase-averaged concentration shown in the paper (Figures 8b and 12b) is <em>q</em> = <em>C</em>/<em>S</em><sup>FT</sup>, given only where <em>S</em><sup>FT</sup> &gt; 10<sup>&minus;2</sup>. Dividing by <code>I_corrected</code> instead gives the concentration carried by the proposed method, which differs from these data in the interfacial cells.</p>\n<p>The times in the <code>.xmf</code> files are the simulation time <em>t</em>. For the rising bubble the paper uses <em>t</em>* = <em>t</em>&radic;<em>g</em>, with <em>L</em> = <em>D</em> = 1, <em>U</em> = &radic;(<em>gD</em>) and <em>g</em> = 9.81.</p>\n<p>Unless stated otherwise, the scalars are advected with the fifth-order WENO-Z face reconstruction and the three-stage strong-stability-preserving Runge&ndash;Kutta method (SSP-RK3), and the proposed method uses the recovery threshold &epsilon;<sub>rec</sub> = 0.03, <em>N</em><sub>ℓ</sub> = 4 extension layers and the pure-cell tolerance &epsilon;<sub>pure</sub> = 10<sup>&minus;5</sup>.</p>\n<p><strong>Repository structure</strong></p>\n<p>The top-level folders correspond to these four subsections of the results section (Section 5) of the paper. Each folder contains one subfolder per calculation, named after its resolution <em>D</em>/<em>h</em> (cells per drop or bubble diameter) and its variant, a <code>data</code> folder with the raw data of the figures and tables, and the Python scripts that reproduce the figures. For the main calculations at <em>D</em>/<em>h</em> = 20, about ten time steps over the period shown in the paper are included; for the other calculations, the time steps shown in the paper or the last stored f",
+      "fileCount": 5,
+      "knownTotalBytes": 1919772995,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "Rising_bubble_surfactant.zip",
+          "sizeBytes": 732991300,
+          "checksum": "md5:c6cf4382000242ec3b433a58faa2e721"
+        },
+        {
+          "path": "Reversible_vortex.zip",
+          "sizeBytes": 608173812,
+          "checksum": "md5:01769425f66c14565c922ff7c266a58a"
+        },
+        {
+          "path": "Localized_source.zip",
+          "sizeBytes": 265433381,
+          "checksum": "md5:a061bffb21bb6273f83595d5e60cc69d"
+        },
+        {
+          "path": "Translation.zip",
+          "sizeBytes": 313166669,
+          "checksum": "md5:7deca7b69154d1c25b71abeffa98699a"
+        }
+      ],
+      "possiblePairedImageGeometry": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "24477298",
+      "doi": "10.5281/zenodo.24477298",
+      "url": null,
+      "title": "Benchmark Drift: silent revisions of Hugging Face benchmark evaluation splits (data and code)",
+      "queryHits": [
+        "face benchmark"
+      ],
+      "publicationDate": "2026-11-24",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Sahay, Shahan",
+        "Tiwari, Ravi",
+        "Gupta, Shivani"
+      ],
+      "description": "<p>Data and code for the article <em>Benchmark Drift: Silent Revisions of Evaluation Splits on the Hugging Face Hub and What They Do to Scores</em> by Shahan Sahay, Ravi Tiwari, and Shivani Gupta (Vellore Institute of Technology, Chennai), submitted to <em>IEEE Access</em>. Version 1.1 accompanies the revised manuscript; version 1.0 accompanied the first submission.</p><p>Benchmark datasets on the Hugging Face Hub are git repositories, so their evaluation splits can change after release. For 500 labeled benchmark datasets we replayed 36,235 commits, resolved the evaluation-split files at every revision as the datasets library does, and compared versions row by row.</p><p><strong>New in version 1.1</strong></p><ul><li>A re-run of every incompletely observed dataset with raised limits, comparisons across intervals in which a split had no files, and the observation state of every dataset (real change, fully observed without one, unresolved): <code>data/v11/</code>.</li><li>The model-free bound under canonical, exact-input and exact-all-fields row identity.</li><li>Answer keys of the language-model re-scoring (option indices only), rebuilt from the Hub, and the covariates of the risk model.</li><li>Re-scoring with five larger open language models (7 to 8 billion parameters) and in a cloze format, with per-item predictions (<code>llm_predictions_v11.zip</code>).</li><li>Survival analyses without the proportional-hazards assumption, use-weighted prevalence, and the leaderboard attribution by split.</li><li><code>drift_check</code> 1.1: a separate exit status when a split cannot be resolved, split resolution as in the study, a coverage report, tests.</li><li>Decisions D35 to D52 in <code>DECISIONS.md</code> record every change, including four faults of the first release that the revision found and corrected.</li></ul><p><strong>Files</strong></p><ul><li><code>benchmark-drift-v1.1.zip</code>: the row-level change log and revision manifest for the 489 datasets with an evaluation split, per-dataset summaries, the <code>model-index</code> pinning audit, evaluation-framework task tables (lm-evaluation-harness, lighteval, HELM, MTEB), the Open LLM Leaderboard task-hash analysis, classifier and language-model re-scoring results, lm-evaluation-harness re-runs at two dataset revisions, the files behind every number in the article, the decision log, the complete pipeline code, the Colab notebooks, and the <code>drift_check</code> tool. Every file of version 1.0 is kept, and the version 1.1 files are in <code>data/v11/</code> and <code>results/v11/</code>.</li><li><code>llm_predictions_v3.zip</code>: per-item predictions and option log-probabilities of the seven-model language-model re-scoring.</li><li><code>llm_predictions_v11.zip</code>: per-item predictions of the larger-model and cloze runs added in version 1.1.</li><li><code>llm_predictions_v2_and_harness.zip</code>: the earlier five-model run and the raw outputs of the lm-evaluation-harness re-runs.</li><li><code>PREDICTIONS_README.md</code>: the format of the prediction archives.</li></ul><p>No benchmark question or answer text is redistributed. The tables hold dataset identifiers, commit SHAs, counts, and derived statistics, and every result refers to public Hub revisions by commit SHA. Each dataset stays under its own license on the Hub.</p><p>Licenses: data tables CC BY 4.0; code (the <code>code/</code> folder of <code>benchmark-drift-v1.1.zip</code>) MIT.</p>",
+      "fileCount": 5,
+      "knownTotalBytes": 44924399,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "llm_predictions_v11.zip",
+          "sizeBytes": 9230499,
+          "checksum": "md5:56fee2e12a58e8f952d37d08b379f96e"
+        },
+        {
+          "path": "llm_predictions_v3.zip",
+          "sizeBytes": 9161148,
+          "checksum": "md5:649fac8e520efe675bc74bfd56ef2c2d"
+        },
+        {
+          "path": "llm_predictions_v2_and_harness.zip",
+          "sizeBytes": 9560256,
+          "checksum": "md5:e3af19cf8fd4c1fff4c8fb79fdd15cc3"
+        },
+        {
+          "path": "benchmark-drift-v1.1.zip",
+          "sizeBytes": 16967335,
+          "checksum": "md5:84eeee311c2385beb95a558e97d31964"
+        }
+      ],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "22148304",
+      "doi": "10.5281/zenodo.22148304",
+      "url": null,
+      "title": "Real-vs-AI face benchmark for vision-language models - data & code release",
+      "queryHits": [
+        "face benchmark"
+      ],
+      "publicationDate": "2026-08-28",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        "Kim, Sunwhi",
+        "Kim, Sunyul",
+        "Jo, Meounggun",
+        "Tae, Jini"
+      ],
+      "description": "Aggregate results, per-item model judgments and analysis code for a benchmark of 19 vision-language models judging real photographs versus ChatGPT-4o and Imagen 3 portrait recreations, under the same protocol as an earlier human study of 1,667 adults (arXiv:2603.24048). Data are CC BY 4.0; code is MIT (see LICENSE.md). The stimulus-code-to-filename mapping, collection seeds and verbatim model rationales are withheld; see README.md.",
+      "fileCount": 1,
+      "knownTotalBytes": 255938,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "gdrpaul3-byte/hsmu_vlm_detection_benchmark-v1.0.0.zip",
+          "sizeBytes": 255938,
+          "checksum": "md5:55b4d834daeb91341cfe1277aa5df7df"
+        }
+      ],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "24915863",
+      "doi": "10.5281/zenodo.24915863",
+      "url": null,
+      "title": "PC Game Lossless Compression & Storage Benchmark Matrix (7,633+ Titles, 2026)",
+      "queryHits": [
+        "face benchmark"
+      ],
+      "publicationDate": "2026-12-07",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": "cc-zero",
+      "creators": [
+        "Dholakiya, Jenishkumar"
+      ],
+      "description": "<p><strong>RepackDeck PC Game Lossless Compression &amp; Handheld Storage Benchmark Matrix (2026)</strong> is an open CC0-1.0 empirical dataset tracking lossless compression ratios (LZMA2, Zstandard, Oodle, LOLZ), retail vs. repack storage footprints, bandwidth savings, and selective language trims across 7,562+ PC games indexed on <a href=\"https://repackdeck.com/en\">RepackDeck.com</a>.</p>\n<h3>Core Research Hubs &amp; Interactive Tools</h3>\n<ul>\n  <li><a href=\"https://repackdeck.com/en/steam-deck-repacks\">Steam Deck Best Repack Games (&le;35 GB) &amp; Proton GE Guide</a> — Handheld storage math, 8W&ndash;15W TDP profiles &amp; Lutris setup (<a href=\"https://repackdeck.com/en/handheld/steam-deck-oled\">Steam Deck OLED</a>, <a href=\"https://repackdeck.com/en/handheld/asus-rog-ally-x\">ASUS ROG Ally X</a>, <a href=\"https://repackdeck.com/en/handheld/lenovo-legion-go\">Lenovo Legion Go</a>).</li>\n  <li><a href=\"https://repackdeck.com/en/low-spec-games\">Low-End &amp; 4GB/8GB RAM PC Games Hub</a> — Compact under-5 GB and under-15 GB lossless titles for integrated graphics laptops.</li>\n  <li><a href=\"https://repackdeck.com/en/trainers\">Verified Official FLiNG PC Game Trainers (670+)</a> — Standalone offline single-player hotkey tables with zero paywall timers.</li>\n  <li><a href=\"https://repackdeck.com/en/walkthroughs\">100% AAA PC Campaign Walkthroughs &amp; Mission Lists (209+)</a> — Chapter checklists &amp; boss guides (<a href=\"https://repackdeck.com/en/game/silent-hill-2-remake/missions\">Silent Hill 2 Remake</a>, <a href=\"https://repackdeck.com/en/game/god-of-war-ragnarok/missions\">God of War Ragnarok</a>, <a href=\"https://repackdeck.com/en/game/hollow-knight-silksong/missions\">Hollow Knight: Silksong</a>, <a href=\"https://repackdeck.com/en/game/elden-ring/missions\">Elden Ring</a>, <a href=\"https://repackdeck.com/en/game/red-dead-redemption-2/missions\">Red Dead Redemption 2</a>).</li>\n  <li><a href=\"https://repackdeck.com/en/can-i-run-it\">Can My PC Run It — 45-GPU Compatibility Matrix</a> · <a href=\"https://repackdeck.com/en/compression-ratios\">PC Compression Leaderboard</a> · <a href=\"https://repackdeck.com/en/error-solver\">ISDone.dll / Unarc.dll Error Solver</a> · <a href=\"https://repackdeck.com/en/verify-hash\">WebCrypto MD5 Verifier</a>.</li>\n  <li><strong>Flagship Hardware Specs:</strong> <a href=\"https://repackdeck.com/en/game/grand-theft-auto-v/specs\">Grand Theft Auto V PC Specs</a> (51.2 GB vs 122.2 GB, -58%) · <a href=\"https://repackdeck.com/en/game/dragon-ball-sparking-zero/specs\">DRAGON BALL: Sparking! ZERO Specs</a> (20.5 GB vs 33.6 GB, -39%) · <a href=\"https://repackdeck.com/en/game/cyberpunk-2077/specs\">Cyberpunk 2077 Specs</a> (49.5 GB vs 140.3 GB, -65%).</li>\n</ul>\n<p><strong>Companion Open Mirrors &amp; APIs:</strong> <a href=\"https://huggingface.co/spaces/Jenishkumar88/steam-deck-repack-benchmarks\">Interactive Hugging Face Benchmark Space</a> · <a href=\"https://huggingface.co/datasets/Jenishkumar88/pc-game-compression-matrix\">Hugging Face Dataset</a> · <a href=\"https://gitlab.com/jenishdholakiya88/repackdeck-pc-guides\">GitLab Research Guides Repo</a> · <a href=\"https://repackdeck.com/api/openapi.json\">OpenAPI 3.1 Spec</a>. Zero copyrighted binaries or game files are hosted; metadata and checksum telemetry only.</p>",
+      "fileCount": 2,
+      "knownTotalBytes": 905810,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    },
+    {
+      "recordId": "21877893",
+      "doi": "10.5281/zenodo.21877893",
+      "url": null,
+      "title": "SFHQ-VirtualID-Bench: Synthetic Identity-Conditioned Face Benchmark for Machine Unlearning",
+      "queryHits": [
+        "face benchmark"
+      ],
+      "publicationDate": "2026-08-15",
+      "resourceType": "dataset",
+      "accessRight": "open",
+      "license": null,
+      "creators": [
+        "Palwala, Faiz"
+      ],
+      "description": "<p>Synthetic, identity-conditioned face dataset of 750 identities (67,500 balanced + 36,064 imbalanced 224&times;224 aligned crops) for machine-unlearning evaluation. Identity-level split isolation (retain 675 / forget 75 identities) with MUFAC-aligned per-image train + holdout subsets and a sequential 15-step forgetting protocol (uniform + seeded-Poisson schedules). Built from CC0 synthetic SFHQ seeds via InstantID + Juggernaut-XL-v9. Non-commercial research use only. Full dataset card, schema, and checksums are inside the archive.</p>",
+      "fileCount": 1,
+      "knownTotalBytes": 1424550330,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "sfhq-virtualid-bench-images.zip",
+          "sizeBytes": 1424550330,
+          "checksum": "md5:41670b80e5e2b07658cb69946fd89ee6"
+        }
+      ],
+      "possiblePairedImageGeometry": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "decisionCaveat": "Metadata and archive names do not establish synchronized multi-view RGB, registered scan correspondence, identity count, or rights of all embedded files."
+    }
+  ],
+  "queryFailures": [],
+  "payloadDownloads": 0,
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 22.26757550239563,
+  "protocol": "public Zenodo records API search; inspect access-right metadata, license, direct file inventory and paired RGB/geometry signals; no dataset payload download; promising archives require source-level and five-view eligibility review",
+  "texas3dfrdExcluded": true,
+  "researchOnly": true
+}
