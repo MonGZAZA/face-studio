@@ -1,0 +1,21 @@
+{
+  "experiment": "agent2_wave56_common_view_replay",
+  "subjects": 232,
+  "protocol": "replay default five-view fusion and Wave24 correction using cached RDF232 raw_l4 landmarks; check perspective-off B0 parity with geometric-cache fold inputs before any paired accuracy claim",
+  "baselineParity": {
+    "maxAbs": 0.5292882919311523,
+    "meanAbs": 0.043649282306432724,
+    "subjectsOver1e-4": 232,
+    "threshold": 0.0001
+  },
+  "timing": {
+    "rows": 232,
+    "p50Ms": 135.38979600000312,
+    "p95Ms": 145.60457399999723,
+    "maxMs": 292.8984539999999
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 35.713,
+  "status": "PARITY_FAILED_NO_ACCURACY_COMPARISON",
+  "scopeCaveat": "The replay and fold cache have different B0 meshes; no common-input paired accuracy conclusion is made."
+}

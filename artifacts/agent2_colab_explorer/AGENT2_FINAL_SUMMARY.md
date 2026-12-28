@@ -735,3 +735,8 @@ On 11 static common-input subjects, correction minus guarded v11.2 nose error wa
 ## Wave 55: v11.2 architecture OOF rerun
 
 Saved five subject-disjoint fold checkpoints and held-out meshes. Independent B0-relative audit found 216 flips despite zero internally reported; guard repaired all. Guarded OOF improved against its cached original-view B0 on whole/nose/scan. Fold reruns are not the deployed binary and do not yet compare correction on the same views. See `docs/AGENT2_WAVE55_V112_OOF_FOLDS.md`.
+
+
+## Wave 56: RDF common-base parity failed
+
+The raw_l4 five-view replay failed geometric-cache B0 parity for 232/232 subjects (max absolute difference 0.52929 native units). No paired correction-vs-OOF metric was computed. Original cache uses earlier alternative-five and 468-landmark inputs; verify those and recover iris information before another comparison. See `docs/AGENT2_WAVE56_COMMON_VIEW_REPLAY.md`.

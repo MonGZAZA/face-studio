@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave55 guarded metrics completed 2026-12-28T05:29:05Z; NVIDIA L4 22.03GB",
+  "lastVerifiedBridgeStatus": "Wave56 completed 2026-12-28T05:31:37Z; NVIDIA L4 22.03GB",
   "activeJobId": null,
-  "currentWave": 56,
-  "currentExperiment": "Wave 56: generate Wave24 correction on the same original RDF-232 cached five-view landmarks; verify exact B0 parity against the fold-model cache, guard both and evaluate paired OOF correction versus v11.2 architecture on whole/nose/exact scan and separate ratios",
-  "experimentStatus": "WAVE55: FIVE FOLD CHECKPOINTS AND OOF MESHES SAVED; 216 B0-RELATIVE FLIPS REPAIRED TO ZERO; SAME-VIEW CORRECTION COMPARISON STILL OPEN; GOAL ACTIVE",
+  "currentWave": 57,
+  "currentExperiment": "Wave 57: trace and replay original RDF-232 alternative-five input landmarks and baseline fusion settings, assert geometric-cache B0 parity; determine whether iris can be recovered without replacing original 468 landmark detections",
+  "experimentStatus": "WAVE56: 232/232 B0 PARITY FAILURES; NO CORRECTION VS OOF COMPARISON; ORIGINAL INPUT PROVENANCE IDENTIFIED; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -86,7 +86,8 @@
     "Wave52 provenance: cached comparator and Wave24 3DWF landmark arrays differ; B0 differs on all 92 subjects (mean vertex difference .01368 native units, max coordinate .32449); configured production loader v11.2 vs Wave51 research v9; no production claim; L4 job 20261228_051324_agent2_wave52_baseline_provenance",
     "Wave53 actual configured browser v11.2 vs Wave24 correction on identical 3DWF 92x5 RGB/landmark inputs and B0 (max diff 0); no production fallback; guard leaves zero flips (29 v11.2,20 correction pre-guard); correction -0.2821 pp IOD [-0.3245,-0.2393] vs v11.2, 83/92 wins; 10000 paired bootstrap; external auxiliary only; L4 job 20261228_051556_agent2_wave53_v112_common_input",
     "Wave54 descriptive 11-subject static RDF11 common-input v11.2 vs correction, zero B0 difference/fallback/retained flips; correction minus v11.2 nose -0.455 mm [-0.884,-0.024], whole/scan CIs cross zero; historical RDF11 validation/selection means not independent; 10000 paired bootstrap; job 20261228_051938_agent2_wave54_rdf11_static_v112",
-    "Wave55 v11.2 architecture subject-disjoint five-fold rerun, 232 subjects exactly once, checkpoints saved; independent B0-relative audit found 216 flips on 80 subjects despite internal zero; guard repaired to zero, mean retention .9647; OOF vs same B0 whole -4.711 [-4.907,-4.515], nose -2.224 [-2.361,-2.090], exact scan -5.914 [-6.117,-5.711] mm; 10000 paired bootstrap; not deployed full-data checkpoint or paired correction result; job 20261228_052818_agent2_wave55_guarded_oof_metrics"
+    "Wave55 v11.2 architecture subject-disjoint five-fold rerun, 232 subjects exactly once, checkpoints saved; independent B0-relative audit found 216 flips on 80 subjects despite internal zero; guard repaired to zero, mean retention .9647; OOF vs same B0 whole -4.711 [-4.907,-4.515], nose -2.224 [-2.361,-2.090], exact scan -5.914 [-6.117,-5.711] mm; 10000 paired bootstrap; not deployed full-data checkpoint or paired correction result; job 20261228_052818_agent2_wave55_guarded_oof_metrics",
+    "Wave56 original-five raw_l4 replay failed B0 geometric-cache parity on all 232 subjects, max abs .52929, mean abs .04365 native units; no paired accuracy comparison; original cache source is alternative-five/earlier 468 landmark files; L4 job 20261228_053026_agent2_wave56_common_view_replay"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -101,7 +102,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_052818_agent2_wave55_guarded_oof_metrics",
+  "successfulJobId": "20261228_053026_agent2_wave56_common_view_replay",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,

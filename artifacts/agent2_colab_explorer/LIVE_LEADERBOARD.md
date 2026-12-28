@@ -531,3 +531,7 @@ Same five views/RGB and B0, configured v11.2 vs perspective correction, after th
 ## Wave 55: Guarded v11.2-architecture OOF rerun
 
 Five subject-disjoint folds cover RDF-232 exactly once. Internal stage-relative flip report was zero, but independent B0-relative audit found 216 flips across 80 subjects; guard reduced retained flips to zero (96.47% mean displacement retention). Guarded OOF vs cached original-view B0: whole −4.711 mm [−4.907,−4.515], nose −2.224 [−2.361,−2.090], exact scan −5.914 [−6.117,−5.711], 10,000 paired subject bootstrap. These are research fold reruns, not deployed full-data binary, and no same-view correction comparison has been run. See `docs/AGENT2_WAVE55_V112_OOF_FOLDS.md`.
+
+## Wave 56: RDF common-view parity gate
+
+Replay of the newer RDF-232 raw_l4 detections failed geometric-cache B0 parity for all 232 subjects (max absolute coordinate difference 0.52929; mean 0.04365; tolerance 0.0001). No correction-vs-OOF accuracy result was computed. Cache source traces to original alternative-five and detector landmark files; the source of mismatch remains to be isolated. Job `20261228_053026_agent2_wave56_common_view_replay`; see `docs/AGENT2_WAVE56_COMMON_VIEW_REPLAY.md`.
