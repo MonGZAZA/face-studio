@@ -477,3 +477,7 @@ RDF-232 OOF gate predicted candidate-benefit for 78.9% of subjects (means −2.4
 ## Wave 42: Resolution-normalized face scale ablation (2026-12-28)
 
 Replaced raw pixel log-IOD with log(IOD/image diagonal); all other 67 features and grouped fitting stayed fixed. RDF-232 OOF selected 183/232 and retained Wave39 geometric gains. Locked RDF-11 selected 5/11. 3DWF still selected 0/92; gate-vs-always-on +0.3550 pp IOD [+0.3149,+0.3949], favoring always-on. Mean abs feature z only shifted 8.87→8.51, max 106.18; all subjects remain >3σ on some feature. Reject this single-feature fix. Ten-thousand paired resamples, zero retained flips. Job `20261228_032734_agent2_wave42_normalized_scale_gate`. Report: `docs/AGENT2_WAVE42_NORMALIZED_SCALE_GATE.md`.
+
+## Wave 43: Scale-free gate feature ablation (2026-12-28)
+
+Removed 6 scale and 14 absolute displacement summaries; retained 48 ratios/normalized-z summaries. RDF OOF selected 222/232, beat off on whole/nose/scan, but did not beat always-on (gate-minus-always-on +0.023/+0.015/+0.018 mm; all CIs cross zero). Locked RDF-11 selected 11/11. 3DWF selected 84/92; gate vs B0 −0.3252 pp IOD [−0.3676,−0.2830], but gate vs always-on +0.0298 [+0.0088,+0.0559] pp, favoring always-on. Mean |z| 2.68, max 10.12; all external identities retain at least one feature >3σ. Useful diagnostic, no promotion. Paired bootstrap 10,000; zero retained flips. Job `20261228_033117_agent2_wave43_scale_free_gate`. See `docs/AGENT2_WAVE43_SCALE_FREE_GATE.md`.

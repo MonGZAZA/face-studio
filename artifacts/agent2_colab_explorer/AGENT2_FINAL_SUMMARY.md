@@ -673,3 +673,8 @@ RDF-only scaler/gate gave 3DWF feature mean absolute z 8.87 and max 111.98; all 
 ## Wave 42: Normalized scale feature ablation
 
 Normalizing log face IOD by image diagonal left RDF OOF and locked results essentially unchanged and did not fix transfer: 3DWF remained 0/92 selected, mean |z| 8.51, max |z| 106.18, and gate was +0.3550 pp IOD worse than always-on. Reject the feature-only fix. Wave 43 removes scale and absolute displacement magnitude features. See `docs/AGENT2_WAVE42_NORMALIZED_SCALE_GATE.md`.
+
+
+## Wave 43: Scale-free gate ablation
+
+Removing pixel-scale and mesh-displacement magnitudes reduced external feature shift and selected 84/92 3DWF subjects. It beat B0 by −0.325 pp IOD but was +0.030 pp worse than always-on [+.009,+.056]. RDF OOF gate-vs-always-on CIs crossed zero; locked RDF-11 selected all. No promotion. Wave 44 tests an RDF-only reject-option coverage/error curve. Details: `docs/AGENT2_WAVE43_SCALE_FREE_GATE.md`.
