@@ -489,3 +489,7 @@ q90/q95/q99 RDF fold-train RMS standardized-support cutoffs accepted 197/232 (84
 ## Wave 45: Robust median/MAD support (2026-12-28)
 
 RMS robust median/MAD support with RDF-only q90/q95/q99 thresholds accepted 200/232, 212/232, 219/232 OOF and 9/11, 10/11, 11/11 locked. q90 gate lost to always-on on whole/nose/exact-scan; q95/q99 intervals crossed zero. All 92 3DWF subjects remained outside every threshold (mean support 4.159 vs cutoff max 2.679), so all fell back to B0 and trailed always-on by about +0.355 pp IOD. No promotion. 10k paired bootstrap; zero retained flips. Job `20261228_033931_agent2_wave45_mad_support_gate`. Report `docs/AGENT2_WAVE45_MAD_SUPPORT_GATE.md`.
+
+## Wave 46: Chamfer/IOD-trained gate (2026-12-28)
+
+Trained a scale-free gate on an RDF symmetric scan Chamfer/IOD approximation. RDF OOF selected 186/232; gate vs always-on +0.0054 pp [−0.0006,+0.0123], inconclusive. Locked RDF-11 selected 8/11; both gate-vs-off and gate-vs-always-on inconclusive. Zero-shot 3DWF selected 13/92: gate beat B0 −0.0490 pp [−0.0782,−0.0237] but lost to always-on +0.3060 pp [+0.2607,+0.3520]. The RDF one-scan/468-target alignment differs from 3DWF five marker scans; metric is an approximation. Ten-thousand paired bootstrap, zero retained flips; no promotion. Job `20261228_034409_agent2_wave46_chamfer_metric_gate`. See `docs/AGENT2_WAVE46_CHAMFER_METRIC_GATE.md`.

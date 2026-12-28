@@ -688,3 +688,8 @@ RDF-only q90/q95/q99 support cutoffs rejected all 92 3DWF subjects; this flags d
 ## Wave 45: Robust support thresholds
 
 Median/MAD robust support did not change external rejection: q90/q95/q99 rejected all 92 3DWF subjects; B0 fallback trailed always-on by about +0.355 pp IOD. q90 also lost to always-on in RDF OOF; higher thresholds were inconclusive. No promotion. Wave 46 aligns the training target with the external Chamfer/IOD metric. Details: `docs/AGENT2_WAVE45_MAD_SUPPORT_GATE.md`.
+
+
+## Wave 46: Chamfer/IOD gate transfer
+
+An RDF-only gate trained on normalized symmetric scan Chamfer/IOD selected 13/92 3DWF subjects. It beat B0 by −0.049 pp IOD but lost to always-on by +0.306 [+0.261,+0.352]. RDF OOF and locked RDF-11 did not establish a gate advantage. RDF and 3DWF alignment/scan protocols differ; no promotion. See `docs/AGENT2_WAVE46_CHAMFER_METRIC_GATE.md`.
