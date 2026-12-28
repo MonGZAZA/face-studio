@@ -1,0 +1,99 @@
+{
+  "experiment": "agent2_wave53_v112_common_input",
+  "subjects": 92,
+  "protocol": "same five uncalibrated RGB views; browser production maybeApplyCgfNetV10 using configured v11.2 binary, real RGB crops, perspective-off fusion; compare Wave24 correction with same inputs and perspective-off baseline; 10000 paired bootstrap",
+  "commonBaselineMaxAbsDifference": 0.0,
+  "productionFallbackSubjects": 0,
+  "productionEngines": [
+    "cgf-net-v10"
+  ],
+  "topology": {
+    "preGuardFlips": {
+      "off": 0,
+      "candidate": 29
+    },
+    "retainedFlips": {
+      "off": 0,
+      "candidate": 0
+    },
+    "meanDisplacementRetention": {
+      "off": 1.0,
+      "candidate": 0.99578831895538
+    }
+  },
+  "correctionTopology": {
+    "preGuardFlips": {
+      "off": 0,
+      "candidate": 20
+    },
+    "retainedFlips": {
+      "off": 0,
+      "candidate": 0
+    },
+    "meanDisplacementRetention": {
+      "off": 1.0,
+      "candidate": 0.9971738068953805
+    }
+  },
+  "summary": {
+    "B0": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.499092656032948,
+      "meanSurfaceToPointCloudPercentIod": 9.842664730271506,
+      "meanPointCloudToSurfacePercentIod": 13.155520581794388,
+      "pairedDeltaVsB0PercentIod": 0.0,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        0.0,
+        0.0
+      ],
+      "bootstrapResamples": 10000
+    },
+    "v112": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.426234193500532,
+      "meanSurfaceToPointCloudPercentIod": 9.734870280324294,
+      "meanPointCloudToSurfacePercentIod": 13.117598106676763,
+      "pairedDeltaVsB0PercentIod": -0.07285846253241665,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.10256084885628722,
+        -0.0450646612065468
+      ],
+      "bootstrapResamples": 10000
+    },
+    "correction": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.144091997081052,
+      "meanSurfaceToPointCloudPercentIod": 9.504729047276989,
+      "meanPointCloudToSurfacePercentIod": 12.783454946885112,
+      "pairedDeltaVsB0PercentIod": -0.3550006589518956,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.394698177292319,
+        -0.31515809779022713
+      ],
+      "bootstrapResamples": 10000
+    }
+  },
+  "correctionMinusComparator": {
+    "B0": {
+      "meanPpIod": -0.3550006589518956,
+      "ci95": [
+        -0.3945930583305836,
+        -0.31532152585909445
+      ],
+      "wins": 90,
+      "losses": 2
+    },
+    "v112": {
+      "meanPpIod": -0.2821421964194789,
+      "ci95": [
+        -0.3244959906838905,
+        -0.23926909161923937
+      ],
+      "wins": 83,
+      "losses": 9
+    }
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 64.98,
+  "scopeCaveat": "External 3DWF only; production browser code run via Node/Vite on Colab, timing is not browser/mobile latency. 3DWF surface metric is auxiliary symmetric Chamfer/IOD, not clinical validation."
+}

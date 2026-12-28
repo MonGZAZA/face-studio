@@ -720,3 +720,8 @@ On 92 3DWF subjects correction minus saved CGF-v9 was −1.784 pp IOD [−1.978,
 ## Wave 52: Comparator provenance
 
 The two B0 inputs differ for all 92 subjects, and current configured production weights are v11.2 whereas Wave51 used saved v9 research weights. A controlled v11.2 common-input comparison remains outstanding. See `docs/AGENT2_WAVE52_BASELINE_PROVENANCE.md`.
+
+
+## Wave 53: Common-input configured v11.2 evaluation
+
+Compared the actual configured v11.2 browser entry point to Wave24 correction on the same 92 3DWF five-view inputs and identical B0. After a shared B0-relative guard, correction minus v11.2 −0.2821 pp IOD [−0.3245,−0.2393], 83/92 wins; production fallback 0; zero retained flips (29 v11.2 and 20 correction pre-guard flips). This is promising external-only auxiliary metric evidence, not RDF OOF, clinical validation, or phone performance. See `docs/AGENT2_WAVE53_V112_COMMON_INPUT.md`.

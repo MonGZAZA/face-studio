@@ -519,3 +519,7 @@ Wave24 correction minus saved CGF-v9 symmetric Chamfer/IOD −1.784 pp [−1.978
 ## Wave 52: Baseline and checkpoint provenance
 
 The 3DWF cached comparator and Wave24 input landmarks differ, and B0 meshes differ in all 92 subjects (mean vertex distance 0.01368 native units; max absolute coordinate difference 0.32449). The repository production loader points to v11.2, while Wave51 used saved v9 research weights; Wave51 is not a current-production comparison. Descriptive audit only; no promotion. Job `20261228_051324_agent2_wave52_baseline_provenance`. See `docs/AGENT2_WAVE52_BASELINE_PROVENANCE.md`.
+
+## Wave 53: Common-input configured v11.2 versus correction
+
+On 92 evaluation-only 3DWF subjects, actual configured v11.2 browser entry point and Wave24 correction used the same five RGB views and exact perspective-off B0 (max difference 0); production fallback 0/92. After identical B0-relative topology guarding, correction minus v11.2 −0.2821 pp IOD [−0.3245,−0.2393], 83/92 wins. v11.2 had 29 pre-guard flips, correction 20; both retained zero. Node/Vite on L4, auxiliary Chamfer/IOD, not clinical or phone validation; RDF OOF and mobile performance remain open. No promotion. Job `20261228_051556_agent2_wave53_v112_common_input`. Report `docs/AGENT2_WAVE53_V112_COMMON_INPUT.md`.
