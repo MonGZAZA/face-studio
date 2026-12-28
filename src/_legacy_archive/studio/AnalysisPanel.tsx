@@ -329,7 +329,7 @@ export function AnalysisPanel({
         <div className="tech-disclosure__body">
           <div className="tech-kv">
             <span>Engine</span>
-            <strong>{stats?.engine === 'cgf-net-v10' ? 'CGF-Net v11.2' : 'Baseline (B0)'}</strong>
+            <strong>{stats?.engine === 'iris-trial' ? 'Iris perspective trial' : stats?.engine === 'cgf-net-v10' ? 'CGF-Net v11.2' : 'Baseline (B0)'}</strong>
           </div>
           {cm && (
             <>

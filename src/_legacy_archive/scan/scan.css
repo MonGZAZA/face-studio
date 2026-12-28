@@ -1,9 +1,9 @@
 /* CHOM Face Studio - guided face scan. Mobile-first, one thumb, safe-area aware. */
 
 .scan-root {
-  --d900: #F3F0E8; --d800: #FAF8F3; --d700: #EAE6DC; --d600: #DFDBD0; --d500: #C8C3B7;
-  --rose300: #1D4E3E; --rose400: #1D4E3E; --rose500: #181816; --rose600: #9E2A2B;
-  --gold300: #1D4E3E; --gold400: #B85D19; --gold500: #B85D19;
+  --d900: #F2F5FA; --d800: #FFFFFF; --d700: #E8EDF4; --d600: #D5DDE8; --d500: #B8C3D2;
+  --rose300: #2856D8; --rose400: #2856D8; --rose500: #1E43B5; --rose600: #B42318;
+  --gold300: #FF725E; --gold400: #E4573D; --gold500: #B93624;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
@@ -13,8 +13,8 @@
   inset: 0;
   height: 100dvh;
   overflow: hidden;
-  background: #F3F0E8;
-  color: #141413;
+  background: #F2F5FA;
+  color: #142238;
   font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -31,7 +31,7 @@
   border-radius: 20px;
   border: 1px solid #DFDBD0;
   object-fit: cover;
-  background: #181816;
+  background: #142238;
   box-shadow: 0 12px 32px rgba(20, 20, 18, 0.08);
 }
 
@@ -90,7 +90,7 @@
   stroke-width: 1.5;
   transition: stroke 400ms ease, stroke-width 400ms ease;
 }
-.scan-guide.is-frontal .scan-ring__oval { stroke: rgba(225, 188, 115, 0.75); }
+.scan-guide.is-frontal .scan-ring__oval { stroke: rgba(255, 114, 94, 0.85); }
 .scan-guide.is-success .scan-ring__oval { stroke: var(--gold400); stroke-width: 3; }
 
 .scan-tick {
@@ -103,7 +103,7 @@
 .scan-tick.is-lit {
   stroke: var(--gold400);
   stroke-width: 3.2;
-  filter: drop-shadow(0 0 2px rgba(225, 188, 115, 0.65));
+  filter: drop-shadow(0 0 3px rgba(255, 114, 94, 0.65));
 }
 .scan-guide.is-success .scan-tick.is-lit { stroke: var(--gold300); }
 
@@ -213,7 +213,7 @@
   min-height: 44px;
   padding: 0 20px;
   border-radius: 999px;
-  border: 1px solid rgba(225, 188, 115, 0.5);
+  border: 1px solid rgba(255, 114, 94, 0.5);
   background: rgba(23, 27, 36, 0.6);
   color: var(--gold300);
   font: 500 16px 'Mitr', sans-serif;
@@ -315,7 +315,7 @@
   stroke-dasharray: 90 400;
   transform-origin: 80px 100px;
   animation: hero-sweep 3.2s ease-in-out infinite;
-  filter: drop-shadow(0 0 6px rgba(225, 188, 115, 0.5));
+  filter: drop-shadow(0 0 6px rgba(255, 114, 94, 0.4));
 }
 .hero-face { fill: none; stroke: var(--rose300); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform-origin: 80px 100px; animation: hero-turn 3.2s ease-in-out infinite; }
 @keyframes hero-sweep { 0% { transform: rotate(-40deg); } 50% { transform: rotate(200deg); } 100% { transform: rotate(320deg); } }
@@ -369,7 +369,7 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: rgba(225, 188, 115, 0.12);
+  background: rgba(40, 86, 216, 0.12);
   color: var(--gold400);
 }
 .scan-tip__title { display: block; font-size: 17px; font-weight: 500; }
@@ -513,7 +513,7 @@
 .scan-oval-ctl .scan-oval-ctl__row { flex-direction: row; align-items: center; gap: 6px; }
 /* Flashes the whole frame when the user should look back at the screen (with the chime, buzz and voice). */
 .scan-alert { position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 6px solid var(--gold400); border-radius: 0; animation: scan-alert 900ms ease-out forwards; }
-@keyframes scan-alert { 0% { opacity: 0.95; box-shadow: inset 0 0 60px rgba(225, 188, 115, 0.7); } 100% { opacity: 0; box-shadow: inset 0 0 0 rgba(225, 188, 115, 0); } }
+@keyframes scan-alert { 0% { opacity: 0.95; box-shadow: inset 0 0 60px rgba(255, 114, 94, 0.65); } 100% { opacity: 0; box-shadow: inset 0 0 0 rgba(255, 114, 94, 0); } }
 @media (prefers-reduced-motion: reduce) { .scan-alert { animation-duration: 1ms; } }
 .scan-distance-warn {
   display: inline-block;
@@ -593,3 +593,71 @@
 .scan-slot__empty { width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, 0.35); }
 .scan-slot__label { font-size: 10.5px; font-weight: 500; white-space: nowrap; }
 .scan-root--scanning .scan-prompt { bottom: calc(var(--safe-b) + 106px); }
+
+/* High-contrast instrument treatment: camera controls sit on ink, instructions never sit directly
+   over the dimmed camera preview, and the preparation sheet uses the same legible paper system. */
+.scan-root {
+  --d900: #0B1220;
+  --d800: #111C2E;
+  --d700: #1C2C45;
+  --d600: #30415B;
+  --rose300: #58DCCB;
+  --rose400: #58DCCB;
+  --rose500: #78E9DB;
+  --gold300: #FF9A89;
+  --gold400: #FF8068;
+  --gold500: #D95145;
+  background: #0B1220;
+  color: #F5F8FF;
+}
+.scan-guide__hole { box-shadow: 0 0 0 200vmax rgba(14, 25, 43, 0.54); }
+.scan-root--starting .scan-guide__hole { box-shadow: 0 0 0 200vmax rgba(14, 25, 43, 0.72); }
+.scan-ring__oval { stroke: rgba(255, 255, 255, 0.7); }
+.scan-guide.is-frontal .scan-ring__oval { stroke: #58DCCB; }
+.scan-tick { stroke: rgba(255, 255, 255, 0.48); }
+.scan-tick.is-gap { stroke: rgba(255, 255, 255, 0.3); }
+.scan-tick.is-lit { filter: drop-shadow(0 0 3px rgba(88, 220, 203, 0.65)); }
+.scan-top { padding: 7px; border-radius: 18px; background: rgba(20, 34, 56, 0.92); color: #FFFFFF; box-shadow: 0 8px 24px rgba(10, 20, 36, 0.2); }
+.scan-top__progress { color: #FFFFFF; }
+.scan-iconbtn { border-color: rgba(255,255,255,.22); background: #253852; }
+.scan-pill { color: #78E9DB; border-color: #58DCCB; background: #17243A; }
+.scan-prompt {
+  left: max(calc(var(--safe-l) + 16px), 50% - 340px);
+  right: max(calc(var(--safe-r) + 16px), 50% - 340px);
+  padding: 17px 20px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 20px;
+  color: #FFFFFF;
+  background: rgba(20, 34, 56, .97);
+  box-shadow: 0 12px 34px rgba(10, 20, 36, .25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.scan-prompt__text { color: #FFFFFF; text-shadow: none; }
+.scan-prompt__th { color: #E2EAF5; }
+.scan-prompt__hint { color: #C7D3E3; }
+.scan-prompt.is-problem .scan-prompt__text { color: #FF9A89; }
+.scan-root--success .scan-prompt__text { color: #58DCCB; }
+.scan-sheet {
+  color: #F5F8FF;
+  background: radial-gradient(100% 55% at 50% 0%, #172C46 0%, transparent 72%), #0B1220;
+}
+.scan-lead { color: #C3CFE0; }
+.scan-tip { background: #142137; border: 1px solid #30415B; box-shadow: 0 5px 16px rgba(0,0,0,.16); }
+.scan-tip__title { color: #F5F8FF; }
+.scan-tip__th { color: #C3CFE0; }
+.scan-tip__icon { color: #58DCCB; background: #153842; }
+.scan-actions { background: linear-gradient(to bottom, rgba(11,18,32,0), #0B1220 26px); }
+.scan-btn--primary { color: #071522; background: #58DCCB; box-shadow: 0 10px 28px rgba(88,220,203,.17); }
+.scan-btn--primary:hover { background: #78E9DB; }
+.scan-btn--ghost { color: #F5F8FF; border-color: #536984; }
+.scan-privacy { color: #A0B1C9; }
+.scan-slot { color: #C3CFE0; }
+.scan-slot.is-done { color: #FFFFFF; }
+.scan-slot.is-done .scan-slot__thumb { border-color: #58DCCB; }
+.scan-filmstrip { background: rgba(17,28,46,.96); border: 1px solid #30415B; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+.scan-root--scanning .scan-prompt { bottom: calc(var(--safe-b) + 116px); }
+
+@media (max-width: 420px) {
+  .scan-prompt { left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px); padding: 14px 14px; }
+}

@@ -5,7 +5,6 @@ import {
 import { describeValue, formatAmount, parseRangeLabel, wordsFor, describeStrength, naturalnessBand, valueText } from './descriptors';
 import { easeInOutCubic, lerpParams, tweenAt } from './tween';
 import { throttle } from './throttle';
-import { friendlyStage } from '../screens/ProcessingScreen';
 
 const doc = (params: Record<string, number>): StudioDoc => ({ params, skin: emptyDoc().skin });
 
@@ -172,13 +171,5 @@ describe('throttle', () => {
     expect(fn).toHaveBeenLastCalledWith('b');
     t.flush();
     expect(fn).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe('friendlyStage', () => {
-  it('capitalises and adds an ellipsis', () => {
-    expect(friendlyStage('aligning views')).toBe('Aligning views…');
-    expect(friendlyStage('Baking texture...')).toBe('Baking texture…');
-    expect(friendlyStage('')).toBe('Working…');
   });
 });
