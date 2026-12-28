@@ -745,3 +745,8 @@ The raw_l4 five-view replay failed geometric-cache B0 parity for 232/232 subject
 ## Wave 57: Original baseline replay
 
 Original 468-point baseline inputs and documented fusion settings still failed cache parity on all 232 subjects (max abs 2.55419 native units). Cause remains unproven; no iris correction or accuracy claim. See `docs/AGENT2_WAVE57_ORIGINAL_BASELINE_REPLAY.md`.
+
+
+## Waves 58–59: Original baseline recovered
+
+Historical and cache B0 matched exactly. The original landmarks had 478 points; Wave57 mistakenly truncated them to 468. Replay with all 478, historical prior and weights matched cache exactly on 232 subjects. No correction comparison yet. See `docs/AGENT2_WAVE58_59_BASELINE_RECOVERY.md`.

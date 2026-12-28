@@ -1,0 +1,7 @@
+# Waves 58–59: RDF baseline recovery and correction
+
+Wave 58 job `20261228_053520_agent2_wave58_stored_baseline_provenance` confirmed that the historical stored alternative-five baseline and geometric-cache B0 match exactly for all 232 subjects (maximum absolute difference 0). The current Wave57 replay differed because its staged original input was truncated to 468 points.
+
+**Correction:** the original detector records contain 478 points, including iris. My earlier statements in Waves 56–57 that these records had only 468 points or lacked iris were wrong. Wave 59 job `20261228_053635_agent2_wave59_original_478_replay` used all 478 original points, original view order, first-view weight 1.5, perspective off, Thai prior and the documented prior depth. It reproduced the geometric-cache B0 **exactly for 232/232 subjects** (max absolute difference 0). Both jobs ran on Colab L4. This verifies the B0 input path; it does not yet establish a correction accuracy gain.
+
+The next experiment will apply the iris correction to these same original 478-point views and compare against guarded Wave55 subject-disjoint OOF meshes, reporting paired scan/nose and ratio metrics with 10,000 bootstrap samples and zero retained flips. Full results: `artifacts/agent2_colab_explorer/agent2_wave58_stored_baseline_provenance_result.json`, `artifacts/agent2_colab_explorer/agent2_wave59_original_baseline_replay_result.json`.

@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave57 completed 2026-12-28T05:34:03Z; NVIDIA L4 22.03GB",
+  "lastVerifiedBridgeStatus": "Wave59 completed 2026-12-28T05:37:20Z; NVIDIA L4 22.03GB",
   "activeJobId": null,
-  "currentWave": 58,
-  "currentExperiment": "Wave 58: compare stored original alternative-five baseline predictions to geometric-cache B0 and Wave57 current replay by subject and view order; isolate source of historical reconstruction mismatch",
-  "experimentStatus": "WAVE57: ORIGINAL 468-LANDMARK REPLAY FAILED B0 PARITY FOR ALL SUBJECTS; NO CORRECTION COMPARISON; GOAL ACTIVE",
+  "currentWave": 60,
+  "currentExperiment": "Wave 60: apply iris correction to verified original 478-point RDF-232 views, preserve weight 1.5 and Thai prior; compare guarded correction to guarded Wave55 subject-disjoint v11.2 fold predictions with 10000 paired bootstrap and exact scans",
+  "experimentStatus": "WAVES58-59: ORIGINAL RECORDS HAVE 478 POINTS; TRUNCATION ERROR CORRECTED; HISTORICAL/CACHE/478 REPLAY B0 IDENTICAL; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -88,7 +88,8 @@
     "Wave54 descriptive 11-subject static RDF11 common-input v11.2 vs correction, zero B0 difference/fallback/retained flips; correction minus v11.2 nose -0.455 mm [-0.884,-0.024], whole/scan CIs cross zero; historical RDF11 validation/selection means not independent; 10000 paired bootstrap; job 20261228_051938_agent2_wave54_rdf11_static_v112",
     "Wave55 v11.2 architecture subject-disjoint five-fold rerun, 232 subjects exactly once, checkpoints saved; independent B0-relative audit found 216 flips on 80 subjects despite internal zero; guard repaired to zero, mean retention .9647; OOF vs same B0 whole -4.711 [-4.907,-4.515], nose -2.224 [-2.361,-2.090], exact scan -5.914 [-6.117,-5.711] mm; 10000 paired bootstrap; not deployed full-data checkpoint or paired correction result; job 20261228_052818_agent2_wave55_guarded_oof_metrics",
     "Wave56 original-five raw_l4 replay failed B0 geometric-cache parity on all 232 subjects, max abs .52929, mean abs .04365 native units; no paired accuracy comparison; original cache source is alternative-five/earlier 468 landmark files; L4 job 20261228_053026_agent2_wave56_common_view_replay",
-    "Wave57 original 468 landmark views with Thai prior, first view weight 1.5 and perspective off failed geometric-cache B0 parity for 232/232, max abs 2.55419 and mean abs 0.26596 native units; no accuracy comparison, iris absent; L4 job 20261228_053315_agent2_wave57_original_baseline_replay"
+    "Wave57 original 468 landmark views with Thai prior, first view weight 1.5 and perspective off failed geometric-cache B0 parity for 232/232, max abs 2.55419 and mean abs 0.26596 native units; no accuracy comparison, iris absent; L4 job 20261228_053315_agent2_wave57_original_baseline_replay",
+    "Waves58-59: historical stored B0 matches geometric cache exactly 232/232; original detector records have 478 points including iris, Wave57 truncation was erroneous; full 478-point historical settings reproduce B0 exactly 232/232; no correction accuracy claim; L4 jobs 20261228_053520_agent2_wave58_stored_baseline_provenance and 20261228_053635_agent2_wave59_original_478_replay"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -103,7 +104,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_053315_agent2_wave57_original_baseline_replay",
+  "successfulJobId": "20261228_053635_agent2_wave59_original_478_replay",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,

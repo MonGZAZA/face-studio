@@ -539,3 +539,7 @@ Replay of the newer RDF-232 raw_l4 detections failed geometric-cache B0 parity f
 ## Wave 57: Original landmark baseline replay
 
 Original 468-point detector inputs, baseline ordering, Thai prior and first-view weight 1.5 did not reproduce cached B0: 232/232 fail tolerance 1e-4, max coordinate difference 2.55419, mean 0.26596 native units. No correction comparison; iris points absent. Historical/current source or cache provenance needs further investigation. Job `20261228_053315_agent2_wave57_original_baseline_replay`; see `docs/AGENT2_WAVE57_ORIGINAL_BASELINE_REPLAY.md`.
+
+## Waves 58–59: Original RDF baseline recovered
+
+Historical stored B0 equals geometric cache exactly; original records contain 478 points. Wave57 mistakenly truncated them to 468 and its statement that iris points were absent was wrong. Full 478-point replay with historical prior and weights matches cache exactly for 232/232. No correction result yet. Jobs `20261228_053520_agent2_wave58_stored_baseline_provenance`, `20261228_053635_agent2_wave59_original_478_replay`. See `docs/AGENT2_WAVE58_59_BASELINE_RECOVERY.md`.
