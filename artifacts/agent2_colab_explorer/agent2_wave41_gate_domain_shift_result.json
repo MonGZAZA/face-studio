@@ -1,0 +1,116 @@
+{
+  "experiment": "agent2_wave41_gate_domain_shift",
+  "protocol": "condition gate outer five-fold OOF on RDF-232; full gate fit only on RDF-232; 3DWF fixed-five features and predictions evaluated without target access or adaptation",
+  "rdf232Subjects": 232,
+  "3dwfEvaluationOnlySubjects": 92,
+  "foldAlphas": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "frozenAlpha": 1.0,
+  "rdf232OofPredictedBenefit": {
+    "meanMm": [
+      -2.4810281500022304,
+      -2.463226586323747,
+      -1.8556624368223986
+    ],
+    "stdMm": [
+      3.153389530968649,
+      3.0610088367195605,
+      2.408491916353793
+    ],
+    "fractionPredictedCandidateBeneficial": 0.7887931034482759,
+    "fractionPredictedAllThreeBeneficial": 0.7629310344827587
+  },
+  "3dwfFrozenPredictions": {
+    "meanMm": [
+      11.099600183624151,
+      8.297302586471414,
+      7.215848803654865
+    ],
+    "stdMm": [
+      0.3929850697933388,
+      0.49929796355097067,
+      0.3261872205761099
+    ],
+    "fractionPredictedCandidateBeneficial": 0.0,
+    "fractionPredictedAllThreeBeneficial": 0.0
+  },
+  "standardizedFeatureShift": {
+    "meanAbsZ": 8.872107194539053,
+    "medianAbsZ": 1.113191232201359,
+    "featuresAbsZAbove2": 2203,
+    "featuresAbsZAbove3": 1850,
+    "subjectsWithAnyAbsZAbove3": 92,
+    "maxAbsZ": 111.98270955945144
+  },
+  "largestMeanAbsoluteZFeatures": [
+    {
+      "feature": "logFaceScale_mean",
+      "meanAbsZ": 107.84562605011352,
+      "maxAbsZ": 111.98270955945144
+    },
+    {
+      "feature": "logFaceScale_q90",
+      "meanAbsZ": 97.41097856865737,
+      "maxAbsZ": 99.71213172323449
+    },
+    {
+      "feature": "logFaceScale_max",
+      "meanAbsZ": 91.61543677332419,
+      "maxAbsZ": 93.78253079956256
+    },
+    {
+      "feature": "logFaceScale_median",
+      "meanAbsZ": 78.73847179716074,
+      "maxAbsZ": 80.88641216399205
+    },
+    {
+      "feature": "logFaceScale_q10",
+      "meanAbsZ": 76.00767839175363,
+      "maxAbsZ": 82.84167883639121
+    },
+    {
+      "feature": "stdZ_mean",
+      "meanAbsZ": 10.119472247086176,
+      "maxAbsZ": 10.120489256437375
+    },
+    {
+      "feature": "stdZ_q10",
+      "meanAbsZ": 9.673023473651526,
+      "maxAbsZ": 9.67388748914369
+    },
+    {
+      "feature": "meanAbsZ_mean",
+      "meanAbsZ": 9.443220712834652,
+      "maxAbsZ": 9.444275637730291
+    },
+    {
+      "feature": "stdZ_median",
+      "meanAbsZ": 9.128552275841882,
+      "maxAbsZ": 9.129428398744174
+    },
+    {
+      "feature": "meanAbsZ_q10",
+      "meanAbsZ": 9.011724680380702,
+      "maxAbsZ": 9.012521449989169
+    },
+    {
+      "feature": "stdZ_q90",
+      "meanAbsZ": 8.430758178529292,
+      "maxAbsZ": 8.431731765937252
+    },
+    {
+      "feature": "meanAbsZ_median",
+      "meanAbsZ": 8.283024085377091,
+      "maxAbsZ": 8.283972105882825
+    }
+  ],
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 60.83,
+  "researchOnly": true,
+  "scopeCaveat": "3DWF labels are never used for fitting, scaling, thresholds, or selection; feature z-scores are descriptive support diagnostics and do not establish causality."
+}

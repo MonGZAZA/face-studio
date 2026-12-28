@@ -469,3 +469,7 @@ A 68-feature Ridge gate trained with nested subject-grouped RDF-232 folds select
 ## Wave 40: Zero-shot external gate transfer to 3DWF (2026-12-28)
 
 Frozen condition gate trained on RDF-232 selected 0/92 evaluation-only 3DWF subjects. Gated score equaled B0 at 11.4991% IOD. Always-on correction scored 11.1441% IOD (−0.3550 pp vs B0 [−0.3947,−0.3152]); gate minus always-on was +0.3550 pp IOD [+0.3149,+0.3947], favoring always-on. This falsifies gate transfer; no threshold adaptation. Auxiliary symmetric Chamfer/IOD, not exact scan distance. Ten-thousand paired subject bootstrap, zero retained flips (20 candidate raw flips before guard). L4 job `20261228_031956_agent2_wave40_3dwf_gate_transfer`. Research-only, no promotion. Report: `docs/AGENT2_WAVE40_3DWF_GATE_TRANSFER.md`.
+
+## Wave 41: Reliability-gate feature shift (2026-12-28)
+
+RDF-232 OOF gate predicted candidate-benefit for 78.9% of subjects (means −2.481/−2.463/−1.856 mm whole/nose/scan); the frozen gate predicted positive error changes on all 92 3DWF subjects. RDF-trained standardized feature support was severe: mean absolute z 8.87, max 111.98, and every 3DWF subject had at least one feature above 3σ. Largest shift was raw pixel `logFaceScale` (mean |z| 76–108), suggesting image-resolution confounding in this feature definition. Diagnostic only; 3DWF labels were not used. Wave 42 tests resolution-normalized scale. Job `20261228_032402_agent2_wave41_gate_domain_shift`. Details: `docs/AGENT2_WAVE41_GATE_DOMAIN_SHIFT.md`.
