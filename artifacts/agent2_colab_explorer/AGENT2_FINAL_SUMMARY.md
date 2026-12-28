@@ -559,3 +559,15 @@ Locked RDF-11 used frozen `cond` on 11 subjects. Candidate-minus-matched-off del
 The B0-relative topology guard left zero flips across RDF-232, RDF-11, and 3DWF. Wave 25 ran on NVIDIA L4; Colab job `20261228_011750_agent2_wave25_nested_policy_selection` completed with exit 0 (54.01 s job elapsed; 32.45 s recorded analysis runtime). This is synthetic resampling of fixed photos, not captured phone video. No product code changed and no policy is promoted based on the discordant locked result.
 
 Result: `agent2_wave25_nested_policy_selection_result.json`; code: `research/agent2_wave25_nested_policy_selection_l4.py`.
+
+## Wave 26: Locked policy effect decomposition (2026-12-28)
+
+Re-scored the cached Wave 24 off/candidate meshes for uniform, determinant, and condition policies on RDF-232 and locked RDF-11. This separates the correction effect within one selected view policy from the view-policy effect itself. Exact scan, whole and nose errors use the existing guarded meshes; all paired intervals use 10,000 subject resamples. No detection or fusion rerun was needed.
+
+The Wave 18 correction improved all three geometric errors on RDF-232 under every policy. Whole/nose/scan candidate-minus-off means were −0.546/−0.527/−0.382 mm for uniform, −0.406/−0.378/−0.316 mm for determinant, and −2.476/−2.415/−1.858 mm for condition; each of those nine 95% CIs stayed below zero. On locked RDF-11, the correction instead increased mean whole/nose/scan error under every policy: +2.155/+2.362/+1.636 mm for uniform, +1.056/+0.861/+0.696 mm for determinant, and +0.797/+0.531/+0.583 mm for condition. The locked intervals were wide and crossed zero. Thus the locked mismatch follows the correction across policies; condition selection has the smallest observed regression, but is not confirmed as a safeguard.
+
+On RDF-232 the off-mode condition policy itself was better than off-mode uniform by −0.573 mm whole [−0.864, −0.287], −0.550 mm nose [−0.876, −0.229], and −0.513 mm scan [−0.770, −0.266]. On RDF-11, off-mode condition-minus-uniform was −0.553 mm whole [−1.789, +0.796], +0.730 mm nose [−0.281, +1.638], and −0.617 mm scan [−1.818, +0.676], all inconclusive. Candidate condition-minus-uniform on RDF-11 was also inconclusive for whole/nose/scan. Policy effects therefore do not explain away the correction’s locked sign reversal.
+
+Every guarded mesh across the three loaded cohorts retained zero flips. The diagnostic ran on NVIDIA L4; job `20261228_012242_agent2_wave26_locked_policy_diagnostic` completed with exit 0 (47.22 s elapsed; 33.11 s analysis runtime). Results remain synthetic fixed-photo resampling and are not captured-video evidence. No product change or promotion.
+
+Result: `agent2_wave26_locked_policy_diagnostic_result.json`; code: `research/agent2_wave26_locked_policy_diagnostic_l4.py`.
