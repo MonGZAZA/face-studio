@@ -3,10 +3,11 @@
  * Mounts the zero-anchoring Gallery Portrait experience backed by `useStudioEngine()`.
  */
 import './app/app.css';
+import './app/studio.css';
 import { useStudioEngine } from './app/useStudioEngine';
 import { WelcomeView } from './app/WelcomeView';
 import { CaptureView } from './app/CaptureView';
-import { ResultView } from './app/ResultView';
+import { StudioWorkspace } from './app/StudioWorkspace';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 
 export default function App() {
@@ -73,11 +74,10 @@ export default function App() {
         </div>
       )}
 
-      {engine.stage === 'result' && engine.model && engine.metrics && (
-        <ResultView
+      {engine.stage === 'result' && engine.model && (
+        <StudioWorkspace
           lang={engine.lang}
           model={engine.model}
-          metrics={engine.metrics}
           engineMode={engine.engineMode}
           onSetLang={engine.setLang}
           onSwitchEngine={engine.switchEngine}
