@@ -1,0 +1,2768 @@
+{
+  "experiment": "agent2_wave27_random_5of30_selector_comparison",
+  "protocol": "deterministic subject-seeded random permutation of each scripted 30-frame trajectory; accept the first five frames with successful MediaPipe detection, record no-face rejections; compare with cached Wave5 uniform and condition selections; fixed Wave18 larger-eye correction; same policy off/candidate views; 10000 paired subject bootstrap; RDF11 locked; 3DWF remains fixed-five evaluation-only and is not included in temporal selection",
+  "selectorPolicies": [
+    "uniform",
+    "cond",
+    "random5"
+  ],
+  "metrics": [
+    "whole",
+    "nose",
+    "exactScanMm",
+    "refRatioApe",
+    "baryRefApe"
+  ],
+  "bootstrapResamples": 10000,
+  "rdf232": {
+    "subjects": 232,
+    "candidateMinusSamePolicyOff": {
+      "uniform": {
+        "whole": {
+          "meanCandidateMinusBaseline": -0.5463732439896156,
+          "ci95": [
+            -0.9940322810205919,
+            -0.10784147957275665
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -0.5274387392504462,
+          "ci95": [
+            -0.9825551654758125,
+            -0.09433062205026942
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.3817265300915159,
+          "ci95": [
+            -0.7205640331938349,
+            -0.050447233021259336
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": 0.17936000947294564,
+          "ci95": [
+            -0.019133591035316727,
+            0.4005203480093642
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": 0.0958560929735211,
+          "ci95": [
+            -0.07213204948403254,
+            0.2832935954231985
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "cond": {
+        "whole": {
+          "meanCandidateMinusBaseline": -2.4758607683510614,
+          "ci95": [
+            -2.890716732987042,
+            -2.0604373025483103
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -2.4154709228153886,
+          "ci95": [
+            -2.8306207994448727,
+            -2.0039191765004194
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -1.8576268132390648,
+          "ci95": [
+            -2.1685365098046843,
+            -1.5420570480155535
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": 0.18797163922211219,
+          "ci95": [
+            -0.01647033254648076,
+            0.4083872472417766
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": 0.03190361630050449,
+          "ci95": [
+            -0.19625309357308693,
+            0.26640476250764816
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "random5": {
+        "whole": {
+          "meanCandidateMinusBaseline": -1.0334991463299454,
+          "ci95": [
+            -1.4349240310233213,
+            -0.6134804266280143
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -0.9314523257058243,
+          "ci95": [
+            -1.341369465147627,
+            -0.5261182748038196
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.7370667365090601,
+          "ci95": [
+            -1.048732764119732,
+            -0.42840786085560406
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": 0.19013093566072398,
+          "ci95": [
+            -0.002399747202108641,
+            0.40903737205883545
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": 0.08815455243494062,
+          "ci95": [
+            -0.0678633210818388,
+            0.2556211330431393
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      }
+    },
+    "candidatePolicyMinusUniform": {
+      "cond": {
+        "whole": {
+          "meanCandidateMinusBaseline": -2.5025985076509674,
+          "ci95": [
+            -2.9230988586771076,
+            -2.0841891338085303
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -2.4378581396464645,
+          "ci95": [
+            -2.871717474481155,
+            -2.0198458629949343
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -1.9892685475020573,
+          "ci95": [
+            -2.3208255206459554,
+            -1.6563921724927837
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -1.0082488707427322,
+          "ci95": [
+            -1.6994728401817125,
+            -0.3589063924962079
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -0.6174173769785369,
+          "ci95": [
+            -1.2163062584391922,
+            -0.023205479480120385
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "random5": {
+        "whole": {
+          "meanCandidateMinusBaseline": -1.0766998776074113,
+          "ci95": [
+            -1.4818379070224432,
+            -0.6646981268093505
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -0.6418848058273052,
+          "ci95": [
+            -1.0321731544260322,
+            -0.2401043143765681
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.8000543559419697,
+          "ci95": [
+            -1.1139979818514707,
+            -0.47887235199069156
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -0.16641509943994984,
+          "ci95": [
+            -0.7442706414337816,
+            0.41846799470227336
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -0.38656228997467673,
+          "ci95": [
+            -0.8674945290583416,
+            0.10162655164927792
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      }
+    },
+    "offPolicyMinusUniform": {
+      "cond": {
+        "whole": {
+          "meanCandidateMinusBaseline": -0.5731109832895214,
+          "ci95": [
+            -0.8568345094549245,
+            -0.2934697473871299
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -0.549825956081522,
+          "ci95": [
+            -0.8763727906449087,
+            -0.2252993662295671
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.5133682643545086,
+          "ci95": [
+            -0.7648282711362017,
+            -0.2661762354445869
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -1.0168605004918987,
+          "ci95": [
+            -1.6726601087327662,
+            -0.36678356230258957
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -0.5534649003055204,
+          "ci95": [
+            -1.1726676935169262,
+            0.044789918750371485
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "random5": {
+        "whole": {
+          "meanCandidateMinusBaseline": -0.5895739752670814,
+          "ci95": [
+            -0.8638098895549774,
+            -0.32323486537768936
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -0.2378712193719272,
+          "ci95": [
+            -0.540956135453849,
+            0.05984360549984299
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.4447141495244256,
+          "ci95": [
+            -0.6603836283601563,
+            -0.2280315677153653
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -0.17718602562772817,
+          "ci95": [
+            -0.7503297294265238,
+            0.3838325804420584
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -0.37886074943609616,
+          "ci95": [
+            -0.8566478311053705,
+            0.10021763675803856
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      }
+    },
+    "means": {
+      "uniform": {
+        "candidate": {
+          "whole": 26.494863222385273,
+          "nose": 13.549531710558924,
+          "exactScanMm": 20.707647117047475,
+          "refRatioApe": 11.699787803765002,
+          "baryRefApe": 6.123998683683234,
+          "tgtRatio": 1.1342758980804477
+        },
+        "off": {
+          "whole": 27.04123646637489,
+          "nose": 14.07697044980937,
+          "exactScanMm": 21.08937364713899,
+          "refRatioApe": 11.520427794292056,
+          "baryRefApe": 6.028142590709713,
+          "tgtRatio": 1.1327344955041492
+        }
+      },
+      "cond": {
+        "candidate": {
+          "whole": 23.992264714734308,
+          "nose": 11.11167357091246,
+          "exactScanMm": 18.71837856954542,
+          "refRatioApe": 10.691538933022269,
+          "baryRefApe": 5.506581306704697,
+          "tgtRatio": 1.1137222699050247
+        },
+        "off": {
+          "whole": 26.46812548308537,
+          "nose": 13.527144493727848,
+          "exactScanMm": 20.57600538278448,
+          "refRatioApe": 10.503567293800156,
+          "baryRefApe": 5.474677690404193,
+          "tgtRatio": 1.1118284643724048
+        }
+      },
+      "random5": {
+        "candidate": {
+          "whole": 25.418163344777863,
+          "nose": 12.90764690473162,
+          "exactScanMm": 19.907592761105505,
+          "refRatioApe": 11.533372704325052,
+          "baryRefApe": 5.737436393708558,
+          "tgtRatio": 1.130372809952703
+        },
+        "off": {
+          "whole": 26.451662491107808,
+          "nose": 13.839099230437443,
+          "exactScanMm": 20.644659497614565,
+          "refRatioApe": 11.343241768664328,
+          "baryRefApe": 5.649281841273617,
+          "tgtRatio": 1.1298399362070808
+        }
+      }
+    }
+  },
+  "lockedRdf11": {
+    "subjects": 11,
+    "candidateMinusSamePolicyOff": {
+      "uniform": {
+        "whole": {
+          "meanCandidateMinusBaseline": 2.155427239157937,
+          "ci95": [
+            -0.22122417796741833,
+            4.662078371914949
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": 2.3623185591264204,
+          "ci95": [
+            0.17895187031139026,
+            4.869858297434718
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": 1.6356836665760388,
+          "ci95": [
+            -0.2289028601212935,
+            3.5879780216650525
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -0.4437945105812766,
+          "ci95": [
+            -1.2915185581554065,
+            -3.2945112748579546e-06
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -1.3909343910431453,
+          "ci95": [
+            -3.7285988436629527,
+            -2.116613052261972e-06
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "cond": {
+        "whole": {
+          "meanCandidateMinusBaseline": 0.7965058413418856,
+          "ci95": [
+            -1.0119120294397528,
+            2.695178452405062
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": 0.5309569618918679,
+          "ci95": [
+            -1.2578082030469722,
+            2.3369878151200036
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": 0.5833609537644819,
+          "ci95": [
+            -0.7811098965731533,
+            1.9493318687785754
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": 0.21425000104037198,
+          "ci95": [
+            -0.729499036615545,
+            1.3722498200156472
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": 0.6938984477017875,
+          "ci95": [
+            -5.329555908272321e-06,
+            1.8671564557828904
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "random5": {
+        "whole": {
+          "meanCandidateMinusBaseline": 2.581104451959783,
+          "ci95": [
+            1.2576189041137695,
+            3.9668009627949106
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": 1.9627429788762873,
+          "ci95": [
+            0.862741156057878,
+            3.2973918719725166
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": 1.9803619384765625,
+          "ci95": [
+            0.9689709354530681,
+            3.079440133138136
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": 0.2923185608603738,
+          "ci95": [
+            -1.1406193863261829,
+            2.095870472084391
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": 0.2627219628553989,
+          "ci95": [
+            -1.0612386657276935,
+            2.014322394220217
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      }
+    },
+    "candidatePolicyMinusUniform": {
+      "cond": {
+        "whole": {
+          "meanCandidateMinusBaseline": -1.91170241615989,
+          "ci95": [
+            -4.676570346138694,
+            0.58236884203824
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -1.1017029935663396,
+          "ci95": [
+            -4.117402797395533,
+            1.6443941582332957
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -1.66943528435447,
+          "ci95": [
+            -3.8230007995258677,
+            0.2589838504791244
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -1.767814116044478,
+          "ci95": [
+            -4.833576258746061,
+            1.1239231954921372
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -1.0025856578114947,
+          "ci95": [
+            -3.5557790263648106,
+            1.6955286867118293
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "random5": {
+        "whole": {
+          "meanCandidateMinusBaseline": 0.043956756591796875,
+          "ci95": [
+            -2.0649229569868606,
+            1.7358306711370284
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": 0.019330718300559303,
+          "ci95": [
+            -1.9763228568163784,
+            1.6841593503952026
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.17634207552129572,
+          "ci95": [
+            -1.8027720424261962,
+            1.1595644734122537
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -0.3994219953363592,
+          "ci95": [
+            -2.975637598471208,
+            2.1233884529633955
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -0.31557737268464403,
+          "ci95": [
+            -2.7569376563704333,
+            2.003270007433422
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      }
+    },
+    "offPolicyMinusUniform": {
+      "cond": {
+        "whole": {
+          "meanCandidateMinusBaseline": -0.5527810183438387,
+          "ci95": [
+            -1.7920996015722102,
+            0.7764022653753102
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": 0.7296586036682129,
+          "ci95": [
+            -0.2288879947228865,
+            1.6271446780724959
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.6171125715429132,
+          "ci95": [
+            -1.8334616883234545,
+            0.7116665054451335
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -2.4258586276661265,
+          "ci95": [
+            -5.073000720414249,
+            -0.23799368901686327
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -3.087418496556428,
+          "ci95": [
+            -5.739677905487052,
+            -0.755404814814993
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "random5": {
+        "whole": {
+          "meanCandidateMinusBaseline": -0.38172045621004974,
+          "ci95": [
+            -1.385305352644487,
+            0.607495871457186
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": 0.41890629855069245,
+          "ci95": [
+            -0.22518547990105367,
+            1.1507500518452034
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.5210203474218195,
+          "ci95": [
+            -1.467990441755815,
+            0.4156281704252415
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -1.1355350667780095,
+          "ci95": [
+            -2.7028158512982454,
+            0.4883564342151982
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -1.969233726583188,
+          "ci95": [
+            -3.7757154938792956,
+            -0.15738921979363377
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      }
+    },
+    "means": {
+      "uniform": {
+        "candidate": {
+          "whole": 26.179598548195578,
+          "nose": 12.424005031585693,
+          "exactScanMm": 20.823449004780162,
+          "refRatioApe": 13.467937122691762,
+          "baryRefApe": 8.051444996013148,
+          "tgtRatio": 1.1512744426727295
+        },
+        "off": {
+          "whole": 24.02417130903764,
+          "nose": 10.061686472459273,
+          "exactScanMm": 19.187765338204123,
+          "refRatioApe": 13.911731633273037,
+          "baryRefApe": 9.442379387056297,
+          "tgtRatio": 1.1346115632490679
+        }
+      },
+      "cond": {
+        "candidate": {
+          "whole": 24.267896132035688,
+          "nose": 11.322302038019354,
+          "exactScanMm": 19.15401372042569,
+          "refRatioApe": 11.700123006647283,
+          "baryRefApe": 7.048859338201655,
+          "tgtRatio": 1.120037783275951
+        },
+        "off": {
+          "whole": 23.471390290693805,
+          "nose": 10.791345076127486,
+          "exactScanMm": 18.570652766661212,
+          "refRatioApe": 11.485873005606912,
+          "baryRefApe": 6.354960890499868,
+          "tgtRatio": 1.1282613710923628
+        }
+      },
+      "random5": {
+        "candidate": {
+          "whole": 26.223555304787375,
+          "nose": 12.443335749886252,
+          "exactScanMm": 20.647106929258868,
+          "refRatioApe": 13.068515127355402,
+          "baryRefApe": 7.735867623328506,
+          "tgtRatio": 1.1538479003039273
+        },
+        "off": {
+          "whole": 23.642450852827594,
+          "nose": 10.480592771009965,
+          "exactScanMm": 18.666744990782306,
+          "refRatioApe": 12.77619656649503,
+          "baryRefApe": 7.473145660473108,
+          "tgtRatio": 1.1480903083627874
+        }
+      }
+    }
+  },
+  "topology": {
+    "rdf232": {
+      "preGuardFlips": {
+        "off": 1425,
+        "candidate": 1425
+      },
+      "retainedFlips": {
+        "off": 0,
+        "candidate": 0
+      },
+      "meanDisplacementRetention": {
+        "off": 0.9386064137235798,
+        "candidate": 0.9423396300909848
+      }
+    },
+    "rdf11": {
+      "preGuardFlips": {
+        "off": 107,
+        "candidate": 107
+      },
+      "retainedFlips": {
+        "off": 0,
+        "candidate": 0
+      },
+      "meanDisplacementRetention": {
+        "off": 0.9437058540907773,
+        "candidate": 0.9407559010115537
+      }
+    },
+    "3dwf": {
+      "preGuardFlips": {
+        "off": 0,
+        "candidate": 20
+      },
+      "retainedFlips": {
+        "off": 0,
+        "candidate": 0
+      },
+      "meanDisplacementRetention": {
+        "off": 1.0,
+        "candidate": 0.9971738068953805
+      }
+    }
+  },
+  "finalFlips": 0,
+  "fusionTimingMs": {
+    "rows": 243,
+    "p50Ms": 137.49418900000092,
+    "p95Ms": 140.0634420000024,
+    "maxMs": 303.4263330000001
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 116.24500441551208,
+  "sourceManifest": "agent2_wave27_random5_source_manifest.json",
+  "scopeCaveat": "synthetic resampling of fixed source photos with scripted scale, blur and eye-line occlusion; not captured phone video",
+  "researchOnly": true,
+  "candidatePolicyPairwiseContrasts": {
+    "rdf232": {
+      "conditionMinusRandom5Candidate": {
+        "whole": {
+          "meanCandidateMinusBaseline": -1.4258986300435559,
+          "ci95": [
+            -1.8169470088235264,
+            -1.0355833379359083
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -1.7959733338191592,
+          "ci95": [
+            -2.202847874164581,
+            -1.37630145981394
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -1.1892141915600876,
+          "ci95": [
+            -1.4901530714384439,
+            -0.8920231592552417
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -0.8418337713027823,
+          "ci95": [
+            -1.4156305175403068,
+            -0.30049335969419316
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -0.2308550870038602,
+          "ci95": [
+            -0.7422055387681707,
+            0.26912035201571693
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "conditionMinusRandom5Off": {
+        "whole": {
+          "meanCandidateMinusBaseline": 0.01646299197756011,
+          "ci95": [
+            -0.26745367954517235,
+            0.29989232708667873
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -0.3119547367095947,
+          "ci95": [
+            -0.6411427393555641,
+            0.013406853275052177
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.06865411483008287,
+          "ci95": [
+            -0.30786897203531755,
+            0.16848085512374994
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -0.8396744748641705,
+          "ci95": [
+            -1.4157154742499878,
+            -0.2733149464531194
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -0.17460415086942407,
+          "ci95": [
+            -0.7183868838663265,
+            0.35102661822065867
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      }
+    },
+    "rdf11": {
+      "conditionMinusRandom5Candidate": {
+        "whole": {
+          "meanCandidateMinusBaseline": -1.9556591727516868,
+          "ci95": [
+            -4.1120593114332715,
+            0.10457886349071085
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": -1.121033711866899,
+          "ci95": [
+            -2.8256697329607876,
+            0.7148967580361797
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -1.4930932088331743,
+          "ci95": [
+            -3.1641929095441643,
+            0.10032958876002919
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -1.3683921207081189,
+          "ci95": [
+            -4.272275373068723,
+            1.5353419314731245
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -0.6870082851268506,
+          "ci95": [
+            -2.9640431328715033,
+            1.955929247311966
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "conditionMinusRandom5Off": {
+        "whole": {
+          "meanCandidateMinusBaseline": -0.17106056213378906,
+          "ci95": [
+            -1.1052990913391112,
+            0.7323936939239487
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusBaseline": 0.31075230511752044,
+          "ci95": [
+            -0.5157351569695906,
+            1.1644678018309849
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "exactScanMm": {
+          "meanCandidateMinusBaseline": -0.09609222412109375,
+          "ci95": [
+            -0.8746355419809169,
+            0.6530153426257045
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "refRatioApe": {
+          "meanCandidateMinusBaseline": -1.290323560888117,
+          "ci95": [
+            -3.4069181973283937,
+            0.8032012570988042
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "baryRefApe": {
+          "meanCandidateMinusBaseline": -1.1181847699732392,
+          "ci95": [
+            -2.750103128906905,
+            0.39538759909040694
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      }
+    }
+  },
+  "randomSelectionDiagnostics": {
+    "subjectsWithFiveValidViews": 243,
+    "totalSubjects": 243,
+    "totalRandomFrameAttempts": 1229,
+    "rejectedNoFaceFrames": 14,
+    "selectedFrameTimesBySubject": {
+      "rdf232/rdf232_001": [
+        6,
+        7,
+        10,
+        3,
+        16
+      ],
+      "rdf232/rdf232_002": [
+        1,
+        6,
+        23,
+        21,
+        7
+      ],
+      "rdf232/rdf232_003": [
+        8,
+        23,
+        9,
+        10,
+        20
+      ],
+      "rdf232/rdf232_004": [
+        28,
+        23,
+        4,
+        15,
+        2
+      ],
+      "rdf232/rdf232_005": [
+        12,
+        21,
+        3,
+        11,
+        4
+      ],
+      "rdf232/rdf232_006": [
+        6,
+        23,
+        28,
+        20,
+        18
+      ],
+      "rdf232/rdf232_007": [
+        18,
+        14,
+        15,
+        6,
+        0
+      ],
+      "rdf232/rdf232_008": [
+        5,
+        28,
+        4,
+        10,
+        1
+      ],
+      "rdf232/rdf232_009": [
+        24,
+        4,
+        15,
+        17,
+        13
+      ],
+      "rdf232/rdf232_010": [
+        4,
+        5,
+        20,
+        8,
+        11
+      ],
+      "rdf232/rdf232_011": [
+        27,
+        13,
+        5,
+        0,
+        21
+      ],
+      "rdf232/rdf232_012": [
+        8,
+        2,
+        10,
+        15,
+        9
+      ],
+      "rdf232/rdf232_013": [
+        12,
+        20,
+        7,
+        1,
+        15
+      ],
+      "rdf232/rdf232_015": [
+        23,
+        21,
+        25,
+        17,
+        4
+      ],
+      "rdf232/rdf232_016": [
+        10,
+        0,
+        11,
+        15,
+        23
+      ],
+      "rdf232/rdf232_017": [
+        1,
+        3,
+        13,
+        8,
+        25
+      ],
+      "rdf232/rdf232_018": [
+        16,
+        14,
+        6,
+        17,
+        10
+      ],
+      "rdf232/rdf232_019": [
+        3,
+        12,
+        11,
+        9,
+        14
+      ],
+      "rdf232/rdf232_020": [
+        27,
+        11,
+        18,
+        23,
+        29
+      ],
+      "rdf232/rdf232_021": [
+        22,
+        5,
+        21,
+        27,
+        1
+      ],
+      "rdf232/rdf232_022": [
+        22,
+        21,
+        7,
+        19,
+        20
+      ],
+      "rdf232/rdf232_023": [
+        0,
+        9,
+        15,
+        3,
+        17
+      ],
+      "rdf232/rdf232_024": [
+        28,
+        16,
+        23,
+        18,
+        13
+      ],
+      "rdf232/rdf232_025": [
+        1,
+        21,
+        23,
+        17,
+        19
+      ],
+      "rdf232/rdf232_026": [
+        1,
+        0,
+        5,
+        17,
+        24
+      ],
+      "rdf232/rdf232_027": [
+        1,
+        12,
+        27,
+        11,
+        29
+      ],
+      "rdf232/rdf232_028": [
+        18,
+        14,
+        1,
+        16,
+        11
+      ],
+      "rdf232/rdf232_029": [
+        5,
+        25,
+        11,
+        15,
+        19
+      ],
+      "rdf232/rdf232_030": [
+        18,
+        7,
+        15,
+        1,
+        9
+      ],
+      "rdf232/rdf232_031": [
+        5,
+        15,
+        9,
+        25,
+        10
+      ],
+      "rdf232/rdf232_032": [
+        7,
+        10,
+        1,
+        14,
+        21
+      ],
+      "rdf232/rdf232_034": [
+        25,
+        8,
+        2,
+        15,
+        22
+      ],
+      "rdf232/rdf232_035": [
+        26,
+        19,
+        21,
+        1,
+        25
+      ],
+      "rdf232/rdf232_036": [
+        15,
+        8,
+        19,
+        13,
+        17
+      ],
+      "rdf232/rdf232_037": [
+        27,
+        12,
+        1,
+        26,
+        23
+      ],
+      "rdf232/rdf232_038": [
+        23,
+        26,
+        15,
+        16,
+        17
+      ],
+      "rdf232/rdf232_039": [
+        8,
+        0,
+        18,
+        6,
+        15
+      ],
+      "rdf232/rdf232_040": [
+        5,
+        23,
+        14,
+        17,
+        6
+      ],
+      "rdf232/rdf232_041": [
+        0,
+        18,
+        17,
+        15,
+        14
+      ],
+      "rdf232/rdf232_042": [
+        12,
+        16,
+        3,
+        19,
+        21
+      ],
+      "rdf232/rdf232_043": [
+        22,
+        10,
+        1,
+        20,
+        19
+      ],
+      "rdf232/rdf232_044": [
+        12,
+        3,
+        20,
+        13,
+        0
+      ],
+      "rdf232/rdf232_045": [
+        8,
+        23,
+        1,
+        27,
+        22
+      ],
+      "rdf232/rdf232_046": [
+        16,
+        29,
+        23,
+        2,
+        27
+      ],
+      "rdf232/rdf232_047": [
+        17,
+        27,
+        8,
+        3,
+        2
+      ],
+      "rdf232/rdf232_048": [
+        21,
+        10,
+        23,
+        7,
+        27
+      ],
+      "rdf232/rdf232_049": [
+        29,
+        18,
+        19,
+        4,
+        9
+      ],
+      "rdf232/rdf232_050": [
+        20,
+        22,
+        25,
+        27,
+        17
+      ],
+      "rdf232/rdf232_051": [
+        28,
+        29,
+        22,
+        20,
+        4
+      ],
+      "rdf232/rdf232_052": [
+        13,
+        11,
+        19,
+        24,
+        17
+      ],
+      "rdf232/rdf232_053": [
+        12,
+        22,
+        1,
+        0,
+        24
+      ],
+      "rdf232/rdf232_054": [
+        21,
+        20,
+        23,
+        22,
+        15
+      ],
+      "rdf232/rdf232_055": [
+        18,
+        15,
+        19,
+        0,
+        7
+      ],
+      "rdf232/rdf232_056": [
+        8,
+        29,
+        18,
+        21,
+        5
+      ],
+      "rdf232/rdf232_057": [
+        13,
+        29,
+        22,
+        1,
+        26
+      ],
+      "rdf232/rdf232_058": [
+        18,
+        14,
+        2,
+        25,
+        27
+      ],
+      "rdf232/rdf232_059": [
+        27,
+        2,
+        21,
+        22,
+        11
+      ],
+      "rdf232/rdf232_060": [
+        1,
+        12,
+        29,
+        24,
+        6
+      ],
+      "rdf232/rdf232_061": [
+        29,
+        3,
+        5,
+        10,
+        0
+      ],
+      "rdf232/rdf232_062": [
+        6,
+        12,
+        7,
+        20,
+        23
+      ],
+      "rdf232/rdf232_063": [
+        5,
+        25,
+        21,
+        6,
+        9
+      ],
+      "rdf232/rdf232_064": [
+        28,
+        8,
+        18,
+        4,
+        10
+      ],
+      "rdf232/rdf232_065": [
+        5,
+        20,
+        13,
+        28,
+        8
+      ],
+      "rdf232/rdf232_066": [
+        5,
+        10,
+        28,
+        7,
+        27
+      ],
+      "rdf232/rdf232_067": [
+        14,
+        12,
+        25,
+        19,
+        24
+      ],
+      "rdf232/rdf232_068": [
+        1,
+        22,
+        21,
+        24,
+        10
+      ],
+      "rdf232/rdf232_069": [
+        12,
+        0,
+        9,
+        25,
+        3
+      ],
+      "rdf232/rdf232_070": [
+        6,
+        4,
+        5,
+        21,
+        16
+      ],
+      "rdf232/rdf232_071": [
+        4,
+        13,
+        12,
+        0,
+        5
+      ],
+      "rdf232/rdf232_072": [
+        4,
+        25,
+        3,
+        15,
+        22
+      ],
+      "rdf232/rdf232_073": [
+        20,
+        10,
+        28,
+        19,
+        6
+      ],
+      "rdf232/rdf232_074": [
+        19,
+        16,
+        5,
+        11,
+        7
+      ],
+      "rdf232/rdf232_075": [
+        6,
+        27,
+        17,
+        13,
+        25
+      ],
+      "rdf232/rdf232_076": [
+        10,
+        3,
+        27,
+        11,
+        4
+      ],
+      "rdf232/rdf232_077": [
+        20,
+        23,
+        16,
+        7,
+        18
+      ],
+      "rdf232/rdf232_078": [
+        2,
+        1,
+        19,
+        10,
+        4
+      ],
+      "rdf232/rdf232_079": [
+        22,
+        2,
+        4,
+        25,
+        27
+      ],
+      "rdf232/rdf232_080": [
+        7,
+        4,
+        6,
+        2,
+        16
+      ],
+      "rdf232/rdf232_081": [
+        2,
+        1,
+        26,
+        3,
+        14
+      ],
+      "rdf232/rdf232_082": [
+        21,
+        13,
+        10,
+        15,
+        3
+      ],
+      "rdf232/rdf232_083": [
+        0,
+        23,
+        11,
+        24,
+        15
+      ],
+      "rdf232/rdf232_084": [
+        6,
+        12,
+        29,
+        11,
+        1
+      ],
+      "rdf232/rdf232_085": [
+        23,
+        27,
+        26,
+        25,
+        8
+      ],
+      "rdf232/rdf232_086": [
+        29,
+        15,
+        7,
+        6,
+        10
+      ],
+      "rdf232/rdf232_087": [
+        24,
+        10,
+        1,
+        2,
+        22
+      ],
+      "rdf232/rdf232_088": [
+        4,
+        14,
+        27,
+        19,
+        25
+      ],
+      "rdf232/rdf232_089": [
+        13,
+        19,
+        2,
+        5,
+        4
+      ],
+      "rdf232/rdf232_090": [
+        8,
+        21,
+        4,
+        27,
+        13
+      ],
+      "rdf232/rdf232_091": [
+        19,
+        27,
+        2,
+        4,
+        17
+      ],
+      "rdf232/rdf232_092": [
+        23,
+        26,
+        25,
+        21,
+        24
+      ],
+      "rdf232/rdf232_093": [
+        14,
+        22,
+        12,
+        18,
+        19
+      ],
+      "rdf232/rdf232_094": [
+        21,
+        5,
+        26,
+        2,
+        8
+      ],
+      "rdf232/rdf232_095": [
+        12,
+        24,
+        20,
+        10,
+        29
+      ],
+      "rdf232/rdf232_096": [
+        11,
+        0,
+        22,
+        23,
+        1
+      ],
+      "rdf232/rdf232_098": [
+        7,
+        27,
+        25,
+        5,
+        9
+      ],
+      "rdf232/rdf232_099": [
+        2,
+        18,
+        20,
+        13,
+        8
+      ],
+      "rdf232/rdf232_101": [
+        26,
+        8,
+        25,
+        19,
+        29
+      ],
+      "rdf232/rdf232_102": [
+        11,
+        27,
+        23,
+        21,
+        28
+      ],
+      "rdf232/rdf232_103": [
+        14,
+        17,
+        12,
+        1,
+        26
+      ],
+      "rdf232/rdf232_104": [
+        26,
+        18,
+        22,
+        5,
+        25
+      ],
+      "rdf232/rdf232_105": [
+        14,
+        13,
+        18,
+        29,
+        28
+      ],
+      "rdf232/rdf232_106": [
+        16,
+        21,
+        24,
+        27,
+        11
+      ],
+      "rdf232/rdf232_107": [
+        25,
+        23,
+        14,
+        20,
+        19
+      ],
+      "rdf232/rdf232_108": [
+        15,
+        12,
+        16,
+        23,
+        25
+      ],
+      "rdf232/rdf232_109": [
+        7,
+        16,
+        8,
+        21,
+        25
+      ],
+      "rdf232/rdf232_110": [
+        12,
+        10,
+        1,
+        29,
+        16
+      ],
+      "rdf232/rdf232_111": [
+        11,
+        22,
+        15,
+        7,
+        25
+      ],
+      "rdf232/rdf232_112": [
+        1,
+        7,
+        6,
+        16,
+        28
+      ],
+      "rdf232/rdf232_113": [
+        5,
+        12,
+        28,
+        20,
+        21
+      ],
+      "rdf232/rdf232_114": [
+        28,
+        10,
+        27,
+        20,
+        2
+      ],
+      "rdf232/rdf232_115": [
+        18,
+        6,
+        28,
+        12,
+        5
+      ],
+      "rdf232/rdf232_116": [
+        5,
+        13,
+        24,
+        8,
+        14
+      ],
+      "rdf232/rdf232_117": [
+        5,
+        8,
+        24,
+        19,
+        9
+      ],
+      "rdf232/rdf232_118": [
+        25,
+        14,
+        4,
+        23,
+        29
+      ],
+      "rdf232/rdf232_119": [
+        5,
+        9,
+        12,
+        1,
+        22
+      ],
+      "rdf232/rdf232_120": [
+        13,
+        16,
+        10,
+        17,
+        4
+      ],
+      "rdf232/rdf232_121": [
+        25,
+        7,
+        5,
+        23,
+        27
+      ],
+      "rdf232/rdf232_122": [
+        18,
+        19,
+        21,
+        3,
+        28
+      ],
+      "rdf232/rdf232_123": [
+        18,
+        9,
+        6,
+        0,
+        19
+      ],
+      "rdf232/rdf232_124": [
+        0,
+        10,
+        18,
+        16,
+        25
+      ],
+      "rdf232/rdf232_125": [
+        24,
+        7,
+        5,
+        16,
+        29
+      ],
+      "rdf232/rdf232_126": [
+        29,
+        3,
+        26,
+        5,
+        28
+      ],
+      "rdf232/rdf232_127": [
+        14,
+        5,
+        29,
+        2,
+        25
+      ],
+      "rdf232/rdf232_128": [
+        11,
+        29,
+        1,
+        4,
+        25
+      ],
+      "rdf232/rdf232_129": [
+        22,
+        20,
+        10,
+        28,
+        5
+      ],
+      "rdf232/rdf232_130": [
+        25,
+        8,
+        18,
+        12,
+        29
+      ],
+      "rdf232/rdf232_131": [
+        8,
+        5,
+        10,
+        2,
+        9
+      ],
+      "rdf232/rdf232_132": [
+        22,
+        0,
+        25,
+        18,
+        14
+      ],
+      "rdf232/rdf232_134": [
+        11,
+        10,
+        17,
+        15,
+        28
+      ],
+      "rdf232/rdf232_135": [
+        15,
+        28,
+        9,
+        29,
+        18
+      ],
+      "rdf232/rdf232_136": [
+        18,
+        13,
+        10,
+        28,
+        6
+      ],
+      "rdf232/rdf232_137": [
+        25,
+        4,
+        6,
+        0,
+        2
+      ],
+      "rdf232/rdf232_138": [
+        10,
+        16,
+        28,
+        3,
+        8
+      ],
+      "rdf232/rdf232_139": [
+        26,
+        25,
+        28,
+        27,
+        16
+      ],
+      "rdf232/rdf232_140": [
+        20,
+        3,
+        26,
+        22,
+        6
+      ],
+      "rdf232/rdf232_141": [
+        1,
+        23,
+        17,
+        2,
+        3
+      ],
+      "rdf232/rdf232_142": [
+        25,
+        12,
+        3,
+        0,
+        24
+      ],
+      "rdf232/rdf232_144": [
+        22,
+        6,
+        10,
+        21,
+        24
+      ],
+      "rdf232/rdf232_145": [
+        20,
+        6,
+        11,
+        12,
+        27
+      ],
+      "rdf232/rdf232_146": [
+        5,
+        4,
+        6,
+        24,
+        0
+      ],
+      "rdf232/rdf232_148": [
+        2,
+        26,
+        27,
+        24,
+        5
+      ],
+      "rdf232/rdf232_149": [
+        27,
+        1,
+        28,
+        26,
+        17
+      ],
+      "rdf232/rdf232_150": [
+        22,
+        9,
+        18,
+        4,
+        1
+      ],
+      "rdf232/rdf232_151": [
+        23,
+        17,
+        0,
+        25,
+        19
+      ],
+      "rdf232/rdf232_152": [
+        21,
+        10,
+        26,
+        18,
+        6
+      ],
+      "rdf232/rdf232_153": [
+        26,
+        20,
+        28,
+        15,
+        16
+      ],
+      "rdf232/rdf232_154": [
+        0,
+        15,
+        13,
+        4,
+        24
+      ],
+      "rdf232/rdf232_155": [
+        19,
+        12,
+        15,
+        9,
+        5
+      ],
+      "rdf232/rdf232_156": [
+        1,
+        23,
+        7,
+        22,
+        25
+      ],
+      "rdf232/rdf232_157": [
+        14,
+        7,
+        6,
+        23,
+        26
+      ],
+      "rdf232/rdf232_158": [
+        4,
+        18,
+        11,
+        17,
+        8
+      ],
+      "rdf232/rdf232_159": [
+        22,
+        11,
+        9,
+        5,
+        3
+      ],
+      "rdf232/rdf232_160": [
+        9,
+        27,
+        8,
+        20,
+        10
+      ],
+      "rdf232/rdf232_162": [
+        8,
+        3,
+        20,
+        10,
+        9
+      ],
+      "rdf232/rdf232_163": [
+        14,
+        10,
+        11,
+        2,
+        28
+      ],
+      "rdf232/rdf232_164": [
+        24,
+        4,
+        10,
+        29,
+        13
+      ],
+      "rdf232/rdf232_165": [
+        14,
+        6,
+        5,
+        21,
+        23
+      ],
+      "rdf232/rdf232_166": [
+        11,
+        10,
+        20,
+        27,
+        13
+      ],
+      "rdf232/rdf232_167": [
+        11,
+        27,
+        5,
+        20,
+        19
+      ],
+      "rdf232/rdf232_168": [
+        13,
+        8,
+        18,
+        22,
+        10
+      ],
+      "rdf232/rdf232_169": [
+        15,
+        8,
+        20,
+        12,
+        13
+      ],
+      "rdf232/rdf232_170": [
+        27,
+        20,
+        26,
+        10,
+        15
+      ],
+      "rdf232/rdf232_171": [
+        24,
+        29,
+        0,
+        3,
+        18
+      ],
+      "rdf232/rdf232_172": [
+        0,
+        23,
+        2,
+        29,
+        16
+      ],
+      "rdf232/rdf232_173": [
+        27,
+        6,
+        11,
+        19,
+        13
+      ],
+      "rdf232/rdf232_174": [
+        6,
+        28,
+        18,
+        11,
+        8
+      ],
+      "rdf232/rdf232_176": [
+        21,
+        16,
+        19,
+        26,
+        11
+      ],
+      "rdf232/rdf232_177": [
+        23,
+        29,
+        22,
+        18,
+        3
+      ],
+      "rdf232/rdf232_178": [
+        28,
+        7,
+        25,
+        18,
+        5
+      ],
+      "rdf232/rdf232_179": [
+        11,
+        15,
+        17,
+        19,
+        12
+      ],
+      "rdf232/rdf232_180": [
+        24,
+        0,
+        22,
+        3,
+        1
+      ],
+      "rdf232/rdf232_181": [
+        7,
+        15,
+        11,
+        10,
+        18
+      ],
+      "rdf232/rdf232_182": [
+        20,
+        28,
+        13,
+        7,
+        1
+      ],
+      "rdf232/rdf232_183": [
+        28,
+        29,
+        19,
+        16,
+        10
+      ],
+      "rdf232/rdf232_184": [
+        11,
+        4,
+        20,
+        19,
+        2
+      ],
+      "rdf232/rdf232_185": [
+        14,
+        13,
+        10,
+        21,
+        18
+      ],
+      "rdf232/rdf232_186": [
+        12,
+        18,
+        4,
+        22,
+        7
+      ],
+      "rdf232/rdf232_187": [
+        15,
+        23,
+        27,
+        18,
+        26
+      ],
+      "rdf232/rdf232_188": [
+        4,
+        1,
+        22,
+        24,
+        13
+      ],
+      "rdf232/rdf232_189": [
+        16,
+        6,
+        2,
+        1,
+        12
+      ],
+      "rdf232/rdf232_190": [
+        2,
+        15,
+        19,
+        4,
+        14
+      ],
+      "rdf232/rdf232_191": [
+        27,
+        4,
+        18,
+        12,
+        21
+      ],
+      "rdf232/rdf232_192": [
+        2,
+        21,
+        6,
+        9,
+        17
+      ],
+      "rdf232/rdf232_193": [
+        25,
+        18,
+        4,
+        2,
+        12
+      ],
+      "rdf232/rdf232_194": [
+        25,
+        6,
+        0,
+        27,
+        19
+      ],
+      "rdf232/rdf232_195": [
+        2,
+        10,
+        28,
+        9,
+        24
+      ],
+      "rdf232/rdf232_196": [
+        19,
+        12,
+        0,
+        9,
+        28
+      ],
+      "rdf232/rdf232_197": [
+        29,
+        12,
+        23,
+        18,
+        4
+      ],
+      "rdf232/rdf232_198": [
+        16,
+        26,
+        14,
+        4,
+        21
+      ],
+      "rdf232/rdf232_199": [
+        2,
+        12,
+        13,
+        19,
+        7
+      ],
+      "rdf232/rdf232_200": [
+        16,
+        6,
+        3,
+        4,
+        11
+      ],
+      "rdf232/rdf232_201": [
+        25,
+        16,
+        14,
+        7,
+        29
+      ],
+      "rdf232/rdf232_202": [
+        25,
+        6,
+        7,
+        1,
+        28
+      ],
+      "rdf232/rdf232_203": [
+        4,
+        29,
+        3,
+        14,
+        16
+      ],
+      "rdf232/rdf232_204": [
+        20,
+        9,
+        3,
+        0,
+        7
+      ],
+      "rdf232/rdf232_205": [
+        6,
+        3,
+        14,
+        10,
+        25
+      ],
+      "rdf232/rdf232_206": [
+        25,
+        2,
+        19,
+        7,
+        24
+      ],
+      "rdf232/rdf232_207": [
+        18,
+        6,
+        7,
+        1,
+        3
+      ],
+      "rdf232/rdf232_208": [
+        0,
+        13,
+        18,
+        24,
+        1
+      ],
+      "rdf232/rdf232_209": [
+        23,
+        22,
+        26,
+        10,
+        14
+      ],
+      "rdf232/rdf232_210": [
+        4,
+        26,
+        1,
+        16,
+        13
+      ],
+      "rdf232/rdf232_211": [
+        13,
+        15,
+        28,
+        3,
+        9
+      ],
+      "rdf232/rdf232_212": [
+        7,
+        19,
+        5,
+        25,
+        17
+      ],
+      "rdf232/rdf232_213": [
+        28,
+        24,
+        10,
+        15,
+        12
+      ],
+      "rdf232/rdf232_215": [
+        23,
+        18,
+        17,
+        9,
+        4
+      ],
+      "rdf232/rdf232_216": [
+        17,
+        18,
+        29,
+        5,
+        4
+      ],
+      "rdf232/rdf232_217": [
+        3,
+        11,
+        23,
+        22,
+        14
+      ],
+      "rdf232/rdf232_218": [
+        10,
+        25,
+        12,
+        11,
+        26
+      ],
+      "rdf232/rdf232_219": [
+        26,
+        5,
+        29,
+        9,
+        13
+      ],
+      "rdf232/rdf232_220": [
+        10,
+        26,
+        5,
+        14,
+        4
+      ],
+      "rdf232/rdf232_221": [
+        1,
+        10,
+        20,
+        22,
+        27
+      ],
+      "rdf232/rdf232_222": [
+        6,
+        18,
+        17,
+        2,
+        12
+      ],
+      "rdf232/rdf232_223": [
+        18,
+        7,
+        11,
+        19,
+        12
+      ],
+      "rdf232/rdf232_224": [
+        5,
+        10,
+        12,
+        7,
+        18
+      ],
+      "rdf232/rdf232_225": [
+        14,
+        11,
+        18,
+        22,
+        20
+      ],
+      "rdf232/rdf232_227": [
+        11,
+        4,
+        14,
+        13,
+        5
+      ],
+      "rdf232/rdf232_228": [
+        15,
+        4,
+        29,
+        21,
+        14
+      ],
+      "rdf232/rdf232_229": [
+        10,
+        9,
+        7,
+        5,
+        11
+      ],
+      "rdf232/rdf232_230": [
+        15,
+        28,
+        11,
+        25,
+        3
+      ],
+      "rdf232/rdf232_231": [
+        16,
+        14,
+        22,
+        18,
+        27
+      ],
+      "rdf232/rdf232_232": [
+        20,
+        29,
+        3,
+        15,
+        19
+      ],
+      "rdf232/rdf232_233": [
+        8,
+        29,
+        26,
+        15,
+        5
+      ],
+      "rdf232/rdf232_234": [
+        28,
+        18,
+        22,
+        26,
+        0
+      ],
+      "rdf232/rdf232_235": [
+        8,
+        9,
+        18,
+        26,
+        2
+      ],
+      "rdf232/rdf232_236": [
+        23,
+        10,
+        27,
+        13,
+        20
+      ],
+      "rdf232/rdf232_237": [
+        26,
+        11,
+        2,
+        20,
+        16
+      ],
+      "rdf232/rdf232_238": [
+        14,
+        16,
+        6,
+        10,
+        13
+      ],
+      "rdf232/rdf232_239": [
+        11,
+        14,
+        28,
+        5,
+        23
+      ],
+      "rdf232/rdf232_240": [
+        5,
+        3,
+        28,
+        18,
+        14
+      ],
+      "rdf232/rdf232_241": [
+        27,
+        3,
+        5,
+        7,
+        8
+      ],
+      "rdf232/rdf232_242": [
+        28,
+        16,
+        15,
+        14,
+        2
+      ],
+      "rdf232/rdf232_243": [
+        16,
+        0,
+        11,
+        9,
+        27
+      ],
+      "rdf11/rdf11_001": [
+        26,
+        18,
+        25,
+        5,
+        12
+      ],
+      "rdf11/rdf11_002": [
+        28,
+        18,
+        6,
+        23,
+        27
+      ],
+      "rdf11/rdf11_005": [
+        16,
+        20,
+        3,
+        25,
+        18
+      ],
+      "rdf11/rdf11_006": [
+        7,
+        12,
+        26,
+        24,
+        27
+      ],
+      "rdf11/rdf11_007": [
+        6,
+        11,
+        2,
+        12,
+        20
+      ],
+      "rdf11/rdf11_008": [
+        3,
+        24,
+        5,
+        14,
+        6
+      ],
+      "rdf11/rdf11_009": [
+        29,
+        27,
+        8,
+        16,
+        24
+      ],
+      "rdf11/rdf11_010": [
+        0,
+        25,
+        14,
+        18,
+        1
+      ],
+      "rdf11/rdf11_011": [
+        17,
+        16,
+        7,
+        5,
+        1
+      ],
+      "rdf11/rdf11_012": [
+        28,
+        5,
+        16,
+        27,
+        1
+      ],
+      "rdf11/rdf11_013": [
+        5,
+        22,
+        28,
+        11,
+        24
+      ]
+    },
+    "selectionRowsFile": "agent2_wave27_random5_inputs.json",
+    "sourceManifestFile": "agent2_wave27_random5_source_manifest.json"
+  },
+  "runtimeFinalizeSec": 40.94739294052124,
+  "finalizerGpuName": "NVIDIA L4"
+}

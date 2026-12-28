@@ -8,6 +8,14 @@ Five-fold RDF-232 subject GroupKFold selected the condition policy in every fold
 
 The Wave 18 correction improved RDF-232 whole/nose/scan under uniform, determinant and condition, but increased their locked RDF-11 means under all three policies. Locked mean deltas were +2.155/+2.362/+1.636 mm (uniform), +1.056/+0.861/+0.696 (determinant), and +0.797/+0.531/+0.583 (condition); all locked CIs crossed zero. This points to correction transfer failure, not a demonstrated condition-selector fix. Off-mode condition-minus-uniform on RDF-232 was −0.573/−0.550/−0.513 mm whole/nose/scan; the locked comparisons were inconclusive. Zero final flips; synthetic only; no promotion. Job `20261228_012242_agent2_wave26_locked_policy_diagnostic`; details in `AGENT2_FINAL_SUMMARY.md`.
 
+## Wave 27 random 5-of-30 comparison (2026-12-28)
+
+On RDF-232, subject-seeded random-five corrected candidates beat uniform by −1.077 mm whole [−1.482, −0.665], −0.642 nose [−1.032, −0.240], and −0.800 scan [−1.114, −0.479]. Condition candidates beat random by another −1.426 whole [−1.817, −1.036], −1.796 nose [−2.203, −1.376], and −1.189 scan [−1.490, −0.892]. Locked condition-minus-random intervals crossed zero; correction on random frames regressed locked whole/nose/scan by +2.581/+1.963/+1.980 mm with CIs above zero. Fourteen no-face frame rejections across 1,229 random attempts; 243 subjects each got five valid views. Zero final flips. Synthetic only; selector win is not externally confirmed. Details and seed-level rows are in the Wave 27 result/inputs and final summary.
+
+## Wave 28 random-seed stability (2026-12-28)
+
+Across three independent random five-of-thirty draws per subject, condition-minus-random-average RDF-232 candidate error remained −1.516 mm whole [−1.832, −1.196], −1.738 nose [−2.054, −1.412], and −1.225 scan [−1.472, −0.979]. Condition beat every random seed separately on all three geometric metrics. Random-average also beat uniform on whole/nose/scan. Locked RDF-11 condition-minus-random intervals crossed zero (−1.007/−0.768/−0.887 mm). Zero final flips; synthetic only; no promotion pending independent capture evidence. Job `20261228_013829_agent2_wave28_random_seed_stability`; full details in `AGENT2_FINAL_SUMMARY.md` and result JSON.
+
 ## Wave 12 single-pass perspective approximation
 
 Doubling iris-estimated `distanceCm` halves the perspective lift in one exact `fuseShape` pass. Locked RDF-11 versus cached B0: whole RMSE −0.842 mm [−0.944, −0.737], nose −0.718 [−1.272, −0.143], exact scan −1.056 [−1.185, −0.924], `refRatio` APE −1.240 pp [−1.810, −0.706]. `baryRef` remains inconclusive. Final flips 0 (13 pre-guard). External 3DWF and one-pass runtime are pending.
