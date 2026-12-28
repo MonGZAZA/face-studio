@@ -401,3 +401,7 @@ Condition-number-selected three/four-view subsets from five uncalibrated views; 
 ## Wave 21: Condition selector vs random and full-five reference
 
 Condition-selected 3/4-view subsets with the Wave 18 correction were compared to deterministic random subsets of equal size and the corrected full-five reference. On RDF-232, condition minus random whole/scan error was +0.536/+0.906 mm for 3 views and +0.243/+0.408 mm for 4 views (all CIs above zero): condition selection was worse on these metrics. It was also worse than full five views in whole/nose/scan. Locked RDF-11 had the same direction with broader uncertainty. External 3DWF favored condition selection over random at 3 views (−0.096 pp IOD) but not clearly at 4 views; condition subsets were comparable to full-five externally. Zero final flips. Do not promote the geometric selector. Job `20261228_001517_agent2_wave21_selector_comparison`; full paired metrics in `agent2_wave21_selector_comparison_result.json`.
+
+## Wave 22: Eye-quality-weighted selector
+
+Quality-weighted D-optimal subset selection improved RDF-232 whole/scan over geometry-only, but did not beat random significantly and remained worse than full five views. Locked RDF-11 did not establish superiority. External 3DWF significantly favored random over quality at 3 views and favored full five over quality at both counts. Zero final flips. The eye-openness/agreement proxy is not calibrated and is not promoted. Job `20261228_002321_agent2_wave22_quality_condition_selector`; result and script contain the paired details.
