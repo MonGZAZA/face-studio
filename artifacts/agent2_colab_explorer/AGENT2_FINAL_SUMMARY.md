@@ -523,3 +523,13 @@ On RDF-232, quality selection improved whole RMSE vs geometry-only by −0.359 m
 The eye-quality proxy improves on geometry-only in some RDF-232 metrics but does not beat random or full-five consistently and regresses external 3DWF. No selector is promoted. Pair runtime p50/p95 was 109.40/137.31 ms on the L4 Node/Vite host, including off and candidate fusion, not browser/mobile latency.
 
 Result: `agent2_wave22_quality_condition_selector_result.json`; code: `research/agent2_wave22_quality_condition_selector_l4.py`; successful L4 job `20261228_002321_agent2_wave22_quality_condition_selector` (367.02 s).
+
+## Wave 23: Unweighted D-optimal subset selection (2026-12-28)
+
+Added the unweighted D-optimal subset rule `argmax logdet(0.12 I + Σ(I−rrᵀ))` to the Wave 21/22 policy comparison, keeping Wave 18 correction fixed and retaining deterministic random, quality-weighted, geometry-condition, and full-five references. The D-optimal and geometry-condition selectors chose identical subsets for every RDF-232, RDF-11, and 3DWF identity at both 3 and 4 views; their paired metric differences were exactly zero. In this landmark-ray construction the two scores are therefore not independent selector alternatives.
+
+On RDF-232, D-optimal minus random whole-face RMSE was +0.510 mm [+0.262, +0.769] at 3 views and +0.198 [+0.097, +0.308] at 4 views; exact scan was +0.856 mm [+0.605, +1.120] and +0.448 [+0.316, +0.588]. D-optimal was likewise worse than full five views in whole/nose/scan at both counts. Locked RDF-11 scan deltas vs random were +1.123 mm [+0.035, +2.396] at 3 views and +0.814 [+0.164, +1.596] at 4; several other locked intervals were wide. External 3DWF showed only a borderline 3-view advantage vs random (−0.072 pp IOD [−0.142, +0.002]) and no clear 4-view difference. All 3,015 off/candidate meshes had zero retained flips. No selector promotion.
+
+Pair runtime p50/p95 was 109.47/137.66 ms on the Colab L4 Node/Vite host, including both fusion calls and not representing browser/mobile latency. The next distinct direction is the existing 30-frame synthetic sweep setting, where sequential active selection can be tested with Wave 18 correction.
+
+Result: `agent2_wave23_doptimal_selector_result.json`; code: `research/agent2_wave23_doptimal_selector_l4.py`; successful L4 job `20261228_003219_agent2_wave23_doptimal_selector` (470.57 s).

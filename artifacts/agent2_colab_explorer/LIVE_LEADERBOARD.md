@@ -405,3 +405,7 @@ Condition-selected 3/4-view subsets with the Wave 18 correction were compared to
 ## Wave 22: Eye-quality-weighted selector
 
 Quality-weighted D-optimal subset selection improved RDF-232 whole/scan over geometry-only, but did not beat random significantly and remained worse than full five views. Locked RDF-11 did not establish superiority. External 3DWF significantly favored random over quality at 3 views and favored full five over quality at both counts. Zero final flips. The eye-openness/agreement proxy is not calibrated and is not promoted. Job `20261228_002321_agent2_wave22_quality_condition_selector`; result and script contain the paired details.
+
+## Wave 23: Unweighted D-optimal selector
+
+D-optimal and geometry-only condition selected identical subsets for every identity. On RDF-232, D-optimal minus random whole/scan error was +0.510/+0.856 mm at 3 views and +0.198/+0.448 mm at 4 views. Both were worse than full five views on whole/nose/scan. Locked RDF-11 scan also favored random; external 3DWF was borderline at 3 views and inconclusive at 4. Zero final flips. No promotion. Job `20261228_003219_agent2_wave23_doptimal_selector`; detailed result in `agent2_wave23_doptimal_selector_result.json`.
