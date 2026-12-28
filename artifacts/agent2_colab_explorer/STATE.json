@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 47 completed at 2026-12-28T03:49:08Z; NVIDIA L4 22.03 GB; worker idle",
+  "lastVerifiedBridgeStatus": "Wave 48 completed at 2026-12-28T03:51:39Z; NVIDIA L4 22.03 GB; worker idle",
   "activeJobId": null,
-  "currentWave": 48,
-  "currentExperiment": "Wave 48: break down always-on perspective correction effect on the 92 evaluation-only 3DWF identities by source marker and subject, with paired bootstrap intervals and subject win/loss counts; do not fit or tune on external targets",
-  "experimentStatus": "WAVE47: SUBJECT-LEVEL CHAMFER DELTA MODEL HAS NEAR-ZERO RDF OOF SKILL AND REVERSED 3DWF MEAN EFFECT; NO GATE PROMOTION; GOAL ACTIVE",
+  "currentWave": 49,
+  "currentExperiment": "Wave 49: correlate per-marker 3DWF correction gains with observable view pose, normalized scale and landmark quality summaries; use external targets only for post-hoc analysis, then define any challenger for RDF-only grouped evaluation",
+  "experimentStatus": "WAVE48: ALWAYS-ON CORRECTION IMPROVED 90/92 3DWF SUBJECTS; ALL FIVE MARKERS SIGNIFICANTLY IMPROVED; MARKER 5 WEAKEST; RESEARCH ONLY; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -78,7 +78,8 @@
     "agent2_wave44_support_reject_gate: RMS absolute standardized support, fold-train q90/q95/q99; RDF OOF coverage 84.9/90.1/94.4%, none beats always-on; locked 9/11,10/11,11/11; 3DWF mean support 4.235 exceeds all cutoffs, 0/92 accepted and fallback B0 trails always-on +0.355 pp IOD; 10000 paired bootstrap; zero flips; alarm only; L4 job 20261228_033513_agent2_wave44_support_reject_gate",
     "agent2_wave45_mad_support_gate: robust median/MAD support q90/q95/q99; RDF OOF 200/232,212/232,219/232; q90 significantly trails always-on, q95/q99 inconclusive; locked 9/11,10/11,11/11; 3DWF all 92 rejected, B0 fallback trails always-on about +0.355 pp IOD; 10000 bootstrap; zero flips; no promotion; L4 job 20261228_033931_agent2_wave45_mad_support_gate",
     "agent2_wave46_chamfer_metric_gate: trained RDF-only on normalized symmetric scan Chamfer/IOD approximation; RDF OOF selected 186/232 with gate-vs-always-on CI crossing zero; locked 8/11 inconclusive; 3DWF selected 13/92, gate \u22120.0490 pp vs B0 but +0.3060 [+0.2607,+0.3520] vs always-on; 10000 paired bootstrap; distinct scan/anchor protocol caveat; zero flips; no promotion; L4 job 20261228_034409_agent2_wave46_chamfer_metric_gate",
-    "agent2_wave47_chamfer_gate_calibration: RDF OOF r=0.0407, sign agreement 54.3%; frozen 3DWF r=-0.0157, sign agreement 14.1%, predicts +0.0405 pp vs observed -0.3550 pp, bias +0.3955 pp; 10000-eligible fixed outcome report, zero flips; no fit on 3DWF; L4 job 20261228_034719_agent2_wave47_chamfer_gate_calibration"
+    "agent2_wave47_chamfer_gate_calibration: RDF OOF r=0.0407, sign agreement 54.3%; frozen 3DWF r=-0.0157, sign agreement 14.1%, predicts +0.0405 pp vs observed -0.3550 pp, bias +0.3955 pp; 10000-eligible fixed outcome report, zero flips; no fit on 3DWF; L4 job 20261228_034719_agent2_wave47_chamfer_gate_calibration",
+    "agent2_wave48_3dwf_marker_effect: fixed-five perspective correction vs B0 on 92 evaluation-only identities; mean -0.3550 pp IOD [-0.3946,-0.3157], 90 wins/2 losses; all five marker means CIs below zero, marker5 -0.1479 [-0.2131,-0.0815] with 57/35 wins/losses; both directional Chamfer components improved; zero flips; L4 job 20261228_035050_agent2_wave48_3dwf_marker_effect"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -93,7 +94,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_034719_agent2_wave47_chamfer_gate_calibration",
+  "successfulJobId": "20261228_035050_agent2_wave48_3dwf_marker_effect",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,

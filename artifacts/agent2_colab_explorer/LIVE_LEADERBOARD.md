@@ -497,3 +497,7 @@ Trained a scale-free gate on an RDF symmetric scan Chamfer/IOD approximation. RD
 ## Wave 47: Chamfer gate calibration audit (2026-12-28)
 
 RDF OOF predicted-vs-observed subject Chamfer deltas: r=0.041, sign agreement 54.3%, MAE 0.0834 pp, RMSE 0.1360. On 3DWF, frozen prediction +0.0405 pp vs observed always-on effect −0.3550 pp, bias +0.3955, r=−0.0157, sign agreement 14.1%. Gate is poorly ranked and reverses external mean effect; no threshold rescue or promotion. 3DWF outcomes post-hoc only. Zero retained flips. Job `20261228_034719_agent2_wave47_chamfer_gate_calibration`. Report `docs/AGENT2_WAVE47_CHAMFER_GATE_CALIBRATION.md`.
+
+## Wave 48: 3DWF marker and subject effect (2026-12-28)
+
+Always-on perspective correction improved 90/92 subjects; mean −0.3550 pp IOD [−0.3946,−0.3157]. All five marker-specific paired means improved with CIs below zero. Marker 5 was weakest (−0.1479 pp [−0.2131,−0.0815], 57 wins/35 losses); markers 1–4 were stronger. Surface-to-cloud and cloud-to-surface both improved at each marker. Zero retained flips; no fitting or tuning on external labels. This is auxiliary 3DWF evidence, not phone validation. Job `20261228_035050_agent2_wave48_3dwf_marker_effect`. Details: `docs/AGENT2_WAVE48_3DWF_MARKER_EFFECT.md`.

@@ -698,3 +698,8 @@ An RDF-only gate trained on normalized symmetric scan Chamfer/IOD selected 13/92
 ## Wave 47: Gate calibration audit
 
 RDF OOF subject-level Chamfer delta prediction had r=0.041 and 54.3% sign agreement. Frozen 3DWF transfer predicted +0.041 pp versus observed −0.355 pp, with r=−0.016 and 14.1% sign agreement. The gate does not rank per-subject benefit and reverses external mean effect. Wave 48 breaks down 3DWF correction effects by marker and subject. See `docs/AGENT2_WAVE47_CHAMFER_GATE_CALIBRATION.md`.
+
+
+## Wave 48: 3DWF correction effect by marker
+
+The always-on correction improved subject-average Chamfer/IOD for 90/92 identities. Each of five marker-specific means improved with CIs below zero; marker 5 was weakest at −0.148 pp, 57 wins/35 losses. This is nonclinical external auxiliary evidence only. Wave 49 correlates the weaker response with observable input summaries. See `docs/AGENT2_WAVE48_3DWF_MARKER_EFFECT.md`.
