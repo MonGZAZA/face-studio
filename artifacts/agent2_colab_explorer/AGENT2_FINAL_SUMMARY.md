@@ -705,3 +705,8 @@ RDF OOF subject-level Chamfer delta prediction had r=0.041 and 54.3% sign agreem
 ## Wave 48: 3DWF correction effect by marker
 
 The always-on correction improved subject-average Chamfer/IOD for 90/92 identities. Each of five marker-specific means improved with CIs below zero; marker 5 was weakest at −0.148 pp, 57 wins/35 losses. This is nonclinical external auxiliary evidence only. Wave 49 correlates the weaker response with observable input summaries. See `docs/AGENT2_WAVE48_3DWF_MARKER_EFFECT.md`.
+
+
+## Wave 50: Corrected marker grouping
+
+Wave 50 replaces the invalid Wave 48 position-based marker table. Marker 5 has 57 subjects and a −0.084 pp IOD effect [−0.159,−0.006]; markers 8 and 9 have only 8 and 3 subjects. Subject-average result remains −0.355 pp. See `docs/AGENT2_WAVE50_MARKER_EFFECT_CORRECTED.md`.

@@ -1,0 +1,412 @@
+{
+  "experiment": "agent2_wave50_3dwf_marker_effect_corrected",
+  "protocol": "fixed-five Wave24 perspective correction vs cached B0 on 92 evaluation-only 3DWF subjects; identical per-marker 3D anchors, point clouds and mesh sample seed; no model fitting or threshold tuning",
+  "subjects": 92,
+  "markers": {
+    "1": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.43686567178072794,
+        "ci95": [
+          -0.48654794233509474,
+          -0.38641470713755344
+        ],
+        "subjects": 92,
+        "bootstrapResamples": 10000,
+        "wins": 88,
+        "ties": 0,
+        "losses": 4
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.43114126006066866,
+        "ci95": [
+          -0.4846913090728971,
+          -0.3775226004797223
+        ],
+        "subjects": 92,
+        "bootstrapResamples": 10000,
+        "wins": 87,
+        "ties": 0,
+        "losses": 5
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.44259008350078693,
+        "ci95": [
+          -0.49615042163487594,
+          -0.3885551361664421
+        ],
+        "subjects": 92,
+        "bootstrapResamples": 10000,
+        "wins": 88,
+        "ties": 0,
+        "losses": 4
+      }
+    },
+    "2": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.45336753307935396,
+        "ci95": [
+          -0.5140573279792936,
+          -0.3923486481596404
+        ],
+        "subjects": 84,
+        "bootstrapResamples": 10000,
+        "wins": 74,
+        "ties": 0,
+        "losses": 10
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.41605576524986776,
+        "ci95": [
+          -0.48119276689668977,
+          -0.3501195901583503
+        ],
+        "subjects": 84,
+        "bootstrapResamples": 10000,
+        "wins": 74,
+        "ties": 0,
+        "losses": 10
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.49067930090884004,
+        "ci95": [
+          -0.557405090531061,
+          -0.4223352587772787
+        ],
+        "subjects": 84,
+        "bootstrapResamples": 10000,
+        "wins": 77,
+        "ties": 0,
+        "losses": 7
+      }
+    },
+    "3": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.5097538619172006,
+        "ci95": [
+          -0.5677888582566646,
+          -0.4520323898703892
+        ],
+        "subjects": 75,
+        "bootstrapResamples": 10000,
+        "wins": 74,
+        "ties": 0,
+        "losses": 1
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.4670218188442472,
+        "ci95": [
+          -0.5333861106587974,
+          -0.4024024817351906
+        ],
+        "subjects": 75,
+        "bootstrapResamples": 10000,
+        "wins": 71,
+        "ties": 0,
+        "losses": 4
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.5524859049901539,
+        "ci95": [
+          -0.6135304599919137,
+          -0.4932901724939499
+        ],
+        "subjects": 75,
+        "bootstrapResamples": 10000,
+        "wins": 73,
+        "ties": 0,
+        "losses": 2
+      }
+    },
+    "4": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.32914760435684254,
+        "ci95": [
+          -0.384176701495691,
+          -0.27340130893876574
+        ],
+        "subjects": 84,
+        "bootstrapResamples": 10000,
+        "wins": 75,
+        "ties": 0,
+        "losses": 9
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.30881299180150484,
+        "ci95": [
+          -0.35870670032273616,
+          -0.2575139326495949
+        ],
+        "subjects": 84,
+        "bootstrapResamples": 10000,
+        "wins": 76,
+        "ties": 0,
+        "losses": 8
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.3494822169121801,
+        "ci95": [
+          -0.41852919433983704,
+          -0.2800819633756295
+        ],
+        "subjects": 84,
+        "bootstrapResamples": 10000,
+        "wins": 72,
+        "ties": 0,
+        "losses": 12
+      }
+    },
+    "5": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.08354208888616785,
+        "ci95": [
+          -0.15874537501625194,
+          -0.005987342028695515
+        ],
+        "subjects": 57,
+        "bootstrapResamples": 10000,
+        "wins": 31,
+        "ties": 0,
+        "losses": 26
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.10589642619813384,
+        "ci95": [
+          -0.18361961401382632,
+          -0.02943155438041296
+        ],
+        "subjects": 57,
+        "bootstrapResamples": 10000,
+        "wins": 34,
+        "ties": 0,
+        "losses": 23
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.06118775157420237,
+        "ci95": [
+          -0.14374815393613,
+          0.0234611762685082
+        ],
+        "subjects": 57,
+        "bootstrapResamples": 10000,
+        "wins": 34,
+        "ties": 0,
+        "losses": 23
+      }
+    },
+    "6": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.17913399139688016,
+        "ci95": [
+          -0.27015636671224796,
+          -0.08465679108072188
+        ],
+        "subjects": 31,
+        "bootstrapResamples": 10000,
+        "wins": 23,
+        "ties": 0,
+        "losses": 8
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.12930643509766862,
+        "ci95": [
+          -0.2208177000749576,
+          -0.036462179434405224
+        ],
+        "subjects": 31,
+        "bootstrapResamples": 10000,
+        "wins": 20,
+        "ties": 0,
+        "losses": 11
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.22896154769609192,
+        "ci95": [
+          -0.32711519360362207,
+          -0.1268426302829613
+        ],
+        "subjects": 31,
+        "bootstrapResamples": 10000,
+        "wins": 25,
+        "ties": 0,
+        "losses": 6
+      }
+    },
+    "7": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.15088335575412573,
+        "ci95": [
+          -0.25443251869252975,
+          -0.037385528489566215
+        ],
+        "subjects": 26,
+        "bootstrapResamples": 10000,
+        "wins": 18,
+        "ties": 0,
+        "losses": 8
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.16793350662247664,
+        "ci95": [
+          -0.2707082726413554,
+          -0.05998843083534935
+        ],
+        "subjects": 26,
+        "bootstrapResamples": 10000,
+        "wins": 18,
+        "ties": 0,
+        "losses": 8
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.13383320488577513,
+        "ci95": [
+          -0.25452751493368375,
+          -0.0020380526820168985
+        ],
+        "subjects": 26,
+        "bootstrapResamples": 10000,
+        "wins": 19,
+        "ties": 0,
+        "losses": 7
+      }
+    },
+    "8": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.40698022959717184,
+        "ci95": [
+          -0.6639678880316464,
+          -0.1640863371207982
+        ],
+        "subjects": 8,
+        "bootstrapResamples": 10000,
+        "wins": 7,
+        "ties": 0,
+        "losses": 1
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.4180741564346786,
+        "ci95": [
+          -0.6745940925001487,
+          -0.16935180345851908
+        ],
+        "subjects": 8,
+        "bootstrapResamples": 10000,
+        "wins": 6,
+        "ties": 0,
+        "losses": 2
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.39588630275966463,
+        "ci95": [
+          -0.6354445112215598,
+          -0.17057982217394807
+        ],
+        "subjects": 8,
+        "bootstrapResamples": 10000,
+        "wins": 7,
+        "ties": 0,
+        "losses": 1
+      }
+    },
+    "9": {
+      "symmetricChamferPercentIod": {
+        "meanCandidateMinusBaseline": -0.5506627464716024,
+        "ci95": [
+          -0.8161394747964437,
+          -0.08715041552714986
+        ],
+        "subjects": 3,
+        "bootstrapResamples": 10000,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0
+      },
+      "surfaceToPointCloudPercentIod": {
+        "meanCandidateMinusBaseline": -0.7047820137593123,
+        "ci95": [
+          -1.101522561901982,
+          -0.20514505072607214
+        ],
+        "subjects": 3,
+        "bootstrapResamples": 10000,
+        "wins": 3,
+        "ties": 0,
+        "losses": 0
+      },
+      "pointCloudToSurfacePercentIod": {
+        "meanCandidateMinusBaseline": -0.3965434791838926,
+        "ci95": [
+          -0.6897182695325448,
+          0.030844219671774198
+        ],
+        "subjects": 3,
+        "bootstrapResamples": 10000,
+        "wins": 2,
+        "ties": 0,
+        "losses": 1
+      }
+    }
+  },
+  "subjectMeanDelta": {
+    "meanCandidateMinusBaseline": -0.3550006589518956,
+    "ci95": [
+      -0.39457019675348914,
+      -0.31567073010502134
+    ],
+    "subjects": 92,
+    "bootstrapResamples": 10000,
+    "wins": 90,
+    "ties": 0,
+    "losses": 2
+  },
+  "subjectDeltaQuantiles": {
+    "p10": -0.5968914308075577,
+    "median": -0.3594521871339573,
+    "p90": -0.08475704282816279
+  },
+  "meanDeltaByMarker": {
+    "1": -0.43686567178072794,
+    "2": -0.45336753307935396,
+    "3": -0.5097538619172006,
+    "4": -0.32914760435684254,
+    "5": -0.08354208888616785,
+    "6": -0.17913399139688016,
+    "7": -0.15088335575412573,
+    "8": -0.40698022959717184,
+    "9": -0.5506627464716024
+  },
+  "summary": {
+    "B0": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.499092656032948,
+      "meanSurfaceToPointCloudPercentIod": 9.842664730271506,
+      "meanPointCloudToSurfacePercentIod": 13.155520581794388,
+      "pairedDeltaVsB0PercentIod": 0.0,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        0.0,
+        0.0
+      ],
+      "bootstrapResamples": 10000
+    },
+    "wave24AlwaysOn": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.144091997081052,
+      "meanSurfaceToPointCloudPercentIod": 9.504729047276989,
+      "meanPointCloudToSurfacePercentIod": 12.783454946885112,
+      "pairedDeltaVsB0PercentIod": -0.3550006589518956,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.394698177292319,
+        -0.31515809779022713
+      ],
+      "bootstrapResamples": 10000
+    }
+  },
+  "retainedFlips": {
+    "off": 0,
+    "candidate": 0
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 11.93,
+  "evaluationOnly": true,
+  "researchOnly": true,
+  "scopeCaveat": "Auxiliary symmetric Chamfer normalized by source eye-anchor distance; 3DWF is nonclinical evaluation-only and results do not establish accuracy on phone captures."
+}

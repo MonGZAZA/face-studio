@@ -507,3 +507,7 @@ Always-on perspective correction improved 90/92 subjects; mean −0.3550 pp IOD 
 ## Wave 49: Matched marker association audit
 
 Matched target and input marker IDs; counts vary from 3 to 92. Marker 5 normalized IOD ρ=0.086 (n=57, unadjusted p=0.525); pitch ρ=0.264 (p=0.047). Forty-five exploratory comparisons; no causal or accuracy claim. Wave 48 marker-specific rows are invalid due to varying marker order; its subject-average result remains valid. Zero retained flips. Job `20261228_050544_agent2_wave49_marker_signal_retry2`.
+
+## Wave 50: Corrected marker-ID grouping
+
+Markers 1–9 have 92, 84, 75, 84, 57, 31, 26, 8 and 3 subjects. Marker 5 corrected-minus-B0 −0.084 pp IOD [−0.159,−0.006], n=57; marker 9 n=3 is unreliable. Subject-average −0.355 pp, 90/92 improved. Zero retained flips, 10,000 paired subject bootstrap. Replaces invalid Wave 48 marker table. Job `20261228_050729_agent2_wave50_marker_effect_corrected`; details `docs/AGENT2_WAVE50_MARKER_EFFECT_CORRECTED.md`.
