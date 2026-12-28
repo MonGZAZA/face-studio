@@ -693,3 +693,8 @@ Median/MAD robust support did not change external rejection: q90/q95/q99 rejecte
 ## Wave 46: Chamfer/IOD gate transfer
 
 An RDF-only gate trained on normalized symmetric scan Chamfer/IOD selected 13/92 3DWF subjects. It beat B0 by −0.049 pp IOD but lost to always-on by +0.306 [+0.261,+0.352]. RDF OOF and locked RDF-11 did not establish a gate advantage. RDF and 3DWF alignment/scan protocols differ; no promotion. See `docs/AGENT2_WAVE46_CHAMFER_METRIC_GATE.md`.
+
+
+## Wave 47: Gate calibration audit
+
+RDF OOF subject-level Chamfer delta prediction had r=0.041 and 54.3% sign agreement. Frozen 3DWF transfer predicted +0.041 pp versus observed −0.355 pp, with r=−0.016 and 14.1% sign agreement. The gate does not rank per-subject benefit and reverses external mean effect. Wave 48 breaks down 3DWF correction effects by marker and subject. See `docs/AGENT2_WAVE47_CHAMFER_GATE_CALIBRATION.md`.

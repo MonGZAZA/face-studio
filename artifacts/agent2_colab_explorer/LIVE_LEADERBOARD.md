@@ -493,3 +493,7 @@ RMS robust median/MAD support with RDF-only q90/q95/q99 thresholds accepted 200/
 ## Wave 46: Chamfer/IOD-trained gate (2026-12-28)
 
 Trained a scale-free gate on an RDF symmetric scan Chamfer/IOD approximation. RDF OOF selected 186/232; gate vs always-on +0.0054 pp [−0.0006,+0.0123], inconclusive. Locked RDF-11 selected 8/11; both gate-vs-off and gate-vs-always-on inconclusive. Zero-shot 3DWF selected 13/92: gate beat B0 −0.0490 pp [−0.0782,−0.0237] but lost to always-on +0.3060 pp [+0.2607,+0.3520]. The RDF one-scan/468-target alignment differs from 3DWF five marker scans; metric is an approximation. Ten-thousand paired bootstrap, zero retained flips; no promotion. Job `20261228_034409_agent2_wave46_chamfer_metric_gate`. See `docs/AGENT2_WAVE46_CHAMFER_METRIC_GATE.md`.
+
+## Wave 47: Chamfer gate calibration audit (2026-12-28)
+
+RDF OOF predicted-vs-observed subject Chamfer deltas: r=0.041, sign agreement 54.3%, MAE 0.0834 pp, RMSE 0.1360. On 3DWF, frozen prediction +0.0405 pp vs observed always-on effect −0.3550 pp, bias +0.3955, r=−0.0157, sign agreement 14.1%. Gate is poorly ranked and reverses external mean effect; no threshold rescue or promotion. 3DWF outcomes post-hoc only. Zero retained flips. Job `20261228_034719_agent2_wave47_chamfer_gate_calibration`. Report `docs/AGENT2_WAVE47_CHAMFER_GATE_CALIBRATION.md`.

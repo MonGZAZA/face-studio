@@ -1,0 +1,45 @@
+{
+  "experiment": "agent2_wave47_chamfer_gate_calibration",
+  "protocol": "RDF five-fold subject-OOF predictions and frozen full-RDF gate predictions on 3DWF; external outcomes computed only for post-hoc evaluation; no external fitting or calibration",
+  "rdf232Oof": {
+    "n": 232,
+    "predMean": -0.03274908261018756,
+    "observedMean": -0.0319702083910979,
+    "bias": -0.000778874219089671,
+    "mae": 0.08338511803078809,
+    "rmse": 0.1359616782023247,
+    "pearsonR": 0.040715039258217595,
+    "signAgreement": 0.5431034482758621
+  },
+  "lockedExternal3dwf": {
+    "n": 92,
+    "predMean": 0.040502856830921384,
+    "observedMean": -0.3550006589518956,
+    "bias": 0.3955035157828169,
+    "mae": 0.3965425336442357,
+    "rmse": 0.4427473520376876,
+    "pearsonR": -0.015744007993627605,
+    "signAgreement": 0.14130434782608695
+  },
+  "foldAlphas": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+  ],
+  "frozenAlpha": 100.0,
+  "externalCorrectionOutcome": {
+    "meanAlwaysOnMinusB0PercentIod": -0.3550006589518956,
+    "gateSelectedCountAtZeroThreshold": 13,
+    "subjects": 92
+  },
+  "topologyRetainedFlips": {
+    "off": 0,
+    "candidate": 0
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 76.742,
+  "researchOnly": true,
+  "scopeCaveat": "3DWF outcomes are held out from model fitting and used only to measure transfer calibration. RDF uses one scan and five target-mesh anchors; 3DWF uses five marker scans and per-marker 3D anchors."
+}
