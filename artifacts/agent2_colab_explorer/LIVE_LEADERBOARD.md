@@ -485,3 +485,7 @@ Removed 6 scale and 14 absolute displacement summaries; retained 48 ratios/norma
 ## Wave 44: RDF-only support reject option (2026-12-28)
 
 q90/q95/q99 RDF fold-train RMS standardized-support cutoffs accepted 197/232 (84.9%), 209/232 (90.1%), and 219/232 (94.4%) OOF. Each beat off but none beat always-on; q90 gate-minus-always-on was +0.234/+0.211/+0.184 mm whole/nose/scan with CIs above zero, q95/q99 intervals crossed zero. Locked RDF-11 accepted 9/11, 10/11, 11/11. 3DWF mean support 4.235 exceeded all frozen cutoffs, so all 92 were rejected; gate fell back to B0, which was +0.355 pp IOD worse than always-on. Domain alarm only, no accuracy promotion. Ten-thousand paired bootstrap; zero retained flips. Job `20261228_033513_agent2_wave44_support_reject_gate`. See `docs/AGENT2_WAVE44_SUPPORT_REJECT_GATE.md`.
+
+## Wave 45: Robust median/MAD support (2026-12-28)
+
+RMS robust median/MAD support with RDF-only q90/q95/q99 thresholds accepted 200/232, 212/232, 219/232 OOF and 9/11, 10/11, 11/11 locked. q90 gate lost to always-on on whole/nose/exact-scan; q95/q99 intervals crossed zero. All 92 3DWF subjects remained outside every threshold (mean support 4.159 vs cutoff max 2.679), so all fell back to B0 and trailed always-on by about +0.355 pp IOD. No promotion. 10k paired bootstrap; zero retained flips. Job `20261228_033931_agent2_wave45_mad_support_gate`. Report `docs/AGENT2_WAVE45_MAD_SUPPORT_GATE.md`.

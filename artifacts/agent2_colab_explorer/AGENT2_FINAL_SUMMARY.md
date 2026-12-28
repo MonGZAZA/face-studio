@@ -683,3 +683,8 @@ Removing pixel-scale and mesh-displacement magnitudes reduced external feature s
 ## Wave 44: Support-based reject option
 
 RDF-only q90/q95/q99 support cutoffs rejected all 92 3DWF subjects; this flags domain shift but falls back to B0, which trails the separately evaluated always-on correction. RDF OOF q90 significantly lost to always-on; q95/q99 differences were inconclusive. Locked RDF-11 acceptance was 9/11 to 11/11. Treat as a support alarm, not an accuracy gain. Wave 45 tests robust median/MAD support. Details: `docs/AGENT2_WAVE44_SUPPORT_REJECT_GATE.md`.
+
+
+## Wave 45: Robust support thresholds
+
+Median/MAD robust support did not change external rejection: q90/q95/q99 rejected all 92 3DWF subjects; B0 fallback trailed always-on by about +0.355 pp IOD. q90 also lost to always-on in RDF OOF; higher thresholds were inconclusive. No promotion. Wave 46 aligns the training target with the external Chamfer/IOD metric. Details: `docs/AGENT2_WAVE45_MAD_SUPPORT_GATE.md`.
