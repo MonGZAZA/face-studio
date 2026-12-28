@@ -523,3 +523,7 @@ The 3DWF cached comparator and Wave24 input landmarks differ, and B0 meshes diff
 ## Wave 53: Common-input configured v11.2 versus correction
 
 On 92 evaluation-only 3DWF subjects, actual configured v11.2 browser entry point and Wave24 correction used the same five RGB views and exact perspective-off B0 (max difference 0); production fallback 0/92. After identical B0-relative topology guarding, correction minus v11.2 −0.2821 pp IOD [−0.3245,−0.2393], 83/92 wins. v11.2 had 29 pre-guard flips, correction 20; both retained zero. Node/Vite on L4, auxiliary Chamfer/IOD, not clinical or phone validation; RDF OOF and mobile performance remain open. No promotion. Job `20261228_051556_agent2_wave53_v112_common_input`. Report `docs/AGENT2_WAVE53_V112_COMMON_INPUT.md`.
+
+## Wave 54: Descriptive static RDF-11 v11.2 comparison
+
+Same five views/RGB and B0, configured v11.2 vs perspective correction, after the same topology guard; 11 subjects, base parity 0, fallback 0, retained flips 0. Correction minus v11.2 whole −0.100 mm [−0.618,+0.373], nose −0.455 [−0.884,−0.024], exact scan −0.177 [−0.679,+0.327]; refRatioApe, baryRefApe and tgtRatio intervals crossed zero. The historical v11.2 audit used RDF-11 for validation/selection, so this is descriptive rather than an independent blind holdout. No promotion. Job `20261228_051938_agent2_wave54_rdf11_static_v112`; see `docs/AGENT2_WAVE54_RDF11_STATIC_V112.md`.

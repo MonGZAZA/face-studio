@@ -725,3 +725,8 @@ The two B0 inputs differ for all 92 subjects, and current configured production 
 ## Wave 53: Common-input configured v11.2 evaluation
 
 Compared the actual configured v11.2 browser entry point to Wave24 correction on the same 92 3DWF five-view inputs and identical B0. After a shared B0-relative guard, correction minus v11.2 −0.2821 pp IOD [−0.3245,−0.2393], 83/92 wins; production fallback 0; zero retained flips (29 v11.2 and 20 correction pre-guard flips). This is promising external-only auxiliary metric evidence, not RDF OOF, clinical validation, or phone performance. See `docs/AGENT2_WAVE53_V112_COMMON_INPUT.md`.
+
+
+## Wave 54: Descriptive RDF-11 comparison
+
+On 11 static common-input subjects, correction minus guarded v11.2 nose error was −0.455 mm [−0.884,−0.024]; whole and exact scan intervals crossed zero. Baseline parity exact, zero model fallbacks and retained flips. Existing v11.2 development used RDF-11 validation and selection, so it is not an independent blind holdout. See `docs/AGENT2_WAVE54_RDF11_STATIC_V112.md`.

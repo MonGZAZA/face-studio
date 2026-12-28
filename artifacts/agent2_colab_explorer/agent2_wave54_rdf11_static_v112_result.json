@@ -1,0 +1,94 @@
+{
+  "experiment": "agent2_wave54_rdf11_static_v112",
+  "subjects": 11,
+  "protocol": "same five static RDF11 views and RGB; actual configured v11.2 production Node/Vite runner vs Wave24 eye-fallback correction, default perspective-off base; identical B0-relative topology guard; 10000 paired subject bootstrap",
+  "correctionMinusV112": {
+    "whole": {
+      "meanCandidateMinusBaseline": -0.09974371303211559,
+      "ci95": [
+        -0.617797898162495,
+        0.3726927074519069
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "nose": {
+      "meanCandidateMinusBaseline": -0.45491368120366876,
+      "ci95": [
+        -0.8841311872005462,
+        -0.02439377958124342
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "exactScanMm": {
+      "meanCandidateMinusBaseline": -0.17705641009590842,
+      "ci95": [
+        -0.6788537434556268,
+        0.3266077190637587
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "refRatioApe": {
+      "meanCandidateMinusBaseline": -0.302574331110174,
+      "ci95": [
+        -1.3875248974019831,
+        0.6901141621849753
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "baryRefApe": {
+      "meanCandidateMinusBaseline": 0.5260528883526039,
+      "ci95": [
+        -0.3265894531566312,
+        1.4753010063738956
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "tgtRatio": {
+      "meanCandidateMinusBaseline": -0.002683921293778853,
+      "ci95": [
+        -0.01453904157335108,
+        0.0074913176623257706
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    }
+  },
+  "baselineParityMaxAbsDifference": 0.0,
+  "productionFallbackSubjects": 0,
+  "productionTopology": {
+    "preGuardFlips": {
+      "off": 0,
+      "candidate": 10
+    },
+    "retainedFlips": {
+      "off": 0,
+      "candidate": 0
+    },
+    "meanDisplacementRetention": {
+      "off": 1.0,
+      "candidate": 0.9908662817694924
+    }
+  },
+  "correctionTopology": {
+    "preGuardFlips": {
+      "off": 0,
+      "candidate": 11
+    },
+    "retainedFlips": {
+      "off": 0,
+      "candidate": 0
+    },
+    "meanDisplacementRetention": {
+      "off": 1.0,
+      "candidate": 0.9910083629868247
+    }
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 17.219,
+  "scopeCaveat": "Historical v11.2 audit used RDF11 validation and selection; this is descriptive and not independent blind validation. Static five photos rather than synthetic sweep or real phone video. No fitting was performed in this experiment."
+}
