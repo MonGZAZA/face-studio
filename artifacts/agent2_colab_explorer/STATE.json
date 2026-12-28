@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 39 completed at 2026-12-28T03:15:31Z; NVIDIA L4 22.03 GB; worker idle",
+  "lastVerifiedBridgeStatus": "Wave 40 completed at 2026-12-28T03:22:02Z; NVIDIA L4 22.03 GB; worker idle after successful collected job",
   "activeJobId": null,
-  "currentWave": 40,
-  "currentExperiment": "Wave 40: external 3DWF evaluation-only transfer check for the frozen RDF-232 reliability gate, if matching inference-only features and paired candidate/off mesh metrics can be reconstructed from already-staged artifacts; otherwise choose a distinct observable geometric challenger",
-  "experimentStatus": "WAVE39: SUBJECT-GROUPED OOF RELIABILITY GATE COMPLETED; LOCKED RDF-11 CHECK COMPLETED; RATIO TRADEOFF RECORDED; ZERO RETAINED FLIPS; RESEARCH ONLY; GOAL ACTIVE",
+  "currentWave": 41,
+  "currentExperiment": "Wave 41: diagnose zero-shot gate rejection on 3DWF using train-only RDF feature normalization, fold-held-out feature distributions, and external feature shift summaries; no 3DWF fitting or threshold tuning",
+  "experimentStatus": "WAVE40: FROZEN RDF GATE REJECTED 92/92 3DWF CORRECTIONS; GATE VS ALWAYS-ON +0.3550 PP IOD [0.3149,0.3947]; NEGATIVE TRANSFER; ZERO RETAINED FLIPS; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -70,7 +70,8 @@
     "agent2_wave36_direct_source_rights: L4 confirmed DAD-3DHeads manual gate and noncommercial/no-sharing terms; Figshare structured-light record has zero files; CMU 100-subject/10-scan moving-camera cohort identified, no direct distribution or license established; no payload or access request",
     "agent2_wave37_cmu_distribution_trace: 48 author repositories listed, 11 relevant trees/READMEs inspected, no cohort payload link or dataset license found, zero data downloads; CMU 100-subject/10-scan cohort retained as unverified high-priority lead",
     "agent2_wave38_archive_search: 3 DataCite, 3 Zenodo, 2 Figshare metadata queries; no direct CMU cohort deposit; one DataCite 500 and noisy broad Zenodo search caveated; no dataset payloads",
-    "agent2_wave39_oof_reliability_gate: 68 observable features, nested five-fold RDF-232 subject GroupKFold, inner alpha selection; condition OOF gate beats both perspective-off and always-on for whole/nose/exact-scan with 10000 paired bootstrap CIs; frozen RDF-11 selects 5/11 and same geometric direction; OOF refRatioApe worsens, baryRef inconclusive; zero retained flips; fixed-photo synthetic, no production promotion; L4 job 20261228_031214_agent2_wave39_oof_reliability_gate_r2"
+    "agent2_wave39_oof_reliability_gate: 68 observable features, nested five-fold RDF-232 subject GroupKFold, inner alpha selection; condition OOF gate beats both perspective-off and always-on for whole/nose/exact-scan with 10000 paired bootstrap CIs; frozen RDF-11 selects 5/11 and same geometric direction; OOF refRatioApe worsens, baryRef inconclusive; zero retained flips; fixed-photo synthetic, no production promotion; L4 job 20261228_031214_agent2_wave39_oof_reliability_gate_r2",
+    "agent2_wave40_frozen_rdf232_gate_3dwf_transfer: train-only condition Ridge gate applied zero-shot to 92 evaluation-only fixed-five subjects; selected 0/92; gated=B0, always-on \u22120.3550 pp IOD vs B0, gate worse than always-on +0.3550 [+0.3149,+0.3947]; 10000 paired bootstrap; zero retained flips; auxiliary Chamfer/IOD; reject transfer; L4 job 20261228_031956_agent2_wave40_3dwf_gate_transfer"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -85,7 +86,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_031214_agent2_wave39_oof_reliability_gate_r2",
+  "successfulJobId": "20261228_031956_agent2_wave40_3dwf_gate_transfer",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,

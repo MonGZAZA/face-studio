@@ -658,3 +658,8 @@ Wave 36 verified DAD-3DHeads is manually gated under restrictive noncommercial/n
 ## Wave 39: Subject-disjoint reliability gate
 
 On condition-policy RDF-232 OOF, a nested five-fold 68-feature Ridge gate selected correction for 183/232 subjects and beat both off fallback and always-on correction for whole/nose/exact-scan error with paired 10,000-resample CIs below zero. Frozen RDF-232 gate on locked RDF-11 selected 5/11 and had the same direction, but the cohort is small. OOF `refRatioApe` increased +0.207 [+0.009,+0.423]; `baryRefApe` was inconclusive. Zero retained flips. This is fixed-photo synthetic correction-gating evidence, not production CGF-Net improvement or real-video validation; not promoted. Report: `docs/AGENT2_WAVE39_OOF_RELIABILITY_GATE.md`.
+
+
+## Wave 40: External reliability-gate transfer
+
+Applied the condition gate frozen from RDF-232 to 92 evaluation-only 3DWF subjects. It rejected all 92 corrections, yielding B0's 11.4991% IOD. Always-on scored 11.1441% IOD; gate minus always-on was +0.3550 pp [+0.3149,+0.3947] over 10,000 paired subject resamples. This is a negative transfer result: reject gate portability while retaining the separate always-on Wave24 result as a cohort-specific observation. Zero retained topology flips. Auxiliary symmetric Chamfer/IOD, no production promotion. See `docs/AGENT2_WAVE40_3DWF_GATE_TRANSFER.md`.
