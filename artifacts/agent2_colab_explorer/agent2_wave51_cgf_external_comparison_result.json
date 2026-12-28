@@ -1,0 +1,222 @@
+{
+  "experiment": "agent2_wave51_cgf_external_comparison",
+  "protocol": "92 evaluation-only 3DWF identities; fixed-five Wave24 correction and cached frozen comparator meshes scored on identical five registered marker clouds, anchors and sampling seeds; 10000 paired subject bootstrap; no external fitting",
+  "summary": {
+    "B0": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.499280624195464,
+      "meanSurfaceToPointCloudPercentIod": 9.8406425347596,
+      "meanPointCloudToSurfacePercentIod": 13.157918713631323,
+      "pairedDeltaVsB0PercentIod": 0.0,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        0.0,
+        0.0
+      ],
+      "bootstrapResamples": 10000
+    },
+    "CGF_v6_Full": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 12.283800329679574,
+      "meanSurfaceToPointCloudPercentIod": 10.276095548887957,
+      "meanPointCloudToSurfacePercentIod": 14.291505110471197,
+      "pairedDeltaVsB0PercentIod": 0.784519705484117,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        0.5675343494057933,
+        1.007996306966578
+      ],
+      "bootstrapResamples": 10000
+    },
+    "CGF_v8_Full": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 12.704365765142484,
+      "meanSurfaceToPointCloudPercentIod": 10.567313433035222,
+      "meanPointCloudToSurfacePercentIod": 14.841418097249742,
+      "pairedDeltaVsB0PercentIod": 1.2050851409470213,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        1.036294405928582,
+        1.3745696472552165
+      ],
+      "bootstrapResamples": 10000
+    },
+    "CGF_v9_Full": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 12.928161385067673,
+      "meanSurfaceToPointCloudPercentIod": 10.77160455788928,
+      "meanPointCloudToSurfacePercentIod": 15.08471821224607,
+      "pairedDeltaVsB0PercentIod": 1.4288807608722158,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        1.2365702593653387,
+        1.6168732494347007
+      ],
+      "bootstrapResamples": 10000
+    },
+    "VGGTFace_LapBA": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.355846331081404,
+      "meanSurfaceToPointCloudPercentIod": 9.563689377443836,
+      "meanPointCloudToSurfacePercentIod": 13.148003284718966,
+      "pairedDeltaVsB0PercentIod": -0.1434342931140582,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.17517509486411684,
+        -0.11266700023390996
+      ],
+      "bootstrapResamples": 10000
+    },
+    "Wood_Prob3DMM_MV": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 12.48110667180823,
+      "meanSurfaceToPointCloudPercentIod": 10.313788643819107,
+      "meanPointCloudToSurfacePercentIod": 14.648424699797353,
+      "pairedDeltaVsB0PercentIod": 0.9818260476127706,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        0.8223107574498708,
+        1.1388966221535912
+      ],
+      "bootstrapResamples": 10000
+    },
+    "UV_GeoMLP_Fusion": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 13.833310577727744,
+      "meanSurfaceToPointCloudPercentIod": 11.526380699028426,
+      "meanPointCloudToSurfacePercentIod": 16.14024045642707,
+      "pairedDeltaVsB0PercentIod": 2.334029953532286,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        2.164210735750802,
+        2.4949352068461934
+      ],
+      "bootstrapResamples": 10000
+    },
+    "wave24B0": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.499092656032948,
+      "meanSurfaceToPointCloudPercentIod": 9.842664730271506,
+      "meanPointCloudToSurfacePercentIod": 13.155520581794388,
+      "pairedDeltaVsB0PercentIod": -0.00018796816251475258,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.00963802461654341,
+        0.006988139926969175
+      ],
+      "bootstrapResamples": 10000
+    },
+    "correction": {
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.144091997081052,
+      "meanSurfaceToPointCloudPercentIod": 9.504729047276989,
+      "meanPointCloudToSurfacePercentIod": 12.783454946885112,
+      "pairedDeltaVsB0PercentIod": -0.3551886271144103,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.39554292095494425,
+        -0.31496155235231915
+      ],
+      "bootstrapResamples": 10000
+    }
+  },
+  "correctionMinusComparator": {
+    "B0": {
+      "meanCorrectionMinusComparatorPpIod": -0.3551886271144103,
+      "ci95": [
+        -0.3950845857358983,
+        -0.3155621768356967
+      ],
+      "wins": 90,
+      "losses": 2,
+      "subjects": 92
+    },
+    "CGF_v6_Full": {
+      "meanCorrectionMinusComparatorPpIod": -1.1397083325985273,
+      "ci95": [
+        -1.36223209411031,
+        -0.9288650608638855
+      ],
+      "wins": 81,
+      "losses": 11,
+      "subjects": 92
+    },
+    "CGF_v8_Full": {
+      "meanCorrectionMinusComparatorPpIod": -1.5602737680614314,
+      "ci95": [
+        -1.7346929817101346,
+        -1.3845076586840976
+      ],
+      "wins": 89,
+      "losses": 3,
+      "subjects": 92
+    },
+    "CGF_v9_Full": {
+      "meanCorrectionMinusComparatorPpIod": -1.7840693879866258,
+      "ci95": [
+        -1.9784347912315081,
+        -1.5864980807951952
+      ],
+      "wins": 86,
+      "losses": 6,
+      "subjects": 92
+    },
+    "VGGTFace_LapBA": {
+      "meanCorrectionMinusComparatorPpIod": -0.21175433400035212,
+      "ci95": [
+        -0.2542183301926829,
+        -0.17098397908115104
+      ],
+      "wins": 78,
+      "losses": 14,
+      "subjects": 92
+    },
+    "Wood_Prob3DMM_MV": {
+      "meanCorrectionMinusComparatorPpIod": -1.3370146747271807,
+      "ci95": [
+        -1.4938854633301981,
+        -1.1821928330902507
+      ],
+      "wins": 87,
+      "losses": 5,
+      "subjects": 92
+    },
+    "UV_GeoMLP_Fusion": {
+      "meanCorrectionMinusComparatorPpIod": -2.689218580646697,
+      "ci95": [
+        -2.858731684157028,
+        -2.511184653482697
+      ],
+      "wins": 91,
+      "losses": 1,
+      "subjects": 92
+    },
+    "wave24B0": {
+      "meanCorrectionMinusComparatorPpIod": -0.3550006589518956,
+      "ci95": [
+        -0.395132887079082,
+        -0.31614638197529543
+      ],
+      "wins": 90,
+      "losses": 2,
+      "subjects": 92
+    },
+    "correction": {
+      "meanCorrectionMinusComparatorPpIod": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "subjects": 92
+    }
+  },
+  "baselineMeshMaxAbsDifference": 0.3244912326335907,
+  "retainedFlips": {
+    "B0": 0,
+    "CGF_v6_Full": 0,
+    "CGF_v8_Full": 0,
+    "CGF_v9_Full": 0,
+    "VGGTFace_LapBA": 0,
+    "Wood_Prob3DMM_MV": 0,
+    "UV_GeoMLP_Fusion": 0,
+    "wave24B0": 0,
+    "correction": 0
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 43.265,
+  "researchOnly": true,
+  "scopeCaveat": "Cached comparator B0 and Wave24 B0 differ; comparison is paired by subject but not a controlled common-input ablation. CGF-v9 is a saved frozen comparator; current production checkpoint identity not established. Auxiliary symmetric Chamfer/IOD; no clinical or real-phone conclusion."
+}

@@ -511,3 +511,7 @@ Matched target and input marker IDs; counts vary from 3 to 92. Marker 5 normaliz
 ## Wave 50: Corrected marker-ID grouping
 
 Markers 1–9 have 92, 84, 75, 84, 57, 31, 26, 8 and 3 subjects. Marker 5 corrected-minus-B0 −0.084 pp IOD [−0.159,−0.006], n=57; marker 9 n=3 is unreliable. Subject-average −0.355 pp, 90/92 improved. Zero retained flips, 10,000 paired subject bootstrap. Replaces invalid Wave 48 marker table. Job `20261228_050729_agent2_wave50_marker_effect_corrected`; details `docs/AGENT2_WAVE50_MARKER_EFFECT_CORRECTED.md`.
+
+## Wave 51: 3DWF comparison with saved frozen CGF-v9
+
+Wave24 correction minus saved CGF-v9 symmetric Chamfer/IOD −1.784 pp [−1.978,−1.586], 86/92 wins, paired subjects. The comparator and Wave24 B0 meshes differ by max 0.32449 coordinate units; inputs and pipelines are not controlled, and cached CGF-v9 identity as current production is unverified. Separate B0 orientation references, zero retained flips. Auxiliary evaluation only; no promotion. Job `20261228_051100_agent2_wave51_cgf_external_comparison_retry1`. Full table: `docs/AGENT2_WAVE51_CGF_EXTERNAL_COMPARISON.md`.

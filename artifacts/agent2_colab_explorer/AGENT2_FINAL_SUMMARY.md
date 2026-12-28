@@ -710,3 +710,8 @@ The always-on correction improved subject-average Chamfer/IOD for 90/92 identiti
 ## Wave 50: Corrected marker grouping
 
 Wave 50 replaces the invalid Wave 48 position-based marker table. Marker 5 has 57 subjects and a −0.084 pp IOD effect [−0.159,−0.006]; markers 8 and 9 have only 8 and 3 subjects. Subject-average result remains −0.355 pp. See `docs/AGENT2_WAVE50_MARKER_EFFECT_CORRECTED.md`.
+
+
+## Wave 51: Frozen comparator evaluation
+
+On 92 3DWF subjects correction minus saved CGF-v9 was −1.784 pp IOD [−1.978,−1.586]. Cached comparator B0 differs from Wave24 B0, and current production checkpoint identity remains unverified; this is not a controlled production improvement. Zero retained flips. See `docs/AGENT2_WAVE51_CGF_EXTERNAL_COMPARISON.md`.
