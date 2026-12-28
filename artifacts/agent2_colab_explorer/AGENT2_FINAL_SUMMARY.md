@@ -678,3 +678,8 @@ Normalizing log face IOD by image diagonal left RDF OOF and locked results essen
 ## Wave 43: Scale-free gate ablation
 
 Removing pixel-scale and mesh-displacement magnitudes reduced external feature shift and selected 84/92 3DWF subjects. It beat B0 by −0.325 pp IOD but was +0.030 pp worse than always-on [+.009,+.056]. RDF OOF gate-vs-always-on CIs crossed zero; locked RDF-11 selected all. No promotion. Wave 44 tests an RDF-only reject-option coverage/error curve. Details: `docs/AGENT2_WAVE43_SCALE_FREE_GATE.md`.
+
+
+## Wave 44: Support-based reject option
+
+RDF-only q90/q95/q99 support cutoffs rejected all 92 3DWF subjects; this flags domain shift but falls back to B0, which trails the separately evaluated always-on correction. RDF OOF q90 significantly lost to always-on; q95/q99 differences were inconclusive. Locked RDF-11 acceptance was 9/11 to 11/11. Treat as a support alarm, not an accuracy gain. Wave 45 tests robust median/MAD support. Details: `docs/AGENT2_WAVE44_SUPPORT_REJECT_GATE.md`.

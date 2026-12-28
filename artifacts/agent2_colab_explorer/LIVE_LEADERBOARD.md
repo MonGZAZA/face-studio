@@ -481,3 +481,7 @@ Replaced raw pixel log-IOD with log(IOD/image diagonal); all other 67 features a
 ## Wave 43: Scale-free gate feature ablation (2026-12-28)
 
 Removed 6 scale and 14 absolute displacement summaries; retained 48 ratios/normalized-z summaries. RDF OOF selected 222/232, beat off on whole/nose/scan, but did not beat always-on (gate-minus-always-on +0.023/+0.015/+0.018 mm; all CIs cross zero). Locked RDF-11 selected 11/11. 3DWF selected 84/92; gate vs B0 −0.3252 pp IOD [−0.3676,−0.2830], but gate vs always-on +0.0298 [+0.0088,+0.0559] pp, favoring always-on. Mean |z| 2.68, max 10.12; all external identities retain at least one feature >3σ. Useful diagnostic, no promotion. Paired bootstrap 10,000; zero retained flips. Job `20261228_033117_agent2_wave43_scale_free_gate`. See `docs/AGENT2_WAVE43_SCALE_FREE_GATE.md`.
+
+## Wave 44: RDF-only support reject option (2026-12-28)
+
+q90/q95/q99 RDF fold-train RMS standardized-support cutoffs accepted 197/232 (84.9%), 209/232 (90.1%), and 219/232 (94.4%) OOF. Each beat off but none beat always-on; q90 gate-minus-always-on was +0.234/+0.211/+0.184 mm whole/nose/scan with CIs above zero, q95/q99 intervals crossed zero. Locked RDF-11 accepted 9/11, 10/11, 11/11. 3DWF mean support 4.235 exceeded all frozen cutoffs, so all 92 were rejected; gate fell back to B0, which was +0.355 pp IOD worse than always-on. Domain alarm only, no accuracy promotion. Ten-thousand paired bootstrap; zero retained flips. Job `20261228_033513_agent2_wave44_support_reject_gate`. See `docs/AGENT2_WAVE44_SUPPORT_REJECT_GATE.md`.

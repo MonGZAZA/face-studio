@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 43 completed at 2026-12-28T03:33:08Z; NVIDIA L4 22.03 GB; worker idle",
+  "lastVerifiedBridgeStatus": "Wave 44 completed at 2026-12-28T03:37:18Z; NVIDIA L4 22.03 GB; worker idle",
   "activeJobId": null,
-  "currentWave": 44,
-  "currentExperiment": "Wave 44: build an RDF-only feature-support reject option for the scale-free gate; nested GroupKFold select support threshold and report coverage/error on RDF OOF and locked RDF-11, then evaluate the frozen threshold zero-shot on 3DWF",
-  "experimentStatus": "WAVE43: SCALE-FREE GATE BEATS B0 BUT SIGNIFICANTLY LOSES TO ALWAYS-ON ON 3DWF; NO PROMOTION; GOAL ACTIVE",
+  "currentWave": 45,
+  "currentExperiment": "Wave 45: test robust median/MAD standardized feature support with the same RDF-only subject-fold thresholds; compare q90/q95/q99 OOF coverage and errors, locked RDF-11, and zero-shot 3DWF",
+  "experimentStatus": "WAVE44: RDF SUPPORT THRESHOLDS FLAG ALL 3DWF AS OOD; FALLBACK B0 TRAILS ALWAYS-ON; ALARM ONLY, NO ACCURACY PROMOTION; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -74,7 +74,8 @@
     "agent2_wave40_frozen_rdf232_gate_3dwf_transfer: train-only condition Ridge gate applied zero-shot to 92 evaluation-only fixed-five subjects; selected 0/92; gated=B0, always-on \u22120.3550 pp IOD vs B0, gate worse than always-on +0.3550 [+0.3149,+0.3947]; 10000 paired bootstrap; zero retained flips; auxiliary Chamfer/IOD; reject transfer; L4 job 20261228_031956_agent2_wave40_3dwf_gate_transfer",
     "agent2_wave41_gate_domain_shift: RDF-trained standardized support on 92 3DWF subjects mean absolute z 8.87, max 111.98; all subjects have at least one feature >3; pixel logFaceScale dominates; frozen gate predicted zero beneficial external corrections; diagnostic only, no external fitting; L4 job 20261228_032402_agent2_wave41_gate_domain_shift",
     "agent2_wave42_resolution_normalized_scale_gate: changed only logFaceScale to log(IOD/image diagonal); RDF OOF remained 183/232 selected and same geometric gains; 3DWF still 0/92, gate +0.3550 pp IOD worse than always-on; mean abs z 8.51, max 106.18; zero retained flips; reject normalization-only fix; L4 job 20261228_032734_agent2_wave42_normalized_scale_gate",
-    "agent2_wave43_scale_free_gate: removed normalized log scale and 14 displacement magnitude features; RDF OOF 222/232 selected with gate-vs-always-on CIs crossing zero; locked 11/11; 3DWF 84/92 selected, \u22120.325 pp IOD vs B0 but +0.0298 [+0.0088,+0.0559] vs always-on; mean abs z 2.68, max 10.12; zero retained flips; no promotion; L4 job 20261228_033117_agent2_wave43_scale_free_gate"
+    "agent2_wave43_scale_free_gate: removed normalized log scale and 14 displacement magnitude features; RDF OOF 222/232 selected with gate-vs-always-on CIs crossing zero; locked 11/11; 3DWF 84/92 selected, \u22120.325 pp IOD vs B0 but +0.0298 [+0.0088,+0.0559] vs always-on; mean abs z 2.68, max 10.12; zero retained flips; no promotion; L4 job 20261228_033117_agent2_wave43_scale_free_gate",
+    "agent2_wave44_support_reject_gate: RMS absolute standardized support, fold-train q90/q95/q99; RDF OOF coverage 84.9/90.1/94.4%, none beats always-on; locked 9/11,10/11,11/11; 3DWF mean support 4.235 exceeds all cutoffs, 0/92 accepted and fallback B0 trails always-on +0.355 pp IOD; 10000 paired bootstrap; zero flips; alarm only; L4 job 20261228_033513_agent2_wave44_support_reject_gate"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -89,7 +90,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_033117_agent2_wave43_scale_free_gate",
+  "successfulJobId": "20261228_033513_agent2_wave44_support_reject_gate",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
