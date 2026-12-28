@@ -1,0 +1,297 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w101_transfer_w3_controls_to_v112",
+  "subjects": 232,
+  "folds": 5,
+  "seed": 20261301,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "v112CacheSha256": "0ab2266affefcb5c4b9cc4667ecb1359eb9ae56c3dc24a0c52ea0e7239c533fc",
+  "w3CacheSha256": "98c6e1cc551e9630eb1a98dc57df76be37397a06532902933eb57b7d9481701f",
+  "topology": {
+    "path": "/content/drive/MyDrive/face-studio-colab/data/agent2_wave1_rdf232_fuseshape_payload.zip!src/data/canonicalFace.ts",
+    "sha256": "631108cf4d9ea9321d4a948e51cbcb64a1fd8cd638a9e916cc226638ea214c3f",
+    "shape": [
+      898,
+      3
+    ]
+  },
+  "subjectTargetAlignmentVerified": true,
+  "v112FoldCounts": [
+    47,
+    47,
+    46,
+    46,
+    46
+  ],
+  "w3FoldCounts": [
+    47,
+    47,
+    46,
+    46,
+    46
+  ],
+  "foldMapsIdentical": false,
+  "foldAlignmentNote": "The two models use independent subject-disjoint five-fold OOF partitions; each transferred candidate is generated out of fold for its subject. Paired comparisons use identical subjects and targets.",
+  "baselineMetrics": {
+    "wholeRmseMm": 5.517590522766113,
+    "noseRmseMm": 2.190321445465088,
+    "scan5023RmsMm": 4.506702987669871,
+    "refRatioApePercent": 9.801859515080523,
+    "baryRefApePercent": 4.517258435653232
+  },
+  "matchedTransferMetrics": {
+    "wholeRmseMm": 5.503296852111816,
+    "noseRmseMm": 2.344266176223755,
+    "scan5023RmsMm": 4.2475141681216915,
+    "refRatioApePercent": 9.15372548163683,
+    "baryRefApePercent": 4.632174787778994
+  },
+  "meanOnlyTransferMetrics": {
+    "wholeRmseMm": 5.457662582397461,
+    "noseRmseMm": 2.277137041091919,
+    "scan5023RmsMm": 4.118039568821931,
+    "refRatioApePercent": 8.763669615215019,
+    "baryRefApePercent": 4.576688876387492
+  },
+  "comparisons": {
+    "wholeRmseMm": {
+      "matchedMinusV112": {
+        "pairedDeltaCandidateMinusRaw": -0.014293110576169244,
+        "ci95": [
+          -0.039250475733444604,
+          0.01047480761491019
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "meanOnlyMinusV112": {
+        "pairedDeltaCandidateMinusRaw": -0.0599277255863979,
+        "ci95": [
+          -0.0905664131302258,
+          -0.02999959022834384
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.04563461501022865,
+        "ci95": [
+          0.026300965403688367,
+          0.0648942673000796
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "noseRmseMm": {
+      "matchedMinusV112": {
+        "pairedDeltaCandidateMinusRaw": 0.15394462901970435,
+        "ci95": [
+          0.10130033015177167,
+          0.20848846966079593
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "meanOnlyMinusV112": {
+        "pairedDeltaCandidateMinusRaw": 0.08681541578523044,
+        "ci95": [
+          0.03767312336070785,
+          0.1369084212286719
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.06712921323447392,
+        "ci95": [
+          0.03321496008028244,
+          0.09918326962867684
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "scan5023RmsMm": {
+      "matchedMinusV112": {
+        "pairedDeltaCandidateMinusRaw": -0.25918881954817935,
+        "ci95": [
+          -0.28568736926235,
+          -0.23255571180248058
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "meanOnlyMinusV112": {
+        "pairedDeltaCandidateMinusRaw": -0.3886634188479391,
+        "ci95": [
+          -0.4163992376355775,
+          -0.35990204548077853
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.1294745992997597,
+        "ci95": [
+          0.10856111559631496,
+          0.15173762607998376
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "refRatioApePercent": {
+      "matchedMinusV112": {
+        "pairedDeltaCandidateMinusRaw": -0.6481340334436936,
+        "ci95": [
+          -0.8176858564891475,
+          -0.47895465170189694
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "meanOnlyMinusV112": {
+        "pairedDeltaCandidateMinusRaw": -1.0381898998655046,
+        "ci95": [
+          -1.2345836565879353,
+          -0.830947658513376
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.3900558664218111,
+        "ci95": [
+          0.2781311599516417,
+          0.49940683525082036
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "baryRefApePercent": {
+      "matchedMinusV112": {
+        "pairedDeltaCandidateMinusRaw": 0.11491635212576198,
+        "ci95": [
+          -0.056240421016524655,
+          0.2878004114131846
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "meanOnlyMinusV112": {
+        "pairedDeltaCandidateMinusRaw": 0.05943044073426073,
+        "ci95": [
+          -0.16142055312972806,
+          0.2765107149528104
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.05548591139150123,
+        "ci95": [
+          -0.052740102611914495,
+          0.16609831002953904
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "matchedRetainedFlips": 0,
+  "meanOnlyRetainedFlips": 0,
+  "foldAudit": [
+    {
+      "fold": 0,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "matchedGuard": {
+        "rawProposalFlips": 12,
+        "guardedSubjects": 8,
+        "meanRetainedAlpha": 0.9447321891784668,
+        "retainedTriangleFlips": 0
+      },
+      "meanOnlyGuard": {
+        "rawProposalFlips": 8,
+        "guardedSubjects": 6,
+        "meanRetainedAlpha": 0.9653612375259399,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 1,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "matchedGuard": {
+        "rawProposalFlips": 7,
+        "guardedSubjects": 6,
+        "meanRetainedAlpha": 0.9659650921821594,
+        "retainedTriangleFlips": 0
+      },
+      "meanOnlyGuard": {
+        "rawProposalFlips": 7,
+        "guardedSubjects": 7,
+        "meanRetainedAlpha": 0.9608140587806702,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 2,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "matchedGuard": {
+        "rawProposalFlips": 5,
+        "guardedSubjects": 4,
+        "meanRetainedAlpha": 0.9750069379806519,
+        "retainedTriangleFlips": 0
+      },
+      "meanOnlyGuard": {
+        "rawProposalFlips": 9,
+        "guardedSubjects": 4,
+        "meanRetainedAlpha": 0.9749580025672913,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 3,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "matchedGuard": {
+        "rawProposalFlips": 2,
+        "guardedSubjects": 2,
+        "meanRetainedAlpha": 0.9909975528717041,
+        "retainedTriangleFlips": 0
+      },
+      "meanOnlyGuard": {
+        "rawProposalFlips": 3,
+        "guardedSubjects": 3,
+        "meanRetainedAlpha": 0.9911079406738281,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 4,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "matchedGuard": {
+        "rawProposalFlips": 4,
+        "guardedSubjects": 3,
+        "meanRetainedAlpha": 0.9826253056526184,
+        "retainedTriangleFlips": 0
+      },
+      "meanOnlyGuard": {
+        "rawProposalFlips": 0,
+        "guardedSubjects": 0,
+        "meanRetainedAlpha": 1.0,
+        "retainedTriangleFlips": 0
+      }
+    }
+  ],
+  "runtimeSec": 35.06,
+  "claimBoundary": "RDF-232 OOF transfer study only; no locked RDF-11, external, physical-scan generalization, or production claim."
+}

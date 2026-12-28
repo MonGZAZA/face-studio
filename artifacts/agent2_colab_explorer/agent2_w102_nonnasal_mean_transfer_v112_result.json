@@ -1,0 +1,143 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w102_nonnasal_mean_transfer_v112",
+  "subjects": 232,
+  "folds": 5,
+  "seed": 20261302,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "v112CacheSha256": "0ab2266affefcb5c4b9cc4667ecb1359eb9ae56c3dc24a0c52ea0e7239c533fc",
+  "w3CacheSha256": "98c6e1cc551e9630eb1a98dc57df76be37397a06532902933eb57b7d9481701f",
+  "topology": {
+    "path": "/content/drive/MyDrive/face-studio-colab/data/agent2_wave1_rdf232_fuseshape_payload.zip!src/data/canonicalFace.ts",
+    "sha256": "631108cf4d9ea9321d4a948e51cbcb64a1fd8cd638a9e916cc226638ea214c3f",
+    "shape": [
+      898,
+      3
+    ]
+  },
+  "noseVerticesForcedZero": 87,
+  "baselineMetrics": {
+    "wholeRmseMm": 5.517590522766113,
+    "noseRmseMm": 2.190321445465088,
+    "scan5023RmsMm": 4.506702987669871,
+    "refRatioApePercent": 9.801859515080523,
+    "baryRefApePercent": 4.517258435653232
+  },
+  "candidateMetrics": {
+    "wholeRmseMm": 5.448987007141113,
+    "noseRmseMm": 2.190321445465088,
+    "scan5023RmsMm": 4.130166425401795,
+    "refRatioApePercent": 9.097491927984324,
+    "baryRefApePercent": 4.494358167862168
+  },
+  "comparisons": {
+    "wholeRmseMm": {
+      "pairedDeltaCandidateMinusRaw": -0.06860346835235069,
+      "ci95": [
+        -0.09998152340794432,
+        -0.03795335945384256
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "noseRmseMm": {
+      "pairedDeltaCandidateMinusRaw": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "scan5023RmsMm": {
+      "pairedDeltaCandidateMinusRaw": -0.37653656226807625,
+      "ci95": [
+        -0.40460105739726593,
+        -0.34814458579659974
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "refRatioApePercent": {
+      "pairedDeltaCandidateMinusRaw": -0.7043675870961978,
+      "ci95": [
+        -0.8336898150708122,
+        -0.5700307525809927
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "baryRefApePercent": {
+      "pairedDeltaCandidateMinusRaw": -0.022900267791064126,
+      "ci95": [
+        -0.16524018028598697,
+        0.12288555737938499
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    }
+  },
+  "retainedFlips": 0,
+  "foldAudit": [
+    {
+      "fold": 0,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "guard": {
+        "rawProposalFlips": 8,
+        "guardedSubjects": 6,
+        "meanRetainedAlpha": 0.9653612375259399,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 1,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "guard": {
+        "rawProposalFlips": 7,
+        "guardedSubjects": 7,
+        "meanRetainedAlpha": 0.9608140587806702,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 2,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "guard": {
+        "rawProposalFlips": 7,
+        "guardedSubjects": 2,
+        "meanRetainedAlpha": 0.9761215448379517,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 3,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "guard": {
+        "rawProposalFlips": 3,
+        "guardedSubjects": 3,
+        "meanRetainedAlpha": 0.9911079406738281,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 4,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "guard": {
+        "rawProposalFlips": 0,
+        "guardedSubjects": 0,
+        "meanRetainedAlpha": 1.0,
+        "retainedTriangleFlips": 0
+      }
+    }
+  ],
+  "runtimeSec": 29.94,
+  "claimBoundary": "RDF-232 OOF only; no locked RDF-11, external, physical-scan generalization, or production claim."
+}

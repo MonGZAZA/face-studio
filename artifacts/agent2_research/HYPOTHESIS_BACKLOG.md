@@ -318,3 +318,50 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 
 - **Audit:** the official repository tree contains model/training and preprocessing code, but no stereo reconstruction module. The project page's stereo demo uses known camera poses and intrinsics; the paper appendix describes DLT over UVW maps.
 - **Decision:** do not claim a reproduction or run calibrated stereo under the five-uncalibrated-RGB protocol. W95 remains canonical-anchor/inference feasibility only. A future stereo study needs an authorized runnable implementation and an explicit camera-pose input scope. See [`W96_REPORT.md`](W96_REPORT.md).
+
+## W3 - SH9 photometric residual (historical evidence audit)
+
+- **Design/status:** an earlier five-fold subject-group RDF-232 OOF experiment fit an SH9/photo-feature ridge residual with fold-local ridge/gamma/screened graph selection. The exact same pipeline was applied once to locked RDF-11 using RDF-232 fit only. Baseline was a fold-retrained CGF-v9 model, not current production CGF-v11.2.
+- **RDF-232 OOF:** candidate-minus-v9 whole/nose/exact 5,023-triangle scan RMS = −0.1442/−0.1285/−0.3405 mm. Scan CI [−0.3681, −0.3130], whole [−0.1753, −0.1129], nose [−0.1862, −0.0715]. `refRatio` APE −0.8251 pp [−0.9911, −0.6597]; `baryRef` APE −0.1439 pp [−0.3224, +0.0340]. Zero retained flips.
+- **Locked RDF-11:** candidate-minus-v9 whole/nose/exact scan = −0.1712/−0.1474/−0.3706 mm; scan CI [−0.4974, −0.2381], whole [−0.3335, −0.0088], nose [−0.3796, +0.1119]. `refRatio` APE −1.1534 pp [−1.6061, −0.6201]; `baryRef` APE +0.0594 pp [−0.7220, +0.8175]. Zero retained flips.
+- **Limit:** no external zero-shot photometric feature/prediction pair is staged, and the v9 baseline is behind current v11.2. This is a real OOF/locked signal worth falsifying, not a production improvement claim. Evidence: `research/agent2_wave3_shading_residual_oof_l4.py`, `research/agent2_wave3_shading_locked_rdf11_l4.py`, and their result JSONs.
+
+## W97 - External photometric-transfer asset audit
+
+- **Completed on L4:** workspace inventory found the W3 feature cache only on the Drive bridge (`3,580,231` bytes, 232×468×18 RDF-232 features and 11×468×18 locked RDF-11 features) plus the corresponding W3 predictions. The only staged external cohort is 13-subject RealDenseFace-Ava256 validation: RGB archives and registered fitted-FLAME vertices, with no triangle topology. The remote workspace contains no matching external SH9 feature cache or aligned external baseline prediction. No RGB, scan, or model bytes were read/transferred by W97.
+- **Decision:** external zero-shot transfer of W3 is not currently scoreable under the exact continuous-surface protocol. Do not replace the missing external surface with point-cloud distance. See [`W97_PROTOCOL.md`](W97_PROTOCOL.md) and the L4 inventory result.
+
+## W98 - SH9 subject-derangement null
+
+- **Question:** does W3's RDF-232 OOF scan gain depend on correctly paired per-subject photometric features and geometry residuals?
+- **Prespecified control:** freeze W3's five outer-fold ridge/gamma/smoothing selections, fit the matched feature/residual model only on each fold's training identities, and compare with five deterministic fixed-point-free whole-subject feature derangements in train and held-out sets. Same correction bound, screened operator, topology guard, 10,000 paired subject bootstrap, and exact scan-surface metric; RDF-11 stays unopened.
+- **Interpretation limit:** even a pass supports the SH9 feature-residual association only against this null on RDF-232 OOF. The base model is fold-retrained v9, so this is not evidence of beating current v11.2. No production change is allowed in W98.
+- **Completed:** matched-minus-raw exact scan RMS −0.34048 mm (95% CI [−0.36830, −0.31152]), but matched-minus-mean-deranged-null was +0.00155 mm (CI [−0.01677, +0.02186]). The null-minus-raw scan gain was −0.34203 mm (CI [−0.36329, −0.32038]). Matched and null retained zero flips. The attribution gate failed: the null reproduced the entire scan gain within uncertainty. See [`W98_REPORT.md`](W98_REPORT.md).
+
+## W99 - Mean-residual-only photometric control
+
+- **Hypothesis:** a fold-training-subject mean residual, broadcast to held-out subjects and run through the same frozen W3 cap/smoother/guard, will reproduce W3's scan gain without RGB/SH9 features.
+- **Control:** compare mean-only correction to raw and the saved matched W3 OOF candidate; same five RDF-232 subject folds, exact 5,023-triangle scan metric, five-fold-train-only residual means, 10,000 paired bootstrap, zero-flip gate. No RDF-11 or external cohort access.
+- **Decision:** if mean-only beats raw and matched does not beat mean-only, treat the W3 effect as a cohort-level systematic residual, not subject-specific photometric evidence. Baseline is fold-retrained v9, so even a positive result cannot beat/current-v11.2 promotion gate.
+- **Completed on L4:** train-fold mean-only minus raw exact scan RMS −0.47212 mm (95% CI [−0.50393, −0.44117]); W3 matched SH9 minus raw −0.34048 mm (CI [−0.36790, −0.31264]); matched minus mean-only +0.13164 mm (CI [+0.10838, +0.15602]). Whole/nose and refRatio favored mean-only; both arms had zero retained flips. The photo-specific attribution gate failed. Three attempts were needed; two earlier runs failed during final summary construction before producing a result. Still v9-base RDF-232 OOF only. See [`W99_REPORT.md`](W99_REPORT.md).
+- **Next:** W100 will generate a compact, provenance-pinned exact CGF-v11.2 RDF-232 OOF cache using the original five-fold implementation, then enable paired challenger comparisons without opening locked/external cohorts.
+
+## W100 - Exact v11.2 RDF-232 OOF cache
+
+- **Completed on L4:** original five-fold CGF-v11.2 run reproduced whole/nose/exact scan RMS 5.51759/2.19032/4.50670 mm with zero flips. It wrote a 2.38 MB cache with subject/fold IDs, targets, predictions, seed and source/input hashes (SHA-256 `0ab2266a...9c533fc`). The full all-data checkpoint remained on Colab and was not collected. Two import-preflight attempts failed before training; the third completed. See [`W100_REPORT.md`](W100_REPORT.md).
+
+## W101 - Transfer W3 matched and mean-only deltas to v11.2
+
+- **Completed on L4:** matched SH9 delta reduced exact scan RMS by 0.2592 mm [CI −0.2857, −0.2326] but worsened nose RMSE by +0.1539 mm [CI +0.1013, +0.2085]. W99 mean-only reduced scan RMS by 0.3887 mm [CI −0.4164, −0.3599] and worsened nose by +0.0868 mm [CI +0.0377, +0.1369]. Both retained zero flips. Both fail the no-nose-regression gate; mean-only remains better on scan and `refRatio`. Three attempts, two pre-score failures. See [`W101_REPORT.md`](W101_REPORT.md).
+
+## W102 - Non-nasal mean-only correction on v11.2
+
+- **Completed on L4:** the fold-training mean residual was smoothed/capped as in W99 and forced to zero on all nasal vertices before the exact topology guard. On v11.2 RDF-232 OOF it reduced whole RMSE by 0.0686 mm [CI −0.1000, −0.0380], scan RMS by 0.3765 mm [−0.4046, −0.3481], and `refRatio` APE by 0.7044 pp [−0.8337, −0.5700]. Nose RMSE was exactly unchanged; `baryRef` CI crossed zero; zero flips. It passes the RDF-232 development gate and is frozen for one locked RDF-11 evaluation. No external claim or production promotion.
+
+## W103 - Locked RDF-11 check of W102
+
+- **Completed on L4:** the frozen W102 non-nasal correction reduced exact scan RMS by 0.3554 mm [CI −0.4809, −0.2226] and `refRatio` APE by 0.9961 pp [−1.3264, −0.5421] on 11 locked subjects. Nose RMSE stayed exactly fixed; whole-face and `baryRef` CIs crossed zero; both baseline/candidate had zero flips. Only RDF-11 was read; the external vault stayed closed. One locked check complete; see [`W103_REPORT.md`](W103_REPORT.md).
+
+## W104 - Frozen W102 correction on established external cohorts
+
+- **Completed on L4:** zero flips on all cohorts. AST-Face n=96 whole RMSE regressed +0.2391 mm [CI +0.2048,+0.2717]; nose stayed fixed. Pan Shot n=15 ratio MAPE regressed +0.7391 pp [+0.2453,+1.0926]. 3dMDLab n=8 ratio MAPE improved −0.7474 pp [−1.1984,−0.1762], while nasal surface IWD was inconclusive. Multiface n=8 ratio intervals crossed zero. The overall external transfer gate failed; do not promote or tune on these outcomes. These cohorts have prior project evaluation history, so this is not an untouched benchmark claim. See [`W104_REPORT.md`](W104_REPORT.md).

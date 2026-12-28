@@ -1,0 +1,2105 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w99_mean_residual_photometric_control",
+  "dataset": "RDF-232 subject-disjoint five-fold OOF only; no RDF-11/external access",
+  "subjects": 232,
+  "folds": 5,
+  "seed": 20261299,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "w3PredictionCacheSha256": "98c6e1cc551e9630eb1a98dc57df76be37397a06532902933eb57b7d9481701f",
+  "topologySource": {
+    "path": "/content/drive/MyDrive/face-studio-colab/data/agent2_wave1_rdf232_fuseshape_payload.zip!src/data/canonicalFace.ts",
+    "sha256": "631108cf4d9ea9321d4a948e51cbcb64a1fd8cd638a9e916cc226638ea214c3f",
+    "shape": [
+      898,
+      3
+    ]
+  },
+  "correction": "Outer-training-subject mean of (geometric target - OOF v9 raw mesh), held-out broadcast, W3 gamma/beta, 0.15 cm cap and exact topology guard; no RGB/SH9 features.",
+  "comparison": {
+    "wholeRmseMm": {
+      "meanOnlyMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.2224787545615229,
+        "ci95": [
+          -0.2621213797865243,
+          -0.18422453282722115
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.07824195664504478,
+        "ci95": [
+          0.05507564567800226,
+          0.10173769829602076
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.14423679791647812,
+        "ci95": [
+          -0.1750661385470423,
+          -0.11328931324954693
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "noseRmseMm": {
+      "meanOnlyMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.24546705905733437,
+        "ci95": [
+          -0.2966107948329942,
+          -0.1945066357095694
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.11694315024491014,
+        "ci95": [
+          0.0804230963233216,
+          0.15365496970199305
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.12852390881242423,
+        "ci95": [
+          -0.18408514809762608,
+          -0.07080097296114628
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "predTo5023TriangleRmseMm": {
+      "meanOnlyMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.4721220133119616,
+        "ci95": [
+          -0.5039301472555461,
+          -0.4411687651038941
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.13164226351113156,
+        "ci95": [
+          0.10837649528322549,
+          0.1560208909213543
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.34047974980083007,
+        "ci95": [
+          -0.36789542454262747,
+          -0.31263706049528617
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "refRatioApePercent": {
+      "meanOnlyMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -1.1431426255355301,
+        "ci95": [
+          -1.3225765159092433,
+          -0.9599136365782901
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.31808750732872315,
+        "ci95": [
+          0.204667383264385,
+          0.43363680117092296
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.8250551182068071,
+        "ci95": [
+          -0.9879926721595483,
+          -0.6613900620895742
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "baryRefApePercent": {
+      "meanOnlyMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.22945554214040223,
+        "ci95": [
+          -0.4360746629759153,
+          -0.020035574622196368
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusMeanOnly": {
+        "pairedDeltaCandidateMinusRaw": 0.0856003332412961,
+        "ci95": [
+          -0.0241081529947234,
+          0.19434083630141777
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "matchedMinusRaw": {
+        "pairedDeltaCandidateMinusRaw": -0.14385520889910614,
+        "ci95": [
+          -0.32405305742672297,
+          0.033772289160661176
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "meanOnlyRetainedTriangleFlips": 0,
+  "matchedRetainedTriangleFlips": 0,
+  "meanOnlyExplainsScanGainGate": true,
+  "matchedBeatsMeanOnlyScanGate": false,
+  "foldAudit": [
+    {
+      "fold": 0,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "gamma": 1.0,
+      "screenedBeta": 0.05,
+      "trainOnlyMeanResidualL2": 5.098461151123047,
+      "guard": {
+        "rawProposalFlips": 9,
+        "guardedSubjects": 7,
+        "meanRetainedAlpha": 0.927474319934845,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 1,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "gamma": 1.0,
+      "screenedBeta": 0.05,
+      "trainOnlyMeanResidualL2": 5.030384063720703,
+      "guard": {
+        "rawProposalFlips": 22,
+        "guardedSubjects": 13,
+        "meanRetainedAlpha": 0.8874467015266418,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 2,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "gamma": 1.0,
+      "screenedBeta": 0.05,
+      "trainOnlyMeanResidualL2": 5.1769514083862305,
+      "guard": {
+        "rawProposalFlips": 21,
+        "guardedSubjects": 11,
+        "meanRetainedAlpha": 0.900689423084259,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 3,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "gamma": 1.0,
+      "screenedBeta": 0.05,
+      "trainOnlyMeanResidualL2": 5.239619731903076,
+      "guard": {
+        "rawProposalFlips": 9,
+        "guardedSubjects": 8,
+        "meanRetainedAlpha": 0.9315972328186035,
+        "retainedTriangleFlips": 0
+      }
+    },
+    {
+      "fold": 4,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "gamma": 1.0,
+      "screenedBeta": 0.05,
+      "trainOnlyMeanResidualL2": 5.6140947341918945,
+      "guard": {
+        "rawProposalFlips": 4,
+        "guardedSubjects": 4,
+        "meanRetainedAlpha": 0.9638955593109131,
+        "retainedTriangleFlips": 0
+      }
+    }
+  ],
+  "perSubject": [
+    {
+      "subject": 1,
+      "fold": 0,
+      "rawScanRmsMm": 3.4188854694366455,
+      "matchedScanRmsMm": 3.344147205352783,
+      "meanOnlyScanRmsMm": 3.1943202018737793,
+      "matchedMinusMeanOnlyMm": 0.1498270034790039
+    },
+    {
+      "subject": 2,
+      "fold": 3,
+      "rawScanRmsMm": 5.479328632354736,
+      "matchedScanRmsMm": 5.055866837501526,
+      "meanOnlyScanRmsMm": 4.982370436191559,
+      "matchedMinusMeanOnlyMm": 0.07349640130996704
+    },
+    {
+      "subject": 3,
+      "fold": 4,
+      "rawScanRmsMm": 6.630351543426514,
+      "matchedScanRmsMm": 6.073504090309143,
+      "meanOnlyScanRmsMm": 5.900858044624329,
+      "matchedMinusMeanOnlyMm": 0.17264604568481445
+    },
+    {
+      "subject": 4,
+      "fold": 2,
+      "rawScanRmsMm": 4.361107349395752,
+      "matchedScanRmsMm": 4.158913493156433,
+      "meanOnlyScanRmsMm": 4.253853261470795,
+      "matchedMinusMeanOnlyMm": -0.09493976831436157
+    },
+    {
+      "subject": 5,
+      "fold": 1,
+      "rawScanRmsMm": 9.314061999320984,
+      "matchedScanRmsMm": 8.740503787994385,
+      "meanOnlyScanRmsMm": 8.730494976043701,
+      "matchedMinusMeanOnlyMm": 0.010008811950683594
+    },
+    {
+      "subject": 6,
+      "fold": 1,
+      "rawScanRmsMm": 7.847686409950256,
+      "matchedScanRmsMm": 7.288911938667297,
+      "meanOnlyScanRmsMm": 7.130170464515686,
+      "matchedMinusMeanOnlyMm": 0.15874147415161133
+    },
+    {
+      "subject": 7,
+      "fold": 0,
+      "rawScanRmsMm": 4.721142649650574,
+      "matchedScanRmsMm": 4.344824254512787,
+      "meanOnlyScanRmsMm": 4.2377713322639465,
+      "matchedMinusMeanOnlyMm": 0.10705292224884033
+    },
+    {
+      "subject": 8,
+      "fold": 2,
+      "rawScanRmsMm": 3.83326917886734,
+      "matchedScanRmsMm": 3.7138116359710693,
+      "meanOnlyScanRmsMm": 3.6021217703819275,
+      "matchedMinusMeanOnlyMm": 0.11168986558914185
+    },
+    {
+      "subject": 9,
+      "fold": 2,
+      "rawScanRmsMm": 6.396926045417786,
+      "matchedScanRmsMm": 5.874375104904175,
+      "meanOnlyScanRmsMm": 5.565939545631409,
+      "matchedMinusMeanOnlyMm": 0.3084355592727661
+    },
+    {
+      "subject": 10,
+      "fold": 4,
+      "rawScanRmsMm": 8.39701533317566,
+      "matchedScanRmsMm": 7.86359429359436,
+      "meanOnlyScanRmsMm": 7.7284568548202515,
+      "matchedMinusMeanOnlyMm": 0.1351374387741089
+    },
+    {
+      "subject": 11,
+      "fold": 2,
+      "rawScanRmsMm": 7.748392820358276,
+      "matchedScanRmsMm": 7.144394516944885,
+      "meanOnlyScanRmsMm": 7.354400157928467,
+      "matchedMinusMeanOnlyMm": -0.21000564098358154
+    },
+    {
+      "subject": 12,
+      "fold": 1,
+      "rawScanRmsMm": 5.273094177246094,
+      "matchedScanRmsMm": 4.802866578102112,
+      "meanOnlyScanRmsMm": 5.150611996650696,
+      "matchedMinusMeanOnlyMm": -0.347745418548584
+    },
+    {
+      "subject": 13,
+      "fold": 4,
+      "rawScanRmsMm": 5.695024132728577,
+      "matchedScanRmsMm": 5.048032999038696,
+      "meanOnlyScanRmsMm": 4.940051436424255,
+      "matchedMinusMeanOnlyMm": 0.10798156261444092
+    },
+    {
+      "subject": 15,
+      "fold": 0,
+      "rawScanRmsMm": 8.736902475357056,
+      "matchedScanRmsMm": 8.634233474731445,
+      "meanOnlyScanRmsMm": 7.909238934516907,
+      "matchedMinusMeanOnlyMm": 0.7249945402145386
+    },
+    {
+      "subject": 16,
+      "fold": 0,
+      "rawScanRmsMm": 3.142342269420624,
+      "matchedScanRmsMm": 2.9732298851013184,
+      "meanOnlyScanRmsMm": 2.722921073436737,
+      "matchedMinusMeanOnlyMm": 0.2503088116645813
+    },
+    {
+      "subject": 17,
+      "fold": 4,
+      "rawScanRmsMm": 5.205087661743164,
+      "matchedScanRmsMm": 4.902973771095276,
+      "meanOnlyScanRmsMm": 4.62110698223114,
+      "matchedMinusMeanOnlyMm": 0.28186678886413574
+    },
+    {
+      "subject": 18,
+      "fold": 2,
+      "rawScanRmsMm": 3.450070321559906,
+      "matchedScanRmsMm": 3.0672842264175415,
+      "meanOnlyScanRmsMm": 3.1645289063453674,
+      "matchedMinusMeanOnlyMm": -0.09724467992782593
+    },
+    {
+      "subject": 19,
+      "fold": 0,
+      "rawScanRmsMm": 10.13475775718689,
+      "matchedScanRmsMm": 9.496463537216187,
+      "meanOnlyScanRmsMm": 9.277242422103882,
+      "matchedMinusMeanOnlyMm": 0.2192211151123047
+    },
+    {
+      "subject": 20,
+      "fold": 3,
+      "rawScanRmsMm": 4.013756811618805,
+      "matchedScanRmsMm": 3.653085231781006,
+      "meanOnlyScanRmsMm": 3.6940646171569824,
+      "matchedMinusMeanOnlyMm": -0.04097938537597656
+    },
+    {
+      "subject": 21,
+      "fold": 4,
+      "rawScanRmsMm": 10.226293802261353,
+      "matchedScanRmsMm": 9.93049681186676,
+      "meanOnlyScanRmsMm": 10.199319124221802,
+      "matchedMinusMeanOnlyMm": -0.2688223123550415
+    },
+    {
+      "subject": 22,
+      "fold": 4,
+      "rawScanRmsMm": 3.094474971294403,
+      "matchedScanRmsMm": 2.84184068441391,
+      "meanOnlyScanRmsMm": 2.723205089569092,
+      "matchedMinusMeanOnlyMm": 0.11863559484481812
+    },
+    {
+      "subject": 23,
+      "fold": 2,
+      "rawScanRmsMm": 4.550548493862152,
+      "matchedScanRmsMm": 4.542925953865051,
+      "meanOnlyScanRmsMm": 4.286264181137085,
+      "matchedMinusMeanOnlyMm": 0.2566617727279663
+    },
+    {
+      "subject": 24,
+      "fold": 1,
+      "rawScanRmsMm": 4.720579087734222,
+      "matchedScanRmsMm": 4.227708578109741,
+      "meanOnlyScanRmsMm": 4.100918769836426,
+      "matchedMinusMeanOnlyMm": 0.12678980827331543
+    },
+    {
+      "subject": 25,
+      "fold": 1,
+      "rawScanRmsMm": 6.566946506500244,
+      "matchedScanRmsMm": 6.325276494026184,
+      "meanOnlyScanRmsMm": 6.205416917800903,
+      "matchedMinusMeanOnlyMm": 0.11985957622528076
+    },
+    {
+      "subject": 26,
+      "fold": 2,
+      "rawScanRmsMm": 3.4891927242279053,
+      "matchedScanRmsMm": 3.3507612347602844,
+      "meanOnlyScanRmsMm": 3.317229449748993,
+      "matchedMinusMeanOnlyMm": 0.033531785011291504
+    },
+    {
+      "subject": 27,
+      "fold": 4,
+      "rawScanRmsMm": 5.394452214241028,
+      "matchedScanRmsMm": 5.014598965644836,
+      "meanOnlyScanRmsMm": 4.706152677536011,
+      "matchedMinusMeanOnlyMm": 0.3084462881088257
+    },
+    {
+      "subject": 28,
+      "fold": 2,
+      "rawScanRmsMm": 2.846144139766693,
+      "matchedScanRmsMm": 2.5794008374214172,
+      "meanOnlyScanRmsMm": 2.427339553833008,
+      "matchedMinusMeanOnlyMm": 0.15206128358840942
+    },
+    {
+      "subject": 29,
+      "fold": 0,
+      "rawScanRmsMm": 3.346508741378784,
+      "matchedScanRmsMm": 3.2816585898399353,
+      "meanOnlyScanRmsMm": 3.117362856864929,
+      "matchedMinusMeanOnlyMm": 0.1642957329750061
+    },
+    {
+      "subject": 30,
+      "fold": 1,
+      "rawScanRmsMm": 7.973842620849609,
+      "matchedScanRmsMm": 7.4796342849731445,
+      "meanOnlyScanRmsMm": 7.2388410568237305,
+      "matchedMinusMeanOnlyMm": 0.24079322814941406
+    },
+    {
+      "subject": 31,
+      "fold": 1,
+      "rawScanRmsMm": 7.6264894008636475,
+      "matchedScanRmsMm": 7.098785638809204,
+      "meanOnlyScanRmsMm": 6.858238577842712,
+      "matchedMinusMeanOnlyMm": 0.2405470609664917
+    },
+    {
+      "subject": 32,
+      "fold": 1,
+      "rawScanRmsMm": 4.44564551115036,
+      "matchedScanRmsMm": 4.121806621551514,
+      "meanOnlyScanRmsMm": 4.149914085865021,
+      "matchedMinusMeanOnlyMm": -0.02810746431350708
+    },
+    {
+      "subject": 34,
+      "fold": 1,
+      "rawScanRmsMm": 5.457886457443237,
+      "matchedScanRmsMm": 5.259228944778442,
+      "meanOnlyScanRmsMm": 4.913716912269592,
+      "matchedMinusMeanOnlyMm": 0.3455120325088501
+    },
+    {
+      "subject": 35,
+      "fold": 4,
+      "rawScanRmsMm": 5.812225341796875,
+      "matchedScanRmsMm": 5.390697717666626,
+      "meanOnlyScanRmsMm": 5.171534419059753,
+      "matchedMinusMeanOnlyMm": 0.21916329860687256
+    },
+    {
+      "subject": 36,
+      "fold": 4,
+      "rawScanRmsMm": 5.799685120582581,
+      "matchedScanRmsMm": 5.628432035446167,
+      "meanOnlyScanRmsMm": 5.184168815612793,
+      "matchedMinusMeanOnlyMm": 0.444263219833374
+    },
+    {
+      "subject": 37,
+      "fold": 0,
+      "rawScanRmsMm": 2.8881800174713135,
+      "matchedScanRmsMm": 2.683243453502655,
+      "meanOnlyScanRmsMm": 2.488389313220978,
+      "matchedMinusMeanOnlyMm": 0.19485414028167725
+    },
+    {
+      "subject": 38,
+      "fold": 3,
+      "rawScanRmsMm": 7.541195750236511,
+      "matchedScanRmsMm": 6.9781118631362915,
+      "meanOnlyScanRmsMm": 6.882474422454834,
+      "matchedMinusMeanOnlyMm": 0.09563744068145752
+    },
+    {
+      "subject": 39,
+      "fold": 3,
+      "rawScanRmsMm": 6.493005752563477,
+      "matchedScanRmsMm": 5.989021062850952,
+      "meanOnlyScanRmsMm": 5.894904136657715,
+      "matchedMinusMeanOnlyMm": 0.0941169261932373
+    },
+    {
+      "subject": 40,
+      "fold": 4,
+      "rawScanRmsMm": 2.901316285133362,
+      "matchedScanRmsMm": 2.8145331144332886,
+      "meanOnlyScanRmsMm": 2.828350067138672,
+      "matchedMinusMeanOnlyMm": -0.0138169527053833
+    },
+    {
+      "subject": 41,
+      "fold": 4,
+      "rawScanRmsMm": 5.331987142562866,
+      "matchedScanRmsMm": 4.864773452281952,
+      "meanOnlyScanRmsMm": 4.631994962692261,
+      "matchedMinusMeanOnlyMm": 0.23277848958969116
+    },
+    {
+      "subject": 42,
+      "fold": 1,
+      "rawScanRmsMm": 7.056413292884827,
+      "matchedScanRmsMm": 6.860412359237671,
+      "meanOnlyScanRmsMm": 6.810121536254883,
+      "matchedMinusMeanOnlyMm": 0.050290822982788086
+    },
+    {
+      "subject": 43,
+      "fold": 3,
+      "rawScanRmsMm": 3.8955628871917725,
+      "matchedScanRmsMm": 3.5246166586875916,
+      "meanOnlyScanRmsMm": 3.396179676055908,
+      "matchedMinusMeanOnlyMm": 0.12843698263168335
+    },
+    {
+      "subject": 44,
+      "fold": 1,
+      "rawScanRmsMm": 3.4893029928207397,
+      "matchedScanRmsMm": 3.1289127469062805,
+      "meanOnlyScanRmsMm": 3.0706632137298584,
+      "matchedMinusMeanOnlyMm": 0.05824953317642212
+    },
+    {
+      "subject": 45,
+      "fold": 1,
+      "rawScanRmsMm": 4.019074440002441,
+      "matchedScanRmsMm": 3.803287148475647,
+      "meanOnlyScanRmsMm": 3.4876644611358643,
+      "matchedMinusMeanOnlyMm": 0.3156226873397827
+    },
+    {
+      "subject": 46,
+      "fold": 1,
+      "rawScanRmsMm": 6.502958536148071,
+      "matchedScanRmsMm": 6.122307181358337,
+      "meanOnlyScanRmsMm": 5.9204018115997314,
+      "matchedMinusMeanOnlyMm": 0.20190536975860596
+    },
+    {
+      "subject": 47,
+      "fold": 0,
+      "rawScanRmsMm": 3.6800312995910645,
+      "matchedScanRmsMm": 3.7879684567451477,
+      "meanOnlyScanRmsMm": 3.658846914768219,
+      "matchedMinusMeanOnlyMm": 0.1291215419769287
+    },
+    {
+      "subject": 48,
+      "fold": 3,
+      "rawScanRmsMm": 3.7115246057510376,
+      "matchedScanRmsMm": 3.5475990176200867,
+      "meanOnlyScanRmsMm": 3.5983163118362427,
+      "matchedMinusMeanOnlyMm": -0.050717294216156006
+    },
+    {
+      "subject": 49,
+      "fold": 1,
+      "rawScanRmsMm": 4.2619627714157104,
+      "matchedScanRmsMm": 3.904176354408264,
+      "meanOnlyScanRmsMm": 3.7596872448921204,
+      "matchedMinusMeanOnlyMm": 0.1444891095161438
+    },
+    {
+      "subject": 50,
+      "fold": 0,
+      "rawScanRmsMm": 3.956141471862793,
+      "matchedScanRmsMm": 3.8339361548423767,
+      "meanOnlyScanRmsMm": 3.5965070128440857,
+      "matchedMinusMeanOnlyMm": 0.23742914199829102
+    },
+    {
+      "subject": 51,
+      "fold": 4,
+      "rawScanRmsMm": 5.848175287246704,
+      "matchedScanRmsMm": 5.685093998908997,
+      "meanOnlyScanRmsMm": 5.583143830299377,
+      "matchedMinusMeanOnlyMm": 0.10195016860961914
+    },
+    {
+      "subject": 52,
+      "fold": 0,
+      "rawScanRmsMm": 3.45281720161438,
+      "matchedScanRmsMm": 3.1204065680503845,
+      "meanOnlyScanRmsMm": 3.162737488746643,
+      "matchedMinusMeanOnlyMm": -0.042330920696258545
+    },
+    {
+      "subject": 53,
+      "fold": 1,
+      "rawScanRmsMm": 3.9858463406562805,
+      "matchedScanRmsMm": 3.938288390636444,
+      "meanOnlyScanRmsMm": 3.8773855566978455,
+      "matchedMinusMeanOnlyMm": 0.06090283393859863
+    },
+    {
+      "subject": 54,
+      "fold": 0,
+      "rawScanRmsMm": 3.261806070804596,
+      "matchedScanRmsMm": 2.9621317982673645,
+      "meanOnlyScanRmsMm": 2.8347325325012207,
+      "matchedMinusMeanOnlyMm": 0.1273992657661438
+    },
+    {
+      "subject": 55,
+      "fold": 1,
+      "rawScanRmsMm": 5.623100996017456,
+      "matchedScanRmsMm": 5.112383961677551,
+      "meanOnlyScanRmsMm": 5.000288486480713,
+      "matchedMinusMeanOnlyMm": 0.11209547519683838
+    },
+    {
+      "subject": 56,
+      "fold": 3,
+      "rawScanRmsMm": 6.966109275817871,
+      "matchedScanRmsMm": 6.478886604309082,
+      "meanOnlyScanRmsMm": 6.296561360359192,
+      "matchedMinusMeanOnlyMm": 0.18232524394989014
+    },
+    {
+      "subject": 57,
+      "fold": 2,
+      "rawScanRmsMm": 5.5927711725234985,
+      "matchedScanRmsMm": 5.267024636268616,
+      "meanOnlyScanRmsMm": 4.901491701602936,
+      "matchedMinusMeanOnlyMm": 0.36553293466567993
+    },
+    {
+      "subject": 58,
+      "fold": 4,
+      "rawScanRmsMm": 4.871349036693573,
+      "matchedScanRmsMm": 4.7997742891311646,
+      "meanOnlyScanRmsMm": 4.511940777301788,
+      "matchedMinusMeanOnlyMm": 0.2878335118293762
+    },
+    {
+      "subject": 59,
+      "fold": 3,
+      "rawScanRmsMm": 7.359945178031921,
+      "matchedScanRmsMm": 6.774765253067017,
+      "meanOnlyScanRmsMm": 6.700833439826965,
+      "matchedMinusMeanOnlyMm": 0.07393181324005127
+    },
+    {
+      "subject": 60,
+      "fold": 3,
+      "rawScanRmsMm": 4.14860725402832,
+      "matchedScanRmsMm": 3.7599924206733704,
+      "meanOnlyScanRmsMm": 3.6638012528419495,
+      "matchedMinusMeanOnlyMm": 0.0961911678314209
+    },
+    {
+      "subject": 61,
+      "fold": 3,
+      "rawScanRmsMm": 6.507638096809387,
+      "matchedScanRmsMm": 5.917086601257324,
+      "meanOnlyScanRmsMm": 5.732042193412781,
+      "matchedMinusMeanOnlyMm": 0.18504440784454346
+    },
+    {
+      "subject": 62,
+      "fold": 2,
+      "rawScanRmsMm": 3.1024006009101868,
+      "matchedScanRmsMm": 2.9250019788742065,
+      "meanOnlyScanRmsMm": 2.781830132007599,
+      "matchedMinusMeanOnlyMm": 0.14317184686660767
+    },
+    {
+      "subject": 63,
+      "fold": 2,
+      "rawScanRmsMm": 4.444698989391327,
+      "matchedScanRmsMm": 3.942500948905945,
+      "meanOnlyScanRmsMm": 3.8429057598114014,
+      "matchedMinusMeanOnlyMm": 0.09959518909454346
+    },
+    {
+      "subject": 64,
+      "fold": 3,
+      "rawScanRmsMm": 3.3951336145401,
+      "matchedScanRmsMm": 3.2567736506462097,
+      "meanOnlyScanRmsMm": 3.028371036052704,
+      "matchedMinusMeanOnlyMm": 0.22840261459350586
+    },
+    {
+      "subject": 65,
+      "fold": 4,
+      "rawScanRmsMm": 4.977836906909943,
+      "matchedScanRmsMm": 4.9128153920173645,
+      "meanOnlyScanRmsMm": 4.9494436383247375,
+      "matchedMinusMeanOnlyMm": -0.03662824630737305
+    },
+    {
+      "subject": 66,
+      "fold": 4,
+      "rawScanRmsMm": 4.288771450519562,
+      "matchedScanRmsMm": 3.9769792556762695,
+      "meanOnlyScanRmsMm": 3.586028218269348,
+      "matchedMinusMeanOnlyMm": 0.3909510374069214
+    },
+    {
+      "subject": 67,
+      "fold": 2,
+      "rawScanRmsMm": 5.362449288368225,
+      "matchedScanRmsMm": 4.959980845451355,
+      "meanOnlyScanRmsMm": 4.6389248967170715,
+      "matchedMinusMeanOnlyMm": 0.32105594873428345
+    },
+    {
+      "subject": 68,
+      "fold": 3,
+      "rawScanRmsMm": 3.1519487500190735,
+      "matchedScanRmsMm": 3.0575713515281677,
+      "meanOnlyScanRmsMm": 3.1382864713668823,
+      "matchedMinusMeanOnlyMm": -0.0807151198387146
+    },
+    {
+      "subject": 69,
+      "fold": 0,
+      "rawScanRmsMm": 3.358534872531891,
+      "matchedScanRmsMm": 3.041572868824005,
+      "meanOnlyScanRmsMm": 2.9586422443389893,
+      "matchedMinusMeanOnlyMm": 0.08293062448501587
+    },
+    {
+      "subject": 70,
+      "fold": 0,
+      "rawScanRmsMm": 4.347884953022003,
+      "matchedScanRmsMm": 4.6421292424201965,
+      "meanOnlyScanRmsMm": 3.8317441940307617,
+      "matchedMinusMeanOnlyMm": 0.8103850483894348
+    },
+    {
+      "subject": 71,
+      "fold": 4,
+      "rawScanRmsMm": 4.946187138557434,
+      "matchedScanRmsMm": 4.458021819591522,
+      "meanOnlyScanRmsMm": 4.136997759342194,
+      "matchedMinusMeanOnlyMm": 0.3210240602493286
+    },
+    {
+      "subject": 72,
+      "fold": 4,
+      "rawScanRmsMm": 3.2924193143844604,
+      "matchedScanRmsMm": 3.145940601825714,
+      "meanOnlyScanRmsMm": 3.229389786720276,
+      "matchedMinusMeanOnlyMm": -0.08344918489456177
+    },
+    {
+      "subject": 73,
+      "fold": 0,
+      "rawScanRmsMm": 4.032496213912964,
+      "matchedScanRmsMm": 3.789176046848297,
+      "meanOnlyScanRmsMm": 3.6671704053878784,
+      "matchedMinusMeanOnlyMm": 0.1220056414604187
+    },
+    {
+      "subject": 74,
+      "fold": 1,
+      "rawScanRmsMm": 6.589032411575317,
+      "matchedScanRmsMm": 6.1290037631988525,
+      "meanOnlyScanRmsMm": 6.1367493867874146,
+      "matchedMinusMeanOnlyMm": -0.007745623588562012
+    },
+    {
+      "subject": 75,
+      "fold": 0,
+      "rawScanRmsMm": 7.752630710601807,
+      "matchedScanRmsMm": 7.7756959199905396,
+      "meanOnlyScanRmsMm": 7.629454135894775,
+      "matchedMinusMeanOnlyMm": 0.14624178409576416
+    },
+    {
+      "subject": 76,
+      "fold": 2,
+      "rawScanRmsMm": 6.674381494522095,
+      "matchedScanRmsMm": 6.120083928108215,
+      "meanOnlyScanRmsMm": 5.878775715827942,
+      "matchedMinusMeanOnlyMm": 0.24130821228027344
+    },
+    {
+      "subject": 77,
+      "fold": 1,
+      "rawScanRmsMm": 3.5737353563308716,
+      "matchedScanRmsMm": 3.268754482269287,
+      "meanOnlyScanRmsMm": 3.234943449497223,
+      "matchedMinusMeanOnlyMm": 0.03381103277206421
+    },
+    {
+      "subject": 78,
+      "fold": 2,
+      "rawScanRmsMm": 5.469042658805847,
+      "matchedScanRmsMm": 5.179787278175354,
+      "meanOnlyScanRmsMm": 5.088722109794617,
+      "matchedMinusMeanOnlyMm": 0.0910651683807373
+    },
+    {
+      "subject": 79,
+      "fold": 0,
+      "rawScanRmsMm": 3.9851248264312744,
+      "matchedScanRmsMm": 3.589511215686798,
+      "meanOnlyScanRmsMm": 3.3703699707984924,
+      "matchedMinusMeanOnlyMm": 0.21914124488830566
+    },
+    {
+      "subject": 80,
+      "fold": 3,
+      "rawScanRmsMm": 5.842270255088806,
+      "matchedScanRmsMm": 5.267488360404968,
+      "meanOnlyScanRmsMm": 5.137129426002502,
+      "matchedMinusMeanOnlyMm": 0.13035893440246582
+    },
+    {
+      "subject": 81,
+      "fold": 0,
+      "rawScanRmsMm": 7.159329652786255,
+      "matchedScanRmsMm": 6.510519981384277,
+      "meanOnlyScanRmsMm": 6.860092282295227,
+      "matchedMinusMeanOnlyMm": -0.3495723009109497
+    },
+    {
+      "subject": 82,
+      "fold": 3,
+      "rawScanRmsMm": 5.298802852630615,
+      "matchedScanRmsMm": 4.974948763847351,
+      "meanOnlyScanRmsMm": 4.943024516105652,
+      "matchedMinusMeanOnlyMm": 0.03192424774169922
+    },
+    {
+      "subject": 83,
+      "fold": 4,
+      "rawScanRmsMm": 3.7666812539100647,
+      "matchedScanRmsMm": 3.7499910593032837,
+      "meanOnlyScanRmsMm": 3.667801022529602,
+      "matchedMinusMeanOnlyMm": 0.08219003677368164
+    },
+    {
+      "subject": 84,
+      "fold": 3,
+      "rawScanRmsMm": 4.969525933265686,
+      "matchedScanRmsMm": 4.636940658092499,
+      "meanOnlyScanRmsMm": 4.561678171157837,
+      "matchedMinusMeanOnlyMm": 0.07526248693466187
+    },
+    {
+      "subject": 85,
+      "fold": 0,
+      "rawScanRmsMm": 2.5113141536712646,
+      "matchedScanRmsMm": 2.2703616321086884,
+      "meanOnlyScanRmsMm": 2.3725010454654694,
+      "matchedMinusMeanOnlyMm": -0.102139413356781
+    },
+    {
+      "subject": 86,
+      "fold": 4,
+      "rawScanRmsMm": 3.8073858618736267,
+      "matchedScanRmsMm": 3.754786252975464,
+      "meanOnlyScanRmsMm": 3.6534279584884644,
+      "matchedMinusMeanOnlyMm": 0.10135829448699951
+    },
+    {
+      "subject": 87,
+      "fold": 2,
+      "rawScanRmsMm": 4.180457592010498,
+      "matchedScanRmsMm": 3.8054344058036804,
+      "meanOnlyScanRmsMm": 3.7072208523750305,
+      "matchedMinusMeanOnlyMm": 0.0982135534286499
+    },
+    {
+      "subject": 88,
+      "fold": 3,
+      "rawScanRmsMm": 5.099499821662903,
+      "matchedScanRmsMm": 4.805075824260712,
+      "meanOnlyScanRmsMm": 4.707836210727692,
+      "matchedMinusMeanOnlyMm": 0.09723961353302002
+    },
+    {
+      "subject": 89,
+      "fold": 0,
+      "rawScanRmsMm": 4.741727411746979,
+      "matchedScanRmsMm": 4.379642307758331,
+      "meanOnlyScanRmsMm": 4.344759583473206,
+      "matchedMinusMeanOnlyMm": 0.03488272428512573
+    },
+    {
+      "subject": 90,
+      "fold": 0,
+      "rawScanRmsMm": 3.445720672607422,
+      "matchedScanRmsMm": 3.444356322288513,
+      "meanOnlyScanRmsMm": 3.249594271183014,
+      "matchedMinusMeanOnlyMm": 0.19476205110549927
+    },
+    {
+      "subject": 91,
+      "fold": 3,
+      "rawScanRmsMm": 5.849121809005737,
+      "matchedScanRmsMm": 5.224689245223999,
+      "meanOnlyScanRmsMm": 5.063499212265015,
+      "matchedMinusMeanOnlyMm": 0.16119003295898438
+    },
+    {
+      "subject": 92,
+      "fold": 4,
+      "rawScanRmsMm": 2.6891425251960754,
+      "matchedScanRmsMm": 2.8610697388648987,
+      "meanOnlyScanRmsMm": 2.814420461654663,
+      "matchedMinusMeanOnlyMm": 0.046649277210235596
+    },
+    {
+      "subject": 93,
+      "fold": 2,
+      "rawScanRmsMm": 7.620484232902527,
+      "matchedScanRmsMm": 7.0712268352508545,
+      "meanOnlyScanRmsMm": 7.371957898139954,
+      "matchedMinusMeanOnlyMm": -0.3007310628890991
+    },
+    {
+      "subject": 94,
+      "fold": 4,
+      "rawScanRmsMm": 5.298284292221069,
+      "matchedScanRmsMm": 4.9311363697052,
+      "meanOnlyScanRmsMm": 5.0893086194992065,
+      "matchedMinusMeanOnlyMm": -0.15817224979400635
+    },
+    {
+      "subject": 95,
+      "fold": 2,
+      "rawScanRmsMm": 5.13914942741394,
+      "matchedScanRmsMm": 4.6884313225746155,
+      "meanOnlyScanRmsMm": 4.6450939774513245,
+      "matchedMinusMeanOnlyMm": 0.043337345123291016
+    },
+    {
+      "subject": 96,
+      "fold": 0,
+      "rawScanRmsMm": 3.5299107432365417,
+      "matchedScanRmsMm": 3.3983588218688965,
+      "meanOnlyScanRmsMm": 2.878529131412506,
+      "matchedMinusMeanOnlyMm": 0.5198296904563904
+    },
+    {
+      "subject": 98,
+      "fold": 1,
+      "rawScanRmsMm": 5.967872142791748,
+      "matchedScanRmsMm": 5.540957450866699,
+      "meanOnlyScanRmsMm": 5.474905967712402,
+      "matchedMinusMeanOnlyMm": 0.06605148315429688
+    },
+    {
+      "subject": 99,
+      "fold": 2,
+      "rawScanRmsMm": 4.617700278759003,
+      "matchedScanRmsMm": 4.453023374080658,
+      "meanOnlyScanRmsMm": 4.356091618537903,
+      "matchedMinusMeanOnlyMm": 0.09693175554275513
+    },
+    {
+      "subject": 101,
+      "fold": 3,
+      "rawScanRmsMm": 4.081498980522156,
+      "matchedScanRmsMm": 3.6559543013572693,
+      "meanOnlyScanRmsMm": 3.4238824248313904,
+      "matchedMinusMeanOnlyMm": 0.2320718765258789
+    },
+    {
+      "subject": 102,
+      "fold": 2,
+      "rawScanRmsMm": 2.8370484709739685,
+      "matchedScanRmsMm": 2.634436786174774,
+      "meanOnlyScanRmsMm": 2.653389573097229,
+      "matchedMinusMeanOnlyMm": -0.018952786922454834
+    },
+    {
+      "subject": 103,
+      "fold": 3,
+      "rawScanRmsMm": 9.529057741165161,
+      "matchedScanRmsMm": 8.799529075622559,
+      "meanOnlyScanRmsMm": 8.702596426010132,
+      "matchedMinusMeanOnlyMm": 0.09693264961242676
+    },
+    {
+      "subject": 104,
+      "fold": 1,
+      "rawScanRmsMm": 3.8337910175323486,
+      "matchedScanRmsMm": 3.297642767429352,
+      "meanOnlyScanRmsMm": 3.1094232201576233,
+      "matchedMinusMeanOnlyMm": 0.18821954727172852
+    },
+    {
+      "subject": 105,
+      "fold": 1,
+      "rawScanRmsMm": 4.756878912448883,
+      "matchedScanRmsMm": 4.331257343292236,
+      "meanOnlyScanRmsMm": 4.162219166755676,
+      "matchedMinusMeanOnlyMm": 0.16903817653656006
+    },
+    {
+      "subject": 106,
+      "fold": 1,
+      "rawScanRmsMm": 5.163193941116333,
+      "matchedScanRmsMm": 4.762011468410492,
+      "meanOnlyScanRmsMm": 4.871048629283905,
+      "matchedMinusMeanOnlyMm": -0.10903716087341309
+    },
+    {
+      "subject": 107,
+      "fold": 3,
+      "rawScanRmsMm": 6.396177411079407,
+      "matchedScanRmsMm": 5.742149353027344,
+      "meanOnlyScanRmsMm": 5.664771795272827,
+      "matchedMinusMeanOnlyMm": 0.0773775577545166
+    },
+    {
+      "subject": 108,
+      "fold": 3,
+      "rawScanRmsMm": 9.551821947097778,
+      "matchedScanRmsMm": 8.803505301475525,
+      "meanOnlyScanRmsMm": 8.843755722045898,
+      "matchedMinusMeanOnlyMm": -0.040250420570373535
+    },
+    {
+      "subject": 109,
+      "fold": 1,
+      "rawScanRmsMm": 6.092705726623535,
+      "matchedScanRmsMm": 6.669383645057678,
+      "meanOnlyScanRmsMm": 5.730262398719788,
+      "matchedMinusMeanOnlyMm": 0.9391212463378906
+    },
+    {
+      "subject": 110,
+      "fold": 2,
+      "rawScanRmsMm": 3.707946240901947,
+      "matchedScanRmsMm": 3.5957497358322144,
+      "meanOnlyScanRmsMm": 3.502570390701294,
+      "matchedMinusMeanOnlyMm": 0.09317934513092041
+    },
+    {
+      "subject": 111,
+      "fold": 2,
+      "rawScanRmsMm": 4.5865365862846375,
+      "matchedScanRmsMm": 4.1377875208854675,
+      "meanOnlyScanRmsMm": 3.8790640234947205,
+      "matchedMinusMeanOnlyMm": 0.25872349739074707
+    },
+    {
+      "subject": 112,
+      "fold": 1,
+      "rawScanRmsMm": 7.021433115005493,
+      "matchedScanRmsMm": 6.455504298210144,
+      "meanOnlyScanRmsMm": 6.788509488105774,
+      "matchedMinusMeanOnlyMm": -0.3330051898956299
+    },
+    {
+      "subject": 113,
+      "fold": 1,
+      "rawScanRmsMm": 2.8188058733940125,
+      "matchedScanRmsMm": 2.9906117916107178,
+      "meanOnlyScanRmsMm": 2.8587663173675537,
+      "matchedMinusMeanOnlyMm": 0.13184547424316406
+    },
+    {
+      "subject": 114,
+      "fold": 4,
+      "rawScanRmsMm": 4.504764974117279,
+      "matchedScanRmsMm": 4.326958656311035,
+      "meanOnlyScanRmsMm": 4.245298206806183,
+      "matchedMinusMeanOnlyMm": 0.0816604495048523
+    },
+    {
+      "subject": 115,
+      "fold": 0,
+      "rawScanRmsMm": 5.852003693580627,
+      "matchedScanRmsMm": 5.171928405761719,
+      "meanOnlyScanRmsMm": 5.2309805154800415,
+      "matchedMinusMeanOnlyMm": -0.059052109718322754
+    },
+    {
+      "subject": 116,
+      "fold": 1,
+      "rawScanRmsMm": 4.242497682571411,
+      "matchedScanRmsMm": 3.7412482500076294,
+      "meanOnlyScanRmsMm": 3.7220844626426697,
+      "matchedMinusMeanOnlyMm": 0.019163787364959717
+    },
+    {
+      "subject": 117,
+      "fold": 0,
+      "rawScanRmsMm": 9.323945045471191,
+      "matchedScanRmsMm": 8.858895897865295,
+      "meanOnlyScanRmsMm": 8.44561517238617,
+      "matchedMinusMeanOnlyMm": 0.413280725479126
+    },
+    {
+      "subject": 118,
+      "fold": 2,
+      "rawScanRmsMm": 3.73970627784729,
+      "matchedScanRmsMm": 3.44571053981781,
+      "meanOnlyScanRmsMm": 3.498857021331787,
+      "matchedMinusMeanOnlyMm": -0.05314648151397705
+    },
+    {
+      "subject": 119,
+      "fold": 3,
+      "rawScanRmsMm": 4.957812428474426,
+      "matchedScanRmsMm": 4.65435653924942,
+      "meanOnlyScanRmsMm": 4.426422119140625,
+      "matchedMinusMeanOnlyMm": 0.22793442010879517
+    },
+    {
+      "subject": 120,
+      "fold": 2,
+      "rawScanRmsMm": 5.178042054176331,
+      "matchedScanRmsMm": 4.575311243534088,
+      "meanOnlyScanRmsMm": 4.374654591083527,
+      "matchedMinusMeanOnlyMm": 0.20065665245056152
+    },
+    {
+      "subject": 121,
+      "fold": 0,
+      "rawScanRmsMm": 6.619425415992737,
+      "matchedScanRmsMm": 5.967838764190674,
+      "meanOnlyScanRmsMm": 5.895541310310364,
+      "matchedMinusMeanOnlyMm": 0.07229745388031006
+    },
+    {
+      "subject": 122,
+      "fold": 1,
+      "rawScanRmsMm": 6.439967155456543,
+      "matchedScanRmsMm": 6.0281044244766235,
+      "meanOnlyScanRmsMm": 5.839330554008484,
+      "matchedMinusMeanOnlyMm": 0.18877387046813965
+    },
+    {
+      "subject": 123,
+      "fold": 4,
+      "rawScanRmsMm": 6.142999529838562,
+      "matchedScanRmsMm": 5.850459337234497,
+      "meanOnlyScanRmsMm": 5.665857791900635,
+      "matchedMinusMeanOnlyMm": 0.1846015453338623
+    },
+    {
+      "subject": 124,
+      "fold": 3,
+      "rawScanRmsMm": 7.669703960418701,
+      "matchedScanRmsMm": 7.5215548276901245,
+      "meanOnlyScanRmsMm": 7.4773108959198,
+      "matchedMinusMeanOnlyMm": 0.04424393177032471
+    },
+    {
+      "subject": 125,
+      "fold": 1,
+      "rawScanRmsMm": 5.475541949272156,
+      "matchedScanRmsMm": 5.120620131492615,
+      "meanOnlyScanRmsMm": 5.0423383712768555,
+      "matchedMinusMeanOnlyMm": 0.07828176021575928
+    },
+    {
+      "subject": 126,
+      "fold": 1,
+      "rawScanRmsMm": 10.176318883895874,
+      "matchedScanRmsMm": 9.47072446346283,
+      "meanOnlyScanRmsMm": 9.904043674468994,
+      "matchedMinusMeanOnlyMm": -0.43331921100616455
+    },
+    {
+      "subject": 127,
+      "fold": 2,
+      "rawScanRmsMm": 3.692038655281067,
+      "matchedScanRmsMm": 3.394908905029297,
+      "meanOnlyScanRmsMm": 3.2494160532951355,
+      "matchedMinusMeanOnlyMm": 0.14549285173416138
+    },
+    {
+      "subject": 128,
+      "fold": 3,
+      "rawScanRmsMm": 3.6654826998710632,
+      "matchedScanRmsMm": 3.283829987049103,
+      "meanOnlyScanRmsMm": 3.2453763484954834,
+      "matchedMinusMeanOnlyMm": 0.038453638553619385
+    },
+    {
+      "subject": 129,
+      "fold": 3,
+      "rawScanRmsMm": 3.4728649258613586,
+      "matchedScanRmsMm": 3.581761121749878,
+      "meanOnlyScanRmsMm": 3.6261895298957825,
+      "matchedMinusMeanOnlyMm": -0.04442840814590454
+    },
+    {
+      "subject": 130,
+      "fold": 3,
+      "rawScanRmsMm": 4.072918891906738,
+      "matchedScanRmsMm": 3.7161827087402344,
+      "meanOnlyScanRmsMm": 3.532455563545227,
+      "matchedMinusMeanOnlyMm": 0.18372714519500732
+    },
+    {
+      "subject": 131,
+      "fold": 4,
+      "rawScanRmsMm": 5.083751678466797,
+      "matchedScanRmsMm": 4.488682746887207,
+      "meanOnlyScanRmsMm": 4.4077906012535095,
+      "matchedMinusMeanOnlyMm": 0.08089214563369751
+    },
+    {
+      "subject": 132,
+      "fold": 3,
+      "rawScanRmsMm": 7.049881219863892,
+      "matchedScanRmsMm": 6.479929089546204,
+      "meanOnlyScanRmsMm": 6.300164461135864,
+      "matchedMinusMeanOnlyMm": 0.17976462841033936
+    },
+    {
+      "subject": 134,
+      "fold": 0,
+      "rawScanRmsMm": 11.170233488082886,
+      "matchedScanRmsMm": 10.924489498138428,
+      "meanOnlyScanRmsMm": 10.654728412628174,
+      "matchedMinusMeanOnlyMm": 0.2697610855102539
+    },
+    {
+      "subject": 135,
+      "fold": 4,
+      "rawScanRmsMm": 10.207855701446533,
+      "matchedScanRmsMm": 9.465152621269226,
+      "meanOnlyScanRmsMm": 9.29017424583435,
+      "matchedMinusMeanOnlyMm": 0.1749783754348755
+    },
+    {
+      "subject": 136,
+      "fold": 2,
+      "rawScanRmsMm": 4.324704706668854,
+      "matchedScanRmsMm": 4.071518182754517,
+      "meanOnlyScanRmsMm": 4.013848900794983,
+      "matchedMinusMeanOnlyMm": 0.05766928195953369
+    },
+    {
+      "subject": 137,
+      "fold": 1,
+      "rawScanRmsMm": 3.3070486783981323,
+      "matchedScanRmsMm": 2.934477925300598,
+      "meanOnlyScanRmsMm": 2.706378698348999,
+      "matchedMinusMeanOnlyMm": 0.22809922695159912
+    },
+    {
+      "subject": 138,
+      "fold": 0,
+      "rawScanRmsMm": 2.873898148536682,
+      "matchedScanRmsMm": 2.788267731666565,
+      "meanOnlyScanRmsMm": 2.904270589351654,
+      "matchedMinusMeanOnlyMm": -0.11600285768508911
+    },
+    {
+      "subject": 139,
+      "fold": 0,
+      "rawScanRmsMm": 5.047856569290161,
+      "matchedScanRmsMm": 4.482382237911224,
+      "meanOnlyScanRmsMm": 4.354988932609558,
+      "matchedMinusMeanOnlyMm": 0.12739330530166626
+    },
+    {
+      "subject": 140,
+      "fold": 0,
+      "rawScanRmsMm": 9.449334740638733,
+      "matchedScanRmsMm": 9.190492033958435,
+      "meanOnlyScanRmsMm": 9.19917345046997,
+      "matchedMinusMeanOnlyMm": -0.008681416511535645
+    },
+    {
+      "subject": 141,
+      "fold": 1,
+      "rawScanRmsMm": 5.510005950927734,
+      "matchedScanRmsMm": 5.008071064949036,
+      "meanOnlyScanRmsMm": 5.26063859462738,
+      "matchedMinusMeanOnlyMm": -0.2525675296783447
+    },
+    {
+      "subject": 142,
+      "fold": 3,
+      "rawScanRmsMm": 4.211399853229523,
+      "matchedScanRmsMm": 3.723740875720978,
+      "meanOnlyScanRmsMm": 3.6153393983840942,
+      "matchedMinusMeanOnlyMm": 0.10840147733688354
+    },
+    {
+      "subject": 144,
+      "fold": 1,
+      "rawScanRmsMm": 3.420851230621338,
+      "matchedScanRmsMm": 3.1542986631393433,
+      "meanOnlyScanRmsMm": 3.029334545135498,
+      "matchedMinusMeanOnlyMm": 0.12496411800384521
+    },
+    {
+      "subject": 145,
+      "fold": 2,
+      "rawScanRmsMm": 9.001045227050781,
+      "matchedScanRmsMm": 8.577228784561157,
+      "meanOnlyScanRmsMm": 8.146703839302063,
+      "matchedMinusMeanOnlyMm": 0.43052494525909424
+    },
+    {
+      "subject": 146,
+      "fold": 3,
+      "rawScanRmsMm": 6.184660792350769,
+      "matchedScanRmsMm": 5.585104823112488,
+      "meanOnlyScanRmsMm": 5.384504199028015,
+      "matchedMinusMeanOnlyMm": 0.20060062408447266
+    },
+    {
+      "subject": 148,
+      "fold": 2,
+      "rawScanRmsMm": 4.257550537586212,
+      "matchedScanRmsMm": 3.7960952520370483,
+      "meanOnlyScanRmsMm": 3.5676920413970947,
+      "matchedMinusMeanOnlyMm": 0.2284032106399536
+    },
+    {
+      "subject": 149,
+      "fold": 0,
+      "rawScanRmsMm": 4.8645347356796265,
+      "matchedScanRmsMm": 4.346587955951691,
+      "meanOnlyScanRmsMm": 4.290339946746826,
+      "matchedMinusMeanOnlyMm": 0.0562480092048645
+    },
+    {
+      "subject": 150,
+      "fold": 1,
+      "rawScanRmsMm": 5.605844855308533,
+      "matchedScanRmsMm": 5.072768926620483,
+      "meanOnlyScanRmsMm": 5.013762712478638,
+      "matchedMinusMeanOnlyMm": 0.0590062141418457
+    },
+    {
+      "subject": 151,
+      "fold": 2,
+      "rawScanRmsMm": 3.0525708198547363,
+      "matchedScanRmsMm": 2.968652844429016,
+      "meanOnlyScanRmsMm": 2.85081148147583,
+      "matchedMinusMeanOnlyMm": 0.11784136295318604
+    },
+    {
+      "subject": 152,
+      "fold": 2,
+      "rawScanRmsMm": 8.219475746154785,
+      "matchedScanRmsMm": 7.954045534133911,
+      "meanOnlyScanRmsMm": 7.4819862842559814,
+      "matchedMinusMeanOnlyMm": 0.4720592498779297
+    },
+    {
+      "subject": 153,
+      "fold": 4,
+      "rawScanRmsMm": 6.9841039180755615,
+      "matchedScanRmsMm": 6.311848759651184,
+      "meanOnlyScanRmsMm": 6.1474621295928955,
+      "matchedMinusMeanOnlyMm": 0.16438663005828857
+    },
+    {
+      "subject": 154,
+      "fold": 3,
+      "rawScanRmsMm": 8.562833070755005,
+      "matchedScanRmsMm": 7.9743558168411255,
+      "meanOnlyScanRmsMm": 7.716009616851807,
+      "matchedMinusMeanOnlyMm": 0.25834619998931885
+    },
+    {
+      "subject": 155,
+      "fold": 3,
+      "rawScanRmsMm": 3.2550713419914246,
+      "matchedScanRmsMm": 3.163769841194153,
+      "meanOnlyScanRmsMm": 3.101562261581421,
+      "matchedMinusMeanOnlyMm": 0.062207579612731934
+    },
+    {
+      "subject": 156,
+      "fold": 0,
+      "rawScanRmsMm": 4.076738953590393,
+      "matchedScanRmsMm": 4.0940916538238525,
+      "meanOnlyScanRmsMm": 4.0353140234947205,
+      "matchedMinusMeanOnlyMm": 0.05877763032913208
+    },
+    {
+      "subject": 157,
+      "fold": 0,
+      "rawScanRmsMm": 4.720825552940369,
+      "matchedScanRmsMm": 4.481790363788605,
+      "meanOnlyScanRmsMm": 4.1844892501831055,
+      "matchedMinusMeanOnlyMm": 0.29730111360549927
+    },
+    {
+      "subject": 158,
+      "fold": 0,
+      "rawScanRmsMm": 7.9109615087509155,
+      "matchedScanRmsMm": 7.76412308216095,
+      "meanOnlyScanRmsMm": 7.6181477308273315,
+      "matchedMinusMeanOnlyMm": 0.14597535133361816
+    },
+    {
+      "subject": 159,
+      "fold": 4,
+      "rawScanRmsMm": 3.5579147934913635,
+      "matchedScanRmsMm": 3.393060266971588,
+      "meanOnlyScanRmsMm": 3.1578925251960754,
+      "matchedMinusMeanOnlyMm": 0.2351677417755127
+    },
+    {
+      "subject": 160,
+      "fold": 2,
+      "rawScanRmsMm": 5.093555450439453,
+      "matchedScanRmsMm": 4.628730118274689,
+      "meanOnlyScanRmsMm": 4.690980017185211,
+      "matchedMinusMeanOnlyMm": -0.06224989891052246
+    },
+    {
+      "subject": 162,
+      "fold": 0,
+      "rawScanRmsMm": 3.367103636264801,
+      "matchedScanRmsMm": 2.9728201031684875,
+      "meanOnlyScanRmsMm": 2.789837121963501,
+      "matchedMinusMeanOnlyMm": 0.18298298120498657
+    },
+    {
+      "subject": 163,
+      "fold": 3,
+      "rawScanRmsMm": 11.56369686126709,
+      "matchedScanRmsMm": 11.023850440979004,
+      "meanOnlyScanRmsMm": 10.829747915267944,
+      "matchedMinusMeanOnlyMm": 0.19410252571105957
+    },
+    {
+      "subject": 164,
+      "fold": 0,
+      "rawScanRmsMm": 4.006350636482239,
+      "matchedScanRmsMm": 3.664945065975189,
+      "meanOnlyScanRmsMm": 3.5108163952827454,
+      "matchedMinusMeanOnlyMm": 0.15412867069244385
+    },
+    {
+      "subject": 165,
+      "fold": 1,
+      "rawScanRmsMm": 8.456681370735168,
+      "matchedScanRmsMm": 7.892541885375977,
+      "meanOnlyScanRmsMm": 7.580501437187195,
+      "matchedMinusMeanOnlyMm": 0.31204044818878174
+    },
+    {
+      "subject": 166,
+      "fold": 4,
+      "rawScanRmsMm": 4.402172565460205,
+      "matchedScanRmsMm": 4.656635224819183,
+      "meanOnlyScanRmsMm": 4.5298150181770325,
+      "matchedMinusMeanOnlyMm": 0.12682020664215088
+    },
+    {
+      "subject": 167,
+      "fold": 3,
+      "rawScanRmsMm": 4.025048017501831,
+      "matchedScanRmsMm": 3.734968602657318,
+      "meanOnlyScanRmsMm": 3.6452242732048035,
+      "matchedMinusMeanOnlyMm": 0.08974432945251465
+    },
+    {
+      "subject": 168,
+      "fold": 4,
+      "rawScanRmsMm": 5.115538239479065,
+      "matchedScanRmsMm": 4.6067169308662415,
+      "meanOnlyScanRmsMm": 4.439500868320465,
+      "matchedMinusMeanOnlyMm": 0.16721606254577637
+    },
+    {
+      "subject": 169,
+      "fold": 4,
+      "rawScanRmsMm": 9.071815609931946,
+      "matchedScanRmsMm": 8.584842085838318,
+      "meanOnlyScanRmsMm": 8.17887544631958,
+      "matchedMinusMeanOnlyMm": 0.4059666395187378
+    },
+    {
+      "subject": 170,
+      "fold": 2,
+      "rawScanRmsMm": 3.3924371004104614,
+      "matchedScanRmsMm": 3.08274507522583,
+      "meanOnlyScanRmsMm": 3.0435997247695923,
+      "matchedMinusMeanOnlyMm": 0.03914535045623779
+    },
+    {
+      "subject": 171,
+      "fold": 4,
+      "rawScanRmsMm": 6.636112332344055,
+      "matchedScanRmsMm": 6.221407055854797,
+      "meanOnlyScanRmsMm": 5.927495360374451,
+      "matchedMinusMeanOnlyMm": 0.2939116954803467
+    },
+    {
+      "subject": 172,
+      "fold": 1,
+      "rawScanRmsMm": 4.239993989467621,
+      "matchedScanRmsMm": 3.7048235535621643,
+      "meanOnlyScanRmsMm": 3.649522364139557,
+      "matchedMinusMeanOnlyMm": 0.05530118942260742
+    },
+    {
+      "subject": 173,
+      "fold": 4,
+      "rawScanRmsMm": 3.746563494205475,
+      "matchedScanRmsMm": 3.699466586112976,
+      "meanOnlyScanRmsMm": 3.5381513833999634,
+      "matchedMinusMeanOnlyMm": 0.1613152027130127
+    },
+    {
+      "subject": 174,
+      "fold": 4,
+      "rawScanRmsMm": 3.9234203100204468,
+      "matchedScanRmsMm": 3.5416683554649353,
+      "meanOnlyScanRmsMm": 3.471536934375763,
+      "matchedMinusMeanOnlyMm": 0.07013142108917236
+    },
+    {
+      "subject": 176,
+      "fold": 4,
+      "rawScanRmsMm": 5.304639935493469,
+      "matchedScanRmsMm": 5.0725239515304565,
+      "meanOnlyScanRmsMm": 4.8848336935043335,
+      "matchedMinusMeanOnlyMm": 0.18769025802612305
+    },
+    {
+      "subject": 177,
+      "fold": 4,
+      "rawScanRmsMm": 5.41559636592865,
+      "matchedScanRmsMm": 4.841462075710297,
+      "meanOnlyScanRmsMm": 4.641675055027008,
+      "matchedMinusMeanOnlyMm": 0.19978702068328857
+    },
+    {
+      "subject": 178,
+      "fold": 1,
+      "rawScanRmsMm": 4.93490606546402,
+      "matchedScanRmsMm": 4.366569221019745,
+      "meanOnlyScanRmsMm": 4.386002719402313,
+      "matchedMinusMeanOnlyMm": -0.01943349838256836
+    },
+    {
+      "subject": 179,
+      "fold": 1,
+      "rawScanRmsMm": 6.088172197341919,
+      "matchedScanRmsMm": 5.546686053276062,
+      "meanOnlyScanRmsMm": 5.506196022033691,
+      "matchedMinusMeanOnlyMm": 0.040490031242370605
+    },
+    {
+      "subject": 180,
+      "fold": 4,
+      "rawScanRmsMm": 5.326943397521973,
+      "matchedScanRmsMm": 4.940349757671356,
+      "meanOnlyScanRmsMm": 4.836978316307068,
+      "matchedMinusMeanOnlyMm": 0.10337144136428833
+    },
+    {
+      "subject": 181,
+      "fold": 2,
+      "rawScanRmsMm": 8.924108147621155,
+      "matchedScanRmsMm": 8.744673132896423,
+      "meanOnlyScanRmsMm": 8.028826713562012,
+      "matchedMinusMeanOnlyMm": 0.7158464193344116
+    },
+    {
+      "subject": 182,
+      "fold": 0,
+      "rawScanRmsMm": 4.94294136762619,
+      "matchedScanRmsMm": 4.488019943237305,
+      "meanOnlyScanRmsMm": 4.331731796264648,
+      "matchedMinusMeanOnlyMm": 0.15628814697265625
+    },
+    {
+      "subject": 183,
+      "fold": 3,
+      "rawScanRmsMm": 7.56780743598938,
+      "matchedScanRmsMm": 7.5153648853302,
+      "meanOnlyScanRmsMm": 7.410405874252319,
+      "matchedMinusMeanOnlyMm": 0.10495901107788086
+    },
+    {
+      "subject": 184,
+      "fold": 2,
+      "rawScanRmsMm": 4.944421648979187,
+      "matchedScanRmsMm": 4.345443546772003,
+      "meanOnlyScanRmsMm": 4.186530709266663,
+      "matchedMinusMeanOnlyMm": 0.15891283750534058
+    },
+    {
+      "subject": 185,
+      "fold": 3,
+      "rawScanRmsMm": 4.353211224079132,
+      "matchedScanRmsMm": 4.294963479042053,
+      "meanOnlyScanRmsMm": 3.8442516326904297,
+      "matchedMinusMeanOnlyMm": 0.45071184635162354
+    },
+    {
+      "subject": 186,
+      "fold": 2,
+      "rawScanRmsMm": 6.047268509864807,
+      "matchedScanRmsMm": 5.461378693580627,
+      "meanOnlyScanRmsMm": 5.424864292144775,
+      "matchedMinusMeanOnlyMm": 0.03651440143585205
+    },
+    {
+      "subject": 187,
+      "fold": 2,
+      "rawScanRmsMm": 4.585742354393005,
+      "matchedScanRmsMm": 4.162358045578003,
+      "meanOnlyScanRmsMm": 4.496355652809143,
+      "matchedMinusMeanOnlyMm": -0.33399760723114014
+    },
+    {
+      "subject": 188,
+      "fold": 2,
+      "rawScanRmsMm": 5.129045844078064,
+      "matchedScanRmsMm": 4.643739759922028,
+      "meanOnlyScanRmsMm": 4.5030587911605835,
+      "matchedMinusMeanOnlyMm": 0.1406809687614441
+    },
+    {
+      "subject": 189,
+      "fold": 1,
+      "rawScanRmsMm": 9.723402857780457,
+      "matchedScanRmsMm": 9.069517254829407,
+      "meanOnlyScanRmsMm": 8.960844874382019,
+      "matchedMinusMeanOnlyMm": 0.1086723804473877
+    },
+    {
+      "subject": 190,
+      "fold": 2,
+      "rawScanRmsMm": 3.5142841935157776,
+      "matchedScanRmsMm": 3.227676749229431,
+      "meanOnlyScanRmsMm": 3.0524110794067383,
+      "matchedMinusMeanOnlyMm": 0.17526566982269287
+    },
+    {
+      "subject": 191,
+      "fold": 2,
+      "rawScanRmsMm": 8.181915283203125,
+      "matchedScanRmsMm": 7.578020095825195,
+      "meanOnlyScanRmsMm": 7.314695119857788,
+      "matchedMinusMeanOnlyMm": 0.2633249759674072
+    },
+    {
+      "subject": 192,
+      "fold": 1,
+      "rawScanRmsMm": 4.154002666473389,
+      "matchedScanRmsMm": 3.7575313448905945,
+      "meanOnlyScanRmsMm": 3.7805724143981934,
+      "matchedMinusMeanOnlyMm": -0.023041069507598877
+    },
+    {
+      "subject": 193,
+      "fold": 2,
+      "rawScanRmsMm": 8.500548601150513,
+      "matchedScanRmsMm": 8.121552467346191,
+      "meanOnlyScanRmsMm": 7.8076863288879395,
+      "matchedMinusMeanOnlyMm": 0.31386613845825195
+    },
+    {
+      "subject": 194,
+      "fold": 1,
+      "rawScanRmsMm": 3.691065013408661,
+      "matchedScanRmsMm": 3.209362030029297,
+      "meanOnlyScanRmsMm": 3.1226176023483276,
+      "matchedMinusMeanOnlyMm": 0.08674442768096924
+    },
+    {
+      "subject": 195,
+      "fold": 0,
+      "rawScanRmsMm": 2.561931014060974,
+      "matchedScanRmsMm": 2.4951203167438507,
+      "meanOnlyScanRmsMm": 2.3869480192661285,
+      "matchedMinusMeanOnlyMm": 0.10817229747772217
+    },
+    {
+      "subject": 196,
+      "fold": 3,
+      "rawScanRmsMm": 3.611621856689453,
+      "matchedScanRmsMm": 3.2253605127334595,
+      "meanOnlyScanRmsMm": 3.0228063464164734,
+      "matchedMinusMeanOnlyMm": 0.20255416631698608
+    },
+    {
+      "subject": 197,
+      "fold": 2,
+      "rawScanRmsMm": 7.406525611877441,
+      "matchedScanRmsMm": 7.464182376861572,
+      "meanOnlyScanRmsMm": 7.161392569541931,
+      "matchedMinusMeanOnlyMm": 0.3027898073196411
+    },
+    {
+      "subject": 198,
+      "fold": 4,
+      "rawScanRmsMm": 5.758180618286133,
+      "matchedScanRmsMm": 5.142498016357422,
+      "meanOnlyScanRmsMm": 4.949565827846527,
+      "matchedMinusMeanOnlyMm": 0.19293218851089478
+    },
+    {
+      "subject": 199,
+      "fold": 1,
+      "rawScanRmsMm": 4.906182885169983,
+      "matchedScanRmsMm": 4.821308255195618,
+      "meanOnlyScanRmsMm": 4.123004078865051,
+      "matchedMinusMeanOnlyMm": 0.6983041763305664
+    },
+    {
+      "subject": 200,
+      "fold": 0,
+      "rawScanRmsMm": 8.509401679039001,
+      "matchedScanRmsMm": 8.221408724784851,
+      "meanOnlyScanRmsMm": 7.707918882369995,
+      "matchedMinusMeanOnlyMm": 0.513489842414856
+    },
+    {
+      "subject": 201,
+      "fold": 2,
+      "rawScanRmsMm": 7.086296081542969,
+      "matchedScanRmsMm": 6.398528218269348,
+      "meanOnlyScanRmsMm": 6.938827633857727,
+      "matchedMinusMeanOnlyMm": -0.5402994155883789
+    },
+    {
+      "subject": 202,
+      "fold": 1,
+      "rawScanRmsMm": 6.799939870834351,
+      "matchedScanRmsMm": 6.258249282836914,
+      "meanOnlyScanRmsMm": 6.049559116363525,
+      "matchedMinusMeanOnlyMm": 0.20869016647338867
+    },
+    {
+      "subject": 203,
+      "fold": 1,
+      "rawScanRmsMm": 8.181272745132446,
+      "matchedScanRmsMm": 7.759298086166382,
+      "meanOnlyScanRmsMm": 7.3404860496521,
+      "matchedMinusMeanOnlyMm": 0.4188120365142822
+    },
+    {
+      "subject": 204,
+      "fold": 3,
+      "rawScanRmsMm": 3.6898422241210938,
+      "matchedScanRmsMm": 3.477071523666382,
+      "meanOnlyScanRmsMm": 3.2490327954292297,
+      "matchedMinusMeanOnlyMm": 0.2280387282371521
+    },
+    {
+      "subject": 205,
+      "fold": 2,
+      "rawScanRmsMm": 7.972667217254639,
+      "matchedScanRmsMm": 7.37587034702301,
+      "meanOnlyScanRmsMm": 7.122313976287842,
+      "matchedMinusMeanOnlyMm": 0.25355637073516846
+    },
+    {
+      "subject": 206,
+      "fold": 3,
+      "rawScanRmsMm": 5.419455170631409,
+      "matchedScanRmsMm": 5.093702077865601,
+      "meanOnlyScanRmsMm": 4.65220719575882,
+      "matchedMinusMeanOnlyMm": 0.441494882106781
+    },
+    {
+      "subject": 207,
+      "fold": 0,
+      "rawScanRmsMm": 6.054897904396057,
+      "matchedScanRmsMm": 5.437385439872742,
+      "meanOnlyScanRmsMm": 5.315757989883423,
+      "matchedMinusMeanOnlyMm": 0.12162744998931885
+    },
+    {
+      "subject": 208,
+      "fold": 0,
+      "rawScanRmsMm": 3.474772572517395,
+      "matchedScanRmsMm": 3.1819069385528564,
+      "meanOnlyScanRmsMm": 3.0365735292434692,
+      "matchedMinusMeanOnlyMm": 0.1453334093093872
+    },
+    {
+      "subject": 209,
+      "fold": 0,
+      "rawScanRmsMm": 5.547093152999878,
+      "matchedScanRmsMm": 5.256435871124268,
+      "meanOnlyScanRmsMm": 5.05295991897583,
+      "matchedMinusMeanOnlyMm": 0.2034759521484375
+    },
+    {
+      "subject": 210,
+      "fold": 4,
+      "rawScanRmsMm": 3.781452476978302,
+      "matchedScanRmsMm": 3.48113089799881,
+      "meanOnlyScanRmsMm": 3.381304442882538,
+      "matchedMinusMeanOnlyMm": 0.09982645511627197
+    },
+    {
+      "subject": 211,
+      "fold": 2,
+      "rawScanRmsMm": 8.289254903793335,
+      "matchedScanRmsMm": 7.74476945400238,
+      "meanOnlyScanRmsMm": 7.584037184715271,
+      "matchedMinusMeanOnlyMm": 0.16073226928710938
+    },
+    {
+      "subject": 212,
+      "fold": 0,
+      "rawScanRmsMm": 6.158561706542969,
+      "matchedScanRmsMm": 5.973549485206604,
+      "meanOnlyScanRmsMm": 5.6205421686172485,
+      "matchedMinusMeanOnlyMm": 0.35300731658935547
+    },
+    {
+      "subject": 213,
+      "fold": 0,
+      "rawScanRmsMm": 4.094037115573883,
+      "matchedScanRmsMm": 3.7435948848724365,
+      "meanOnlyScanRmsMm": 3.6127078533172607,
+      "matchedMinusMeanOnlyMm": 0.13088703155517578
+    },
+    {
+      "subject": 215,
+      "fold": 4,
+      "rawScanRmsMm": 4.9635085463523865,
+      "matchedScanRmsMm": 4.989883303642273,
+      "meanOnlyScanRmsMm": 4.965287446975708,
+      "matchedMinusMeanOnlyMm": 0.02459585666656494
+    },
+    {
+      "subject": 216,
+      "fold": 3,
+      "rawScanRmsMm": 3.9431795477867126,
+      "matchedScanRmsMm": 3.8572728633880615,
+      "meanOnlyScanRmsMm": 3.8642489910125732,
+      "matchedMinusMeanOnlyMm": -0.006976127624511719
+    },
+    {
+      "subject": 217,
+      "fold": 4,
+      "rawScanRmsMm": 8.590637445449829,
+      "matchedScanRmsMm": 7.95279860496521,
+      "meanOnlyScanRmsMm": 8.302215933799744,
+      "matchedMinusMeanOnlyMm": -0.3494173288345337
+    },
+    {
+      "subject": 218,
+      "fold": 4,
+      "rawScanRmsMm": 3.9076340198516846,
+      "matchedScanRmsMm": 3.4646382927894592,
+      "meanOnlyScanRmsMm": 3.379938006401062,
+      "matchedMinusMeanOnlyMm": 0.08470028638839722
+    },
+    {
+      "subject": 219,
+      "fold": 0,
+      "rawScanRmsMm": 11.320643424987793,
+      "matchedScanRmsMm": 10.730136632919312,
+      "meanOnlyScanRmsMm": 10.54011583328247,
+      "matchedMinusMeanOnlyMm": 0.19002079963684082
+    },
+    {
+      "subject": 220,
+      "fold": 3,
+      "rawScanRmsMm": 4.008083939552307,
+      "matchedScanRmsMm": 3.9033931493759155,
+      "meanOnlyScanRmsMm": 3.7769120931625366,
+      "matchedMinusMeanOnlyMm": 0.1264810562133789
+    },
+    {
+      "subject": 221,
+      "fold": 3,
+      "rawScanRmsMm": 3.9810654520988464,
+      "matchedScanRmsMm": 3.4552645683288574,
+      "meanOnlyScanRmsMm": 3.363051414489746,
+      "matchedMinusMeanOnlyMm": 0.09221315383911133
+    },
+    {
+      "subject": 222,
+      "fold": 1,
+      "rawScanRmsMm": 4.189176261425018,
+      "matchedScanRmsMm": 3.7945321202278137,
+      "meanOnlyScanRmsMm": 3.60443115234375,
+      "matchedMinusMeanOnlyMm": 0.19010096788406372
+    },
+    {
+      "subject": 223,
+      "fold": 1,
+      "rawScanRmsMm": 3.6855798959732056,
+      "matchedScanRmsMm": 3.684963583946228,
+      "meanOnlyScanRmsMm": 3.764645755290985,
+      "matchedMinusMeanOnlyMm": -0.07968217134475708
+    },
+    {
+      "subject": 224,
+      "fold": 3,
+      "rawScanRmsMm": 6.056650280952454,
+      "matchedScanRmsMm": 5.649555325508118,
+      "meanOnlyScanRmsMm": 5.38246214389801,
+      "matchedMinusMeanOnlyMm": 0.2670931816101074
+    },
+    {
+      "subject": 225,
+      "fold": 4,
+      "rawScanRmsMm": 3.7967753410339355,
+      "matchedScanRmsMm": 3.3526206016540527,
+      "meanOnlyScanRmsMm": 3.1937184929847717,
+      "matchedMinusMeanOnlyMm": 0.158902108669281
+    },
+    {
+      "subject": 227,
+      "fold": 3,
+      "rawScanRmsMm": 3.372766375541687,
+      "matchedScanRmsMm": 3.3090251684188843,
+      "meanOnlyScanRmsMm": 3.268425464630127,
+      "matchedMinusMeanOnlyMm": 0.040599703788757324
+    },
+    {
+      "subject": 228,
+      "fold": 3,
+      "rawScanRmsMm": 4.557240903377533,
+      "matchedScanRmsMm": 4.7492676973342896,
+      "meanOnlyScanRmsMm": 4.4910988211631775,
+      "matchedMinusMeanOnlyMm": 0.25816887617111206
+    },
+    {
+      "subject": 229,
+      "fold": 4,
+      "rawScanRmsMm": 3.3225002884864807,
+      "matchedScanRmsMm": 3.1339210271835327,
+      "meanOnlyScanRmsMm": 3.106617033481598,
+      "matchedMinusMeanOnlyMm": 0.027303993701934814
+    },
+    {
+      "subject": 230,
+      "fold": 0,
+      "rawScanRmsMm": 5.633723735809326,
+      "matchedScanRmsMm": 5.305874943733215,
+      "meanOnlyScanRmsMm": 5.066980719566345,
+      "matchedMinusMeanOnlyMm": 0.23889422416687012
+    },
+    {
+      "subject": 231,
+      "fold": 4,
+      "rawScanRmsMm": 3.5480284690856934,
+      "matchedScanRmsMm": 3.561883568763733,
+      "meanOnlyScanRmsMm": 3.424292206764221,
+      "matchedMinusMeanOnlyMm": 0.13759136199951172
+    },
+    {
+      "subject": 232,
+      "fold": 4,
+      "rawScanRmsMm": 3.907632827758789,
+      "matchedScanRmsMm": 3.6489224433898926,
+      "meanOnlyScanRmsMm": 3.5067936778068542,
+      "matchedMinusMeanOnlyMm": 0.14212876558303833
+    },
+    {
+      "subject": 233,
+      "fold": 2,
+      "rawScanRmsMm": 4.002049565315247,
+      "matchedScanRmsMm": 3.531935214996338,
+      "meanOnlyScanRmsMm": 3.3691921830177307,
+      "matchedMinusMeanOnlyMm": 0.16274303197860718
+    },
+    {
+      "subject": 234,
+      "fold": 2,
+      "rawScanRmsMm": 3.6553412675857544,
+      "matchedScanRmsMm": 3.3236873149871826,
+      "meanOnlyScanRmsMm": 3.1121402978897095,
+      "matchedMinusMeanOnlyMm": 0.21154701709747314
+    },
+    {
+      "subject": 235,
+      "fold": 1,
+      "rawScanRmsMm": 4.133507609367371,
+      "matchedScanRmsMm": 3.6695995926856995,
+      "meanOnlyScanRmsMm": 3.5982120037078857,
+      "matchedMinusMeanOnlyMm": 0.07138758897781372
+    },
+    {
+      "subject": 236,
+      "fold": 4,
+      "rawScanRmsMm": 3.232581913471222,
+      "matchedScanRmsMm": 3.062325417995453,
+      "meanOnlyScanRmsMm": 3.0743616819381714,
+      "matchedMinusMeanOnlyMm": -0.012036263942718506
+    },
+    {
+      "subject": 237,
+      "fold": 2,
+      "rawScanRmsMm": 4.282412827014923,
+      "matchedScanRmsMm": 4.1106197237968445,
+      "meanOnlyScanRmsMm": 3.7771061062812805,
+      "matchedMinusMeanOnlyMm": 0.33351361751556396
+    },
+    {
+      "subject": 238,
+      "fold": 3,
+      "rawScanRmsMm": 4.243775308132172,
+      "matchedScanRmsMm": 3.881281316280365,
+      "meanOnlyScanRmsMm": 3.8082534074783325,
+      "matchedMinusMeanOnlyMm": 0.07302790880203247
+    },
+    {
+      "subject": 239,
+      "fold": 3,
+      "rawScanRmsMm": 5.220922827720642,
+      "matchedScanRmsMm": 4.674409925937653,
+      "meanOnlyScanRmsMm": 4.626567363739014,
+      "matchedMinusMeanOnlyMm": 0.047842562198638916
+    },
+    {
+      "subject": 240,
+      "fold": 0,
+      "rawScanRmsMm": 4.3545737862586975,
+      "matchedScanRmsMm": 3.7938684225082397,
+      "meanOnlyScanRmsMm": 3.7699347734451294,
+      "matchedMinusMeanOnlyMm": 0.02393364906311035
+    },
+    {
+      "subject": 241,
+      "fold": 0,
+      "rawScanRmsMm": 8.336465954780579,
+      "matchedScanRmsMm": 7.814069390296936,
+      "meanOnlyScanRmsMm": 7.662556767463684,
+      "matchedMinusMeanOnlyMm": 0.15151262283325195
+    },
+    {
+      "subject": 242,
+      "fold": 1,
+      "rawScanRmsMm": 8.588141798973083,
+      "matchedScanRmsMm": 8.228633403778076,
+      "meanOnlyScanRmsMm": 8.126388788223267,
+      "matchedMinusMeanOnlyMm": 0.10224461555480957
+    },
+    {
+      "subject": 243,
+      "fold": 0,
+      "rawScanRmsMm": 6.315081715583801,
+      "matchedScanRmsMm": 5.899399518966675,
+      "meanOnlyScanRmsMm": 5.878384709358215,
+      "matchedMinusMeanOnlyMm": 0.021014809608459473
+    }
+  ],
+  "runtimeSec": 35.019,
+  "claimBoundary": "RDF-232 OOF control attribution only, with fold-retrained v9 baseline. No external transfer, current-v11.2 comparison, physical-scan generalization, or production claim."
+}

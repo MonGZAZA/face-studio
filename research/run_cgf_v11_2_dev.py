@@ -13,6 +13,7 @@ Blind External Vault remains 100% SEALED until Step 4!
 from __future__ import annotations
 
 import json
+import hashlib
 import sys
 import time
 from pathlib import Path
@@ -339,6 +340,34 @@ def main():
     ro_bary = BarycentricAnthropometricReadout().fit(ball["target"], ball["ref_ratio"], template, faces_np)
     ro_pn = PnCurvedAnthropometricReadout(steps=6).fit(ball["target"], ball["ref_ratio"], faces_np)
     q90 = float(np.quantile(w_rdf, 0.90))
+
+    # Agent 2 W100 artifact: exact subject-disjoint OOF outputs for paired
+    # challenger analysis. This is written before the final all-data fit.
+    fold_id = np.full(n_tr, -1, dtype=np.int16)
+    for fi, (_, te_idx) in enumerate(folds):
+        fold_id[te_idx] = fi
+    if np.any(fold_id < 0):
+        raise RuntimeError("W100: incomplete RDF-232 OOF fold assignments")
+    source_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    geo_sha = hashlib.sha256(Path(geo_path).read_bytes()).hexdigest()
+    scan_sha = hashlib.sha256(Path(scan_path).read_bytes()).hexdigest()
+    oof_path = OUT_DIR / "v11_2_rdf232_oof_cache.npz"
+    oof_tmp = oof_path.with_suffix(".npz.tmp")
+    with oof_tmp.open("wb") as f:
+        np.savez_compressed(
+            f,
+            subject_ids=tr_sids.astype(np.int32),
+            fold_id=fold_id,
+            target=tr_tgt.astype(np.float32),
+            prediction=oof_rdf.astype(np.float32),
+            seed=np.asarray([SEED], dtype=np.int64),
+            source_sha256=np.asarray([source_sha]),
+            geometry_cache_sha256=np.asarray([geo_sha]),
+            scan_cache_sha256=np.asarray([scan_sha]),
+        )
+    oof_tmp.replace(oof_path)
+    oof_sha = hashlib.sha256(oof_path.read_bytes()).hexdigest()
+    print(f"Saved exact RDF-232 OOF cache {oof_path} sha256={oof_sha}")
 
     ckpt_path = CKPT_DIR / "CGF-v11.2-Full.pt"
     torch.save({
