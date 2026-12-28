@@ -473,3 +473,7 @@ Frozen condition gate trained on RDF-232 selected 0/92 evaluation-only 3DWF subj
 ## Wave 41: Reliability-gate feature shift (2026-12-28)
 
 RDF-232 OOF gate predicted candidate-benefit for 78.9% of subjects (means −2.481/−2.463/−1.856 mm whole/nose/scan); the frozen gate predicted positive error changes on all 92 3DWF subjects. RDF-trained standardized feature support was severe: mean absolute z 8.87, max 111.98, and every 3DWF subject had at least one feature above 3σ. Largest shift was raw pixel `logFaceScale` (mean |z| 76–108), suggesting image-resolution confounding in this feature definition. Diagnostic only; 3DWF labels were not used. Wave 42 tests resolution-normalized scale. Job `20261228_032402_agent2_wave41_gate_domain_shift`. Details: `docs/AGENT2_WAVE41_GATE_DOMAIN_SHIFT.md`.
+
+## Wave 42: Resolution-normalized face scale ablation (2026-12-28)
+
+Replaced raw pixel log-IOD with log(IOD/image diagonal); all other 67 features and grouped fitting stayed fixed. RDF-232 OOF selected 183/232 and retained Wave39 geometric gains. Locked RDF-11 selected 5/11. 3DWF still selected 0/92; gate-vs-always-on +0.3550 pp IOD [+0.3149,+0.3949], favoring always-on. Mean abs feature z only shifted 8.87→8.51, max 106.18; all subjects remain >3σ on some feature. Reject this single-feature fix. Ten-thousand paired resamples, zero retained flips. Job `20261228_032734_agent2_wave42_normalized_scale_gate`. Report: `docs/AGENT2_WAVE42_NORMALIZED_SCALE_GATE.md`.

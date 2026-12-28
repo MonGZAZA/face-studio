@@ -668,3 +668,8 @@ Applied the condition gate frozen from RDF-232 to 92 evaluation-only 3DWF subjec
 ## Wave 41: Gate domain-shift diagnosis
 
 RDF-only scaler/gate gave 3DWF feature mean absolute z 8.87 and max 111.98; all 92 external subjects exceeded 3σ on at least one feature. Raw pixel log-IOD dominated (mean |z| 76–108), while the frozen gate predicted no beneficial corrections externally. This suggests a resolution-sensitive feature mismatch; causal attribution remains unproven. 3DWF labels were not used. Wave 42 tests resolution-normalized scale. See `docs/AGENT2_WAVE41_GATE_DOMAIN_SHIFT.md`.
+
+
+## Wave 42: Normalized scale feature ablation
+
+Normalizing log face IOD by image diagonal left RDF OOF and locked results essentially unchanged and did not fix transfer: 3DWF remained 0/92 selected, mean |z| 8.51, max |z| 106.18, and gate was +0.3550 pp IOD worse than always-on. Reject the feature-only fix. Wave 43 removes scale and absolute displacement magnitude features. See `docs/AGENT2_WAVE42_NORMALIZED_SCALE_GATE.md`.

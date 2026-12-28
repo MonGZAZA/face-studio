@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 41 completed at 2026-12-28T03:25:38Z; NVIDIA L4 22.03 GB; worker idle",
+  "lastVerifiedBridgeStatus": "Wave 42 completed at 2026-12-28T03:29:28Z; NVIDIA L4 22.03 GB; worker idle",
   "activeJobId": null,
-  "currentWave": 42,
-  "currentExperiment": "Wave 42: replace raw pixel log-IOD with image-diagonal-normalized log-IOD; repeat nested RDF-232 OOF and frozen RDF-11/3DWF transfer gate without fitting on external labels",
-  "experimentStatus": "WAVE41: FEATURE DOMAIN SHIFT FOUND; RAW PIXEL LOG-IOD DOMINATES; HYPOTHESIS FOR WAVE42 IS RESOLUTION NORMALIZATION; GOAL ACTIVE",
+  "currentWave": 43,
+  "currentExperiment": "Wave 43: ablate raw/normalized pixel scale and absolute mesh-displacement magnitude summaries from reliability-gate inputs; repeat RDF-232 OOF, locked RDF-11 and zero-shot 3DWF transfer without external fitting",
+  "experimentStatus": "WAVE42: IMAGE-DIAGONAL SCALE NORMALIZATION DID NOT FIX 3DWF TRANSFER; REJECT SINGLE-FEATURE FIX; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -72,7 +72,8 @@
     "agent2_wave38_archive_search: 3 DataCite, 3 Zenodo, 2 Figshare metadata queries; no direct CMU cohort deposit; one DataCite 500 and noisy broad Zenodo search caveated; no dataset payloads",
     "agent2_wave39_oof_reliability_gate: 68 observable features, nested five-fold RDF-232 subject GroupKFold, inner alpha selection; condition OOF gate beats both perspective-off and always-on for whole/nose/exact-scan with 10000 paired bootstrap CIs; frozen RDF-11 selects 5/11 and same geometric direction; OOF refRatioApe worsens, baryRef inconclusive; zero retained flips; fixed-photo synthetic, no production promotion; L4 job 20261228_031214_agent2_wave39_oof_reliability_gate_r2",
     "agent2_wave40_frozen_rdf232_gate_3dwf_transfer: train-only condition Ridge gate applied zero-shot to 92 evaluation-only fixed-five subjects; selected 0/92; gated=B0, always-on \u22120.3550 pp IOD vs B0, gate worse than always-on +0.3550 [+0.3149,+0.3947]; 10000 paired bootstrap; zero retained flips; auxiliary Chamfer/IOD; reject transfer; L4 job 20261228_031956_agent2_wave40_3dwf_gate_transfer",
-    "agent2_wave41_gate_domain_shift: RDF-trained standardized support on 92 3DWF subjects mean absolute z 8.87, max 111.98; all subjects have at least one feature >3; pixel logFaceScale dominates; frozen gate predicted zero beneficial external corrections; diagnostic only, no external fitting; L4 job 20261228_032402_agent2_wave41_gate_domain_shift"
+    "agent2_wave41_gate_domain_shift: RDF-trained standardized support on 92 3DWF subjects mean absolute z 8.87, max 111.98; all subjects have at least one feature >3; pixel logFaceScale dominates; frozen gate predicted zero beneficial external corrections; diagnostic only, no external fitting; L4 job 20261228_032402_agent2_wave41_gate_domain_shift",
+    "agent2_wave42_resolution_normalized_scale_gate: changed only logFaceScale to log(IOD/image diagonal); RDF OOF remained 183/232 selected and same geometric gains; 3DWF still 0/92, gate +0.3550 pp IOD worse than always-on; mean abs z 8.51, max 106.18; zero retained flips; reject normalization-only fix; L4 job 20261228_032734_agent2_wave42_normalized_scale_gate"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -87,7 +88,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_032402_agent2_wave41_gate_domain_shift",
+  "successfulJobId": "20261228_032734_agent2_wave42_normalized_scale_gate",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,
