@@ -1,0 +1,2652 @@
+{
+  "experiment": "agent2_wave33_github_public_dataset_metadata_audit",
+  "queries": [
+    "3D face dataset mesh",
+    "3D facial scan dataset",
+    "multiview face dataset 3D",
+    "4D face mesh dataset",
+    "3D head scan face dataset",
+    "face scan dataset RGB mesh",
+    "registered facial mesh dataset",
+    "face reconstruction benchmark scans"
+  ],
+  "uniqueRepositoriesFound": 6,
+  "repositoriesTreeInspected": 5,
+  "repositoryAuditCap": 25,
+  "candidateCount": 4,
+  "candidateRepositories": [
+    {
+      "repository": "kaist-ami/NeuFace",
+      "url": "https://github.com/kaist-ami/NeuFace",
+      "description": "[TMLR'24, ICLR'25] Official repository for \"NeuFace: A Large-Scale 3D Face Mesh Video Dataset via Neural Re-parameterized Optimization\"",
+      "homepage": "https://kim-youwang.github.io/neuface",
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 33,
+      "updatedAt": "2026-05-12T12:15:38Z",
+      "archived": false,
+      "defaultBranch": "master",
+      "license": null,
+      "fileCount": 53,
+      "imageFiles": [
+        {
+          "path": "data/mean_texture.jpg",
+          "sizeBytes": 53722,
+          "type": "blob"
+        },
+        {
+          "path": "data/uv_face_eye_mask.png",
+          "sizeBytes": 11522,
+          "type": "blob"
+        },
+        {
+          "path": "data/uv_face_mask.png",
+          "sizeBytes": 12112,
+          "type": "blob"
+        }
+      ],
+      "videoFiles": [],
+      "geometryFiles": [
+        {
+          "path": "data/fixed_displacement_256.npy",
+          "sizeBytes": 524416,
+          "type": "blob"
+        },
+        {
+          "path": "data/head_template.obj",
+          "sizeBytes": 563358,
+          "type": "blob"
+        },
+        {
+          "path": "data/landmark_embedding.npy",
+          "sizeBytes": 31292,
+          "type": "blob"
+        },
+        {
+          "path": "data/texture_data_256.npy",
+          "sizeBytes": 6677908,
+          "type": "blob"
+        }
+      ],
+      "containerFiles": [],
+      "readmePaths": [
+        "README.md",
+        "data/FLAME2020/Readme.pdf"
+      ],
+      "licensePaths": [],
+      "possiblePairedImageGeometry": true,
+      "archiveNeedsInspection": false,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    },
+    {
+      "repository": "davidecoluzzi/Shape-and-action-unit-extraction-of-3D-human-face-meshes-by-multilinear-dimensionality-reduction",
+      "url": "https://github.com/davidecoluzzi/Shape-and-action-unit-extraction-of-3D-human-face-meshes-by-multilinear-dimensionality-reduction",
+      "description": "This work aims to create a model able to discern the parameters of shape and action units from 3D human face meshes. The adopted dataset was acquired by using Kinect and consist of 360 3D representation of human faces. More precisely, 20 different users performed 6 specific facial expressions (happy, sad, scared, angry, disgusted, surprised) by using 3 emphasis degree (low, medium, high). The collected dataset was labelled and then modelled in a three-dimensional tensor. Then, a multilinear dimensionality reduction technique (Higher-order singular value decomposition - HOSVD) was applied to separately extract the face deformation features related to the shape units and the action units. These specific features are finally exploited to independently rebuild the user human face by using much fewer data with respect to the starting dataset, specifically the 83% less, maintaining approximately 90% of variance.",
+      "homepage": "",
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 19,
+      "updatedAt": "2026-01-16T02:21:00Z",
+      "archived": false,
+      "defaultBranch": "master",
+      "license": null,
+      "fileCount": 8756,
+      "imageFiles": [
+        {
+          "path": "3D_face.jpg",
+          "sizeBytes": 135626,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/IPython/core/tests/2x2.jpg",
+          "sizeBytes": 331,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/IPython/core/tests/2x2.png",
+          "sizeBytes": 71,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/astronaut.png",
+          "sizeBytes": 791555,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/chelsea.png",
+          "sizeBytes": 221294,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (1).png",
+          "sizeBytes": 418,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (10).png",
+          "sizeBytes": 4549,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (11).png",
+          "sizeBytes": 6922,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (12).png",
+          "sizeBytes": 4549,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (13).png",
+          "sizeBytes": 4549,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (14).png",
+          "sizeBytes": 6299,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (2).png",
+          "sizeBytes": 312,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (3).png",
+          "sizeBytes": 205,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (4).png",
+          "sizeBytes": 207,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (5).png",
+          "sizeBytes": 262,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (6).png",
+          "sizeBytes": 348,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (7).png",
+          "sizeBytes": 5815,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (8).png",
+          "sizeBytes": 328,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (9).png",
+          "sizeBytes": 278,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/back.png",
+          "sizeBytes": 380,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/back_large.png",
+          "sizeBytes": 620,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/filesave.png",
+          "sizeBytes": 458,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/filesave_large.png",
+          "sizeBytes": 720,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/forward.png",
+          "sizeBytes": 357,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/forward_large.png",
+          "sizeBytes": 593,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/hand.png",
+          "sizeBytes": 979,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/home.png",
+          "sizeBytes": 468,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/home_large.png",
+          "sizeBytes": 790,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/matplotlib.png",
+          "sizeBytes": 1283,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/matplotlib_large.png",
+          "sizeBytes": 3088,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/move.png",
+          "sizeBytes": 481,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/move_large.png",
+          "sizeBytes": 767,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/qt4_editor_options.png",
+          "sizeBytes": 380,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/qt4_editor_options_large.png",
+          "sizeBytes": 619,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/subplots.png",
+          "sizeBytes": 445,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/subplots_large.png",
+          "sizeBytes": 662,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/zoom_to_rect.png",
+          "sizeBytes": 530,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/zoom_to_rect_large.png",
+          "sizeBytes": 1016,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/Minduka_Present_Blue_Pack.png",
+          "sizeBytes": 13634,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/None_vs_nearest-pdf.png",
+          "sizeBytes": 106228,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/ada.png",
+          "sizeBytes": 308313,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/grace_hopper.jpg",
+          "sizeBytes": 61306,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/grace_hopper.png",
+          "sizeBytes": 628280,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/logo2.png",
+          "sizeBytes": 33541,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x3x3.png",
+          "sizeBytes": 102,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x3x4.png",
+          "sizeBytes": 139,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x4x3.png",
+          "sizeBytes": 98,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x4x4.png",
+          "sizeBytes": 140,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x5x3.png",
+          "sizeBytes": 106,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x5x4.png",
+          "sizeBytes": 153,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x3x3.png",
+          "sizeBytes": 125,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x3x4.png",
+          "sizeBytes": 144,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x4x3.png",
+          "sizeBytes": 83,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x4x4.png",
+          "sizeBytes": 86,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x5x3.png",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x5x4.png",
+          "sizeBytes": 159,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/5x3x3.png",
+          "sizeBytes": 149,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/5x3x4.png",
+          "sizeBytes": 157,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/5x4x3.png",
+          "sizeBytes": 91,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/5x4x4.png",
+          "sizeBytes": 97,
+          "type": "blob"
+        }
+      ],
+      "videoFiles": [
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/cockatoo.mp4",
+          "sizeBytes": 728751,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/realshort.mp4",
+          "sizeBytes": 96822,
+          "type": "blob"
+        }
+      ],
+      "geometryFiles": [
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/stent.npz",
+          "sizeBytes": 824612,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/aapl.npz",
+          "sizeBytes": 107503,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/axes_grid/bivariate_normal.npy",
+          "sizeBytes": 1880,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/goog.npz",
+          "sizeBytes": 22845,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/jacksboro_fault_dem.npz",
+          "sizeBytes": 174061,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/py2-objarr.npy",
+          "sizeBytes": 258,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/py2-objarr.npz",
+          "sizeBytes": 366,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/py3-objarr.npy",
+          "sizeBytes": 341,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/py3-objarr.npz",
+          "sizeBytes": 449,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/python3.npy",
+          "sizeBytes": 96,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/win64python2.npy",
+          "sizeBytes": 96,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/fftpack/tests/fftw_double_ref.npz",
+          "sizeBytes": 154380,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/fftpack/tests/fftw_single_ref.npz",
+          "sizeBytes": 87404,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/fftpack/tests/test.npz",
+          "sizeBytes": 11968,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/interpolate/tests/data/bug-1310.npz",
+          "sizeBytes": 2648,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/interpolate/tests/data/estimate_gradients_hang.npy",
+          "sizeBytes": 35680,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_15_data.npz",
+          "sizeBytes": 34462,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_18_data.npz",
+          "sizeBytes": 161487,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_19_data.npz",
+          "sizeBytes": 34050,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_20_data.npz",
+          "sizeBytes": 31231,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_6_data.npz",
+          "sizeBytes": 15878,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/gendare_20170120_data.npz",
+          "sizeBytes": 2164,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/sparse/tests/data/csc_py2.npz",
+          "sizeBytes": 846,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/sparse/tests/data/csc_py3.npz",
+          "sizeBytes": 851,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/spatial/tests/data/degenerate_pointset.npz",
+          "sizeBytes": 22548,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/special/tests/data/boost.npz",
+          "sizeBytes": 825137,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/special/tests/data/gsl.npz",
+          "sizeBytes": 51371,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/special/tests/data/local.npz",
+          "sizeBytes": 179323,
+          "type": "blob"
+        }
+      ],
+      "containerFiles": [
+        {
+          "path": "Python/venv/Lib/site-packages/dateutil/zoneinfo/dateutil-zoneinfo.tar.gz",
+          "sizeBytes": 139130,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/chelsea.zip",
+          "sizeBytes": 221318,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/ct.raw.gz",
+          "sizeBytes": 256159,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/s1045.ima.gz",
+          "sizeBytes": 33229,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/sklearn/datasets/data/diabetes_data.csv.gz",
+          "sizeBytes": 23803,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/sklearn/datasets/data/diabetes_target.csv.gz",
+          "sizeBytes": 1050,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/sklearn/datasets/data/digits.csv.gz",
+          "sizeBytes": 57523,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/share/man/man1/ipython.1.gz",
+          "sizeBytes": 1039,
+          "type": "blob"
+        }
+      ],
+      "readmePaths": [
+        "Python/venv/Lib/site-packages/IPython/core/profile/README_STARTUP",
+        "Python/venv/Lib/site-packages/IPython/testing/plugin/README.txt",
+        "Python/venv/Lib/site-packages/Tkinter/test/README",
+        "Python/venv/Lib/site-packages/matplotlib/mpl-data/fonts/pdfcorefonts/readme.txt",
+        "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/README.txt",
+        "Python/venv/Lib/site-packages/ppca/README.md",
+        "Python/venv/Lib/site-packages/scipy/ndimage/tests/data/README.txt",
+        "Python/venv/Lib/site-packages/scipy/optimize/lbfgsb/README",
+        "Python/venv/Lib/site-packages/scipy/special/tests/data/README",
+        "Python/venv/Lib/site-packages/sklearn/datasets/images/README.txt",
+        "README.md"
+      ],
+      "licensePaths": [
+        "Python/venv/Lib/site-packages/Pillow-5.1.0.dist-info/LICENSE.txt",
+        "Python/venv/Lib/site-packages/numpy/LICENSE.txt",
+        "Python/venv/Lib/site-packages/python_dateutil-2.7.3.dist-info/LICENSE.txt",
+        "Python/venv/Lib/site-packages/pytz-2018.4.dist-info/LICENSE.txt",
+        "Python/venv/Lib/site-packages/scipy/LICENSE.txt",
+        "Python/venv/Lib/site-packages/scipy/linalg/src/lapack_deprecations/LICENSE",
+        "Python/venv/Lib/site-packages/scipy/sparse/linalg/dsolve/SuperLU/License.txt",
+        "Python/venv/Lib/site-packages/scipy/sparse/linalg/eigen/arpack/ARPACK/COPYING"
+      ],
+      "possiblePairedImageGeometry": true,
+      "archiveNeedsInspection": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    },
+    {
+      "repository": "sepahead/cobot-atlas",
+      "url": "https://github.com/sepahead/cobot-atlas",
+      "description": "End-to-end Python synthetic 3D data generation pipeline and 2,023 MIT robot-manipulation meshes on Hugging Face.",
+      "homepage": "",
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 8,
+      "updatedAt": "2026-12-19T23:20:28Z",
+      "archived": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "fileCount": 14125,
+      "imageFiles": [
+        {
+          "path": "outputs/batch/animal/animal_bear/animal_bear.png",
+          "sizeBytes": 671236,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_bee/animal_bee.png",
+          "sizeBytes": 434314,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_bird/animal_bird.png",
+          "sizeBytes": 499306,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_butterfly/animal_butterfly.png",
+          "sizeBytes": 757324,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_cat/animal_cat.png",
+          "sizeBytes": 540673,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_chicken/animal_chicken.png",
+          "sizeBytes": 450336,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_cow/animal_cow.png",
+          "sizeBytes": 580474,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_crocodile/animal_crocodile.png",
+          "sizeBytes": 431865,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_brachiosaurus/animal_dinosaur_brachiosaurus.png",
+          "sizeBytes": 511367,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_pterodactyl/animal_dinosaur_pterodactyl.png",
+          "sizeBytes": 355170,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_stegosaurus/animal_dinosaur_stegosaurus.png",
+          "sizeBytes": 545964,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_trex/animal_dinosaur_trex.png",
+          "sizeBytes": 671100,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_triceratops/animal_dinosaur_triceratops.png",
+          "sizeBytes": 578586,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dog/animal_dog.png",
+          "sizeBytes": 591598,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dolphin/animal_dolphin.png",
+          "sizeBytes": 345426,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_duck/animal_duck.png",
+          "sizeBytes": 529272,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_elephant/animal_elephant.png",
+          "sizeBytes": 677524,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_fish/animal_fish.png",
+          "sizeBytes": 659326,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_frog/animal_frog.png",
+          "sizeBytes": 530395,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_giraffe/animal_giraffe.png",
+          "sizeBytes": 415845,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_horse/animal_horse.png",
+          "sizeBytes": 661929,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_ladybug/animal_ladybug.png",
+          "sizeBytes": 519987,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_lion/animal_lion.png",
+          "sizeBytes": 671825,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_owl/animal_owl.png",
+          "sizeBytes": 641433,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_penguin/animal_penguin.png",
+          "sizeBytes": 496596,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_pig/animal_pig.png",
+          "sizeBytes": 523666,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_rabbit/animal_rabbit.png",
+          "sizeBytes": 534308,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_shark/animal_shark.png",
+          "sizeBytes": 361029,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_sheep/animal_sheep.png",
+          "sizeBytes": 476825,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_snake/animal_snake.png",
+          "sizeBytes": 553343,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_tiger/animal_tiger.png",
+          "sizeBytes": 615542,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_turtle/animal_turtle.png",
+          "sizeBytes": 569416,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_whale/animal_whale.png",
+          "sizeBytes": 372511,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_canvas_small/art_canvas_small.png",
+          "sizeBytes": 517725,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_chalk_stick/art_chalk_stick.png",
+          "sizeBytes": 288074,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_charcoal_stick/art_charcoal_stick.png",
+          "sizeBytes": 450744,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_clay_block/art_clay_block.png",
+          "sizeBytes": 659373,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_colored_pencil/art_colored_pencil.png",
+          "sizeBytes": 206600,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_crayon/art_crayon.png",
+          "sizeBytes": 283451,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_easel_tabletop/art_easel_tabletop.png",
+          "sizeBytes": 355199,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_glue_bottle/art_glue_bottle.png",
+          "sizeBytes": 390800,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_glue_stick/art_glue_stick.png",
+          "sizeBytes": 374929,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paint_tube/art_paint_tube.png",
+          "sizeBytes": 454407,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paintbrush_flat/art_paintbrush_flat.png",
+          "sizeBytes": 347032,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paintbrush_round/art_paintbrush_round.png",
+          "sizeBytes": 202700,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_palette/art_palette.png",
+          "sizeBytes": 818244,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_beaded_snake/articulated_beaded_snake.png",
+          "sizeBytes": 364400,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_chain/articulated_chain.png",
+          "sizeBytes": 268485,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_folding_ruler/articulated_folding_ruler.png",
+          "sizeBytes": 240143,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_hinge_demo/articulated_hinge_demo.png",
+          "sizeBytes": 327452,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_pliers_toy/articulated_pliers_toy.png",
+          "sizeBytes": 427639,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_scissors_toy/articulated_scissors_toy.png",
+          "sizeBytes": 355319,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_tongs_toy/articulated_tongs_toy.png",
+          "sizeBytes": 184675,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_gyroscope/balance_gyroscope.png",
+          "sizeBytes": 396390,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_scale/balance_scale.png",
+          "sizeBytes": 395083,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_seesaw/balance_seesaw.png",
+          "sizeBytes": 273334,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_stacking_stones/balance_stacking_stones.png",
+          "sizeBytes": 650985,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_wobbly_base/balance_wobbly_base.png",
+          "sizeBytes": 575436,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/bathroom/bathroom_comb/bathroom_comb.png",
+          "sizeBytes": 243296,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/bathroom/bathroom_hairbrush/bathroom_hairbrush.png",
+          "sizeBytes": 429067,
+          "type": "blob"
+        }
+      ],
+      "videoFiles": [],
+      "geometryFiles": [
+        {
+          "path": "outputs/batch/animal/animal_bear/animal_bear.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_bee/animal_bee.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_bird/animal_bird.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_butterfly/animal_butterfly.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_cat/animal_cat.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_chicken/animal_chicken.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_cow/animal_cow.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_crocodile/animal_crocodile.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_brachiosaurus/animal_dinosaur_brachiosaurus.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_pterodactyl/animal_dinosaur_pterodactyl.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_stegosaurus/animal_dinosaur_stegosaurus.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_trex/animal_dinosaur_trex.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_triceratops/animal_dinosaur_triceratops.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dog/animal_dog.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dolphin/animal_dolphin.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_duck/animal_duck.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_elephant/animal_elephant.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_fish/animal_fish.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_frog/animal_frog.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_giraffe/animal_giraffe.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_horse/animal_horse.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_ladybug/animal_ladybug.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_lion/animal_lion.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_owl/animal_owl.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_penguin/animal_penguin.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_pig/animal_pig.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_rabbit/animal_rabbit.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_shark/animal_shark.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_sheep/animal_sheep.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_snake/animal_snake.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_tiger/animal_tiger.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_turtle/animal_turtle.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_whale/animal_whale.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_canvas_small/art_canvas_small.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_chalk_stick/art_chalk_stick.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_charcoal_stick/art_charcoal_stick.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_clay_block/art_clay_block.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_colored_pencil/art_colored_pencil.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_crayon/art_crayon.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_easel_tabletop/art_easel_tabletop.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_glue_bottle/art_glue_bottle.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_glue_stick/art_glue_stick.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paint_tube/art_paint_tube.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paintbrush_flat/art_paintbrush_flat.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paintbrush_round/art_paintbrush_round.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_palette/art_palette.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_beaded_snake/articulated_beaded_snake.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_chain/articulated_chain.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_folding_ruler/articulated_folding_ruler.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_hinge_demo/articulated_hinge_demo.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_pliers_toy/articulated_pliers_toy.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_scissors_toy/articulated_scissors_toy.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_tongs_toy/articulated_tongs_toy.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_gyroscope/balance_gyroscope.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_scale/balance_scale.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_seesaw/balance_seesaw.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_stacking_stones/balance_stacking_stones.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_wobbly_base/balance_wobbly_base.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/bathroom/bathroom_comb/bathroom_comb.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/bathroom/bathroom_hairbrush/bathroom_hairbrush.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        }
+      ],
+      "containerFiles": [],
+      "readmePaths": [
+        "README.md",
+        "docs/README.md",
+        "paper/README.md",
+        "scripts/cloud/README.md",
+        "scripts/local/README.md"
+      ],
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "possiblePairedImageGeometry": true,
+      "archiveNeedsInspection": false,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    },
+    {
+      "repository": "BettyJiang815/ebc-3dmesh",
+      "url": "https://github.com/BettyJiang815/ebc-3dmesh",
+      "description": "No-reference quality evaluation for textured 3D meshes, quantifying edge–texture conflicts. It includes Gradient-weighted Normalized Edge Conflict Index (GNECI), Face-Level Edge Conflict Index (FECI), and a mesh-level statistics framework for quality assessment, suitable for multi-resolution meshes and benchmark datasets.",
+      "homepage": null,
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 0,
+      "updatedAt": "2025-08-15T13:04:27Z",
+      "archived": false,
+      "defaultBranch": "main",
+      "license": null,
+      "fileCount": 6,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "L1.zip",
+          "sizeBytes": 16563817,
+          "type": "blob"
+        },
+        {
+          "path": "L2.zip",
+          "sizeBytes": 10303789,
+          "type": "blob"
+        },
+        {
+          "path": "L3.zip",
+          "sizeBytes": 5461872,
+          "type": "blob"
+        },
+        {
+          "path": "L4.zip",
+          "sizeBytes": 2919093,
+          "type": "blob"
+        }
+      ],
+      "readmePaths": [
+        "README.md"
+      ],
+      "licensePaths": [],
+      "possiblePairedImageGeometry": false,
+      "archiveNeedsInspection": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    }
+  ],
+  "auditedRepositories": [
+    {
+      "repository": "kaist-ami/NeuFace",
+      "url": "https://github.com/kaist-ami/NeuFace",
+      "description": "[TMLR'24, ICLR'25] Official repository for \"NeuFace: A Large-Scale 3D Face Mesh Video Dataset via Neural Re-parameterized Optimization\"",
+      "homepage": "https://kim-youwang.github.io/neuface",
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 33,
+      "updatedAt": "2026-05-12T12:15:38Z",
+      "archived": false,
+      "defaultBranch": "master",
+      "license": null,
+      "fileCount": 53,
+      "imageFiles": [
+        {
+          "path": "data/mean_texture.jpg",
+          "sizeBytes": 53722,
+          "type": "blob"
+        },
+        {
+          "path": "data/uv_face_eye_mask.png",
+          "sizeBytes": 11522,
+          "type": "blob"
+        },
+        {
+          "path": "data/uv_face_mask.png",
+          "sizeBytes": 12112,
+          "type": "blob"
+        }
+      ],
+      "videoFiles": [],
+      "geometryFiles": [
+        {
+          "path": "data/fixed_displacement_256.npy",
+          "sizeBytes": 524416,
+          "type": "blob"
+        },
+        {
+          "path": "data/head_template.obj",
+          "sizeBytes": 563358,
+          "type": "blob"
+        },
+        {
+          "path": "data/landmark_embedding.npy",
+          "sizeBytes": 31292,
+          "type": "blob"
+        },
+        {
+          "path": "data/texture_data_256.npy",
+          "sizeBytes": 6677908,
+          "type": "blob"
+        }
+      ],
+      "containerFiles": [],
+      "readmePaths": [
+        "README.md",
+        "data/FLAME2020/Readme.pdf"
+      ],
+      "licensePaths": [],
+      "possiblePairedImageGeometry": true,
+      "archiveNeedsInspection": false,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    },
+    {
+      "repository": "davidecoluzzi/Shape-and-action-unit-extraction-of-3D-human-face-meshes-by-multilinear-dimensionality-reduction",
+      "url": "https://github.com/davidecoluzzi/Shape-and-action-unit-extraction-of-3D-human-face-meshes-by-multilinear-dimensionality-reduction",
+      "description": "This work aims to create a model able to discern the parameters of shape and action units from 3D human face meshes. The adopted dataset was acquired by using Kinect and consist of 360 3D representation of human faces. More precisely, 20 different users performed 6 specific facial expressions (happy, sad, scared, angry, disgusted, surprised) by using 3 emphasis degree (low, medium, high). The collected dataset was labelled and then modelled in a three-dimensional tensor. Then, a multilinear dimensionality reduction technique (Higher-order singular value decomposition - HOSVD) was applied to separately extract the face deformation features related to the shape units and the action units. These specific features are finally exploited to independently rebuild the user human face by using much fewer data with respect to the starting dataset, specifically the 83% less, maintaining approximately 90% of variance.",
+      "homepage": "",
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 19,
+      "updatedAt": "2026-01-16T02:21:00Z",
+      "archived": false,
+      "defaultBranch": "master",
+      "license": null,
+      "fileCount": 8756,
+      "imageFiles": [
+        {
+          "path": "3D_face.jpg",
+          "sizeBytes": 135626,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/IPython/core/tests/2x2.jpg",
+          "sizeBytes": 331,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/IPython/core/tests/2x2.png",
+          "sizeBytes": 71,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/astronaut.png",
+          "sizeBytes": 791555,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/chelsea.png",
+          "sizeBytes": 221294,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (1).png",
+          "sizeBytes": 418,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (10).png",
+          "sizeBytes": 4549,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (11).png",
+          "sizeBytes": 6922,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (12).png",
+          "sizeBytes": 4549,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (13).png",
+          "sizeBytes": 4549,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (14).png",
+          "sizeBytes": 6299,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (2).png",
+          "sizeBytes": 312,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (3).png",
+          "sizeBytes": 205,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (4).png",
+          "sizeBytes": 207,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (5).png",
+          "sizeBytes": 262,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (6).png",
+          "sizeBytes": 348,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (7).png",
+          "sizeBytes": 5815,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (8).png",
+          "sizeBytes": 328,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/backends/web_backend/jquery/css/themes/base/images/1 (9).png",
+          "sizeBytes": 278,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/back.png",
+          "sizeBytes": 380,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/back_large.png",
+          "sizeBytes": 620,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/filesave.png",
+          "sizeBytes": 458,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/filesave_large.png",
+          "sizeBytes": 720,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/forward.png",
+          "sizeBytes": 357,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/forward_large.png",
+          "sizeBytes": 593,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/hand.png",
+          "sizeBytes": 979,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/home.png",
+          "sizeBytes": 468,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/home_large.png",
+          "sizeBytes": 790,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/matplotlib.png",
+          "sizeBytes": 1283,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/matplotlib_large.png",
+          "sizeBytes": 3088,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/move.png",
+          "sizeBytes": 481,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/move_large.png",
+          "sizeBytes": 767,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/qt4_editor_options.png",
+          "sizeBytes": 380,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/qt4_editor_options_large.png",
+          "sizeBytes": 619,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/subplots.png",
+          "sizeBytes": 445,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/subplots_large.png",
+          "sizeBytes": 662,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/zoom_to_rect.png",
+          "sizeBytes": 530,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/images/zoom_to_rect_large.png",
+          "sizeBytes": 1016,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/Minduka_Present_Blue_Pack.png",
+          "sizeBytes": 13634,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/None_vs_nearest-pdf.png",
+          "sizeBytes": 106228,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/ada.png",
+          "sizeBytes": 308313,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/grace_hopper.jpg",
+          "sizeBytes": 61306,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/grace_hopper.png",
+          "sizeBytes": 628280,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/logo2.png",
+          "sizeBytes": 33541,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x3x3.png",
+          "sizeBytes": 102,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x3x4.png",
+          "sizeBytes": 139,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x4x3.png",
+          "sizeBytes": 98,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x4x4.png",
+          "sizeBytes": 140,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x5x3.png",
+          "sizeBytes": 106,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/3x5x4.png",
+          "sizeBytes": 153,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x3x3.png",
+          "sizeBytes": 125,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x3x4.png",
+          "sizeBytes": 144,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x4x3.png",
+          "sizeBytes": 83,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x4x4.png",
+          "sizeBytes": 86,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x5x3.png",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/4x5x4.png",
+          "sizeBytes": 159,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/5x3x3.png",
+          "sizeBytes": 149,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/5x3x4.png",
+          "sizeBytes": 157,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/5x4x3.png",
+          "sizeBytes": 91,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/misc/tests/data/5x4x4.png",
+          "sizeBytes": 97,
+          "type": "blob"
+        }
+      ],
+      "videoFiles": [
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/cockatoo.mp4",
+          "sizeBytes": 728751,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/realshort.mp4",
+          "sizeBytes": 96822,
+          "type": "blob"
+        }
+      ],
+      "geometryFiles": [
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/stent.npz",
+          "sizeBytes": 824612,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/aapl.npz",
+          "sizeBytes": 107503,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/axes_grid/bivariate_normal.npy",
+          "sizeBytes": 1880,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/goog.npz",
+          "sizeBytes": 22845,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/jacksboro_fault_dem.npz",
+          "sizeBytes": 174061,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/py2-objarr.npy",
+          "sizeBytes": 258,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/py2-objarr.npz",
+          "sizeBytes": 366,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/py3-objarr.npy",
+          "sizeBytes": 341,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/py3-objarr.npz",
+          "sizeBytes": 449,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/python3.npy",
+          "sizeBytes": 96,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/numpy/lib/tests/data/win64python2.npy",
+          "sizeBytes": 96,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/fftpack/tests/fftw_double_ref.npz",
+          "sizeBytes": 154380,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/fftpack/tests/fftw_single_ref.npz",
+          "sizeBytes": 87404,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/fftpack/tests/test.npz",
+          "sizeBytes": 11968,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/interpolate/tests/data/bug-1310.npz",
+          "sizeBytes": 2648,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/interpolate/tests/data/estimate_gradients_hang.npy",
+          "sizeBytes": 35680,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_15_data.npz",
+          "sizeBytes": 34462,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_18_data.npz",
+          "sizeBytes": 161487,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_19_data.npz",
+          "sizeBytes": 34050,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_20_data.npz",
+          "sizeBytes": 31231,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/carex_6_data.npz",
+          "sizeBytes": 15878,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/linalg/tests/data/gendare_20170120_data.npz",
+          "sizeBytes": 2164,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/sparse/tests/data/csc_py2.npz",
+          "sizeBytes": 846,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/sparse/tests/data/csc_py3.npz",
+          "sizeBytes": 851,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/spatial/tests/data/degenerate_pointset.npz",
+          "sizeBytes": 22548,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/special/tests/data/boost.npz",
+          "sizeBytes": 825137,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/special/tests/data/gsl.npz",
+          "sizeBytes": 51371,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/scipy/special/tests/data/local.npz",
+          "sizeBytes": 179323,
+          "type": "blob"
+        }
+      ],
+      "containerFiles": [
+        {
+          "path": "Python/venv/Lib/site-packages/dateutil/zoneinfo/dateutil-zoneinfo.tar.gz",
+          "sizeBytes": 139130,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/imageio/resources/images/chelsea.zip",
+          "sizeBytes": 221318,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/ct.raw.gz",
+          "sizeBytes": 256159,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/s1045.ima.gz",
+          "sizeBytes": 33229,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/sklearn/datasets/data/diabetes_data.csv.gz",
+          "sizeBytes": 23803,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/sklearn/datasets/data/diabetes_target.csv.gz",
+          "sizeBytes": 1050,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/Lib/site-packages/sklearn/datasets/data/digits.csv.gz",
+          "sizeBytes": 57523,
+          "type": "blob"
+        },
+        {
+          "path": "Python/venv/share/man/man1/ipython.1.gz",
+          "sizeBytes": 1039,
+          "type": "blob"
+        }
+      ],
+      "readmePaths": [
+        "Python/venv/Lib/site-packages/IPython/core/profile/README_STARTUP",
+        "Python/venv/Lib/site-packages/IPython/testing/plugin/README.txt",
+        "Python/venv/Lib/site-packages/Tkinter/test/README",
+        "Python/venv/Lib/site-packages/matplotlib/mpl-data/fonts/pdfcorefonts/readme.txt",
+        "Python/venv/Lib/site-packages/matplotlib/mpl-data/sample_data/README.txt",
+        "Python/venv/Lib/site-packages/ppca/README.md",
+        "Python/venv/Lib/site-packages/scipy/ndimage/tests/data/README.txt",
+        "Python/venv/Lib/site-packages/scipy/optimize/lbfgsb/README",
+        "Python/venv/Lib/site-packages/scipy/special/tests/data/README",
+        "Python/venv/Lib/site-packages/sklearn/datasets/images/README.txt",
+        "README.md"
+      ],
+      "licensePaths": [
+        "Python/venv/Lib/site-packages/Pillow-5.1.0.dist-info/LICENSE.txt",
+        "Python/venv/Lib/site-packages/numpy/LICENSE.txt",
+        "Python/venv/Lib/site-packages/python_dateutil-2.7.3.dist-info/LICENSE.txt",
+        "Python/venv/Lib/site-packages/pytz-2018.4.dist-info/LICENSE.txt",
+        "Python/venv/Lib/site-packages/scipy/LICENSE.txt",
+        "Python/venv/Lib/site-packages/scipy/linalg/src/lapack_deprecations/LICENSE",
+        "Python/venv/Lib/site-packages/scipy/sparse/linalg/dsolve/SuperLU/License.txt",
+        "Python/venv/Lib/site-packages/scipy/sparse/linalg/eigen/arpack/ARPACK/COPYING"
+      ],
+      "possiblePairedImageGeometry": true,
+      "archiveNeedsInspection": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    },
+    {
+      "repository": "sepahead/cobot-atlas",
+      "url": "https://github.com/sepahead/cobot-atlas",
+      "description": "End-to-end Python synthetic 3D data generation pipeline and 2,023 MIT robot-manipulation meshes on Hugging Face.",
+      "homepage": "",
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 8,
+      "updatedAt": "2026-12-19T23:20:28Z",
+      "archived": false,
+      "defaultBranch": "main",
+      "license": "MIT",
+      "fileCount": 14125,
+      "imageFiles": [
+        {
+          "path": "outputs/batch/animal/animal_bear/animal_bear.png",
+          "sizeBytes": 671236,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_bee/animal_bee.png",
+          "sizeBytes": 434314,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_bird/animal_bird.png",
+          "sizeBytes": 499306,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_butterfly/animal_butterfly.png",
+          "sizeBytes": 757324,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_cat/animal_cat.png",
+          "sizeBytes": 540673,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_chicken/animal_chicken.png",
+          "sizeBytes": 450336,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_cow/animal_cow.png",
+          "sizeBytes": 580474,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_crocodile/animal_crocodile.png",
+          "sizeBytes": 431865,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_brachiosaurus/animal_dinosaur_brachiosaurus.png",
+          "sizeBytes": 511367,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_pterodactyl/animal_dinosaur_pterodactyl.png",
+          "sizeBytes": 355170,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_stegosaurus/animal_dinosaur_stegosaurus.png",
+          "sizeBytes": 545964,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_trex/animal_dinosaur_trex.png",
+          "sizeBytes": 671100,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_triceratops/animal_dinosaur_triceratops.png",
+          "sizeBytes": 578586,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dog/animal_dog.png",
+          "sizeBytes": 591598,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dolphin/animal_dolphin.png",
+          "sizeBytes": 345426,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_duck/animal_duck.png",
+          "sizeBytes": 529272,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_elephant/animal_elephant.png",
+          "sizeBytes": 677524,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_fish/animal_fish.png",
+          "sizeBytes": 659326,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_frog/animal_frog.png",
+          "sizeBytes": 530395,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_giraffe/animal_giraffe.png",
+          "sizeBytes": 415845,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_horse/animal_horse.png",
+          "sizeBytes": 661929,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_ladybug/animal_ladybug.png",
+          "sizeBytes": 519987,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_lion/animal_lion.png",
+          "sizeBytes": 671825,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_owl/animal_owl.png",
+          "sizeBytes": 641433,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_penguin/animal_penguin.png",
+          "sizeBytes": 496596,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_pig/animal_pig.png",
+          "sizeBytes": 523666,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_rabbit/animal_rabbit.png",
+          "sizeBytes": 534308,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_shark/animal_shark.png",
+          "sizeBytes": 361029,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_sheep/animal_sheep.png",
+          "sizeBytes": 476825,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_snake/animal_snake.png",
+          "sizeBytes": 553343,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_tiger/animal_tiger.png",
+          "sizeBytes": 615542,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_turtle/animal_turtle.png",
+          "sizeBytes": 569416,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_whale/animal_whale.png",
+          "sizeBytes": 372511,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_canvas_small/art_canvas_small.png",
+          "sizeBytes": 517725,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_chalk_stick/art_chalk_stick.png",
+          "sizeBytes": 288074,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_charcoal_stick/art_charcoal_stick.png",
+          "sizeBytes": 450744,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_clay_block/art_clay_block.png",
+          "sizeBytes": 659373,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_colored_pencil/art_colored_pencil.png",
+          "sizeBytes": 206600,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_crayon/art_crayon.png",
+          "sizeBytes": 283451,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_easel_tabletop/art_easel_tabletop.png",
+          "sizeBytes": 355199,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_glue_bottle/art_glue_bottle.png",
+          "sizeBytes": 390800,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_glue_stick/art_glue_stick.png",
+          "sizeBytes": 374929,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paint_tube/art_paint_tube.png",
+          "sizeBytes": 454407,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paintbrush_flat/art_paintbrush_flat.png",
+          "sizeBytes": 347032,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paintbrush_round/art_paintbrush_round.png",
+          "sizeBytes": 202700,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_palette/art_palette.png",
+          "sizeBytes": 818244,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_beaded_snake/articulated_beaded_snake.png",
+          "sizeBytes": 364400,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_chain/articulated_chain.png",
+          "sizeBytes": 268485,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_folding_ruler/articulated_folding_ruler.png",
+          "sizeBytes": 240143,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_hinge_demo/articulated_hinge_demo.png",
+          "sizeBytes": 327452,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_pliers_toy/articulated_pliers_toy.png",
+          "sizeBytes": 427639,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_scissors_toy/articulated_scissors_toy.png",
+          "sizeBytes": 355319,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_tongs_toy/articulated_tongs_toy.png",
+          "sizeBytes": 184675,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_gyroscope/balance_gyroscope.png",
+          "sizeBytes": 396390,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_scale/balance_scale.png",
+          "sizeBytes": 395083,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_seesaw/balance_seesaw.png",
+          "sizeBytes": 273334,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_stacking_stones/balance_stacking_stones.png",
+          "sizeBytes": 650985,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_wobbly_base/balance_wobbly_base.png",
+          "sizeBytes": 575436,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/bathroom/bathroom_comb/bathroom_comb.png",
+          "sizeBytes": 243296,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/bathroom/bathroom_hairbrush/bathroom_hairbrush.png",
+          "sizeBytes": 429067,
+          "type": "blob"
+        }
+      ],
+      "videoFiles": [],
+      "geometryFiles": [
+        {
+          "path": "outputs/batch/animal/animal_bear/animal_bear.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_bee/animal_bee.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_bird/animal_bird.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_butterfly/animal_butterfly.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_cat/animal_cat.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_chicken/animal_chicken.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_cow/animal_cow.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_crocodile/animal_crocodile.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_brachiosaurus/animal_dinosaur_brachiosaurus.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_pterodactyl/animal_dinosaur_pterodactyl.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_stegosaurus/animal_dinosaur_stegosaurus.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_trex/animal_dinosaur_trex.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dinosaur_triceratops/animal_dinosaur_triceratops.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dog/animal_dog.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_dolphin/animal_dolphin.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_duck/animal_duck.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_elephant/animal_elephant.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_fish/animal_fish.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_frog/animal_frog.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_giraffe/animal_giraffe.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_horse/animal_horse.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_ladybug/animal_ladybug.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_lion/animal_lion.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_owl/animal_owl.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_penguin/animal_penguin.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_pig/animal_pig.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_rabbit/animal_rabbit.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_shark/animal_shark.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_sheep/animal_sheep.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_snake/animal_snake.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_tiger/animal_tiger.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_turtle/animal_turtle.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/animal/animal_whale/animal_whale.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_canvas_small/art_canvas_small.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_chalk_stick/art_chalk_stick.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_charcoal_stick/art_charcoal_stick.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_clay_block/art_clay_block.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_colored_pencil/art_colored_pencil.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_crayon/art_crayon.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_easel_tabletop/art_easel_tabletop.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_glue_bottle/art_glue_bottle.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_glue_stick/art_glue_stick.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paint_tube/art_paint_tube.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paintbrush_flat/art_paintbrush_flat.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_paintbrush_round/art_paintbrush_round.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/art/art_palette/art_palette.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_beaded_snake/articulated_beaded_snake.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_chain/articulated_chain.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_folding_ruler/articulated_folding_ruler.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_hinge_demo/articulated_hinge_demo.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_pliers_toy/articulated_pliers_toy.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_scissors_toy/articulated_scissors_toy.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/articulated/articulated_tongs_toy/articulated_tongs_toy.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_gyroscope/balance_gyroscope.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_scale/balance_scale.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_seesaw/balance_seesaw.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_stacking_stones/balance_stacking_stones.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/balance/balance_wobbly_base/balance_wobbly_base.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/bathroom/bathroom_comb/bathroom_comb.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        },
+        {
+          "path": "outputs/batch/bathroom/bathroom_hairbrush/bathroom_hairbrush.glb",
+          "sizeBytes": 133,
+          "type": "blob"
+        }
+      ],
+      "containerFiles": [],
+      "readmePaths": [
+        "README.md",
+        "docs/README.md",
+        "paper/README.md",
+        "scripts/cloud/README.md",
+        "scripts/local/README.md"
+      ],
+      "licensePaths": [
+        "LICENSE"
+      ],
+      "possiblePairedImageGeometry": true,
+      "archiveNeedsInspection": false,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    },
+    {
+      "repository": "mayanksinghrathore/3D_object_detection-and-holistic_detection_using_objectron_dataset_and_mediapipe_and_opencv",
+      "url": "https://github.com/mayanksinghrathore/3D_object_detection-and-holistic_detection_using_objectron_dataset_and_mediapipe_and_opencv",
+      "description": "the holistic detection detects face mesh ,hands and body postures.It can detect upto 30+fps.the project contains two different files one for 3d image detection and second for holistic detection. The project utilizes OpenCv, Python, MediaPipe API'S for detection.",
+      "homepage": "",
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 1,
+      "updatedAt": "2021-07-09T15:55:39Z",
+      "archived": false,
+      "defaultBranch": "main",
+      "license": null,
+      "fileCount": 4,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [],
+      "readmePaths": [
+        "README.md"
+      ],
+      "licensePaths": [],
+      "possiblePairedImageGeometry": false,
+      "archiveNeedsInspection": false,
+      "candidateForSourceReview": false,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    },
+    {
+      "repository": "BettyJiang815/ebc-3dmesh",
+      "url": "https://github.com/BettyJiang815/ebc-3dmesh",
+      "description": "No-reference quality evaluation for textured 3D meshes, quantifying edge–texture conflicts. It includes Gradient-weighted Normalized Edge Conflict Index (GNECI), Face-Level Edge Conflict Index (FECI), and a mesh-level statistics framework for quality assessment, suitable for multi-resolution meshes and benchmark datasets.",
+      "homepage": null,
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "stars": 0,
+      "updatedAt": "2025-08-15T13:04:27Z",
+      "archived": false,
+      "defaultBranch": "main",
+      "license": null,
+      "fileCount": 6,
+      "imageFiles": [],
+      "videoFiles": [],
+      "geometryFiles": [],
+      "containerFiles": [
+        {
+          "path": "L1.zip",
+          "sizeBytes": 16563817,
+          "type": "blob"
+        },
+        {
+          "path": "L2.zip",
+          "sizeBytes": 10303789,
+          "type": "blob"
+        },
+        {
+          "path": "L3.zip",
+          "sizeBytes": 5461872,
+          "type": "blob"
+        },
+        {
+          "path": "L4.zip",
+          "sizeBytes": 2919093,
+          "type": "blob"
+        }
+      ],
+      "readmePaths": [
+        "README.md"
+      ],
+      "licensePaths": [],
+      "possiblePairedImageGeometry": false,
+      "archiveNeedsInspection": true,
+      "candidateForSourceReview": true,
+      "payloadDownloaded": false,
+      "scopeCaveat": "Repository name, README path, file extensions and GitHub SPDX metadata do not establish source rights, synchronized RGB, registered scan truth, identity count or five-view eligibility."
+    }
+  ],
+  "searchFailures": [],
+  "inaccessibleRepositories": [
+    {
+      "repository": "reedsfeed/Paperpals3D",
+      "queryHits": [
+        "3D face dataset mesh"
+      ],
+      "defaultBranch": "main",
+      "treeError": {
+        "error": "409 Client Error: Conflict for url: https://api.github.com/repos/reedsfeed/Paperpals3D/git/trees/main?recursive=1"
+      }
+    }
+  ],
+  "payloadDownloads": 0,
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 76.1174566745758,
+  "protocol": "public GitHub repository search plus repository metadata and recursive file-tree metadata; no source clone or payload download; broad candidates require manual official-source, data-rights and synchronized five-view review",
+  "texas3dfrdExcluded": true,
+  "researchOnly": true
+}

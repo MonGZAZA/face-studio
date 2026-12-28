@@ -1,0 +1,47 @@
+{
+  "experiment": "agent2_wave34_crbp_public_access_metadata_audit",
+  "gpuName": "NVIDIA L4",
+  "vramGb": 22.03,
+  "sources": {
+    "project": {
+      "requestedUrl": "https://sahil301290.github.io/CRBP-3D-to-2.5D/",
+      "status": 200,
+      "finalUrl": "https://sahil301290.github.io/CRBP-3D-to-2.5D/",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=utf-8",
+      "contentLength": "11455",
+      "bodyRead": false,
+      "payloadDownloaded": false
+    },
+    "ieee_doi": {
+      "requestedUrl": "https://doi.org/10.21227/4qns-ys45",
+      "status": 200,
+      "finalUrl": "https://ieee-dataport.org/documents/colour-rendered-bosphorus-projections-database",
+      "redirectCount": 1,
+      "contentType": "text/html; charset=UTF-8",
+      "contentLength": "16913",
+      "bodyRead": false,
+      "payloadDownloaded": false
+    },
+    "ieee_dataport": {
+      "requestedUrl": "https://ieee-dataport.org/documents/colour-rendered-bosphorus-projections-database",
+      "status": 200,
+      "finalUrl": "https://ieee-dataport.org/documents/colour-rendered-bosphorus-projections-database",
+      "redirectCount": 0,
+      "contentType": "text/html; charset=UTF-8",
+      "contentLength": "16913",
+      "bodyRead": false,
+      "payloadDownloaded": false
+    }
+  },
+  "requestErrors": [
+    {
+      "source": "bosphorus_project",
+      "error": "HTTPSConnectionPool(host='bosphorus.ee.boun.edu.tr', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='bosphorus.ee.boun.edu.tr', port=443): Failed to resolve 'bosphorus.ee.boun.edu.tr' ([Errno -2] Name or service not known)\"))"
+    }
+  ],
+  "payloadDownloads": 0,
+  "researchOnly": true,
+  "runtimeSec": 6.76,
+  "scopeCaveat": "HTTP metadata does not prove dataset download eligibility or license compatibility; no image or geometry payload was read."
+}
