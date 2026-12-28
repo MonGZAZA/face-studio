@@ -46,6 +46,8 @@ export const ANGLE_SLOTS: readonly { id: SlotId; labelEn: string; labelTh: strin
   { id: 'down', labelEn: 'Down', labelTh: 'ก้มหน้า' },
 ];
 
+export interface OvalAdjust { s: number; y: number }
+
 export interface CaptureState {
   ready: boolean;
   cameraError: string | null;
@@ -162,6 +164,8 @@ export interface UseStudioEngineReturn {
   /** Video element ref attached by CaptureView. */
   videoRef: RefObject<HTMLVideoElement | null>;
   capture: CaptureState;
+  oval: OvalAdjust;
+  setOval(next: OvalAdjust): void;
   buildStatus: { phrase: string; fraction: number | null };
   model: FaceModel | null;
   metrics: PortraitMetrics | null;
@@ -189,6 +193,21 @@ export function useStudioEngine(): UseStudioEngineReturn {
   });
   const [model, setModel] = useState<FaceModel | null>(null);
   const [engineMode, setEngineMode] = useState<EngineMode>(() => getPreferredEngine());
+  const [oval, setOvalState] = useState<OvalAdjust>(() => {
+    try {
+      const raw = localStorage.getItem('chom.ovalAdjust');
+      const v = raw ? JSON.parse(raw) : null;
+      if (v && typeof v.s === 'number' && typeof v.y === 'number') {
+        return { s: Math.min(1.6, Math.max(0.6, v.s)), y: Math.min(20, Math.max(-20, v.y)) };
+      }
+    } catch { /* storage unavailable */ }
+    return { s: 1, y: 0 };
+  });
+  const setOval = useCallback((next: OvalAdjust) => {
+    const clamped = { s: Math.min(1.6, Math.max(0.6, next.s)), y: Math.min(20, Math.max(-20, next.y)) };
+    setOvalState(clamped);
+    try { localStorage.setItem('chom.ovalAdjust', JSON.stringify(clamped)); } catch { /* storage unavailable */ }
+  }, []);
 
   const [capture, setCapture] = useState<CaptureState>({
     ready: false,
@@ -235,6 +254,10 @@ export function useStudioEngine(): UseStudioEngineReturn {
     }, 1800);
     return () => window.clearTimeout(t);
   }, []);
+
+  useEffect(() => {
+    ctrlRef.current?.setGuide({ cx: 0.5, cy: 0.48 + oval.y / 100, w: 0.5 * oval.s, h: 0.68 * oval.s });
+  }, [oval]);
 
   const stopCamera = useCallback(() => {
     if (timerRef.current !== null) {
@@ -332,7 +355,7 @@ export function useStudioEngine(): UseStudioEngineReturn {
     finishingRef.current = false;
     burstRef.current.reset();
     const ctrl = new CaptureController();
-    ctrl.setGuide({ cx: 0.5, cy: 0.48, w: 0.5, h: 0.68 });
+    ctrl.setGuide({ cx: 0.5, cy: 0.48 + oval.y / 100, w: 0.5 * oval.s, h: 0.68 * oval.s });
     ctrlRef.current = ctrl;
     setCapture({
       ready: false,
@@ -648,6 +671,8 @@ export function useStudioEngine(): UseStudioEngineReturn {
     cancelConsent,
     videoRef,
     capture,
+    oval,
+    setOval,
     buildStatus,
     model,
     metrics,

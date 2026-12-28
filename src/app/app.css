@@ -298,6 +298,54 @@
 .capture-ring-svg {
   width: min(330px, 78vw);
   height: auto;
+  transition: transform 120ms var(--fs-ease);
+}
+
+.oval-adjust-pop {
+  position: absolute;
+  top: 66px;
+  right: clamp(16px, 3vw, 28px);
+  z-index: 25;
+  width: min(268px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 254, 251, 0.96);
+  color: var(--fs-ink);
+  border: 1px solid var(--fs-hairline);
+  box-shadow: var(--fs-shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.oval-adjust-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--fs-ink-2);
+}
+.oval-adjust-row strong {
+  font-family: var(--fs-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fs-mineral);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.oval-adjust-row input[type='range'] {
+  accent-color: var(--fs-mineral);
+}
+.oval-adjust-reset {
+  align-self: flex-end;
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  font-size: 11.5px;
+  color: var(--fs-mineral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 .capture-oval {
   fill: none;

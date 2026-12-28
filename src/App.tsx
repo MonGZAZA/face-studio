@@ -54,6 +54,8 @@ export default function App() {
           lang={engine.lang}
           videoRef={engine.videoRef}
           capture={engine.capture}
+          oval={engine.oval}
+          onChangeOval={engine.setOval}
           onCancel={engine.stopAndGoHome}
           onRetakeSlot={engine.retakeSlot}
           onSnapNow={engine.snapNow}

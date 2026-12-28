@@ -3,14 +3,16 @@
  * Full-bleed mirrored camera, single reactive oval + 5-segment progress arc,
  * one short human phrase, 5 tappable retake thumbnails, and one tactile shutter button.
  */
-import type { RefObject } from 'react';
+import { useState, type RefObject } from 'react';
 import type { Lang } from '../i18n';
-import { ANGLE_SLOTS, type CaptureState, type SlotId } from './useStudioEngine';
+import { ANGLE_SLOTS, type CaptureState, type OvalAdjust, type SlotId } from './useStudioEngine';
 
 export function CaptureView({
   lang,
   videoRef,
   capture,
+  oval,
+  onChangeOval,
   onCancel,
   onRetakeSlot,
   onSnapNow,
@@ -20,6 +22,8 @@ export function CaptureView({
   lang: Lang;
   videoRef: RefObject<HTMLVideoElement | null>;
   capture: CaptureState;
+  oval: OvalAdjust;
+  onChangeOval(next: OvalAdjust): void;
   onCancel(): void;
   onRetakeSlot(slot: SlotId): void;
   onSnapNow(): void;
@@ -27,6 +31,7 @@ export function CaptureView({
   onUploadFallback(): void;
 }) {
   const th = lang === 'th';
+  const [adjustOpen, setAdjustOpen] = useState(false);
   const filledCount = ANGLE_SLOTS.filter((s) => capture.filledSlots[s.id]).length;
   const ringRadius = 148;
   const circumference = 2 * Math.PI * ringRadius;
@@ -44,8 +49,47 @@ export function CaptureView({
         <span className="capture-counter">
           {filledCount} / 5
         </span>
-        <span className="top-bar__spacer" />
+        <button
+          type="button"
+          className={`bar-chip${adjustOpen ? ' is-on' : ''}`}
+          aria-expanded={adjustOpen}
+          onClick={() => setAdjustOpen((o) => !o)}
+        >
+          {th ? 'ปรับกรอบ' : 'Adjust frame'}
+        </button>
       </header>
+
+      {adjustOpen && !capture.cameraError && (
+        <div className="oval-adjust-pop" role="dialog" aria-label={th ? 'ปรับขนาดและความสูงของกรอบ' : 'Adjust frame size and height'}>
+          <label className="oval-adjust-row">
+            <span>{th ? 'ขนาดกรอบ' : 'Size'}</span>
+            <input
+              type="range"
+              min={0.6}
+              max={1.6}
+              step={0.05}
+              value={oval.s}
+              onChange={(e) => onChangeOval({ ...oval, s: Number(e.target.value) })}
+            />
+            <strong>{Math.round(oval.s * 100)}%</strong>
+          </label>
+          <label className="oval-adjust-row">
+            <span>{th ? 'ความสูง' : 'Height'}</span>
+            <input
+              type="range"
+              min={-20}
+              max={20}
+              step={1}
+              value={oval.y}
+              onChange={(e) => onChangeOval({ ...oval, y: Number(e.target.value) })}
+            />
+            <strong>{oval.y > 0 ? `+${oval.y}` : oval.y}%</strong>
+          </label>
+          <button type="button" className="oval-adjust-reset" onClick={() => onChangeOval({ s: 1, y: 0 })}>
+            {th ? 'รีเซ็ตกรอบ' : 'Reset frame'}
+          </button>
+        </div>
+      )}
 
       {capture.cameraError ? (
         <div className="capture-error-card" role="alert">
@@ -58,7 +102,11 @@ export function CaptureView({
         <>
           {/* Single reactive Face-ID ring anchored over the live face */}
           <div className="capture-ring-wrap" aria-hidden="true">
-            <svg viewBox="0 0 340 380" className="capture-ring-svg">
+            <svg
+              viewBox="0 0 340 380"
+              className="capture-ring-svg"
+              style={{ transform: `translateY(${oval.y}%) scale(${oval.s})` }}
+            >
               <ellipse
                 cx="170" cy="190" rx="116" ry="150"
                 className={`capture-oval${capture.aligned ? ' is-aligned' : capture.tooClose ? ' is-warn' : ''}`}
