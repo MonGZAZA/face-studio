@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 48 completed at 2026-12-28T03:51:39Z; NVIDIA L4 22.03 GB; worker idle",
+  "lastVerifiedBridgeStatus": "Heartbeat stale since 2026-12-28T03:52:39Z; queue contains agent2 Wave 49 job; no done record or result found at 2026-12-28T03:55Z",
   "activeJobId": null,
   "currentWave": 49,
   "currentExperiment": "Wave 49: correlate per-marker 3DWF correction gains with observable view pose, normalized scale and landmark quality summaries; use external targets only for post-hoc analysis, then define any challenger for RDF-only grouped evaluation",
-  "experimentStatus": "WAVE48: ALWAYS-ON CORRECTION IMPROVED 90/92 3DWF SUBJECTS; ALL FIVE MARKERS SIGNIFICANTLY IMPROVED; MARKER 5 WEAKEST; RESEARCH ONLY; GOAL ACTIVE",
+  "experimentStatus": "WAVE49 SCRIPT SUBMITTED; GPU JOB REMAINS QUEUED; COLAB L4 HEARTBEAT STALE; WAITING FOR USER TO RESTART WORKER; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -5347,5 +5347,6 @@
       "finalFlips": 0,
       "claimBoundary": "synthetic replay of fixed source photos, not captured phone video; MediaPipe CPU inside Colab; L4 CUDA for scan and topology; external 3DWF was fixed-five only"
     }
-  }
+  },
+  "queuedJobId": "20261228_035338_agent2_wave49_marker_signal_associations"
 }
