@@ -409,3 +409,7 @@ Quality-weighted D-optimal subset selection improved RDF-232 whole/scan over geo
 ## Wave 23: Unweighted D-optimal selector
 
 D-optimal and geometry-only condition selected identical subsets for every identity. On RDF-232, D-optimal minus random whole/scan error was +0.510/+0.856 mm at 3 views and +0.198/+0.448 mm at 4 views. Both were worse than full five views on whole/nose/scan. Locked RDF-11 scan also favored random; external 3DWF was borderline at 3 views and inconclusive at 4. Zero final flips. No promotion. Job `20261228_003219_agent2_wave23_doptimal_selector`; detailed result in `agent2_wave23_doptimal_selector_result.json`.
+
+## Wave 24: 30-frame synthetic sweep with Wave 18 eye fallback
+
+Recovered iris landmarks by rerunning MediaPipe on Wave 5’s exact selected frames; first-468 landmark parity was exactly 0.0 px. With the Wave 18 eye-distance fallback, condition-selected views on RDF-232 beat uniform by −2.503/−2.438/−1.989 mm whole/nose/scan; determinant views beat uniform on nose/scan but not whole. Locked RDF-11 intervals crossed zero for condition vs uniform across all listed metrics. External fixed-five 3DWF surface distance improved −0.355 pp IOD. All 1,642 final meshes had zero flips. Sweep is synthetic, not phone video; MediaPipe CPU, topology/scan on L4 CUDA. No promotion before stronger locked and real-video evidence. Jobs: `20261228_010214_agent2_wave24_temporal_sweep_eye_fallback_r3`, `20261228_011039_agent2_wave24_sweep_finalize`.

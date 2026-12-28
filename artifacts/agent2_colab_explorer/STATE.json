@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 23 completed successfully on NVIDIA L4 22.03 GB at 2026-12-28T00:40:27Z; worker status to be checked before next submit",
+  "lastVerifiedBridgeStatus": "Wave 24 finalization completed on NVIDIA L4 22.03 GB at 2026-12-28T01:12:19Z; worker status to be checked before next submit",
   "activeJobId": null,
-  "currentWave": 24,
-  "currentExperiment": "revisit the synthetic 30-frame sweep policies with the frozen Wave18 correction; directly compare sequential D-optimal/condition selection, uniform selection, and full active-policy outputs on RDF232, then evaluate the frozen comparison on locked RDF11 and external 3DWF",
-  "experimentStatus": "WAVE23_DOPTIMAL_IDENTICAL_TO_GEOMETRY_CONDITION; BOTH_WORSE_THAN_RANDOM_AND_FULL5_ON_RDF232; ZERO_FINAL_FLIPS",
+  "currentWave": 25,
+  "currentExperiment": "perform five-fold RDF232 GroupKFold out-of-fold selection among the frozen Wave5 uniform, determinant, and condition temporal policies using training-only paired whole/nose/exact-scan CI gates; evaluate the frozen modal policy once on locked RDF11 and preserve fixed-five external 3DWF evaluation",
+  "experimentStatus": "WAVE24_CONDITION_POLICY_LARGE_RDF232_GAIN_VS_UNIFORM; RDF11_UNCERTAIN; 3DWF_FIXED5_GAIN; ZERO_FINAL_FLIPS; SYNTHETIC_SWEEP",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -54,7 +54,8 @@
     "agent2_wave20_condition_number_view_selection_with_wave18_eye_fallback: condition-number selected 3/4-view subsets; Wave18 correction improved matched off-mode in RDF232, locked RDF11 and external 3DWF; all 670 final meshes zero flips; selection itself not compared to random or 5-view reference; Node/Vite pair p95 111.29ms",
     "agent2_wave21_condition_vs_random_and_full5_with_wave18_fallback: 3/4 view geometric selector compared against deterministic random and full-five; RDF232 selector worse than random and full5 on whole/nose/scan; locked same direction but wider CIs; 3DWF favored condition only at 3 views and was inconclusive at 4; zero final flips; pair Node/Vite L4 p95 137.90ms",
     "agent2_wave22_quality_weighted_condition_selector_with_wave18_fallback: quality-weighted D-optimal eye-open/agreement proxy beat geometry-only on RDF232 whole/scan, did not beat random or full-five, external 3DWF regressed vs random/full5; locked RDF11 inconclusive; zero final flips; pair Node/Vite L4 p95 137.31ms",
-    "agent2_wave23_doptimal_selector_with_wave18_fallback: D-optimal and condition selectors selected identical subsets; RDF232 both worse than random and full-five on whole/scan; locked RDF11 scan favored random; external 3DWF only borderline 3-view difference; zero final flips; pair Node/Vite L4 p95 137.66ms"
+    "agent2_wave23_doptimal_selector_with_wave18_fallback: D-optimal and condition selectors selected identical subsets; RDF232 both worse than random and full-five on whole/scan; locked RDF11 scan favored random; external 3DWF only borderline 3-view difference; zero final flips; pair Node/Vite L4 p95 137.66ms",
+    "agent2_wave24_30frame_sweep_with_wave18_iris_fallback: exact Wave5 selected-frame MediaPipe re-detection, 0.0px parity; synthetic RDF232 condition policy beat uniform candidate whole/nose/scan by -2.503/-2.438/-1.989mm; determinant beat uniform on nose/scan not whole; locked RDF11 policy intervals crossed zero; fixed-five external 3DWF surface -0.355 pp IOD; all 1642 final meshes zero flips; not real phone video; no promotion"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -5261,6 +5262,73 @@
         "p50": 109.474,
         "p95": 137.659
       }
+    }
+  },
+  "wave24Experiments": {
+    "agent2_wave24_30frame_sweep_with_wave18_iris_fallback": {
+      "status": "SYNTHETIC_CONDITION_POLICY_LARGE_RDF232_GAIN; LOCKED_RDF11_UNCERTAIN; EXTERNAL_FIXED5_GAIN; ZERO_FINAL_FLIPS; NO_PROMOTION",
+      "result": "artifacts/agent2_colab_explorer/agent2_wave24_temporal_sweep_eye_fallback_result.json",
+      "script": "research/agent2_wave24_temporal_sweep_eye_fallback_l4.py",
+      "finalizer": "research/agent2_wave24_sweep_finalize_l4.py",
+      "successfulJobs": [
+        "20261228_010214_agent2_wave24_temporal_sweep_eye_fallback_r3",
+        "20261228_011039_agent2_wave24_sweep_finalize"
+      ],
+      "runtimeSec": 360.93,
+      "selectedLandmarkParityMaxAbsPx": 0.0,
+      "wave5OffReplayMaxAbsDifference": 0.0,
+      "externalB0OffParityMaxAbs": 0.0,
+      "rdf232ConditionMinusUniformCandidate": {
+        "wholeMm": [
+          -2.5026,
+          -2.9277,
+          -2.088
+        ],
+        "noseMm": [
+          -2.4379,
+          -2.8653,
+          -2.0101
+        ],
+        "exactScanMm": [
+          -1.9893,
+          -2.3274,
+          -1.6534
+        ],
+        "refRatioApePp": [
+          -1.0082,
+          -1.6774,
+          -0.3555
+        ],
+        "baryRefApePp": [
+          -0.6174,
+          -1.2227,
+          -0.0215
+        ]
+      },
+      "lockedRdf11ConditionMinusUniformCandidate": {
+        "wholeMm": [
+          -1.9117,
+          -4.7163,
+          0.6063
+        ],
+        "noseMm": [
+          -1.1017,
+          -4.0417,
+          1.684
+        ],
+        "exactScanMm": [
+          -1.6694,
+          -3.8694,
+          0.2344
+        ]
+      },
+      "external3dwfFixedFiveViewSurfaceDeltaPpIod": [
+        -0.355001,
+        -0.394698,
+        -0.315159
+      ],
+      "finalFlips": 0,
+      "claimBoundary": "synthetic replay of fixed source photos, not captured phone video; MediaPipe CPU inside Colab; L4 CUDA for scan and topology; external 3DWF was fixed-five only"
     }
   }
 }
