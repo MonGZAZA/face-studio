@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 18 completed successfully on NVIDIA L4 22.03 GB at 2026-12-27T23:59:26Z; worker status to be checked before next submit",
+  "lastVerifiedBridgeStatus": "Wave 19 completed successfully on NVIDIA L4 22.03 GB at 2026-12-28T00:05:30Z; worker status to be checked before next submit",
   "activeJobId": null,
-  "currentWave": 19,
-  "currentExperiment": "nested RDF-232 test of reducing the one-eye iris-distance fallback according to bilateral eyelid-aperture agreement; evaluate the frozen selected blend on locked RDF-11 and external 3DWF",
-  "experimentStatus": "WAVE18_ALL_FOLDS_SELECTED_MORE_OPEN_EYE_FALLBACK_BETA_1; MODEST_GAIN_VS_BILATERAL; ZERO_FINAL_FLIPS; RESEARCH_ONLY",
+  "currentWave": 20,
+  "currentExperiment": "test whether a five-view condition-number selector can improve practical selection efficiency when paired with the Wave 18 more-open-eye distance fallback; preserve subject-group training selection and locked RDF-11/external 3DWF boundaries",
+  "experimentStatus": "WAVE19_ALL_FOLDS_SELECTED_MAX_DISAGREEMENT_WEIGHT; WEAKER_THAN_WAVE18_FULL_FALLBACK; ZERO_FINAL_FLIPS; RESEARCH_ONLY",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -49,7 +49,8 @@
     "agent2_wave15_nested_iris_distance_shrinkage: five RDF-232 outer subject folds selected alpha=0 of {0,.25,.5,.75,1} using train-only strict whole/nose/scan upper-CI gate; OOF alpha0 whole/nose/scan/refRatio/baryRef improved; locked RDF-11 whole/nose/scan/refRatio improved and baryRef inconclusive; 3DWF external alpha0 improved surface by -0.353 pp IOD, shrinkage monotonically weakened gain; 0 final flips; p95 69.98ms Node/Vite L4 host, not browser/mobile",
     "agent2_wave16_nested_mad_distance_winsorization: five RDF-232 subject folds selected no clipping from MAD caps 1,1.5,2,3,none under train-only strict whole/nose/scan CI gate; clipped variants slightly attenuated train improvement; locked RDF-11 and external 3DWF evaluated at no clipping; zero final flips; Node/Vite L4 host p95 70.17ms, not browser/mobile",
     "agent2_wave17_nested_bilateral_iris_distance_blend: five RDF-232 subject folds selected beta=0 (existing bilateral harmonic distance); arithmetic per-eye blend slightly attenuated RDF-232 gains; locked RDF-11 baryRef inconclusive; external 3DWF essentially unchanged; zero final flips; Node/Vite L4 host p95 70.31ms, not browser/mobile",
-    "agent2_wave18_nested_more_open_eye_distance_fallback: all five RDF-232 folds selected beta=1, estimate from larger-eyelid-aperture eye; modest whole/scan/ref gains vs bilateral Wave17; locked RDF-11 baryRef inconclusive; external 3DWF surface -0.355 pp IOD; zero final flips; Node/Vite L4 host p95 70.56ms, not browser/mobile"
+    "agent2_wave18_nested_more_open_eye_distance_fallback: all five RDF-232 folds selected beta=1, estimate from larger-eyelid-aperture eye; modest whole/scan/ref gains vs bilateral Wave17; locked RDF-11 baryRef inconclusive; external 3DWF surface -0.355 pp IOD; zero final flips; Node/Vite L4 host p95 70.56ms, not browser/mobile",
+    "agent2_wave19_nested_aperture_disagreement_weighted_fallback: all five RDF-232 folds chose beta=1 maximum disagreement weighting; OOF near Wave17 and weaker than Wave18 ungated eye fallback; locked RDF-11 baryRef inconclusive; external 3DWF -0.353 pp IOD; zero final flips; Node/Vite L4 host p95 70.63ms, not browser/mobile"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -4908,6 +4909,58 @@
         -0.355001,
         -0.394698,
         -0.315159
+      ]
+    }
+  },
+  "wave19Experiments": {
+    "agent2_wave19_nested_aperture_disagreement_weighted_fallback": {
+      "status": "ALL_FOLDS_SELECTED_MAX_DISAGREEMENT_WEIGHT; WEAKER_THAN_WAVE18_FULL_FALLBACK; ZERO_FINAL_FLIPS; RESEARCH_ONLY",
+      "selectedBeta": 1,
+      "selectedOnlyFromRdf232": true,
+      "result": "artifacts/agent2_colab_explorer/agent2_wave19_aperture_disagreement_result.json",
+      "script": "research/agent2_wave19_aperture_disagreement_l4.py",
+      "successfulJobId": "20261228_000139_agent2_wave19_aperture_disagreement",
+      "runtimeSec": 210.96,
+      "runtimeMsRdf232SelectedBeta": {
+        "p50": 68.489,
+        "p95": 70.634,
+        "browserOrMobileMeasured": false
+      },
+      "oofDeltasVsB0": {
+        "wholeMm": [
+          -0.800487,
+          -0.851729,
+          -0.749294
+        ],
+        "noseMm": [
+          -0.537464,
+          -0.672442,
+          -0.400917
+        ],
+        "exactScanMm": [
+          -0.999441,
+          -1.060804,
+          -0.93742
+        ],
+        "refRatioApePp": [
+          -1.061569,
+          -1.209022,
+          -0.905915
+        ],
+        "baryRefApePp": [
+          -0.462186,
+          -0.631523,
+          -0.284264
+        ]
+      },
+      "lockedRdf11BaryRefCi95Pp": [
+        -1.27958,
+        0.246218
+      ],
+      "external3dwfSurfaceDeltaPercentIod": [
+        -0.353097,
+        -0.392169,
+        -0.313909
       ]
     }
   }

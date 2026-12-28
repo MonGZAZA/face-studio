@@ -483,3 +483,13 @@ Locked RDF-11 β=1 deltas were −0.846 mm whole [−0.951, −0.733], −0.712 
 Selected β=1 one-pass JS timing was p50 68.66 ms and p95 70.56 ms on the Colab L4 Node/Vite host; browser/mobile timing remains unmeasured. No product code changed.
 
 Result: `agent2_wave18_bilateral_iris_result.json`; code: `research/agent2_wave18_eye_open_fallback_l4.py`; successful L4 job `20261227_235534_agent2_wave18_eye_open_fallback` (213.41 s).
+
+## Wave 19: Aperture-disagreement-weighted fallback (2026-12-28)
+
+Tested whether the Wave 18 larger-aperture-eye fallback should be weighted per view by normalized left/right eyelid-aperture disagreement, `abs(aL-aR)/(aL+aR)`, with a maximum fallback multiplier β ∈ {0, 0.25, 0.5, 0.75, 1}. Nested selection again used five RDF-232 subject-group folds and training-only whole/nose/exact-scan paired-bootstrap upper-CI-below-zero gates. The selected setting was evaluated on locked RDF-11 and evaluation-only 3DWF. Exact default-prior `fuseShape`, 10,000 paired subject bootstrap resamples, and cached B0 topology guards were used; zero final flips across all cohorts.
+
+All five folds chose **β=1**, but this means maximum disagreement weighting, not a full one-eye estimate on every view. RDF-232 OOF deltas were −0.800 mm whole RMSE [−0.852, −0.749], −0.537 mm nose [−0.672, −0.401], −0.999 mm exact scan [−1.061, −0.937], −1.062 pp `refRatio` APE [−1.209, −0.906], and −0.462 pp `baryRef` APE [−0.632, −0.284]. These are close to Wave 17 and weaker than Wave 18’s fixed full fallback (whole −0.814 mm; scan −1.023 mm). The disagreement gate did not improve the candidate.
+
+Locked RDF-11 β=1 had whole/nose/scan deltas −0.840/−0.724/−1.050 mm; `refRatio` APE −1.239 pp. `baryRef` remained inconclusive at −0.505 pp [−1.280, +0.246]. External 3DWF surface distance improved −0.353 pp IOD [−0.392, −0.314], marginally weaker than Wave 18’s −0.355 pp. Selected β=1 host timing was p50 68.49 ms and p95 70.63 ms on L4 Node/Vite, not browser/mobile timing. Keep Wave 18 as the better evaluated fallback; no product code changed.
+
+Result: `agent2_wave19_aperture_disagreement_result.json`; code: `research/agent2_wave19_aperture_disagreement_l4.py`; successful L4 job `20261228_000139_agent2_wave19_aperture_disagreement` (210.96 s).
