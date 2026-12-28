@@ -1,0 +1,9 @@
+# Wave 52: External comparator input and checkpoint provenance
+
+Job `20261228_051324_agent2_wave52_baseline_provenance` completed on Colab NVIDIA L4 for 92 evaluation-only 3DWF identities. The prior comparator script `scripts/agent2_colab/score_3dwf_l4.py` loads landmarks from `five_view_auxiliary_478.npz`, B0 from `agent2_3dwf_fuseshape_inputs.npz`, and frozen research checkpoint `artifacts/cgf_v9_checkpoints/CGF-v9-Full.pt`. Wave 24 instead uses `agent2_wave1_flip_tta_3dwf_landmarks.npz` (`raw_l4`) and its `agent2_wave1_flip_tta_3dwf_fuseshape.npz` (`raw_b0`).
+
+The two B0 meshes differ for all 92 subjects by more than 1e-4 in at least one vertex. Their mean Euclidean vertex difference is 0.01368 native fusion-coordinate units, median 0.00925, p95 0.04008, maximum 0.33995; max absolute coordinate difference is 0.32449. No physical conversion is assumed. Input landmark arrays also differ: mean absolute coordinate difference 0.0000889, max 0.01972; dimensions match in every view. These differences establish distinct inputs but do not isolate their individual causal effect on final scores.
+
+Current repository production loader `src/reconstruct/cgfProduction.ts` points to `models/cgf-net-v11.2.meta.json` and `models/cgf-net-v11.2.bin`. The saved Wave 51 comparator is CGF-v9, so **Wave 51 is not a comparison with the current configured v11.2 production model**. The earlier report's unverified checkpoint caveat is resolved by source inspection.
+
+A controlled comparison requires executing the configured v11.2 browser model and the correction on the same 3DWF inputs and fusion base, with the topology guard and identical scoring. 3DWF remains evaluation-only; no selection or fitting on its targets. This audit is descriptive and adds no accuracy claim. Artifacts: `research/agent2_wave52_baseline_provenance_l4.py` and `artifacts/agent2_colab_explorer/agent2_wave52_baseline_provenance_result.json`.

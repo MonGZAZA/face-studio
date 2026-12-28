@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 51 completed 2026-12-28T05:12:16Z; NVIDIA L4 22.03 GB",
+  "lastVerifiedBridgeStatus": "Wave52 completed 2026-12-28T05:13:57Z; NVIDIA L4 22.03GB",
   "activeJobId": null,
-  "currentWave": 52,
-  "currentExperiment": "Wave 52: audit provenance of cached 3DWF comparator inputs and checkpoint identities, quantify B0 differences, and establish whether a controlled CGF comparison is feasible without fitting on external data",
-  "experimentStatus": "WAVE51: PAIRED EXTERNAL COMPARATOR SCORED; BASELINE INPUT MISMATCH AND PRODUCTION CHECKPOINT IDENTITY UNVERIFIED; NO PROMOTION; GOAL ACTIVE",
+  "currentWave": 53,
+  "currentExperiment": "Wave 53: evaluate feasibility of running configured v11.2 browser production model and perspective correction on identical 3DWF inputs and common B0; preserve 3DWF evaluation-only and report topology and paired bootstrap",
+  "experimentStatus": "WAVE52: ALL 92 BASELINES DIFFER; PRODUCTION LOADER CONFIGURED V11.2 WHILE WAVE51 USED RESEARCH V9; NO PRODUCTION CLAIM; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -82,7 +82,8 @@
     "agent2_wave48_3dwf_marker_effect: fixed-five perspective correction vs B0 on 92 evaluation-only identities; mean -0.3550 pp IOD [-0.3946,-0.3157], 90 wins/2 losses; all five marker means CIs below zero, marker5 -0.1479 [-0.2131,-0.0815] with 57/35 wins/losses; both directional Chamfer components improved; zero flips; L4 job 20261228_035050_agent2_wave48_3dwf_marker_effect",
     "Wave49 matched marker IDs, 45 exploratory associations, n=3\u201392, marker5 IOD rho .086 n57; zero retained flips; invalidated Wave48 position-based marker-specific claims; L4 job 20261228_050544_agent2_wave49_marker_signal_retry2",
     "Wave50 corrected per-marker grouping by actual target marker ID; n=3\u201392; marker5 -0.084 pp IOD [-0.159,-0.006] n57; 90/92 subject-average wins; 10000 paired bootstrap; zero flips; job 20261228_050729_agent2_wave50_marker_effect_corrected",
-    "Wave51 correction vs cached frozen CGF-v9 on 92 3DWF subjects: -1.784 pp IOD [-1.978,-1.586], 86 wins; comparator and Wave24 B0 max coordinate difference .32449, different input pipelines, production checkpoint identity unverified; zero flips; paired bootstrap 10000; L4 job 20261228_051100_agent2_wave51_cgf_external_comparison_retry1"
+    "Wave51 correction vs cached frozen CGF-v9 on 92 3DWF subjects: -1.784 pp IOD [-1.978,-1.586], 86 wins; comparator and Wave24 B0 max coordinate difference .32449, different input pipelines, production checkpoint identity unverified; zero flips; paired bootstrap 10000; L4 job 20261228_051100_agent2_wave51_cgf_external_comparison_retry1",
+    "Wave52 provenance: cached comparator and Wave24 3DWF landmark arrays differ; B0 differs on all 92 subjects (mean vertex difference .01368 native units, max coordinate .32449); configured production loader v11.2 vs Wave51 research v9; no production claim; L4 job 20261228_051324_agent2_wave52_baseline_provenance"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -97,7 +98,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_051100_agent2_wave51_cgf_external_comparison_retry1",
+  "successfulJobId": "20261228_051324_agent2_wave52_baseline_provenance",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,

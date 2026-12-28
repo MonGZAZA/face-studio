@@ -515,3 +515,7 @@ Markers 1–9 have 92, 84, 75, 84, 57, 31, 26, 8 and 3 subjects. Marker 5 correc
 ## Wave 51: 3DWF comparison with saved frozen CGF-v9
 
 Wave24 correction minus saved CGF-v9 symmetric Chamfer/IOD −1.784 pp [−1.978,−1.586], 86/92 wins, paired subjects. The comparator and Wave24 B0 meshes differ by max 0.32449 coordinate units; inputs and pipelines are not controlled, and cached CGF-v9 identity as current production is unverified. Separate B0 orientation references, zero retained flips. Auxiliary evaluation only; no promotion. Job `20261228_051100_agent2_wave51_cgf_external_comparison_retry1`. Full table: `docs/AGENT2_WAVE51_CGF_EXTERNAL_COMPARISON.md`.
+
+## Wave 52: Baseline and checkpoint provenance
+
+The 3DWF cached comparator and Wave24 input landmarks differ, and B0 meshes differ in all 92 subjects (mean vertex distance 0.01368 native units; max absolute coordinate difference 0.32449). The repository production loader points to v11.2, while Wave51 used saved v9 research weights; Wave51 is not a current-production comparison. Descriptive audit only; no promotion. Job `20261228_051324_agent2_wave52_baseline_provenance`. See `docs/AGENT2_WAVE52_BASELINE_PROVENANCE.md`.

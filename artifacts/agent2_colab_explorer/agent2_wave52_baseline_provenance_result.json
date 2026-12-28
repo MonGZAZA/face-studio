@@ -1,0 +1,34 @@
+{
+  "experiment": "agent2_wave52_baseline_provenance",
+  "subjects": 92,
+  "meshCoordinateUnits": "native fusion coordinates; no conversion assumed",
+  "baselineVertexDifference": {
+    "mean": 0.013678333952379844,
+    "median": 0.009247023146599531,
+    "p95": 0.04007681831717491,
+    "max": 0.33994871377944946
+  },
+  "subjectsWithMeshDifferenceOver1e-4": 92,
+  "baselineMaxAbsoluteCoordinateDifference": 0.3244912326335907,
+  "landmarkAbsoluteDifference": {
+    "mean": 8.891328629634345e-05,
+    "median": 4.363059997558594e-05,
+    "p95": 0.0002788898564176634,
+    "max": 0.019717693328857422
+  },
+  "landmarkXyDifference": {
+    "mean": 0.00014544906143590917,
+    "median": 7.956807166920044e-05,
+    "p95": 0.0004284124821424482,
+    "max": 0.020051443949341774
+  },
+  "viewSizeMismatchCount": 0,
+  "rawInputDtypes": [
+    "float32",
+    "float32"
+  ],
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 2.23,
+  "evaluationOnly": true,
+  "scopeCaveat": "Descriptive provenance audit only; no fitting, no metric conversion, no production-model accuracy conclusion."
+}

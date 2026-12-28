@@ -1,3 +1,5 @@
+**Wave 52 correction:** the configured production loader uses v11.2; the Wave 51 cached v9 comparator is not that configured production model. See `docs/AGENT2_WAVE52_BASELINE_PROVENANCE.md`.
+
 # Wave 51: 3DWF correction versus frozen comparators
 
 Job `20261228_051100_agent2_wave51_cgf_external_comparison_retry1` scored the Wave24 correction and cached frozen comparator meshes on the same 92 evaluation-only 3DWF identities, five registered clouds, 3D anchors, and sampling seeds. The table reports correction minus comparator; negative means lower symmetric Chamfer normalized by IOD. CIs use 10,000 paired subject-bootstrap samples.
