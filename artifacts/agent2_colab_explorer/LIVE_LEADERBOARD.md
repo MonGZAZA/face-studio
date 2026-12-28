@@ -527,3 +527,7 @@ On 92 evaluation-only 3DWF subjects, actual configured v11.2 browser entry point
 ## Wave 54: Descriptive static RDF-11 v11.2 comparison
 
 Same five views/RGB and B0, configured v11.2 vs perspective correction, after the same topology guard; 11 subjects, base parity 0, fallback 0, retained flips 0. Correction minus v11.2 whole −0.100 mm [−0.618,+0.373], nose −0.455 [−0.884,−0.024], exact scan −0.177 [−0.679,+0.327]; refRatioApe, baryRefApe and tgtRatio intervals crossed zero. The historical v11.2 audit used RDF-11 for validation/selection, so this is descriptive rather than an independent blind holdout. No promotion. Job `20261228_051938_agent2_wave54_rdf11_static_v112`; see `docs/AGENT2_WAVE54_RDF11_STATIC_V112.md`.
+
+## Wave 55: Guarded v11.2-architecture OOF rerun
+
+Five subject-disjoint folds cover RDF-232 exactly once. Internal stage-relative flip report was zero, but independent B0-relative audit found 216 flips across 80 subjects; guard reduced retained flips to zero (96.47% mean displacement retention). Guarded OOF vs cached original-view B0: whole −4.711 mm [−4.907,−4.515], nose −2.224 [−2.361,−2.090], exact scan −5.914 [−6.117,−5.711], 10,000 paired subject bootstrap. These are research fold reruns, not deployed full-data binary, and no same-view correction comparison has been run. See `docs/AGENT2_WAVE55_V112_OOF_FOLDS.md`.

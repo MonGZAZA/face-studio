@@ -1,0 +1,52 @@
+{
+  "experiment": "agent2_wave55_fold_integrity",
+  "subjects": 232,
+  "folds": [
+    {
+      "fold": 1,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "internalReportedFlips": 0,
+      "independentB0RelativeFlips": 41,
+      "subjectsWithFlips": 12
+    },
+    {
+      "fold": 2,
+      "trainSubjects": 185,
+      "heldoutSubjects": 47,
+      "internalReportedFlips": 0,
+      "independentB0RelativeFlips": 43,
+      "subjectsWithFlips": 19
+    },
+    {
+      "fold": 3,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "internalReportedFlips": 0,
+      "independentB0RelativeFlips": 60,
+      "subjectsWithFlips": 18
+    },
+    {
+      "fold": 4,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "internalReportedFlips": 0,
+      "independentB0RelativeFlips": 51,
+      "subjectsWithFlips": 20
+    },
+    {
+      "fold": 5,
+      "trainSubjects": 186,
+      "heldoutSubjects": 46,
+      "internalReportedFlips": 0,
+      "independentB0RelativeFlips": 21,
+      "subjectsWithFlips": 11
+    }
+  ],
+  "subjectsCoveredExactlyOnce": true,
+  "independentB0RelativeFlips": 216,
+  "meanWholeRmseMmUnrepaired": 5.517590558734433,
+  "comparisonCaveat": "Independent B0-relative flips may differ from internal stage1-relative guard; repair required before any scored mesh is retained. OOF model reruns are not full-data deployed binary.",
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 0.147
+}

@@ -730,3 +730,8 @@ Compared the actual configured v11.2 browser entry point to Wave24 correction on
 ## Wave 54: Descriptive RDF-11 comparison
 
 On 11 static common-input subjects, correction minus guarded v11.2 nose error was −0.455 mm [−0.884,−0.024]; whole and exact scan intervals crossed zero. Baseline parity exact, zero model fallbacks and retained flips. Existing v11.2 development used RDF-11 validation and selection, so it is not an independent blind holdout. See `docs/AGENT2_WAVE54_RDF11_STATIC_V112.md`.
+
+
+## Wave 55: v11.2 architecture OOF rerun
+
+Saved five subject-disjoint fold checkpoints and held-out meshes. Independent B0-relative audit found 216 flips despite zero internally reported; guard repaired all. Guarded OOF improved against its cached original-view B0 on whole/nose/scan. Fold reruns are not the deployed binary and do not yet compare correction on the same views. See `docs/AGENT2_WAVE55_V112_OOF_FOLDS.md`.

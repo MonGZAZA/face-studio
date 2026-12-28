@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave54 completed 2026-12-28T05:20:28Z; NVIDIA L4 22.03GB",
+  "lastVerifiedBridgeStatus": "Wave55 guarded metrics completed 2026-12-28T05:29:05Z; NVIDIA L4 22.03GB",
   "activeJobId": null,
-  "currentWave": 55,
-  "currentExperiment": "Wave 55: identify and prepare subject-disjoint RDF-232 v11.2 fold checkpoints or an independent external cohort; verify provenance before claiming out-of-fold comparison",
-  "experimentStatus": "WAVE54: STATIC RDF11 DESCRIPTIVE COMPARISON COMPLETE; HISTORICAL V11.2 SELECTION USED RDF11, SO NOT INDEPENDENT; RDF232 OOF STILL OPEN; GOAL ACTIVE",
+  "currentWave": 56,
+  "currentExperiment": "Wave 56: generate Wave24 correction on the same original RDF-232 cached five-view landmarks; verify exact B0 parity against the fold-model cache, guard both and evaluate paired OOF correction versus v11.2 architecture on whole/nose/exact scan and separate ratios",
+  "experimentStatus": "WAVE55: FIVE FOLD CHECKPOINTS AND OOF MESHES SAVED; 216 B0-RELATIVE FLIPS REPAIRED TO ZERO; SAME-VIEW CORRECTION COMPARISON STILL OPEN; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -85,7 +85,8 @@
     "Wave51 correction vs cached frozen CGF-v9 on 92 3DWF subjects: -1.784 pp IOD [-1.978,-1.586], 86 wins; comparator and Wave24 B0 max coordinate difference .32449, different input pipelines, production checkpoint identity unverified; zero flips; paired bootstrap 10000; L4 job 20261228_051100_agent2_wave51_cgf_external_comparison_retry1",
     "Wave52 provenance: cached comparator and Wave24 3DWF landmark arrays differ; B0 differs on all 92 subjects (mean vertex difference .01368 native units, max coordinate .32449); configured production loader v11.2 vs Wave51 research v9; no production claim; L4 job 20261228_051324_agent2_wave52_baseline_provenance",
     "Wave53 actual configured browser v11.2 vs Wave24 correction on identical 3DWF 92x5 RGB/landmark inputs and B0 (max diff 0); no production fallback; guard leaves zero flips (29 v11.2,20 correction pre-guard); correction -0.2821 pp IOD [-0.3245,-0.2393] vs v11.2, 83/92 wins; 10000 paired bootstrap; external auxiliary only; L4 job 20261228_051556_agent2_wave53_v112_common_input",
-    "Wave54 descriptive 11-subject static RDF11 common-input v11.2 vs correction, zero B0 difference/fallback/retained flips; correction minus v11.2 nose -0.455 mm [-0.884,-0.024], whole/scan CIs cross zero; historical RDF11 validation/selection means not independent; 10000 paired bootstrap; job 20261228_051938_agent2_wave54_rdf11_static_v112"
+    "Wave54 descriptive 11-subject static RDF11 common-input v11.2 vs correction, zero B0 difference/fallback/retained flips; correction minus v11.2 nose -0.455 mm [-0.884,-0.024], whole/scan CIs cross zero; historical RDF11 validation/selection means not independent; 10000 paired bootstrap; job 20261228_051938_agent2_wave54_rdf11_static_v112",
+    "Wave55 v11.2 architecture subject-disjoint five-fold rerun, 232 subjects exactly once, checkpoints saved; independent B0-relative audit found 216 flips on 80 subjects despite internal zero; guard repaired to zero, mean retention .9647; OOF vs same B0 whole -4.711 [-4.907,-4.515], nose -2.224 [-2.361,-2.090], exact scan -5.914 [-6.117,-5.711] mm; 10000 paired bootstrap; not deployed full-data checkpoint or paired correction result; job 20261228_052818_agent2_wave55_guarded_oof_metrics"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -100,7 +101,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_051938_agent2_wave54_rdf11_static_v112",
+  "successfulJobId": "20261228_052818_agent2_wave55_guarded_oof_metrics",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,

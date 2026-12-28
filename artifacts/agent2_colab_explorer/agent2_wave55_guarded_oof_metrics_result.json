@@ -1,0 +1,90 @@
+{
+  "experiment": "agent2_wave55_guarded_oof_metrics",
+  "subjects": 232,
+  "protocol": "subject-disjoint five-fold v11.2 architecture rerun, fixed cached original five-view inputs; independent B0-relative topology guard; paired 10000-subject-bootstrap metrics versus same B0",
+  "metrics": {
+    "whole": {
+      "meanCandidateMinusBaseline": -4.710662116264475,
+      "ci95": [
+        -4.9070817229562795,
+        -4.51478245176118
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCandidate": 5.835417153506444,
+      "meanBaseline": 10.546079269770917
+    },
+    "nose": {
+      "meanCandidateMinusBaseline": -2.2242679051284133,
+      "ci95": [
+        -2.3608191173652124,
+        -2.089506634556014
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCandidate": 2.1887195644707513,
+      "meanBaseline": 4.412987469599165
+    },
+    "exactScanMm": {
+      "meanCandidateMinusBaseline": -5.913699027793161,
+      "ci95": [
+        -6.1166518862712485,
+        -5.710674562619935
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCandidate": 5.0571953402511,
+      "meanBaseline": 10.970894368044261
+    },
+    "refRatioApe": {
+      "meanCandidateMinusBaseline": -2.319110909412647,
+      "ci95": [
+        -2.771238480996469,
+        -1.8533172236177429
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCandidate": 9.801859737470233,
+      "meanBaseline": 12.12097064688288
+    },
+    "baryRefApe": {
+      "meanCandidateMinusBaseline": -0.9400870697417476,
+      "ci95": [
+        -1.4083945029249159,
+        -0.47497777165663685
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCandidate": 4.517258435653232,
+      "meanBaseline": 5.457345505394979
+    },
+    "tgtRatio": {
+      "meanCandidateMinusBaseline": -0.03423188780916148,
+      "ci95": [
+        -0.03809816393487413,
+        -0.030339088740533794
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCandidate": 1.1080117194816983,
+      "meanBaseline": 1.14224360729086
+    }
+  },
+  "topology": {
+    "preGuardFlips": {
+      "off": 0,
+      "candidate": 216
+    },
+    "retainedFlips": {
+      "off": 0,
+      "candidate": 0
+    },
+    "meanDisplacementRetention": {
+      "off": 1.0,
+      "candidate": 0.9647011153143028
+    }
+  },
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 12.054,
+  "scopeCaveat": "Retrained fold models are not the deployed full-data binary. Original cached views, not the Wave24 synthetic sweep; no paired correction comparison is established by this job."
+}
