@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave59 completed 2026-12-28T05:37:20Z; NVIDIA L4 22.03GB",
+  "lastVerifiedBridgeStatus": "Wave60 completed 2026-12-28T05:40:01Z; NVIDIA L4 22.03GB",
   "activeJobId": null,
-  "currentWave": 60,
-  "currentExperiment": "Wave 60: apply iris correction to verified original 478-point RDF-232 views, preserve weight 1.5 and Thai prior; compare guarded correction to guarded Wave55 subject-disjoint v11.2 fold predictions with 10000 paired bootstrap and exact scans",
-  "experimentStatus": "WAVES58-59: ORIGINAL RECORDS HAVE 478 POINTS; TRUNCATION ERROR CORRECTED; HISTORICAL/CACHE/478 REPLAY B0 IDENTICAL; GOAL ACTIVE",
+  "currentWave": 61,
+  "currentExperiment": "Wave 61: test an additive topology-guarded combination of correction residual with v11.2 subject-disjoint OOF output, selecting mixing strength only within RDF training folds; evaluate exact scan/nose/ratios with paired bootstrap",
+  "experimentStatus": "WAVE60: COMMON-INPUT IRIS CORRECTION SIGNIFICANTLY WORSE THAN GUARDED V11.2 ARCHITECTURE OOF ON RDF232; NO PROMOTION; GOAL ACTIVE",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -89,7 +89,8 @@
     "Wave55 v11.2 architecture subject-disjoint five-fold rerun, 232 subjects exactly once, checkpoints saved; independent B0-relative audit found 216 flips on 80 subjects despite internal zero; guard repaired to zero, mean retention .9647; OOF vs same B0 whole -4.711 [-4.907,-4.515], nose -2.224 [-2.361,-2.090], exact scan -5.914 [-6.117,-5.711] mm; 10000 paired bootstrap; not deployed full-data checkpoint or paired correction result; job 20261228_052818_agent2_wave55_guarded_oof_metrics",
     "Wave56 original-five raw_l4 replay failed B0 geometric-cache parity on all 232 subjects, max abs .52929, mean abs .04365 native units; no paired accuracy comparison; original cache source is alternative-five/earlier 468 landmark files; L4 job 20261228_053026_agent2_wave56_common_view_replay",
     "Wave57 original 468 landmark views with Thai prior, first view weight 1.5 and perspective off failed geometric-cache B0 parity for 232/232, max abs 2.55419 and mean abs 0.26596 native units; no accuracy comparison, iris absent; L4 job 20261228_053315_agent2_wave57_original_baseline_replay",
-    "Waves58-59: historical stored B0 matches geometric cache exactly 232/232; original detector records have 478 points including iris, Wave57 truncation was erroneous; full 478-point historical settings reproduce B0 exactly 232/232; no correction accuracy claim; L4 jobs 20261228_053520_agent2_wave58_stored_baseline_provenance and 20261228_053635_agent2_wave59_original_478_replay"
+    "Waves58-59: historical stored B0 matches geometric cache exactly 232/232; original detector records have 478 points including iris, Wave57 truncation was erroneous; full 478-point historical settings reproduce B0 exactly 232/232; no correction accuracy claim; L4 jobs 20261228_053520_agent2_wave58_stored_baseline_provenance and 20261228_053635_agent2_wave59_original_478_replay",
+    "Wave60 exact common original 478-point RDF232 inputs/B0 parity 0; iris correction vs guarded v11.2 architecture subject-disjoint OOF: +3.906 [3.709,4.104] whole, +1.906 [1.804,2.008] nose, +4.915 [4.707,5.127] exact scan mm, refRatioApe +1.330 and baryRefApe +.583 with CIs above zero; correction 80 pre-guard, zero retained, OOF zero; 10000 paired bootstrap; reject replacement; L4 job 20261228_053827_agent2_wave60_original_iris_vs_oof"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"
@@ -104,7 +105,7 @@
     "agent2_w1_tta_surface_rdf232_b0": 2,
     "agent2_w1_tta_cgf_oof_rdf232": 1
   },
-  "successfulJobId": "20261228_053635_agent2_wave59_original_478_replay",
+  "successfulJobId": "20261228_053827_agent2_wave60_original_iris_vs_oof",
   "invariants": {
     "views": 5,
     "calibrationPassedToInference": false,

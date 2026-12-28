@@ -1,0 +1,92 @@
+{
+  "experiment": "agent2_wave60_original_iris_vs_oof",
+  "subjects": 232,
+  "protocol": "historical five original 478-point views, first view weight 1.5 and Thai prior; iris eye-fallback correction vs guarded Wave55 subject-disjoint v11.2 architecture rerun; same B0 verified; 10000 paired subject bootstrap",
+  "baselineParityMaxAbsDifference": 0.0,
+  "correctionMinusOofV112": {
+    "whole": {
+      "meanCandidateMinusBaseline": 3.905872614219271,
+      "ci95": [
+        3.7092356004077813,
+        4.104013663299125
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCorrection": 9.741289767725714,
+      "meanOofV112": 5.835417153506444
+    },
+    "nose": {
+      "meanCandidateMinusBaseline": 1.906342124116832,
+      "ci95": [
+        1.8037471663335274,
+        2.0082334368778714
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCorrection": 4.095061688587584,
+      "meanOofV112": 2.1887195644707513
+    },
+    "exactScanMm": {
+      "meanCandidateMinusBaseline": 4.914924800395966,
+      "ci95": [
+        4.70683807385122,
+        5.127350166664812
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCorrection": 9.972120140647066,
+      "meanOofV112": 5.0571953402511
+    },
+    "refRatioApe": {
+      "meanCandidateMinusBaseline": 1.3303851742168953,
+      "ci95": [
+        0.9074144882374796,
+        1.7657344291179342
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCorrection": 11.132244911687128,
+      "meanOofV112": 9.801859737470233
+    },
+    "baryRefApe": {
+      "meanCandidateMinusBaseline": 0.5832859521316007,
+      "ci95": [
+        0.1835319772939847,
+        0.9889712127664079
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCorrection": 5.100544387784833,
+      "meanOofV112": 4.517258435653232
+    },
+    "tgtRatio": {
+      "meanCandidateMinusBaseline": 0.020009409764717365,
+      "ci95": [
+        0.015885235536201248,
+        0.02415735094069407
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000,
+      "meanCorrection": 1.1280211292464157,
+      "meanOofV112": 1.1080117194816983
+    }
+  },
+  "correctionTopology": {
+    "preGuardFlips": {
+      "off": 0,
+      "candidate": 80
+    },
+    "retainedFlips": {
+      "off": 0,
+      "candidate": 0
+    },
+    "meanDisplacementRetention": {
+      "off": 1.0,
+      "candidate": 0.9952223961209429
+    }
+  },
+  "oofB0RelativeFlips": 0,
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 54.328,
+  "scopeCaveat": "Fold models are v11.2 architecture retrained per RDF subject split, not the deployed full-data binary. Original studio still images; not real phone video."
+}

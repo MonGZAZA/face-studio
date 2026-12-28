@@ -750,3 +750,8 @@ Original 468-point baseline inputs and documented fusion settings still failed c
 ## Waves 58–59: Original baseline recovered
 
 Historical and cache B0 matched exactly. The original landmarks had 478 points; Wave57 mistakenly truncated them to 468. Replay with all 478, historical prior and weights matched cache exactly on 232 subjects. No correction comparison yet. See `docs/AGENT2_WAVE58_59_BASELINE_RECOVERY.md`.
+
+
+## Wave 60: Controlled RDF-232 comparison
+
+Exact common historical 478-point inputs and B0: guarded iris correction performed worse than guarded v11.2-architecture OOF by +3.906 mm whole, +1.906 nose and +4.915 exact scan; all 95% paired intervals above zero. Both retained zero flips. Reject correction as a replacement; fold reruns are not deployed full-data binary and inputs are studio stills. See `docs/AGENT2_WAVE60_ORIGINAL_IRIS_VS_OOF.md`.

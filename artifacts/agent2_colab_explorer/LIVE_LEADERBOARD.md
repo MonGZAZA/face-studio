@@ -543,3 +543,7 @@ Original 468-point detector inputs, baseline ordering, Thai prior and first-view
 ## Waves 58–59: Original RDF baseline recovered
 
 Historical stored B0 equals geometric cache exactly; original records contain 478 points. Wave57 mistakenly truncated them to 468 and its statement that iris points were absent was wrong. Full 478-point replay with historical prior and weights matches cache exactly for 232/232. No correction result yet. Jobs `20261228_053520_agent2_wave58_stored_baseline_provenance`, `20261228_053635_agent2_wave59_original_478_replay`. See `docs/AGENT2_WAVE58_59_BASELINE_RECOVERY.md`.
+
+## Wave 60: Original-view iris correction vs v11.2-architecture OOF
+
+On exact common B0 (max diff 0), correction minus guarded subject-disjoint v11.2 fold predictions: whole +3.906 mm [+3.709,+4.104], nose +1.906 [+1.804,+2.008], exact scan +4.915 [+4.707,+5.127]; refRatioApe +1.330 [+0.907,+1.766], baryRefApe +0.583 [+0.184,+0.989]. All favor OOF; `tgtRatio` raw difference +0.0200 [+0.0159,+0.0242] is not an error measure. 232 subjects, 10k paired bootstrap, zero retained flips (correction 80 pre-guard). No promotion. Job `20261228_053827_agent2_wave60_original_iris_vs_oof`; `docs/AGENT2_WAVE60_ORIGINAL_IRIS_VS_OOF.md`.
