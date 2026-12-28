@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 24 finalization completed on NVIDIA L4 22.03 GB at 2026-12-28T01:12:19Z; worker status to be checked before next submit",
+  "lastVerifiedBridgeStatus": "Wave 25 completed on NVIDIA L4 22.03 GB at 2026-12-28T01:19:00Z; worker idle after job",
   "activeJobId": null,
-  "currentWave": 25,
-  "currentExperiment": "perform five-fold RDF232 GroupKFold out-of-fold selection among the frozen Wave5 uniform, determinant, and condition temporal policies using training-only paired whole/nose/exact-scan CI gates; evaluate the frozen modal policy once on locked RDF11 and preserve fixed-five external 3DWF evaluation",
-  "experimentStatus": "WAVE24_CONDITION_POLICY_LARGE_RDF232_GAIN_VS_UNIFORM; RDF11_UNCERTAIN; 3DWF_FIXED5_GAIN; ZERO_FINAL_FLIPS; SYNTHETIC_SWEEP",
+  "currentWave": 26,
+  "currentExperiment": "assess the locked RDF11 condition-policy regression and plan a pre-registered, untouched validation or real captured-view evaluation; keep external 3DWF fixed-five evaluation-only and do not promote the temporal policy",
+  "experimentStatus": "WAVE25_CONDITION_SELECTED_IN_ALL_RDF232_FOLDS; STRONG_RDF232_OOF_GAIN; LOCKED_RDF11_DID_NOT_REPLICATE; ZERO_FINAL_FLIPS; NO_PROMOTION; SYNTHETIC_SWEEP",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -55,7 +55,8 @@
     "agent2_wave21_condition_vs_random_and_full5_with_wave18_fallback: 3/4 view geometric selector compared against deterministic random and full-five; RDF232 selector worse than random and full5 on whole/nose/scan; locked same direction but wider CIs; 3DWF favored condition only at 3 views and was inconclusive at 4; zero final flips; pair Node/Vite L4 p95 137.90ms",
     "agent2_wave22_quality_weighted_condition_selector_with_wave18_fallback: quality-weighted D-optimal eye-open/agreement proxy beat geometry-only on RDF232 whole/scan, did not beat random or full-five, external 3DWF regressed vs random/full5; locked RDF11 inconclusive; zero final flips; pair Node/Vite L4 p95 137.31ms",
     "agent2_wave23_doptimal_selector_with_wave18_fallback: D-optimal and condition selectors selected identical subsets; RDF232 both worse than random and full-five on whole/scan; locked RDF11 scan favored random; external 3DWF only borderline 3-view difference; zero final flips; pair Node/Vite L4 p95 137.66ms",
-    "agent2_wave24_30frame_sweep_with_wave18_iris_fallback: exact Wave5 selected-frame MediaPipe re-detection, 0.0px parity; synthetic RDF232 condition policy beat uniform candidate whole/nose/scan by -2.503/-2.438/-1.989mm; determinant beat uniform on nose/scan not whole; locked RDF11 policy intervals crossed zero; fixed-five external 3DWF surface -0.355 pp IOD; all 1642 final meshes zero flips; not real phone video; no promotion"
+    "agent2_wave24_30frame_sweep_with_wave18_iris_fallback: exact Wave5 selected-frame MediaPipe re-detection, 0.0px parity; synthetic RDF232 condition policy beat uniform candidate whole/nose/scan by -2.503/-2.438/-1.989mm; determinant beat uniform on nose/scan not whole; locked RDF11 policy intervals crossed zero; fixed-five external 3DWF surface -0.355 pp IOD; all 1642 final meshes zero flips; not real phone video; no promotion",
+    "agent2_wave25_nested_temporal_policy_selection: five RDF232 GroupKFold folds selected condition under training-only whole/nose/exact-scan bootstrap gates; OOF candidate-minus-off whole/nose/scan -2.476/-2.415/-1.858mm; locked RDF11 frozen condition did not replicate (whole/nose/scan +0.797/+0.531/+0.583mm, all CIs cross zero); external fixed-five 3DWF copied from Wave24 only; zero final flips; synthetic evidence; no promotion"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"

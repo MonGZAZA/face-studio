@@ -1,5 +1,9 @@
 # Agent 2 Colab L4 live leaderboard
 
+## Wave 25 nested temporal policy selection (2026-12-28)
+
+Five-fold RDF-232 subject GroupKFold selected the condition policy in every fold using training-only paired-bootstrap gates (whole, nose, exact scan). OOF candidate-minus-matched-off: whole −2.476 mm [−2.895, −2.064], nose −2.415 [−2.829, −2.000], scan −1.858 [−2.172, −1.542]. Ratio APE changes were inconclusive. Frozen condition policy on locked RDF-11 did not replicate: whole +0.797 mm [−0.996, +2.664], nose +0.531 [−1.249, +2.353], scan +0.583 [−0.775, +1.997]. External fixed-five 3DWF was carried from Wave 24 (−0.355 pp IOD; not used for selection). Zero final flips. Synthetic fixed-photo resampling only; no promotion. Job `20261228_011750_agent2_wave25_nested_policy_selection`; full report in `AGENT2_FINAL_SUMMARY.md`.
+
 ## Wave 12 single-pass perspective approximation
 
 Doubling iris-estimated `distanceCm` halves the perspective lift in one exact `fuseShape` pass. Locked RDF-11 versus cached B0: whole RMSE −0.842 mm [−0.944, −0.737], nose −0.718 [−1.272, −0.143], exact scan −1.056 [−1.185, −0.924], `refRatio` APE −1.240 pp [−1.810, −0.706]. `baryRef` remains inconclusive. Final flips 0 (13 pre-guard). External 3DWF and one-pass runtime are pending.

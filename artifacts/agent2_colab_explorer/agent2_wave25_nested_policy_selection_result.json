@@ -1,0 +1,742 @@
+{
+  "experiment": "agent2_wave25_nested_temporal_policy_selection",
+  "protocol": "five-fold GroupKFold on RDF232 subjects; policy eligibility requires 10000-resample paired 95% upper CI below zero for whole, nose, and exact scan; among eligible policies choose lowest training candidate whole RMSE, otherwise uniform fallback; per-subject OOF policy metrics; modal policy frozen from outer folds and evaluated once on locked RDF11; external 3DWF remains fixed-five evaluation-only copied from Wave24",
+  "policies": [
+    "uniform",
+    "det",
+    "cond"
+  ],
+  "metrics": [
+    "whole",
+    "nose",
+    "exactScanMm",
+    "refRatioApe",
+    "baryRefApe"
+  ],
+  "bootstrapResamples": 10000,
+  "rdf232Subjects": 232,
+  "folds": [
+    {
+      "fold": 1,
+      "trainSubjects": 185,
+      "testSubjects": 47,
+      "eligiblePolicies": [
+        "uniform",
+        "cond"
+      ],
+      "selectedPolicy": "cond",
+      "training": {
+        "uniform": {
+          "trainMeanCandidateWholeMm": 26.17454722636455,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.7255195205276077,
+              "ci95": [
+                -1.2314026051598626,
+                -0.22758672611133487
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.6848796200107884,
+              "ci95": [
+                -1.181295782424308,
+                -0.1900068145184904
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.5190063038387814,
+              "ci95": [
+                -0.9059399116683651,
+                -0.1455341426101891
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        },
+        "det": {
+          "trainMeanCandidateWholeMm": 25.933239560513883,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.39575061282596075,
+              "ci95": [
+                -0.8154581995268125,
+                0.025336179733276214
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.3934359627801019,
+              "ci95": [
+                -0.7976709680943875,
+                0.023321147673838777
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.30541689331467087,
+              "ci95": [
+                -0.6192794021722432,
+                0.007606578678697828
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": false
+        },
+        "cond": {
+          "trainMeanCandidateWholeMm": 23.916574364739496,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -2.328127381608293,
+              "ci95": [
+                -2.8025966474172233,
+                -1.8547155952453613
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -2.221280180441367,
+              "ci95": [
+                -2.6854477893983995,
+                -1.7529461400573318
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -1.7427314101038753,
+              "ci95": [
+                -2.103761059690166,
+                -1.3846223194856901
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "trainSubjects": 185,
+      "testSubjects": 47,
+      "eligiblePolicies": [
+        "det",
+        "cond"
+      ],
+      "selectedPolicy": "cond",
+      "training": {
+        "uniform": {
+          "trainMeanCandidateWholeMm": 26.5787815300194,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.4181037696632179,
+              "ci95": [
+                -0.9230618304175299,
+                0.07146275314124838
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.4056735580031936,
+              "ci95": [
+                -0.8891542470132981,
+                0.07185054179784368
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.2630050762279614,
+              "ci95": [
+                -0.6274605241981712,
+                0.11366143935435526
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": false
+        },
+        "det": {
+          "trainMeanCandidateWholeMm": 26.084343183362805,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.5264208922515045,
+              "ci95": [
+                -0.9539642081389555,
+                -0.10089506716341591
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.4840127841846363,
+              "ci95": [
+                -0.9139690488093608,
+                -0.05210439907537949
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.3922112310254896,
+              "ci95": [
+                -0.7045069849168932,
+                -0.0786383859209113
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        },
+        "cond": {
+          "trainMeanCandidateWholeMm": 23.954639568844357,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -2.6045896684801257,
+              "ci95": [
+                -3.060439884082691,
+                -2.1405723151645146
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -2.5446107220005345,
+              "ci95": [
+                -2.994822567540246,
+                -2.0911969534770862
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -1.9407137084651638,
+              "ci95": [
+                -2.28841353236018,
+                -1.594336607971707
+              ],
+              "subjects": 185,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "trainSubjects": 186,
+      "testSubjects": 46,
+      "eligiblePolicies": [
+        "uniform",
+        "cond"
+      ],
+      "selectedPolicy": "cond",
+      "training": {
+        "uniform": {
+          "trainMeanCandidateWholeMm": 26.478873837378718,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.554347284378544,
+              "ci95": [
+                -1.0635909672706358,
+                -0.039296098421978766
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.527593974144228,
+              "ci95": [
+                -1.036402452248399,
+                -0.022850263182834955
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.40101780045417046,
+              "ci95": [
+                -0.7963574493444094,
+                -0.016776906867181158
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        },
+        "det": {
+          "trainMeanCandidateWholeMm": 25.999203538381924,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.4422839585170951,
+              "ci95": [
+                -0.8450457447318621,
+                -0.03495465863135564
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.41465630582583846,
+              "ci95": [
+                -0.8159810158514207,
+                0.006792759126232514
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.3470644194592712,
+              "ci95": [
+                -0.64555537380198,
+                -0.05687800770805735
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": false
+        },
+        "cond": {
+          "trainMeanCandidateWholeMm": 23.92581445427351,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -2.408918421755555,
+              "ci95": [
+                -2.8646722685906196,
+                -1.9445605231869605
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -2.405497897055841,
+              "ci95": [
+                -2.869590735948214,
+                -1.9491100070297076
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -1.817922451162851,
+              "ci95": [
+                -2.1639341833770915,
+                -1.463472657626675
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "trainSubjects": 186,
+      "testSubjects": 46,
+      "eligiblePolicies": [
+        "uniform",
+        "cond"
+      ],
+      "selectedPolicy": "cond",
+      "training": {
+        "uniform": {
+          "trainMeanCandidateWholeMm": 26.62068836663359,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.5965278892106908,
+              "ci95": [
+                -1.0998070457930205,
+                -0.0917737783924231
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.5973209796413299,
+              "ci95": [
+                -1.0925258120541932,
+                -0.09300875272802146
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.4175469439516785,
+              "ci95": [
+                -0.7919750375452862,
+                -0.04666496188409883
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        },
+        "det": {
+          "trainMeanCandidateWholeMm": 26.4464049185476,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.27660863117505147,
+              "ci95": [
+                -0.6858587741851807,
+                0.13016178402849415
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.2518930922272385,
+              "ci95": [
+                -0.6690786668049392,
+                0.15810511580077533
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.21764249570908084,
+              "ci95": [
+                -0.521811454046157,
+                0.08441170617457353
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": false
+        },
+        "cond": {
+          "trainMeanCandidateWholeMm": 24.158637887688094,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -2.534384327550088,
+              "ci95": [
+                -3.013892236576285,
+                -2.063669213171928
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -2.4630693876615135,
+              "ci95": [
+                -2.914484112749818,
+                -1.997540306532255
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -1.908526946139592,
+              "ci95": [
+                -2.26193650755831,
+                -1.563757989515541
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "trainSubjects": 186,
+      "testSubjects": 46,
+      "eligiblePolicies": [
+        "cond"
+      ],
+      "selectedPolicy": "cond",
+      "training": {
+        "uniform": {
+          "trainMeanCandidateWholeMm": 26.620154196216212,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.4376412873627037,
+              "ci95": [
+                -0.9451121437934138,
+                0.057706667787285226
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.42191736928878293,
+              "ci95": [
+                -0.9247114011036452,
+                0.07127605022922619
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.30815630189834103,
+              "ci95": [
+                -0.6943482565943913,
+                0.0709368919813503
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": false
+        },
+        "det": {
+          "trainMeanCandidateWholeMm": 26.20611374352568,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -0.3873332854240171,
+              "ci95": [
+                -0.8158841612518475,
+                0.03340117649365497
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -0.34716903266086374,
+              "ci95": [
+                -0.7699826625726557,
+                0.067723488359041
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -0.31753293929561494,
+              "ci95": [
+                -0.6223557235733155,
+                0.001711835143386674
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": false
+        },
+        "cond": {
+          "trainMeanCandidateWholeMm": 24.005048075029926,
+          "candidateMinusSamePolicyOff": {
+            "whole": {
+              "meanCandidateMinusBaseline": -2.503181867702033,
+              "ci95": [
+                -2.9718397517358106,
+                -2.0327067129073604
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "nose": {
+              "meanCandidateMinusBaseline": -2.442546690663984,
+              "ci95": [
+                -2.897354613388738,
+                -1.983278420343194
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            },
+            "exactScanMm": {
+              "meanCandidateMinusBaseline": -1.8780685368404593,
+              "ci95": [
+                -2.2485743342868743,
+                -1.5246983925181052
+              ],
+              "subjects": 186,
+              "bootstrapResamples": 10000
+            }
+          },
+          "passesAllThreeTrainCIGates": true
+        }
+      }
+    }
+  ],
+  "rdf232OutOfFold": {
+    "whole": {
+      "meanCandidateMinusBaseline": -2.4758607683510614,
+      "ci95": [
+        -2.8945473648350815,
+        -2.063612510212536
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "nose": {
+      "meanCandidateMinusBaseline": -2.4154709228153886,
+      "ci95": [
+        -2.829206536299196,
+        -2.000421740217456
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "exactScanMm": {
+      "meanCandidateMinusBaseline": -1.8576268132390648,
+      "ci95": [
+        -2.172202049658216,
+        -1.5420019778198208
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "refRatioApe": {
+      "meanCandidateMinusBaseline": 0.18797163922211219,
+      "ci95": [
+        -0.022106886012800805,
+        0.41437694846556106
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "baryRefApe": {
+      "meanCandidateMinusBaseline": 0.03190361630050449,
+      "ci95": [
+        -0.19853946507266398,
+        0.2675742985907733
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "meanCandidateTgtRatio": 1.1137222699050247,
+    "meanOffTgtRatio": 1.1118284643724048,
+    "policyCounts": {
+      "uniform": 0,
+      "det": 0,
+      "cond": 232
+    }
+  },
+  "lockedRdf11": {
+    "whole": {
+      "meanCandidateMinusBaseline": 0.7965058413418856,
+      "ci95": [
+        -0.9961347579956054,
+        2.6638185717842786
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "nose": {
+      "meanCandidateMinusBaseline": 0.5309569618918679,
+      "ci95": [
+        -1.249286692792719,
+        2.3528931162574067
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "exactScanMm": {
+      "meanCandidateMinusBaseline": 0.5833609537644819,
+      "ci95": [
+        -0.7751678932796825,
+        1.99699282375249
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "refRatioApe": {
+      "meanCandidateMinusBaseline": 0.21425000104037198,
+      "ci95": [
+        -0.7294979973272844,
+        1.3722490397366611
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "baryRefApe": {
+      "meanCandidateMinusBaseline": 0.6938984477017875,
+      "ci95": [
+        -5.183632865383854e-06,
+        1.6526235399731577
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "selectedPolicy": "cond",
+    "selectedFromRdf232NestedFoldsOnly": true,
+    "subjects": 11,
+    "meanCandidateTgtRatio": 1.120037783275951,
+    "meanOffTgtRatio": 1.1282613710923628
+  },
+  "external3dwfFixedFiveWave24": {
+    "subjects": 92,
+    "meanSymmetricChamferPercentIod": 11.144091997081052,
+    "meanSurfaceToPointCloudPercentIod": 9.504729047276989,
+    "meanPointCloudToSurfacePercentIod": 12.783454946885112,
+    "pairedDeltaVsB0PercentIod": -0.3550006589518956,
+    "pairedDeltaVsB0Ci95PercentIod": [
+      -0.394698177292319,
+      -0.31515809779022713
+    ],
+    "bootstrapResamples": 10000
+  },
+  "external3dwfEvidenceSource": "agent2_wave24_temporal_sweep_eye_fallback_result.json; not used in policy selection",
+  "topology": {
+    "rdf232": {
+      "preGuardFlips": {
+        "off": 1069,
+        "candidate": 1069
+      },
+      "retainedFlips": {
+        "off": 0,
+        "candidate": 0
+      },
+      "meanDisplacementRetention": {
+        "off": 0.9390936975163975,
+        "candidate": 0.941511255485573
+      }
+    },
+    "rdf11": {
+      "preGuardFlips": {
+        "off": 77,
+        "candidate": 77
+      },
+      "retainedFlips": {
+        "off": 0,
+        "candidate": 0
+      },
+      "meanDisplacementRetention": {
+        "off": 0.9456345962755608,
+        "candidate": 0.9467979344454679
+      }
+    },
+    "3dwf": {
+      "preGuardFlips": {
+        "off": 0,
+        "candidate": 20
+      },
+      "retainedFlips": {
+        "off": 0,
+        "candidate": 0
+      },
+      "meanDisplacementRetention": {
+        "off": 1.0,
+        "candidate": 0.9971738068953805
+      }
+    }
+  },
+  "finalFlips": 0,
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 32.44628357887268,
+  "scopeCaveat": "synthetic resampling of fixed source photos with scripted scale, blur, and eye-line occlusion; not captured phone video",
+  "researchOnly": true
+}
