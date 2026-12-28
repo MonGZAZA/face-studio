@@ -4,11 +4,11 @@
   "workspace": "D:/chom/face-studio",
   "branch": "research/accuracy-noncommercial",
   "colabTarget": "NVIDIA L4 22.03 GB VRAM",
-  "lastVerifiedBridgeStatus": "Wave 29 active on NVIDIA L4 22.03 GB; heartbeat refreshed at 2026-12-28T01:59:33Z",
-  "activeJobId": "20261228_014845_agent2_wave29_nested_fallback_shrinkage",
-  "currentWave": 29,
-  "currentExperiment": "test a training-selected shrinkage of the Wave18 iris-distance correction across uniform, condition, and random five-of-thirty temporal inputs; use subject-disjoint RDF232 folds and evaluate the frozen setting once on locked RDF11",
-  "experimentStatus": "WAVE28_CONDITION_BEATS_THREE_RANDOM_SEEDS_ON_RDF232; LOCKED_SELECTOR_COMPARISON_INCONCLUSIVE; ZERO_FINAL_FLIPS; SYNTHETIC_ONLY; NO_PROMOTION",
+  "lastVerifiedBridgeStatus": "Wave 29 completed on NVIDIA L4 22.03 GB at 2026-12-28T02:04:57Z; worker idle after job",
+  "activeJobId": null,
+  "currentWave": 30,
+  "currentExperiment": "refresh the public 3D face/head dataset access audit through the Colab L4 Hugging Face API; identify newly accessible, licensing-compatible RGB plus 3D ground-truth sources with five-view potential, skip gated repositories without tokens, and stage only a qualifying source",
+  "experimentStatus": "WAVE29_BETA_GRID_BIT_IDENTICAL_ACROSS_STRENGTHS; LOCKED_REGRESSION_PERSISTS; ZERO_FINAL_FLIPS_ON_INCLUDED_RDF; NO_PROMOTION",
   "completedExperiments": [
     "agent2_3dwf_surface_models: 92-subject evaluation-only cohort; seven models; 10000 paired bootstrap resamples; zero retained triangle flips",
     "agent2_w1_flip_tta_3dwf: 92-subject external auxiliary pilot; MediaPipe scale/flip TTA, exact production B0/LOO replay, frozen CGF-v6/v8/v9/LapBA surface scoring; 10000 paired bootstrap; zero retained flips",
@@ -59,7 +59,8 @@
     "agent2_wave25_nested_temporal_policy_selection: five RDF232 GroupKFold folds selected condition under training-only whole/nose/exact-scan bootstrap gates; OOF candidate-minus-off whole/nose/scan -2.476/-2.415/-1.858mm; locked RDF11 frozen condition did not replicate (whole/nose/scan +0.797/+0.531/+0.583mm, all CIs cross zero); external fixed-five 3DWF copied from Wave24 only; zero final flips; synthetic evidence; no promotion",
     "agent2_wave26_locked_policy_effect_decomposition: Wave18 correction improves RDF232 geometry under all three temporal policies but mean worsens locked RDF11 under all; condition has smallest locked regression but uncertainty crosses zero; off-mode condition-vs-uniform better on RDF232, inconclusive on RDF11; zero final flips; no promotion",
     "agent2_wave27_random_5of30_selector_comparison: random detector-valid five-of-thirty beat uniform on RDF232 and condition beat one random seed on whole/nose/scan; locked selector contrast inconclusive; random correction regressed all three locked geometric metrics; 14 no-face skips/1229 attempts; zero final flips; synthetic only",
-    "agent2_wave28_random_seed_stability: across three independent valid-random-five draws, RDF232 condition-minus-random-average was -1.516/-1.738/-1.225mm whole/nose/scan and beat each seed individually; random average beat uniform; locked RDF11 condition-random CIs crossed zero; zero final flips; synthetic only; no promotion"
+    "agent2_wave28_random_seed_stability: across three independent valid-random-five draws, RDF232 condition-minus-random-average was -1.516/-1.738/-1.225mm whole/nose/scan and beat each seed individually; random average beat uniform; locked RDF11 condition-random CIs crossed zero; zero final flips; synthetic only; no promotion",
+    "agent2_wave29_nested_temporal_fallback_shrinkage: nested beta 0/.25/.5/.75/1 sweep across uniform, determinant, condition and three random seeds; all beta candidate meshes bit-identical (max coordinate difference 0); condition and random select beta0 by tie; locked correction regression remains; zero final flips for included RDF rows; external 3DWF fixed-five carried forward; no promotion"
   ],
   "skippedGated": [
     "DAD-3DHeads val/test: HTTP 401 manual access gate; no authorized token or local archive"

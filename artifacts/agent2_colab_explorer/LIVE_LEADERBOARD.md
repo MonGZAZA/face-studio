@@ -16,6 +16,10 @@ On RDF-232, subject-seeded random-five corrected candidates beat uniform by −1
 
 Across three independent random five-of-thirty draws per subject, condition-minus-random-average RDF-232 candidate error remained −1.516 mm whole [−1.832, −1.196], −1.738 nose [−2.054, −1.412], and −1.225 scan [−1.472, −0.979]. Condition beat every random seed separately on all three geometric metrics. Random-average also beat uniform on whole/nose/scan. Locked RDF-11 condition-minus-random intervals crossed zero (−1.007/−0.768/−0.887 mm). Zero final flips; synthetic only; no promotion pending independent capture evidence. Job `20261228_013829_agent2_wave28_random_seed_stability`; full details in `AGENT2_FINAL_SUMMARY.md` and result JSON.
 
+## Wave 29 nested fallback-strength sweep
+
+Tested β={0,.25,.5,.75,1} for perspective-on iris distance on uniform, determinant, condition and three random temporal policies, selecting per policy inside RDF-232 folds. All beta candidate meshes were bit-identical on all 1,458 rows (max coordinate difference 0.0), so this grid did not meaningfully vary the estimate. Condition and random selected the beta-0 tie in all folds; determinant fell back to perspective-off for 139/232 OOF subjects. The locked regression persisted at condition +0.797/+0.531/+0.583 mm and random seed 0 +2.581/+1.963/+1.980 mm whole/nose/scan. Zero final flips on included RDF cohorts. No promotion; 3DWF fixed-five carried from Wave24, not re-scored. Full detail in `AGENT2_FINAL_SUMMARY.md`.
+
 ## Wave 12 single-pass perspective approximation
 
 Doubling iris-estimated `distanceCm` halves the perspective lift in one exact `fuseShape` pass. Locked RDF-11 versus cached B0: whole RMSE −0.842 mm [−0.944, −0.737], nose −0.718 [−1.272, −0.143], exact scan −1.056 [−1.185, −0.924], `refRatio` APE −1.240 pp [−1.810, −0.706]. `baryRef` remains inconclusive. Final flips 0 (13 pre-guard). External 3DWF and one-pass runtime are pending.
