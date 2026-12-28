@@ -1,4 +1,4 @@
-# Agent 2 hypothesis backlog
+﻿# Agent 2 hypothesis backlog
 
 Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232 GroupKFold for development; RDF-11 remains locked validation; external cohorts are zero-shot; Texas 3DFRD is excluded. Every experiment uses Colab Pro L4, a unique `agent2_` id, zero-triangle-flip geometry gate, and paired 10,000-resample subject bootstrap intervals plus a shuffled/null control.
 
@@ -94,3 +94,227 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 
 - **Hypothesis:** if W67 passes its held-out map-quality gate, initializing the existing five-view residual student's shared RGB encoder from W67 improves real RDF-232 subject-disjoint OOF scan RMS over an identical scratch arm.
 - **Status:** protocol only, gated on W67. Same folds and schedules, shuffled-initialization control, locked RDF-11, zero-shot external cohorts, paired 10,000-subject bootstrap, full face/nose/ratio guardrails, and zero retained flips. See [`W68_PROTOCOL.md`](W68_PROTOCOL.md).
+
+## W70 — Local-burst landmark consensus (completed; support gate failed)
+
+- **Question:** can a tiny similarity-aligned temporal median of nearby detections stabilize each of the five selected views without hurting 3D surface accuracy?
+- **Comparisons:** raw uniform five-view input; up to two distinct-source, temporally adjacent, yaw-matched neighbors per selected view; and a same-yaw but temporally nonlocal neighbor control. The reconstruction receives exactly five RGB-derived landmark views. No cross-subject fitting or calibration is used.
+- **Evidence basis:** Wave 5 and W27–W29 already test frame selectors, but none runs local landmark fusion. CVPR 2024 FlowFace motivates temporal joint fitting and motion smoothness, while Coherent3D (CVPR 2025) separates stable identity geometry from per-frame changes. W70 is a low-cost, non-neural feasibility challenger, not a reproduction of either method.
+- **Data/limits:** existing RDF-232 30-step synthetic trajectory built from fixed camera photos, with synthetic scale, blur and eye-line stress. No actual phone video. Exact whole/nose, registered 5,023-triangle surface RMS, both ratio APEs and predicted `tgtRatio`; all 10,000-resample subject-bootstrap pairs and every topology-guarded mesh are reported.
+- **Gate:** scan RMS CI must favor local fusion; whole and nose upper bounds must be <= +0.05 mm; neither ratio APE may show a clear regression; local must beat the nonlocal control on scan RMS; local support >=90% of slots; zero retained flips. Protocol: [`W70_PROTOCOL.md`](W70_PROTOCOL.md).
+- **Run:** Colab L4 job `20261228_153529_agent2_w70_local_burst_landmark_consensus_r5`, exit 0, 319.0 s runner runtime; 232 subjects, 6,960 synthetic frames, 696 topology-guarded outputs.
+- **Result:** local minus raw: whole RMSE −0.385 mm (95% CI [−0.516, −0.260]), nose −0.319 mm ([−0.466, −0.180]), exact 5,023-surface RMS −0.420 mm ([−0.610, −0.244]); `refRatio` APE −0.049 pp ([−0.474, +0.393]); `baryRef` APE −0.232 pp ([−0.584, +0.133]). Local minus nonlocal surface RMS was −0.167 mm ([−0.276, −0.071]). All used 10,000 paired subject-bootstrap resamples. Zero retained triangle flips.
+- **Gate:** 347/1,160 local keyframe slots had a qualifying neighbor (29.91%); required support was 90%. The overall gate failed despite favorable surface, whole, nose, ratio guard, and topology outcomes. Do not promote.
+- **Limit:** synthetic fixed-photo resampling only; no live phone video or external-cohort claim. Full detail: [`W70_REPORT.md`](W70_REPORT.md) and [`agent2_w70_local_burst_landmark_consensus_result.json`](../../artifacts/agent2_colab_explorer/agent2_w70_local_burst_landmark_consensus_result.json).
+
+## W71 — Wider local temporal window (completed; support gate failed)
+
+- **Hypothesis:** increasing only the local temporal radius from two to four trajectory steps, while keeping the 7.5° yaw rule and maximum of two distinct-source neighbors, will raise support and preserve W70's local-over-nonlocal exact-surface benefit.
+- **Comparisons:** same five uniform keyframes and same 232 subjects; raw input, W70 radius-two local policy, radius-four local policy, and same-yaw nonlocal controls matched to each policy's neighbor count. The nonlocal gap is at least six steps for the radius-four arm. No threshold fitting across subjects; all endpoints receive paired subject bootstrap CIs and the topology guard.
+- **Run:** L4 job `20261228_154600_agent2_w71_wider_temporal_window`, exit 0, 341.7 s, 232 subjects, 928 topology-guarded meshes.
+- **Result:** radius four minus raw: whole −0.539 mm (95% CI [−0.687, −0.402]), nose −0.419 mm ([−0.578, −0.269]), exact scan RMS −0.664 mm ([−0.883, −0.466]). It beat W70 radius two on scan RMS by 0.244 mm ([−0.374, −0.129]) and nonlocal control by 0.449 mm ([−0.618, −0.297]); 10,000 paired subject-bootstrap resamples. Zero retained flips.
+- **Support gate:** 410/1,160 slots (35.34%), up from 347/1,160 (29.91%) in W70; still below 90%. Overall gate failed; no promotion.
+- **Boundary:** synthetic fixed-photo sweep only. See [`W71_REPORT.md`](W71_REPORT.md) and [`agent2_w71_wider_temporal_window_result.json`](../../artifacts/agent2_colab_explorer/agent2_w71_wider_temporal_window_result.json).
+- **Next:** W72 isolates yaw tolerance (7.5° to 15°) at the radius-four window, retaining distinct-source requirement and exact five-view reconstruction input.
+
+## W72 — Wider yaw tolerance (completed; support gate failed)
+
+- **Hypothesis:** with W71's four-step temporal radius fixed, increasing only yaw tolerance from 7.5° to 15° will increase useful local support while keeping local-over-W71 and local-over-nonlocal scan RMS gains.
+- **Comparisons:** raw, W70 radius-two/7.5°, W71 radius-four/7.5°, W72 radius-four/15°, and a count-matched nonlocal control. Keep distinct-source requirement, two-neighbor cap, five uniform reconstruction views, aligner, fusion, scoring and topology guard fixed.
+- **Run:** L4 job `20261228_155704_agent2_w72_wider_yaw_tolerance`, exit 0, 370.1 s, 232 subjects and 1,160 guarded meshes.
+- **Result:** vs raw, whole RMSE −0.801 mm (95% CI [−0.978, −0.633]), nose −0.541 mm ([−0.715, −0.372]), exact scan RMS −0.982 mm ([−1.237, −0.728]). Scan RMS improved by 0.318 mm over W71 ([−0.514, −0.128]) and 0.599 mm over the nonlocal control ([−0.813, −0.398]); paired 10,000-resample subject bootstrap. Ratio intervals cross zero; zero retained flips.
+- **Support:** 658/1,160 slots (56.72%), up from 35.34% at W71, but below the 90% requirement. Overall gate failed; no promotion.
+- **Evidence:** [`W72_PROTOCOL.md`](W72_PROTOCOL.md), [`W72_REPORT.md`](W72_REPORT.md), and [`agent2_w72_wider_yaw_tolerance_result.json`](../../artifacts/agent2_colab_explorer/agent2_w72_wider_yaw_tolerance_result.json).
+
+## W73 — Further yaw tolerance (completed; coverage/accuracy tradeoff failed gate)
+
+- **Hypothesis:** at fixed radius four, increasing only yaw tolerance from 15° to 25° will raise qualifying local support toward 90% while retaining W72's scan benefit over raw, W71, and a count-matched nonlocal control.
+- **Controls:** compare raw, W70 radius-two/7.5°, W71 radius-four/7.5°, W72 radius-four/15°, W73 radius-four/25°, and W73 count-matched nonlocal. Preserve distinct-source and two-neighbor limits, same five uniform views, alignment, fusion, scoring and topology checks.
+- **Run:** L4 job `20261228_160815_agent2_w73_further_yaw_tolerance`, exit 0, 397.6 s, 232 subjects, 1,392 guarded meshes.
+- **Result:** vs raw, whole RMSE −0.669 mm (95% CI [−0.861, −0.481]), nose −0.394 mm ([−0.567, −0.215]), exact scan RMS −0.838 mm ([−1.117, −0.558]). Vs W72, scan was +0.144 mm ([−0.024, +0.317]) and whole/nose were significantly worse. It beat nonlocal scan RMS by 0.401 mm ([−0.649, −0.148]). Ratio comparisons crossed zero. 10,000 paired subject-bootstrap resamples; zero retained flips.
+- **Support:** 845/1,160 slots (72.84%), up from 56.72%; below the 90% requirement. Overall gate failed; not promoted.
+- **Evidence:** [`W73_PROTOCOL.md`](W73_PROTOCOL.md), [`W73_REPORT.md`](W73_REPORT.md), and [`agent2_w73_further_yaw_tolerance_result.json`](../../artifacts/agent2_colab_explorer/agent2_w73_further_yaw_tolerance_result.json).
+
+## W74 — Wider temporal radius at 25° yaw (completed; support gate failed)
+
+- **Hypothesis:** with yaw tolerance fixed at 25°, increasing the local time radius from four to eight steps will increase support while preserving the five-view geometry gain against raw and a count-matched nonlocal control.
+- **Comparisons:** raw, W72 radius-four/15°, W73 radius-four/25°, W74 radius-eight/25°, and W74 nonlocal (`|dt|>=10`, yaw gap <=25°). Keep distinct-source requirement, two-neighbor cap, same five uniform views, alignment, fusion, endpoints, bootstrap and topology guard.
+- **Run:** L4 job `20261228_161826_agent2_w74_wider_temporal_radius`, exit 0, 421.8 s, 232 subjects and 1,624 guarded meshes.
+- **Result:** vs raw, whole RMSE −0.806 mm (95% CI [−0.999, −0.608]), nose −0.510 mm ([−0.702, −0.313]), exact scan RMS −1.121 mm ([−1.419, −0.813]). Scan improved vs W73 by 0.283 mm ([−0.396, −0.177]) and nonlocal by 0.615 mm ([−0.855, −0.376]); vs W72 the −0.138 mm CI crossed zero ([−0.335, +0.054]). Paired 10,000-subject bootstrap; zero flips.
+- **Support:** 906/1,160 slots (78.10%), below 90%. Overall gate failed; no promotion.
+- **Evidence:** [`W74_PROTOCOL.md`](W74_PROTOCOL.md), [`W74_REPORT.md`](W74_REPORT.md), and [`agent2_w74_wider_temporal_radius_result.json`](../../artifacts/agent2_colab_explorer/agent2_w74_wider_temporal_radius_result.json).
+
+## W75 — Radius twelve at 25° yaw (completed; support gate failed; radius plateau)
+
+- **Hypothesis:** increasing only temporal radius from eight to twelve steps at fixed 25° yaw may close the remaining support gap while preserving W74's scan benefit.
+- **Comparisons:** raw, W72 radius-four/15°, W73 radius-four/25°, W74 radius-eight/25°, W75 radius-twelve/25°, plus matched nonlocal (`|dt|>=14`, yaw gap <=25°). Preserve exact five views, distinct-source rule, two-neighbor cap, aligner, fusion, metrics and topology guard.
+- **Gate:** >=90% support; scan CI favors W75 over raw, W74 and control; whole/nose upper CIs <= +0.05 mm; no ratio regression; zero flips. Otherwise reject. Synthetic fixed-photo scope only.
+- **Run:** Colab L4 job `20261228_162858_agent2_w75_radius_twelve_yaw25`, exit 0, 448.16 s; 232 subjects, 1,856 guarded meshes.
+- **Result:** vs raw, whole/nose/exact scan RMS −0.806/−0.510/−1.121 mm; scan CI [−1.418, −0.822]. `refRatio` APE +0.592 pp (CI [−0.018, +1.216]), `baryRef` +0.101 pp (CI [−0.405, +0.619]). W75 was numerically identical to W74 on all evaluated metrics; no radius-12 gain. Vs W72 scan delta −0.138 mm (CI [−0.332, +0.060]), inconclusive, with `refRatio` APE regression +0.473 pp (CI [+0.059, +0.898]). Vs nonlocal scan delta −0.589 mm (CI [−0.844, −0.335]).
+- **Support/topology:** 906/1,160 (78.10%), unchanged from W74 and below 90%; zero retained flips. Gate failed; no promotion.
+- **Boundary:** synthetic fixed-photo resampling only; no real phone-video validation or production change.
+- **Evidence:** [`W75_PROTOCOL.md`](W75_PROTOCOL.md), [`W75_REPORT.md`](W75_REPORT.md), and [`agent2_w75_radius_twelve_yaw25_result.json`](../agent2_colab_explorer/agent2_w75_radius_twelve_yaw25_result.json).
+
+## W76 — 35° yaw tolerance at radius eight (completed; support and ratio gates failed)
+
+- **Hypothesis:** widening only yaw tolerance from 25° to 35° at radius eight will lift support past 90% while preserving surface gains.
+- **Run:** L4 job `20261228_164034_agent2_w76_yaw35_radius8`, exit 0, 448.72 s; 232 subjects and 1,856 guarded meshes.
+- **Result:** local-minus-raw whole/nose/exact scan RMS −0.883/−0.581/−1.198 mm; scan CI [−1.508, −0.886]. `refRatio` APE +0.704 pp (CI [+0.049, +1.376]), a clear regression. Vs W74 scan delta −0.078 mm (CI [−0.200, +0.049]), inconclusive; vs nonlocal −0.444 mm (CI [−0.742, −0.141]).
+- **Support/topology:** 1,039/1,160 slots (89.57%), narrowly below 90%; zero retained flips. Overall gate failed; not promoted.
+- **Boundary/evidence:** synthetic fixed-photo only; no production change. [`W76_PROTOCOL.md`](W76_PROTOCOL.md), [`W76_REPORT.md`](W76_REPORT.md), [`agent2_w76_yaw35_radius8_result.json`](../agent2_colab_explorer/agent2_w76_yaw35_radius8_result.json).
+
+## W77 — 40° yaw tolerance at radius eight (completed; ratio gate failed)
+
+- **Hypothesis:** widening yaw tolerance from 35° to 40° at radius eight may lift support beyond 90%; preserve surface gains and guard ratios.
+- **Run/result:** L4 job `20261228_165034_agent2_w77_yaw40_radius8`, exit 0, 448.76 s; 232 subjects, 1,856 guarded meshes. Local-minus-raw whole/nose/exact scan RMS −1.011/−0.644/−1.353 mm; scan CI [−1.668, −1.034]. Vs W74 scan delta −0.232 mm (CI [−0.373, −0.095]); vs nonlocal −0.371 mm (CI [−0.649, −0.090]). `refRatio` APE +0.693 pp (CI [+0.046, +1.360]), a clear regression.
+- **Support/topology:** 1,077/1,160 slots (92.84%), above 90%; zero retained flips. Overall gate failed on `refRatio`; no promotion.
+- **Boundary/evidence:** synthetic fixed-photo only; no production change. [`W77_PROTOCOL.md`](W77_PROTOCOL.md), [`W77_REPORT.md`](W77_REPORT.md), [`agent2_w77_yaw40_radius8_result.json`](../agent2_colab_explorer/agent2_w77_yaw40_radius8_result.json).
+
+
+## W78 — Hold ratio-defining landmarks during local-burst fusion (completed; rejected)
+
+- **Scout:** FaceLift (2024) uses multi-frame videos for 3D landmark cross-frame consistency; this motivates temporal consistency, not this specific heuristic. RealDenseFace-Ava256 is a new Hugging Face multi-view RGB/FLAME listing with camera parameters and a noncommercial card; it is not an independent physical-scan cohort and is not needed or downloaded. Sources: [FaceLift paper](https://arxiv.org/abs/2405.19646), [RealDenseFace-Ava256 card](https://huggingface.co/datasets/LinzhouLi/RealDenseFace-Ava256).
+- **Hypothesis:** W77’s radius-8/40° fusion improves scan RMS and support but raises `refRatio` APE. Holding x/y at the four ratio-defining vertices (129, 358, 133, 362) at each selected frame’s original detector positions may remove the ratio regression while retaining scan gain.
+- **Factor/control:** change only these four landmark coordinates within W77 local fusion. Keep exactly five RGB views, radius/yaw/source rules and reconstruction fixed. Compare W77 full local, raw, count-matched nonlocal, and a deterministic subject-deranged local-residual null.
+- **Gate:** exact scan RMS CI below zero vs raw/nonlocal/shuffled null; anchor-holdout scan upper CI vs W77 <=+0.05 mm; whole/nose upper CIs vs raw <=+0.05 mm; neither ratio APE clearly regresses; zero flips. Single L4 run; synthetic fixed-photo only; no external data staged.
+- **Result:** L4 job `20261228_170708_agent2_w78_ratio_anchor_holdout`, exit 0, 500.34 s; 232 subjects and 2,320 guarded meshes. Anchor-preserving minus raw: whole/nose/scan −1.069/−0.844/−1.427 mm; scan CI [−1.738, −1.107]. `refRatio` APE +1.484 pp (CI [+0.811, +2.168]); `baryRef` +1.031 pp (CI [+0.451, +1.623]). Versus W77 full local, ratios worsened further and scan improved by only 0.074 mm (CI [−0.123, −0.031]). The deranged-subject residual null also improved scan over raw by 0.740 mm (CI [−1.135, −0.336]) while worsening both ratio APEs; some gain is shared/systematic. Zero flips. Rejected; synthetic-only. See [`W78_REPORT.md`](W78_REPORT.md) and [`agent2_w78_ratio_anchor_holdout_result.json`](../agent2_colab_explorer/agent2_w78_ratio_anchor_holdout_result.json).
+
+
+## W79 — Three-scale landmark test-time augmentation (completed; no scan gain)
+
+- **Literature:** FaceLift (2024) uses multi-frame video for 3D facial landmark consistency; this motivates consistency checks but does not establish TTA gains ([arXiv:2405.19646](https://arxiv.org/abs/2405.19646)). The 2026 RealDenseFace-Ava256 HF card lists RGB plus FLAME and camera labels under CC-BY-NC; it is not a scan-independent cohort and is not downloaded ([dataset card](https://huggingface.co/datasets/LinzhouLi/RealDenseFace-Ava256)).
+- **Hypothesis:** averaging inverse-mapped MediaPipe landmarks from centered input scales 0.9, 1.0, and 1.1 for each of the same five views reduces exact scan RMS versus single-scale inference without ratio or topology regression.
+- **Factor/controls:** detector TTA only; preserve exactly five RGB views. Compare single-scale raw, W77 local-burst, same-subject nonlocal, and a deterministic subject-deranged TTA-minus-raw residual null. All image transforms retain original tensor size and are analytically inverse-mapped before averaging.
+- **Gate:** scale-ensemble complete detection on >=95% of selected frames; scan CI below zero versus raw/nonlocal/shuffled null; whole/nose noninferiority <=+0.05 mm; no clear `refRatio`/`baryRef` APE regression; zero triangle flips. One L4 run, no new data.
+- **Result:** L4 job `20261228_172108_agent2_w79_multiscale_landmark_tta`, exit 0, 539.66 s. Three-scale detections succeeded on 1,134/1,160 selected frames (97.76%). TTA minus raw: whole +0.0075 mm (CI [−0.0494,+0.0628]), nose −0.0044 mm (CI [−0.0702,+0.0598]), scan +0.0138 mm (CI [−0.0795,+0.1058]); ratios inconclusive. Scan TTA-minus-shuffled null +0.0057 mm (CI [−0.1029,+0.1107]). Whole/nose noninferiority bounds narrowly fail; no scan gain, zero flips across 2,320 meshes. Rejected. See [`W79_REPORT.md`](W79_REPORT.md) and [`agent2_w79_multiscale_landmark_tta_result.json`](../agent2_colab_explorer/agent2_w79_multiscale_landmark_tta_result.json).
+
+
+## W80 — Flip-equivariant 468-landmark TTA (completed; scan gain rejected)
+
+- **Hypothesis:** one horizontally flipped pass, unflipped with a verified 468-index mirror involution, averaged with the original prediction will reduce scan RMS versus single-scale MediaPipe on the same five views.
+- **Mapping integrity:** the initial map derived from mean RDF-232 geometry was subsequently audited against MediaPipe’s canonical 468-vertex face OBJ. All 468 indices matched exactly; both maps are bijective involutions preserving all 898 triangles. Official references: [canonical face model](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj), [Face Mesh geometry docs](https://chuoling.github.io/mediapipe/solutions/face_mesh).
+- **Controls:** W79 raw, W77 local/nonlocal, mirrored TTA, and a deterministic subject-deranged mirrored-TTA residual null. Exactly five RGB views; same RDF-232 synthetic fixed-photo data; 10,000 paired subject bootstrap; all endpoints and zero-flip gate.
+- **Gate:** require verified mirror map, at least 95% flip detection coverage, scan CI below zero vs raw/nonlocal/shuffled null, whole/nose noninferiority <=+0.05 mm, no clear ratio regression, zero flips. No external data or production inference.
+- **Run/result:** L4 job `20261228_173801_agent2_w80_flip_equivariant_landmark_tta`, exit 0, 517.17 s script runtime; 232 subjects, 6,960 attempted synthetic frames, exactly five RGB inputs per fusion. Flip detection coverage 1,147/1,160 (98.88%). Flip-TTA minus raw whole/nose/exact 5,023-surface RMS −0.0340/−0.0707/−0.0549 mm; exact scan CI [−0.1508,+0.0394], crossing zero. `refRatio` APE +0.0842 pp (CI [−0.1794,+0.3330]); `baryRef` −0.0788 pp (CI [−0.3220,+0.1547]). Flip-TTA was +0.9269 mm scan RMS worse than count-matched nonlocal (CI [+0.7150,+1.1441]) and +0.0829 mm versus shuffled residual null (CI [−0.0486,+0.2223]). 10,000 paired subject bootstrap; zero retained flips over 2,320 meshes. Gate failed; no promotion.
+- **Canonical audit:** L4 job `20261228_174909_agent2_w80_canonical_mirror_audit`, exit 0. The canonical MediaPipe OBJ permutation matches W80's initial map exactly (zero differing indices); mapping is verified.
+- **Boundary/evidence:** synthetic fixed-photo replay, not real phone video; no RDF-11/external inference or production change. [`W80_PROTOCOL.md`](W80_PROTOCOL.md), [`W80_REPORT.md`](W80_REPORT.md), [`agent2_w80_flip_equivariant_landmark_tta_result.json`](../agent2_colab_explorer/agent2_w80_flip_equivariant_landmark_tta_result.json), and [`agent2_w80_canonical_mirror_audit_result.json`](../agent2_colab_explorer/agent2_w80_canonical_mirror_audit_result.json).
+
+## W81 — Cross-view epipolar landmark denoising (completed; pair coverage invalidated by repeated sources)
+
+- **Scout:** FaceLift learns 3D facial landmarks using multi-frame video consistency ([CVPR 2024 paper](https://arxiv.org/abs/2405.19646)); FlowFace fits dense face geometry across multiple observations with an alignment module ([CVPR 2024 paper](https://openaccess.thecvf.com/content/CVPR2024/papers/Taubner_3D_Face_Tracking_from_2D_Video_through_Iterative_Dense_UV_to_Image_Flow_CVPR_2024_paper.pdf)). These motivate cross-view consistency as a research direction; neither establishes that epipolar denoising will improve this five-view CGF pipeline.
+- **Hypothesis:** robust fundamental-matrix consistency across the same five uncalibrated RGB views can reduce 2D landmark noise before fusion and improve exact 5,023-surface RMS, without worsening whole-face/nose error or either ratio metric.
+- **Feasibility gate:** estimate pairwise fundamental matrices from corresponding MediaPipe indices with robust fitting, then measure held-out-index Sampson residuals and inlier stability. Do not use camera IDs, extrinsics, or target scan geometry for per-scan fitting.
+- **Factor/control:** keep exactly five uncalibrated RGB views. Compare raw, robust epipolar-projected coordinates with a prespecified small correction, and subject-deranged residual null; preserve W77 local/nonlocal controls for interpretation. Fit any correction strength only inside subject-disjoint RDF-232 GroupKFold. Evaluate locked RDF-11 and external cohorts only after a development gate passes.
+- **Run/result:** L4 job `20261228_175701_agent2_w81_cross_view_epipolar_landmark_denoising`, exit 0, 556.04 s. All 2,320 positional pairs passed the held-out-index test, but the subsequent source-identity audit showed this coverage was inflated: the five selected slots repeated source photos for every subject. Candidate-minus-raw whole/nose/scan RMS +0.0162/+0.0205/+0.0245 mm; scan CI [−0.0233,+0.0742]. `refRatio` APE +0.0397 pp (CI [−0.0309,+0.1115]); `baryRef` +0.0619 pp (CI [+0.0063,+0.1329], clear regression). Vs nonlocal scan +1.0063 mm (CI [+0.7965,+1.2251]); vs subject-shuffled null +0.0431 mm (CI [−0.0037,+0.0997]). 10,000 paired subject bootstrap; zero retained flips across 2,320 meshes. Gate failed.
+- **Source audit:** selected five slots had only three unique source photos for 227 subjects and four for five subjects. The L4 full-trajectory audit found >=5 unique source photos for every subject (5:1, 6:35, 7:125, 8:59, 9:12), enabling W82's distinct-source selection. The first naive coverage count is not treated as valid distinct-view evidence.
+- **Boundary/evidence:** synthetic fixed-photo sweep, not real phone capture; no production change. [`W81_PROTOCOL.md`](W81_PROTOCOL.md), [`W81_REPORT.md`](W81_REPORT.md), [`agent2_w81_cross_view_epipolar_landmark_denoising_result.json`](../agent2_colab_explorer/agent2_w81_cross_view_epipolar_landmark_denoising_result.json), and [`agent2_w81_source_view_diversity_audit_retry_result.json`](../agent2_colab_explorer/agent2_w81_source_view_diversity_audit_retry_result.json).
+
+## W82 — Distinct-source five-view epipolar denoising (completed; no scan gain)
+
+- **Hypothesis:** robust epipolar correction may reduce landmark noise when the five selected inputs are five genuinely distinct source photos; this directly tests whether W81's neutral/negative result came from repeated-photo pair inflation.
+- **Selector:** per source ID, choose the cleanest trajectory instance (unit-scale proximity, fixed blur/eye-line penalties), then select five source IDs at evenly spaced estimated-yaw quantiles. The all-trajectory L4 audit found at least five source IDs for all 232 subjects. IDs are used only to de-duplicate benchmark selection, never as model input or calibration.
+- **Method/controls:** preserve W81 alternating-index held-out Sampson fit and shuffled-index null, lambda=0.25 and 3 px per-pair cap, same five distinct images for raw/epipolar arms, W77 local/nonlocal controls, and subject-deranged residual null. Report unique source IDs and exact 10 pair diagnostics.
+- **Gate:** require exactly five distinct photos per subject, >=95% usable distinct-source pairs, scan CIs below zero vs raw/nonlocal/shuffled, whole/nose upper CIs <=+0.05 mm, no `refRatio`/`baryRef` regression, zero flips. Synthetic fixed-photo scope; no production edits.
+- **Run/result:** L4 job `20261228_181421_agent2_w82_distinct_source_epipolar_denoising`, exit 0, 558.10 s; exactly five distinct photos for all 232 subjects, 2,320/2,320 distinct-source pairs passed held-out-index fitting. Candidate-minus-raw whole/nose/scan RMS −0.0086/−0.0081/−0.0161 mm; scan CI [−0.0716,+0.0375]. `refRatio` APE −0.1021 pp (CI [−0.3164,+0.0500]); `baryRef` −0.0572 pp (CI [−0.2599,+0.1036]). Scan was +0.3185 mm worse than nonlocal (CI [+0.0988,+0.5390]) and −0.0165 mm versus shuffled null (CI [−0.0699,+0.0340]). 10k paired bootstrap; zero flips over 2,320 meshes. Scan-gain gates failed; no promotion.
+- **Boundary/evidence:** synthetic fixed-photo trajectory replay; not real phone capture. [`W82_PROTOCOL.md`](W82_PROTOCOL.md), [`W82_REPORT.md`](W82_REPORT.md), and [`agent2_w82_distinct_source_epipolar_denoising_result.json`](../agent2_colab_explorer/agent2_w82_distinct_source_epipolar_denoising_result.json).
+
+
+## W83 — Yaw-coverage versus random distinct-source selector (running)
+
+- **Primary question:** does the W82 deterministic yaw-quantile selector beat a fixed subject-seeded random selector when both choose five distinct source photos?
+- **Arms and metrics:** same RDF-232 fixed-photo trajectory, MediaPipe detector, fusion path and scan scoring; five views per arm; 10,000 paired subject bootstrap for whole/nose RMSE, registered scan RMS, `refRatio` and `baryRef` APE; paired selector contrast is yaw raw minus random-distinct raw. Gate requires scan CI upper bound <0, whole/nose upper bounds <=+0.05 mm, ratio APE upper bounds <=0, and zero flips.
+- **Run:** queued on the live Colab Pro NVIDIA L4 as `20261228_183310_agent2_w83_distinct_source_selector_ablation`; result pending. The benchmark remains synthetic fixed-photo resampling, not real capture. No production edits.
+
+## W83 — Yaw-coverage selector versus random distinct-source selector (completed; yaw selector rejected)
+
+- **Hypothesis/contrast:** compare the W82 yaw-quantile selector with one fixed subject-seeded random selector, both choosing five distinct source photos. Both use the same detector and fusion pipeline; the primary contrast is yaw-quantile minus random-distinct error.
+- **Execution:** L4 job `20261228_183310_agent2_w83_distinct_source_selector_ablation`, exit 0, bridge elapsed 622.77 s. All 232 subjects had five unique photos per arm; all 2,320 retained epipolar pair checks passed. 10,000 paired subject-bootstrap resamples; zero flips over 2,552 meshes and 11 methods.
+- **Result:** yaw minus random whole/nose/5,023-surface RMS = +0.0914/+0.0377/+0.1812 mm; scan CI [+0.0101,+0.3565]. `refRatio` APE +0.0361 pp (CI [−0.3506,+0.4368]); `baryRef` APE +0.3430 pp (CI [−0.0400,+0.7362]). Distinct-photo and zero-flip gates passed; scan gain, whole/nose noninferiority, and ratio gates failed. No promotion.
+- **Interpretation:** the scan result favors this one random draw over yaw quantiles, but a single random set per subject does not estimate random-selector seed variability. W84 will repeat distinct-source random selection with multiple prespecified seeds. This is synthetic fixed-photo replay, not real capture; no RDF-11, external cohort, or production changes.
+- **Evidence:** [`W83_PROTOCOL.md`](W83_PROTOCOL.md), [`W83_REPORT.md`](W83_REPORT.md), and [`agent2_w83_distinct_source_selector_ablation_result.json`](../agent2_colab_explorer/agent2_w83_distinct_source_selector_ablation_result.json).
+
+## W84 — Repeated random distinct-source selector sensitivity (prepared)
+
+- **Hypothesis:** W83's one random draw may not represent the random-selector distribution. Five subject-seeded draws estimate within-subject seed variation and compare each draw and the per-subject seed mean against the same yaw-quantile selector.
+- **Literature context:** recent view-selection work combines image quality and coverage or targets predicted reconstruction gain; these are broader scene/view-selection methods and do not establish face-specific gains in this uncalibrated RDF benchmark. W84 measures random draw variability directly instead of importing their claims.
+- **Design:** same RDF-232 fixed-photo sweep, detector, cleanest-per-source representatives, fusion and exact scan metrics; five distinct source IDs in each of five random draws per subject; 10,000 paired-subject bootstrap CIs for yaw-minus-each-draw and yaw-minus-five-draw subject mean; report within-subject seed SD. Zero-flip audit across all output meshes. Characterization only, no production promotion.
+- **Completed:** attempts 1 and 2 failed before scoring (oversized 15-arm Node JSON, then a stale shuffle reference). The six-arm run completed on L4 as `20261228_190808_agent2_w84_random_distinct_selector_seed_sensitivity_retry2`, exit 0, 419.90 s. Five distinct-source random draws per subject; 10,000 paired-subject bootstrap resamples; zero flips across 1,392 meshes. Yaw minus five-draw mean: whole/nose/scan +0.0946/+0.0499/+0.1670 mm; scan CI [+0.0308,+0.3036]. All five random draws had lower mean scan RMS than yaw; 3/5 per-seed scan CIs excluded zero. No production promotion; fixed-photo synthetic scope. The requested collector paths did not match the first output naming convention, so the exact JSON printed in L4 stdout was preserved locally; the builder now aligns output and collection filenames.
+
+## W85 - Image-only within-source quality selection (prespecified)
+
+- **Question:** can image-only sharpness and eye-openness signals replace synthetic sequence-index penalties when selecting one frame from each of five fixed source photos?
+- **Control:** hold the yaw selector's five source-photo IDs fixed; compare the existing sequence-aware representative with a representative chosen from image-only quality. This isolates within-photo choice from source-photo selection.
+- **Measures:** whole/nose RMSE, exact scan RMS, ratio metrics, selection scores/IDs, 10k paired subject bootstrap, and zero flips. The image-only score cannot use trajectory index, injected-stress labels, subject identity, target scans, camera calibration, or future frames.
+- **Completed:** L4 job `20261228_192543_agent2_w85_image_only_within_source_quality_selection`, exit 0, 346.88 s. Same five source IDs for all 232 subjects; image-only composite changed 778/1,160 frame instances. Candidate-minus-sequence whole/nose/scan +0.0592/+0.0602/+0.0521 mm; scan CI [−0.0280,+0.1344]. Whole/nose regression CIs are above zero. Zero flips over 464 meshes. No promotion; synthetic fixed-photo replay. W86 isolates sharpness and eye-openness components. See [`W85_PROTOCOL.md`](W85_PROTOCOL.md) and [`W85_REPORT.md`](W85_REPORT.md).
+
+
+## W86 - Image-only score component ablation (prespecified)
+
+- **Question:** does face-crop sharpness alone or eye openness alone avoid the W85 composite score's face/nose regression while holding the same five source photos?
+- **Arms:** sequence-aware baseline, sharpness-only, eye-openness-only, and W85 combined score; fixed source IDs.
+- **Metrics:** whole/nose RMSE, exact scan RMS, ratio metrics, 10k paired subject bootstrap, selected frame audit and zero flips. No target-metric tuning.
+- **Completed:** L4 job `20261228_193616_agent2_w86_image_only_score_component_ablation`, exit 0, 459.52 s. Across 232 subjects, sharpness-only significantly regressed whole/nose/scan RMS (+0.0610/+0.0554/+0.0661 mm; scan CI [+0.0018,+0.1408]); eye-only geometry changes were inconclusive but refRatio and baryRef APE improved (−0.737/−0.393 pp, both CIs below zero); combined whole/nose regressed (+0.0592/+0.0602 mm) and scan CI crossed zero. Zero flips across 928 meshes. No promotion; synthetic fixed-photo replay. See [`W86_PROTOCOL.md`](W86_PROTOCOL.md) and [`W86_REPORT.md`](W86_REPORT.md).
+
+
+## W87 - Synthetic stress-label leakage audit
+
+- **Completed:** L4 job `20261228_194901_agent2_w87_selection_stress_audit`, exit 0. W85/W86 baseline source selection explicitly penalized known injected global- and eye-region-blur slots. This makes its comparison against image-only arms unfair; observed stress-selection counts are descriptive only. W85/W86 geometry deltas are retained as exploratory, not evidence of improvement. See [`W87_REPORT.md`](W87_REPORT.md).
+
+## W88 - Leakage-free image-quality ablation
+
+- **Hypothesis:** the W85/W86 image-only frame scores may have a measurable geometry effect when compared with a baseline that receives no injected-stress labels.
+- **Control:** choose each source photo's baseline frame only by closeness to neutral rescale factor, then select five source IDs by yaw quantiles. Candidate scores choose within those same IDs. No stress labels or target metrics enter selection.
+- **Failure condition:** any subject/source support mismatch, nonzero retained triangle flips, or failure of prespecified geometry/ratio gates. Synthetic replay cannot promote a production change.
+- **Completed:** L4 job `20261228_195136_agent2_w88_leakage_free_image_quality_ablation`, exit 0, 462.11 s. All 232 subjects used identical five distinct source IDs; zero flips over 928 meshes. Sharpness-only regressed whole/nose/scan (+0.0626/+0.0717/+0.0700 mm, all CIs above zero); combined regressed whole/nose (+0.0634/+0.0817 mm); eye-only regressed nose (+0.0718 mm, CI [+0.0062,+0.1398]) while reducing refRatio/baryRef APE (−0.671/−0.358 pp, CIs below zero), with whole/scan intervals crossing zero. No geometry-wide win or promotion; synthetic fixed-photo scope. See [`W88_PROTOCOL.md`](W88_PROTOCOL.md) and [`W88_REPORT.md`](W88_REPORT.md).
+
+
+## W89 - Locked RDF-11 RGB input feasibility
+
+- **Completed:** Colab inventory job `20261228_200231_agent2_w89_locked_validation_asset_inventory`, exit 0. Locked caches contain 11 subjects of 5-view landmarks and 5,023-point scans, but no staged RDF-11 RGB frame trajectories. The available RGB archive manifest covers the 232-subject development cohort only. No validation was run and no data was downloaded. See [`W89_REPORT.md`](W89_REPORT.md).
+
+## W90 - Independent RGB plus scan benchmark scout
+
+- **Question:** is there an authorized independent multi-view RGB and registered-scan dataset suitable for a five-view, subject-disjoint validation of capture selection?
+- **Gate:** verify license/access, source-image availability, registered geometry, subject identity separation, and feasible five-view construction before staging any data.
+- **Status:** research scout pending.
+
+
+## W90 - RealDenseFace-Ava256 public validation candidate
+
+- **Completed:** verified the public HF repo is ungated and tagged CC BY-NC 4.0; its validation split has 13 subjects and 18,635 RGB observations. A Colab L4 probe confirmed 60 frames × 24 cameras and 5,023 registered FLAME vertices for one subject. Exact validation subject image archives plus registrations were estimated at ~1.07 GiB by HTTP headers. See [`W90_REPORT.md`](W90_REPORT.md).
+
+## W91 - Validation-only cohort ingest
+
+- **Completed:** Colab L4 downloaded the 13 validation subjects only and SHA-256 checked 47 files. The staged cohort is 1,191,608,182 bytes (1.110 GiB), 18,635 image observations across 777 frames; all local files pass a second full hash audit. The data is locally excluded from Git. The target is a fitted FLAME registration, not a physical scan; triangle-surface metrics require further topology/license review. See [`W91_REPORT.md`](W91_REPORT.md) and the dataset [`README.md`](../../data/external_bench/realdenseface_ava256_validation/README.md).
+
+## W92 - External five-view selector feasibility
+
+- **Question:** can image-only face yaw select five views with better calibrated angular coverage than random five-view draws, without passing calibration to the selector?
+- **Completed:** Colab Pro L4 job `20261228_204352_agent2_w92_uncalibrated_five_view_selection_feasibility`, exit 0, 372.05 s. On 13 held-out RealDenseFace-Ava256 validation identities, 776/777 registered frames (99.87%) had at least five detected views; 18,635 RGB images were decoded and 14,360 yielded landmarks. Yaw-quantile selection reduced the subject-weighted largest circular azimuth gap by 17.44° versus the mean of 10 fixed random draws (10,000 paired subject-cluster bootstrap; 95% CI [−19.14°, −15.82°]); the per-frame difference favored yaw on 714/776 frames and all 13 subject means were negative.
+- **Interpretation:** the absolute yaw-selected maximum gap remained large (261.21° mean across valid frames), so five views still leave a major blind sector on this rig. This establishes only relative angle-coverage feasibility on synchronized multi-camera data. It does not show better reconstruction, natural handheld capture, or physical-scan accuracy. Target registrations are fitted FLAME surfaces. No production change or selector promotion.
+- **Evidence:** [`W92_REPORT.md`](W92_REPORT.md), [`W92_PROTOCOL.md`](W92_PROTOCOL.md), and [`../agent2_colab_explorer/agent2_w92_uncalibrated_five_view_selection_feasibility_result.json`](../agent2_colab_explorer/agent2_w92_uncalibrated_five_view_selection_feasibility_result.json).
+
+## W93 - Selector-to-production reconstruction feasibility
+
+- **Question:** can the exact production Face Studio fusion and CGF v11.2 runtime be exercised on the external selector cohort and scored with the campaign's required continuous-surface metric?
+- **Audit:** Colab L4 has Node v22 and Vite, and its `fusion.ts` hash matches this checkout. Its canonical-face source differs; `cgfProduction.ts`, `cgfNetProd.ts`, and the v11.2 binary weights are absent. The public validation registration NPZ contains fitted FLAME vertices but no triangle topology; the release notice says FLAME topology/model assets are separately licensed and not bundled.
+- **Decision:** no reconstruction benchmark was run and no point-cloud metric was substituted for continuous-surface RMS. Exact production evaluation requires a controlled research-only source/weight staging path plus a separately authorized FLAME topology asset, or a new public benchmark that supplies legally usable surface faces. See [`W93_REPORT.md`](W93_REPORT.md).
+
+## W94 - Follow-up external benchmark rights and fit scout
+
+- **Question:** is there a newly identified public face/head benchmark that has multiview RGB, registered surface meshes, useful subject counts, and access terms compatible with the five-view out-of-sample protocol?
+- **Findings:** FaceScape has 359 identities × 20 expressions of multiview RGB/camera/mesh tuples, but downloading requires a license agreement sent to the maintainers; use is noncommercial and publication is limited to a publishable subset. TopoRig has registered face meshes and MediaPipe mappings, but the released 121 GB package is a single-camera identity/expression corpus rather than multi-angle capture, so it cannot test five-view selection. 3dMDLab remains the existing eight-scan controlled benchmark; it does not supply a new identity-diverse handheld cohort.
+- **Decision:** no gated/request-controlled source was accessed and no large archive was downloaded. No new qualifying dataset was found in this focused pass. Continue model work on already authorized cohorts and keep external physical-surface claims bounded to available evidence. See [`W94_REPORT.md`](W94_REPORT.md).
+
+## W95 - DenseMarks multiview teacher feasibility
+
+- **Paper/source:** Pozdeev et al., *DenseMarks: Learning Canonical Embeddings for Human Heads Images via Point Tracks*, ICLR 2026, arXiv:2511.02830. Official code is MIT; the 508 MB Hugging Face checkpoint is CC BY-NC 4.0 and publicly ungated. It predicts a 3D canonical embedding for every pixel and reports use in multiview correspondence/reconstruction.
+- **Hypothesis:** the released teacher can run at 512×512 on the L4 in batch-one inference and produce canonical anchor coordinates that outperform a shuffled-anchor falsification control on held-out RealDenseFace images. This is a Tier B teacher-feasibility test, not a browser candidate.
+- **Prespecified design:** 13 external validation subjects, three deterministic registered frames per subject, five W92 image-only yaw-selected RGB views per frame (195 scored images total). Crop each image from MediaPipe landmark bounds with fixed 1.35× square margin; pass only the RGB crop to DenseMarks. Sample its UVW map at the 79 official MediaPipe anchor indices, compare to the released fixed canonical coordinates, and compare against a deterministic within-image permutation of those 79 targets. Report 10,000 paired subject-bootstrap intervals, cross-view anchor spread, peak L4 memory, median/p95 latency, and all missingness.
+- **Failure boundary:** stop if the public checkpoint is gated, weights/model code fail to load, the L4 is unavailable, fewer than 90% of selected images complete, output is nonfinite, or memory exceeds 21 GiB. Even a successful result is correspondence feasibility only: the anchor targets are the model's learned canonical convention, and this experiment does not measure Face Studio reconstruction or physical surface RMS.
+- **Completed:** the retry exited 0 on Colab L4. All 195/195 selected images passed detection and inference; peak reserved memory was 0.697 GiB, median/p95 inference latency 25.08/26.14 ms. Aligned-minus-shuffled anchor error was −0.25172 L2 (subject-cluster bootstrap 95% CI [−0.25727, −0.24648], 13 subjects). This validates only compatibility with the published learned anchor convention. No production change or 3D accuracy claim. See [`W95_REPORT.md`](W95_REPORT.md).
+
+## W96 - DenseMarks stereo implementation fit audit
+
+- **Audit:** the official repository tree contains model/training and preprocessing code, but no stereo reconstruction module. The project page's stereo demo uses known camera poses and intrinsics; the paper appendix describes DLT over UVW maps.
+- **Decision:** do not claim a reproduction or run calibrated stereo under the five-uncalibrated-RGB protocol. W95 remains canonical-anchor/inference feasibility only. A future stereo study needs an authorized runnable implementation and an explicit camera-pose input scope. See [`W96_REPORT.md`](W96_REPORT.md).
