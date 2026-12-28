@@ -1,0 +1,148 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w106_hsrd_path_integrity",
+  "gpu": "NVIDIA L4",
+  "posePrefix": "data/HSR0040/HSR0040-Body-004",
+  "manifestRows": 6,
+  "subtree": {
+    "url": "https://huggingface.co/api/datasets/digitalrealitylab/HSRD-100/tree/main/data/HSR0040/HSR0040-Body-004?recursive=true&expand=true",
+    "httpStatus": 200,
+    "entryCount": 15,
+    "entries": [
+      {
+        "type": "directory",
+        "path": "data/HSR0040/HSR0040-Body-004/metadata",
+        "size": 0,
+        "lfsSize": null
+      },
+      {
+        "type": "directory",
+        "path": "data/HSR0040/HSR0040-Body-004/scans",
+        "size": 0,
+        "lfsSize": null
+      },
+      {
+        "type": "directory",
+        "path": "data/HSR0040/HSR0040-Body-004/source",
+        "size": 0,
+        "lfsSize": null
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/metadata/person_meta.json",
+        "size": 621,
+        "lfsSize": null
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/metadata/pose_meta.json",
+        "size": 781,
+        "lfsSize": null
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-LOD0.zip",
+        "size": 41,
+        "lfsSize": 41
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-LOD1.zip",
+        "size": 41,
+        "lfsSize": 41
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-LOD2.zip",
+        "size": 41,
+        "lfsSize": 41
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-LOD0.zip",
+        "size": 118462815,
+        "lfsSize": 118462815
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-LOD1.zip",
+        "size": 80977868,
+        "lfsSize": 80977868
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-LOD2.zip",
+        "size": 23356602,
+        "lfsSize": 23356602
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan.zip",
+        "size": 377986130,
+        "lfsSize": 377986130
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Images.zip",
+        "size": 43,
+        "lfsSize": 43
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Photos.zip",
+        "size": 1166678818,
+        "lfsSize": 1166678818
+      },
+      {
+        "type": "file",
+        "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-RealityCapture.zip",
+        "size": 290675465,
+        "lfsSize": 290675465
+      }
+    ]
+  },
+  "headProbes": [
+    {
+      "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Scan.zip",
+      "manifestType": "scan",
+      "manifestSize": "0",
+      "headError": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-Lod0.zip",
+      "manifestType": "scan-lod0",
+      "manifestSize": "0",
+      "headError": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-Lod1.zip",
+      "manifestType": "scan-lod1",
+      "manifestSize": "0",
+      "headError": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-Lod2.zip",
+      "manifestType": "scan-lod2",
+      "manifestSize": "0",
+      "headError": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Reality_Capture.zip",
+      "manifestType": "reality_capture",
+      "manifestSize": "0",
+      "headError": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Photos.zip",
+      "manifestType": "photos",
+      "manifestSize": "0",
+      "httpStatus": 200,
+      "contentLength": "1166678818",
+      "linkedSize": null,
+      "contentType": "application/zip"
+    }
+  ],
+  "downloadedBytes": 0,
+  "runtimeSec": 2.44,
+  "claimBoundary": "Hub metadata and HTTP HEAD only; no HSRD archive or model checkpoint downloaded"
+}

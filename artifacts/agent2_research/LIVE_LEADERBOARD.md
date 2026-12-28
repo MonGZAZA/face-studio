@@ -69,3 +69,7 @@ W105 did not evaluate reconstruction accuracy. Its metadata-only public benchmar
 | Method | RDF-232 OOF vs exact v11.2 | RDF-11 locked | AST-Face | 3dMDLab | Multiface | Pan Shot | Flips | Evidence |
 |---|---|---|---|---|---|---|---:|---|
 | W102 non-nasal mean-only transfer | whole −0.069 mm; nose 0.000 mm; scan −0.377 mm; `refRatio` APE −0.704 pp | scan −0.355 mm; `refRatio` −0.996 pp; whole CI crosses 0 | whole +0.239 mm [CI +0.205,+0.272]; nose 0.000 | ratio −0.747 pp [CI −1.198,−0.176]; nasal IWD +0.017 pp (CI crosses 0) | `refRatio` −0.788 pp (CI crosses 0); baryRef −0.511 pp (CI crosses 0) | ratio +0.739 pp [CI +0.245,+1.093] | 0 | external gate failed; not promoted; W102-W104 reports |
+
+## W108 model execution feasibility (not an accuracy leaderboard row)
+
+Face Anything completed joint five-view inference at 504 px on one HSRD identity on Colab L4. Peak allocated/reserved VRAM was 9.15/12.32 GiB. Depth and canonical coordinates were finite across all pixels; predicted camera rotations were numerically valid. No scan was scored, so this is excluded from reconstruction rankings. Mask coverage and pose translation diagnostics require follow-up. CC BY-NC checkpoint is research-only. See [`W108_REPORT.md`](W108_REPORT.md).

@@ -1,0 +1,652 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w106_faceanything_input_audit",
+  "gpu": "NVIDIA L4",
+  "vramGiB": 22.0343017578125,
+  "caches": {
+    "geometric": {
+      "path": "/content/workspace/research-data/cgf-geometric-cache.npz",
+      "exists": true,
+      "bytes": 29629638,
+      "arrays": {
+        "template": {
+          "shape": [
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "triangles": {
+          "shape": [
+            898,
+            3
+          ],
+          "dtype": "int64"
+        },
+        "edges": {
+          "shape": [
+            1365,
+            2
+          ],
+          "dtype": "int64"
+        },
+        "L_cot": {
+          "shape": [
+            468,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "adj_1ring": {
+          "shape": [
+            468,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "aperture_mask": {
+          "shape": [
+            468
+          ],
+          "dtype": "float32"
+        },
+        "region_labels": {
+          "shape": [
+            468
+          ],
+          "dtype": "int64"
+        },
+        "region_alpha": {
+          "shape": [
+            468,
+            8
+          ],
+          "dtype": "float32"
+        },
+        "region_names": {
+          "shape": [
+            8
+          ],
+          "dtype": "<U11"
+        },
+        "tr_b_m_full": {
+          "shape": [
+            232,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "tr_b_m_loo": {
+          "shape": [
+            232,
+            5,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "tr_b_X_views": {
+          "shape": [
+            232,
+            5,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "tr_b_d_rays": {
+          "shape": [
+            232,
+            5,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "tr_b_vis": {
+          "shape": [
+            232,
+            5,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "tr_b_target": {
+          "shape": [
+            232,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "tr_b_ref_ratio": {
+          "shape": [
+            232
+          ],
+          "dtype": "float32"
+        },
+        "tr_b_subject": {
+          "shape": [
+            232
+          ],
+          "dtype": "int64"
+        },
+        "tr_b_X": {
+          "shape": [
+            232,
+            5,
+            8,
+            20
+          ],
+          "dtype": "float32"
+        },
+        "tr_c_X": {
+          "shape": [
+            6177,
+            5,
+            8,
+            20
+          ],
+          "dtype": "float32"
+        },
+        "tr_c_subject": {
+          "shape": [
+            6177
+          ],
+          "dtype": "int64"
+        },
+        "tr_c_is_base": {
+          "shape": [
+            6177
+          ],
+          "dtype": "int64"
+        },
+        "tr_c_ctx_idx": {
+          "shape": [
+            6177
+          ],
+          "dtype": "int64"
+        },
+        "tr_c_u_reg": {
+          "shape": [
+            6177,
+            5,
+            8
+          ],
+          "dtype": "float32"
+        },
+        "tr_c_u_whole": {
+          "shape": [
+            6177,
+            5
+          ],
+          "dtype": "float32"
+        },
+        "tr_c_u_mask": {
+          "shape": [
+            6177,
+            5
+          ],
+          "dtype": "float32"
+        },
+        "va_b_m_full": {
+          "shape": [
+            11,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "va_b_m_loo": {
+          "shape": [
+            11,
+            5,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "va_b_X_views": {
+          "shape": [
+            11,
+            5,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "va_b_d_rays": {
+          "shape": [
+            11,
+            5,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "va_b_vis": {
+          "shape": [
+            11,
+            5,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "va_b_target": {
+          "shape": [
+            11,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "va_b_ref_ratio": {
+          "shape": [
+            11
+          ],
+          "dtype": "float32"
+        },
+        "va_b_subject": {
+          "shape": [
+            11
+          ],
+          "dtype": "int64"
+        },
+        "va_b_X": {
+          "shape": [
+            11,
+            5,
+            8,
+            20
+          ],
+          "dtype": "float32"
+        },
+        "va_c_X": {
+          "shape": [
+            341,
+            5,
+            8,
+            20
+          ],
+          "dtype": "float32"
+        },
+        "va_c_subject": {
+          "shape": [
+            341
+          ],
+          "dtype": "int64"
+        },
+        "va_c_is_base": {
+          "shape": [
+            341
+          ],
+          "dtype": "int64"
+        },
+        "va_c_ctx_idx": {
+          "shape": [
+            341
+          ],
+          "dtype": "int64"
+        },
+        "va_c_u_reg": {
+          "shape": [
+            341,
+            5,
+            8
+          ],
+          "dtype": "float32"
+        },
+        "va_c_u_whole": {
+          "shape": [
+            341,
+            5
+          ],
+          "dtype": "float32"
+        },
+        "va_c_u_mask": {
+          "shape": [
+            341,
+            5
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    "rgb_patches": {
+      "path": "/content/workspace/artifacts/v7_campaign/rgb_patches_cache.npz",
+      "exists": true,
+      "bytes": 25433261,
+      "arrays": {
+        "tr_sids": {
+          "shape": [
+            232
+          ],
+          "dtype": "int64"
+        },
+        "tr_rgb": {
+          "shape": [
+            232,
+            5,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "tr_grad": {
+          "shape": [
+            232,
+            5,
+            468,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "tr_crop": {
+          "shape": [
+            232,
+            5,
+            48,
+            48
+          ],
+          "dtype": "float32"
+        },
+        "tr_hull": {
+          "shape": [
+            232,
+            5,
+            9
+          ],
+          "dtype": "float32"
+        },
+        "tr_c_photo": {
+          "shape": [
+            232,
+            5,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "tr_n_photo": {
+          "shape": [
+            232,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "va_sids": {
+          "shape": [
+            11
+          ],
+          "dtype": "int64"
+        },
+        "va_rgb": {
+          "shape": [
+            11,
+            5,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "va_grad": {
+          "shape": [
+            11,
+            5,
+            468,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "va_crop": {
+          "shape": [
+            11,
+            5,
+            48,
+            48
+          ],
+          "dtype": "float32"
+        },
+        "va_hull": {
+          "shape": [
+            11,
+            5,
+            9
+          ],
+          "dtype": "float32"
+        },
+        "va_c_photo": {
+          "shape": [
+            11,
+            5,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "va_n_photo": {
+          "shape": [
+            11,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "ps_sids": {
+          "shape": [
+            15
+          ],
+          "dtype": "int64"
+        },
+        "ps_rgb": {
+          "shape": [
+            15,
+            5,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "ps_grad": {
+          "shape": [
+            15,
+            5,
+            468,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "ps_crop": {
+          "shape": [
+            15,
+            5,
+            48,
+            48
+          ],
+          "dtype": "float32"
+        },
+        "ps_hull": {
+          "shape": [
+            15,
+            5,
+            9
+          ],
+          "dtype": "float32"
+        },
+        "ps_c_photo": {
+          "shape": [
+            15,
+            5,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "ps_n_photo": {
+          "shape": [
+            15,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "d3_sids": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64"
+        },
+        "d3_rgb": {
+          "shape": [
+            4,
+            2,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "d3_grad": {
+          "shape": [
+            4,
+            2,
+            468,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "d3_crop": {
+          "shape": [
+            4,
+            2,
+            48,
+            48
+          ],
+          "dtype": "float32"
+        },
+        "d3_hull": {
+          "shape": [
+            4,
+            2,
+            9
+          ],
+          "dtype": "float32"
+        },
+        "d3_c_photo": {
+          "shape": [
+            4,
+            2,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "d3_n_photo": {
+          "shape": [
+            4,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "mf_sids": {
+          "shape": [
+            8
+          ],
+          "dtype": "int64"
+        },
+        "mf_rgb": {
+          "shape": [
+            8,
+            5,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "mf_grad": {
+          "shape": [
+            8,
+            5,
+            468,
+            2
+          ],
+          "dtype": "float32"
+        },
+        "mf_crop": {
+          "shape": [
+            8,
+            5,
+            48,
+            48
+          ],
+          "dtype": "float32"
+        },
+        "mf_hull": {
+          "shape": [
+            8,
+            5,
+            9
+          ],
+          "dtype": "float32"
+        },
+        "mf_c_photo": {
+          "shape": [
+            8,
+            5,
+            468
+          ],
+          "dtype": "float32"
+        },
+        "mf_n_photo": {
+          "shape": [
+            8,
+            468,
+            3
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    "scan": {
+      "path": "/content/workspace/artifacts/v9_campaign/rdf_5023_scan_cache.npz",
+      "exists": true,
+      "bytes": 13459149,
+      "arrays": {
+        "tr_verts": {
+          "shape": [
+            232,
+            5023,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "tr_sids": {
+          "shape": [
+            232
+          ],
+          "dtype": "int64"
+        },
+        "va_verts": {
+          "shape": [
+            11,
+            5023,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "va_sids": {
+          "shape": [
+            11
+          ],
+          "dtype": "int64"
+        },
+        "faces": {
+          "shape": [
+            9976,
+            3
+          ],
+          "dtype": "int64"
+        }
+      }
+    }
+  },
+  "downloadedBytes": 0,
+  "runtimeSec": 0.99,
+  "claimBoundary": "local cache metadata only; no model loaded and no model/data downloaded"
+}

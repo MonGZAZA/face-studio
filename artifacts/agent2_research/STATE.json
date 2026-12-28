@@ -36,11 +36,11 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": null,
-  "next_action": "W105 found no newly cleared independent benchmark. Keep HSRD-100 metadata-only until exact source-photo/scan pairing and usable subset bytes can be established; do not stage data. Continue development-only RDF-232 hypotheses with nested selection; do not retune on RDF-11 or the opened external bundle. W102 remains rejected for promotion after W104 external regressions.",
+  "next_action": "W108 passed single-identity five-view inference feasibility on Colab L4, but has no surface-accuracy evidence. Next perform metadata-only HSRD pairing and exact-size audit across the advertised identities; preregister a subject-disjoint scan evaluation before opening scan geometry. Keep the CC BY-NC checkpoint research-only, review the full-support RGB mask and near-zero predicted translation, and do not tune on RDF-11 or the opened external bundle. W102 remains rejected after W104 external regressions.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-28T22:35:39Z",
-    "bridge_wait": "W105 metadata-only Hub audit completed on NVIDIA L4. HSRD-100 public/ungated CC BY 4.0; 600 manifest rows but all declared sizes zero and API tree has only directories. Multi4D metadata HTTP 401. RealDenseFace listed 41 files / 3,663,094,004 bytes and is not an independent physical-scan cohort. Pixel3DMM public/ungated CC BY-NC 4.0 weights total 3,715,818,313 bytes. No dataset or weight payload downloaded; 48,523-byte HSRD manifest read in memory; worker idle.",
+    "observed_utc": "2026-12-28T23:33:18Z",
+    "bridge_wait": "W108 Face Anything completed joint inference on exactly five uncalibrated RGB crops at 504px on NVIDIA L4. Depth/canonical maps finite for all views; intrinsics/extrinsics returned; peak allocated/reserved VRAM 9.15/12.32 GiB; inference 4.422 s. One mask had 100% support and one predicted translation was near zero. No scan score or accuracy claim. Checkpoint and all model payloads stayed on Colab; only JSON collected. See W108_REPORT.md.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -94,7 +94,11 @@
     "artifacts/agent2_research/W103_PROTOCOL.md",
     "artifacts/agent2_research/W103_REPORT.md",
     "artifacts/agent2_research/W104_PROTOCOL.md",
-    "artifacts/agent2_research/W104_REPORT.md"
+    "artifacts/agent2_research/W104_REPORT.md",
+    "artifacts/agent2_research/W105_REPORT.md",
+    "artifacts/agent2_research/W106_W107_REPORT.md",
+    "artifacts/agent2_research/W108_PROTOCOL.md",
+    "artifacts/agent2_research/W108_REPORT.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -127,13 +131,21 @@
     "research/agent2_w103_locked_rdf11_nonnasal_mean.py",
     "research/agent2_w104_external_frozen_nonnasal_mean.py",
     "scripts/agent2_research/agent2_w101_transfer_w3_controls_to_v112.py",
-    "scripts/agent2_research/agent2_w102_nonnasal_mean_transfer_v112.py"
+    "scripts/agent2_research/agent2_w102_nonnasal_mean_transfer_v112.py",
+    "scripts/agent2_research/agent2_w106_faceanything_input_audit.py",
+    "scripts/agent2_research/agent2_w106_faceanything_asset_feasibility.py",
+    "scripts/agent2_research/agent2_w106_hsrd_path_integrity.py",
+    "scripts/agent2_research/agent2_w107_hsrd_one_pose_rgb_scan_probe.py",
+    "scripts/agent2_research/agent2_w107_image_only_five_view_selector.py",
+    "scripts/agent2_research/agent2_w108_faceanything_bootstrap.py",
+    "scripts/agent2_research/agent2_w108_runtime_dependency_repair.py",
+    "scripts/agent2_research/agent2_w108_faceanything_five_view_pilot.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
     "vram_gb": 22.03,
     "status": "idle",
-    "last_job_id": "20261228_222144_agent2_w104_external_frozen_nonnasal_mean",
+    "last_job_id": "20261228_233123_agent2_w108_faceanything_five_view_pilot_retry5",
     "last_job_exit_code": 0
   },
   "completed_experiments": [
@@ -708,6 +720,30 @@
         "artifacts/agent2_colab_explorer/agent2_w105_public_face_dataset_scout_result.json",
         "artifacts/agent2_research/W105_REPORT.md"
       ]
+    },
+    {
+      "id": "agent2_w106_w107_hsrd_faceanything_input_feasibility",
+      "status": "completed on Colab L4; metadata/path audit and one-pose RGB-only selection",
+      "job_id": "20261228_225031_agent2_w107_image_only_five_view_selector_retry1",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W106_W107_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w106_hsrd_path_integrity_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w107_image_only_five_view_selector_result.json"
+      ],
+      "result": "Path-scoped HSRD API resolved exact photo and LOD scan sizes for one pose; five JPEG views selected from RGB-only MediaPipe pose estimates. No scan alignment or accuracy score."
+    },
+    {
+      "id": "agent2_w108_faceanything_five_view_pilot",
+      "status": "completed on Colab L4; single-identity inference feasibility only",
+      "job_id": "20261228_233123_agent2_w108_faceanything_five_view_pilot_retry5",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W108_PROTOCOL.md",
+        "artifacts/agent2_research/W108_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w108_faceanything_five_view_pilot_result.json"
+      ],
+      "result": "Five-view 504px joint inference completed; finite depth/canonical outputs and valid rotation matrices; peak allocated/reserved VRAM 9.15/12.32 GiB. No scan score or accuracy claim; CC BY-NC weights research-only."
     }
   ],
   "blockers": [],

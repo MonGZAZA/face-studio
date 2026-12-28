@@ -1,0 +1,111 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w107_image_only_five_view_selector",
+  "gpu": "NVIDIA L4",
+  "photoCount": 112,
+  "usablePoseCount": 31,
+  "selectedFiveViews": [
+    {
+      "archiveName": "HSR0040-Body-004_BC01.jpg",
+      "yawProxy": -1.8507792905880254,
+      "headBoxWidthPx": 597,
+      "headBoxHeightPx": 480,
+      "sourceResolution": [
+        3712,
+        5568
+      ],
+      "cropResolution": [
+        1195,
+        1195
+      ],
+      "cropBytes": 578500,
+      "sha256": "d1f316c39c2febca5f8839f8703102d8fc68b5c404cb4ca9c15bd226ebf4bf92",
+      "maskExists": true,
+      "maskSupportFraction": 0.8002738047303093,
+      "maskBytes": 6360
+    },
+    {
+      "archiveName": "HSR0040-Body-004_C01.jpg",
+      "yawProxy": -0.873311745820879,
+      "headBoxWidthPx": 286,
+      "headBoxHeightPx": 283,
+      "sourceResolution": [
+        3712,
+        5568
+      ],
+      "cropResolution": [
+        571,
+        572
+      ],
+      "cropBytes": 189124,
+      "sha256": "841118ecc40d3d242d01a85fb141f4670b3aff18eb8aa4ebc1c5a7f701cacaf1",
+      "maskExists": true,
+      "maskSupportFraction": 1.0,
+      "maskBytes": 1581
+    },
+    {
+      "archiveName": "HSR0040-Body-004_A17.jpg",
+      "yawProxy": -0.0077028085026561504,
+      "headBoxWidthPx": 607,
+      "headBoxHeightPx": 284,
+      "sourceResolution": [
+        5568,
+        3712
+      ],
+      "cropResolution": [
+        1214,
+        1214
+      ],
+      "cropBytes": 549499,
+      "sha256": "36391639386d3f73d207746fc94440f79c442cb6f3e7006d73123a612ea78a83",
+      "maskExists": true,
+      "maskSupportFraction": 0.5994839177199558,
+      "maskBytes": 7817
+    },
+    {
+      "archiveName": "HSR0040-Body-004_F06.jpg",
+      "yawProxy": 0.9218737417999561,
+      "headBoxWidthPx": 710,
+      "headBoxHeightPx": 458,
+      "sourceResolution": [
+        3712,
+        5568
+      ],
+      "cropResolution": [
+        1420,
+        1420
+      ],
+      "cropBytes": 808703,
+      "sha256": "060837a4d04c886888c367b6ea2e48f6ef02fa73fc09084618dbd3e258da5af2",
+      "maskExists": true,
+      "maskSupportFraction": 0.8409383058916882,
+      "maskBytes": 8420
+    },
+    {
+      "archiveName": "HSR0040-Body-004_F04.jpg",
+      "yawProxy": 1.8399969018666253,
+      "headBoxWidthPx": 637,
+      "headBoxHeightPx": 479,
+      "sourceResolution": [
+        3712,
+        5568
+      ],
+      "cropResolution": [
+        1275,
+        1275
+      ],
+      "cropBytes": 597915,
+      "sha256": "67342400659dfcb8d8e05616534e60999948c237880fb12fe9063215e35da4bb",
+      "maskExists": true,
+      "maskSupportFraction": 0.7504159938485198,
+      "maskBytes": 7519
+    }
+  ],
+  "yawProxySpan": 3.690776192454651,
+  "selection": "five quantiles of MediaPipe Pose image-only head-yaw proxy; camera calibration and XMP were not read or supplied",
+  "retainedCropsAndRGBDerivedMasksOnColab": "/content/workspace/agent2_w107_hsrd_pilot/image_selected_face_crops",
+  "archiveBytesDownloadedThenRemoved": 1166678818,
+  "archiveSha256": "cb94743c0bf06aeca419743cbf0306089833aec87f04343d2fdb6f565516d8d3",
+  "runtimeSec": 54.52,
+  "claimBoundary": "single-pose view selection and face crop only; no reconstruction or accuracy claim"
+}

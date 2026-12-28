@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w107_face_input_preflight",
+  "gpu": "NVIDIA L4",
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "images": [
+    {
+      "name": "view_00.jpg",
+      "width": 5568,
+      "height": 3712,
+      "bytes": 9225364
+    },
+    {
+      "name": "view_01.jpg",
+      "width": 5568,
+      "height": 3712,
+      "bytes": 10127760
+    },
+    {
+      "name": "view_02.jpg",
+      "width": 6000,
+      "height": 4000,
+      "bytes": 11990525
+    },
+    {
+      "name": "view_03.jpg",
+      "width": 5568,
+      "height": 3712,
+      "bytes": 9647454
+    },
+    {
+      "name": "view_04.jpg",
+      "width": 3712,
+      "height": 5568,
+      "bytes": 12536738
+    }
+  ],
+  "moduleAvailability": {
+    "cv2": true,
+    "mediapipe": true,
+    "xformers": false,
+    "e3nn": false,
+    "omegaconf": true,
+    "einops": true,
+    "huggingface_hub": true
+  },
+  "runtimeSec": 0.01,
+  "claimBoundary": "input/dependency preflight only; no face model checkpoint downloaded"
+}
