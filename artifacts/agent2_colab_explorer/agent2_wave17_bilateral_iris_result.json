@@ -1,0 +1,1801 @@
+{
+  "experiment": "agent2_wave17_nested_bilateral_iris_distance_blend",
+  "protocol": "five uncalibrated RGB landmark views; exact default-prior fuseShape; compute each eye distance from its iris contour; blend the existing two-eye harmonic distance estimate with the arithmetic mean of per-eye distances using beta 0,.25,.5,.75,1; double the result for the one-pass half-perspective lift; beta selected inside five RDF-232 outer subject-group folds using only training-subject whole/nose/exact-scan paired 95% upper bounds <0; final beta is modal fold choice; RDF-11 and 3DWF evaluation-only; B0 topology guard; 10000 paired subject bootstrap",
+  "betas": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "perspectiveOffMaxAbsoluteDifferenceFromCachedB0": {
+    "rdf232": 0.0,
+    "rdf11": 0.0,
+    "3dwf": 0.0
+  },
+  "topologyByCohort": {
+    "rdf232": {
+      "preGuardFlipsByModel": [
+        0,
+        143,
+        141,
+        141,
+        141,
+        141
+      ],
+      "retainedFlipsByModel": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanDisplacementRetentionByModel": [
+        1.0,
+        0.9932208063787428,
+        0.9931873684299404,
+        0.9932082326247774,
+        0.9932167751008066,
+        0.9932573319509111
+      ]
+    },
+    "rdf11": {
+      "preGuardFlipsByModel": [
+        0,
+        13,
+        13,
+        13,
+        12,
+        12
+      ],
+      "retainedFlipsByModel": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanDisplacementRetentionByModel": [
+        1.0,
+        0.9886529337276112,
+        0.988788902759552,
+        0.988788902759552,
+        0.988788902759552,
+        0.988788902759552
+      ]
+    },
+    "3dwf": {
+      "preGuardFlipsByModel": [
+        0,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "retainedFlipsByModel": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanDisplacementRetentionByModel": [
+        1.0,
+        0.9973678452813107,
+        0.9973678452813107,
+        0.9974923852993094,
+        0.9974923852993094,
+        0.9974923852993094
+      ]
+    }
+  },
+  "allRdf232BetaComparisons": {
+    "beta_0": {
+      "beta": 0.0,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.7989490648795818,
+          "ci95": [
+            -0.8508462425449799,
+            -0.746385572645171
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.5376871700944572,
+          "ci95": [
+            -0.6741816743437586,
+            -0.40140778078087447
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -0.9980967332576883,
+          "ci95": [
+            -1.0605208399480788,
+            -0.9371474684312426
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.0586490918850076,
+          "ci95": [
+            -1.2090740990792883,
+            -0.9036180448172422
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.4612346240158739,
+          "ci95": [
+            -0.6342955477021891,
+            -0.28001494602910404
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.131978942402478,
+      "meanB0TgtRatio": 1.1466935076590241
+    },
+    "beta_0.25": {
+      "beta": 0.25,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.797952481384935,
+          "ci95": [
+            -0.8492574351101085,
+            -0.7462481174489547
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.5385738765371257,
+          "ci95": [
+            -0.6753090563519248,
+            -0.4008316699543904
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -0.9963492730568195,
+          "ci95": [
+            -1.0580833125217206,
+            -0.9350615949466311
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.0578285157680511,
+          "ci95": [
+            -1.2074575542632875,
+            -0.9000886593656293
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.4610729268912611,
+          "ci95": [
+            -0.6359962364209109,
+            -0.2866605852698457
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.1319922465702583,
+      "meanB0TgtRatio": 1.1466935076590241
+    },
+    "beta_0.5": {
+      "beta": 0.5,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.79729432278666,
+          "ci95": [
+            -0.849162864273992,
+            -0.7467914621377815
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.5394449305945429,
+          "ci95": [
+            -0.6745991234892401,
+            -0.40555326360566885
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -0.9949994950458921,
+          "ci95": [
+            -1.0576211772088346,
+            -0.933633018824561
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.0569982929476376,
+          "ci95": [
+            -1.2082973734058182,
+            -0.902466295813692
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.46090642542674626,
+          "ci95": [
+            -0.6324136994265277,
+            -0.28530363998022573
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.1320055972399383,
+      "meanB0TgtRatio": 1.1466935076590241
+    },
+    "beta_0.75": {
+      "beta": 0.75,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.7966211499838993,
+          "ci95": [
+            -0.8478648597310329,
+            -0.7448668587824394
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.5402986479216608,
+          "ci95": [
+            -0.6738976009960832,
+            -0.4022542171437166
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -0.9936413703293636,
+          "ci95": [
+            -1.0551893283067078,
+            -0.9326816567059222
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.0561821275743946,
+          "ci95": [
+            -1.2073252098313694,
+            -0.9022363723095121
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.4607476417360635,
+          "ci95": [
+            -0.6329695770452762,
+            -0.28535021869786853
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.1320187765462646,
+      "meanB0TgtRatio": 1.1466935076590241
+    },
+    "beta_1": {
+      "beta": 1.0,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.796041229675556,
+          "ci95": [
+            -0.8473346922418167,
+            -0.7434774260068763
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.5411379008457579,
+          "ci95": [
+            -0.6776930248429035,
+            -0.40333765334096455
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -0.9923889164266915,
+          "ci95": [
+            -1.0543672065796523,
+            -0.9314675927676004
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.0553770794950683,
+          "ci95": [
+            -1.2030430511410894,
+            -0.9040194272481162
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.4605903872128191,
+          "ci95": [
+            -0.6351489125654616,
+            -0.2813106119375805
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.1320317056158493,
+      "meanB0TgtRatio": 1.1466935076590241
+    }
+  },
+  "lockedRdf11AllBetaComparisons": {
+    "beta_0": {
+      "beta": 0.0,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.8420841477134011,
+          "ci95": [
+            -0.9465490796349265,
+            -0.7356430357152766
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.7183110280470415,
+          "ci95": [
+            -1.2775442172180522,
+            -0.13973855918104044
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -1.0555905862288042,
+          "ci95": [
+            -1.186969647624276,
+            -0.9243719436905601
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.2401497147300027,
+          "ci95": [
+            -1.798098408092152,
+            -0.7112067276781256
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.508501876484264,
+          "ci95": [
+            -1.288016280260953,
+            0.24177008596333566
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.1593433293429287,
+      "meanB0TgtRatio": 1.172533306208524
+    },
+    "beta_0.25": {
+      "beta": 0.25,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.8414908755909313,
+          "ci95": [
+            -0.9447050213813781,
+            -0.7355858672748913
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.7192671298980713,
+          "ci95": [
+            -1.2835287766023116,
+            -0.14208627397363857
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -1.0541974847966975,
+          "ci95": [
+            -1.1817974632436579,
+            -0.9236885395917026
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.2390187870372424,
+          "ci95": [
+            -1.7946245291016318,
+            -0.715955138206482
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.5079340718009255,
+          "ci95": [
+            -1.295419473539699,
+            0.2586254840547388
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.1593541773882778,
+      "meanB0TgtRatio": 1.172533306208524
+    },
+    "beta_0.5": {
+      "beta": 0.5,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.8406178301030939,
+          "ci95": [
+            -0.9440674500031905,
+            -0.7325793678110296
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.7201806848699396,
+          "ci95": [
+            -1.2697962322018364,
+            -0.13836929798126235
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -1.052440339868719,
+          "ci95": [
+            -1.1807776667855003,
+            -0.9244032458825545
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.2378836978565564,
+          "ci95": [
+            -1.786169120398435,
+            -0.7357224583625798
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.5073812874880704,
+          "ci95": [
+            -1.2986122451045297,
+            0.26440241120078345
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.1593648953871294,
+      "meanB0TgtRatio": 1.172533306208524
+    },
+    "beta_0.75": {
+      "beta": 0.75,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.8397540612654253,
+          "ci95": [
+            -0.9428745659914883,
+            -0.7316243366761641
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.7210575017062101,
+          "ci95": [
+            -1.2746685049750588,
+            -0.1512636688622567
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -1.050711458379572,
+          "ci95": [
+            -1.1777643940665505,
+            -0.9186840057373047
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.2367461811412463,
+          "ci95": [
+            -1.8014392592690207,
+            -0.7135366699912332
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.5068129626187411,
+          "ci95": [
+            -1.2874218826944177,
+            0.2544541537761687
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.1593756567348132,
+      "meanB0TgtRatio": 1.172533306208524
+    },
+    "beta_1": {
+      "beta": 1.0,
+      "vsB0": {
+        "whole": {
+          "meanCandidateMinusB0": -0.8389086289839311,
+          "ci95": [
+            -0.9403628360141407,
+            -0.7324606732888654
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "nose": {
+          "meanCandidateMinusB0": -0.7218965833837335,
+          "ci95": [
+            -1.278904022953727,
+            -0.15936658111485577
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "scan": {
+          "meanCandidateMinusB0": -1.0490117506547407,
+          "ci95": [
+            -1.17458464123986,
+            -0.9185900829055093
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "ref": {
+          "meanCandidateMinusB0": -1.235599864612926,
+          "ci95": [
+            -1.7901985786177896,
+            -0.7228935241699221
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        },
+        "bary": {
+          "meanCandidateMinusB0": -0.5062402811917391,
+          "ci95": [
+            -1.2843988131393085,
+            0.24359762397679385
+          ],
+          "subjects": 11,
+          "bootstrapResamples": 10000
+        }
+      },
+      "meanTgtRatio": 1.159386483105746,
+      "meanB0TgtRatio": 1.172533306208524
+    }
+  },
+  "nestedRdf232SelectionAndOof": {
+    "folds": [
+      {
+        "fold": 1,
+        "trainSubjects": 185,
+        "heldoutSubjects": 47,
+        "selectedBeta": 0.0,
+        "hadStrictEligibleCandidate": true,
+        "trainingSelection": [
+          {
+            "beta": 0.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8087693936115986,
+                "ci95": [
+                  -0.8678042862866376,
+                  -0.7491505604176909
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5258577269476813,
+                "ci95": [
+                  -0.6759579155573974,
+                  -0.3743753156790862
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0048246229017104,
+                "ci95": [
+                  -1.0767181545334892,
+                  -0.9357273405307048
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.25,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8076855556384938,
+                "ci95": [
+                  -0.8672202202436086,
+                  -0.7472029192383225
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5267543148350071,
+                "ci95": [
+                  -0.6779052737919059,
+                  -0.36772692180968625
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0029678370501545,
+                "ci95": [
+                  -1.0739496939891093,
+                  -0.9343644560349954
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.5,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8070259970587653,
+                "ci95": [
+                  -0.8665276533204156,
+                  -0.7496467263634141
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5276337920008479,
+                "ci95": [
+                  -0.6774646371441918,
+                  -0.3765124448570045
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0016084387495712,
+                "ci95": [
+                  -1.0728328545673473,
+                  -0.9328050128189292
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.75,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8063476175875277,
+                "ci95": [
+                  -0.8638973525408152,
+                  -0.7473144469390044
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5284948877386144,
+                "ci95": [
+                  -0.6812887091250033,
+                  -0.37949089511020767
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.000236601442904,
+                "ci95": [
+                  -1.0699292427140314,
+                  -0.9326568758165514
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 1.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8057593216767183,
+                "ci95": [
+                  -0.864653584828248,
+                  -0.7476222636248615
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5293405674599313,
+                "ci95": [
+                  -0.6766568339515378,
+                  -0.37279408612766785
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9989672841252507,
+                "ci95": [
+                  -1.067573729914588,
+                  -0.9301656407278938
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "trainSubjects": 185,
+        "heldoutSubjects": 47,
+        "selectedBeta": 0.0,
+        "hadStrictEligibleCandidate": true,
+        "trainingSelection": [
+          {
+            "beta": 0.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.7745267094792546,
+                "ci95": [
+                  -0.8330948544192959,
+                  -0.7174392562943536
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5005776843509159,
+                "ci95": [
+                  -0.6504681664544183,
+                  -0.3466057581514926
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9796042932046426,
+                "ci95": [
+                  -1.0506426833771372,
+                  -0.9082297169840013
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.25,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.773475456237793,
+                "ci95": [
+                  -0.832594294032535,
+                  -0.7160457928116257
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5015875429720492,
+                "ci95": [
+                  -0.6531988556964978,
+                  -0.3480495643615723
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9777621011476259,
+                "ci95": [
+                  -1.0496609681361428,
+                  -0.9061897273965783
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.5,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.7728486318846006,
+                "ci95": [
+                  -0.8307126915777051,
+                  -0.7157249812177711
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.502580417169107,
+                "ci95": [
+                  -0.6540482789439124,
+                  -0.34793133745322363
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9764171909641575,
+                "ci95": [
+                  -1.0469598583272985,
+                  -0.9053603541528856
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.75,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.7721747604576317,
+                "ci95": [
+                  -0.8312070437379786,
+                  -0.7150291818541449
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.503554884163109,
+                "ci95": [
+                  -0.6533250549355069,
+                  -0.34903960250519417
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9750272647754566,
+                "ci95": [
+                  -1.046677940149565,
+                  -0.9034234938750395
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 1.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.7716422957343024,
+                "ci95": [
+                  -0.8307142008317483,
+                  -0.7145702566327276
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5045128422814447,
+                "ci95": [
+                  -0.6589134948318068,
+                  -0.346795567113
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9737980352865683,
+                "ci95": [
+                  -1.0467410084363578,
+                  -0.9034959805333936
+                ],
+                "subjects": 185,
+                "bootstrapResamples": 10000
+              }
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "trainSubjects": 186,
+        "heldoutSubjects": 46,
+        "selectedBeta": 0.0,
+        "hadStrictEligibleCandidate": true,
+        "trainingSelection": [
+          {
+            "beta": 0.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8078631534371324,
+                "ci95": [
+                  -0.8636033078675629,
+                  -0.7511705781823845
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5881487259300806,
+                "ci95": [
+                  -0.74327284885991,
+                  -0.4315286981162205
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0189822181578605,
+                "ci95": [
+                  -1.086847895383835,
+                  -0.9526396061143567
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.25,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8068135271790207,
+                "ci95": [
+                  -0.864003485633481,
+                  -0.7501565649304339
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5889225531649845,
+                "ci95": [
+                  -0.7440521610680447,
+                  -0.4320501603426473
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0171713265039588,
+                "ci95": [
+                  -1.086327532222194,
+                  -0.9487760841205556
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.5,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8061374464342671,
+                "ci95": [
+                  -0.8607803372926609,
+                  -0.7505270385614006
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5896829943503102,
+                "ci95": [
+                  -0.7443751065000411,
+                  -0.43670576150699325
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0157996505819342,
+                "ci95": [
+                  -1.085330675045649,
+                  -0.94980385220179
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.75,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8054921883408741,
+                "ci95": [
+                  -0.863299677641161,
+                  -0.749584678808848
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5904275563455397,
+                "ci95": [
+                  -0.744498186918997,
+                  -0.42912788048226347
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0144707028583815,
+                "ci95": [
+                  -1.0831773566302432,
+                  -0.9477747075660254
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 1.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8048508859449818,
+                "ci95": [
+                  -0.8592799839793994,
+                  -0.7499005572129321
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5911607524400116,
+                "ci95": [
+                  -0.7436123106428372,
+                  -0.43286107089570797
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0131482360183552,
+                "ci95": [
+                  -1.0817301145163913,
+                  -0.9463883586468236
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "trainSubjects": 186,
+        "heldoutSubjects": 46,
+        "selectedBeta": 0.0,
+        "hadStrictEligibleCandidate": true,
+        "trainingSelection": [
+          {
+            "beta": 0.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.796084996192686,
+                "ci95": [
+                  -0.8534830677893853,
+                  -0.7401029538082821
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5433557853903822,
+                "ci95": [
+                  -0.6903140570848219,
+                  -0.394106798979544
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9828922415292392,
+                "ci95": [
+                  -1.0482739829888907,
+                  -0.9174091132097346
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.25,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.7950029860260666,
+                "ci95": [
+                  -0.8511021893511537,
+                  -0.7389482087986443
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5442437728246053,
+                "ci95": [
+                  -0.6887894103924433,
+                  -0.39585763888974346
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9810603562221732,
+                "ci95": [
+                  -1.04624423987122,
+                  -0.9160849635959953
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.5,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.7943395055750365,
+                "ci95": [
+                  -0.851204231862099,
+                  -0.7375225538848549
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5451166258063368,
+                "ci95": [
+                  -0.6890470903086405,
+                  -0.3997845187623015
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.979718856914069,
+                "ci95": [
+                  -1.0459909592905352,
+                  -0.9146101735612397
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.75,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.7936573490019767,
+                "ci95": [
+                  -0.8509939601985357,
+                  -0.7363936538337379
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5459739726076844,
+                "ci95": [
+                  -0.6891818948650873,
+                  -0.3985325007028478
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9783649598398516,
+                "ci95": [
+                  -1.0440408482987393,
+                  -0.9140212590976428
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 1.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.7930914176407681,
+                "ci95": [
+                  -0.8487032272482431,
+                  -0.7359389070541628
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5468159670470863,
+                "ci95": [
+                  -0.6932775297793009,
+                  -0.40077986355109885
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.977141236746183,
+                "ci95": [
+                  -1.0411743924822858,
+                  -0.912714079182635
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          }
+        ]
+      },
+      {
+        "fold": 5,
+        "trainSubjects": 186,
+        "heldoutSubjects": 46,
+        "selectedBeta": 0.0,
+        "hadStrictEligibleCandidate": true,
+        "trainingSelection": [
+          {
+            "beta": 0.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8074225661575153,
+                "ci95": [
+                  -0.8670216534727363,
+                  -0.7496912304432161
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5302328153323101,
+                "ci95": [
+                  -0.6879337719050787,
+                  -0.3683580620955396
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0041170402239727,
+                "ci95": [
+                  -1.0737201873974134,
+                  -0.9342463492065348
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.25,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8067056132901099,
+                "ci95": [
+                  -0.8655016282553314,
+                  -0.748919435470335
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5310988016025995,
+                "ci95": [
+                  -0.690153978748988,
+                  -0.37316813174114444
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.002720397005799,
+                "ci95": [
+                  -1.0711286258953874,
+                  -0.9339740169945584
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.5,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8060409253643405,
+                "ci95": [
+                  -0.8649424564453863,
+                  -0.7475943794173578
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5319491265922465,
+                "ci95": [
+                  -0.688551595839121,
+                  -0.37733098268508913
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0013889651144705,
+                "ci95": [
+                  -1.0720574342435405,
+                  -0.9335684535323933
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 0.75,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.805354695166311,
+                "ci95": [
+                  -0.8643377430977359,
+                  -0.7472468240286715
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5327809305601222,
+                "ci95": [
+                  -0.6912664125683488,
+                  -0.37352854792148843
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -1.0000427051257061,
+                "ci95": [
+                  -1.06851611380936,
+                  -0.9308291209000413
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          },
+          {
+            "beta": 1.0,
+            "strictWholeNoseScanGate": true,
+            "metrics": {
+              "whole": {
+                "meanCandidateMinusB0": -0.8047832981232674,
+                "ci95": [
+                  -0.8637541560075616,
+                  -0.7476154777952421
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "nose": {
+                "meanCandidateMinusB0": -0.5335990395597232,
+                "ci95": [
+                  -0.6914173499871326,
+                  -0.3781841760040612
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              },
+              "scan": {
+                "meanCandidateMinusB0": -0.9988252065515005,
+                "ci95": [
+                  -1.0676219513980292,
+                  -0.931197545028502
+                ],
+                "subjects": 186,
+                "bootstrapResamples": 10000
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "selectedBetaCounts": {
+      "0.0": 5,
+      "0.25": 0,
+      "0.5": 0,
+      "0.75": 0,
+      "1.0": 0
+    },
+    "modalFinalBeta": 0.0,
+    "oofDeltasVsB0": {
+      "whole": {
+        "meanCandidateMinusB0": -0.7989490648795818,
+        "ci95": [
+          -0.8503375328306494,
+          -0.7475807018321136
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "nose": {
+        "meanCandidateMinusB0": -0.5376871700944572,
+        "ci95": [
+          -0.6728615247226994,
+          -0.4007608297569999
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "scan": {
+        "meanCandidateMinusB0": -0.9980967332576883,
+        "ci95": [
+          -1.05943297676999,
+          -0.9360202044762415
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "ref": {
+        "meanCandidateMinusB0": -1.0586490918850076,
+        "ci95": [
+          -1.205896209540038,
+          -0.9028616074344208
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "bary": {
+        "meanCandidateMinusB0": -0.4612346240158739,
+        "ci95": [
+          -0.6303419347724011,
+          -0.28383739320882456
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "oofMeanTgtRatio": 1.131978942402478,
+    "oofMeanB0TgtRatio": 1.1466935076590241
+  },
+  "lockedRdf11SelectedBeta": {
+    "selectedBeta": 0.0,
+    "selectedOnlyFromRDF232": true,
+    "vsB0": {
+      "whole": {
+        "meanCandidateMinusB0": -0.8420841477134011,
+        "ci95": [
+          -0.9465490796349265,
+          -0.7356430357152766
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "nose": {
+        "meanCandidateMinusB0": -0.7183110280470415,
+        "ci95": [
+          -1.2775442172180522,
+          -0.13973855918104044
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "scan": {
+        "meanCandidateMinusB0": -1.0555905862288042,
+        "ci95": [
+          -1.186969647624276,
+          -0.9243719436905601
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "ref": {
+        "meanCandidateMinusB0": -1.2401497147300027,
+        "ci95": [
+          -1.798098408092152,
+          -0.7112067276781256
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      },
+      "bary": {
+        "meanCandidateMinusB0": -0.508501876484264,
+        "ci95": [
+          -1.288016280260953,
+          0.24177008596333566
+        ],
+        "subjects": 11,
+        "bootstrapResamples": 10000
+      }
+    },
+    "meanTgtRatio": 1.1593433293429287,
+    "meanB0TgtRatio": 1.172533306208524
+  },
+  "external3dwfAllBetaComparisons": {
+    "beta_0": {
+      "beta": 0.0,
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.145849435907659,
+      "meanSurfaceToPointCloudPercentIod": 9.507276481453802,
+      "meanPointCloudToSurfacePercentIod": 12.784422390361515,
+      "pairedDeltaVsB0PercentIod": -0.35324322012528797,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.3921635406166244,
+        -0.3140441586758402
+      ],
+      "bootstrapResamples": 10000
+    },
+    "beta_0.25": {
+      "beta": 0.25,
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.145969913972658,
+      "meanSurfaceToPointCloudPercentIod": 9.507448863568243,
+      "meanPointCloudToSurfacePercentIod": 12.78449096437707,
+      "pairedDeltaVsB0PercentIod": -0.35312274206028854,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.39208908221767347,
+        -0.31391986051778503
+      ],
+      "bootstrapResamples": 10000
+    },
+    "beta_0.5": {
+      "beta": 0.5,
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.145961437873002,
+      "meanSurfaceToPointCloudPercentIod": 9.507620210805861,
+      "meanPointCloudToSurfacePercentIod": 12.784302664940139,
+      "pairedDeltaVsB0PercentIod": -0.3531312181599447,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.39212754502386965,
+        -0.3140040955058862
+      ],
+      "bootstrapResamples": 10000
+    },
+    "beta_0.75": {
+      "beta": 0.75,
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.146048984707585,
+      "meanSurfaceToPointCloudPercentIod": 9.507786367371963,
+      "meanPointCloudToSurfacePercentIod": 12.784311602043209,
+      "pairedDeltaVsB0PercentIod": -0.35304367132536063,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.39198423200546606,
+        -0.31391511050701837
+      ],
+      "bootstrapResamples": 10000
+    },
+    "beta_1": {
+      "beta": 1.0,
+      "subjects": 92,
+      "meanSymmetricChamferPercentIod": 11.14613596659945,
+      "meanSurfaceToPointCloudPercentIod": 9.507922751896897,
+      "meanPointCloudToSurfacePercentIod": 12.784349181302003,
+      "pairedDeltaVsB0PercentIod": -0.35295668943349584,
+      "pairedDeltaVsB0Ci95PercentIod": [
+        -0.39183557035989147,
+        -0.31384796968434797
+      ],
+      "bootstrapResamples": 10000
+    }
+  },
+  "onePassJsRuntimeMs": {
+    "rdf232": {
+      "beta_0": {
+        "subjects": 232,
+        "p50": 68.53171899999688,
+        "p95": 70.31492434999855,
+        "max": 95.32830799999988,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.25": {
+        "subjects": 232,
+        "p50": 68.56697599999825,
+        "p95": 69.88810090000042,
+        "max": 85.82380700000022,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.5": {
+        "subjects": 232,
+        "p50": 68.51416749999976,
+        "p95": 70.28652825000171,
+        "max": 87.04022299999997,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.75": {
+        "subjects": 232,
+        "p50": 68.43929249999928,
+        "p95": 69.66631955000157,
+        "max": 86.3816609999999,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_1": {
+        "subjects": 232,
+        "p50": 68.44964200000322,
+        "p95": 69.58726749999695,
+        "max": 83.87197199999991,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      }
+    },
+    "rdf11": {
+      "beta_0": {
+        "subjects": 11,
+        "p50": 68.49216100000194,
+        "p95": 69.86992549999559,
+        "max": 70.05706599999394,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.25": {
+        "subjects": 11,
+        "p50": 68.24108800000977,
+        "p95": 69.20480300000054,
+        "max": 69.43799000000581,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.5": {
+        "subjects": 11,
+        "p50": 68.59808399999747,
+        "p95": 69.21964400000434,
+        "max": 69.49211900000228,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.75": {
+        "subjects": 11,
+        "p50": 68.57316799998807,
+        "p95": 73.74578150000161,
+        "max": 78.21951799999806,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_1": {
+        "subjects": 11,
+        "p50": 68.72703199999523,
+        "p95": 73.48800699999993,
+        "max": 77.50549799999862,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      }
+    },
+    "3dwf": {
+      "beta_0": {
+        "subjects": 92,
+        "p50": 68.72182299999258,
+        "p95": 70.07516129999058,
+        "max": 78.83857599999465,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.25": {
+        "subjects": 92,
+        "p50": 68.66955800000142,
+        "p95": 69.64684015000822,
+        "max": 73.58621999999741,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.5": {
+        "subjects": 92,
+        "p50": 68.70952899999975,
+        "p95": 69.88763170000239,
+        "max": 70.52033800000208,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_0.75": {
+        "subjects": 92,
+        "p50": 68.67671500000142,
+        "p95": 69.85968134999567,
+        "max": 76.66747700000997,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      },
+      "beta_1": {
+        "subjects": 92,
+        "p50": 68.78200600000127,
+        "p95": 70.05882044999744,
+        "max": 78.60020000000077,
+        "includesIrisDistanceAndOneFuseShapeCall": true,
+        "nodeHostNotBrowserOrMobile": true
+      }
+    }
+  },
+  "runtimeSec": 200.909809589386,
+  "gpuName": "NVIDIA L4"
+}

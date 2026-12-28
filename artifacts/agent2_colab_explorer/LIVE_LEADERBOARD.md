@@ -381,3 +381,11 @@ The selected no-clipping rule was evaluated once on locked RDF-11: whole RMSE �
 No-clipping one-pass JavaScript timing, including iris-distance estimation, measured p50 68.50 ms and p95 70.17 ms across RDF-232 on the Colab L4 Node/Vite host. This is not browser/mobile timing. No added clipping rule or product change is justified.
 
 Result: `agent2_wave16_mad_distance_result.json`; code: `research/agent2_wave16_mad_distance_l4.py`; successful L4 job `20261227_233848_agent2_wave16_nested_mad_distance_winsorization` (211.67 s).
+
+## Wave 17: Bilateral iris-distance blend
+
+Five RDF-232 subject-group folds selected β=0 in every fold when blending the two-eye harmonic distance toward the arithmetic mean of per-eye distances (β ∈ {0,.25,.5,.75,1}). Thus the existing Wave 12 estimate remains best. RDF-232 β=0 whole/nose/exact-scan deltas were −0.799/−0.538/−0.998 mm; locked RDF-11 −0.842/−0.718/−1.056 mm; external 3DWF surface distance −0.353 pp IOD. RDF-11 `baryRef` CI crossed zero. Every cohort had zero final flips. Host p95 was 70.31 ms (Node/Vite on L4; browser/mobile unmeasured). Research only; no production change. Job: `20261227_234727_agent2_wave17_bilateral_iris_distance`; code and detailed metrics are in `agent2_wave17_bilateral_iris_l4.py` and `agent2_wave17_bilateral_iris_result.json`.
+
+## Wave 18: More-open-eye distance fallback
+
+All five RDF-232 subject folds selected β=1, using the per-view iris-distance estimate from the eye with larger eyelid aperture. OOF deltas vs B0: whole −0.814 mm [−0.866, −0.762], nose −0.523 [−0.661, −0.384], exact scan −1.023 [−1.086, −0.960], `refRatio` −1.088 pp [−1.240, −0.929], `baryRef` −0.471 pp [−0.644, −0.287]. Locked RDF-11 showed corresponding whole/nose/scan deltas −0.846/−0.712/−1.060 mm; `baryRef` remained inconclusive. External evaluation-only 3DWF surface distance was −0.355 pp IOD [−0.395, −0.315]. Zero final flips; L4 Node/Vite p95 70.56 ms, browser/mobile unmeasured. Research only. Job `20261227_235534_agent2_wave18_eye_open_fallback`; detailed result and script: `agent2_wave18_bilateral_iris_result.json`, `agent2_wave18_eye_open_fallback_l4.py`.

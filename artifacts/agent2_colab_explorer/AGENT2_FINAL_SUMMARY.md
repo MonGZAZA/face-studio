@@ -459,3 +459,27 @@ The selected no-clipping rule was evaluated once on locked RDF-11: whole RMSE �
 No-clipping one-pass JavaScript timing, including iris-distance estimation, measured p50 68.50 ms and p95 70.17 ms across RDF-232 on the Colab L4 Node/Vite host. This is not browser/mobile timing. No added clipping rule or product change is justified.
 
 Result: `agent2_wave16_mad_distance_result.json`; code: `research/agent2_wave16_mad_distance_l4.py`; successful L4 job `20261227_233848_agent2_wave16_nested_mad_distance_winsorization` (211.67 s).
+
+## Wave 17: Bilateral iris-distance blend (2026-12-27)
+
+Tested whether blending the existing two-eye harmonic iris-distance estimate toward the arithmetic mean of the independent per-eye estimates improves the one-pass half-strength perspective correction. Evaluated blend weights β ∈ {0, 0.25, 0.5, 0.75, 1}; each candidate used exact default-prior `fuseShape`. Five RDF-232 subject-group folds selected β using only fold-training subjects and the strict whole/nose/exact-scan paired-bootstrap upper-CI-below-zero gate. The fold-modal β was evaluated on locked RDF-11 and evaluation-only 3DWF. Every candidate was topology guarded against cached B0; all retained meshes had zero flips. Paired subject bootstrap used 10,000 resamples.
+
+All five folds selected **β=0**, so the current two-eye estimate remains preferred. On RDF-232, β=0 reproduced Wave 15: whole RMSE −0.799 mm [−0.850, −0.748], nose −0.538 [−0.673, −0.401], exact scan −0.998 [−1.059, −0.936], `refRatio` APE −1.059 pp [−1.206, −0.903], and `baryRef` APE −0.461 pp [−0.630, −0.284]. Arithmetic-only β=1 modestly attenuated the gains: whole −0.778 mm [−0.828, −0.727], nose −0.532 [−0.674, −0.387], and exact scan −0.984 [−1.045, −0.925].
+
+Locked RDF-11 at the selected β=0 improved whole RMSE by −0.842 mm [−0.947, −0.736], nose by −0.718 [−1.278, −0.140], exact scan by −1.056 [−1.187, −0.924], and `refRatio` APE by −1.240 pp [−1.798, −0.711]. `baryRef` remained inconclusive at −0.509 pp [−1.288, +0.242]. External 3DWF β=0 improved symmetric surface distance −0.353 pp IOD [−0.392, −0.314]; β=1 was −0.353 [−0.392, −0.314], marginally worse. No bilateral blend benefit was demonstrated.
+
+The selected β=0 one-pass JS timing was p50 68.53 ms and p95 70.31 ms on the Colab L4 Node/Vite host, not browser/mobile timing. No production code was changed.
+
+Result: `agent2_wave17_bilateral_iris_result.json`; code: `research/agent2_wave17_bilateral_iris_l4.py`; successful L4 job `20261227_234727_agent2_wave17_bilateral_iris_distance` (205.91 s).
+
+## Wave 18: More-open-eye distance fallback (2026-12-27)
+
+Followed the Wave 17 bilateral-distance screen with a visibility-based fallback. For each view, measured both iris-derived eye distances and selected the estimate from the eye with the larger eyelid aperture (468-landmark eye-opening proxy). Tested blend weights β ∈ {0, 0.25, 0.5, 0.75, 1} from the two-eye harmonic estimate toward that one-eye fallback. Five RDF-232 subject-group folds selected β using only fold-training whole/nose/exact-scan paired-bootstrap upper-CI-below-zero gates; the modal fold choice was evaluated once on locked RDF-11 and evaluation-only 3DWF. Exact default-prior `fuseShape`, cached B0 topology guards, and 10,000 paired subject bootstrap resamples were used. All retained candidates had zero triangle flips.
+
+All five folds selected **β=1**. The RDF-232 outer-fold OOF deltas vs B0 were −0.814 mm whole RMSE [−0.866, −0.762], −0.523 mm nose [−0.661, −0.384], −1.023 mm exact scan [−1.086, −0.960], −1.088 pp `refRatio` APE [−1.240, −0.929], and −0.471 pp `baryRef` APE [−0.644, −0.287]. Relative to Wave 17 β=0, whole and scan gains improved modestly; nose gain was slightly smaller.
+
+Locked RDF-11 β=1 deltas were −0.846 mm whole [−0.951, −0.733], −0.712 mm nose [−1.280, −0.137], −1.060 mm exact scan [−1.197, −0.920], and −1.270 pp `refRatio` APE [−1.833, −0.744]. `baryRef` remained inconclusive at −0.524 pp [−1.319, +0.248]. Evaluation-only 3DWF surface distance improved −0.355 pp IOD [−0.395, −0.315], versus −0.353 pp [−0.392, −0.314] for β=0. This is a small consistent gain in these evaluations, not evidence from live video or an independently acquired clinical capture cohort.
+
+Selected β=1 one-pass JS timing was p50 68.66 ms and p95 70.56 ms on the Colab L4 Node/Vite host; browser/mobile timing remains unmeasured. No product code changed.
+
+Result: `agent2_wave18_bilateral_iris_result.json`; code: `research/agent2_wave18_eye_open_fallback_l4.py`; successful L4 job `20261227_235534_agent2_wave18_eye_open_fallback` (213.41 s).
