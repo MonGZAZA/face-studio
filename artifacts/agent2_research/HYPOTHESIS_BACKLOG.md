@@ -365,3 +365,8 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 ## W104 - Frozen W102 correction on established external cohorts
 
 - **Completed on L4:** zero flips on all cohorts. AST-Face n=96 whole RMSE regressed +0.2391 mm [CI +0.2048,+0.2717]; nose stayed fixed. Pan Shot n=15 ratio MAPE regressed +0.7391 pp [+0.2453,+1.0926]. 3dMDLab n=8 ratio MAPE improved −0.7474 pp [−1.1984,−0.1762], while nasal surface IWD was inconclusive. Multiface n=8 ratio intervals crossed zero. The overall external transfer gate failed; do not promote or tune on these outcomes. These cohorts have prior project evaluation history, so this is not an untouched benchmark claim. See [`W104_REPORT.md`](W104_REPORT.md).
+
+## W105 - Public five-view surface benchmark metadata scout
+
+- **Completed on L4:** metadata-only audit of HSRD-100, Multi4D, RealDenseFace-Ava256, and Pixel3DMM. HSRD is public/ungated CC BY 4.0, but its 600-row manifest has zero sizes and the Hub tree returned only directories, so minimal five-photo-plus-scan staging size and exact pairing remain unverified. Multi4D API returned 401. RealDenseFace listed 41 files / 3.66 GB but is previously used and lacks independent physical-scan truth for this protocol. Pixel3DMM weights are 3.72 GB and the single-image FLAME method is not a direct five-view surface solution. No payload was downloaded. See [`W105_REPORT.md`](W105_REPORT.md).
+- **Next:** retain HSRD as a metadata candidate only; do not download or claim external validation. Keep research development-only under RDF-232, with no further tuning on RDF-11 or the opened external bundle. A future HSRD step must first resolve exact source-photo/scan pairing and subset bytes using metadata only.

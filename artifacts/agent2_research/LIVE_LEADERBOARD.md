@@ -64,6 +64,8 @@ W100 reproduced exact v11.2 RDF-232 OOF at 5.518/2.190/4.507 mm with zero flips.
 
 W100 reproduced exact v11.2 RDF-232 OOF at 5.518/2.190/4.507 mm with zero flips. W101 found transferred W3 corrections lower scan RMS but regress nose RMSE. W102's frozen non-nasal mean-only correction lowered scan RMS by 0.377 mm (95% CI [−0.405, −0.348]), kept nose RMSE exactly fixed, improved whole RMSE and `refRatio`, and retained zero flips. W103 confirmed scan and `refRatio` gains on locked RDF-11 with fixed nose and zero flips. W104 then found significant AST-Face whole and Pan Shot ratio regressions, so the external gate failed. No production promotion.
 
+W105 did not evaluate reconstruction accuracy. Its metadata-only public benchmark scout found no newly cleared independent surface cohort: HSRD-100's manifest has no usable per-file sizes, Multi4D metadata returned 401, RealDenseFace is previously used and lacks physical-scan truth for this protocol, and Pixel3DMM is a single-image FLAME method. No dataset payload or model weights were downloaded. See [`W105_REPORT.md`](W105_REPORT.md).
+
 | Method | RDF-232 OOF vs exact v11.2 | RDF-11 locked | AST-Face | 3dMDLab | Multiface | Pan Shot | Flips | Evidence |
 |---|---|---|---|---|---|---|---:|---|
 | W102 non-nasal mean-only transfer | whole −0.069 mm; nose 0.000 mm; scan −0.377 mm; `refRatio` APE −0.704 pp | scan −0.355 mm; `refRatio` −0.996 pp; whole CI crosses 0 | whole +0.239 mm [CI +0.205,+0.272]; nose 0.000 | ratio −0.747 pp [CI −1.198,−0.176]; nasal IWD +0.017 pp (CI crosses 0) | `refRatio` −0.788 pp (CI crosses 0); baryRef −0.511 pp (CI crosses 0) | ratio +0.739 pp [CI +0.245,+1.093] | 0 | external gate failed; not promoted; W102-W104 reports |

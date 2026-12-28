@@ -36,11 +36,11 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": null,
-  "next_action": "W104 failed the established external-transfer gate (AST whole and Pan Shot ratio regressions). Keep W102 rejected for promotion. Continue only with new RDF-232 subject-disjoint development hypotheses, using nested selection for any correction parameters; do not retune on RDF-11 or the opened external bundle. Any new candidate needs fresh authorized independent surfaces before a production claim.",
+  "next_action": "W105 found no newly cleared independent benchmark. Keep HSRD-100 metadata-only until exact source-photo/scan pairing and usable subset bytes can be established; do not stage data. Continue development-only RDF-232 hypotheses with nested selection; do not retune on RDF-11 or the opened external bundle. W102 remains rejected for promotion after W104 external regressions.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-28T22:22:06Z",
-    "bridge_wait": "W104 frozen W102 transfer completed on L4. Zero flips on every cohort. AST-Face n96 whole +0.2391mm [CI +0.2048,+0.2717], nose 0; Pan Shot n15 ratio MAPE +0.7391pp [+0.2453,+1.0926]. 3dMDLab n8 ratio MAPE -0.7474pp [-1.1984,-0.1762], nasal IWD +0.0173pp CI crosses 0. Multiface n8 ratio intervals cross 0. External gate failed. Cohorts had prior project evaluation history; no untouched benchmark claim. W102 passed RDF-232 OOF and locked RDF-11 but is not promoted. Worker idle after W104.",
+    "observed_utc": "2026-12-28T22:35:39Z",
+    "bridge_wait": "W105 metadata-only Hub audit completed on NVIDIA L4. HSRD-100 public/ungated CC BY 4.0; 600 manifest rows but all declared sizes zero and API tree has only directories. Multi4D metadata HTTP 401. RealDenseFace listed 41 files / 3,663,094,004 bytes and is not an independent physical-scan cohort. Pixel3DMM public/ungated CC BY-NC 4.0 weights total 3,715,818,313 bytes. No dataset or weight payload downloaded; 48,523-byte HSRD manifest read in memory; worker idle.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -695,6 +695,18 @@
       "evidence": [
         "artifacts/agent2_colab_explorer/agent2_w104_external_frozen_nonnasal_mean_result.json",
         "artifacts/agent2_research/W104_REPORT.md"
+      ]
+    },
+    {
+      "id": "agent2_w105_public_face_dataset_scout",
+      "status": "completed on Colab L4; metadata-only; no new external benchmark cleared",
+      "job_id": "20261228_223509_agent2_w105_hsrd_manifest_audit",
+      "exit_code": 0,
+      "runtime_sec": 12.68,
+      "downloaded_bytes": 0,
+      "evidence": [
+        "artifacts/agent2_colab_explorer/agent2_w105_public_face_dataset_scout_result.json",
+        "artifacts/agent2_research/W105_REPORT.md"
       ]
     }
   ],
