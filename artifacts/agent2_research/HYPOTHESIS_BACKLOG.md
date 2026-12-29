@@ -118,6 +118,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Frozen intervention:** copy raw 3D positions only at [133,362]; add half the mean raw-minus-local delta to non-anchor one-ring vertices; keep [129,358] local; same topology guard.
 - **Evaluation:** raw, local, W130 denominator-only, W125 full-anchor, shuffled null; exact scan, whole/nose and both ratio APEs; 10,000 paired subject bootstrap and unchanged W125 gate.
 - **Boundary:** one fixed development-only candidate; no RDF-11/external or production claim.
+- **Status:** completed on L4; strict gate failed on both ratio metrics.
+- **Completed on L4:** hybrid improved exact scan RMS by 1.3676 mm versus raw, but `refRatio` CI upper was +0.1944 pp and `baryRef` CI upper +0.6759 pp. Versus denominator-only, hybrid scan RMS regressed +0.01649 mm [+0.01033,+0.02232]. Support 92.84%; zero flips over 1,392 meshes. See [`W136_REPORT.md`](W136_REPORT.md).
+
+## W137 - Topology-guard minimum-Jacobian sensitivity (preregistered)
+
+- **Question:** are local-versus-full-anchor exact scan and ratio differences stable across fixed guard minimum-Jacobian values?
+- **Frozen settings:** 0.05, 0.10 (original), and 0.20; 12 guard steps; local and W125 full-anchor on all 232 RDF subjects. Report all thresholds and paired 10,000-subject bootstrap deltas.
+- **Boundary:** robustness audit only; no threshold selection or promotion; RDF-11/external remain unopened.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
