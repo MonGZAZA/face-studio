@@ -1,0 +1,53 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w142_crossview_residual_surface_error_association",
+  "status": "proxy_association_not_supported",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 98.926,
+  "subjects": 232,
+  "viewsPerSubject": 5,
+  "perViewErrorsScored": 1160,
+  "matchedWithinSubjectCenteredSpearman": {
+    "rho": -0.7064346002034735,
+    "ci95": [
+      -0.7362865734586609,
+      -0.6752784963383976
+    ]
+  },
+  "permutedResidualNullSpearman": {
+    "rho": 0.06629892383831952,
+    "ci95": [
+      -0.00383411567807861,
+      0.13488435314911862
+    ]
+  },
+  "matchedMinusNullSpearman": {
+    "mean": -0.772733524041793,
+    "ci95": [
+      -0.8483681332287183,
+      -0.6946208895090182
+    ]
+  },
+  "residualSummary": {
+    "min": 0.039911892265081406,
+    "median": 0.18053266406059265,
+    "max": 0.8452649712562561
+  },
+  "perViewScanRmsMmSummary": {
+    "mean": 18.48823584462034,
+    "median": 18.191450238227844,
+    "min": 9.16969120502472,
+    "max": 33.77114295959473
+  },
+  "bootstrapResamples": 10000,
+  "topology": {
+    "meshesChecked": 1160,
+    "retainedTriangleFlips": 0
+  },
+  "decisionGates": {
+    "positiveMatchedAssociation": false,
+    "matchedBeatsPermutedNull": false,
+    "zeroRetainedTriangleFlips": true
+  },
+  "claimBoundary": "RDF-232 measurement diagnostic only; no fitted weights, cohort unlock, or production claim."
+}
