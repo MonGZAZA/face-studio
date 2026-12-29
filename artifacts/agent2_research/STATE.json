@@ -37,17 +37,17 @@
   },
   "active_experiment": {
     "id": "agent2_w137_guard_threshold_sensitivity",
-    "status": "runner shape bug corrected; syntax-checked; awaiting Colab L4 rerun",
+    "status": "runner final-contrast argument corrected; syntax-checked; awaiting L4 rerun",
     "protocol": "artifacts/agent2_research/W137_PROTOCOL.md",
     "script": "research/agent2_w137_guard_threshold_sensitivity.py",
     "data": "W124 cached RDF-232 raw/local fusions, W78 support cache, exact scan/geometric caches",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Rerun the unchanged W137 three-threshold sensitivity protocol after flattening the guard batch to the API shape; inspect exit code and exact subject/arm dimensions.",
+  "next_action": "Rerun W137 after correcting its threshold-change bootstrap comparison call; the prior run completed all threshold scoring but failed before writing the result JSON.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T03:35:59Z",
-    "bridge_wait": "W137 first attempt job 20261229_033520_agent2_w137_guard_threshold_sensitivity exited 1 before scoring because the guard batch was passed as [subjects,arms,vertices,xyz] rather than flattened. No collected result. The script was corrected to flatten the two-arm batch. Protocol and thresholds unchanged.",
+    "observed_utc": "2026-12-29T03:38:22Z",
+    "bridge_wait": "W137 rerun 20261229_033659_agent2_w137_guard_threshold_sensitivity_rerun processed all 232 subjects at all thresholds but exited 1 during final contrast assembly: one bootstrap call omitted the second paired array. Progress was collected; no result JSON was written. Script fixed to pass both threshold contrasts. Protocol/settings unchanged.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
