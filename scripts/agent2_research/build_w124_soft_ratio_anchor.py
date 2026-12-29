@@ -73,7 +73,8 @@ marker = """    comparisons['ratioAnchoredMinusShuffled'] = {
 """
 insert = marker + """    for candidate in ('ratioBlend25', 'ratioBlend50', 'ratioBlend75'):
         for baseline in ('local', 'ratioAnchored', 'shuffled'):
-            comparisons[f'{candidate}Minus{baseline}'] = {
+            baseline_key = baseline[0].upper() + baseline[1:]
+            comparisons[f'{candidate}Minus{baseline_key}'] = {
                 key: boot_delta(metrics[candidate][key], metrics[baseline][key],
                                 SEED + 200 + 10 * int(candidate[-2:]) + j + (50 if baseline == 'ratioAnchored' else 0))
                 for j, key in enumerate(metrics['raw'])}
