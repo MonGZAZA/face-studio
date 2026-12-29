@@ -36,18 +36,18 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w138_complete_guard_gate_sensitivity",
-    "status": "protocol frozen; runner syntax-checked; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W138_PROTOCOL.md",
-    "script": "research/agent2_w138_complete_guard_gate_sensitivity.py",
-    "data": "W124 cached RDF-232 raw/local/shuffled fusions, W78 support cache, exact scan/geometric caches",
+    "id": "agent2_w141_input_derived_crossview_reliability_weights",
+    "status": "protocol frozen; implementation pending",
+    "protocol": "artifacts/agent2_research/W141_PROTOCOL.md",
+    "script": "research/agent2_w141_input_derived_crossview_reliability_weights.py",
+    "data": "W124 RDF-232 raw five-view landmarks and dimensions; exact development scan evaluation only",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Syntax-check W138 runner and evaluate the complete frozen W125 gate for raw, local, full-anchor, and shuffled arms at all three guard thresholds. No threshold selection.",
+  "next_action": "Implement W141 exactly as preregistered; then validate script and run on idle Colab L4. No reliability formula or threshold changes after metric results.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T03:40:46Z",
-    "bridge_wait": "Corrected W137 completed on Colab Pro NVIDIA L4, exit 0, job 20261229_033918_agent2_w137_guard_threshold_sensitivity_final. Full-anchor scan advantage versus local was -0.0431 mm at 0.05, -0.0466 at 0.10, and -0.0608 at 0.20; baryRef CI crossed zero at all thresholds. Zero flips at all. First two runner attempts failed (shape and final contrast argument), both corrected.",
+    "observed_utc": "2026-12-29T03:52:47Z",
+    "bridge_wait": "W140 completed on Colab Pro NVIDIA L4, exit 0 in 11.315 seconds. Seven arms each had five records for all 232 RDF-232 subjects; per-view schema was landmarks, width, height, and constant input weight. No numeric values or metrics inspected.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -152,7 +152,13 @@
     "artifacts/agent2_research/W136_REPORT.md",
     "artifacts/agent2_research/W137_PROTOCOL.md",
     "artifacts/agent2_research/W137_REPORT.md",
-    "artifacts/agent2_research/W138_PROTOCOL.md"
+    "artifacts/agent2_research/W138_PROTOCOL.md",
+    "artifacts/agent2_research/W138_REPORT.md",
+    "artifacts/agent2_research/W139_PROTOCOL.md",
+    "artifacts/agent2_research/W139_REPORT.md",
+    "artifacts/agent2_research/W140_PROTOCOL.md",
+    "artifacts/agent2_research/W140_REPORT.md",
+    "artifacts/agent2_research/W141_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -222,7 +228,9 @@
     "research/agent2_w135_guard_displacement_alignment_audit.py",
     "research/agent2_w136_denominator_anchor_ring_hybrid.py",
     "research/agent2_w137_guard_threshold_sensitivity.py",
-    "research/agent2_w138_complete_guard_gate_sensitivity.py"
+    "research/agent2_w138_complete_guard_gate_sensitivity.py",
+    "research/agent2_w139_fusion_input_signal_inventory.py",
+    "research/agent2_w140_nested_fusion_input_schema.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -232,6 +240,50 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w140_nested_fusion_input_schema",
+      "status": "completed on Colab L4; nested schema audit only",
+      "job_id": "20261229_035212_agent2_w140_nested_fusion_input_schema",
+      "exit_code": 0,
+      "gpu": "NVIDIA L4",
+      "runtime_sec": 11.315,
+      "subjects": 232,
+      "views_per_arm": 1160,
+      "evidence": [
+        "artifacts/agent2_research/W140_PROTOCOL.md",
+        "artifacts/agent2_research/W140_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w140_nested_fusion_input_schema_result.json"
+      ],
+      "result": "All seven arms had complete per-view landmarks, width, height, and weight fields for all 1,160 views; weight is a fixed supplied scalar, not a measured confidence. No values, fitting, scoring, or locked/external access."
+    },
+    {
+      "id": "agent2_w139_fusion_input_signal_inventory",
+      "status": "completed on Colab L4; top-level schema diagnostic only",
+      "job_id": "20261229_034945_agent2_w139_fusion_input_signal_inventory",
+      "exit_code": 0,
+      "gpu": "NVIDIA L4",
+      "runtime_sec": 11.929,
+      "subjects": 232,
+      "evidence": [
+        "artifacts/agent2_research/W139_PROTOCOL.md",
+        "artifacts/agent2_research/W139_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w139_fusion_input_signal_inventory_result.json"
+      ],
+      "result": "W124 fusion cache contains five per-view dictionaries per arm for 232 RDF-232 subjects. W78 support cache also exposes cached metric summaries; W139 output did not emit metric values. No target mesh/scan reads, fitting, feature selection, locked/external access, or production claim."
+    },
+    {
+      "id": "agent2_w138_complete_guard_gate_sensitivity",
+      "status": "completed on Colab L4; strict-gate sensitivity; no threshold selected",
+      "job_id": "20261229_034338_agent2_w138_complete_guard_gate_sensitivity",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W138_PROTOCOL.md",
+        "artifacts/agent2_research/W138_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w138_complete_guard_gate_sensitivity_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w138_complete_guard_gate_sensitivity_progress.json"
+      ],
+      "result": "Full W125 gate at thresholds 0.05, 0.10, 0.20 passed all gates except baryRef non-regression at every threshold; 95% CI upper values +0.6216, +0.3443, +0.3381 pp. Support 92.84%, zero flips. No threshold selected."
+    },
     {
       "id": "agent2_w137_guard_threshold_sensitivity",
       "status": "completed on Colab L4; sensitivity diagnostic; no threshold selected",

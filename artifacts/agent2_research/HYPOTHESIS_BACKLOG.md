@@ -134,6 +134,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Question:** does full-anchor pass the entire frozen W125 gate at any of the fixed 0.05, 0.10, 0.20 guard thresholds when raw/local/shuffled controls are evaluated under the same setting?
 - **Frozen arms:** raw, local, full-anchor, shuffled at all three thresholds; exact scan, whole/nose, both ratios, support, topology; 10,000 paired subject bootstrap.
 - **Boundary:** complete sensitivity diagnostic only; no threshold selection, RDF-11/external, or production promotion.
+- **Status:** completed on L4; full strict gate failed only on `baryRef` at all three thresholds.
+- **Completed on L4:** all other gates passed for 0.05, 0.10, and 0.20. `baryRef` CI upper bounds were +0.6216, +0.3443, and +0.3381 pp. Support 92.84%, zero flips, no threshold selected. See [`W138_REPORT.md`](W138_REPORT.md).
+
+## W139 - Staged fusion input-signal inventory (preregistered)
+
+- **Question:** which non-mesh per-subject/per-view fields are actually available in the W124 fusion and W78 support caches for a future image-only policy?
+- **Frozen audit:** keys/types/shapes/finite ranges only; explicitly exclude mesh, scan, target, and ratio fields. No model fit or feature selection.
+- **Boundary:** metadata-only RDF-232 cache audit; no locked/external data.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
@@ -543,3 +551,28 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **W122 completed on Colab L4:** all 45 selected XMP sidecars specify Brown3; trailing coefficients are zero. Brown3 changed raster pixel counts in 33/45 views, with median per-view median vertex displacement 1.51 px and p95 847.15 px. Zero-raster count remained 10/45. Corrected W115 is the authoritative metric-depth report; corrected W116 confirms the same ten unsupported views, and corrected W117 reports 307.4 px median nearest-mesh distance and 9/10 full-mesh-bbox intersections. W118–W121 scan-proxy comparisons require Brown3 reruns. See [`W122_REPORT.md`](W122_REPORT.md).
 - **W121 completed on Colab L4 with Brown3:** across 21 frozen source RGB detections, +Z remained closest among six signed mesh-axis tails (median center distance 581.0 px, median IoU 0.284); all other axis-tail median IoUs were zero. This is exploratory proxy evidence, not true-head ground truth. See [`W121_REPORT.md`](W121_REPORT.md).
 - **Next:** develop a new capture-guidance hypothesis using development-only data and independent surface evaluation. Keep HSRD separate from the CGF 5,023-point metric and do not promote an HSRD-based adjustment.
+
+
+## W139 - Staged fusion input-signal inventory
+
+- **Completed on Colab L4:** the W124 fusion cache contains 232 RDF-232 rows and five per-view dictionaries per fusion arm. The W78 support artifact also contains cached metric summaries; W139 emitted only schema and field names, no metric values. No scan mesh values, fitting, feature selection, locked/external access, or production claim.
+- **Decision:** top-level schema is insufficient to define a new input-only test. W140 inventories nested fields from W124 fusion inputs only. See [`W139_REPORT.md`](W139_REPORT.md).
+
+## W140 - Nested five-view fusion input schema (preregistered)
+
+- **Question:** which nested fields are actually present in the five per-view dictionaries consumed by W124 fusion arms, and are they consistently available across all 232 subjects?
+- **Frozen audit:** schema and missingness only for `raw`, `local`, and W70-W74. No numeric values, mesh/support/metric/ratio/target/scan/identity values, fitting, scoring, or feature selection.
+- **Boundary:** RDF-232 metadata audit on Colab L4. RDF-11 and external cohorts remain closed. Use the schema to preregister a later development experiment before evaluating metrics. See [`W140_PROTOCOL.md`](W140_PROTOCOL.md).
+
+
+## W140 - Nested five-view fusion input schema
+
+- **Completed on Colab L4:** all seven W124 arms contained five records for each of 232 RDF-232 subjects. Every record had `landmarks`, `width`, `height`, and `weight`; all fields were present in 1,160/1,160 views per arm. W124 supplies a fixed weight of 1.0, not measured confidence. No numeric values or metrics were inspected. See [`W140_REPORT.md`](W140_REPORT.md).
+- **Decision:** test cross-view landmark consistency as a deterministic reliability signal; no explicit confidence, blur, or occlusion input exists in this cache.
+
+## W141 - Input-derived cross-view landmark reliability weights (preregistered)
+
+- **Hypothesis:** fixed weights from each view's normalized residual to the aligned four-view landmark consensus improve the exact surface and ratio gate over uniform weighting and a within-subject permuted-weight null.
+- **Frozen method:** similarity-align the other four views using the existing eight upper-face anchors; compute median 2D landmark distance to their pointwise median, normalized by interocular pixel distance; use `exp(-r / median(r))`, mean-one normalize and clip to [0.5, 2.0]. Fixed permutation seed 2026141. No learned parameters or tuning.
+- **Evaluation:** 232 RDF-232 subjects, exact 5,023-triangle scan RMS, whole/nose and both ratio APEs, 10,000 paired subject bootstrap, frozen topology guard, zero-flip and >=90% support gates.
+- **Boundary:** development-only. RDF-11 and external cohorts stay closed. The strict gate and null comparison are unchanged. See [`W141_PROTOCOL.md`](W141_PROTOCOL.md).
