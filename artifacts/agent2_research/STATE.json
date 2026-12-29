@@ -37,20 +37,20 @@
   },
   "active_experiment": {
     "id": "agent2_w161_uvfacefusion_rdf232_surface_diagnostic",
-    "status": "W160 passed on L4: 10/10 exact five-view subjects produced finite common-topology meshes; W161 full development surface diagnostic preregistered",
+    "status": "W160 passed on L4: 10/10 exact five-view subjects produced finite common-topology meshes; W161 all-232 inference and frozen development scan diagnostic is running",
     "protocol": "artifacts/agent2_research/W161_PROTOCOL.md",
     "data": "All 232 W156-selected RDF-232 development subjects; exact five RGB photos; tr_* scan arrays only after inference",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Run the frozen W161 official five-view inference for all 232 development subjects on L4, then compute the preregistered symmetric point-to-triangle surface diagnostic with trimmed ICP and subject bootstrap; preserve RDF-11 and external cohorts.",
-  "active_job_id": null,
+  "next_action": "Wait for W161 full RDF-232 inference and scan diagnostic; verify complete coverage, finite common topology, tr-only scan usage, surface-distance calculations, and subject-bootstrap summaries; preserve RDF-11 and external cohorts.",
+  "active_job_id": "20261229_081539_agent2_w161_uvfacefusion_rdf232_surface",
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T07:10:48Z",
-    "bridge_wait": "W159 completed successfully on L4 in 234.54 seconds; all four preregistered consistency gates passed; only the 270,840-byte result JSON was collected; checkpoint stayed on Colab ephemeral storage.",
-    "worker_status": "idle",
+    "observed_utc": "2026-12-29T08:15:58Z",
+    "bridge_wait": "W161 submitted to Colab Pro L4; the worker accepted job 20261229_081539_agent2_w161_uvfacefusion_rdf232_surface and reported it running. It stages the full 232-subject W156 five-view cohort and runs the preregistered surface diagnostic; only compact JSON is requested for collection.",
+    "worker_status": "running",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
-    "active_job_id": null
+    "active_job_id": "20261229_081539_agent2_w161_uvfacefusion_rdf232_surface"
   },
   "prior_selector_wave_audit": {
     "verified_utc": "2026-12-28T14:39:21Z",
@@ -177,7 +177,10 @@
     "artifacts/agent2_research/W97_REPORT.md",
     "artifacts/agent2_research/W98_PROTOCOL.md",
     "artifacts/agent2_research/W98_REPORT.md",
-    "artifacts/agent2_research/W99_PROTOCOL.md"
+    "artifacts/agent2_research/W99_PROTOCOL.md",
+    "artifacts/agent2_research/W160_PROTOCOL.md",
+    "artifacts/agent2_research/W160_REPORT.md",
+    "artifacts/agent2_research/W161_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "research/agent2_w101_transfer_w3_controls_to_v112.py",
