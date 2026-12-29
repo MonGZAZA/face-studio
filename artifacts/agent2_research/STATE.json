@@ -35,19 +35,12 @@
     "geometry_gate": "zero triangle flips",
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
-  "active_experiment": {
-    "id": "agent2_w123_closed_loop_yaw_gap_guidance",
-    "status": "protocol frozen; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W123_PROTOCOL.md",
-    "script": "research/agent2_w123_closed_loop_yaw_gap_guidance.py",
-    "data": "13-subject RealDenseFace-Ava256 validation slice; coverage simulation only",
-    "locked_and_external_scan_cohorts_opened": false
-  },
-  "next_action": "Run preregistered W123 on Colab L4. It evaluates sequential yaw-gap capture guidance against W92 yaw quantiles and random selection using only fixed-rig camera-azimuth coverage. Keep it separate from the CGF surface leaderboard and make no handheld, physical-surface, or production claim.",
+  "active_experiment": null,
+  "next_action": "W123 rejected sequential yaw-gap guidance on the five-view fixed-rig coverage endpoint. Keep that negative result frozen. Continue with a distinct development-only capture/reconstruction-support hypothesis; do not tune against RDF-11 or the opened fixed-rig validation outcomes, and make no production claim without independent surface evaluation.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T01:31:07Z",
-    "bridge_wait": "W115 Brown3 rerun, W116 Brown3 support rerun, and W117 Brown3 crop-distance rerun completed on Colab L4. Brown3 changed raster support counts in 33/45 W122 views but the zero-support count stayed 10. W116 per-identity support remained 5/5,5/5,4/5,5/5,5/5,5/5,2/5,3/5,1/5. W117 Brown3 nearest-distance median 307.39 px, range 26.54-1548.59; projected bbox intersection 9/10. W118-W121 scan-proxy figures remain provisional zero-distortion comparisons.",
+    "observed_utc": "2026-12-29T02:04:52Z",
+    "bridge_wait": "W123 closed-loop yaw-gap guidance and its paired control bootstrap completed successfully on Colab Pro NVIDIA L4. 776/777 frames passed support. At five views guided-minus-quantile gap +20.73 deg [CI +17.20,+24.69], guided-minus-random +3.08 [+0.24,+6.25], quantile-minus-random -17.65 [-19.30,-15.98]. The preregistered fixed-rig guidance hypothesis failed; no reconstruction or physical-surface result.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -122,7 +115,8 @@
     "artifacts/agent2_research/W121_REPORT.md",
     "artifacts/agent2_research/W122_PROTOCOL.md",
     "artifacts/agent2_research/W122_REPORT.md",
-    "artifacts/agent2_research/W123_PROTOCOL.md"
+    "artifacts/agent2_research/W123_PROTOCOL.md",
+    "artifacts/agent2_research/W123_REPORT.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -185,6 +179,20 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w123_closed_loop_yaw_gap_guidance",
+      "status": "completed on Colab L4; preregistered hypothesis failed",
+      "job_id": "20261229_015628_agent2_w123_closed_loop_yaw_gap_guidance",
+      "bootstrap_job_id": "20261229_020424_agent2_w123_guidance_control_bootstrap",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W123_PROTOCOL.md",
+        "artifacts/agent2_research/W123_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w123_closed_loop_yaw_gap_guidance_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w123_guidance_control_bootstrap_result.json"
+      ],
+      "result": "Support gate passed on 776/777 frames across 13 subjects. At five views, guided minus yaw-quantile azimuth gap was +20.73 degrees [95% CI +17.20,+24.69]; guided minus ten-draw random mean was +3.08 [+0.24,+6.25]; yaw quantiles minus random was -17.65 [-19.30,-15.98]. Reject this guide for the fixed-rig five-view endpoint. No reconstruction or physical-surface claim."
+    },
     {
       "id": "agent2_w63_humanstereo_size_metadata",
       "status": "completed on Colab L4; metadata only; no dataset bytes downloaded",

@@ -8,7 +8,8 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Frozen policy:** W123_PROTOCOL.md defines the frontal anchor, largest-gap midpoint targets, unique image selection, RGB hash tie breaks, and no camera/calibration/identity/target inputs to selection.
 - **Evaluation:** 13-subject RealDenseFace-Ava256 validation slice; five-view primary plus 2/3/4-view prefix curves; W92 quantile and ten fixed-seed random controls; 10,000 paired subject-cluster bootstrap resamples.
 - **Claim boundary:** fixed-rig sequential-selection simulation only. No reconstruction, physical-surface, handheld phone, or production claim. RDF-11 and established external scan cohorts remain unopened.
-- **Status:** protocol and runnable bridge script prepared; awaiting preregistration commit and Colab L4 run.
+- **Status:** completed on L4; preregistered hypothesis rejected.
+- **Completed on L4; rejected:** support passed on 776/777 frames across 13 subjects. At five views, guided-minus-yaw-quantile azimuth gap was +20.73° [95% CI +17.20,+24.69], and guided-minus-random was +3.08° [+0.24,+6.25]; fixed quantiles beat random by 17.65° [−19.30,−15.98]. Early prefix gains at K=2/3 did not hold at K=5. Do not promote this guidance rule. See [`W123_REPORT.md`](W123_REPORT.md).
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 
