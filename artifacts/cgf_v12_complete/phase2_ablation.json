@@ -1,0 +1,98 @@
+{
+  "generatedUtc": "2026-12-29T15:31:03.361063+00:00",
+  "elapsedSec": 220.33,
+  "peakVramMb": 550.49,
+  "totalFlips": 0,
+  "acceptedModules": [
+    "F06_InteriorWillmore",
+    "F20_LogDetBarrier",
+    "RegimeGated_F17"
+  ],
+  "useSpreadGatedF01": false,
+  "useDetachedOptCal": false,
+  "checkpointMB": 5.027,
+  "sha256": "22cdb816f4263023cdb3d3e58e8fe15c40d59e57a4203bb457b704264fed17fa",
+  "ablation": {
+    "anchor": {
+      "wholeMm": 5.4748687744140625,
+      "noseMm": 2.165905237197876,
+      "scan5023Mm": 4.450052613713618,
+      "refRatioMape": 9.785592054400938,
+      "baryRefMape": 9.185346988513697
+    },
+    "v12_core_F06_F20": {
+      "wholeMm": 5.475144863128662,
+      "noseMm": 2.160536766052246,
+      "scan5023Mm": 4.45480365755743,
+      "ciNoseVsAnchor": {
+        "meanDelta": -0.005368485019124788,
+        "ci95": [
+          -0.005756696050280128,
+          -0.004982792759506867
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "refRatioUngatedF17": 6.990985215199708,
+      "refRatioRegimeGatedF17": 7.029705276362391
+    },
+    "v12_plus_SpreadGated_F01": {
+      "wholeMm": 5.489436626434326,
+      "noseMm": 2.1811017990112305,
+      "scan5023Mm": 4.459028786754813,
+      "ciWholeVsCore": {
+        "meanDelta": 0.014291372792474154,
+        "ci95": [
+          0.0,
+          0.03371435814890368
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "actRates": {
+        "clean": 0.012950971322849215,
+        "sf": 0.021646623496762257,
+        "k1": 1.0,
+        "k2": 1.0
+      }
+    },
+    "detachedLinearRgbTip": {
+      "baseMaeMm": 1.9092767197510292,
+      "optMaeMm": 1.8191414236959391,
+      "baseSlope": 0.3364832572502461,
+      "optSlope": 0.3807707265070958,
+      "ci": {
+        "meanDelta": -0.0901352960550901,
+        "ci95": [
+          -0.19061870888837315,
+          0.010221377596879713
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      }
+    }
+  },
+  "stress": {
+    "anchor": {
+      "tt": 10.493549540125091,
+      "sf": 10.80053067618403,
+      "k1": 9.428573951638977,
+      "k2": 8.203727512524045,
+      "k3": 14.08390094082931
+    },
+    "v12_core": {
+      "tt": 10.49093722474986,
+      "sf": 10.797053918756287,
+      "k1": 9.43297153711319,
+      "k2": 8.21089374608007,
+      "k3": 13.975641299938333
+    },
+    "v12_f01": {
+      "tt": 10.49093722474986,
+      "sf": 10.79671369544391,
+      "k1": 9.821980716853306,
+      "k2": 9.363583161913116,
+      "k3": 13.890213596409765
+    }
+  }
+}

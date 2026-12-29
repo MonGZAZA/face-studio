@@ -1,0 +1,527 @@
+{
+  "generatedUtc": "2026-12-29T15:25:49.278307+00:00",
+  "totalMdFiles": 175,
+  "mdCountsByDir": {
+    "research": 21,
+    "artifacts": 22,
+    "docs": 132
+  },
+  "keyJsonSummaries": {
+    "artifacts/v12_stage1_audit/STAGE1_20_FRONTIERS.json": {
+      "exists": true,
+      "bytes": 20764,
+      "topKeys": [
+        "generatedUtc",
+        "anchor",
+        "pillarElapsedSec",
+        "totalFlips",
+        "leakageSelfCheck",
+        "counts",
+        "frontiersRanked"
+      ]
+    },
+    "artifacts/v12_stage2_solvers/STAGE2_SOLVER_MATRIX.json": {
+      "exists": true,
+      "bytes": 12097,
+      "topKeys": [
+        "generatedUtc",
+        "totalFlips",
+        "leakageSelfCheck",
+        "arms",
+        "vsAnchor10kBootstrap",
+        "pairwiseResidualCorr",
+        "recommendedStage3Order",
+        "browserBudget"
+      ]
+    },
+    "artifacts/v12_stage3_stack/lomo_freeze_results.json": {
+      "exists": true,
+      "bytes": 1967,
+      "topKeys": [
+        "phase",
+        "finalModules",
+        "apexMetrics",
+        "lomoAblation",
+        "checkpointPath",
+        "checkpointMB",
+        "sha256",
+        "flips",
+        "paretoGates"
+      ]
+    },
+    "artifacts/v12_stage4_vault/blind_vault_results.json": {
+      "exists": true,
+      "bytes": 5614,
+      "topKeys": [
+        "generatedUtc",
+        "elapsedSec",
+        "device",
+        "peakVramMb",
+        "verifiedApexSha256",
+        "totalFlips",
+        "rdf11",
+        "astFace_n96",
+        "ibug3dmdlab_8scans",
+        "multiface_n8",
+        "panshot_n15",
+        "composite5"
+      ]
+    },
+    "artifacts/v12_stage4_vault/ts_parity_report.json": {
+      "exists": true,
+      "bytes": 216,
+      "topKeys": [
+        "passed",
+        "nGoldenCases",
+        "maxVertexDiscrepancyMm",
+        "maxRatioDiscrepancy",
+        "latencyP50Ms",
+        "latencyP95Ms",
+        "exportSizeMB"
+      ]
+    },
+    "artifacts/agent1_unexplored/track7_blind_vault_and_synthesis.json": {
+      "exists": true,
+      "bytes": 1840,
+      "topKeys": [
+        "campaign",
+        "elapsedSec",
+        "totalFlipsAllCohorts",
+        "shippedModelRetained",
+        "prodBundleMB",
+        "vaultResults_v11_2",
+        "trackPromotions"
+      ]
+    },
+    "artifacts/v11_2_paired_ast_frontier_comparison.json": {
+      "exists": true,
+      "bytes": 307611,
+      "topKeys": [
+        "dataset",
+        "subjects",
+        "inputProtocol",
+        "v11_2Method",
+        "absoluteNoScanFit",
+        "scaleNormalizedDenseSurfaceDiagnostic",
+        "runtimeAndFailures"
+      ]
+    },
+    "artifacts/v11_2_ast_mica_metric_comparison.json": {
+      "exists": true,
+      "bytes": 120927,
+      "topKeys": [
+        "dataset",
+        "inputIntegrity",
+        "metricScale",
+        "mapping",
+        "alignment",
+        "uvTemplateProjectionGapCm",
+        "bootstrap",
+        "subjects",
+        "summary",
+        "pairedToV11_2",
+        "perSubject"
+      ]
+    },
+    "artifacts/v11_2_realdenseface_frontier_comparison.json": {
+      "exists": true,
+      "bytes": 24835,
+      "topKeys": [
+        "dataset",
+        "model",
+        "inputProtocol",
+        "reference",
+        "widthMetricNote",
+        "subjects",
+        "results",
+        "paired",
+        "v11_2DisplayedMeasurements",
+        "limitations",
+        "rows"
+      ]
+    },
+    "artifacts/v11_2_ast_uvfacefusion_template_metric_comparison.json": {
+      "exists": true,
+      "bytes": 81089,
+      "topKeys": [
+        "protocol",
+        "unitCalibration",
+        "centimetersPerUvFaceFusionUnit",
+        "alignmentAnchors",
+        "templateProjectionGapCm",
+        "subjects",
+        "summary",
+        "pairedToV11_2",
+        "perSubject"
+      ]
+    },
+    "artifacts/v6_campaign/track1_external_sota.json": {
+      "exists": true,
+      "bytes": 115503,
+      "topKeys": [
+        "track",
+        "elapsedSec",
+        "peakVramMb",
+        "stagedExternalAudit",
+        "fiveFoldCV_n232",
+        "lockedVal_n11",
+        "externalZeroShot",
+        "runtimeMsPerSubject",
+        "modelSizeMb",
+        "referenceBaselines"
+      ]
+    }
+  },
+  "historicalSnapshots": {
+    "B0_RDF11_val": {
+      "wholeMm": 10.937,
+      "noseMm": 4.701,
+      "scan5023Mm": 11.531,
+      "refRatio": 14.95
+    },
+    "CGF_v9_RDF232": {
+      "wholeMm": 5.314,
+      "noseMm": 2.201,
+      "scan5023Mm": 4.258
+    },
+    "CGF_v10_External": {
+      "panShotRef": 13.474,
+      "multifaceRef": 9.869,
+      "d3Iwd": 6.612
+    },
+    "CGF_v11_Reference": {
+      "astWholeMm": 3.351,
+      "d3Iwd": 6.743,
+      "k1CorruptMm": 6.425,
+      "compositeRef": 5.9801
+    },
+    "CGF_v11_2_VaultMatched": {
+      "rdf232WholeMm": 5.49,
+      "rdf11WholeMm": 5.681,
+      "astWholeMm": 3.39,
+      "d3Iwd": 6.83,
+      "multifaceRef": 9.961,
+      "panShotRef": 14.605,
+      "composite5": 8.0552
+    },
+    "CGF_v12_Apex_VaultMatched": {
+      "rdf232WholeMm": 5.475,
+      "rdf11WholeMm": 5.565,
+      "rdf11NoseMm": 2.141,
+      "astWholeMm": 3.425,
+      "d3Iwd": 6.819,
+      "multifaceRef": 10.874,
+      "panShotRef": 14.374,
+      "composite5Mesh": 8.1934,
+      "composite5Geo": 8.5621
+    }
+  },
+  "externalPretrainedStagedLocally": {
+    "MICA": false,
+    "VGGT": false,
+    "MASt3R": false,
+    "SMIRK_3DDFAv3": false
+  },
+  "mdInventorySample": [
+    {
+      "path": "research/external/DECA/decalib/utils/rasterizer/INSTALL.md",
+      "bytes": 1260,
+      "group": "research"
+    },
+    {
+      "path": "research/external/DECA/README.md",
+      "bytes": 8738,
+      "group": "research"
+    },
+    {
+      "path": "research/external/DF_MVR/README.md",
+      "bytes": 5198,
+      "group": "research"
+    },
+    {
+      "path": "research/external/MICA/datasets/README.md",
+      "bytes": 5629,
+      "group": "research"
+    },
+    {
+      "path": "research/external/MICA/README.md",
+      "bytes": 4674,
+      "group": "research"
+    },
+    {
+      "path": "research/external/nersemble-benchmark/README.md",
+      "bytes": 23770,
+      "group": "research"
+    },
+    {
+      "path": "research/external/now_evaluation/README.md",
+      "bytes": 8534,
+      "group": "research"
+    },
+    {
+      "path": "research/external/Pixel3DMM/README.md",
+      "bytes": 9949,
+      "group": "research"
+    },
+    {
+      "path": "research/UI_REDESIGN_NOTES.md",
+      "bytes": 2783,
+      "group": "research"
+    },
+    {
+      "path": "research/UI_TOTAL_REBUILD.md",
+      "bytes": 5335,
+      "group": "research"
+    },
+    {
+      "path": "research/V10_AND_UI_SHIP_LOG.md",
+      "bytes": 8224,
+      "group": "research"
+    },
+    {
+      "path": "research/V11_1_PARETO_LOCK_LOG.md",
+      "bytes": 6046,
+      "group": "research"
+    },
+    {
+      "path": "research/V11_2_FINAL_AUDIT_LOG.md",
+      "bytes": 5960,
+      "group": "research"
+    },
+    {
+      "path": "research/V11_3_AND_PROD_SWEEP_LOG.md",
+      "bytes": 5268,
+      "group": "research"
+    },
+    {
+      "path": "research/V11_UNIFIED_SHIP_LOG.md",
+      "bytes": 7240,
+      "group": "research"
+    },
+    {
+      "path": "research/V4_RESEARCH_JOURNAL.md",
+      "bytes": 10503,
+      "group": "research"
+    },
+    {
+      "path": "research/V5_TOURNAMENT_JOURNAL.md",
+      "bytes": 8732,
+      "group": "research"
+    },
+    {
+      "path": "research/V6_APEX_LOG.md",
+      "bytes": 13034,
+      "group": "research"
+    },
+    {
+      "path": "research/V7_BREAKTHROUGH_LOG.md",
+      "bytes": 10343,
+      "group": "research"
+    },
+    {
+      "path": "research/V8_ZERO_OVERFIT_LOG.md",
+      "bytes": 6804,
+      "group": "research"
+    },
+    {
+      "path": "research/V9_OUT_OF_BOX_LOG.md",
+      "bytes": 5374,
+      "group": "research"
+    },
+    {
+      "path": "artifacts/agent1_unexplored/UNEXPLORED_LOG.md",
+      "bytes": 6975,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/agent2_colab_explorer/AGENT2_FINAL_SUMMARY.md",
+      "bytes": 119754,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/agent2_colab_explorer/LIVE_LEADERBOARD.md",
+      "bytes": 84812,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/agent2_research/HYPOTHESIS_BACKLOG.md",
+      "bytes": 2826,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/agent2_research/LIVE_LEADERBOARD.md",
+      "bytes": 973,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/agent4_qa/READY_MODULES.md",
+      "bytes": 16454,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/agent4_qa/REFEREE_AUDIT.md",
+      "bytes": 54234,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/cgf_v4_monograph.md",
+      "bytes": 10514,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/cgf_v5_1_paper_lock.md",
+      "bytes": 2080,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/cgf_v5_paper_ready.md",
+      "bytes": 6947,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/external_benchmarks/EXPANDED_BENCHMARK_REPORT.md",
+      "bytes": 56052,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/MASTER_PROGRESS_LOG.md",
+      "bytes": 3819,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/paper_studies/FaceStudio_Resolution_Pass_Assignment_and_Status.md",
+      "bytes": 43640,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/paper_studies/PUBLICATION_RECORD.md",
+      "bytes": 8311,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/paper_studies/REPORT.md",
+      "bytes": 50403,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/rnd_signals/Agent2_Assignment_and_Status.md",
+      "bytes": 9488,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/rnd_signals/RND_REPORT.md",
+      "bytes": 6233,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/UI_FROM_ZERO_PLAN.md",
+      "bytes": 9005,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/v12_stage1_audit/STAGE1_RANKED_REPORT.md",
+      "bytes": 8778,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/v12_stage2_solvers/STAGE2_ENGINEERING_REPORT.md",
+      "bytes": 3886,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/v12_stage3_stack/STAGE3_LIVE_SUMMARY.md",
+      "bytes": 4954,
+      "group": "artifacts"
+    },
+    {
+      "path": "artifacts/v12_stage4_vault/STAGE4_FINAL_VAULT_SUMMARY.md",
+      "bytes": 6787,
+      "group": "artifacts"
+    },
+    {
+      "path": "docs/3DDFA_V3_BASELINE_ACCESS_AUDIT.md",
+      "bytes": 2143,
+      "group": "docs"
+    },
+    {
+      "path": "docs/3DMDLAB_EXTERNAL_SCAN_RESULTS.md",
+      "bytes": 33164,
+      "group": "docs"
+    },
+    {
+      "path": "docs/3DMDLAB_SUBJECT_HELDOUT_SCAN_RESIDUAL_PILOT.md",
+      "bytes": 3197,
+      "group": "docs"
+    },
+    {
+      "path": "docs/3DWF_CORRECTOR_LANDMARK_TRANSFER.md",
+      "bytes": 12294,
+      "group": "docs"
+    },
+    {
+      "path": "docs/3DWF_REALDENSE_CALIBRATED_3DMDLAB_TRANSFER.md",
+      "bytes": 3329,
+      "group": "docs"
+    },
+    {
+      "path": "docs/3DWF_TWO_VIEW_MATCHED_TRANSFER.md",
+      "bytes": 5853,
+      "group": "docs"
+    },
+    {
+      "path": "docs/3DWF_UV_INPUT_PANSHOT_TRANSFER.md",
+      "bytes": 3056,
+      "group": "docs"
+    },
+    {
+      "path": "docs/3DWF_UV_RATIO_INTERVAL_CROSSCAPTURE_ADAPTATION.md",
+      "bytes": 3676,
+      "group": "docs"
+    },
+    {
+      "path": "docs/ACCURACY_SUMMARY.md",
+      "bytes": 3866,
+      "group": "docs"
+    },
+    {
+      "path": "docs/AGENT2_WAVE30_31_DATASET_ACCESS_AUDIT.md",
+      "bytes": 6399,
+      "group": "docs"
+    },
+    {
+      "path": "docs/AGENT2_WAVE32_ZENODO_DATASET_AUDIT.md",
+      "bytes": 5383,
+      "group": "docs"
+    },
+    {
+      "path": "docs/AGENT2_WAVE33_GITHUB_DATASET_AUDIT.md",
+      "bytes": 3659,
+      "group": "docs"
+    },
+    {
+      "path": "docs/AGENT2_WAVE34_CRBP_ACCESS_AUDIT.md",
+      "bytes": 1881,
+      "group": "docs"
+    },
+    {
+      "path": "docs/AGENT2_WAVE35_FIGSHARE_DATASET_AUDIT.md",
+      "bytes": 3578,
+      "group": "docs"
+    },
+    {
+      "path": "docs/AGENT2_WAVE36_SOURCE_RIGHTS_AUDIT.md",
+      "bytes": 3025,
+      "group": "docs"
+    },
+    {
+      "path": "docs/AGENT2_WAVE37_CMU_DATASET_DISTRIBUTION_AUDIT.md",
+      "bytes": 2532,
+      "group": "docs"
+    },
+    {
+      "path": "docs/AGENT2_WAVE38_CMU_ARCHIVE_SEARCH.md",
+      "bytes": 1846,
+      "group": "docs"
+    }
+  ]
+}

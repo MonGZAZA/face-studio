@@ -1,0 +1,148 @@
+{
+  "generatedUtc": "2026-12-29T15:32:10.402014+00:00",
+  "elapsedSec": 1.79,
+  "peakVramMb": 120.76,
+  "l4MsPerSubject": 44.429,
+  "verifiedSha256": "22cdb816f4263023cdb3d3e58e8fe15c40d59e57a4203bb457b704264fed17fa",
+  "totalFlips": 0,
+  "useSpreadGatedF01": false,
+  "rdf232_cv_whole_mm": 5.475144863128662,
+  "rdf11": {
+    "v11_whole": 5.681110858917236,
+    "v12_whole": 5.56480598449707,
+    "v11_nose": 2.3339598178863525,
+    "v12_nose": 2.1410927772521973,
+    "v12_5023": 4.780762656168505,
+    "v12_gatedRefRatio": 8.102931516311592,
+    "ciWhole": {
+      "meanDelta": -0.11630474437366832,
+      "ci95": [
+        -0.3643631274049932,
+        0.07456196763298725
+      ],
+      "strictWin": false,
+      "strictLoss": false
+    },
+    "nowRealy_v11": {
+      "now6DofMm": 5.4229708446329585,
+      "now7DofMm": 5.300834780965151,
+      "realy": {
+        "forehead": 7.6312504223967,
+        "nose": 2.4931437750975878,
+        "cheek": 4.526476800389803,
+        "mouth": 6.970600111931131
+      }
+    },
+    "nowRealy_v12": {
+      "now6DofMm": 5.319728963567437,
+      "now7DofMm": 5.213983407898827,
+      "realy": {
+        "forehead": 7.773723068850952,
+        "nose": 2.354576855616374,
+        "cheek": 4.4624826113018266,
+        "mouth": 6.727695345579264
+      }
+    }
+  },
+  "astFace_n96": {
+    "v11_whole": 3.389857053756714,
+    "v12_whole": 3.425121307373047,
+    "v12_nose": 1.905551552772522,
+    "ciWhole": {
+      "meanDelta": 0.035264295836289726,
+      "ci95": [
+        -0.019007744391759236,
+        0.08644056267415481
+      ],
+      "strictWin": false,
+      "strictLoss": false
+    },
+    "nowRealy_v11": {
+      "now6DofMm": 2.5804061529127122,
+      "now7DofMm": 1.7355484474523373,
+      "realy": {
+        "forehead": 3.76225875832008,
+        "nose": 1.5539362532295538,
+        "cheek": 2.7766059068855427,
+        "mouth": 1.9320245680247343
+      }
+    },
+    "nowRealy_v12": {
+      "now6DofMm": 2.594550273239827,
+      "now7DofMm": 1.8491424794818119,
+      "realy": {
+        "forehead": 3.729859154032363,
+        "nose": 1.5788128130530634,
+        "cheek": 2.7873534525406853,
+        "mouth": 1.8976188720200604
+      }
+    }
+  },
+  "ibug3dmdlab_8scans": {
+    "v11_iwdPct": 6.829801120645529,
+    "v12_iwdPct": 6.818788209623847,
+    "v12_gatedGeoRatio": 7.009624695233971,
+    "ciIwd": {
+      "meanDelta": -0.011012911021683336,
+      "ci95": [
+        -0.07493013712378882,
+        0.04572033668137421
+      ],
+      "strictWin": false,
+      "strictLoss": false
+    }
+  },
+  "multiface_n8": {
+    "v11_refRatio": 9.96107037527706,
+    "v12_refRatio": 10.87437419722974,
+    "v12_gatedGeoRatio": 7.832714479895682,
+    "ciRef": {
+      "meanDelta": 0.9133038219526803,
+      "ci95": [
+        0.16474575056800708,
+        1.8567657502481527
+      ],
+      "strictWin": false,
+      "strictLoss": true
+    },
+    "ciGatedGeo": {
+      "meanDelta": -2.1283558953813775,
+      "ci95": [
+        -5.064233800781656,
+        0.9296300722248675
+      ],
+      "strictWin": false,
+      "strictLoss": false
+    }
+  },
+  "panshot_n15": {
+    "v11_refRatio": 14.605279463888987,
+    "v12_refRatio": 14.373775670325895,
+    "v12_gatedGeoRatio": 14.453651244102282,
+    "ciRef": {
+      "meanDelta": -0.2315037935630967,
+      "ci95": [
+        -0.36393042344311116,
+        -0.055617981864589126
+      ],
+      "strictWin": true,
+      "strictLoss": false
+    },
+    "ciGatedGeo": {
+      "meanDelta": -0.15162821978670402,
+      "ci95": [
+        -0.24859962557431695,
+        -0.028278618010435633
+      ],
+      "strictWin": true,
+      "strictLoss": false
+    }
+  },
+  "composite5": {
+    "v11_2_matched": 8.055201604621008,
+    "v12_meshRatio": 8.19344094490367,
+    "v12_regimeGatedGeo": 7.601084116192135,
+    "threshold_v11": 5.9801,
+    "beats_5_9801": false
+  }
+}
