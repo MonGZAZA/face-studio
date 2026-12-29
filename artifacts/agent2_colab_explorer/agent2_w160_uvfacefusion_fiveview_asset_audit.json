@@ -1,0 +1,1000 @@
+{
+  "experiment": "agent2_w160_uvfacefusion_fiveview_asset_audit",
+  "status": "audit_complete",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.03,
+    "freeWorkspaceGiB": 185.43
+  },
+  "officialRepo": {
+    "url": "https://github.com/grignarder/UVFaceFusion.git",
+    "commit": "f2b55d6f85393fe9a562fba89418c93b4dce9f5b",
+    "licenseFilePresent": true,
+    "dynamicViewTensorInterface": true
+  },
+  "weights": {
+    "uvfacefusionShareHeadProbe": {
+      "requested": true,
+      "status": 200,
+      "finalUrlHost": "cloud.tsinghua.edu.cn",
+      "contentType": "text/html; charset=utf-8",
+      "contentLength": "6984",
+      "pageTitlePresent": true,
+      "pageContainsFusionNet": true,
+      "candidateAssetLinks": [
+        "https://cloud.tsinghua.edu.cn/media/css/seafile-ui.css",
+        "https://cloud.tsinghua.edu.cn/media/assets/frontend/static/js/sharedFileViewUnknown.67d00bc7.js"
+      ],
+      "publicViewerScripts": [
+        "https://cloud.tsinghua.edu.cn/media/assets/frontend/static/js/sharedFileViewUnknown.67d00bc7.js"
+      ],
+      "viewerScriptBytes": 813,
+      "downloadApiSnippets": [],
+      "publicDownloadProbes": [
+        {
+          "url": "https://cloud.tsinghua.edu.cn/api/v2.1/share-links/a76f042852bb4191bf2f/",
+          "errorType": "HTTPError",
+          "message": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://cloud.tsinghua.edu.cn/d/a76f042852bb4191bf2f/files/?p=/fusion_net.pth&dl=1",
+          "status": 200,
+          "finalUrl": "https://cloud.tsinghua.edu.cn/d/a76f042852bb4191bf2f/files/?p=/fusion_net.pth&dl=1",
+          "contentType": "text/html; charset=utf-8",
+          "contentLength": "7220",
+          "contentRange": null,
+          "firstByteCount": 1
+        },
+        {
+          "url": "https://cloud.tsinghua.edu.cn/d/a76f042852bb4191bf2f/",
+          "status": 200,
+          "finalUrl": "https://cloud.tsinghua.edu.cn/d/a76f042852bb4191bf2f/",
+          "contentType": "text/html; charset=utf-8",
+          "contentLength": "7244",
+          "contentRange": null,
+          "firstByteCount": 1
+        },
+        {
+          "url": "https://cloud.tsinghua.edu.cn/d/a76f042852bb4191bf2f/?dl=1",
+          "status": 200,
+          "finalUrl": "https://cloud.tsinghua.edu.cn/d/a76f042852bb4191bf2f/?dl=1",
+          "contentType": "text/html; charset=utf-8",
+          "contentLength": "7244",
+          "contentRange": null,
+          "firstByteCount": 1
+        },
+        {
+          "url": "https://cloud.tsinghua.edu.cn/f/a76f042852bb4191bf2f/?dl=1",
+          "status": 206,
+          "finalUrl": "https://cloud.tsinghua.edu.cn/seafhttp/files/23dd9ff7-e46b-4db6-985d-7096a11ec669/fusion_net.pth",
+          "contentType": "application/octet-stream",
+          "contentLength": "1",
+          "contentRange": "bytes 0-0/1430579542",
+          "firstByteCount": 1
+        },
+        {
+          "url": "https://cloud.tsinghua.edu.cn/d/a76f042852bb4191bf2f/files/?p=/&dl=1",
+          "status": 206,
+          "finalUrl": "https://cloud.tsinghua.edu.cn/seafhttp/files/3b384461-a99e-4833-b170-ec6cd93e8934/fusion_net.pth",
+          "contentType": "application/octet-stream",
+          "contentLength": "1",
+          "contentRange": "bytes 0-0/1430579542",
+          "firstByteCount": 1
+        },
+        {
+          "url": "https://cloud.tsinghua.edu.cn/api/v2.1/share-links/a76f042852bb4191bf2f/download/",
+          "errorType": "HTTPError",
+          "message": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://cloud.tsinghua.edu.cn/f/a76f042852bb4191bf2f/download/",
+          "errorType": "HTTPError",
+          "message": "HTTP Error 404: Not Found"
+        }
+      ],
+      "checkpointAsset": {
+        "source": "https://cloud.tsinghua.edu.cn/f/a76f042852bb4191bf2f/?dl=1",
+        "downloaded": true,
+        "bytes": 1430579542,
+        "sha256": "8ee865aa105045a30164edca9cf4edd1f1c973659b45de68ccbe9f037ca4288d",
+        "storedOnColabOnly": true,
+        "separateCheckpointLicenseFound": false
+      },
+      "pageTextExcerpt": "<!DOCTYPE html> <html lang=\"en\"> <head> <title>fusion_net.pth - \u6e05\u534e\u5927\u5b66\u4e91\u76d8</title> <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8\" /> <meta name=\"keywords\" content=\"File, Collaboration, Team, Organization\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\" /> <meta property=\"og:type\" content=\"object\" /> <meta property=\"og:site_name\" content=\"Tsinghua Cloud Storage\"> <meta property=\"og:url\" content=\"https://cloud.tsinghua.edu.cn/f/a76f042852bb4191bf2f/\" /> <meta property=\"og:title\" content=\"fusion_net.pth\" /> <meta property=\"og:image\" content=\"https://cloud.tsinghua.edu.cn/media/img/file/192/file.png\" /> <meta property=\"og:description\" content=\"Share link for fusion_net.pth.\" /> <meta http-equiv=\"x-ua-compatible\" content=\"ie=edge\" /> <link rel=\"icon\" href=\"/media/favicons/favicon.png\" type=\"image/x-icon\" id=\"favicon\"> <link rel=\"apple-touch-icon\" href=\"/media/favicons/favicon.png\"> <link rel=\"stylesheet\" type=\"text/css\" href=\"/media/fontawesome/css/fontawesome-all.min.css\" /> <link rel=\"stylesheet\" type=\"text/css\" href=\"/media/css/sf_font3/iconfont.css\" /> <link rel=\"stylesheet\" type=\"text/css\" href=\"/media/css/seafile-ui.css\" /> <link rel=\"stylesheet\" type=\"text/css\" href=\"/media/css/seahub_react.css?t=1398068110\" /> <link href=\"/media/assets/frontend/static/css/commons.85b372e7.css\" rel=\"stylesheet\" /> </head> <body> <div id=\"wrapper\" class=\"en\"></div> <div id=\"modal-wrapper\" class=\"en\"></div> <script type=\"text/javascript\"> window.app = { config: { mediaUrl: '/media/', logoPath: 'custom/mylogo.png', logoWidth: '', logoHeight: '32', faviconPath: 'favicons/favicon.png', loginBGPath: 'img/login-bg.jpg', siteTitle: '\u6e05\u534e\u5927\u5b66\u4e91\u76d8', siteName: 'Tsinghua Cloud Storage', siteRoot: '/', loginUrl: '/accounts/login/', isPro: 'True', isDBSqlite3: false , isDocs: 'False', lang: 'en', fileServerRoot: 'https://cloud.tsinghua.edu.cn/seafhttp/', enableRepoAutoDel: false , useGoFileserver: false , serviceURL: 'https://cloud.tsinghua.edu.cn', seafileVersion: '11.0.21', avatarURL: 'https://cloud.tsinghua.edu.cn/media/avatars/default.png' }, pageOptions: { csrfToken: \"N4HhoUbibKoV973V3qeTNMzWKBEtxvM5QVTVmIlEfTRpnJ03hKp51gjZesE1JM3h\", seafileCollabServer: '', name: \"\", contactEmail: \"\", username: \"\", guideEnabled: false , trashReposExpireDays: null , canAddRepo: false , canShareRepo: false , canAddGroup: false , groupImportMembersExtraMsg: \"\", canGenerateShareLink: false , canGenerateUploadLink: false , canSendShareLinkEmail: fals",
+      "note": "share page inspected; no model payload downloaded"
+    },
+    "preexistingAssets": {
+      "research-data/cgf-geometric-cache.npz": {
+        "exists": true,
+        "bytes": 29629638,
+        "arrays": {
+          "template": {
+            "shape": [
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "triangles": {
+            "shape": [
+              898,
+              3
+            ],
+            "dtype": "int64"
+          },
+          "edges": {
+            "shape": [
+              1365,
+              2
+            ],
+            "dtype": "int64"
+          },
+          "L_cot": {
+            "shape": [
+              468,
+              468
+            ],
+            "dtype": "float32"
+          },
+          "adj_1ring": {
+            "shape": [
+              468,
+              468
+            ],
+            "dtype": "float32"
+          },
+          "aperture_mask": {
+            "shape": [
+              468
+            ],
+            "dtype": "float32"
+          },
+          "region_labels": {
+            "shape": [
+              468
+            ],
+            "dtype": "int64"
+          },
+          "region_alpha": {
+            "shape": [
+              468,
+              8
+            ],
+            "dtype": "float32"
+          },
+          "region_names": {
+            "shape": [
+              8
+            ],
+            "dtype": "<U11"
+          },
+          "tr_b_m_full": {
+            "shape": [
+              232,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_m_loo": {
+            "shape": [
+              232,
+              5,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_X_views": {
+            "shape": [
+              232,
+              5,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_d_rays": {
+            "shape": [
+              232,
+              5,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_vis": {
+            "shape": [
+              232,
+              5,
+              468
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_target": {
+            "shape": [
+              232,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_ref_ratio": {
+            "shape": [
+              232
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_subject": {
+            "shape": [
+              232
+            ],
+            "dtype": "int64"
+          },
+          "tr_b_X": {
+            "shape": [
+              232,
+              5,
+              8,
+              20
+            ],
+            "dtype": "float32"
+          },
+          "tr_c_X": {
+            "shape": [
+              6177,
+              5,
+              8,
+              20
+            ],
+            "dtype": "float32"
+          },
+          "tr_c_subject": {
+            "shape": [
+              6177
+            ],
+            "dtype": "int64"
+          },
+          "tr_c_is_base": {
+            "shape": [
+              6177
+            ],
+            "dtype": "int64"
+          },
+          "tr_c_ctx_idx": {
+            "shape": [
+              6177
+            ],
+            "dtype": "int64"
+          },
+          "tr_c_u_reg": {
+            "shape": [
+              6177,
+              5,
+              8
+            ],
+            "dtype": "float32"
+          },
+          "tr_c_u_whole": {
+            "shape": [
+              6177,
+              5
+            ],
+            "dtype": "float32"
+          },
+          "tr_c_u_mask": {
+            "shape": [
+              6177,
+              5
+            ],
+            "dtype": "float32"
+          },
+          "va_b_m_full": {
+            "shape": [
+              11,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_m_loo": {
+            "shape": [
+              11,
+              5,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_X_views": {
+            "shape": [
+              11,
+              5,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_d_rays": {
+            "shape": [
+              11,
+              5,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_vis": {
+            "shape": [
+              11,
+              5,
+              468
+            ],
+            "dtype": "float32"
+          },
+          "va_b_target": {
+            "shape": [
+              11,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_ref_ratio": {
+            "shape": [
+              11
+            ],
+            "dtype": "float32"
+          },
+          "va_b_subject": {
+            "shape": [
+              11
+            ],
+            "dtype": "int64"
+          },
+          "va_b_X": {
+            "shape": [
+              11,
+              5,
+              8,
+              20
+            ],
+            "dtype": "float32"
+          },
+          "va_c_X": {
+            "shape": [
+              341,
+              5,
+              8,
+              20
+            ],
+            "dtype": "float32"
+          },
+          "va_c_subject": {
+            "shape": [
+              341
+            ],
+            "dtype": "int64"
+          },
+          "va_c_is_base": {
+            "shape": [
+              341
+            ],
+            "dtype": "int64"
+          },
+          "va_c_ctx_idx": {
+            "shape": [
+              341
+            ],
+            "dtype": "int64"
+          },
+          "va_c_u_reg": {
+            "shape": [
+              341,
+              5,
+              8
+            ],
+            "dtype": "float32"
+          },
+          "va_c_u_whole": {
+            "shape": [
+              341,
+              5
+            ],
+            "dtype": "float32"
+          },
+          "va_c_u_mask": {
+            "shape": [
+              341,
+              5
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "artifacts/v9_campaign/rdf_5023_scan_cache.npz": {
+        "exists": true,
+        "bytes": 13459149,
+        "arrays": {
+          "tr_verts": {
+            "shape": [
+              232,
+              5023,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_sids": {
+            "shape": [
+              232
+            ],
+            "dtype": "int64"
+          },
+          "va_verts": {
+            "shape": [
+              11,
+              5023,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_sids": {
+            "shape": [
+              11
+            ],
+            "dtype": "int64"
+          },
+          "faces": {
+            "shape": [
+              9976,
+              3
+            ],
+            "dtype": "int64"
+          }
+        }
+      },
+      "research-data/dense-weights/vggt_weights.pt": {
+        "exists": false,
+        "bytes": null
+      },
+      "research-data/dense-weights/fusion_net.pth": {
+        "exists": false,
+        "bytes": null
+      },
+      "research-data/dense-weights/uv.ckpt": {
+        "exists": false,
+        "bytes": null
+      },
+      "research-data/pixel3dmm/pretrained_weights/uv.ckpt": {
+        "exists": false,
+        "bytes": null
+      }
+    }
+  },
+  "data": {
+    "manifestRows": 232,
+    "w156SelectedSubjects": 232,
+    "commonSubjects": 232,
+    "pilotSubjects": 10,
+    "pilotPhotos": [
+      {
+        "subject": 1,
+        "viewIds": [
+          0,
+          1,
+          8,
+          3,
+          9
+        ],
+        "imageBytes": [
+          899108,
+          918025,
+          965161,
+          919874,
+          868783
+        ]
+      },
+      {
+        "subject": 2,
+        "viewIds": [
+          0,
+          7,
+          2,
+          3,
+          9
+        ],
+        "imageBytes": [
+          696721,
+          738923,
+          598239,
+          698325,
+          854085
+        ]
+      },
+      {
+        "subject": 3,
+        "viewIds": [
+          0,
+          1,
+          8,
+          3,
+          9
+        ],
+        "imageBytes": [
+          689445,
+          703448,
+          711621,
+          743687,
+          704136
+        ]
+      },
+      {
+        "subject": 4,
+        "viewIds": [
+          0,
+          7,
+          8,
+          3,
+          4
+        ],
+        "imageBytes": [
+          473284,
+          570892,
+          554450,
+          508081,
+          648604
+        ]
+      },
+      {
+        "subject": 5,
+        "viewIds": [
+          0,
+          1,
+          2,
+          3,
+          9
+        ],
+        "imageBytes": [
+          721195,
+          741362,
+          680916,
+          701804,
+          676375
+        ]
+      },
+      {
+        "subject": 6,
+        "viewIds": [
+          0,
+          1,
+          2,
+          8,
+          4
+        ],
+        "imageBytes": [
+          920062,
+          771177,
+          874292,
+          993836,
+          1033585
+        ]
+      },
+      {
+        "subject": 7,
+        "viewIds": [
+          0,
+          7,
+          8,
+          3,
+          9
+        ],
+        "imageBytes": [
+          814957,
+          875951,
+          895730,
+          806544,
+          833691
+        ]
+      },
+      {
+        "subject": 8,
+        "viewIds": [
+          1,
+          0,
+          2,
+          8,
+          9
+        ],
+        "imageBytes": [
+          812095,
+          845961,
+          810600,
+          911163,
+          905733
+        ]
+      },
+      {
+        "subject": 9,
+        "viewIds": [
+          0,
+          7,
+          2,
+          3,
+          9
+        ],
+        "imageBytes": [
+          885668,
+          833432,
+          857488,
+          810108,
+          821238
+        ]
+      },
+      {
+        "subject": 10,
+        "viewIds": [
+          0,
+          7,
+          2,
+          3,
+          9
+        ],
+        "imageBytes": [
+          857788,
+          764034,
+          771294,
+          746241,
+          663651
+        ]
+      }
+    ],
+    "targetCaches": {
+      "cgfGeometric": {
+        "exists": true,
+        "bytes": 29629638,
+        "arrays": {
+          "template": {
+            "shape": [
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "triangles": {
+            "shape": [
+              898,
+              3
+            ],
+            "dtype": "int64"
+          },
+          "edges": {
+            "shape": [
+              1365,
+              2
+            ],
+            "dtype": "int64"
+          },
+          "L_cot": {
+            "shape": [
+              468,
+              468
+            ],
+            "dtype": "float32"
+          },
+          "adj_1ring": {
+            "shape": [
+              468,
+              468
+            ],
+            "dtype": "float32"
+          },
+          "aperture_mask": {
+            "shape": [
+              468
+            ],
+            "dtype": "float32"
+          },
+          "region_labels": {
+            "shape": [
+              468
+            ],
+            "dtype": "int64"
+          },
+          "region_alpha": {
+            "shape": [
+              468,
+              8
+            ],
+            "dtype": "float32"
+          },
+          "region_names": {
+            "shape": [
+              8
+            ],
+            "dtype": "<U11"
+          },
+          "tr_b_m_full": {
+            "shape": [
+              232,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_m_loo": {
+            "shape": [
+              232,
+              5,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_X_views": {
+            "shape": [
+              232,
+              5,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_d_rays": {
+            "shape": [
+              232,
+              5,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_vis": {
+            "shape": [
+              232,
+              5,
+              468
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_target": {
+            "shape": [
+              232,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_ref_ratio": {
+            "shape": [
+              232
+            ],
+            "dtype": "float32"
+          },
+          "tr_b_subject": {
+            "shape": [
+              232
+            ],
+            "dtype": "int64"
+          },
+          "tr_b_X": {
+            "shape": [
+              232,
+              5,
+              8,
+              20
+            ],
+            "dtype": "float32"
+          },
+          "tr_c_X": {
+            "shape": [
+              6177,
+              5,
+              8,
+              20
+            ],
+            "dtype": "float32"
+          },
+          "tr_c_subject": {
+            "shape": [
+              6177
+            ],
+            "dtype": "int64"
+          },
+          "tr_c_is_base": {
+            "shape": [
+              6177
+            ],
+            "dtype": "int64"
+          },
+          "tr_c_ctx_idx": {
+            "shape": [
+              6177
+            ],
+            "dtype": "int64"
+          },
+          "tr_c_u_reg": {
+            "shape": [
+              6177,
+              5,
+              8
+            ],
+            "dtype": "float32"
+          },
+          "tr_c_u_whole": {
+            "shape": [
+              6177,
+              5
+            ],
+            "dtype": "float32"
+          },
+          "tr_c_u_mask": {
+            "shape": [
+              6177,
+              5
+            ],
+            "dtype": "float32"
+          },
+          "va_b_m_full": {
+            "shape": [
+              11,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_m_loo": {
+            "shape": [
+              11,
+              5,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_X_views": {
+            "shape": [
+              11,
+              5,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_d_rays": {
+            "shape": [
+              11,
+              5,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_vis": {
+            "shape": [
+              11,
+              5,
+              468
+            ],
+            "dtype": "float32"
+          },
+          "va_b_target": {
+            "shape": [
+              11,
+              468,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_b_ref_ratio": {
+            "shape": [
+              11
+            ],
+            "dtype": "float32"
+          },
+          "va_b_subject": {
+            "shape": [
+              11
+            ],
+            "dtype": "int64"
+          },
+          "va_b_X": {
+            "shape": [
+              11,
+              5,
+              8,
+              20
+            ],
+            "dtype": "float32"
+          },
+          "va_c_X": {
+            "shape": [
+              341,
+              5,
+              8,
+              20
+            ],
+            "dtype": "float32"
+          },
+          "va_c_subject": {
+            "shape": [
+              341
+            ],
+            "dtype": "int64"
+          },
+          "va_c_is_base": {
+            "shape": [
+              341
+            ],
+            "dtype": "int64"
+          },
+          "va_c_ctx_idx": {
+            "shape": [
+              341
+            ],
+            "dtype": "int64"
+          },
+          "va_c_u_reg": {
+            "shape": [
+              341,
+              5,
+              8
+            ],
+            "dtype": "float32"
+          },
+          "va_c_u_whole": {
+            "shape": [
+              341,
+              5
+            ],
+            "dtype": "float32"
+          },
+          "va_c_u_mask": {
+            "shape": [
+              341,
+              5
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "rdf5023Scan": {
+        "exists": true,
+        "bytes": 13459149,
+        "arrays": {
+          "tr_verts": {
+            "shape": [
+              232,
+              5023,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "tr_sids": {
+            "shape": [
+              232
+            ],
+            "dtype": "int64"
+          },
+          "va_verts": {
+            "shape": [
+              11,
+              5023,
+              3
+            ],
+            "dtype": "float32"
+          },
+          "va_sids": {
+            "shape": [
+              11
+            ],
+            "dtype": "int64"
+          },
+          "faces": {
+            "shape": [
+              9976,
+              3
+            ],
+            "dtype": "int64"
+          }
+        }
+      }
+    }
+  },
+  "boundary": "read-only asset and interface audit; no model weights, scans, or source photos downloaded or collected; no scan metric calculated"
+}

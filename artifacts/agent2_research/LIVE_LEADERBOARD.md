@@ -150,3 +150,7 @@ One-image runtime feasibility passed on L4: official 1,469,022,184-byte checkpoi
 ## W159 - Pixel3DMM five-view consistency (passed; not a geometry leaderboard row)
 
 On L4, all 232 subjects had five views and 468 samples per view. Matched landmark disagreement was 28.441° versus 54.352° for the per-view landmark-index shuffle. Matched-minus-shuffle was −25.911° [95% CI −26.408,−25.417]; matched-minus-W156 raw was −12.007° [−12.475,−11.540]; matched-minus-W156 assumed-canonical was −39.886° [−40.635,−39.132]. Mean within-view RMS direction dispersion was 41.630°; all preregistered consistency gates passed. This is a consistency result under a Face Studio crop adaptation, not normal or scan accuracy; it is not comparable as a validated DAViD ranking because W156's axis convention is undocumented. No scan endpoint or production change. [`W159_REPORT.md`](W159_REPORT.md)
+
+## W160 - UVFaceFusion five-view compatibility (passed; not a geometry leaderboard row)
+
+On L4, all ten prespecified exact five-view subjects completed with finite coordinates, valid faces, and shared 6,986-vertex / 13,632-triangle topology. Peak observed GPU memory was 10,810 MiB; runtime 280.35 seconds. This is compatibility only; no scan metric or leaderboard score. Five-view transfer is outside the paper's reported configurations, and separate fusion-checkpoint terms were not found. [`W160_REPORT.md`](W160_REPORT.md)

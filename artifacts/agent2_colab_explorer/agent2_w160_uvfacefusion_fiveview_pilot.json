@@ -1,0 +1,182 @@
+{
+  "experiment": "agent2_w160_uvfacefusion_fiveview_pilot",
+  "status": "pilot_complete",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.03,
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "peakNvidiaSmiMemoryMiB": 10810
+  },
+  "code": {
+    "uvfacefusionCommit": "f2b55d6f85393fe9a562fba89418c93b4dce9f5b",
+    "pixel3dmmCommit": "fcd1fa973c7715b02a8948dfc679dff53cf85924",
+    "facerCommit": "ddd35c76ff840174b8a5403ad1c1255e37b8782b"
+  },
+  "weights": {
+    "fusion_net.pth": {
+      "bytes": 1430579542,
+      "sha256": "8ee865aa105045a30164edca9cf4edd1f1c973659b45de68ccbe9f037ca4288d",
+      "source": "/content/workspace/.cache/agent2_w160/fusion_net.pth",
+      "verified": true
+    },
+    "vggt_weights.pt": {
+      "bytes": 5026874952,
+      "sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0",
+      "source": "/content/workspace/.cache/agent2_w160/weights/vggt_weights.pt",
+      "verified": true
+    },
+    "uv.ckpt": {
+      "bytes": 2246794577,
+      "sha256": "dff9d73feec47914b704759f57ebffb8c58d2aef550b426013fe31eae21707b8",
+      "source": "/content/workspace/.cache/agent2_w160/weights/uv.ckpt",
+      "verified": true
+    }
+  },
+  "captureManifestSha256": "7947ddc7c6ddf27028d18c7feac31ab7207d5fd13215551ec7a4b21881645d6b",
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "viewsPerSubject": 5,
+  "elapsedSeconds": 280.35,
+  "returnCode": 0,
+  "launchError": null,
+  "coverage": {
+    "completed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "missing": [],
+    "failed_preprocessing": [],
+    "inference_errors": []
+  },
+  "meshCountFiniteValid": 10,
+  "commonTopologies": [
+    [
+      6986,
+      13632
+    ]
+  ],
+  "meshes": [
+    {
+      "subject": 1,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "d258a095b2054c942d2e4f86ac7d0459a94b38ad09878be130865abc6fc3fa0e"
+    },
+    {
+      "subject": 2,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "55611b37fcab38e2ded335d18b6b0a9577f8484697d161047d66f0893c1fc56f"
+    },
+    {
+      "subject": 3,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "e21a013b6c13426fc106a2235db8770790160090e6779bcabb7a882923e4e2a4"
+    },
+    {
+      "subject": 4,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "4cf71bd9047ed9b3baf77a0a367d1242d35580b48ab6578d3c1b7dbe034d32eb"
+    },
+    {
+      "subject": 5,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "1ee31a211a336c45b52661eab0d0c052d380b30bc77c850ca04bc8e0229241be"
+    },
+    {
+      "subject": 6,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "5010c905accf71f9c3e6e4d3f09d0e3963c6c2c0fd8161fc6278b0686493dfe0"
+    },
+    {
+      "subject": 7,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "8f7fee33532b9a05b5d742f1ba058c6e6e54a30701e8113397cd716c352b55da"
+    },
+    {
+      "subject": 8,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "299b9d14be137d1956030c8a99c2f036effc5c6ee3d905be7b2b60c0c25a057b"
+    },
+    {
+      "subject": 9,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "305bc6f6e258e3ad25d1017c252f72f8c742474bf3e039afe8984cc8a99cba81"
+    },
+    {
+      "subject": 10,
+      "exists": true,
+      "bytes": 345060,
+      "vertices": 6986,
+      "faces": 13632,
+      "finiteVertices": true,
+      "validFaceIndices": true,
+      "sha256": "6e21c54ba196168cf77b2e5f3cb47bd68631d278f039b687c57ac61869d149e5"
+    }
+  ],
+  "logTail": "Running infer-000.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-001.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-002.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-003.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-004.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-005.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-006.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-007.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-008.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nRunning infer-009.log \u00b7 /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\nuvfacefusion: 10/10 meshes. See /content/workspace/research-data/dense-benchmark/uvfacefusion/w160-pilot-capture-pilot-1-2-3-4-5-6-7-8-9-10\n",
+  "scope": "compatibility only; exact five RGB views; no scans, scan metrics, RDF-11, or external cohorts",
+  "allTenFiniteCommonTopology": true
+}

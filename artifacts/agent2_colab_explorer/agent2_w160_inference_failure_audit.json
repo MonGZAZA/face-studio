@@ -1,0 +1,60 @@
+{
+  "experiment": "agent2_w160_inference_failure_audit",
+  "logCount": 10,
+  "signatureCounts": {
+    "No exception signature": 10
+  },
+  "logs": [
+    {
+      "log": "infer-000.log",
+      "sha256": "f1630b3a202b3c38cf1a5b91b8f5594d0734b538b006224f28bb965383095c50",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.278 exit_code=1"
+    },
+    {
+      "log": "infer-001.log",
+      "sha256": "2ce8ce814f8ff064ce7a4a792fc06285322fc7bf09a40eaecb92fff1132b4460",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.176 exit_code=1"
+    },
+    {
+      "log": "infer-002.log",
+      "sha256": "59098c7a9de9655228b7f74b3cde79bc08871272b82cdbc063df9581212e6ffa",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.200 exit_code=1"
+    },
+    {
+      "log": "infer-003.log",
+      "sha256": "85da25a21948f67bb9380db876c1c2cd3f660902eec1a4a50b7a7ca123b43474",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.226 exit_code=1"
+    },
+    {
+      "log": "infer-004.log",
+      "sha256": "9c67a1196113cb0f8c5f6b68fc743ff17281e0c01a51c258e315b1885e14add5",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.238 exit_code=1"
+    },
+    {
+      "log": "infer-005.log",
+      "sha256": "f5c9423ff592657134977c730b2a54c027e80b9d0fef7a0d4dab984281793f46",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.138 exit_code=1"
+    },
+    {
+      "log": "infer-006.log",
+      "sha256": "d9b391fb00ae0690f6ff3b5d21241315d0eaa0fb0833c0ec2b9010233ef57085",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.141 exit_code=1"
+    },
+    {
+      "log": "infer-007.log",
+      "sha256": "2e7023f53b1abb37ee46e6d13129b2bf18b094793f8dbc717f654283563c40d1",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.196 exit_code=1"
+    },
+    {
+      "log": "infer-008.log",
+      "sha256": "cdd2b40e6ade551756f91a3f15a9ac83cf2c6e044e9d1c476e2194a54f812d18",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.240 exit_code=1"
+    },
+    {
+      "log": "infer-009.log",
+      "sha256": "5aed6c77a5cd9b381287e785826caeb9c3fb7cbfc6934336d54fa85b1672e627",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 389, in <module>\n    run_upstream(Path(sys.argv[2]), sys.argv[3:])\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/workspace/research/run_dense_benchmark.py\", line 252, in run_upstream\n    runpy.run_path(str(script), run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/workspace/research-data/UVFaceFusion/infer.py\", line 9, in <module>\n    from utils import load_obj\n  File \"/content/workspace/research-data/UVFaceFusion/utils.py\", line 15, in <module>\n    from igl import point_mesh_squared_distance\nModuleNotFoundError: No module named 'igl'\n\nBENCHMARK wall_seconds=3.230 exit_code=1"
+    }
+  ],
+  "boundary": "failure tracebacks only; no scan arrays or scan metrics accessed"
+}

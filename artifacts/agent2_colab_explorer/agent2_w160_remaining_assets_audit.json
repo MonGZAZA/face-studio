@@ -1,0 +1,65 @@
+{
+  "experiment": "agent2_w160_remaining_assets_audit",
+  "status": "complete",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.03,
+    "freeWorkspaceGiB": 171.89
+  },
+  "assets": [
+    {
+      "name": "vggt_weights.pt",
+      "bytes": 5026874952,
+      "sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0",
+      "verified": true,
+      "downloadedThisRun": true,
+      "colabOnly": true,
+      "rangeProbe": {
+        "status": 206,
+        "contentRange": "bytes 0-0/5026874952",
+        "contentType": "application/octet-stream",
+        "byteCount": 1
+      }
+    },
+    {
+      "name": "uv.ckpt",
+      "bytes": 2246794577,
+      "sha256": "dff9d73feec47914b704759f57ebffb8c58d2aef550b426013fe31eae21707b8",
+      "verified": true,
+      "downloadedThisRun": true,
+      "colabOnly": true,
+      "rangeProbe": {
+        "status": 206,
+        "contentRange": "bytes 0-0/2246794577",
+        "contentType": "application/octet-stream",
+        "byteCount": 1
+      }
+    }
+  ],
+  "modelCards": {
+    "VGGT": {
+      "url": "https://huggingface.co/facebook/VGGT-1B/raw/main/README.md",
+      "status": "read",
+      "licenseFields": [
+        "license: cc-by-nc-4.0"
+      ],
+      "sha256": "d666ecaba89db88cb66bf06db6daddfdc2400e13f2a39e39c84e888b27fbc615",
+      "excerpt": "---\ntags:\n- model_hub_mixin\n- pytorch_model_hub_mixin\nlicense: cc-by-nc-4.0\nlanguage:\n- en\npipeline_tag: image-to-3d\n---\n\n\n<div align=\"center\">\n<h1>VGGT: Visual Geometry Grounded Transformer</h1>\n\n<a href=\"https://jytime.github.io/data/VGGT_CVPR25.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">\n  <img src=\"https://img.shields.io/badge/Paper-VGGT\" alt=\"Paper PDF\">\n</a>\n<a href=\"https://arxiv.org/abs/2503.11651\"><img src=\"https://img.shields.io/badge/arXiv-2503.11651-b31b1b\" alt=\"arXiv\"></a>\n<a href=\"https://vgg-t.github.io/\"><img src=\"https://img.shields.io/badge/Project_Page-green\" alt=\"Project Page\"></a>\n<a href='https://huggingface.co/spaces/facebook/vggt'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Demo-blue'></a>\n\n\n**[Meta AI Research](https://ai.facebook.com/research/)**; **[University of Oxford, VGG](https://www.robots.ox.ac.uk/~vgg/)**\n\n\n[Jianyuan Wang](https://jytime.github.io/), [Minghao Chen](https://silent-chen.github.io/), [Nikita Karaev](https://nikitakaraevv.github.io/),   \n[Andrea Vedaldi](https://www.robots.ox.ac.uk/~vedaldi/), [Christian Rupprecht](https://chrirupp.github.io/), [David Novotny](https://d-novotny.github.io/)\n</div>"
+    },
+    "Pixel3DMM": {
+      "url": "https://huggingface.co/SimonGiebenhain/Pixel3dmm/raw/main/README.md",
+      "status": "read",
+      "licenseFields": [
+        "license: cc-by-nc-4.0"
+      ],
+      "sha256": "0fe92c060b0e91cc5ae9a31bd3c2b9ec42c17d43f10bff14278d86ab0ca1338f",
+      "excerpt": "---\nlicense: cc-by-nc-4.0\n---"
+    }
+  },
+  "uvfacefusionLicense": {
+    "path": "/content/workspace/.cache/agent2_w160/UVFaceFusion/LICENSE",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but changing it is not allowed.\n\n                            Preamble\n\n  The GNU General Public License is a free, copyleft license for\nsoftware and other kinds of works.\n\n  The licenses for most software and other practical works are designed\nto take away your freedom to share and change the works.  By contrast,\nthe GNU General Public License is intended to guarantee your freedom to\nshare and change all versions of a program--to make sure it remains free\nsoftware for all its users.  We, the Free Software Foundation, use the\nGNU General Public License for most of our software; it applies also to\nany other work released this way by its authors.  You can apply it to\nyour programs, too.\n\n  When we speak of free software, we are referring to freedom, not\nprice.  Our General Public Licenses are designed to make sure that you\nhave the freedom to distribute copies of free software (and charge for\nthem if you wish), that you receive source code or can get it if you\nwant it, that you can change the software or use pieces of it in new\nfree programs, and that you know you can do these things.\n\n  To protect your rights, we need to prevent others from denying you\nthese rights or asking you to surrender the rights.  Therefore, you have\ncertain responsibilities if you distribute copies of the software, or if\nyou modify it: responsibilities to respect the freedom of others.\n\n  For example, if you distribute copies of such a program, whether\ngratis or for a fee, you must pass on to the recipients the same\nfreedoms that you received.  You"
+  },
+  "boundary": "official pretrained-asset integrity and license metadata audit only; no inference or scan metric"
+}
