@@ -102,6 +102,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Question:** does the raw-minus-local anchor correction direction outperform fixed random directions with the same subject-anchor displacement magnitudes after the same topology guard?
 - **Frozen controls:** ten seeded isotropic direction sets, all four anchor magnitudes preserved; score local, W125 full-anchor, and all ten guarded null arms on exact scan RMS. Paired 10,000-subject bootstrap; zero flips.
 - **Boundary:** fixed diagnostic null comparison only. No seed selection, RDF-11, external cohort, or production change.
+- **Status:** completed on L4; fixed null comparison.
+- **Completed on L4:** W125 full-anchor beat the mean of ten magnitude-matched random-direction nulls by 0.01911 mm exact scan RMS [95% CI −0.02576,−0.01301]. Every random null also beat local by 0.02234–0.03201 mm. Zero flips across 2,784 meshes. No null seed selected. See [`W134_REPORT.md`](W134_REPORT.md).
+
+## W135 - Guard displacement alignment to exact scan residual (preregistered)
+
+- **Question:** does topology-guard movement point toward the exact scan residual more often for raw full-anchor transfer than for fixed magnitude-matched random nulls?
+- **Frozen arms:** W134 local, full-anchor, and all ten null arms; measure per-vertex guard-shift cosine/projection by anchors, one-ring, and remaining categories. Paired 10,000-subject bootstrap.
+- **Boundary:** diagnostic only, no seed/arm selection or promotion; RDF-11 and external cohorts remain unopened.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
