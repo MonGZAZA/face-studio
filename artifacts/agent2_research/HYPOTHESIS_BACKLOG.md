@@ -729,7 +729,8 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - Sapiens2 is excluded because its license prohibits biometric processing; DSINE's camera-intrinsics dependence is a lower fit to the no-calibration contract.
 
 
-## W159 - Pixel3DMM five-view FLAME-frame consistency (preregistered)
+## W159 - Pixel3DMM five-view FLAME-frame consistency (completed; consistency gate passed)
 
 - Reuse W156 image-only yaw-quantile photo selection; crop each image from the 468-point box with frozen 1.8 expansion and replicated borders; predict per-view Pixel3DMM normals without Face Studio pose rotation. This is explicitly a Face Studio crop adaptation, not official MICA/parser preprocessing.
 - Primary paired 10k-bootstrap contrast is matched landmark correspondence versus an independent per-view landmark-index shuffle. Secondary contrasts use W156 raw and assumed-canonical DAViD scores on the same photos. Require ≥90% complete five-view support and direction dispersion. No scans or production claim. See [`W159_PROTOCOL.md`](W159_PROTOCOL.md).
+- **Completed on L4; consistency gate passed:** all 232 subjects had five exact W156-selected photos and 468 valid normal samples per view. Matched-minus-shuffle disagreement was −25.911° [95% CI −26.408,−25.417]; matched-minus-W156 raw was −12.007° [−12.475,−11.540]; matched-minus-W156 assumed-canonical was −39.886° [−40.635,−39.132]. Mean within-view RMS dispersion was 41.630°. This establishes consistency only under a nonofficial crop adaptation, not normal or scan accuracy. No scan targets, locked/external cohorts, or production files were used. See [`W159_REPORT.md`](W159_REPORT.md).

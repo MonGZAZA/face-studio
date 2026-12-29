@@ -16,7 +16,7 @@ On exactly five distinct RDF-232 RGB source photos per development subject, do P
 - Primary: each subject's mean pairwise angular disagreement across the five matched landmark-index normal sets, compared with the same five outputs after independently permuting landmark indices in each view using a deterministic within-subject seed.
 - Secondary: subject-paired Pixel3DMM matched disagreement minus W156 DAViD raw and assumed-canonical disagreement on the exact same selected photo IDs.
 - Use 10,000 paired subject bootstrap resamples and 95% percentile intervals. Require five successful unique photos and all 468 finite normal samples for at least 90% of subjects; report exact support.
-- Report per-subject and aggregate normal-vector dispersion so a constant-output collapse cannot pass merely by having low matched disagreement.
+- Report per-subject and aggregate normal-vector dispersion so a constant-output collapse cannot pass merely by having low matched disagreement. Define within-view dispersion as the RMS angular deviation of the 468 unit normals from that view's normalized mean direction; require the mean across all views/subjects to exceed **5 degrees**.
 
 ## Gate and scope
 

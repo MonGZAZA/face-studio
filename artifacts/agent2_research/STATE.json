@@ -37,16 +37,16 @@
   },
   "active_experiment": {
     "id": "agent2_w159_pixel3dmm_five_view_normal_consistency",
-    "status": "W158 passed one-image L4 runtime; W159 preregistered a five-view FLAME-frame consistency test with fixed MediaPipe crop adaptation and spatial null",
+    "status": "W159 completed on Colab L4; preregistered Pixel3DMM consistency gate passed on 232/232 RDF-232 development subjects; no scan accuracy claim",
     "protocol": "artifacts/agent2_research/W159_PROTOCOL.md",
     "data": "RDF-232 development only; five image-only yaw-quantile photos per identity; no scans or locked/external cohorts",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Audit source image framing and dimensions on Colab, then run W159 if the fixed crop protocol has adequate five-view support. Keep model and outputs remote except a small metrics JSON.",
+  "next_action": "Preregister a separate scan-scored Pixel3DMM development evaluation with preprocessing and correspondence controls; preserve locked RDF-11 and external cohorts. Keep model payloads on Colab and collect only small metrics artifacts.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T06:57:16Z",
-    "bridge_wait": "W158 Pixel3DMM one-image inference passed on L4 after exact checkpoint hash validation; 0.408 s two-pass inference, finite 1x1x3x512x512 output. Checkpoint stayed in Colab ephemeral workspace; only JSON collected.",
+    "observed_utc": "2026-12-29T07:10:48Z",
+    "bridge_wait": "W159 completed successfully on L4 in 234.54 seconds; all four preregistered consistency gates passed; only the 270,840-byte result JSON was collected; checkpoint stayed on Colab ephemeral storage.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,

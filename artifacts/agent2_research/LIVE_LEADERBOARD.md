@@ -143,8 +143,10 @@ Official DAViD Base: one-image CUDA inference passed on Colab L4; finite normal 
 W157 official source audit found DAViD does not define an output coordinate contract sufficient to resolve the assumed mapping. No scan evaluation or promotion. [`W157_REPORT.md`](W157_REPORT.md)
 
 
-## W158 - Pixel3DMM one-image L4 feasibility (pending; not a geometry leaderboard row)
+## W158 - Pixel3DMM one-image L4 feasibility (passed; not a geometry leaderboard row)
 
 One-image runtime feasibility passed on L4: official 1,469,022,184-byte checkpoint, verified SHA-256, finite `(1,1,3,512,512)` output, 0.408 s two-pass inference. Direct resize/all-foreground input is a smoke-only preprocessing path; no accuracy claim. Checkpoint remained in Colab ephemeral storage. [`W158_REPORT.md`](W158_REPORT.md)
 
-W159 is preregistered as a five-view FLAME-frame consistency diagnostic with a fixed MediaPipe-derived crop adaptation and per-view landmark-shuffle null. Its crop differs from official MICA/parser preprocessing; no scan accuracy row exists. [`W159_PROTOCOL.md`](W159_PROTOCOL.md)
+## W159 - Pixel3DMM five-view consistency (passed; not a geometry leaderboard row)
+
+On L4, all 232 subjects had five views and 468 samples per view. Matched landmark disagreement was 28.441° versus 54.352° for the per-view landmark-index shuffle. Matched-minus-shuffle was −25.911° [95% CI −26.408,−25.417]; matched-minus-W156 raw was −12.007° [−12.475,−11.540]; matched-minus-W156 assumed-canonical was −39.886° [−40.635,−39.132]. Mean within-view RMS direction dispersion was 41.630°; all preregistered consistency gates passed. This is a consistency result under a Face Studio crop adaptation, not normal or scan accuracy; it is not comparable as a validated DAViD ranking because W156's axis convention is undocumented. No scan endpoint or production change. [`W159_REPORT.md`](W159_REPORT.md)
