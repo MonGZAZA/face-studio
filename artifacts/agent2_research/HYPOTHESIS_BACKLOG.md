@@ -679,4 +679,11 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 
 - **Completed on Colab L4; routing branch closed without promotion:** threshold 0.50 routed 129/232 weighted and retained scan gain −0.08088 mm [95% CI −0.14508,−0.02006], but both ratio CIs crossed zero. Threshold 0.65 routed 41/232 and had scan −0.02968 mm [−0.06823,+0.00115] and both ratio CIs crossing zero. Threshold 0.80 routed nobody to weighted, giving no scan gain. Zero flips/1,160. No threshold selected. See [`W151_REPORT.md`](W151_REPORT.md).
 
+## W152 - Public data and raw RGB readiness audit (completed)
+
+- **Question:** do newly surfaced public head datasets or the current Colab workspace support a bounded new RGB/geometry experiment?
+- **Frozen scope:** Hugging Face metadata only for TopoRig, HSRD-100, RealDenseFace-Ava256, and Multi4D; count image files in three named Colab workspace roots. No payloads or weights downloaded.
+- **Result:** Colab L4 completed in 3.108 s. Three roots each had zero image-extension files. TopoRig was ungated but tagged `license: other`; HSRD-100 was ungated CC BY 4.0; RealDenseFace-Ava256 was ungated CC BY-NC 4.0; Multi4D returned 401. No new bulk acquisition cleared. Earlier HSRD W106–W123 evidence was incorporated into the mission-gap audit and is not invalidated.
+- **Boundary:** metadata/readiness only; no accuracy result, no cohort opened, no model change. See [`W152_REPORT.md`](W152_REPORT.md), [`W152_PROTOCOL.md`](W152_PROTOCOL.md), and [`OBJECTIVE_REQUIREMENTS_AUDIT_W152.md`](OBJECTIVE_REQUIREMENTS_AUDIT_W152.md).
+
 - **Pre-W144 paper/data scout (2026-12-29):** MOCHI (arXiv:2605.01450) is face-specific but calibrated-multiview; MUSt3R (arXiv:2503.01661) is uncalibrated but general-scene; FaceSnap/Multi4D (arXiv:2608.31033) is personalized/calibrated and its 6 identities derive from Multiface; RealDenseFace-Ava256 uses fitted FLAME registrations rather than independent physical scan truth. Multi4D is ~44 GB under a research-only copyleft license and was not downloaded. No source changes W144's RDF-232 scope. Full notes and links: [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).

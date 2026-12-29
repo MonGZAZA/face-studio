@@ -23,7 +23,7 @@ These rows are RDF-232 development diagnostics and are not additions to the cros
 | W150 frozen 0.5 OOF route | scan −0.08088 mm [−0.14508,−0.02006]; whole −0.06290 mm; nose −0.10626 mm | `refRatio` −0.06692 pp [−0.22850,+0.09645]; `baryRef` +0.04257 pp [−0.10060,+0.19331]; 0/696 flips | Scan gain retained; ratio gate inconclusive; not promoted |
 | W151 fixed route thresholds | 0.50: scan −0.08088 mm [−0.14508,−0.02006], weighted 129/232; 0.65: −0.02968 [−0.06823,+0.00115], weighted 41/232; 0.80: 0.00000, weighted 0/232 | all thresholds: ratio CIs do not establish both gates; 0/1,160 flips | No threshold selected; routing branch closed |
 
-W151 closes the fixed-threshold routing branch without promotion. RDF-11 and external cohorts remain closed. Next, the active campaign returns to capture and reconstruction signal research; see [`W151_REPORT.md`](W151_REPORT.md).
+W151 closes the fixed-threshold routing branch without promotion. W152's metadata-only data-readiness audit found no raw image files in the three audited Colab workspace roots and cleared no new bulk data source; prior W106–W123 HSRD work remains scoped as reported. RDF-11 and external cohorts remain closed. See [`W152_REPORT.md`](W152_REPORT.md) and [`OBJECTIVE_REQUIREMENTS_AUDIT_W152.md`](OBJECTIVE_REQUIREMENTS_AUDIT_W152.md).
 
 | Method | RDF-232 OOF | RDF-11 locked | AST-Face | 3dMDLab | Multiface | Pan Shot | Triangle flips | Evidence status |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
