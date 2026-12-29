@@ -1,0 +1,48 @@
+{
+  "experiment": "agent2_w155_david_single_image_gpu_pilot",
+  "status": "inference_feasibility_passed",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.0",
+  "onnxruntimeVersion": "1.30.0",
+  "availableProviders": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "sessionProviders": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "model": {
+    "url": "https://facesyntheticspubwedata.z6.web.core.windows.net/iccv-2025/models/normal-model-vitb16_384.onnx",
+    "bytes": 449232211,
+    "sha256": "3d37ecc812b6b50a09c514f3c8c8ad95da5cd6ae9b68c425bc52f1c9cd78c344",
+    "stage": "downloaded_from_official_microsoft_david_blob_to_colab_ephemeral_disk",
+    "storage": "Colab ephemeral workspace only; not collected to Windows or Drive"
+  },
+  "input": {
+    "subject": 1,
+    "sourceView": 0,
+    "shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "format": "BGR float32 [0,1], replicated-border square crop"
+  },
+  "output": {
+    "shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "finite": true,
+    "normMean": 1.0,
+    "normMedian": 1.0,
+    "normalizationNeeded": true
+  },
+  "inferenceSecondsFirstCall": 1.2799175979889696,
+  "claimBoundary": "one-image inference and CUDA provider feasibility only; no orientation calibration, cross-view consistency, scan score, or accuracy result"
+}

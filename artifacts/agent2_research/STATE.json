@@ -36,17 +36,17 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w155_david_single_image_gpu_pilot",
-    "status": "stage-1 protocol preregistered; model absent from Colab; pending official Base download to ephemeral Colab workspace and one-image CUDA inference",
-    "protocol": "artifacts/agent2_research/W155_PROTOCOL.md",
-    "data": "one existing RDF-232 development RGB image; no scan, locked cohort, or external cohort; official Microsoft DAViD Base MIT model only",
+    "id": "agent2_w156_david_pose_canonical_normal_consistency",
+    "status": "W155 one-image CUDA feasibility passed; W156 five-view consistency protocol prepared; implementation and Colab execution next",
+    "protocol": "artifacts/agent2_research/W156_PROTOCOL.md",
+    "data": "232 RDF-232 development subjects; five distinct RGB photographs selected by image-only yaw quantiles; no scans, camera extrinsics, locked or external cohorts",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Commit and push W155 stage-1 protocol and runner. Check Colab L4 idle, download the official DAViD Base ONNX only to Colab ephemeral workspace, verify SHA-256/size and CUDAExecutionProvider, run one-image finite-output feasibility check, and collect JSON only. If successful, freeze a separate five-view orientation/consistency protocol before any scan metrics.",
+  "next_action": "Implement W156 runner with normalized ViewObservation landmarks, frozen image-only five-distinct-photo selection, DAViD Base CUDA inference, Face Studio landmark-derived per-view rotations, and raw/shuffled-rotation controls. Use only Colab L4 and the model already in its ephemeral workspace (redownload if runtime reset). Report 10k subject-bootstrap consistency intervals; do not claim scan accuracy.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T06:21:28Z",
-    "bridge_wait": "W155 bounded asset inventory exited 0 on L4 in 1.23 s. No exact DAViD/Skullptor model was staged and no network download was performed.",
+    "observed_utc": "2026-12-29T06:31:47Z",
+    "bridge_wait": "W155 DAViD one-image CUDA inference pilot passed on L4 in 106.28 seconds. Official 449,232,211-byte model remained on Colab ephemeral disk; only JSON collected.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -149,6 +149,7 @@
     "artifacts/agent2_research/W153_PROTOCOL.md",
     "artifacts/agent2_research/W154_PROTOCOL.md",
     "artifacts/agent2_research/W155_PROTOCOL.md",
+    "artifacts/agent2_research/W156_PROTOCOL.md",
     "artifacts/agent2_research/W67_PROTOCOL.md",
     "artifacts/agent2_research/W69_PROTOCOL.md",
     "artifacts/agent2_research/W70_PROTOCOL.md",
@@ -1406,6 +1407,20 @@
         "artifacts/agent2_colab_explorer/agent2_w154_source_view_support_audit.json"
       ],
       "result": "Facility-minus-uniform scan -0.1539 mm [CI -0.3615,+0.0500]; facility-minus-shuffled-quality -0.0428 mm [CI -0.1578,+0.0669]. Whole/nose gates fail, ratio CIs cross zero, support 99.15%, zero flips. Source diversity differs sharply for uniform (3.02 unique sources mean) versus facility/null (4.99); clean quality-weight contrast inconclusive."
+    },
+    {
+      "id": "agent2_w155_david_single_image_gpu_pilot",
+      "status": "inference feasibility passed; no accuracy or consistency claim",
+      "job_id": "20261229_062939_agent2_w155_david_single_image_gpu_pilot",
+      "exit_code": 0,
+      "gpu": "NVIDIA L4",
+      "runtime_sec": 106.28,
+      "evidence": [
+        "artifacts/agent2_research/W155_PROTOCOL.md",
+        "artifacts/agent2_research/W155_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w155_david_single_image_gpu_pilot.json"
+      ],
+      "result": "DAViD Base 449,232,211 bytes, SHA-256 3d37ecc812b6b50a09c514f3c8c8ad95da5cd6ae9b68c425bc52f1c9cd78c344; ORT GPU 1.30.0 CUDA provider; finite 1x3x512x512 output; first call 1.280 s. Model remained on Colab ephemeral disk."
     }
   ],
   "blockers": [],
@@ -1473,6 +1488,9 @@
       "artifacts/agent2_colab_explorer/agent2_w155_david_asset_contract_audit.json"
     ],
     "corrected_job_id": "20261229_062524_agent2_w155_david_asset_contract_audit_corrected",
-    "result": "No exact model in bounded roots, including the existing evaluator default path; prepared RealDenseFace normals directory is absent from this Colab workspace."
+    "result": "No exact model in bounded roots, including the existing evaluator default path; prepared RealDenseFace normals directory is absent from this Colab workspace.",
+    "pilot_job_id": "20261229_062939_agent2_w155_david_single_image_gpu_pilot",
+    "pilotStatus": "passed: ONNX Runtime GPU 1.30.0 CUDA provider, finite 1x3x512x512 normal output, 1.280 s first inference; no accuracy claim",
+    "pilotModelSha256": "3d37ecc812b6b50a09c514f3c8c8ad95da5cd6ae9b68c425bc52f1c9cd78c344"
   }
 }
