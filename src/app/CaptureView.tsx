@@ -12,6 +12,8 @@ export function CaptureView({
   videoRef,
   capture,
   oval,
+  autoSnap,
+  onToggleAutoSnap,
   onChangeOval,
   onCancel,
   onRetakeSlot,
@@ -23,6 +25,8 @@ export function CaptureView({
   videoRef: RefObject<HTMLVideoElement | null>;
   capture: CaptureState;
   oval: OvalAdjust;
+  autoSnap: boolean;
+  onToggleAutoSnap(): void;
   onChangeOval(next: OvalAdjust): void;
   onCancel(): void;
   onRetakeSlot(slot: SlotId): void;
@@ -49,14 +53,24 @@ export function CaptureView({
         <span className="capture-counter">
           {filledCount} / 5
         </span>
-        <button
-          type="button"
-          className={`bar-chip${adjustOpen ? ' is-on' : ''}`}
-          aria-expanded={adjustOpen}
-          onClick={() => setAdjustOpen((o) => !o)}
-        >
-          {th ? 'ปรับกรอบ' : 'Adjust frame'}
-        </button>
+        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          <button
+            type="button"
+            className={`bar-chip${autoSnap ? ' is-on' : ''}`}
+            aria-pressed={autoSnap}
+            onClick={onToggleAutoSnap}
+          >
+            {th ? 'ถ่ายอัตโนมัติ' : 'Auto-Snap'}
+          </button>
+          <button
+            type="button"
+            className={`bar-chip${adjustOpen ? ' is-on' : ''}`}
+            aria-expanded={adjustOpen}
+            onClick={() => setAdjustOpen((o) => !o)}
+          >
+            {th ? 'ปรับกรอบ' : 'Adjust frame'}
+          </button>
+        </div>
       </header>
 
       {adjustOpen && !capture.cameraError && (

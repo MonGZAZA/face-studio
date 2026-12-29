@@ -110,7 +110,7 @@
   white-space: nowrap;
   transition: background-color 140ms var(--fs-ease), color 140ms var(--fs-ease), border-color 140ms var(--fs-ease);
 }
-.gp-pill:hover:not(:disabled) { color: var(--fs-ink); border-color: #C4BEB0; }
+.gp-pill:hover:not(:disabled):not(.is-on) { color: var(--fs-ink); border-color: #C4BEB0; }
 .gp-pill.is-on { background: var(--fs-obsidian); border-color: var(--fs-obsidian); color: var(--fs-paper); }
 .gp-pill.is-accent { background: var(--fs-mineral-soft); border-color: rgba(28, 77, 62, 0.3); color: var(--fs-mineral); }
 .gp-pill:disabled { opacity: 0.36; cursor: not-allowed; }

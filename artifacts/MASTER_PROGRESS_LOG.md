@@ -132,3 +132,16 @@
   - `CGF-Net v12.1-Research (+Student)`: `RDF-11` ratio **`8.31%`**, `RDF-11` `5,023-scan = 5.542 mm` (`-0.236 mm`, strict win!), `RDF-232` OOF `5,023-scan = 5.125 mm` (`-0.130 mm`, strict win!).
 - **Verification:** `PY=0 VT=0 VT2=0 TC=0 BD=0`.
 - **Full report:** [P3_RAW_PHOTO_SOTA_REPORT.md](file:///d:/chom/face-studio/artifacts/p3_raw_sota_showdown/P3_RAW_PHOTO_SOTA_REPORT.md)
+
+
+---
+
+## Mission P4 — Clean-Room `src/modules_v2/` UI Integration & Playwright QA (`2026-12-29`)
+
+- **Integrated via typed adapter (`src/app/modulesV2Bridge.ts` — zero edits to `src/modules_v2/*` or `src/reconstruct/*`):**
+  - Off-main-thread `reconstructViaV2Worker` (`autoCapture/reconstructWorker.ts` + async `transferableScanCopy`) wired into `src/app/useStudioEngine.ts`.
+  - Hands-free `Auto-Snap` / `ถ่ายอัตโนมัติ` pill toggle (`AutoCaptureGate` + `sampleCaptureFrame`) wired into `src/app/CaptureView.tsx` and `src/App.tsx`.
+  - Seamless `True Skin` (`TextureBakeWorker`) surface finish, watertight `.GLB`/`.OBJ` downloads (`exporters`), and Upper-Cranium Trimmed ICP scan comparison (`scanCompare`) wired into `src/app/StudioWorkspace.tsx`.
+- **Visual QA bug caught & fixed:** `.gp-pill:hover:not(:disabled)` in `src/app/studio.css:113` overrode `.gp-pill.is-on`, causing black text on obsidian pill for hovered active `True Skin`; narrowed selector to `:not(.is-on)` and re-verified visually.
+- **Verification:** `npm run typecheck` (`0`), hygiene tests (**15/15**, `1.04 s`), `src/modules_v2/` + `modulesV2Bridge.test.ts` + `src/reconstruct/` (**142/142**, `14.01 s`), `npm run build` (`420 ms`), Playwright QA (`1440×900` + `390×844`, 6 PNGs, **`0` console errors, `0` page errors**).
+- **Full report:** [P4_APP_INTEGRATION_SUMMARY.md](file:///d:/chom/face-studio/artifacts/p4_ui_modules_integration/P4_APP_INTEGRATION_SUMMARY.md)

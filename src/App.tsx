@@ -55,6 +55,8 @@ export default function App() {
           videoRef={engine.videoRef}
           capture={engine.capture}
           oval={engine.oval}
+          autoSnap={engine.autoSnap}
+          onToggleAutoSnap={engine.toggleAutoSnap}
           onChangeOval={engine.setOval}
           onCancel={engine.stopAndGoHome}
           onRetakeSlot={engine.retakeSlot}
@@ -80,6 +82,7 @@ export default function App() {
         <StudioWorkspace
           lang={engine.lang}
           model={engine.model}
+          previousModel={engine.previousModel}
           engineMode={engine.engineMode}
           onSetLang={engine.setLang}
           onSwitchEngine={engine.switchEngine}

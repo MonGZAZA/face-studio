@@ -34,6 +34,8 @@ import { toCanvas } from '../core/image';
 import { faceRect, measureFace, QUALITY_CROP_SIDE } from '../scan/quality';
 import { detectPhoto } from '../scan/photo';
 import { extractPortraitMetrics, type PortraitMetrics } from './measurements';
+import { AutoCaptureGate, sampleCaptureFrame } from '../modules_v2/autoCapture';
+import { reconstructViaV2Worker } from './modulesV2Bridge';
 
 export type AppStage = 'welcome' | 'capture' | 'building' | 'result';
 export type SlotId = BinSide;
@@ -100,13 +102,12 @@ let cachedDemoModel: Promise<FaceModel> | null = null;
 function buildDemoModel(onProgress?: (stage: string, fraction: number) => void): Promise<FaceModel> {
   if (!cachedDemoModel) {
     cachedDemoModel = (async () => {
-      const { reconstructOffThread } = await loadReconstruct();
       const res = await fetch(DEMO_FACE_URL);
       if (!res.ok) throw new Error(`demo photo ${res.status}`);
       const known = await loadDemoLandmarks();
       const result = await detectPhoto(await res.blob(), { background: true, known });
       if (!result || result.views.length === 0) throw new Error('no face in demo photo');
-      return reconstructOffThread({ ...result, source: 'photo' }, (s, f) => onProgress?.(s, f));
+      return reconstructViaV2Worker({ ...result, source: 'photo' }, (s, f) => onProgress?.(s, f));
     })();
     cachedDemoModel.catch(() => { cachedDemoModel = null; });
   }
@@ -168,8 +169,11 @@ export interface UseStudioEngineReturn {
   setOval(next: OvalAdjust): void;
   buildStatus: { phrase: string; fraction: number | null };
   model: FaceModel | null;
+  previousModel: FaceModel | null;
   metrics: PortraitMetrics | null;
   engineMode: EngineMode;
+  autoSnap: boolean;
+  toggleAutoSnap(): void;
   switchEngine(mode: EngineMode): void;
   startCamera(): void;
   stopAndGoHome(): void;
@@ -192,6 +196,24 @@ export function useStudioEngine(): UseStudioEngineReturn {
     fraction: null,
   });
   const [model, setModel] = useState<FaceModel | null>(null);
+  const [previousModel, setPreviousModel] = useState<FaceModel | null>(null);
+  const [autoSnap, setAutoSnap] = useState(true);
+  const autoSnapRef = useRef(true);
+  autoSnapRef.current = autoSnap;
+  const autoGateRef = useRef<AutoCaptureGate>(new AutoCaptureGate());
+  const toggleAutoSnap = useCallback(() => {
+    setAutoSnap((prev) => {
+      const next = !prev;
+      if (next) autoGateRef.current.reset();
+      return next;
+    });
+  }, []);
+  const commitModel = useCallback((next: FaceModel) => {
+    setModel((prev) => {
+      if (prev && prev !== next) setPreviousModel(prev);
+      return next;
+    });
+  }, []);
   const [engineMode, setEngineMode] = useState<EngineMode>(() => getPreferredEngine());
   const [oval, setOvalState] = useState<OvalAdjust>(() => {
     try {
@@ -280,8 +302,7 @@ export function useStudioEngine(): UseStudioEngineReturn {
       fraction: 0.08,
     });
     try {
-      const { reconstructOffThread } = await loadReconstruct();
-      const built = await reconstructOffThread(scan, (_s, f) => {
+      const built = await reconstructViaV2Worker(scan, (_s, f) => {
         if (jobRef.current !== id) return;
         const pct = Math.max(0.08, Math.min(0.95, f));
         setBuildStatus({
@@ -448,6 +469,22 @@ export function useStudioEngine(): UseStudioEngineReturn {
             },
             () => grabThumb(v),
           );
+
+          if (autoSnapRef.current && smoothedLandmarks && !tooClose) {
+            try {
+              const sample = sampleCaptureFrame({
+                timeMs: now,
+                width: v.videoWidth,
+                height: v.videoHeight,
+                landmarks: smoothedLandmarks,
+                transform: unpacked.transform ?? undefined,
+              });
+              const ev = autoGateRef.current.update({ ...sample, sharpness: Math.max(sample.sharpness, 0.45) });
+              if (ev) manualSnapRef.current = true;
+            } catch {
+              /* non-fatal auto-snap gate check */
+            }
+          }
 
           if (manualSnapRef.current && smoothedLandmarks) {
             manualSnapRef.current = false;
@@ -632,7 +669,7 @@ export function useStudioEngine(): UseStudioEngineReturn {
         });
         if (jobRef.current !== id) return;
         track('sample_open', { kind: 'photo' });
-        setModel(m);
+        commitModel(m);
         setStage('result');
         return;
       } catch (err) {
@@ -642,7 +679,7 @@ export function useStudioEngine(): UseStudioEngineReturn {
         const { createSampleFace } = await loadReconstruct();
         if (jobRef.current !== id) return;
         track('sample_open', { kind: 'procedural' });
-        setModel(createSampleFace());
+        commitModel(createSampleFace());
         setStage('result');
       } catch (err) {
         console.error(err);
@@ -675,8 +712,11 @@ export function useStudioEngine(): UseStudioEngineReturn {
     setOval,
     buildStatus,
     model,
+    previousModel,
     metrics,
     engineMode,
+    autoSnap,
+    toggleAutoSnap,
     switchEngine,
     startCamera,
     stopAndGoHome,

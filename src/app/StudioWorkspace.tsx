@@ -63,6 +63,13 @@ import type { EngineMode } from '../reconstruct/cgfProduction';
 import { safeStorage, useReducedMotion } from '../ui/hooks';
 import { Slider } from '../ui/Slider';
 import { extractPortraitMetrics, balanceScalePercent } from './measurements';
+import {
+  bakeSeamlessSkinTexture,
+  compareScansUpperCranium,
+  downloadWatertightGlb,
+  downloadWatertightObj,
+  type ScanComparisonSummary,
+} from './modulesV2Bridge';
 
 const LiveMirror = lazy(() => import('../live/LiveMirror').then((m) => ({ default: m.LiveMirror })));
 
@@ -110,6 +117,7 @@ async function blobToCanvas(blob: Blob): Promise<HTMLCanvasElement> {
 export function StudioWorkspace({
   lang,
   model,
+  previousModel,
   engineMode,
   onSetLang,
   onSwitchEngine,
@@ -118,6 +126,7 @@ export function StudioWorkspace({
 }: {
   lang: Lang;
   model: FaceModel;
+  previousModel?: FaceModel | null;
   engineMode: EngineMode;
   onSetLang(l: Lang): void;
   onSwitchEngine(mode: EngineMode): void;
@@ -126,6 +135,52 @@ export function StudioWorkspace({
 }) {
   const th = lang === 'th';
   const reduced = useReducedMotion();
+  const [exportNote, setExportNote] = useState<string | null>(null);
+  const [scanBaseline, setScanBaseline] = useState<Float32Array | null>(() => previousModel?.positions ?? null);
+  const [scanCompare, setScanCompare] = useState<ScanComparisonSummary | null>(null);
+  const [skinBakedNote, setSkinBakedNote] = useState<string | null>(null);
+
+  const handleSelectSurface = useCallback((next: SurfaceMode) => {
+    setSurface(next);
+    if (next === 'photo' && !skinBakedNote) {
+      void bakeSeamlessSkinTexture(model).then((r) => {
+        if (r.usedV2Worker) setSkinBakedNote(`${r.elapsedMs.toFixed(1)} ms`);
+      });
+    }
+  }, [model, skinBakedNote]);
+
+  const handleExportGlb = useCallback(() => {
+    try {
+      const r = downloadWatertightGlb(result.positions, model.triangles, 'face-studio-watertight.glb');
+      setExportNote(th ? `ส่งออก .GLB แล้ว (${Math.round(r.bytes / 1024)} KB · ${r.elapsedMs} ms)` : `Exported .GLB (${Math.round(r.bytes / 1024)} KB · ${r.elapsedMs} ms)`);
+    } catch {
+      setExportNote(th ? 'ไม่สามารถส่งออก .GLB ได้' : 'Could not export .GLB');
+    }
+  }, [model.triangles, th]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleExportObj = useCallback(() => {
+    try {
+      const r = downloadWatertightObj(result.positions, model.triangles, 'face-studio-watertight.obj');
+      setExportNote(th ? `ส่งออก .OBJ แล้ว (${Math.round(r.bytes / 1024)} KB · ${r.elapsedMs} ms)` : `Exported .OBJ (${Math.round(r.bytes / 1024)} KB · ${r.elapsedMs} ms)`);
+    } catch {
+      setExportNote(th ? 'ไม่สามารถส่งออก .OBJ ได้' : 'Could not export .OBJ');
+    }
+  }, [model.triangles, th]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleCompareScan = useCallback(() => {
+    if (!scanBaseline) {
+      setScanBaseline(new Float32Array(result.positions));
+      setScanCompare(null);
+      setExportNote(th ? 'บันทึกสแกนฐานเรียบร้อยแล้ว' : 'Saved current scan as baseline');
+      return;
+    }
+    try {
+      const cmp = compareScansUpperCranium(scanBaseline, result.positions, model.triangles);
+      setScanCompare(cmp);
+    } catch {
+      setExportNote(th ? 'ไม่สามารถเปรียบเทียบสแกนได้' : 'Could not compare scans');
+    }
+  }, [scanBaseline, model.triangles, th]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- Core engines (once per model) ----
   const editEngine = useMemo(() => createEditEngine(model), [model]);
@@ -646,12 +701,12 @@ export function StudioWorkspace({
                     <div className="gp-pop-row is-wrap">
                       {([
                         ['clay', th ? 'ปูนปลาสเตอร์' : 'Plaster'],
-                        ['photo', th ? 'ภาพจริง' : 'Photo'],
+                        ['photo', th ? 'ผิวจริง' : 'True Skin'],
                         ['wire', th ? 'ตาข่าย' : 'Wire'],
                         ['points', th ? 'จุด' : 'Points'],
                         ['heat', th ? 'แผนที่เปลี่ยนแปลง' : 'Change Map'],
                       ] as const).map(([s, label]) => (
-                        <button key={s} type="button" className={`gp-pill${surface === s ? ' is-on' : ''}`} onClick={() => setSurface(s)}>
+                        <button key={s} type="button" className={`gp-pill${surface === s ? ' is-on' : ''}`} onClick={() => handleSelectSurface(s)}>
                           {label}
                         </button>
                       ))}
@@ -1062,6 +1117,14 @@ export function StudioWorkspace({
                 <span>{th ? 'รายงาน 3 มิติ (หลายมุม + การวัด)' : '3D clinical report'}</span>
                 <small>.PNG</small>
               </button>
+              <button type="button" className="gp-row" onClick={handleExportGlb}>
+                <span>{th ? 'ดาวน์โหลดโมเดล 3 มิติ (กันน้ำ)' : 'Download 3D (.GLB)'}</span>
+                <small>.GLB</small>
+              </button>
+              <button type="button" className="gp-row" onClick={handleExportObj}>
+                <span>{th ? 'ดาวน์โหลดโมเดล 3 มิติ (.OBJ)' : 'Download 3D (.OBJ)'}</span>
+                <small>.OBJ</small>
+              </button>
               <button type="button" className="gp-row" onClick={() => downloadText(faceMeshPly(result.positions, model.triangles), 'face-studio-mesh.ply', 'application/octet-stream')}>
                 <span>{th ? 'ส่งออกโมเดลใบหน้า 3 มิติ' : 'Export 3D mesh'}</span>
                 <small>.PLY</small>
@@ -1070,6 +1133,24 @@ export function StudioWorkspace({
                 <span>{th ? 'ส่งออกค่าสัดส่วนและการวัด' : 'Export measurements'}</span>
                 <small>.JSON</small>
               </button>
+              <button type="button" className="gp-row" onClick={handleCompareScan}>
+                <span>{scanBaseline ? (th ? 'เปรียบเทียบกับสแกนก่อนหน้า' : 'Compare previous scan') : (th ? 'บันทึกเป็นสแกนฐาน' : 'Save baseline scan')}</span>
+                <small>ICP</small>
+              </button>
+              {scanCompare && (
+                <div className="gp-note" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                  <span>{th ? 'ค่าคลาดเคลื่อนฐาน' : 'ICP RMS'}: {scanCompare.rmsMm.toFixed(2)} mm</span>
+                  {' · '}
+                  <span>{th ? 'สันจมูก' : 'Bridge'}: {scanCompare.bridgeDeltaMm >= 0 ? '+' : ''}{scanCompare.bridgeDeltaMm.toFixed(2)} mm</span>
+                  {' · '}
+                  <span>{th ? 'ปลายจมูก' : 'Tip'}: {scanCompare.tipDeltaMm >= 0 ? '+' : ''}{scanCompare.tipDeltaMm.toFixed(2)} mm</span>
+                  {' · '}
+                  <span>{th ? 'เฉลี่ย' : 'Mean Δ'}: {scanCompare.meanAbsMm.toFixed(2)} mm</span>
+                </div>
+              )}
+              {exportNote && (
+                <p className="gp-note" role="status" aria-live="polite">{exportNote}</p>
+              )}
               <button type="button" className="link-upload" style={{ alignSelf: 'flex-start', marginTop: 6 }} onClick={onRetake}>
                 {th ? 'ถ่ายสแกน 5 มุมใหม่อีกครั้ง' : 'Retake 5-angle scan'}
               </button>
