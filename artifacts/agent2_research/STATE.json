@@ -36,19 +36,19 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w148_signed_ratio_direction",
+    "id": "agent2_w149_ratio_sign_predictability",
     "status": "protocol frozen; runner prepared; awaiting preregistration push and Colab L4 run",
-    "protocol": "artifacts/agent2_research/W148_PROTOCOL.md",
-    "script": "scripts/agent2_research/agent2_w148_signed_ratio_direction.py",
-    "data": "W124 raw cache, W146 fused meshes, exact scan cache",
+    "protocol": "artifacts/agent2_research/W149_PROTOCOL.md",
+    "script": "scripts/agent2_research/agent2_w149_ratio_sign_predictability.py",
+    "data": "W124 cached RDF-232 raw five-view inputs and geometric labels for development only",
     "locked_and_external_scan_cohorts_opened": false,
-    "bridge_entrypoint": "research/agent2_w148_signed_ratio_direction.py"
+    "bridge_entrypoint": "research/agent2_w149_ratio_sign_predictability.py"
   },
-  "next_action": "Commit and push W147 attribution plus W148 signed-direction diagnostic, then run W148 on idle L4. Keep locked and external cohorts closed.",
+  "next_action": "Commit and push W148 sign-stratified result plus W149 input-only prediction protocol and runner, then execute W149 on idle L4. Keep all locked and external cohorts closed.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T04:59:28Z",
-    "bridge_wait": "W147 completed on NVIDIA L4 in 56.4 seconds. Denominator edge increased +0.32737 mm [0.26263,0.39216], signed log-ratio error improved, absolute baryRef APE CI crosses zero; scan-gain/baryRef-change association inconclusive. Zero flips/464.",
+    "observed_utc": "2026-12-29T05:03:35Z",
+    "bridge_wait": "W148 signed-ratio diagnostic completed on NVIDIA L4 in 46.0 seconds. 152 raw-overestimate subjects improved baryRef APE -0.338 pp; 80 raw-underestimate subjects regressed +1.029 pp while scan improved -0.391 mm. Between-group difference -1.368 pp. Zero flips/464.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -171,7 +171,8 @@
     "artifacts/agent2_research/LITERATURE_SCOUT_W145_2026-12-29.md",
     "artifacts/agent2_research/W146_PROTOCOL.md",
     "artifacts/agent2_research/W147_PROTOCOL.md",
-    "artifacts/agent2_research/W148_PROTOCOL.md"
+    "artifacts/agent2_research/W148_PROTOCOL.md",
+    "artifacts/agent2_research/W149_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -252,7 +253,8 @@
     "research/agent2_w145_multi_null_weight_sensitivity.py",
     "research/agent2_w146_fresh_seed_null_sensitivity.py",
     "research/agent2_w147_ratio_component_attribution.py",
-    "research/agent2_w148_signed_ratio_direction.py"
+    "research/agent2_w148_signed_ratio_direction.py",
+    "research/agent2_w149_ratio_sign_predictability.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -1316,6 +1318,18 @@
         "artifacts/agent2_colab_explorer/agent2_w147_ratio_component_attribution_result.json"
       ],
       "result": "232 RDF-232 subjects; zero flips/464. Weighted-minus-raw denominator edge length +0.32737 mm [0.26263,0.39216], numerator +0.03646 mm [-0.06809,0.13552]. Signed log-ratio residual -0.00773 [-0.01050,-0.00514], absolute baryRef APE +0.13322 pp [-0.13076,0.37211]. Scan-gain vs baryRef delta Spearman rho +0.0607 [-0.0828,0.2001], inconclusive. No candidate change."
+    },
+    {
+      "id": "agent2_w148_signed_ratio_direction",
+      "status": "completed on Colab L4; diagnostic only; strong sign-dependent ratio tradeoff",
+      "job_id": "20261229_050221_agent2_w148_signed_ratio_direction",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W148_PROTOCOL.md",
+        "artifacts/agent2_research/W148_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w148_signed_ratio_direction_result.json"
+      ],
+      "result": "232 subjects; 152 raw-overestimate and 80 raw-underestimate. Weighted-minus-raw baryRef APE -0.338 pp [-0.696,-0.031] in overestimate group, +1.029 pp [+0.731,+1.334] in underestimate group; interaction -1.368 pp [-1.821,-0.940]. Scan changes -0.074 mm [-0.225,+0.083] and -0.391 mm [-0.655,-0.150] respectively. Zero flips/464. Diagnostic only; target-defined sign is not inference-time input."
     }
   ],
   "blockers": [],

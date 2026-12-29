@@ -650,4 +650,13 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Evaluation:** paired weighted-minus-raw signed log residual, absolute `baryRef` APE, exact scan RMS and whole/nose within each group; 10,000 paired bootstrap and between-group interaction CI.
 - **Boundary:** diagnostic only; no subgroup candidate or production claim; RDF-11/external remain closed; L4 only. See [`W148_PROTOCOL.md`](W148_PROTOCOL.md).
 
+- **Completed on Colab L4; sign-dependent diagnostic:** for 152 raw-overestimate subjects, weighted-minus-raw `baryRef` APE was −0.338 pp [95% CI −0.696,−0.031], scan RMS −0.074 mm [−0.225,+0.083]. For 80 raw-underestimate subjects, `baryRef` APE was +1.029 pp [+0.731,+1.334] while scan RMS improved −0.391 mm [−0.655,−0.150]. Between-group APE-change difference was −1.368 pp [−1.821,−0.940]. Zero flips/464. This target-defined grouping is diagnostic only. See [`W148_REPORT.md`](W148_REPORT.md).
+
+## W149 - Input-only prediction of ratio-error direction (preregistered)
+
+- **Question:** can a fixed low-dimensional classifier predict raw ratio over/underestimation from only five-view RGB-landmark and raw-fusion features?
+- **Frozen model:** one `StandardScaler + LogisticRegression(C=1, class_weight='balanced')`, five-fold subject-disjoint OOF, fixed seed 2026149; feature set and null procedure are in `W149_PROTOCOL.md`.
+- **Evaluation:** OOF AUC, balanced accuracy, Brier, log loss, 10,000 subject-bootstrap CIs and 999 cross-validation label permutations. No tuning or candidate correction.
+- **Boundary:** RDF-232 diagnostic only; locked/external cohorts closed; L4 only. See [`W149_PROTOCOL.md`](W149_PROTOCOL.md).
+
 - **Pre-W144 paper/data scout (2026-12-29):** MOCHI (arXiv:2605.01450) is face-specific but calibrated-multiview; MUSt3R (arXiv:2503.01661) is uncalibrated but general-scene; FaceSnap/Multi4D (arXiv:2608.31033) is personalized/calibrated and its 6 identities derive from Multiface; RealDenseFace-Ava256 uses fitted FLAME registrations rather than independent physical scan truth. Multi4D is ~44 GB under a research-only copyleft license and was not downloaded. No source changes W144's RDF-232 scope. Full notes and links: [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).
