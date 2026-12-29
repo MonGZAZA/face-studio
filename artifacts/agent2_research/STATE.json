@@ -35,19 +35,12 @@
     "geometry_gate": "zero triangle flips",
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
-  "active_experiment": {
-    "id": "agent2_w125_postfusion_ratio_anchor_transfer",
-    "status": "protocol frozen; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W125_PROTOCOL.md",
-    "script": "research/agent2_w125_postfusion_ratio_anchor_transfer.py",
-    "data": "W124 cached RDF-232 synthetic five-view fusions and existing exact scan cache",
-    "locked_and_external_scan_cohorts_opened": false
-  },
-  "next_action": "Run preregistered W125 post-fusion 3D raw-anchor transfer using the W124 fused cache. Score exact scan RMS, both ratio APEs, whole/nose error and topology on RDF-232 only.",
+  "active_experiment": null,
+  "next_action": "W125 significantly improved exact scan RMS and refRatio while its baryRef APE CI crossed zero, failing the preregistered strict gate. Before any next correction, run a development-only audit of the refRatio versus baryRef targets and subject-level disagreement to understand that limit; keep RDF-11 and external scan cohorts unopened.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T02:34:54Z",
-    "bridge_wait": "W124 fused 13 arms across 232 RDF-232 subjects and the cache-only exact surface scorer completed on Colab Pro NVIDIA L4. Support 1077/1160 slots (92.84%), zero flips over 3016 meshes. All partial anchor strengths reduced exact scan RMS but failed the strict refRatio no-regression gate; the 25% arm had +0.6537 pp refRatio APE [CI +0.0448,+1.2801]. No RDF-11/external scan cohort or production file was used.",
+    "observed_utc": "2026-12-29T02:42:38Z",
+    "bridge_wait": "W125 post-fusion 3D raw-anchor transfer completed successfully on Colab Pro NVIDIA L4. Support 1077/1160 slots, zero flips over 2088 meshes. Versus raw, scan RMS improved 1.3998 mm [CI -1.7279,-1.0705], refRatio APE improved 1.2535 pp [-1.9340,-0.5786], and baryRef APE changed -0.2026 pp [-0.7588,+0.3408]. Only the frozen strict baryRef gate failed. RDF-11/external scan cohorts remained unopened.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -126,7 +119,8 @@
     "artifacts/agent2_research/W123_REPORT.md",
     "artifacts/agent2_research/W124_PROTOCOL.md",
     "artifacts/agent2_research/W124_REPORT.md",
-    "artifacts/agent2_research/W125_PROTOCOL.md"
+    "artifacts/agent2_research/W125_PROTOCOL.md",
+    "artifacts/agent2_research/W125_REPORT.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -193,6 +187,19 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w125_postfusion_ratio_anchor_transfer",
+      "status": "completed on Colab L4; strict Pareto gate failed on baryRef only",
+      "job_id": "20261229_024101_agent2_w125_postfusion_ratio_anchor_transfer",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W125_PROTOCOL.md",
+        "artifacts/agent2_research/W125_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w125_postfusion_ratio_anchor_transfer_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w125_postfusion_ratio_anchor_transfer_progress.json"
+      ],
+      "result": "On 232 RDF-232 subjects, exact scan RMS improved by 1.3998 mm versus raw [95% CI -1.7279,-1.0705] and 0.0466 mm versus W77 local [-0.0563,-0.0377]; refRatio APE improved 1.2535 pp versus raw [-1.9340,-0.5786]. baryRef APE point estimate improved 0.2026 pp, but CI crossed zero [-0.7588,+0.3408], so the preregistered strict gate failed. Support 92.84%, zero flips over 2,088 meshes."
+    },
     {
       "id": "agent2_w124_soft_ratio_anchor_sweep",
       "status": "completed on Colab L4; preregistered Pareto gate failed",
