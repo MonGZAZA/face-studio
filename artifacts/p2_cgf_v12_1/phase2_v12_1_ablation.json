@@ -1,0 +1,194 @@
+{
+  "started_at": "2026-12-29T16:19:05.859974+00:00",
+  "elapsed_s": 35.0,
+  "device": "cuda",
+  "peak_vram_mb": 107.66,
+  "fold_alphas_sh9": [
+    30.0,
+    30.0,
+    30.0,
+    30.0,
+    30.0
+  ],
+  "fold_alphas_dino": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+  ],
+  "has_rgb_zero_fallback_max_abs_cm": {
+    "sh9": 0.0,
+    "dino": 0.0
+  },
+  "ablation": [
+    {
+      "name": "CGF-v12-Core (DualGuard)",
+      "whole_mm": 6.050565719604492,
+      "nose_mm": 2.4496355056762695,
+      "scan5023_mm": 5.254343533567313,
+      "ciWholeVsV12": {
+        "meanDelta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "ciNoseVsV12": {
+        "meanDelta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "ci5023VsV12": {
+        "meanDelta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0,
+        "mean_retention": 0.9511155486106873
+      }
+    },
+    {
+      "name": "CGF-v12.1-Commercial (+SH9)",
+      "whole_mm": 6.071838855743408,
+      "nose_mm": 2.523499011993408,
+      "scan5023_mm": 5.24909216139851,
+      "ciWholeVsV12": {
+        "meanDelta": 0.021273222462884312,
+        "ci95": [
+          -0.00338427036486823,
+          0.047776610686861225
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "ciNoseVsV12": {
+        "meanDelta": 0.07386383157351921,
+        "ci95": [
+          0.05429236793826366,
+          0.09409968328887018
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "ci5023VsV12": {
+        "meanDelta": -0.005251372168804037,
+        "ci95": [
+          -0.03917508614088954,
+          0.03256471891855366
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0,
+        "mean_retention": 0.9436992406845093
+      }
+    },
+    {
+      "name": "CGF-v12.1-Research (+Student)",
+      "whole_mm": 6.096903324127197,
+      "nose_mm": 2.5953400135040283,
+      "scan5023_mm": 5.124694654910729,
+      "ciWholeVsV12": {
+        "meanDelta": 0.04633801456155448,
+        "ci95": [
+          0.0017577285653558275,
+          0.09285931338010163
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "ciNoseVsV12": {
+        "meanDelta": 0.14570486185879544,
+        "ci95": [
+          0.10524821310978512,
+          0.18630714440910978
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "ci5023VsV12": {
+        "meanDelta": -0.12964887865658464,
+        "ci95": [
+          -0.1813209236374703,
+          -0.07432431583132215
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0,
+        "mean_retention": 0.9348658919334412
+      }
+    },
+    {
+      "name": "CGF-v12.1-Both (SH9+Student)",
+      "whole_mm": 6.046066761016846,
+      "nose_mm": 2.4934990406036377,
+      "scan5023_mm": 5.153735526676836,
+      "ciWholeVsV12": {
+        "meanDelta": -0.004498393371187407,
+        "ci95": [
+          -0.03734103556850861,
+          0.030296133972447483
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "ciNoseVsV12": {
+        "meanDelta": 0.04386359915651124,
+        "ci95": [
+          0.02014735161230482,
+          0.06790805891926946
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "ci5023VsV12": {
+        "meanDelta": -0.1006080068904778,
+        "ci95": [
+          -0.14326083277962331,
+          -0.053948495826073764
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0,
+        "mean_retention": 0.942136824131012
+      }
+    }
+  ],
+  "frozen_checkpoints": {
+    "commercial": {
+      "path": "CGF-v12.1-Commercial-Frozen.pt",
+      "sha256": "d66b857c2d1da4e540661e6793874ecc62041bef50561e90cc38642fa594ed7c",
+      "size_kb": 2.9
+    },
+    "research": {
+      "path": "CGF-v12.1-Research-Frozen.pt",
+      "sha256": "4869536b4dc26515ecff4fc830c74786146385afdd425c519172742b359fa37f",
+      "size_kb": 4.2
+    }
+  }
+}

@@ -539,6 +539,96 @@ export function dualReferenceJacobianGuard(
   };
 }
 
+export interface CgfV12_1BinaryMeta {
+  binaryFormat: string;
+  version: string;
+  binFile: string;
+  binBytes: number;
+  binSizeMb: number;
+  binSha256: string;
+  dualReferenceZeroFlipGuard: boolean;
+  sh9Head: {
+    alphaChosen: number;
+    clampCm: number;
+    hasRgbFallbackDeltaMm: number;
+    muTensor: string;
+    sdTensor: string;
+    coefTensor: string;
+  };
+  tensors: Record<string, { offset: number; length: number; shape: number[]; dtype: string }>;
+}
+
+export interface CgfV12_1Sh9Head {
+  mu: Float32Array;
+  sd: Float32Array;
+  coef: Float32Array; // row-major [3, 18]
+  clampCm: number;
+}
+
+function f16ToF32(h: number): number {
+  const s = (h & 0x8000) >> 15;
+  const e = (h & 0x7c00) >> 10;
+  const f = h & 0x03ff;
+  if (e === 0) return (s ? -1 : 1) * Math.pow(2, -14) * (f / 1024);
+  if (e === 0x1f) return f ? NaN : (s ? -Infinity : Infinity);
+  return (s ? -1 : 1) * Math.pow(2, e - 15) * (1 + f / 1024);
+}
+
+/** Decode the compact Float16 SH9 relief head from `public/models/cgf-net-v12.1.bin`. */
+export function parseCgfV12_1Sh9Head(meta: CgfV12_1BinaryMeta, bin: ArrayBuffer): CgfV12_1Sh9Head {
+  const dv = new DataView(bin);
+  const readF16 = (name: string): Float32Array => {
+    const info = meta.tensors[name];
+    if (!info) throw new Error(`Missing tensor in v12.1 binary: ${name}`);
+    const out = new Float32Array(info.length);
+    for (let i = 0; i < info.length; i++) {
+      out[i] = f16ToF32(dv.getUint16(info.offset + i * 2, true));
+    }
+    return out;
+  };
+  return {
+    mu: readF16(meta.sh9Head.muTensor),
+    sd: readF16(meta.sh9Head.sdTensor),
+    coef: readF16(meta.sh9Head.coefTensor),
+    clampCm: meta.sh9Head.clampCm,
+  };
+}
+
+/**
+ * Apply the zero-mean shared per-vertex SH9 photometric relief residual (`CGF-Net v12.1 Commercial`).
+ * Guaranteed exact 0.000 mm delta when `hasRgb=false` or `alphaStudio<=0`.
+ */
+export function applySh9ReliefHeadV12_1(
+  feats: number[][],
+  head: CgfV12_1Sh9Head,
+  alphaStudio = 1.0,
+  hasRgb = true,
+): number[][] {
+  const n = feats.length;
+  if (!hasRgb || alphaStudio <= 0) {
+    return Array.from({ length: n }, () => [0, 0, 0]);
+  }
+  const g = Math.max(0, Math.min(1, alphaStudio));
+  const d = head.mu.length;
+  const lim = head.clampCm;
+  const out: number[][] = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const f = feats[i];
+    const row = [0, 0, 0];
+    for (let c = 0; c < 3; c++) {
+      let sum = 0;
+      const cOff = c * d;
+      for (let j = 0; j < d; j++) {
+        const xn = Math.max(-5, Math.min(5, (f[j] - head.mu[j]) / Math.max(head.sd[j], 1e-5)));
+        sum += xn * head.coef[cOff + j];
+      }
+      row[c] = Math.max(-lim, Math.min(lim, sum)) * g;
+    }
+    out[i] = row;
+  }
+  return out;
+}
+
 export function runCgfNetV2(input: CgfV2Input, model: CgfV2Export): CgfV2Output {
   const V = input.X.length;
   const R = model.nRegions;

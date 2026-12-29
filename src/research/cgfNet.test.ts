@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { dualReferenceJacobianGuard, runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, runCgfNetV6, runCgfNetV7, runCgfNetV8, runCgfNetV9, runCgfNetV10, runCgfNetV11, runCgfNetV11_1, runCgfNetV11_2, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input, type CgfV6Export, type CgfV6Input, type CgfV7Export, type CgfV7Input, type CgfV8Export, type CgfV8Input, type CgfV9Export, type CgfV9Input, type CgfV10Export, type CgfV11Export, type CgfV11_1Export, type CgfV11Input } from './cgfNet';
+import { applySh9ReliefHeadV12_1, dualReferenceJacobianGuard, parseCgfV12_1Sh9Head, type CgfV12_1BinaryMeta, runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, runCgfNetV6, runCgfNetV7, runCgfNetV8, runCgfNetV9, runCgfNetV10, runCgfNetV11, runCgfNetV11_1, runCgfNetV11_2, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input, type CgfV6Export, type CgfV6Input, type CgfV7Export, type CgfV7Input, type CgfV8Export, type CgfV8Input, type CgfV9Export, type CgfV9Input, type CgfV10Export, type CgfV11Export, type CgfV11_1Export, type CgfV11Input } from './cgfNet';
 
 const dataDir = resolve('research-data');
 const modelPath = resolve(dataDir, 'cgf-v2-model-export.json');
@@ -699,6 +699,51 @@ describe('dualReferenceJacobianGuard', () => {
       expect(out.retention).toBeGreaterThan(0.9);
       for (const p of out.positions) {
         expect(Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2])).toBe(true);
+      }
+    },
+  );
+});
+
+describe('CGF-Net v12.1 compact binary & SH9 parity', () => {
+  const v121Meta = resolve('public/models/cgf-net-v12.1.meta.json');
+  const v121Bin = resolve('public/models/cgf-net-v12.1.bin');
+  const v121Fix = resolve('artifacts/p2_cgf_v12_1/golden_fixtures_v12_1.json');
+
+  it.skipIf(!existsSync(v121Meta) || !existsSync(v121Bin) || !existsSync(v121Fix))(
+    'loads compact <2.5 MB Float16 binary, matches Python SH9 head within <1e-4 mm in <15 ms, and keeps hasRgb=false at 0.000 mm',
+    () => {
+      const meta = JSON.parse(readFileSync(v121Meta, 'utf-8')) as CgfV12_1BinaryMeta;
+      const binBuf = readFileSync(v121Bin);
+      const fix = JSON.parse(readFileSync(v121Fix, 'utf-8')) as {
+        alphaStudio: number;
+        feats: number[][];
+        expectedDeltaCmGated: number[][];
+        totalMb: number;
+      };
+      expect(fix.totalMb).toBeLessThan(2.5);
+      expect(meta.dualReferenceZeroFlipGuard).toBe(true);
+
+      const ab = binBuf.buffer.slice(binBuf.byteOffset, binBuf.byteOffset + binBuf.byteLength);
+      const head = parseCgfV12_1Sh9Head(meta, ab);
+
+      const t0 = performance.now();
+      const got = applySh9ReliefHeadV12_1(fix.feats, head, fix.alphaStudio, true);
+      const ms = performance.now() - t0;
+      expect(ms).toBeLessThan(15);
+
+      let maxDiffMm = 0;
+      for (let i = 0; i < got.length; i++) {
+        for (let c = 0; c < 3; c++) {
+          maxDiffMm = Math.max(maxDiffMm, Math.abs(got[i][c] - fix.expectedDeltaCmGated[i][c]) * 10);
+        }
+      }
+      expect(maxDiffMm).toBeLessThan(1e-4);
+
+      const fallback = applySh9ReliefHeadV12_1(fix.feats, head, 1.0, false);
+      for (const row of fallback) {
+        expect(row[0]).toBe(0);
+        expect(row[1]).toBe(0);
+        expect(row[2]).toBe(0);
       }
     },
   );

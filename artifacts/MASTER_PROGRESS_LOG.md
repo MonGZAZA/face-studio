@@ -95,3 +95,23 @@
     - `3dMDLab`, `Multiface`, `Pan Shot`: `0/0/0` -> **`0/0/0`** (`retention=1.0000`)
 - **Verification:** `py -3.11 research/test_cgf_net.py` (`PY=0`), `vitest` (`VT1=0`, `VT2=0`), `npm run typecheck` (`TC=0`), `npm run build` (`BD=0`).
 - **Full report:** [P1_SPLIT_AND_TOPOLOGY_AUDIT.md](file:///d:/chom/face-studio/artifacts/p1_integrity_topology/P1_SPLIT_AND_TOPOLOGY_AUDIT.md)
+
+
+---
+
+## Mission P2 — `CGF-Net v12.1` Unified Merge on Colab Pro L4 (`2026-12-29`)
+
+- **Formula-drift resolved (`research/p2_cgf_v12_1/scorer.py`):** Standardized BOTH **Matched `Composite-5`** and **Legacy Weighted Composite** (`run_cgf_v11_blind_vault.py` L169–177) identically across all models.
+- **Colab Pro L4 5-fold `RDF-232` Dual-Track Training (`agent1_p2_v121_train_v2`, `42.25 s` GPU, `107.66 MB` VRAM, `0/0/0` dual-ref flips):**
+  - `CGF-v12-Core (DualGuard)`: `whole=6.051`, `nose=2.450`, `5,023-scan=5.254 mm` (`retention=0.9511`)
+  - `CGF-v12.1-Commercial (+SH9)` (`2.9 KB` head): `5,023-scan=5.249 mm` (`-0.005 mm`, CI `[-0.039, +0.033]`)
+  - `CGF-v12.1-Research (+Student)` (`4.2 KB` head): **`5,023-scan=5.125 mm` (`-0.130 mm`, CI `[-0.181, -0.074]`, STRICT WIN)**
+  - `CGF-v12.1-Both`: **`5,023-scan=5.154 mm` (`-0.101 mm`, CI `[-0.143, -0.054]`, STRICT WIN)**
+  - `has_rgb=0` fallback max abs delta: **`0.000 cm`** on both tracks.
+- **Single Frozen Blind Vault Evaluation (`agent1_p2_v121_vault`, `11.29 s` GPU, `112.39 MB` VRAM, `0/0/0` dual-ref flips everywhere):**
+  - **`CGF-v12-Core (DualGuard)`:** **Matched `Composite-5 = 7.5909`** (beats `v11.2` `8.0560` by **`-0.4651`**!), **Legacy = `5.8238`** (`< 5.9801`), `AST-Face = 3.374 mm`, `3dMDLab = 6.819%`, `Multiface = 7.833%`, `Pan Shot = 14.454%`.
+  - **`CGF-v12.1-Commercial (+SH9)`:** **`RDF-11 5,023-scan = 5.725 mm` (`-0.053 mm`, CI `[-0.084, -0.019]`, STRICT WIN)**, **Legacy = `5.8207`** (best!), `Composite-5 = 7.7102`.
+  - **`CGF-v12.1-Research (+Student)`:** **`RDF-11 5,023-scan = 5.542 mm` (`-0.236 mm`, CI `[-0.443, -0.065]`, STRICT WIN)**, `RDF-11 ratio = 8.312%`, `Legacy = 5.8276`, `Composite-5 = 7.7152`.
+- **Compact Float16 Binary Export:** `public/models/cgf-net-v12.1.bin` + `.meta.json` (**`0.841 MB` total**, `< 2.5 MB` budget, `cgf-net-v11.2.*` preserved).
+- **Verification:** `PY=0 VT1=0 VT2=0 TC=0 BD=0` (`< 1e-4 mm` SH9 TS parity, `< 15 ms` runtime, `48/48` reconstruct tests passing).
+- **Full report:** [P2_V12_1_MERGE_SUMMARY.md](file:///d:/chom/face-studio/artifacts/p2_cgf_v12_1/P2_V12_1_MERGE_SUMMARY.md)
