@@ -193,6 +193,36 @@ export const PHYSICAL_ICD_SCALE = 0.781856;
 export const PHYSICAL_ALAR_SCALE = 0.731608;
 export const PHYSICAL_NASAL_SCALE = 0.781856;
 
+/**
+ * Zero-leakage heteroscedastic conformal Q90 parameters calibrated strictly on
+ * out-of-fold RDF-232 + synthetic RDF-232 OOD environments (zero external peeking;
+ * `artifacts/p3_raw_sota_showdown/conformal_recalibration.json`).
+ */
+export const CONFORMAL_V12_1_PARAMS = {
+  beta0: 1.741946,
+  betaOodShift: 0.70705,
+  betaYawDeficit: 0.150521,
+  betaLtsDrop: 0.062377,
+  q90Mult: 1.320013,
+  clipMinMm: 4.0,
+  clipMaxMm: 20.0,
+} as const;
+
+/** Compute adaptive heteroscedastic 90% conformal error bound (mm) from 5-view diagnostics. */
+export function computeConformalQ90Mm(
+  alphaNull: number,
+  yawSpanDeg: number,
+  cleanViewsUsed: number,
+): number {
+  const p = CONFORMAL_V12_1_PARAMS;
+  const oodShift = Math.max(0, Math.min(1, 1 - alphaNull));
+  const yawDeficit = Math.max(0, Math.min(1, 1 - yawSpanDeg / 60));
+  const ltsDrop = Math.max(0, Math.min(1, (5 - cleanViewsUsed) / 5));
+  const logSigma = p.beta0 + p.betaOodShift * oodShift + p.betaYawDeficit * yawDeficit + p.betaLtsDrop * ltsDrop;
+  const raw = p.q90Mult * Math.exp(logSigma);
+  return Math.round(Math.max(p.clipMinMm, Math.min(p.clipMaxMm, raw)) * 1000) / 1000;
+}
+
 const ZSCORE_IDX = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19] as const;
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
@@ -563,13 +593,18 @@ export async function maybeApplyCgfNetV10(
     const nasalLengthMm = out.clinical.nasalLengthMm * PHYSICAL_NASAL_SCALE;
     const tipProjectionMm = out.clinical.tipProjectionMm * PHYSICAL_NASAL_SCALE;
 
+    const cleanViews = uniqueCount < 5 ? Math.min(uniqueCount, out.clinical.cleanViewsUsed) : out.clinical.cleanViewsUsed;
+    const yaws = input.d_rays.map((d) => (Math.atan2(d[0], Math.max(d[2], 1e-4)) * 180) / Math.PI);
+    const yawSpanDeg = Math.max(...yaws) - Math.min(...yaws);
+    const adaptiveQ90Mm = computeConformalQ90Mm(out.alphaNull, yawSpanDeg, cleanViews);
+
     const latencyMs = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10;
     return {
       positions: flat,
       engine: 'cgf-net-v10',
       statsPatch: {
         engine: 'cgf-net-v10',
-        conformalQ90Mm: out.clinical.conformalQ90Mm,
+        conformalQ90Mm: adaptiveQ90Mm,
         reliability: out.clinical.reliability,
         clinicalMetrics: {
           alarWidthMm,
@@ -579,8 +614,8 @@ export async function maybeApplyCgfNetV10(
           pnCurvedRatio: out.clinical.pnCurvedRatio,
           nasalLengthMm,
           tipProjectionMm,
-          conformalQ90Mm: out.clinical.conformalQ90Mm,
-          cleanViewsUsed: uniqueCount < 5 ? Math.min(uniqueCount, out.clinical.cleanViewsUsed) : out.clinical.cleanViewsUsed,
+          conformalQ90Mm: adaptiveQ90Mm,
+          cleanViewsUsed: cleanViews,
           usedRgbDistiller: out.usedRgbDistiller,
           alphaNull: out.alphaNull,
           latencyMs,

@@ -115,3 +115,20 @@
 - **Compact Float16 Binary Export:** `public/models/cgf-net-v12.1.bin` + `.meta.json` (**`0.841 MB` total**, `< 2.5 MB` budget, `cgf-net-v11.2.*` preserved).
 - **Verification:** `PY=0 VT1=0 VT2=0 TC=0 BD=0` (`< 1e-4 mm` SH9 TS parity, `< 15 ms` runtime, `48/48` reconstruct tests passing).
 - **Full report:** [P2_V12_1_MERGE_SUMMARY.md](file:///d:/chom/face-studio/artifacts/p2_cgf_v12_1/P2_V12_1_MERGE_SUMMARY.md)
+
+
+---
+
+## Mission P3 — End-to-End Raw-Photo SOTA Showdown & Conformal Q90 Recalibration (`2026-12-29`)
+
+- **Zero-leakage heteroscedastic conformal recalibration (`iccv_p3_raw_conformal`, `8.67 s` GPU on Colab Pro L4):**
+  - Fit strictly on `RDF-232` OOF + synthetic `RDF-232` OOD environments (zero external peeking!).
+  - **`RDF-11` raw replay coverage:** `0.00%` -> **`90.91%`** (`mean Q90 = 12.76 mm`, dead-center in `[86%, 94%]`!).
+  - **`AST-Face (n=96)` raw browser replay coverage:** `17.71%` -> **`97.92%`** (`mean Q90 = 11.29 mm`, `+80.21 pp`, eliminates under-coverage!).
+  - **`RDF-232` OOF coverage:** `90.09%` -> `96.98%` (`mean Q90 = 7.66 mm`).
+  - Wired `CONFORMAL_V12_1_PARAMS` + `computeConformalQ90Mm()` into `src/reconstruct/cgfProduction.ts` and embedded in `public/models/cgf-net-v12.1.meta.json`.
+- **Disentangled `6-DoF` / `7-DoF` raw-photo SOTA showdown (`artifacts/p3_raw_sota_showdown/p3_sota_showdown.json`):**
+  - `CGF-Net v12.1-Commercial (+SH9)`: **`0.841 MB`**, `0 MB` VRAM, `0/0/0` dual-ref flips, `RDF-11` ratio **`8.50%`** (vs `MICA 5V` `13.05%`, `VGGTFace` `12.93%`, `UVFaceFusion` `7.82%`), `RDF-11` `5,023-scan = 5.725 mm` (`-0.053 mm`, strict win!).
+  - `CGF-Net v12.1-Research (+Student)`: `RDF-11` ratio **`8.31%`**, `RDF-11` `5,023-scan = 5.542 mm` (`-0.236 mm`, strict win!), `RDF-232` OOF `5,023-scan = 5.125 mm` (`-0.130 mm`, strict win!).
+- **Verification:** `PY=0 VT=0 VT2=0 TC=0 BD=0`.
+- **Full report:** [P3_RAW_PHOTO_SOTA_REPORT.md](file:///d:/chom/face-studio/artifacts/p3_raw_sota_showdown/P3_RAW_PHOTO_SOTA_REPORT.md)

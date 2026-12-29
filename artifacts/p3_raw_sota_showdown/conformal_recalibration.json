@@ -1,0 +1,105 @@
+{
+  "started_at": "2026-12-29T16:29:00.964058+00:00",
+  "elapsed_s": 6.032,
+  "calibration_protocol": "Strictly RDF-232 OOF + synthetic RDF-232 OOD environments (zero external peeking!)",
+  "params": {
+    "beta0": 1.741946,
+    "beta_ood_shift": 0.70705,
+    "beta_yaw_deficit": 0.150521,
+    "beta_lts_drop": 0.062377,
+    "q90_mult": 1.320013,
+    "clip_min_mm": 4.0,
+    "clip_max_mm": 20.0
+  },
+  "before_static_q90_mm": 6.78393,
+  "cohorts": {
+    "rdf232_oof": {
+      "before": {
+        "n": 232,
+        "mean_rmse_mm": 5.475,
+        "p90_rmse_mm": 6.753,
+        "mean_q90_mm": 6.784,
+        "min_q90_mm": 6.784,
+        "max_q90_mm": 6.784,
+        "empirical_coverage_pct": 90.09,
+        "target_in_86_94": true
+      },
+      "after": {
+        "n": 232,
+        "mean_rmse_mm": 5.475,
+        "p90_rmse_mm": 6.753,
+        "mean_q90_mm": 7.656,
+        "min_q90_mm": 7.535,
+        "max_q90_mm": 12.26,
+        "empirical_coverage_pct": 96.98,
+        "target_in_86_94": false
+      }
+    },
+    "rdf11_raw_replay": {
+      "before": {
+        "n": 11,
+        "mean_rmse_mm": 9.993,
+        "p90_rmse_mm": 11.932,
+        "mean_q90_mm": 6.784,
+        "min_q90_mm": 6.784,
+        "max_q90_mm": 6.784,
+        "empirical_coverage_pct": 0.0,
+        "target_in_86_94": false
+      },
+      "after": {
+        "n": 11,
+        "mean_rmse_mm": 9.993,
+        "p90_rmse_mm": 11.932,
+        "mean_q90_mm": 12.755,
+        "min_q90_mm": 9.127,
+        "max_q90_mm": 14.93,
+        "empirical_coverage_pct": 90.91,
+        "target_in_86_94": true
+      }
+    },
+    "ast96_raw_browser_replay": {
+      "before": {
+        "n": 96,
+        "mean_rmse_mm": 7.413,
+        "p90_rmse_mm": 8.351,
+        "mean_q90_mm": 6.784,
+        "min_q90_mm": 6.784,
+        "max_q90_mm": 6.784,
+        "empirical_coverage_pct": 17.71,
+        "target_in_86_94": false
+      },
+      "after": {
+        "n": 96,
+        "mean_rmse_mm": 7.413,
+        "p90_rmse_mm": 8.351,
+        "mean_q90_mm": 11.287,
+        "min_q90_mm": 8.749,
+        "max_q90_mm": 14.329,
+        "empirical_coverage_pct": 97.92,
+        "target_in_86_94": false
+      }
+    },
+    "ast96_checkpoint_vault": {
+      "before": {
+        "n": 96,
+        "mean_rmse_mm": 3.39,
+        "p90_rmse_mm": 4.596,
+        "mean_q90_mm": 6.784,
+        "min_q90_mm": 6.784,
+        "max_q90_mm": 6.784,
+        "empirical_coverage_pct": 100.0,
+        "target_in_86_94": false
+      },
+      "after": {
+        "n": 96,
+        "mean_rmse_mm": 3.39,
+        "p90_rmse_mm": 4.596,
+        "mean_q90_mm": 11.287,
+        "min_q90_mm": 8.749,
+        "max_q90_mm": 14.329,
+        "empirical_coverage_pct": 100.0,
+        "target_in_86_94": false
+      }
+    }
+  }
+}

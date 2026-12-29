@@ -8,6 +8,7 @@ import {
   PHYSICAL_ALAR_SCALE,
   PHYSICAL_ICD_SCALE,
   buildCgfV10Input,
+  computeConformalQ90Mm,
   maybeApplyCgfNetV10,
 } from './cgfProduction';
 import { fuseShape, type ViewObservation } from './fusion';
@@ -167,4 +168,19 @@ describe('rawPhotoParity', () => {
       expect(base.positions).toBe(fused5.positions);
     },
   );
+
+  it('computes monotonic, bounded adaptive heteroscedastic conformalQ90Mm', () => {
+    const qClean = computeConformalQ90Mm(0.95, 65, 5);
+    const qOod = computeConformalQ90Mm(0.20, 65, 5);
+    const qNarrow = computeConformalQ90Mm(0.95, 20, 5);
+    const qDrop = computeConformalQ90Mm(0.95, 65, 3);
+    for (const q of [qClean, qOod, qNarrow, qDrop]) {
+      expect(Number.isFinite(q)).toBe(true);
+      expect(q).toBeGreaterThanOrEqual(4.0);
+      expect(q).toBeLessThanOrEqual(20.0);
+    }
+    expect(qOod).toBeGreaterThan(qClean);
+    expect(qNarrow).toBeGreaterThan(qClean);
+    expect(qDrop).toBeGreaterThan(qClean);
+  });
 });

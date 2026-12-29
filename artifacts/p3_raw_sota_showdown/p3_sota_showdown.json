@@ -1,0 +1,169 @@
+{
+  "started_at": "2026-12-29T16:29:26.901622+00:00",
+  "elapsed_s": 0.006,
+  "rdf11_showdown": {
+    "B0 (5-view baseline)": {
+      "rigid6_mm": 9.44,
+      "sim7_mm": 6.57,
+      "nose_6dof_mm": 8.08,
+      "ratio_mape_pct": 15.09
+    },
+    "Old v11.2 (broken d_rays)": {
+      "rigid6_mm": 9.31,
+      "sim7_mm": 6.55,
+      "nose_6dof_mm": 8.18,
+      "ratio_mape_pct": 17.57
+    },
+    "P0-Fixed v11.2 (live TS)": {
+      "rigid6_mm": 8.743,
+      "sim7_mm": 8.329,
+      "icd_mae_mm": 2.923,
+      "alar_mae_mm": 4.69,
+      "ratio_mape_pct": 13.41
+    },
+    "CGF-v12.1-Commercial (+SH9)": {
+      "whole_mm_vault": 6.321,
+      "nose_mm_vault": 2.56,
+      "scan5023_mm": 5.725,
+      "ratio_mape_pct": 8.5
+    },
+    "CGF-v12.1-Research (+Student)": {
+      "whole_mm_vault": 6.359,
+      "nose_mm_vault": 2.771,
+      "scan5023_mm": 5.542,
+      "ratio_mape_pct": 8.31
+    },
+    "MICA (5V Mean, Official)": {
+      "rigid6_mm": 4.969,
+      "sim7_mm": 4.421,
+      "nose_6dof_mm": 3.707,
+      "ratio_mape_pct": 13.05
+    },
+    "UVFaceFusion (Official, prov. scale)": {
+      "rigid6_mm": 6.99,
+      "sim7_mm": 5.93,
+      "nose_6dof_mm": 3.89,
+      "ratio_mape_pct": 7.82
+    },
+    "VGGTFace (Official, scale-fit only)": {
+      "rigid6_mm": null,
+      "sim7_mm": 3.86,
+      "nose_6dof_mm": null,
+      "ratio_mape_pct": 12.93
+    }
+  },
+  "ast96_showdown": {
+    "Old v11.2 (browser replay)": {
+      "direct_whole_mm": 7.413,
+      "rigid6_7anchor_mm": 7.385,
+      "sim7_mm": 5.91,
+      "chamfer_l1_mm": 0.3738,
+      "ratio_mape_pct": 21.24
+    },
+    "P0-Fixed v11.2 (live TS)": {
+      "rigid6_mm": 7.068,
+      "sim7_mm": 5.93,
+      "mesh_ratio_mape_pct": 19.53,
+      "latency_ms": 161.2
+    },
+    "CGF-v12.1-Commercial (+SH9, vault)": {
+      "whole_mm_vault": 3.374,
+      "flips_dual_ref": "0/0/0"
+    },
+    "MICA (5V Mean, Official)": {
+      "rigid6_7anchor_mm": 7.233,
+      "chamfer_l1_mm": 1.7832,
+      "ratio_mape_pct": 15.45
+    },
+    "UVFaceFusion (Official, prov. scale)": {
+      "rigid6_7anchor_mm": 4.886,
+      "chamfer_l1_mm": 0.2373,
+      "ratio_mape_pct": 7.38
+    },
+    "VGGTFace (Official)": {
+      "rigid6_7anchor_mm": null,
+      "chamfer_l1_mm": 1.751,
+      "ratio_mape_pct": null
+    }
+  },
+  "external_cohorts_v12_1": {
+    "ibug3dmdlab_8scans_iwd_pct": 6.818788209623847,
+    "multiface_n8_gated_ratio_mape": 7.832714711633606,
+    "panshot_n15_gated_ratio_mape": 14.453650231606169,
+    "rdf232_oof_v12_1_research_5023_mm": 5.124694654910729,
+    "rdf232_oof_v12_1_research_ci5023": {
+      "meanDelta": -0.12964887865658464,
+      "ci95": [
+        -0.1813209236374703,
+        -0.07432431583132215
+      ],
+      "strictWin": true,
+      "strictLoss": false
+    },
+    "rdf11_v12_1_comm_ci5023": {
+      "meanDelta": -0.053248215805400505,
+      "ci95": [
+        -0.0843023495240645,
+        -0.018968353217298336
+      ],
+      "strictWin": true,
+      "strictLoss": false
+    },
+    "rdf11_v12_1_res_ci5023": {
+      "meanDelta": -0.23621700026772238,
+      "ci95": [
+        -0.4428146129304712,
+        -0.06470040435140784
+      ],
+      "strictWin": true,
+      "strictLoss": false
+    }
+  },
+  "systems_pareto": [
+    {
+      "model": "CGF-Net v12.1-Commercial (+SH9)",
+      "model_mb": 0.841,
+      "vram_mb": 0.0,
+      "gpu_ms": 44.4,
+      "browser_cpu_ms": "0.52 (core) / 161 (full TS)",
+      "dual_ref_flips": "0/0/0",
+      "license": "Commercial-Safe"
+    },
+    {
+      "model": "CGF-Net v11.2 (shipped)",
+      "model_mb": 2.195,
+      "vram_mb": 0.0,
+      "gpu_ms": 44.4,
+      "browser_cpu_ms": "159\u2013277 (full TS)",
+      "dual_ref_flips": "9\u2013216 pre-P1",
+      "license": "Commercial-Safe"
+    },
+    {
+      "model": "MICA (5V Mean, Official)",
+      "model_mb": 502.0,
+      "vram_mb": 1400.0,
+      "gpu_ms": 380.0,
+      "browser_cpu_ms": "N/A (GPU only)",
+      "dual_ref_flips": "54/9976 vs tmpl",
+      "license": "Non-Commercial"
+    },
+    {
+      "model": "UVFaceFusion (Official)",
+      "model_mb": 2100.0,
+      "vram_mb": 8500.0,
+      "gpu_ms": 2800.0,
+      "browser_cpu_ms": "N/A (RTX 4090)",
+      "dual_ref_flips": "23/13632 vs tmpl",
+      "license": "Research"
+    },
+    {
+      "model": "VGGTFace (Official)",
+      "model_mb": 4800.0,
+      "vram_mb": 12000.0,
+      "gpu_ms": 3500.0,
+      "browser_cpu_ms": "N/A (Server GPU)",
+      "dual_ref_flips": "207/10275 vs tmpl",
+      "license": "Research"
+    }
+  ]
+}
