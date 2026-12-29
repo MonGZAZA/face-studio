@@ -36,19 +36,17 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w151_threshold_sensitivity",
-    "status": "protocol frozen; runner prepared; awaiting preregistration push and Colab L4 run",
-    "protocol": "artifacts/agent2_research/W151_PROTOCOL.md",
-    "script": "scripts/agent2_research/agent2_w151_threshold_sensitivity.py",
-    "data": "W124 cached RDF-232 raw inputs, W146 weighted meshes, exact scan cache",
-    "locked_and_external_scan_cohorts_opened": false,
-    "bridge_entrypoint": "research/agent2_w151_threshold_sensitivity.py"
+    "id": "agent2_w152_capture_reconstruction_signal_scout",
+    "status": "next broad research wave; scout and remaining-wave audit needed before preregistration",
+    "protocol": "to be preregistered after literature/dataset and objective-gap scout",
+    "data": "existing development-only caches until a new protocol is frozen",
+    "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Commit and push W150 routed result/report plus W151 fixed 0.50/0.65/0.80 sensitivity protocol and runner, then execute all thresholds on L4. Keep all locked/external cohorts closed.",
+  "next_action": "Scout current literature and accessible Hugging Face data, audit the attached mission gaps beyond W138-W151, then preregister the next capture/reconstruction signal experiment. Keep RDF-11 and all external cohorts closed until a candidate clears development.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T05:17:55Z",
-    "bridge_wait": "W150 completed on NVIDIA L4 in 51.6 seconds. Frozen 0.5 OOF routing retained scan gain -0.08088 mm [-0.14508,-0.02006], but both ratio CIs crossed zero. Zero flips/696; no promotion.",
+    "observed_utc": "2026-12-29T05:22:38Z",
+    "bridge_wait": "W151 completed on NVIDIA L4 in 60.9 seconds. Threshold 0.50 retains scan gain but ratio CIs cross; 0.65 loses scan significance; 0.80 selects raw for every subject. Zero flips/1,160. No threshold selected; this routing branch is closed.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -1369,6 +1367,18 @@
         "artifacts/agent2_colab_explorer/agent2_w150_oof_routed_fusion_result.json"
       ],
       "result": "232 subjects; 129 routed to W143 weighted, 103 raw; 0/696 flips. Routed-minus-raw scan -0.08088 mm [-0.14508,-0.02006], whole -0.06290, nose -0.10626; refRatio -0.06692 pp [-0.22850,+0.09645], baryRef +0.04257 pp [-0.10060,+0.19331]. Scan gain retained but strict ratio gate failed; no promotion."
+    },
+    {
+      "id": "agent2_w151_threshold_sensitivity",
+      "status": "completed on Colab L4; routing threshold branch closed without promotion",
+      "job_id": "20261229_052107_agent2_w151_threshold_sensitivity",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W151_PROTOCOL.md",
+        "artifacts/agent2_research/W151_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w151_threshold_sensitivity_result.json"
+      ],
+      "result": "232 subjects; 0/1,160 flips. Threshold .50 routes 129 and scan -0.08088 mm [-0.14508,-0.02006] but both ratio CIs cross zero. Threshold .65 routes 41 and scan -0.02968 mm [-0.06823,+0.00115], both ratio CIs cross. Threshold .80 routes none and equals raw. No threshold selected; branch closed."
     }
   ],
   "blockers": [],
