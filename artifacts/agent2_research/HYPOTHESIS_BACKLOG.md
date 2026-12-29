@@ -78,6 +78,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Question:** at each of the four ratio anchors, does the raw-minus-local displacement point toward the exact nearest point on the registered scan, and does raw reduce anchor surface distance?
 - **Frozen diagnostic:** report per-anchor cosine alignment and raw-minus-local exact scan distance, with paired 10,000-subject bootstrap CIs. No mesh edits, tuning, or arm selection.
 - **Boundary:** RDF-232 diagnostic only; RDF-11 and external cohorts stay unopened.
+- **Status:** completed on L4; read-only diagnostic.
+- **Completed on L4:** pooled raw-minus-local correction alignment cosine to exact scan residual was −0.0204 [95% CI −0.0564,+0.0150]. Raw anchor positions were +0.2097 mm farther from scan on average [+0.0795,+0.3397]. No mesh edit or arm selection. See [`W131_REPORT.md`](W131_REPORT.md).
+
+## W132 - Topology-guard footprint and regional scan-error attribution (preregistered)
+
+- **Question:** where does the W125 guarded full-anchor candidate change exact scan error relative to guarded local: at anchors, their one-ring, or elsewhere?
+- **Frozen diagnostic:** exact per-vertex nearest-scan squared distance by three fixed template categories; measure topology-guard displacement by category. Paired 10,000-subject bootstrap; zero-flip and finite-value gates.
+- **Boundary:** decomposition only, no candidate selection; RDF-11 and external cohorts remain unopened.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
