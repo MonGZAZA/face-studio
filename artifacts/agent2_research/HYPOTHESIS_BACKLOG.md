@@ -34,8 +34,16 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Question:** how much do the stored `refRatio` targets and ratios computed from target mesh vertices differ, and does per-subject target disagreement track W125's paired ratio-APE changes?
 - **Analysis:** all 232 RDF-232 subjects; signed/absolute relative target disagreement; W125 candidate-minus-raw ratio APE; 10,000 subject bootstrap CIs and Spearman association CIs.
 - **Boundary:** metric-definition audit only. No model fitting, candidate selection, RDF-11, or external scan cohort.
-- **Status:** protocol frozen; runner syntax-check pending; awaiting Colab L4 run.
+- **Status:** completed on L4; metric-definition diagnostic.
 - **Completed on L4; metric-definition diagnostic:** mean signed baryRef-to-refRatio target disagreement was +6.995% [95% CI +6.389,+7.602]; baryRef target was higher in 217/232 subjects. Absolute disagreement was weakly associated with W125 refRatio APE gain (Spearman +0.075 [-0.058,+0.208]) and baryRef APE gain (+0.060 [-0.074,+0.192]); both intervals crossed zero. This does not resolve W125's baryRef uncertainty or authorize changing its gate. See [`W126_REPORT.md`](W126_REPORT.md).
+
+## W127 - One-ring diffusion of the post-fusion anchor correction (preregistered)
+
+- **Motivation:** W125's direct four-vertex edit passed scan and refRatio gates but had lower mean topology displacement retention than the other arms and failed the strict baryRef CI gate. W126 found that target disagreement itself did not explain subject-level gains.
+- **Intervention:** keep the four raw-fusion 3D anchors exact; apply half the mean anchor correction to every first-ring template neighbor, then use the same topology guard. No scan or target enters the edit; no diffusion sweep.
+- **Evaluation:** W124 cached five-view fusions; 232 RDF-232 subjects; exact scan surface, both ratio APEs, whole/nose error; 10,000 paired subject bootstrap and zero-flip gate.
+- **Boundary:** development-only synthetic fixed-photo experiment. RDF-11 and established external scan cohorts remain unopened.
+- **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 

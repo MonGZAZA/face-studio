@@ -35,8 +35,15 @@
     "geometry_gate": "zero triangle flips",
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
-  "active_experiment": null,
-  "next_action": "W126 found a systematic +6.995% mean baryRef-to-refRatio target difference but little association with W125 per-subject gains. Keep W125's gate unchanged. The next method should be independently motivated by the 3D post-fusion behavior and evaluated on RDF-232; do not retune to either opened target or open RDF-11/external cohorts.",
+  "active_experiment": {
+    "id": "agent2_w127_one_ring_anchor_diffusion",
+    "status": "protocol frozen; awaiting Colab L4 run",
+    "protocol": "artifacts/agent2_research/W127_PROTOCOL.md",
+    "script": "research/agent2_w127_one_ring_anchor_diffusion.py",
+    "data": "W124 cached RDF-232 five-view fusion outputs and existing exact scan cache",
+    "locked_and_external_scan_cohorts_opened": false
+  },
+  "next_action": "Run preregistered W127 one-ring diffusion of the post-fusion 3D anchor correction on cached RDF-232 fusions; score exact scan RMS, both ratio APEs, whole/nose error, topology and support on Colab L4.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T02:47:28Z",
@@ -122,7 +129,8 @@
     "artifacts/agent2_research/W125_PROTOCOL.md",
     "artifacts/agent2_research/W125_REPORT.md",
     "artifacts/agent2_research/W126_PROTOCOL.md",
-    "artifacts/agent2_research/W126_REPORT.md"
+    "artifacts/agent2_research/W126_REPORT.md",
+    "artifacts/agent2_research/W127_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -180,7 +188,8 @@
     "research/agent2_w124_score_cached_fusions.py",
     "scripts/agent2_research/build_w124_soft_ratio_anchor.py",
     "research/agent2_w125_postfusion_ratio_anchor_transfer.py",
-    "research/agent2_w126_ratio_target_disagreement_audit.py"
+    "research/agent2_w126_ratio_target_disagreement_audit.py",
+    "research/agent2_w127_one_ring_anchor_diffusion.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
