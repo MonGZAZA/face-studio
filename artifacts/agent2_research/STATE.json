@@ -35,8 +35,15 @@
     "geometry_gate": "zero triangle flips",
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
-  "active_experiment": null,
-  "next_action": "W115-W121 are now corrected to the Brown3 XMP projection model and documented. Keep the HSRD result separate from the CGF surface leaderboard. The next useful research direction is a new development-only capture/view-selection hypothesis that measures whether guided capture can improve usable angle coverage and reconstruction support; do not change current production selection or make a promotion claim without independent surface evaluation.",
+  "active_experiment": {
+    "id": "agent2_w123_closed_loop_yaw_gap_guidance",
+    "status": "protocol frozen; awaiting Colab L4 run",
+    "protocol": "artifacts/agent2_research/W123_PROTOCOL.md",
+    "script": "research/agent2_w123_closed_loop_yaw_gap_guidance.py",
+    "data": "13-subject RealDenseFace-Ava256 validation slice; coverage simulation only",
+    "locked_and_external_scan_cohorts_opened": false
+  },
+  "next_action": "Run preregistered W123 on Colab L4. It evaluates sequential yaw-gap capture guidance against W92 yaw quantiles and random selection using only fixed-rig camera-azimuth coverage. Keep it separate from the CGF surface leaderboard and make no handheld, physical-surface, or production claim.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T01:31:07Z",
@@ -114,7 +121,8 @@
     "artifacts/agent2_research/W121_PROTOCOL.md",
     "artifacts/agent2_research/W121_REPORT.md",
     "artifacts/agent2_research/W122_PROTOCOL.md",
-    "artifacts/agent2_research/W122_REPORT.md"
+    "artifacts/agent2_research/W122_REPORT.md",
+    "artifacts/agent2_research/W123_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -165,7 +173,8 @@
     "scripts/agent2_research/agent2_w119_face_landmarker_frozen_crop_audit.py",
     "scripts/agent2_research/agent2_w120_fullsource_face_detector_audit.py",
     "scripts/agent2_research/agent2_w121_signed_axis_head_proxy_audit.py",
-    "scripts/agent2_research/agent2_w122_brown3_distortion_audit.py"
+    "scripts/agent2_research/agent2_w122_brown3_distortion_audit.py",
+    "research/agent2_w123_closed_loop_yaw_gap_guidance.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",

@@ -2,6 +2,14 @@
 
 Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232 GroupKFold for development; RDF-11 remains locked validation; external cohorts are zero-shot; Texas 3DFRD is excluded. Every experiment uses Colab Pro L4, a unique `agent2_` id, zero-triangle-flip geometry gate, and paired 10,000-resample subject bootstrap intervals plus a shuffled/null control.
 
+## W123 - Closed-loop yaw-gap capture guidance (preregistered)
+
+- **Hypothesis:** a sequential image-only guide that requests the midpoint of the largest currently unobserved 2D yaw interval after a frontal anchor reduces five-view camera-azimuth blind-sector size versus fixed yaw quantiles on a synchronized multi-camera rig.
+- **Frozen policy:** W123_PROTOCOL.md defines the frontal anchor, largest-gap midpoint targets, unique image selection, RGB hash tie breaks, and no camera/calibration/identity/target inputs to selection.
+- **Evaluation:** 13-subject RealDenseFace-Ava256 validation slice; five-view primary plus 2/3/4-view prefix curves; W92 quantile and ten fixed-seed random controls; 10,000 paired subject-cluster bootstrap resamples.
+- **Claim boundary:** fixed-rig sequential-selection simulation only. No reconstruction, physical-surface, handheld phone, or production claim. RDF-11 and established external scan cohorts remain unopened.
+- **Status:** protocol and runnable bridge script prepared; awaiting preregistration commit and Colab L4 run.
+
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 
 - **Status:** already completed in the current project history; do not rerun unchanged.
