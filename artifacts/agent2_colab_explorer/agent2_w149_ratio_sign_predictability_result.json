@@ -1,0 +1,69 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w149_ratio_sign_predictability",
+  "status": "diagnostic_complete",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 87.929,
+  "subjects": 232,
+  "viewsPerSubject": 5,
+  "label": "guarded raw log(rawRatio / targetBaryRatio) > 0",
+  "classCounts": {
+    "rawOverestimate": 152,
+    "rawUnderestimate": 80
+  },
+  "features": [
+    "logRawFusedRatio",
+    "meanPerViewLog2DRatio",
+    "stdPerViewLog2DRatio",
+    "medianNormalizedCrossViewResidual",
+    "stdNormalizedCrossViewResidual"
+  ],
+  "model": "StandardScaler + LogisticRegression(C=1,class_weight=balanced,solver=lbfgs)",
+  "evaluation": "five-fold shuffled stratified subject-disjoint OOF; fixed seed 20261490; threshold 0.5",
+  "oofMetrics": {
+    "rocAuc": {
+      "estimate": 0.6218750000000001,
+      "ci95": [
+        0.5417763157894737,
+        0.7027138157894737
+      ]
+    },
+    "balancedAccuracy": {
+      "estimate": 0.6095394736842106,
+      "ci95": [
+        0.5437417763157895,
+        0.6743503289473683
+      ]
+    },
+    "brier": {
+      "estimate": 0.24323518688524096,
+      "ci95": [
+        0.22389435386439668,
+        0.26316221607085555
+      ]
+    },
+    "logLoss": {
+      "estimate": 0.6864311221084565,
+      "ci95": [
+        0.6422361255917193,
+        0.7325295280646513
+      ]
+    }
+  },
+  "permutationAucNull": {
+    "observedAuc": 0.6218750000000001,
+    "nullMean": 0.5003887355097033,
+    "null95": [
+      0.3773111559139785,
+      0.6008918010752687
+    ],
+    "permutationPValue": 0.008,
+    "permutations": 999
+  },
+  "rawTopologyGuard": {
+    "retainedTriangleFlips": 0,
+    "minRatio": 0.1,
+    "steps": 12
+  },
+  "claimBoundary": "RDF-232 diagnostic classification only; target used only for development labels; no correction, locked/external, or production claim."
+}

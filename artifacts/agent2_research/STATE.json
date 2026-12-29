@@ -36,19 +36,19 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w149_ratio_sign_predictability",
-    "status": "label-alignment correction committed locally; corrected guarded-label run pending preregistration push and L4",
-    "protocol": "artifacts/agent2_research/W149_PROTOCOL.md",
-    "script": "scripts/agent2_research/agent2_w149_ratio_sign_predictability.py",
-    "data": "W124 cached RDF-232 raw five-view inputs and geometric labels for development only",
+    "id": "agent2_w150_oof_routed_fusion",
+    "status": "protocol frozen; runner prepared; awaiting preregistration push and Colab L4 run",
+    "protocol": "artifacts/agent2_research/W150_PROTOCOL.md",
+    "script": "scripts/agent2_research/agent2_w150_oof_routed_fusion.py",
+    "data": "W124 cached RDF-232 raw inputs, W146 weighted meshes, exact scan cache",
     "locked_and_external_scan_cohorts_opened": false,
-    "bridge_entrypoint": "research/agent2_w149_ratio_sign_predictability.py"
+    "bridge_entrypoint": "research/agent2_w150_oof_routed_fusion.py"
   },
-  "next_action": "Push the W149 guarded-label correction and preserved implementation audit, then rerun W149 with the same features/model/folds and guarded raw labels.",
+  "next_action": "Commit and push corrected W149 report/result plus W150 frozen routing protocol and runner, then evaluate W150 on idle L4. Keep RDF-11 and external cohorts closed.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T05:08:55Z",
-    "bridge_wait": "Initial W149 five-feature OOF classifier completed (AUC 0.6253, 95% CI [0.5443,0.7048], permutation p=0.006) but its raw ratio label used unguarded raw mesh, inconsistent with W148. Preserved as a non-confirmatory implementation audit; correcting only label/raw-ratio feature to apply the W148 topology guard before evaluation.",
+    "observed_utc": "2026-12-29T05:13:02Z",
+    "bridge_wait": "Corrected W149 guarded-label run completed on L4 in 87.9 seconds. OOF AUC 0.6219 [0.5418,0.7027], balanced accuracy 0.6095 [0.5437,0.6744], 999-permutation p=0.008. The earlier unguarded-label run is preserved as non-confirmatory.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -172,7 +172,8 @@
     "artifacts/agent2_research/W146_PROTOCOL.md",
     "artifacts/agent2_research/W147_PROTOCOL.md",
     "artifacts/agent2_research/W148_PROTOCOL.md",
-    "artifacts/agent2_research/W149_PROTOCOL.md"
+    "artifacts/agent2_research/W149_PROTOCOL.md",
+    "artifacts/agent2_research/W150_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -254,7 +255,8 @@
     "research/agent2_w146_fresh_seed_null_sensitivity.py",
     "research/agent2_w147_ratio_component_attribution.py",
     "research/agent2_w148_signed_ratio_direction.py",
-    "research/agent2_w149_ratio_sign_predictability.py"
+    "research/agent2_w149_ratio_sign_predictability.py",
+    "research/agent2_w150_oof_routed_fusion.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -1341,6 +1343,18 @@
         "artifacts/agent2_colab_explorer/agent2_w149_unguarded_label_implementation_check_result.json"
       ],
       "result": "A valid five-fold OOF classifier ran on unguarded raw mesh signs (151/81 labels), but W148 defines sign after topology guard (152/80). This score is retained as an implementation check and does not answer the frozen W148-label question. Corrected W149 applies the same topology guard before label and raw-ratio feature; feature set, model, folds, and seeds remain unchanged."
+    },
+    {
+      "id": "agent2_w149_ratio_sign_predictability_guarded",
+      "status": "completed on Colab L4; moderate above-chance image-only sign prediction",
+      "job_id": "20261229_051106_agent2_w149_ratio_sign_predictability_guarded_retry1",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W149_PROTOCOL.md",
+        "artifacts/agent2_research/W149_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w149_ratio_sign_predictability_result.json"
+      ],
+      "result": "232 subjects; guarded label counts 152/80; five-fold subject-disjoint OOF AUC 0.6219 [0.5418,0.7027], balanced accuracy 0.6095 [0.5437,0.6744], Brier 0.2432, log loss 0.6864; 999-permutation p=0.008; raw guard zero flips. Moderate signal, not a correction or promotion result."
     }
   ],
   "blockers": [],

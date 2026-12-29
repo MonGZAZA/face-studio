@@ -659,4 +659,13 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Evaluation:** OOF AUC, balanced accuracy, Brier, log loss, 10,000 subject-bootstrap CIs and 999 cross-validation label permutations. No tuning or candidate correction.
 - **Boundary:** RDF-232 diagnostic only; locked/external cohorts closed; L4 only. See [`W149_PROTOCOL.md`](W149_PROTOCOL.md).
 
+- **Completed on Colab L4; moderate above-chance sign prediction:** guarded-label five-fold subject-disjoint OOF AUC 0.6219 [95% bootstrap CI 0.5418,0.7027], balanced accuracy 0.6095 [0.5437,0.6744], Brier 0.2432, log loss 0.6864. The 999-permutation AUC null mean was 0.5004 (95% range 0.3773–0.6009), p=0.008. Counts 152/80; raw label guard had zero flips. The first unguarded-label run is preserved as a non-confirmatory implementation audit. No correction selected. See [`W149_REPORT.md`](W149_REPORT.md).
+
+## W150 - Frozen OOF routing between raw and distinct-weighted fusion (preregistered)
+
+- **Hypothesis:** W149's frozen OOF probability routing rule (`p(overestimate) >= 0.5` selects W143 weighted; otherwise raw) may reduce the W148 ratio tradeoff while preserving exact scan gain.
+- **Frozen method:** exact W149 features/model/folds and raw/weighted fusion arms, one fixed 0.5 threshold; no tuning or target-based inference-time routing.
+- **Evaluation:** all 232 RDF-232 subjects; raw, weighted, and routed meshes under identical topology guard; exact scan surface, whole/nose, both ratio APEs, 10,000 paired bootstrap; unchanged strict gates.
+- **Boundary:** internal development OOF only; no locked/external cohort or production change. See [`W150_PROTOCOL.md`](W150_PROTOCOL.md).
+
 - **Pre-W144 paper/data scout (2026-12-29):** MOCHI (arXiv:2605.01450) is face-specific but calibrated-multiview; MUSt3R (arXiv:2503.01661) is uncalibrated but general-scene; FaceSnap/Multi4D (arXiv:2608.31033) is personalized/calibrated and its 6 identities derive from Multiface; RealDenseFace-Ava256 uses fitted FLAME registrations rather than independent physical scan truth. Multi4D is ~44 GB under a research-only copyleft license and was not downloaded. No source changes W144's RDF-232 scope. Full notes and links: [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).
