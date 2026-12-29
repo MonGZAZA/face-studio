@@ -720,3 +720,10 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 ## W157 - Official DAViD output-axis contract audit (failed)
 
 - Official Microsoft model-card and runtime source specify tensor format and preserve/normalize output channels but do not state axis signs, handedness, or front-facing convention. No unique Face Studio mapping can be derived from those sources. DAViD scan scoring is blocked until an independent contract exists. See [`W157_REPORT.md`](W157_REPORT.md) and [`W157_PROTOCOL.md`](W157_PROTOCOL.md).
+
+
+## W158 - Pixel3DMM canonical-frame normal teacher feasibility (preregistered)
+
+- Pixel3DMM is face-specific; the official README states normal predictions use the FLAME coordinate frame. Its code and weights are CC BY-NC 4.0, suitable for this research-only campaign. The author-hosted normal checkpoint is about 1.47 GB; the separate UV model is not needed.
+- Colab L4 had 188.5 GiB free and no staged checkpoint. W158 downloads only the normal checkpoint to ephemeral storage, verifies exact size and SHA-256, and runs one RGB input through official model code with a clearly labeled runtime-smoke preprocessing. No accuracy claim is allowed. See [`LITERATURE_SCOUT_W158_2026-12-29.md`](LITERATURE_SCOUT_W158_2026-12-29.md) and [`W158_PROTOCOL.md`](W158_PROTOCOL.md).
+- Sapiens2 is excluded because its license prohibits biometric processing; DSINE's camera-intrinsics dependence is a lower fit to the no-calibration contract.

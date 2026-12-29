@@ -36,17 +36,17 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w157_david_normal_axis_contract_audit",
-    "status": "W156 completed on L4 and failed under explicit unverified axis assumption; W157 official source audit found no unique axis mapping; scout a teacher with an explicit contract",
-    "protocol": "artifacts/agent2_research/W157_PROTOCOL.md",
-    "data": "W157 official Microsoft DAViD model card and repository source only; no new data or model downloads",
+    "id": "agent2_w158_pixel3dmm_normal_gpu_pilot",
+    "status": "W155-W157 found DAViD frame unresolved; W158 preregistered one-image Pixel3DMM L4 runtime pilot; model not yet downloaded",
+    "protocol": "artifacts/agent2_research/W158_PROTOCOL.md",
+    "data": "One existing RDF-232 development RGB image only; exact Pixel3DMM normal checkpoint; no scan target, locked or external cohort",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Scout a human normal/depth teacher with a documented camera coordinate convention and suitable license. Keep large payloads on Colab. Do not use the current DAViD mapping or start scan scoring until an independent axis contract is established.",
+  "next_action": "Run the preregistered Pixel3DMM one-image GPU feasibility pilot on Colab L4; verify the official checkpoint size/SHA, CUDA inference, finite tensor and FLAME-coordinate output. Keep checkpoint on Colab and collect only a small JSON.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T06:43:02Z",
-    "bridge_wait": "W156 DAViD five-view consistency experiment completed on L4 in 171.23 seconds. All 232 subjects had five detected distinct photos. Canonicalization minus shuffled was +9.155 degrees [8.512,9.790]; minus raw was +27.879 [27.309,28.443]. Model remained on Colab ephemeral disk; only metrics JSON collected.",
+    "observed_utc": "2026-12-29T06:50:01Z",
+    "bridge_wait": "W158 Colab-only asset probe passed on NVIDIA L4: 188.5 GiB free workspace disk; exact Pixel3DMM normal checkpoint not staged; no model downloaded.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,

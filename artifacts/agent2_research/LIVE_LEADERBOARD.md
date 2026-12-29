@@ -141,3 +141,8 @@ Official DAViD Base: one-image CUDA inference passed on Colab L4; finite normal 
 | Shuffled landmark rotations | 59.171° | — | 232; paired by subject | Null control | [`W156_REPORT.md`](W156_REPORT.md) |
 
 W157 official source audit found DAViD does not define an output coordinate contract sufficient to resolve the assumed mapping. No scan evaluation or promotion. [`W157_REPORT.md`](W157_REPORT.md)
+
+
+## W158 - Pixel3DMM one-image L4 feasibility (pending; not a geometry leaderboard row)
+
+Preregistered a one-image inference check for the official 1.47 GB normal checkpoint. Colab reports 188.5 GiB free; no checkpoint downloaded yet. The candidate's normals are documented in FLAME coordinates. No accuracy claim. [`W158_PROTOCOL.md`](W158_PROTOCOL.md)
