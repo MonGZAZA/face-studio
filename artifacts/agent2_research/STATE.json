@@ -36,19 +36,18 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w141_input_derived_crossview_reliability_weights",
-    "status": "protocol-faithful rerun required after post-clip renormalization implementation deviation",
-    "protocol": "artifacts/agent2_research/W141_PROTOCOL.md",
-    "script": "research/agent2_w141_input_derived_crossview_reliability_weights.py",
-    "data": "W124 RDF-232 raw five-view landmarks and dimensions; exact development scan evaluation only",
-    "locked_and_external_scan_cohorts_opened": false,
-    "implementation_deviation": "First scoring job normalized weights after clipping, producing a minimum below the frozen 0.5 lower bound. Its metrics are preserved as an invalid implementation check and will not be interpreted as W141 evidence."
+    "id": "agent2_w142_crossview_residual_surface_error_association",
+    "status": "protocol frozen; runner syntax-checked; awaiting Colab L4 run",
+    "protocol": "artifacts/agent2_research/W142_PROTOCOL.md",
+    "script": "research/agent2_w142_crossview_residual_surface_error_association.py",
+    "data": "W124 RDF-232 five-view inputs and exact 5,023-triangle development scan metric",
+    "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Run corrected W141 with normalize-then-clip exactly once; only interpret the protocol-faithful rerun.",
+  "next_action": "Run W142 exact scan diagnostic on Colab L4. If the frozen landmark residual does not predict per-view scan RMS beyond the within-subject permutation null, abandon it as a reliability proxy.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T03:52:47Z",
-    "bridge_wait": "W140 completed on Colab Pro NVIDIA L4, exit 0 in 11.315 seconds. Seven arms each had five records for all 232 RDF-232 subjects; per-view schema was landmarks, width, height, and constant input weight. No numeric values or metrics inspected.",
+    "observed_utc": "2026-12-29T04:02:21Z",
+    "bridge_wait": "Protocol-faithful W141 rerun completed on Colab Pro NVIDIA L4, exit 0 in 98.752 seconds. Weight range 0.5-1.8805. No scan improvement over uniform (+0.0318 mm, CI [-0.0649,+0.1292]), refRatio worsened +0.3613 pp, nose worsened +0.0833 mm; no improvement over permuted null; 0 flips/696. Strict gate failed.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -159,7 +158,9 @@
     "artifacts/agent2_research/W139_REPORT.md",
     "artifacts/agent2_research/W140_PROTOCOL.md",
     "artifacts/agent2_research/W140_REPORT.md",
-    "artifacts/agent2_research/W141_PROTOCOL.md"
+    "artifacts/agent2_research/W141_PROTOCOL.md",
+    "artifacts/agent2_research/W141_REPORT.md",
+    "artifacts/agent2_research/W142_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -232,7 +233,8 @@
     "research/agent2_w138_complete_guard_gate_sensitivity.py",
     "research/agent2_w139_fusion_input_signal_inventory.py",
     "research/agent2_w140_nested_fusion_input_schema.py",
-    "research/agent2_w141_input_derived_crossview_reliability_weights.py"
+    "research/agent2_w141_input_derived_crossview_reliability_weights.py",
+    "research/agent2_w142_crossview_residual_surface_error_association.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -242,6 +244,22 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w141_input_derived_crossview_reliability_weights",
+      "status": "completed on Colab L4; strict gate failed; initial implementation deviation excluded",
+      "job_id": "20261229_040011_agent2_w141_input_derived_crossview_reliability_weights_retry_clipfix",
+      "exit_code": 0,
+      "gpu": "NVIDIA L4",
+      "runtime_sec": 98.752,
+      "subjects": 232,
+      "evidence": [
+        "artifacts/agent2_research/W141_PROTOCOL.md",
+        "artifacts/agent2_research/W141_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w141_input_derived_crossview_reliability_weights_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w141_weight_clip_implementation_check_result.json"
+      ],
+      "result": "Corrected weights 0.5-1.8805; weighted-minus-uniform scan +0.0318 mm [-0.0649,+0.1292], refRatio +0.3613 pp [+0.0694,+0.6790], nose +0.0833 mm [+0.0143,+0.1505]; weighted did not beat permuted null; zero flips/696. Gate failed."
+    },
     {
       "id": "agent2_w140_nested_fusion_input_schema",
       "status": "completed on Colab L4; nested schema audit only",

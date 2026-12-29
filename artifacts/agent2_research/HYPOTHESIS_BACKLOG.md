@@ -578,3 +578,15 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Boundary:** development-only. RDF-11 and external cohorts stay closed. The strict gate and null comparison are unchanged. See [`W141_PROTOCOL.md`](W141_PROTOCOL.md).
 
 - **Implementation note:** the first W141 scoring job normalized weights again after clipping, which violated the frozen [0.5, 2.0] bound (observed minimum 0.4272). That run is preserved as `agent2_w141_weight_clip_implementation_check_result.json` and is invalid for hypothesis interpretation. Corrected the runner to normalize then clip once; only the protocol-faithful rerun is confirmatory for W141.
+
+
+## W141 - Input-derived cross-view landmark reliability weights
+
+- **Completed on Colab L4; hypothesis rejected:** corrected weights ranged 0.5–1.8805. Weighted-minus-uniform scan RMS was +0.0318 mm [95% CI −0.0649,+0.1292]; `refRatio` APE regressed +0.3613 pp [+0.0694,+0.6790] and nose error regressed +0.0833 mm [+0.0143,+0.1505]. Weighted did not beat the permuted-weight null; all 696 meshes retained zero flips. No candidate promotion. See [`W141_REPORT.md`](W141_REPORT.md).
+- **Implementation audit:** first scoring attempt renormalized after clipping and violated the frozen floor. It is explicitly excluded and preserved as a separate implementation-check JSON. The corrected rerun followed the protocol.
+
+## W142 - Cross-view residual as per-view surface-error signal (preregistered)
+
+- **Question:** does the frozen W141 normalized residual positively predict exact scan RMS for a mesh fused from that single RGB view, within each subject, and beat a fixed within-subject residual permutation?
+- **Frozen evaluation:** 232 subjects × five views; exact 5,023-triangle scan RMS; within-subject-centered Spearman; 10,000 paired subject-block bootstrap; fixed permutation seed 2026142; topology guard and zero-flip report. No weights or model fitting.
+- **Decision:** validate the proxy only if matched correlation and matched-minus-null CIs are both entirely above zero. Otherwise abandon this residual as an input-quality signal. RDF-11 and external cohorts remain closed. See [`W142_PROTOCOL.md`](W142_PROTOCOL.md).
