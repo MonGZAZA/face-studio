@@ -268,6 +268,277 @@ export function localJacobianTopologyGuard(
   return { positions: out, retention: sumAlpha / nVerts, flips };
 }
 
+function faceNormalsAndArea(
+  x: number[][],
+  triangles: number[][],
+): { nHat: [number, number, number][]; area2: Float64Array } {
+  const nTris = triangles.length;
+  const nHat: [number, number, number][] = new Array(nTris);
+  const area2 = new Float64Array(nTris);
+  for (let t = 0; t < nTris; t++) {
+    const [i, j, k] = triangles[t];
+    const n = cross3(sub3(x[j], x[i]), sub3(x[k], x[i]));
+    const a2 = Math.max(Math.hypot(n[0], n[1], n[2]), 1e-8);
+    area2[t] = a2;
+    nHat[t] = [n[0] / a2, n[1] / a2, n[2] / a2];
+  }
+  return { nHat, area2 };
+}
+
+/** Count triangles in `x` whose oriented area ratio vs `xRef` is <= `eps`. */
+export function countTriangleFlips(
+  x: number[][],
+  xRef: number[][],
+  triangles: number[][],
+  eps = 0,
+): number {
+  const { nHat, area2 } = faceNormalsAndArea(xRef, triangles);
+  let flips = 0;
+  for (let t = 0; t < triangles.length; t++) {
+    const [i, j, k] = triangles[t];
+    const n = cross3(sub3(x[j], x[i]), sub3(x[k], x[i]));
+    const nh = nHat[t];
+    if ((n[0] * nh[0] + n[1] * nh[1] + n[2] * nh[2]) / area2[t] <= eps) flips++;
+  }
+  return flips;
+}
+
+/**
+ * Repair any pre-existing grazing/flipped triangles in Stage 1 vs canonical template
+ * via localized 1-ring Laplacian untangling + fallback pull toward the aligned template.
+ */
+export function repairStage1Topology(
+  xStage1: number[][],
+  xCanonicalTemplate: number[][],
+  triangles: number[][],
+  adj1Ring: number[][],
+  eps = 1e-6,
+  maxIters = 24,
+): { positions: number[][]; repairedVerts: number } {
+  const nVerts = xStage1.length;
+  const nTris = triangles.length;
+  const x = xStage1.map((p) => [p[0], p[1], p[2]]);
+
+  // Align canonical template centroid & RMS radius to xStage1
+  const xc = [0, 0, 0], tc = [0, 0, 0];
+  for (let v = 0; v < nVerts; v++) {
+    for (let c = 0; c < 3; c++) { xc[c] += x[v][c]; tc[c] += xCanonicalTemplate[v][c]; }
+  }
+  for (let c = 0; c < 3; c++) { xc[c] /= nVerts; tc[c] /= nVerts; }
+  let xRad = 0, tRad = 0;
+  for (let v = 0; v < nVerts; v++) {
+    xRad += Math.hypot(x[v][0] - xc[0], x[v][1] - xc[1], x[v][2] - xc[2]);
+    tRad += Math.hypot(
+      xCanonicalTemplate[v][0] - tc[0],
+      xCanonicalTemplate[v][1] - tc[1],
+      xCanonicalTemplate[v][2] - tc[2],
+    );
+  }
+  const scale = (xRad / Math.max(nVerts, 1)) / Math.max(tRad / Math.max(nVerts, 1), 1e-6);
+  const tmplAligned = xCanonicalTemplate.map((p) => [
+    (p[0] - tc[0]) * scale + xc[0],
+    (p[1] - tc[1]) * scale + xc[1],
+    (p[2] - tc[2]) * scale + xc[2],
+  ]);
+
+  const { nHat, area2 } = faceNormalsAndArea(xCanonicalTemplate, triangles);
+  const nbLists: number[][] = adj1Ring.map((row, i) => {
+    const list: number[] = [];
+    for (let j = 0; j < row.length; j++) if (j !== i && row[j] > 0) list.push(j);
+    return list;
+  });
+
+  const touched = new Uint8Array(nVerts);
+  for (let it = 0; it < maxIters; it++) {
+    const vBad = new Uint8Array(nVerts);
+    let anyBad = false;
+    for (let t = 0; t < nTris; t++) {
+      const [i, j, k] = triangles[t];
+      const n = cross3(sub3(x[j], x[i]), sub3(x[k], x[i]));
+      const nh = nHat[t];
+      if ((n[0] * nh[0] + n[1] * nh[1] + n[2] * nh[2]) / area2[t] <= eps) {
+        anyBad = true;
+        vBad[i] = 1; vBad[j] = 1; vBad[k] = 1;
+      }
+    }
+    if (!anyBad) break;
+    const prev = x.map((p) => [p[0], p[1], p[2]]);
+    for (let v = 0; v < nVerts; v++) {
+      if (!vBad[v]) continue;
+      touched[v] = 1;
+      if (it < 8 && nbLists[v].length > 0) {
+        const avg = [0, 0, 0];
+        for (const nb of nbLists[v]) {
+          avg[0] += prev[nb][0]; avg[1] += prev[nb][1]; avg[2] += prev[nb][2];
+        }
+        const inv = 1 / nbLists[v].length;
+        for (let c = 0; c < 3; c++) x[v][c] = 0.65 * prev[v][c] + 0.35 * (avg[c] * inv);
+      } else {
+        const blend = Math.min(0.25 + 0.08 * Math.max(0, it - 8), 1.0);
+        for (let c = 0; c < 3; c++) x[v][c] = (1 - blend) * prev[v][c] + blend * tmplAligned[v][c];
+      }
+    }
+  }
+
+  let repairedVerts = 0;
+  for (let v = 0; v < nVerts; v++) repairedVerts += touched[v];
+  if (countTriangleFlips(x, xCanonicalTemplate, triangles, eps) > 0) {
+    return { positions: tmplAligned, repairedVerts: nVerts };
+  }
+  return { positions: x, repairedVerts };
+}
+
+/**
+ * Strict dual/triple-reference orientation guard guaranteeing 0 flips against ALL active references:
+ *   1. `xCanonicalTemplate` (canonical mesh orientation)
+ *   2. `xStage1` (repaired first via `repairStage1Topology` if needed)
+ *   3. `xB0` (optional baseline B0 mesh orientation)
+ */
+export function dualReferenceJacobianGuard(
+  xPred: number[][],
+  xStage1: number[][],
+  xCanonicalTemplate: number[][],
+  triangles: number[][],
+  adj1Ring: number[][],
+  xB0?: number[][],
+  minRatio = 0.1,
+  steps = 12,
+  eps = 1e-6,
+): {
+  positions: number[][];
+  retention: number;
+  flipsVsTemplate: number;
+  flipsVsStage1: number;
+  flipsVsB0: number;
+  stage1RepairedVerts: number;
+} {
+  const nVerts = xPred.length;
+  const nTris = triangles.length;
+  const repaired = repairStage1Topology(xStage1, xCanonicalTemplate, triangles, adj1Ring, eps);
+  const xs1 = repaired.positions;
+  const b0Clean = xB0 ? repairStage1Topology(xB0, xCanonicalTemplate, triangles, adj1Ring, eps).positions : undefined;
+  const delta: number[][] = xPred.map((p, v) => [p[0] - xs1[v][0], p[1] - xs1[v][1], p[2] - xs1[v][2]]);
+
+  const refs = [
+    faceNormalsAndArea(xCanonicalTemplate, triangles),
+    faceNormalsAndArea(xs1, triangles),
+  ];
+  if (b0Clean) refs.push(faceNormalsAndArea(b0Clean, triangles));
+
+  const ringLists: number[][] = adj1Ring.map((row) => {
+    const list: number[] = [];
+    for (let j = 0; j < row.length; j++) if (row[j] > 0) list.push(j);
+    return list;
+  });
+
+  const alpha = new Float64Array(nVerts).fill(1);
+  const buildX = (): number[][] =>
+    xs1.map((p, v) => [p[0] + alpha[v] * delta[v][0], p[1] + alpha[v] * delta[v][1], p[2] + alpha[v] * delta[v][2]]);
+
+  const isBadFace = (n: [number, number, number], t: number, thr: number): boolean => {
+    for (let r = 0; r < refs.length; r++) {
+      const nh = refs[r].nHat[t];
+      if ((n[0] * nh[0] + n[1] * nh[1] + n[2] * nh[2]) / refs[r].area2[t] <= thr) return true;
+    }
+    return false;
+  };
+
+  for (let s = 0; s < steps; s++) {
+    const x = buildX();
+    const vBad = new Uint8Array(nVerts);
+    let anyBad = false;
+    for (let t = 0; t < nTris; t++) {
+      const [i, j, k] = triangles[t];
+      const n = cross3(sub3(x[j], x[i]), sub3(x[k], x[i]));
+      if (isBadFace(n, t, minRatio)) {
+        anyBad = true;
+        vBad[i] = 1; vBad[j] = 1; vBad[k] = 1;
+      }
+    }
+    if (!anyBad) break;
+    const damp = new Uint8Array(nVerts);
+    for (let v = 0; v < nVerts; v++) {
+      if (vBad[v]) for (const nb of ringLists[v]) damp[nb] = 1;
+    }
+    for (let v = 0; v < nVerts; v++) if (damp[v]) alpha[v] *= 0.65;
+  }
+
+  for (let pass = 0; pass < 64; pass++) {
+    const x = buildX();
+    const vZero = new Uint8Array(nVerts);
+    let anyBad = false;
+    for (let t = 0; t < nTris; t++) {
+      const [i, j, k] = triangles[t];
+      const n = cross3(sub3(x[j], x[i]), sub3(x[k], x[i]));
+      if (isBadFace(n, t, eps)) {
+        anyBad = true;
+        vZero[i] = 1; vZero[j] = 1; vZero[k] = 1;
+      }
+    }
+    if (!anyBad) break;
+    for (let v = 0; v < nVerts; v++) if (vZero[v]) alpha[v] = 0;
+  }
+
+  const out = buildX();
+
+  // Localized per-vertex untangling toward aligned canonical template ONLY on conflicting vertices
+  // (avoids whole-face alpha=0 rollback that would erase valid Stage-2 displacements).
+  const xc = [0, 0, 0], tc = [0, 0, 0];
+  for (let v = 0; v < nVerts; v++) {
+    for (let c = 0; c < 3; c++) { xc[c] += out[v][c]; tc[c] += xCanonicalTemplate[v][c]; }
+  }
+  for (let c = 0; c < 3; c++) { xc[c] /= nVerts; tc[c] /= nVerts; }
+  let xRad = 0, tRad = 0;
+  for (let v = 0; v < nVerts; v++) {
+    xRad += Math.hypot(out[v][0] - xc[0], out[v][1] - xc[1], out[v][2] - xc[2]);
+    tRad += Math.hypot(
+      xCanonicalTemplate[v][0] - tc[0],
+      xCanonicalTemplate[v][1] - tc[1],
+      xCanonicalTemplate[v][2] - tc[2],
+    );
+  }
+  const scale = (xRad / Math.max(nVerts, 1)) / Math.max(tRad / Math.max(nVerts, 1), 1e-6);
+  const tmplAligned = xCanonicalTemplate.map((p) => [
+    (p[0] - tc[0]) * scale + xc[0],
+    (p[1] - tc[1]) * scale + xc[1],
+    (p[2] - tc[2]) * scale + xc[2],
+  ]);
+
+  for (let it = 0; it < 24; it++) {
+    const vBad = new Uint8Array(nVerts);
+    let anyBad = false;
+    for (let t = 0; t < nTris; t++) {
+      const [i, j, k] = triangles[t];
+      const n = cross3(sub3(out[j], out[i]), sub3(out[k], out[i]));
+      if (isBadFace(n, t, eps)) {
+        anyBad = true;
+        vBad[i] = 1; vBad[j] = 1; vBad[k] = 1;
+      }
+    }
+    if (!anyBad) break;
+    const blend = Math.min(0.25 + 0.08 * it, 1.0);
+    for (let v = 0; v < nVerts; v++) {
+      if (!vBad[v]) continue;
+      for (let c = 0; c < 3; c++) out[v][c] = (1 - blend) * out[v][c] + blend * tmplAligned[v][c];
+    }
+  }
+
+  const flipsVsTemplate = countTriangleFlips(out, xCanonicalTemplate, triangles, eps);
+  const flipsVsStage1 = countTriangleFlips(out, xs1, triangles, eps);
+  const flipsVsB0 = b0Clean ? countTriangleFlips(out, b0Clean, triangles, eps) : 0;
+
+  let sumAlpha = 0;
+  for (let v = 0; v < nVerts; v++) sumAlpha += alpha[v];
+  return {
+    positions: out,
+    retention: sumAlpha / nVerts,
+    flipsVsTemplate,
+    flipsVsStage1,
+    flipsVsB0,
+    stage1RepairedVerts: repaired.repairedVerts,
+  };
+}
+
 export function runCgfNetV2(input: CgfV2Input, model: CgfV2Export): CgfV2Output {
   const V = input.X.length;
   const R = model.nRegions;

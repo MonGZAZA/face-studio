@@ -470,6 +470,12 @@ export function localJacobianTopologyGuard(
   return { positions, retention: alphaSum / N, flips };
 }
 
+export {
+  countTriangleFlips,
+  dualReferenceJacobianGuard,
+  repairStage1Topology,
+} from './cgfNet';
+
 export function barycentricRatio(positions: number[][], readout: CgfProdExport['baryReadout']): number {
   const pts: [number, number, number][] = [];
   for (let e = 0; e < 4; e++) {

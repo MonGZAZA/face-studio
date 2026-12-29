@@ -17,6 +17,7 @@ from cgf_net import (
     build_biharmonic_right_inverse,
     compute_measurement_jacobian,
     compute_parallax_features,
+    dual_reference_jacobian_guard,
     local_jacobian_topology_guard,
     pairwise_metric_loss,
     pcgrad_backward,
@@ -243,8 +244,54 @@ def test_v11_3_two_tier_lts_and_calibrator():
     assert cal.predict_pch(p_m, pch, dn9).shape == (24, 3)
 
 
+def test_rdf_split_cryptographic_disjointness():
+    uids_path = ROOT / "artifacts" / "p1_integrity_topology" / "rdf_split_uids.json"
+    scan_path = ROOT / "artifacts" / "v9_campaign" / "rdf_5023_scan_cache.npz"
+    if not uids_path.exists() or not scan_path.exists():
+        return
+    uids = json.loads(uids_path.read_text(encoding="utf-8"))
+    assert uids["source_subject_overlap"] == []
+    assert uids["scan_sha256_overlap"] == []
+    assert uids["target468_sha256_overlap"] == []
+    assert float(uids["min_scan_7dof_rms_mm"]) > 2.0
+    assert len(set(uids["train_uids"]) & set(uids["val_uids"])) == 0
+    scan = np.load(scan_path, allow_pickle=True)
+    assert "tr_subject_uid" in scan.keys() and "va_subject_uid" in scan.keys()
+    assert len(set(scan["tr_subject_uid"].tolist()) & set(scan["va_subject_uid"].tolist())) == 0
+
+
+def test_dual_reference_jacobian_guard_zero_flips_all_refs():
+    tmpl, faces = _load_template()
+    adj = compute_adj_1ring(468, faces)
+    tmpl_t = torch.from_numpy(tmpl)
+    faces_t = torch.from_numpy(faces)
+    adj_t = torch.from_numpy(adj)
+
+    # Pre-folded Stage-1 + severe Stage-2 inversion
+    x_s1 = tmpl_t.unsqueeze(0).clone()
+    x_s1[0, 133, 0] += 3.0
+    x_s1[0, 133, 1] -= 3.0
+    x_b0 = tmpl_t.unsqueeze(0).clone()
+    x_pred = x_s1.clone()
+    x_pred[:, :, 2] += 0.2
+    x_pred[0, 1, 0] += 5.0
+    x_pred[0, 1, 1] -= 5.0
+
+    x_safe, ret, fdict = dual_reference_jacobian_guard(
+        x_pred, x_s1, tmpl_t, faces_t, adj_t, x_b0=x_b0, min_ratio=0.10, steps=12, eps=1e-6
+    )
+    assert torch.isfinite(x_safe).all()
+    assert int(fdict["flips_vs_template"].sum().item()) == 0
+    assert int(fdict["flips_vs_stage1"].sum().item()) == 0
+    assert int(fdict["flips_vs_b0"].sum().item()) == 0
+    assert int(fdict["stage1_repaired_verts"].sum().item()) > 0
+    assert float(ret.mean().item()) > 0.90
+
+
 def main():
     test_local_guard_zero_flips_and_high_retention()
+    test_dual_reference_jacobian_guard_zero_flips_all_refs()
+    test_rdf_split_cryptographic_disjointness()
     test_diff_aniso_fusion_spd_and_monotonic()
     test_barycentric_readout_zero_vertex_mutation()
     test_utility_encoder_permutation_invariance()

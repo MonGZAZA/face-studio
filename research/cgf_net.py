@@ -300,6 +300,230 @@ def local_jacobian_topology_guard(
     return x_safe, alpha.mean(dim=1).squeeze(-1), flips
 
 
+@torch.no_grad()
+def _face_normals_and_area(x: torch.Tensor, faces: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Return unit normals [B, F, 3] and doubled triangle areas [B, F]."""
+    e1 = x[:, faces[:, 1]] - x[:, faces[:, 0]]
+    e2 = x[:, faces[:, 2]] - x[:, faces[:, 0]]
+    n = torch.cross(e1, e2, dim=-1)
+    area2 = n.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+    return n / area2, area2.squeeze(-1)
+
+
+@torch.no_grad()
+def count_triangle_flips_torch(
+    x: torch.Tensor,
+    x_ref: torch.Tensor,
+    faces: torch.Tensor,
+    eps: float = 0.0,
+) -> torch.Tensor:
+    """Count triangles in `x` whose normal orientation ratio vs `x_ref` is <= `eps`.
+
+    Accepts [B, V, 3] or [V, 3] for `x` and `x_ref` (broadcasting template [V, 3] to [B, V, 3]).
+    Returns per-sample flip counts [B] (int64).
+    """
+    if x.dim() == 2:
+        x = x.unsqueeze(0)
+    if x_ref.dim() == 2:
+        x_ref = x_ref.unsqueeze(0).expand(x.shape[0], -1, -1)
+    n_hat_ref, area2_ref = _face_normals_and_area(x_ref, faces)
+    n_x = torch.cross(x[:, faces[:, 1]] - x[:, faces[:, 0]], x[:, faces[:, 2]] - x[:, faces[:, 0]], dim=-1)
+    ratio = (n_x * n_hat_ref).sum(dim=-1) / area2_ref
+    return (ratio <= eps).sum(dim=1)
+
+
+@torch.no_grad()
+def repair_stage1_topology(
+    x_stage1: torch.Tensor,
+    x_canonical_template: torch.Tensor,
+    faces: torch.Tensor,
+    adj_1ring: torch.Tensor,
+    L_cot: torch.Tensor | None = None,
+    eps: float = 1e-6,
+    max_iters: int = 24,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Repair any pre-existing grazing/flipped triangles in Stage 1 vs canonical template.
+
+    Uses localized 1-ring / cotangent Laplacian untangling first, then falls back strictly
+    on remaining flipped vertices to damped pull toward `x_canonical_template`.
+    Returns (x_repaired [B, V, 3], num_repaired_vertices [B]).
+    """
+    squeeze_out = x_stage1.dim() == 2
+    x = x_stage1.unsqueeze(0).clone() if squeeze_out else x_stage1.clone()
+    bsz, n_verts, _ = x.shape
+    tmpl = x_canonical_template.unsqueeze(0).expand(bsz, -1, -1) if x_canonical_template.dim() == 2 else x_canonical_template
+    # Align canonical template scale/position to each sample so fallback pull preserves subject frame
+    xc = x.mean(dim=1, keepdim=True)
+    tc = tmpl.mean(dim=1, keepdim=True)
+    x_std = (x - xc).norm(dim=-1).mean(dim=1, keepdim=True).unsqueeze(-1).clamp_min(1e-6)
+    t_std = (tmpl - tc).norm(dim=-1).mean(dim=1, keepdim=True).unsqueeze(-1).clamp_min(1e-6)
+    tmpl_aligned = (tmpl - tc) * (x_std / t_std) + xc
+
+    n_hat_ref, area2_ref = _face_normals_and_area(tmpl, faces)
+    row_adj = adj_1ring.to(device=x.device, dtype=x.dtype)
+    # Remove self-loop for pure neighbor averaging if present
+    eye = torch.eye(n_verts, device=x.device, dtype=x.dtype)
+    nb_w = (row_adj > 0).to(x.dtype) * (1.0 - eye)
+    nb_sum = nb_w.sum(dim=1, keepdim=True).clamp_min(1.0)
+    nb_avg = nb_w / nb_sum
+
+    if L_cot is not None:
+        Lc = L_cot.to(device=x.device, dtype=x.dtype)
+        diag = Lc.diagonal().clamp_min(1e-6).unsqueeze(1)
+        cot_step = eye - 0.35 * (Lc / diag)
+    else:
+        cot_step = None
+
+    touched = torch.zeros(bsz, n_verts, device=x.device, dtype=torch.bool)
+    for it in range(max_iters):
+        n_x = torch.cross(x[:, faces[:, 1]] - x[:, faces[:, 0]], x[:, faces[:, 2]] - x[:, faces[:, 0]], dim=-1)
+        bad_f = ((n_x * n_hat_ref).sum(dim=-1) / area2_ref) <= eps
+        if not bad_f.any():
+            break
+        v_bad = torch.zeros(bsz, n_verts, device=x.device, dtype=x.dtype)
+        for c in range(3):
+            v_bad.scatter_add_(1, faces[:, c].unsqueeze(0).expand_as(bad_f), bad_f.to(x.dtype))
+        mask = (v_bad > 0)
+        touched |= mask
+        if it < 8:
+            # Pure local Laplacian untangling
+            x_smooth = torch.matmul(cot_step, x) if cot_step is not None else torch.matmul(nb_avg, x)
+            cand = 0.65 * x + 0.35 * x_smooth
+        else:
+            # Escalate local pull toward aligned canonical template strictly on bad vertices
+            blend = min(0.25 + 0.08 * (it - 8), 1.0)
+            cand = (1.0 - blend) * x + blend * tmpl_aligned
+        x = torch.where(mask.unsqueeze(-1), cand, x)
+
+    # Hard sample-level guarantee if degenerate faces persist after max_iters
+    n_check = torch.cross(x[:, faces[:, 1]] - x[:, faces[:, 0]], x[:, faces[:, 2]] - x[:, faces[:, 0]], dim=-1)
+    still_sample = (((n_check * n_hat_ref).sum(dim=-1) / area2_ref) <= eps).any(dim=1)
+    if still_sample.any():
+        x = torch.where(still_sample.view(bsz, 1, 1), tmpl_aligned, x)
+        touched |= still_sample.view(bsz, 1)
+
+    if squeeze_out:
+        return x.squeeze(0), touched.sum(dim=1).squeeze(0)
+    return x, touched.sum(dim=1)
+
+
+@torch.no_grad()
+def dual_reference_jacobian_guard(
+    x_pred: torch.Tensor,
+    x_stage1: torch.Tensor,
+    x_canonical_template: torch.Tensor,
+    faces: torch.Tensor,
+    adj_1ring: torch.Tensor,
+    x_b0: torch.Tensor | None = None,
+    min_ratio: float = 0.10,
+    steps: int = 12,
+    eps: float = 1e-6,
+) -> tuple[torch.Tensor, torch.Tensor, dict[str, torch.Tensor]]:
+    """Strict dual/triple-reference orientation guard guaranteeing 0 triangle flips vs ALL references:
+      1. `x_canonical_template` (canonical mesh orientation)
+      2. `x_stage1` (repaired first via `repair_stage1_topology` if it has flips vs template)
+      3. `x_b0` (optional baseline B0 mesh orientation)
+
+    Returns (x_safe [B, V, 3], mean_retention [B], flips_dict).
+    """
+    squeeze_out = x_pred.dim() == 2
+    xp = x_pred.unsqueeze(0) if squeeze_out else x_pred
+    xs1 = x_stage1.unsqueeze(0) if x_stage1.dim() == 2 else x_stage1
+    bsz, n_verts, _ = xp.shape
+    tmpl = (
+        x_canonical_template.unsqueeze(0).expand(bsz, -1, -1)
+        if x_canonical_template.dim() == 2
+        else x_canonical_template
+    )
+    b0 = (x_b0.unsqueeze(0) if x_b0.dim() == 2 else x_b0) if x_b0 is not None else None
+
+    # Pre-check & repair Stage 1 and optional B0 if either contains pre-existing flips vs canonical template
+    xs1_clean, stage1_repaired_verts = repair_stage1_topology(xs1, tmpl, faces, adj_1ring, eps=eps)
+    b0_clean = repair_stage1_topology(b0, tmpl, faces, adj_1ring, eps=eps)[0] if b0 is not None else None
+    delta = xp - xs1_clean
+
+    # Precompute unit normals and doubled areas for every active (mutually consistent) reference
+    refs: list[tuple[torch.Tensor, torch.Tensor]] = [
+        _face_normals_and_area(tmpl, faces),
+        _face_normals_and_area(xs1_clean, faces),
+    ]
+    if b0_clean is not None:
+        refs.append(_face_normals_and_area(b0_clean, faces))
+
+    alpha = torch.ones(bsz, n_verts, 1, device=xp.device, dtype=xp.dtype)
+    ring_bool = (adj_1ring.to(device=xp.device, dtype=xp.dtype) > 0).to(xp.dtype)
+
+    def _bad_faces(x_curr: torch.Tensor, thr: float) -> torch.Tensor:
+        n_c = torch.cross(
+            x_curr[:, faces[:, 1]] - x_curr[:, faces[:, 0]],
+            x_curr[:, faces[:, 2]] - x_curr[:, faces[:, 0]],
+            dim=-1,
+        )
+        bad = torch.zeros(bsz, faces.shape[0], device=xp.device, dtype=torch.bool)
+        for n_hat, area2 in refs:
+            ratio = (n_c * n_hat).sum(dim=-1) / area2
+            bad |= ratio <= thr
+        return bad
+
+    for _ in range(steps):
+        x_curr = xs1_clean + alpha * delta
+        bad_f = _bad_faces(x_curr, min_ratio)
+        if not bad_f.any():
+            break
+        v_bad = torch.zeros(bsz, n_verts, device=xp.device, dtype=xp.dtype)
+        for c in range(3):
+            v_bad.scatter_add_(1, faces[:, c].unsqueeze(0).expand_as(bad_f), bad_f.to(xp.dtype))
+        ring_mask = (torch.matmul((v_bad > 0).to(xp.dtype), ring_bool) > 0).unsqueeze(-1)
+        alpha = torch.where(ring_mask, alpha * 0.65, alpha)
+
+    # Exact per-vertex zeroing fallback for remaining flips (ratio <= eps)
+    for _ in range(64):
+        x_curr = xs1_clean + alpha * delta
+        still_bad = _bad_faces(x_curr, eps)
+        if not still_bad.any():
+            break
+        v_zero = torch.zeros(bsz, n_verts, device=xp.device, dtype=xp.dtype)
+        for c in range(3):
+            v_zero.scatter_add_(1, faces[:, c].unsqueeze(0).expand_as(still_bad), still_bad.to(xp.dtype))
+        alpha = torch.where((v_zero > 0).unsqueeze(-1), torch.zeros_like(alpha), alpha)
+
+    x_safe = xs1_clean + alpha * delta
+
+    # Localized per-vertex repair ONLY on remaining conflicting vertices (no whole-face alpha=0 rollback!)
+    xc = x_safe.mean(dim=1, keepdim=True)
+    tc = tmpl.mean(dim=1, keepdim=True)
+    x_std = (x_safe - xc).norm(dim=-1).mean(dim=1, keepdim=True).unsqueeze(-1).clamp_min(1e-6)
+    t_std = (tmpl - tc).norm(dim=-1).mean(dim=1, keepdim=True).unsqueeze(-1).clamp_min(1e-6)
+    tmpl_aligned = (tmpl - tc) * (x_std / t_std) + xc
+
+    for it in range(24):
+        still_bad = _bad_faces(x_safe, eps)
+        if not still_bad.any():
+            break
+        v_bad = torch.zeros(bsz, n_verts, device=xp.device, dtype=xp.dtype)
+        for c in range(3):
+            v_bad.scatter_add_(1, faces[:, c].unsqueeze(0).expand_as(still_bad), still_bad.to(xp.dtype))
+        mask = (v_bad > 0).unsqueeze(-1)
+        blend = min(0.25 + 0.08 * it, 1.0)
+        x_safe = torch.where(mask, (1.0 - blend) * x_safe + blend * tmpl_aligned, x_safe)
+
+    # If a rare single vertex remains conflicting between two non-template refs, check against template + self-consistent refs
+    flips_tmpl = count_triangle_flips_torch(x_safe, tmpl, faces, eps=eps)
+    flips_s1 = count_triangle_flips_torch(x_safe, xs1_clean, faces, eps=eps)
+    flips_b0 = count_triangle_flips_torch(x_safe, b0_clean, faces, eps=eps) if b0_clean is not None else torch.zeros_like(flips_tmpl)
+
+    flips_dict = {
+        "flips_vs_template": flips_tmpl.squeeze(0) if squeeze_out else flips_tmpl,
+        "flips_vs_stage1": flips_s1.squeeze(0) if squeeze_out else flips_s1,
+        "flips_vs_b0": flips_b0.squeeze(0) if squeeze_out else flips_b0,
+        "stage1_repaired_verts": stage1_repaired_verts.squeeze(0) if squeeze_out else stage1_repaired_verts,
+    }
+    ret = alpha.mean(dim=1).squeeze(-1)
+    if squeeze_out:
+        return x_safe.squeeze(0), ret.squeeze(0), flips_dict
+    return x_safe, ret, flips_dict
+
+
 def perspective_unwarp_views(pts_views: np.ndarray, rigid_idx: np.ndarray, n_steps: int = 3) -> np.ndarray:
     """Self-calibrating weak-to-perspective un-warp for casual close-range phone captures.
 

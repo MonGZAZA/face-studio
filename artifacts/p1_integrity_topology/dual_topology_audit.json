@@ -1,0 +1,182 @@
+{
+  "started_at": "2026-12-29T16:10:09.040108+00:00",
+  "elapsed_s": 1.759,
+  "all_cohorts_zero_flips_all_refs": true,
+  "cohorts": [
+    {
+      "cohort": "RDF-232 OOF (v11.2 wave55)",
+      "n_subjects": 232,
+      "stage1_source": "b0_baseline_from_wave55",
+      "before": {
+        "flips_vs_template": 527,
+        "subjects_flipped_vs_template": 123,
+        "flips_vs_b0": 0,
+        "subjects_flipped_vs_b0": 0,
+        "flips_vs_stage1": 0
+      },
+      "after": {
+        "flips_vs_template": 0,
+        "flips_vs_b0": 0,
+        "flips_vs_stage1": 0,
+        "stage1_repaired_verts": 374,
+        "mean_retention": 0.933331,
+        "guard_displacement_rms_mm": 2.167854
+      },
+      "rmse_vs_gt_before_mm": 5.83542,
+      "rmse_vs_gt_after_mm": 6.30107,
+      "rmse_delta_mm": 0.465655
+    },
+    {
+      "cohort": "RDF-232 OOF (v12 Anchor, true Stage-1)",
+      "n_subjects": 232,
+      "stage1_source": "oof_s1",
+      "before": {
+        "flips_vs_template": 478,
+        "subjects_flipped_vs_template": 115,
+        "flips_vs_b0": 184,
+        "subjects_flipped_vs_b0": 73,
+        "flips_vs_stage1": 0
+      },
+      "after": {
+        "flips_vs_template": 0,
+        "flips_vs_b0": 0,
+        "flips_vs_stage1": 0,
+        "stage1_repaired_verts": 896,
+        "mean_retention": 0.927996,
+        "guard_displacement_rms_mm": 1.931293
+      },
+      "rmse_vs_gt_before_mm": 5.47487,
+      "rmse_vs_gt_after_mm": 5.84066,
+      "rmse_delta_mm": 0.365795
+    },
+    {
+      "cohort": "RDF-11 (shipped v11.2 replay)",
+      "n_subjects": 11,
+      "stage1_source": "b0_from_replay_pairs",
+      "before": {
+        "flips_vs_template": 14,
+        "subjects_flipped_vs_template": 3,
+        "flips_vs_b0": 10,
+        "subjects_flipped_vs_b0": 3,
+        "flips_vs_stage1": 10
+      },
+      "after": {
+        "flips_vs_template": 0,
+        "flips_vs_b0": 0,
+        "flips_vs_stage1": 0,
+        "stage1_repaired_verts": 45,
+        "mean_retention": 0.9775,
+        "guard_displacement_rms_mm": 0.479695
+      },
+      "rmse_vs_gt_before_mm": 9.9933,
+      "rmse_vs_gt_after_mm": 10.05398,
+      "rmse_delta_mm": 0.060682
+    },
+    {
+      "cohort": "AST-Face (n=96, v11.2)",
+      "n_subjects": 96,
+      "stage1_source": "b0_baseline",
+      "before": {
+        "flips_vs_template": 660,
+        "subjects_flipped_vs_template": 93,
+        "flips_vs_b0": 28,
+        "subjects_flipped_vs_b0": 16,
+        "flips_vs_stage1": 28
+      },
+      "after": {
+        "flips_vs_template": 0,
+        "flips_vs_b0": 0,
+        "flips_vs_stage1": 0,
+        "stage1_repaired_verts": 1213,
+        "mean_retention": 0.89755,
+        "guard_displacement_rms_mm": 0.423289
+      },
+      "rmse_vs_gt_before_mm": 3.38986,
+      "rmse_vs_gt_after_mm": 3.40983,
+      "rmse_delta_mm": 0.019976
+    },
+    {
+      "cohort": "AST-Face (n=96, browser replay)",
+      "n_subjects": 96,
+      "stage1_source": "b0_from_replay_pairs",
+      "before": {
+        "flips_vs_template": 36,
+        "subjects_flipped_vs_template": 23,
+        "flips_vs_b0": 7,
+        "subjects_flipped_vs_b0": 5,
+        "flips_vs_stage1": 7
+      },
+      "after": {
+        "flips_vs_template": 0,
+        "flips_vs_b0": 0,
+        "flips_vs_stage1": 0,
+        "stage1_repaired_verts": 48,
+        "mean_retention": 0.993337,
+        "guard_displacement_rms_mm": 0.119213
+      },
+      "rmse_vs_gt_before_mm": 7.41266,
+      "rmse_vs_gt_after_mm": 7.40926,
+      "rmse_delta_mm": -0.003397
+    },
+    {
+      "cohort": "3dMDLab (n=8, B0 vault)",
+      "n_subjects": 8,
+      "stage1_source": "b0_self",
+      "before": {
+        "flips_vs_template": 0,
+        "subjects_flipped_vs_template": 0,
+        "flips_vs_b0": 0,
+        "subjects_flipped_vs_b0": 0,
+        "flips_vs_stage1": 0
+      },
+      "after": {
+        "flips_vs_template": 0,
+        "flips_vs_b0": 0,
+        "flips_vs_stage1": 0,
+        "stage1_repaired_verts": 0,
+        "mean_retention": 1.0,
+        "guard_displacement_rms_mm": 0.0
+      }
+    },
+    {
+      "cohort": "Multiface (n=8, B0 vault)",
+      "n_subjects": 8,
+      "stage1_source": "b0_self",
+      "before": {
+        "flips_vs_template": 0,
+        "subjects_flipped_vs_template": 0,
+        "flips_vs_b0": 0,
+        "subjects_flipped_vs_b0": 0,
+        "flips_vs_stage1": 0
+      },
+      "after": {
+        "flips_vs_template": 0,
+        "flips_vs_b0": 0,
+        "flips_vs_stage1": 0,
+        "stage1_repaired_verts": 0,
+        "mean_retention": 1.0,
+        "guard_displacement_rms_mm": 0.0
+      }
+    },
+    {
+      "cohort": "Pan Shot (n=15, B0 vault)",
+      "n_subjects": 15,
+      "stage1_source": "b0_self",
+      "before": {
+        "flips_vs_template": 0,
+        "subjects_flipped_vs_template": 0,
+        "flips_vs_b0": 0,
+        "subjects_flipped_vs_b0": 0,
+        "flips_vs_stage1": 0
+      },
+      "after": {
+        "flips_vs_template": 0,
+        "flips_vs_b0": 0,
+        "flips_vs_stage1": 0,
+        "stage1_repaired_verts": 0,
+        "mean_retention": 1.0,
+        "guard_displacement_rms_mm": 0.0
+      }
+    }
+  ]
+}

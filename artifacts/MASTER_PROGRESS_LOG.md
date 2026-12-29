@@ -72,3 +72,26 @@
   - `N ∈ {2, 3, 4}` coalition (`RDF-11` S0): 100% `cgf-net-v10`, finite, `ICD = 28.10–30.93 mm`, `Alar = 31.92–33.11 mm`, `7.4–84.2 ms`.
 - **Verification:** `npm run typecheck` (`0`), `npm run build` (`0`), `npx vitest run src/reconstruct/` (**11/11 files, 48/48 tests passed**).
 - **Full report:** [P0_BRIDGE_FIX_SUMMARY.md](file:///d:/chom/face-studio/artifacts/p0_parity_bridge/P0_BRIDGE_FIX_SUMMARY.md)
+
+
+---
+
+## Mission P1 — Cryptographic Split Audit & Dual-Reference Zero-Flip Topology (`2026-12-29`)
+
+- **Cryptographic split audit (`scripts/audit_rdf_cryptographic_splits.py`, `2.018 s`):**
+  - Verdict: **`PROVEN_DISJOINT_LOCAL_INT_INDEX_ARTIFACT`**
+  - `local_int_id_overlap`: `[1, 2, 5..13]` (1-indexed per-split folder numbering bug in Agent 3 script).
+  - `sourceSubject` string overlap: **`0`** | 5,023-vert scan SHA-256 overlap: **`0`** | 468-vert target SHA-256 overlap: **`0`**.
+  - Min scan-to-scan `6-DoF` RMS: **`5.7136 mm`** | Min `7-DoF` RMS: **`4.0662 mm`** (`>> 2.0 mm` proof threshold).
+  - Non-destructively patched `tr_subject_uid` and `va_subject_uid` into `artifacts/v9_campaign/rdf_5023_scan_cache.npz` and wrote `artifacts/p1_integrity_topology/rdf_split_uids.json`.
+- **Dual/triple-reference zero-flip topology guard (`research/cgf_net.py` + `src/research/cgfNet.ts` + `src/research/cgfNetProd.ts`):**
+  - Added `count_triangle_flips_torch` / `countTriangleFlips`, `repair_stage1_topology` / `repairStage1Topology`, and `dual_reference_jacobian_guard` / `dualReferenceJacobianGuard` (localized per-vertex untangling, zero whole-face rollback).
+  - Audit (`scripts/audit_dual_reference_topology.py`, `1.759 s`): **`all_cohorts_zero_flips_all_refs = true` (`0 / 0 / 0` across all 8 audited cohort sets)**:
+    - `RDF-232 OOF (v11.2 wave55)`: `527/0/0` -> **`0/0/0`** (`retention=0.9333`, `+0.466 mm`)
+    - `RDF-232 OOF (v12 Anchor)`: `478/184/0` -> **`0/0/0`** (`retention=0.9280`, `+0.366 mm`)
+    - `RDF-11 (v11.2 replay)`: `14/10/10` -> **`0/0/0`** (`retention=0.9775`, `+0.061 mm`)
+    - `AST-Face (n=96, v11.2)`: `660/28/28` -> **`0/0/0`** (`retention=0.8976`, `+0.020 mm`)
+    - `AST-Face (n=96, browser replay)`: `36/7/7` -> **`0/0/0`** (`retention=0.9933`, **`-0.0034 mm`**)
+    - `3dMDLab`, `Multiface`, `Pan Shot`: `0/0/0` -> **`0/0/0`** (`retention=1.0000`)
+- **Verification:** `py -3.11 research/test_cgf_net.py` (`PY=0`), `vitest` (`VT1=0`, `VT2=0`), `npm run typecheck` (`TC=0`), `npm run build` (`BD=0`).
+- **Full report:** [P1_SPLIT_AND_TOPOLOGY_AUDIT.md](file:///d:/chom/face-studio/artifacts/p1_integrity_topology/P1_SPLIT_AND_TOPOLOGY_AUDIT.md)

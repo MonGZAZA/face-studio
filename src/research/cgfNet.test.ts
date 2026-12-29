@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, runCgfNetV6, runCgfNetV7, runCgfNetV8, runCgfNetV9, runCgfNetV10, runCgfNetV11, runCgfNetV11_1, runCgfNetV11_2, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input, type CgfV6Export, type CgfV6Input, type CgfV7Export, type CgfV7Input, type CgfV8Export, type CgfV8Input, type CgfV9Export, type CgfV9Input, type CgfV10Export, type CgfV11Export, type CgfV11_1Export, type CgfV11Input } from './cgfNet';
+import { dualReferenceJacobianGuard, runCgfNetV2, runCgfNetV3, runCgfNetV4, runCgfNetV5, runCgfNetV6, runCgfNetV7, runCgfNetV8, runCgfNetV9, runCgfNetV10, runCgfNetV11, runCgfNetV11_1, runCgfNetV11_2, type CgfV2Export, type CgfV2Input, type CgfV3Export, type CgfV3Input, type CgfV4Export, type CgfV4Input, type CgfV5Export, type CgfV5Input, type CgfV6Export, type CgfV6Input, type CgfV7Export, type CgfV7Input, type CgfV8Export, type CgfV8Input, type CgfV9Export, type CgfV9Input, type CgfV10Export, type CgfV11Export, type CgfV11_1Export, type CgfV11Input } from './cgfNet';
 
 const dataDir = resolve('research-data');
 const modelPath = resolve(dataDir, 'cgf-v2-model-export.json');
@@ -650,6 +650,55 @@ describe('CGF-Net v11.2 final production port (composite 5.7543, strict x_safe p
         }
         expect(maxRgbLm).toBe(0);
         expect(Number.isFinite(outRdf.positions[0][0])).toBe(true);
+      }
+    },
+  );
+});
+
+describe('dualReferenceJacobianGuard', () => {
+  const meshPath = resolve(dataDir, 'realdenseface-face-studio-meshes.json');
+  it.skipIf(!existsSync(meshPath))(
+    'enforces exact 0 flips vs canonical template, Stage-1, and B0 even with pre-folded Stage-1',
+    () => {
+      const doc = JSON.parse(readFileSync(meshPath, 'utf-8')) as {
+        templatePositionsCm: number[];
+        triangles: number[];
+      };
+      const nVerts = 468;
+      const tmpl: number[][] = [];
+      for (let i = 0; i < nVerts; i++) {
+        tmpl.push([
+          doc.templatePositionsCm[i * 3],
+          doc.templatePositionsCm[i * 3 + 1],
+          doc.templatePositionsCm[i * 3 + 2],
+        ]);
+      }
+      const triangles: number[][] = [];
+      const adj: number[][] = Array.from({ length: nVerts }, () => new Array(nVerts).fill(0));
+      for (let i = 0; i < nVerts; i++) adj[i][i] = 1;
+      for (let t = 0; t < doc.triangles.length; t += 3) {
+        const a = doc.triangles[t], b = doc.triangles[t + 1], c = doc.triangles[t + 2];
+        triangles.push([a, b, c]);
+        adj[a][b] = adj[b][a] = adj[a][c] = adj[c][a] = adj[b][c] = adj[c][b] = 1;
+      }
+
+      const xB0 = tmpl.map((p) => [p[0], p[1], p[2]]);
+      const xStage1 = tmpl.map((p) => [p[0], p[1], p[2]]);
+      xStage1[133][0] += 3.0;
+      xStage1[133][1] -= 3.0;
+
+      const xPred = xStage1.map((p) => [p[0], p[1], p[2] + 0.2]);
+      xPred[1][0] += 5.0;
+      xPred[1][1] -= 5.0;
+
+      const out = dualReferenceJacobianGuard(xPred, xStage1, tmpl, triangles, adj, xB0, 0.1, 12, 1e-6);
+      expect(out.flipsVsTemplate).toBe(0);
+      expect(out.flipsVsStage1).toBe(0);
+      expect(out.flipsVsB0).toBe(0);
+      expect(out.stage1RepairedVerts).toBeGreaterThan(0);
+      expect(out.retention).toBeGreaterThan(0.9);
+      for (const p of out.positions) {
+        expect(Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2])).toBe(true);
       }
     },
   );
