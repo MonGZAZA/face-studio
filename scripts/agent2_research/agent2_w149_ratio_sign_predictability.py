@@ -64,6 +64,19 @@ def main():
     subject=np.asarray([int(r['subject']) for r in rows],np.int64)
     if geo['tr_b_subject'].astype(int).tolist()!=subject.tolist(): raise RuntimeError('subject order mismatch')
     target=geo['tr_b_target'].astype(np.float32)
+    base_mesh=geo['tr_b_m_full'].astype(np.float32)
+    raw_meshes=np.asarray([np.asarray(r['rawMesh'],np.float32).reshape(468,3) for r in rows])
+    if not np.isfinite(raw_meshes).all(): raise RuntimeError('non-finite raw fused mesh')
+    import sys
+    sys.path.insert(0,str(ROOT/'research'))
+    from cgf_net import local_jacobian_topology_guard
+    faces=torch.as_tensor(geo['triangles'].astype(np.int64),device='cuda',dtype=torch.long)
+    adj=torch.as_tensor(geo['adj_1ring'].astype(np.float32),device='cuda')
+    safe_raw,_,guard_flips=local_jacobian_topology_guard(
+        torch.as_tensor(base_mesh,device='cuda'),torch.as_tensor(raw_meshes-base_mesh,device='cuda'),
+        faces,adj,min_ratio=.10,steps=12)
+    raw_meshes=safe_raw.cpu().numpy().astype(np.float32)
+    if int(guard_flips.sum().item())!=0: raise RuntimeError('raw label mesh retained triangle flips')
     x=np.empty((232,len(FEATURES)),np.float64); y=np.empty(232,np.int8)
     for i,row in enumerate(rows):
         views=row['raw']
@@ -80,7 +93,7 @@ def main():
             eye=float(np.linalg.norm(ref[33,:2]-ref[263,:2]))
             if eye<=1e-8: raise RuntimeError(f'subject {subject[i]} has degenerate interocular scale')
             residuals.append(float(np.median(np.linalg.norm(ref[:,:2]-consensus[:,:2],axis=1))/eye))
-        raw_ratio=mesh_ratio(np.asarray(row['rawMesh'],np.float32).reshape(468,3))
+        raw_ratio=mesh_ratio(raw_meshes[i])
         target_ratio=mesh_ratio(target[i])
         if min(raw_ratio,target_ratio)<=1e-10: raise RuntimeError(f'subject {subject[i]} has invalid ratio label')
         y[i]=int(np.log(raw_ratio/target_ratio)>0)
@@ -103,13 +116,14 @@ def main():
                                                  n_permutations=999,random_state=SEED+2,n_jobs=1)
     out={'campaign':'agent2_face_studio_3d_accuracy','experiment':'agent2_w149_ratio_sign_predictability',
          'status':'diagnostic_complete','gpu':torch.cuda.get_device_name(0),'runtimeSec':round(time.time()-started,3),
-         'subjects':232,'viewsPerSubject':5,'label':'raw log(rawRatio / targetBaryRatio) > 0',
+         'subjects':232,'viewsPerSubject':5,'label':'guarded raw log(rawRatio / targetBaryRatio) > 0',
          'classCounts':{'rawOverestimate':int(y.sum()),'rawUnderestimate':int((1-y).sum())},
          'features':list(FEATURES),'model':'StandardScaler + LogisticRegression(C=1,class_weight=balanced,solver=lbfgs)',
          'evaluation':'five-fold shuffled stratified subject-disjoint OOF; fixed seed 20261490; threshold 0.5',
          'oofMetrics':estimates,'permutationAucNull':{'observedAuc':observed,'nullMean':float(np.mean(perm_scores)),
              'null95':[float(np.quantile(perm_scores,.025)),float(np.quantile(perm_scores,.975))],
              'permutationPValue':float(pvalue),'permutations':999},
+         'rawTopologyGuard':{'retainedTriangleFlips':int(guard_flips.sum().item()),'minRatio':.10,'steps':12},
          'claimBoundary':'RDF-232 diagnostic classification only; target used only for development labels; no correction, locked/external, or production claim.'}
     RESULT.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
     PROGRESS.write_text(json.dumps({'status':'COMPLETE','subjectsProcessed':232,'resultStatus':out['status']})+'\n')
