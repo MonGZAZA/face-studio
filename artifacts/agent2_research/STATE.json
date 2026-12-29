@@ -36,19 +36,19 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w144_distinct_weighted_ratio_anchor_transfer",
-    "status": "literature scout complete; protocol committed; runner syntax-checked; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W144_PROTOCOL.md",
-    "script": "scripts/agent2_research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
-    "data": "W124 RDF-232 raw five-view inputs; exact development scan metric",
+    "id": "agent2_w145_multi_null_weight_sensitivity",
+    "status": "literature scout complete; protocol frozen; runner prepared; awaiting preregistration push and Colab L4 run",
+    "protocol": "artifacts/agent2_research/W145_PROTOCOL.md",
+    "script": "scripts/agent2_research/agent2_w145_multi_null_weight_sensitivity.py",
+    "data": "W124 RDF-232 raw five-view inputs and exact development scan cache",
     "locked_and_external_scan_cohorts_opened": false,
-    "bridge_entrypoint": "research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py"
+    "bridge_entrypoint": "research/agent2_w145_multi_null_weight_sensitivity.py"
   },
-  "next_action": "Implement W144 exactly as preregistered and run on Colab L4. Keep the protocol-faithful W143 evidence and do not open locked/external cohorts.",
+  "next_action": "Commit and push W144 result evidence plus W145 preregistration and runner, then execute W145 on the idle NVIDIA L4. Keep locked and external cohorts closed.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T04:11:28Z",
-    "bridge_wait": "W143 completed on Colab Pro NVIDIA L4, exit 0 in 99.83 seconds. Distinct-weight minus raw scan -0.1834 mm [-0.3192,-0.0524], refRatio -0.2984 pp [-0.5916,-0.0157], whole/nose improved, baryRef +0.1332 pp CI crosses zero. Scan vs permuted null -0.1220 mm CI [-0.2718,+0.0290] crosses zero. Zero flips/696. Strict gate failed.",
+    "observed_utc": "2026-12-29T04:24:36Z",
+    "bridge_wait": "W144 completed on Colab Pro NVIDIA L4, exit 0 in 109.104 seconds. 232 RDF-232 subjects, 10,000 paired bootstrap, 0/1,160 flips. Strict gate failed on both ratio non-regression gates and scan superiority to one anchored permutation null.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -166,7 +166,9 @@
     "artifacts/agent2_research/W143_PROTOCOL.md",
     "artifacts/agent2_research/W143_REPORT.md",
     "artifacts/agent2_research/W144_PROTOCOL.md",
-    "artifacts/agent2_research/LITERATURE_SCOUT_W144_2026-12-29.md"
+    "artifacts/agent2_research/LITERATURE_SCOUT_W144_2026-12-29.md",
+    "artifacts/agent2_research/W145_PROTOCOL.md",
+    "artifacts/agent2_research/LITERATURE_SCOUT_W145_2026-12-29.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -243,7 +245,8 @@
     "research/agent2_w142_crossview_residual_surface_error_association.py",
     "research/agent2_w143_upweight_crossview_distinct_views.py",
     "scripts/agent2_research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
-    "research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py"
+    "research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
+    "research/agent2_w145_multi_null_weight_sensitivity.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -1249,6 +1252,18 @@
         "artifacts/agent2_colab_explorer/agent2_w121_signed_axis_head_proxy_audit_result.json"
       ],
       "result": "Across 21 frozen source RGB detections, +Z remained closest among six signed mesh-axis tails: median center distance 581.0 px and IoU 0.28355. Other signed axes had median IoU zero. Proxy is exploratory and does not establish true head geometry or registration."
+    },
+    {
+      "id": "agent2_w144_distinct_weighted_ratio_anchor_transfer",
+      "status": "completed on Colab L4; strict gate failed; not promoted",
+      "job_id": "20261229_041917_agent2_w144_distinct_weighted_ratio_anchor_transfer",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W144_PROTOCOL.md",
+        "artifacts/agent2_research/W144_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w144_distinct_weighted_ratio_anchor_transfer_result.json"
+      ],
+      "result": "232 RDF-232 subjects, 10,000 paired subject bootstrap, 0/1,160 retained flips. Anchored-weighted minus raw scan -0.1874 mm [-0.3239,-0.0557]; refRatio +0.0250 pp [-0.2472,+0.2836], baryRef +0.1057 pp [-0.1240,+0.3231]. Scan vs anchored permutation null -0.1233 mm [-0.2753,+0.0288] inconclusive. Anchor transfer significantly worsened refRatio vs W143 by +0.3234 pp. Gate failed; no promotion."
     }
   ],
   "blockers": [],
@@ -1265,13 +1280,13 @@
   },
   "latest_literature_scout": {
     "date": "2026-12-29",
-    "file": "artifacts/agent2_research/LITERATURE_SCOUT_W144_2026-12-29.md",
+    "file": "artifacts/agent2_research/LITERATURE_SCOUT_W145_2026-12-29.md",
     "key_findings": [
-      "MOCHI is calibrated multi-view face capture, so not a direct match to the five-uncalibrated-RGB contract.",
-      "MUSt3R supports uncalibrated multi-view geometry but is general scene reconstruction, not face-specific dense-surface metrology.",
-      "Multi4D contains 6 Multiface-derived identities, 8004 frames, about 44 GB, research-only copyleft; no download and not an independent cohort.",
-      "RealDenseFace-Ava256 has 256 subjects and 367983 images with fitted FLAME registrations, not independent physical scans."
+      "2026 conformal uncertainty calibration is relevant but general-scene and requires calibration/exchangeability assumptions.",
+      "Recent active view-selection papers are not face-surface validation.",
+      "NoW has 20-subject public validation scans but is a single-image rigid-alignment challenge, not a direct five-view registered 5,023-vertex endpoint.",
+      "FaceScape is application-gated noncommercial research data with portrait publication limits; no application or download was made."
     ],
-    "effect_on_active_design": "W144 remains a fixed RDF-232 development ablation; locked and external cohorts stay closed."
+    "effect_on_active_design": "W145 tests the unchanged W143 weighting rule against ten deterministic null permutations; no locked or external data are opened."
   }
 }
