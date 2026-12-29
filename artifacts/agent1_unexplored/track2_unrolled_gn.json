@@ -1,0 +1,127 @@
+{
+  "track": "Track 2 \u2014 Unrolled Differentiable 3-Step Gauss-Newton Ray-Consistency Layer",
+  "elapsedSec": 16.72,
+  "meanLatencyMsPerSubject": 0.048853515267844254,
+  "learnedParams": [
+    {
+      "w_ray": 0.17869848012924194,
+      "lam_cot": 0.29301321506500244,
+      "lam_anc": 1.8016009330749512,
+      "step": 0.1803094446659088
+    },
+    {
+      "w_ray": 0.18385785818099976,
+      "lam_cot": 0.292672336101532,
+      "lam_anc": 1.7819921970367432,
+      "step": 0.1843557357788086
+    },
+    {
+      "w_ray": 0.1816636025905609,
+      "lam_cot": 0.29370179772377014,
+      "lam_anc": 1.8002359867095947,
+      "step": 0.1794956624507904
+    },
+    {
+      "w_ray": 0.17974044382572174,
+      "lam_cot": 0.2929272949695587,
+      "lam_anc": 1.802448034286499,
+      "step": 0.1799767166376114
+    },
+    {
+      "w_ray": 0.18162481486797333,
+      "lam_cot": 0.29283833503723145,
+      "lam_anc": 1.796388864517212,
+      "step": 0.18101443350315094
+    }
+  ],
+  "anchor_v11_2": {
+    "wholeMm": 5.489939090249868,
+    "noseMm": 2.1560988426208496,
+    "scan5023Mm": 4.480811923999211,
+    "refRatioMape": 9.777233145710138,
+    "baryRefMape": null,
+    "tgtRatioMape": 4.495655479246185,
+    "tipSlope": 0.3335658311843872,
+    "alarSlope": 0.7711805701255798
+  },
+  "track2_unrolledGN": {
+    "wholeMm": 5.600697513798187,
+    "noseMm": 2.2018351554870605,
+    "scan5023Mm": 4.886856971886651,
+    "refRatioMape": 10.557591718809666,
+    "baryRefMape": null,
+    "tgtRatioMape": 4.679618926384017,
+    "tipSlope": 0.31014183163642883,
+    "alarSlope": 0.7642898559570312,
+    "flips": 0
+  },
+  "activeOodTest_0p8": {
+    "envTurntableBaseMm": 7.35047149889428,
+    "envTurntableGnMm": 7.565338948163493,
+    "ttCI": {
+      "meanDelta": 0.21486744926921253,
+      "ci95": [
+        0.1964867509708836,
+        0.2334986962378025
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "envSelfieBaseMm": 9.181209854010877,
+    "envSelfieGnMm": 9.331170896003986,
+    "sfCI": {
+      "meanDelta": 0.14996104199310828,
+      "ci95": [
+        0.132529584498241,
+        0.16789791167810048
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    }
+  },
+  "pairedBootstrap10k": {
+    "wholeMm": {
+      "meanDelta": 0.11075842354832025,
+      "ci95": [
+        0.08157980564082491,
+        0.14052972688885595
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "noseMm": {
+      "meanDelta": 0.04573644543516225,
+      "ci95": [
+        0.02439646144750817,
+        0.06746217918678603
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "scan5023Mm": {
+      "meanDelta": 0.4060450478874404,
+      "ci95": [
+        0.3784558654538002,
+        0.43477320825231486
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    }
+  },
+  "promoted": false
+}

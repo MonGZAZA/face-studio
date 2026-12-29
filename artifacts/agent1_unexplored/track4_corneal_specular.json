@@ -1,0 +1,80 @@
+{
+  "track": "Track 4 \u2014 Corneal Catchlight Audit & Nasal Specular Bisector / AO",
+  "elapsedSec": 28.15,
+  "cornealCatchlightStatus": "UNAVAILABLE_LOCAL_CACHE (raw full-res eye crops not staged locally; not fabricated)",
+  "anchor_v11_2": {
+    "wholeMm": 5.489939090249868,
+    "noseMm": 2.1560988426208496,
+    "scan5023Mm": 4.480811923999211,
+    "refRatioMape": 9.777233145710138,
+    "baryRefMape": null,
+    "tgtRatioMape": 4.495655479246185,
+    "tipSlope": 0.3335658311843872,
+    "alarSlope": 0.7711805701255798
+  },
+  "opticalClean": {
+    "wholeMm": 5.510997340596956,
+    "noseMm": 2.1926615238189697,
+    "scan5023Mm": 4.526178361526851,
+    "refRatioMape": 9.628371986792992,
+    "baryRefMape": null,
+    "tgtRatioMape": 4.459918480017103,
+    "tipSlope": 0.3487628102302551,
+    "alarSlope": 0.821060299873352,
+    "flips": 0
+  },
+  "opticalHarshLight": {
+    "wholeMm": 5.503481925818427,
+    "noseMm": 2.1976840496063232,
+    "scan5023Mm": 4.510628767311573,
+    "refRatioMape": 10.260682435869164,
+    "baryRefMape": null,
+    "tgtRatioMape": 4.694219672089616,
+    "tipSlope": 0.3341030776500702,
+    "alarSlope": 0.8164367079734802
+  },
+  "detachedTipSlope": {
+    "anchor": 0.3335658311843872,
+    "opticalClean": 0.44245123863220215,
+    "opticalHarsh": 0.42534175515174866
+  },
+  "pairedBootstrap10k": {
+    "wholeClean": {
+      "meanDelta": 0.021058250347088123,
+      "ci95": [
+        0.0065307481342862395,
+        0.03990799220728463
+      ],
+      "pImproves": 0.0005,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "noseClean": {
+      "meanDelta": 0.036562776771085014,
+      "ci95": [
+        0.002679544700116947,
+        0.07117640103759434
+      ],
+      "pImproves": 0.0165,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "noseHarsh": {
+      "meanDelta": 0.04158551323002782,
+      "ci95": [
+        0.006493622103127942,
+        0.07842454059884464
+      ],
+      "pImproves": 0.0106,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    }
+  },
+  "promoted": false
+}

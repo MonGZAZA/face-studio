@@ -1,0 +1,135 @@
+{
+  "track": "Step 0 (v11.2 Anchor) + Track 1 (Koenderink Horizon-Sliding Solver)",
+  "elapsedSec": 424.87,
+  "device": "cuda",
+  "koenderinkDiagnostic": {
+    "tauGrazing": 0.48,
+    "noseGrazingFrac": 0.4556183115338882,
+    "noseGrazingMeanErrMm": 7.359571933746338,
+    "noseFrontalMeanErrMm": 6.9723076820373535,
+    "noseGrazingSignedNormalMm": 2.4761359691619873,
+    "noseFrontalSignedNormalMm": 2.3354835510253906,
+    "wholeGrazingMeanErrMm": 11.07229232788086,
+    "wholeFrontalMeanErrMm": 10.789002418518066,
+    "wholeGrazingSignedNormalMm": 3.281660795211792,
+    "wholeFrontalSignedNormalMm": 4.70747184753418,
+    "corrCosVsNoseErr": -0.0416795882336973
+  },
+  "regionGainsMean": [
+    0.07089596539735794,
+    -0.017225320264697076,
+    0.013093116134405136,
+    -0.03507176116108894,
+    -0.006228808593004942,
+    0.035402391105890274,
+    -0.20162515044212342,
+    -0.16152646839618684
+  ],
+  "anchor_v11_2": {
+    "wholeMm": 5.489939090249868,
+    "noseMm": 2.1560988426208496,
+    "scan5023Mm": 4.480811923999211,
+    "refRatioMape": 9.777233145710138,
+    "baryRefMape": 9.329133987426758,
+    "tgtRatioMape": 4.495655479246185,
+    "tipSlope": 0.3335658311843872,
+    "alarSlope": 0.7711805701255798,
+    "stage1WholeMm": 8.929574129910305,
+    "stage1NoseMm": 4.167452812194824,
+    "envTurntableMm": 10.547860444619738,
+    "envTurntableS1Mm": 10.581279713018187,
+    "envSelfieMm": 10.817824332364674,
+    "flips": 0
+  },
+  "track1_koenderink": {
+    "wholeMm": 5.878111763760962,
+    "noseMm": 2.4671125411987305,
+    "scan5023Mm": 4.812867532259431,
+    "refRatioMape": 10.416711458015403,
+    "baryRefMape": 9.714627265930176,
+    "tgtRatioMape": 4.864302951933031,
+    "tipSlope": 0.2809930741786957,
+    "alarSlope": 0.7661451697349548,
+    "stage1WholeMm": 9.20086854747657,
+    "stage1NoseMm": 5.329527854919434,
+    "envTurntableMm": 9.75276547773131,
+    "envTurntableS1Mm": 9.7856148512199,
+    "envSelfieMm": 10.020540163948619,
+    "flips": 0
+  },
+  "pairedBootstrap10k": {
+    "wholeMm": {
+      "meanDelta": 0.3881726735110941,
+      "ci95": [
+        0.30097930701770664,
+        0.4751417666737889
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "noseMm": {
+      "meanDelta": 0.3110136215029092,
+      "ci95": [
+        0.23269815554135834,
+        0.3900179284143036
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "scan5023Mm": {
+      "meanDelta": 0.3320556082602205,
+      "ci95": [
+        0.21621292765284406,
+        0.4493528458064999
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "stage1WholeMm": {
+      "meanDelta": 0.27129441756626654,
+      "ci95": [
+        0.20933831194094543,
+        0.33173149663569595
+      ],
+      "pImproves": 0.0,
+      "strictWin": false,
+      "strictLoss": true,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "envTurntableMm": {
+      "meanDelta": -0.7950949668884277,
+      "ci95": [
+        -0.891128340928719,
+        -0.7007549579801231
+      ],
+      "pImproves": 1.0,
+      "strictWin": true,
+      "strictLoss": false,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "envSelfieMm": {
+      "meanDelta": -0.7972841684160561,
+      "ci95": [
+        -0.8748812746128131,
+        -0.7210455752009975
+      ],
+      "pImproves": 1.0,
+      "strictWin": true,
+      "strictLoss": false,
+      "n": 232,
+      "nResamples": 10000
+    }
+  },
+  "promoted": false
+}

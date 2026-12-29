@@ -1,0 +1,54 @@
+{
+  "track": "Track 6 \u2014 Sub-Pixel Skin Phase-Correlation Stereo Audit",
+  "elapsedSec": 13.34,
+  "fullResRawStatus": "UNAVAILABLE_LOCAL_CACHE (evaluated cached c_photo [232,5,468] without fabricating pixel tracks)",
+  "corrPhotoConsistencyVsSkinErr": -0.12966959237327438,
+  "anchor_v11_2": {
+    "wholeMm": 5.489939090249868,
+    "noseMm": 2.1560988426208496,
+    "scan5023Mm": 4.480811923999211,
+    "refRatioMape": 9.777233145710138,
+    "baryRefMape": null,
+    "tgtRatioMape": 4.495655479246185,
+    "tipSlope": 0.3335658311843872,
+    "alarSlope": 0.7711805701255798
+  },
+  "track6_photoConsist": {
+    "wholeMm": 5.49015401766218,
+    "noseMm": 2.156252145767212,
+    "scan5023Mm": 4.483333429128959,
+    "refRatioMape": 9.785460720218312,
+    "baryRefMape": null,
+    "tgtRatioMape": 4.495176810139021,
+    "tipSlope": 0.33273160457611084,
+    "alarSlope": 0.7706114649772644,
+    "flips": 0
+  },
+  "pairedBootstrap10k": {
+    "wholeMm": {
+      "meanDelta": 0.0002149274123126063,
+      "ci95": [
+        -0.00014796914083176646,
+        0.0005707282829901264
+      ],
+      "pImproves": 0.1241,
+      "strictWin": false,
+      "strictLoss": false,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "noseMm": {
+      "meanDelta": 0.00015338895649745547,
+      "ci95": [
+        -0.00196570071937709,
+        0.0022651422833060396
+      ],
+      "pImproves": 0.4423,
+      "strictWin": false,
+      "strictLoss": false,
+      "n": 232,
+      "nResamples": 10000
+    }
+  },
+  "promoted": false
+}

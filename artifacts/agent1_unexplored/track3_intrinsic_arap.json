@@ -1,0 +1,66 @@
+{
+  "track": "Track 3 \u2014 SE(3)-Invariant Intrinsic Truss & 1-Step Cotangent-ARAP Integration",
+  "elapsedSec": 24.61,
+  "meanLatencyMsPerSubject": 0.026625189491085433,
+  "nEdges": 1373,
+  "anchor_v11_2": {
+    "wholeMm": 5.489939090249868,
+    "noseMm": 2.1560988426208496,
+    "scan5023Mm": 4.480811923999211,
+    "refRatioMape": 9.777233145710138,
+    "baryRefMape": null,
+    "tgtRatioMape": 4.495655479246185,
+    "tipSlope": 0.3335658311843872,
+    "alarSlope": 0.7711805701255798
+  },
+  "track3_intrinsicARAP": {
+    "wholeMm": 5.472529653845163,
+    "noseMm": 2.1558637619018555,
+    "scan5023Mm": 4.4824118565382625,
+    "refRatioMape": 9.301936580838976,
+    "baryRefMape": null,
+    "tgtRatioMape": 5.055494301484003,
+    "tipSlope": 0.2610236704349518,
+    "alarSlope": 0.7727885842323303,
+    "flips": 0
+  },
+  "pairedBootstrap10k": {
+    "wholeMm": {
+      "meanDelta": -0.017409436404705048,
+      "ci95": [
+        -0.0372140035033226,
+        0.0033875613890845158
+      ],
+      "pImproves": 0.9496,
+      "strictWin": false,
+      "strictLoss": false,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "noseMm": {
+      "meanDelta": -0.00023473850611982675,
+      "ci95": [
+        -0.016363961230321175,
+        0.01664114636850768
+      ],
+      "pImproves": 0.517,
+      "strictWin": false,
+      "strictLoss": false,
+      "n": 232,
+      "nResamples": 10000
+    },
+    "scan5023Mm": {
+      "meanDelta": 0.0015999325390519768,
+      "ci95": [
+        -0.026263739721014583,
+        0.032357149596872
+      ],
+      "pImproves": 0.4662,
+      "strictWin": false,
+      "strictLoss": false,
+      "n": 232,
+      "nResamples": 10000
+    }
+  },
+  "promoted": false
+}

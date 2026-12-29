@@ -1,0 +1,103 @@
+{
+  "track": "Track 5 \u2014 Uncalibrated Smartphone Radial Distortion (k1) & Off-Center Self-Calibration",
+  "elapsedSec": 6.53,
+  "regimes": {
+    "clean_RDF": {
+      "meanK1Est": 0.13094827586206897,
+      "stdK1Est": 0.15611378723864486,
+      "wholeRawMm": 11.462888185834062,
+      "wholeCalMm": 12.079559395025516,
+      "wholeCI": {
+        "meanDelta": 0.6166712091914539,
+        "ci95": [
+          0.43294109256360036,
+          0.8180013189798798
+        ],
+        "pImproves": 0.0,
+        "strictWin": false,
+        "strictLoss": true,
+        "n": 232,
+        "nResamples": 10000
+      },
+      "alarMaeRawMm": 2.1151702404022217,
+      "alarMaeCalMm": 2.123544454574585,
+      "alarCI": {
+        "meanDelta": 0.008374214172363281,
+        "ci95": [
+          -0.052112713764453755,
+          0.06791699754780735
+        ],
+        "pImproves": 0.3921,
+        "strictWin": false,
+        "strictLoss": false,
+        "n": 232,
+        "nResamples": 10000
+      }
+    },
+    "env_Selfie": {
+      "meanK1Est": 0.20086206896551723,
+      "stdK1Est": 0.10448204734024423,
+      "wholeRawMm": 12.540630757294853,
+      "wholeCalMm": 13.097117193813983,
+      "wholeCI": {
+        "meanDelta": 0.5564864365191295,
+        "ci95": [
+          0.46161043110849526,
+          0.6550002507223137
+        ],
+        "pImproves": 0.0,
+        "strictWin": false,
+        "strictLoss": true,
+        "n": 232,
+        "nResamples": 10000
+      },
+      "alarMaeRawMm": 2.646808385848999,
+      "alarMaeCalMm": 2.407377004623413,
+      "alarCI": {
+        "meanDelta": -0.2394312990122828,
+        "ci95": [
+          -0.30244208204335177,
+          -0.1759508852300973
+        ],
+        "pImproves": 1.0,
+        "strictWin": true,
+        "strictLoss": false,
+        "n": 232,
+        "nResamples": 10000
+      }
+    },
+    "wideOffCenter_k1m018": {
+      "meanK1Est": -0.22931034482758625,
+      "stdK1Est": 0.02796932241640505,
+      "wholeRawMm": 13.338961192759974,
+      "wholeCalMm": 12.615507833402733,
+      "wholeCI": {
+        "meanDelta": -0.723453359357242,
+        "ci95": [
+          -0.8208931647883406,
+          -0.6278693298327513
+        ],
+        "pImproves": 1.0,
+        "strictWin": true,
+        "strictLoss": false,
+        "n": 232,
+        "nResamples": 10000
+      },
+      "alarMaeRawMm": 1.9797663688659668,
+      "alarMaeCalMm": 2.8928401470184326,
+      "alarCI": {
+        "meanDelta": 0.9130738521444386,
+        "ci95": [
+          0.6671452020776683,
+          1.1543098486703016
+        ],
+        "pImproves": 0.0,
+        "strictWin": false,
+        "strictLoss": true,
+        "n": 232,
+        "nResamples": 10000
+      }
+    }
+  },
+  "promotedForWidePhone": false
+}
