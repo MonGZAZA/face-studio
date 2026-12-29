@@ -701,3 +701,14 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Falsification:** same-yaw candidate set with within-subject shuffled W153 quality weights must also be beaten; otherwise the image-quality weighting claim fails.
 - **Frozen method:** `exp(-abs(yaw_i-yaw_j)/20 degrees)`, log-Laplacian ROI quality mapped by within-subject 5th–95th percentiles to `[0.5,1.0]`, deterministic RGB SHA-256 ties; no scan or target input to selection.
 - **Gates:** 10,000 paired subject bootstrap; scan CI below zero against uniform and shuffled-quality null; whole/nose noninferiority +0.05 mm; separate `refRatio`/`baryRef`; zero flips; at least 90% of 6,960 possible slots detected. Dev-only; no locked/external cohort access. Protocol: [`W154_PROTOCOL.md`](W154_PROTOCOL.md).
+
+## W154 - Result (completed; strict gate failed)
+
+- Facility-minus-uniform exact scan RMS was -0.1539 mm [95% CI -0.3615,+0.0500]; the interval crossed zero. Facility-minus-shuffled-quality was -0.0428 mm [-0.1578,+0.0669], also inconclusive. Whole/nose noninferiority gates failed, both ratio CIs crossed zero, candidate support was 99.15%, and all 1,160 meshes retained zero flips.
+- Follow-up source audit found uniform selected a mean 3.02 distinct original photos (0/232 subjects had five), while facility and shuffled-quality had five for 230/232 and 229/232 subjects. Uniform comparison is source-diversity-confounded; the clean quality-weight contrast did not show a gain. No promotion. See [`W154_REPORT.md`](W154_REPORT.md).
+
+## W155 - DAViD normal-teacher input-contract feasibility (scout complete)
+
+- **Question:** is a public human normal teacher usable under exactly five uncalibrated RGB inputs, and is an exact compatible checkpoint already staged?
+- **Evidence so far:** Skullptor needs known camera parameters and its custom model is not redistributable; DAViD Base normal is MIT, single-image, and 428.42 MB. Independent camera-space normal predictions do not provide a common frame automatically. No payload downloaded.
+- **Next:** audit Colab staged paths, exact SHA/license, and a contract-compatible orientation mechanism before any inference or scan score. See [`LITERATURE_SCOUT_W155_2026-12-29.md`](LITERATURE_SCOUT_W155_2026-12-29.md).

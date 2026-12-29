@@ -36,17 +36,17 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w154_geometry_linked_selector_evaluation",
-    "status": "preregistered runner prepared and syntax-checked; pending Colab execution",
-    "protocol": "artifacts/agent2_research/W154_PROTOCOL.md",
-    "data": "RDF-232 30-slot synthetic fixed-photo development sweep plus existing geometric and 5,023-vertex scan caches; frozen facility selector and within-subject shuffled-quality null",
+    "id": "agent2_w155_david_normal_teacher_contract_feasibility",
+    "status": "W154 completed; official DAViD and Skullptor assets/contract scouted; next audit exact staged assets and five-view uncalibrated orientation path before any inference",
+    "protocol": "to be frozen after Colab asset/license/cache inventory and input-contract feasibility check",
+    "data": "no new cohort; reuse only existing RDF-232 development assets if feasible; no model or dataset downloaded in the scout",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Commit and push the W154 protocol and runner; run the fresh-session L4 smoke test if not already recorded; then execute W154 on the idle Colab L4, collect result/progress, audit all gates, and continue the next unmet mission gap.",
+  "next_action": "On Colab L4, audit whether an exact DAViD normal checkpoint or Skullptor asset is already staged, record size/hash/license, and test whether per-view normal outputs can be consistently oriented from exactly five uncalibrated RGB inputs. Do not use Skullptor camera extrinsics or nonredistributable custom weights. If the path fails, record the block and choose another Wave 7+ idea.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T06:04:33Z",
-    "bridge_wait": "Fresh-session smoke test passed on NVIDIA L4; CUDA available, 22.03 GB VRAM, BF16 72.4 TFLOPS, and required geometric/RGB/5,023-scan caches present.",
+    "observed_utc": "2026-12-29T06:15:43Z",
+    "bridge_wait": "W154 exact 5,023-vertex surface evaluation completed in 427.344 runner seconds (445.57 bridge seconds); source-photo diversity audit completed in 7.29 seconds. Both jobs exited 0 on L4.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -213,6 +213,7 @@
     "research/agent2_w149_ratio_sign_predictability.py",
     "research/agent2_w150_oof_routed_fusion.py",
     "research/agent2_w151_threshold_sensitivity.py",
+    "research/agent2_w154_source_view_support_audit.py",
     "research/run_cgf_v11_2_dev.py",
     "scripts/agent2_research/agent2_w101_transfer_w3_controls_to_v112.py",
     "scripts/agent2_research/agent2_w102_nonnasal_mean_transfer_v112.py",
@@ -266,8 +267,8 @@
   "last_colab_check": {
     "gpu": "NVIDIA L4",
     "vram_gb": 22.03,
-    "status": "idle after successful fresh-session smoke test",
-    "last_job_id": "20261229_060417_smoke_test",
+    "status": "idle",
+    "last_job_id": "20261229_061518_agent2_w154_source_view_support_audit",
     "last_job_exit_code": 0
   },
   "completed_experiments": [
@@ -1384,6 +1385,23 @@
         "artifacts/agent2_colab_explorer/agent2_w151_threshold_sensitivity_result.json"
       ],
       "result": "232 subjects; 0/1,160 flips. Threshold .50 routes 129 and scan -0.08088 mm [-0.14508,-0.02006] but both ratio CIs cross zero. Threshold .65 routes 41 and scan -0.02968 mm [-0.06823,+0.00115], both ratio CIs cross. Threshold .80 routes none and equals raw. No threshold selected; branch closed."
+    },
+    {
+      "id": "agent2_w154_geometry_linked_selector_evaluation",
+      "status": "completed on Colab L4; research gate failed; not promoted",
+      "job_id": "20261229_060520_agent2_w154_geometry_linked_selector_evaluation",
+      "exit_code": 0,
+      "gpu": "NVIDIA L4",
+      "runtime_sec": 427.344,
+      "subjects": 232,
+      "viewsPerArm": 5,
+      "evidence": [
+        "artifacts/agent2_research/W154_PROTOCOL.md",
+        "artifacts/agent2_research/W154_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w154_geometry_linked_selector_evaluation_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w154_source_view_support_audit.json"
+      ],
+      "result": "Facility-minus-uniform scan -0.1539 mm [CI -0.3615,+0.0500]; facility-minus-shuffled-quality -0.0428 mm [CI -0.1578,+0.0669]. Whole/nose gates fail, ratio CIs cross zero, support 99.15%, zero flips. Source diversity differs sharply for uniform (3.02 unique sources mean) versus facility/null (4.99); clean quality-weight contrast inconclusive."
     }
   ],
   "blockers": [],
@@ -1400,14 +1418,14 @@
   },
   "latest_literature_scout": {
     "date": "2026-12-29",
-    "file": "artifacts/agent2_research/LITERATURE_SCOUT_W145_2026-12-29.md",
+    "file": "artifacts/agent2_research/LITERATURE_SCOUT_W155_2026-12-29.md",
     "key_findings": [
-      "2026 conformal uncertainty calibration is relevant but general-scene and requires calibration/exchangeability assumptions.",
-      "Recent active view-selection papers are not face-surface validation.",
-      "NoW has 20-subject public validation scans but is a single-image rigid-alignment challenge, not a direct five-view registered 5,023-vertex endpoint.",
-      "FaceScape is application-gated noncommercial research data with portrait publication limits; no application or download was made."
+      "Skullptor reports sparse-view normal-guided high-detail reconstruction but requires known camera parameters; its custom model was trained on private data and is not redistributable.",
+      "Skullptor code/model license is research-only copyleft, unsuitable for production promotion.",
+      "Microsoft DAViD has an MIT-licensed single-image human normal model; Base is listed at 428.42 MB. Independent view normals still need a contract-compatible common-orientation strategy.",
+      "No model or dataset was downloaded during this scout."
     ],
-    "effect_on_active_design": "W145 tests the unchanged W143 weighting rule against ten deterministic null permutations; no locked or external data are opened."
+    "effect_on_active_design": "W155 begins with a Colab staged-asset, hash/license, and uncalibrated orientation feasibility audit before deciding whether a DAViD teacher run is valid."
   },
   "latest_data_readiness_audit": {
     "experiment": "agent2_w152_public_data_readiness",
@@ -1426,5 +1444,18 @@
     "job_id": "20261229_054819_agent2_w153_submodular_yaw_coverage",
     "status": "completed on NVIDIA L4, exit 0",
     "result": "776/777 frames; facility minus W92 quantile K5 -4.3665 deg [-6.1926,-2.6450]; minus W123 -25.0976 deg [-27.6697,-22.9376]; minus random -21.9473 deg [-23.7298,-20.2211]. Mean remaining gap 256.83 deg. Coverage only."
+  },
+  "latest_w154": {
+    "job_id": "20261229_060520_agent2_w154_geometry_linked_selector_evaluation",
+    "source_view_audit_job_id": "20261229_061518_agent2_w154_source_view_support_audit",
+    "status": "completed on NVIDIA L4; research gate failed; not promoted",
+    "result": "facility-minus-uniform exact scan RMS -0.1539 mm [95% CI -0.3615,+0.0500]; facility-minus-shuffled-quality -0.0428 mm [-0.1578,+0.0669]. Whole and nose noninferiority gates failed; ratio CIs crossed zero; support 6,901/6,960; zero flips/1,160.",
+    "sourceDiversity": "uniform used mean 3.02 distinct source photos and 0/232 had five; facility 230/232 and shuffled-quality 229/232 had five. Uniform contrast is confounded by source diversity; the cleaner facility-vs-null contrast was inconclusive.",
+    "evidence": [
+      "artifacts/agent2_research/W154_PROTOCOL.md",
+      "artifacts/agent2_research/W154_REPORT.md",
+      "artifacts/agent2_colab_explorer/agent2_w154_geometry_linked_selector_evaluation_result.json",
+      "artifacts/agent2_colab_explorer/agent2_w154_source_view_support_audit.json"
+    ]
   }
 }
