@@ -43,6 +43,15 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Intervention:** keep the four raw-fusion 3D anchors exact; apply half the mean anchor correction to every first-ring template neighbor, then use the same topology guard. No scan or target enters the edit; no diffusion sweep.
 - **Evaluation:** W124 cached five-view fusions; 232 RDF-232 subjects; exact scan surface, both ratio APEs, whole/nose error; 10,000 paired subject bootstrap and zero-flip gate.
 - **Boundary:** development-only synthetic fixed-photo experiment. RDF-11 and established external scan cohorts remain unopened.
+- **Status:** completed on L4; strict gate failed on `baryRef` only.
+- **Completed on L4; gate failed only on `baryRef`:** candidate-minus-raw exact scan RMS was −1.3709 mm [95% CI −1.7032,−1.0504], `refRatio` APE −0.7783 pp [−1.3730,−0.1630], and `baryRef` APE −0.1783 pp [−0.6851,+0.3193]. Against W125 direct transfer, diffusion worsened scan RMS by 0.0289 mm [+0.0223,+0.0359]. Support 92.84%; zero flips over 2,320 meshes. Keep research-only; preserve the frozen gate. See [`W127_REPORT.md`](W127_REPORT.md).
+
+## W128 - Leave-one-anchor-out post-fusion attribution (preregistered)
+
+- **Question:** does any single transferred ratio anchor dominate the W125/W127 scan and ratio effects?
+- **Frozen arms:** four W77 local meshes, each copying raw 3D positions at exactly three of `[129, 358, 133, 362]`; compare with raw, local, and complete W125 transfer.
+- **Evaluation:** RDF-232, exact scan surface, whole/nose error, both ratio APEs, 10,000 paired subject bootstrap, same topology guard. No target input to edits, no arm selection.
+- **Boundary:** diagnostic only; RDF-11 and external cohorts remain unopened.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)

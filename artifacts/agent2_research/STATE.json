@@ -36,18 +36,18 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w127_one_ring_anchor_diffusion",
+    "id": "agent2_w128_anchor_leave_one_out_attribution",
     "status": "protocol frozen; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W127_PROTOCOL.md",
-    "script": "research/agent2_w127_one_ring_anchor_diffusion.py",
-    "data": "W124 cached RDF-232 five-view fusion outputs and existing exact scan cache",
+    "protocol": "artifacts/agent2_research/W128_PROTOCOL.md",
+    "script": "research/agent2_w128_anchor_leave_one_out_attribution.py",
+    "data": "W124 cached RDF-232 five-view fusion outputs and existing exact scan/support caches",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Run preregistered W127 one-ring diffusion of the post-fusion 3D anchor correction on cached RDF-232 fusions; score exact scan RMS, both ratio APEs, whole/nose error, topology and support on Colab L4.",
+  "next_action": "Run preregistered W128 four-arm leave-one-anchor-out attribution on Colab L4; compare all arms with raw, local, and full W125 transfer using exact scan surface, both ratio APEs, 10,000 paired subject bootstrap, and zero-flip gate. Do not select or promote an arm.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T02:47:28Z",
-    "bridge_wait": "W126 metric-definition audit completed on Colab Pro NVIDIA L4, exit 0. Across 232 RDF-232 subjects, the baryRef target ratio exceeded refRatio by mean +6.995% [CI +6.389,+7.602] in 217/232 subjects. Absolute target disagreement was not associated with W125 refRatio or baryRef gains (Spearman 0.075 and 0.060, both CIs cross zero). No candidate selection or locked/external cohort access.",
+    "observed_utc": "2026-12-29T02:54:48Z",
+    "bridge_wait": "W127 completed on Colab Pro NVIDIA L4, exit 0. On 232 RDF-232 subjects, ring diffusion improved exact scan RMS by 1.3709 mm vs raw [95% CI -1.7032,-1.0504], refRatio APE by 0.7783 pp [-1.3730,-0.1630], and baryRef APE by 0.1783 pp [-0.6851,+0.3193]. The strict gate failed only because baryRef CI crossed zero. Support 92.84%, zero flips over 2,320 meshes. Versus W125 direct transfer, diffusion worsened scan RMS by 0.0289 mm. No locked/external cohorts opened.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -130,7 +130,9 @@
     "artifacts/agent2_research/W125_REPORT.md",
     "artifacts/agent2_research/W126_PROTOCOL.md",
     "artifacts/agent2_research/W126_REPORT.md",
-    "artifacts/agent2_research/W127_PROTOCOL.md"
+    "artifacts/agent2_research/W127_PROTOCOL.md",
+    "artifacts/agent2_research/W127_REPORT.md",
+    "artifacts/agent2_research/W128_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -189,7 +191,8 @@
     "scripts/agent2_research/build_w124_soft_ratio_anchor.py",
     "research/agent2_w125_postfusion_ratio_anchor_transfer.py",
     "research/agent2_w126_ratio_target_disagreement_audit.py",
-    "research/agent2_w127_one_ring_anchor_diffusion.py"
+    "research/agent2_w127_one_ring_anchor_diffusion.py",
+    "research/agent2_w128_anchor_leave_one_out_attribution.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -199,6 +202,19 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w127_one_ring_anchor_diffusion",
+      "status": "completed on Colab L4; strict gate failed on baryRef only",
+      "job_id": "20261229_025309_agent2_w127_one_ring_anchor_diffusion",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W127_PROTOCOL.md",
+        "artifacts/agent2_research/W127_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w127_one_ring_anchor_diffusion_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w127_one_ring_anchor_diffusion_progress.json"
+      ],
+      "result": "On 232 RDF-232 subjects, ring diffusion improved exact scan RMS by 1.3709 mm vs raw [95% CI -1.7032,-1.0504], refRatio APE by 0.7783 pp [-1.3730,-0.1630], and baryRef APE by 0.1783 pp [-0.6851,+0.3193]. The strict gate failed only because baryRef CI crossed zero. Support 92.84%, zero flips over 2,320 meshes. Versus W125 direct transfer, diffusion worsened scan RMS by 0.0289 mm. No locked/external cohorts opened."
+    },
     {
       "id": "agent2_w126_ratio_target_disagreement_audit",
       "status": "completed on Colab L4; metric-definition diagnostic",
