@@ -601,3 +601,15 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Hypothesis:** if larger residual identifies a more informative distinct view, deterministic `exp(+r / median(r))` weights may improve fused surface accuracy. Normalize to mean one, clip once to [0.5,2.0], and compare with uniform and a within-subject permuted-weight null.
 - **Evaluation:** 232 RDF-232 subjects; exact 5,023-triangle scan RMS, whole/nose and both ratio APEs; 10,000 paired subject bootstrap; zero retained flips.
 - **Boundary:** fixed development test only. RDF-11 and external cohorts stay closed. See [`W143_PROTOCOL.md`](W143_PROTOCOL.md).
+
+
+## W143 - Upweighting cross-view-distinct landmark observations
+
+- **Completed on Colab L4; strict gate failed:** distinct-weighted minus raw scan RMS −0.1834 mm [95% CI −0.3192,−0.0524]; whole −0.1543 mm and nose −0.2188 mm; `refRatio` APE −0.2984 pp. `baryRef` APE +0.1332 pp [−0.1270,+0.3747] was inconclusive. Scan gain over the permuted-weight null was also inconclusive: −0.1220 mm [−0.2718,+0.0290]. Zero flips/696. See [`W143_REPORT.md`](W143_REPORT.md).
+
+## W144 - Distinct-view weighting with frozen ratio-anchor transfer (preregistered)
+
+- **Hypothesis:** W125's four-anchor post-fusion transfer can preserve W143's scan gain while preventing `baryRef` regression and resolving the permuted-null comparison.
+- **Frozen method:** recompute W143 weights and null, copy only raw-fusion vertices [129,358,133,362] into weighted and null meshes, then use the same topology guard.
+- **Evaluation:** compare to raw, W143 unanchored weighted, and anchored permuted null; exact 5,023-triangle scan RMS, whole/nose and both ratio APEs; 10,000 paired subject bootstrap; zero flips.
+- **Boundary:** RDF-232 development only; RDF-11 and external cohorts stay closed. See [`W144_PROTOCOL.md`](W144_PROTOCOL.md).
