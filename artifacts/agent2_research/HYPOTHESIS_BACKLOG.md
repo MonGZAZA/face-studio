@@ -590,3 +590,14 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Question:** does the frozen W141 normalized residual positively predict exact scan RMS for a mesh fused from that single RGB view, within each subject, and beat a fixed within-subject residual permutation?
 - **Frozen evaluation:** 232 subjects × five views; exact 5,023-triangle scan RMS; within-subject-centered Spearman; 10,000 paired subject-block bootstrap; fixed permutation seed 2026142; topology guard and zero-flip report. No weights or model fitting.
 - **Decision:** validate the proxy only if matched correlation and matched-minus-null CIs are both entirely above zero. Otherwise abandon this residual as an input-quality signal. RDF-11 and external cohorts remain closed. See [`W142_PROTOCOL.md`](W142_PROTOCOL.md).
+
+
+## W142 - Cross-view residual as a per-view surface-error signal
+
+- **Completed on Colab L4; residual penalty rejected:** within-subject-centered residual versus per-view exact scan RMS Spearman rho was −0.7064 [95% CI −0.7363,−0.6753]. The fixed permuted-residual null was +0.0663 [−0.0038,+0.1349]; matched-minus-null was −0.7727 [−0.8484,−0.6946]. All 1,160 guarded meshes retained zero flips. High residual marked lower-error single-view outputs, so it is not a reliability penalty. See [`W142_REPORT.md`](W142_REPORT.md).
+
+## W143 - Upweighting cross-view-distinct landmark observations (preregistered)
+
+- **Hypothesis:** if larger residual identifies a more informative distinct view, deterministic `exp(+r / median(r))` weights may improve fused surface accuracy. Normalize to mean one, clip once to [0.5,2.0], and compare with uniform and a within-subject permuted-weight null.
+- **Evaluation:** 232 RDF-232 subjects; exact 5,023-triangle scan RMS, whole/nose and both ratio APEs; 10,000 paired subject bootstrap; zero retained flips.
+- **Boundary:** fixed development test only. RDF-11 and external cohorts stay closed. See [`W143_PROTOCOL.md`](W143_PROTOCOL.md).

@@ -36,18 +36,18 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w142_crossview_residual_surface_error_association",
+    "id": "agent2_w143_upweight_crossview_distinct_views",
     "status": "protocol frozen; runner syntax-checked; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W142_PROTOCOL.md",
-    "script": "research/agent2_w142_crossview_residual_surface_error_association.py",
-    "data": "W124 RDF-232 five-view inputs and exact 5,023-triangle development scan metric",
+    "protocol": "artifacts/agent2_research/W143_PROTOCOL.md",
+    "script": "research/agent2_w143_upweight_crossview_distinct_views.py",
+    "data": "W124 RDF-232 raw five-view landmarks and dimensions; exact development scan evaluation only",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Run W142 exact scan diagnostic on Colab L4. If the frozen landmark residual does not predict per-view scan RMS beyond the within-subject permutation null, abandon it as a reliability proxy.",
+  "next_action": "Run W143 exactly as preregistered on idle Colab L4; preserve strict surface/ratio gates, shuffled-weight null, and zero-flip requirement.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T04:02:21Z",
-    "bridge_wait": "Protocol-faithful W141 rerun completed on Colab Pro NVIDIA L4, exit 0 in 98.752 seconds. Weight range 0.5-1.8805. No scan improvement over uniform (+0.0318 mm, CI [-0.0649,+0.1292]), refRatio worsened +0.3613 pp, nose worsened +0.0833 mm; no improvement over permuted null; 0 flips/696. Strict gate failed.",
+    "observed_utc": "2026-12-29T04:07:23Z",
+    "bridge_wait": "W142 completed on Colab Pro NVIDIA L4, exit 0 in 98.926 seconds. Within-subject-centered cross-view residual versus single-view exact scan RMS Spearman rho -0.7064 [CI -0.7363,-0.6753]; permuted residual rho +0.0663 [-0.0038,+0.1349]; matched-minus-null -0.7727 [-0.8484,-0.6946]. Zero flips/1160. Proxy-as-penalty rejected.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -160,7 +160,9 @@
     "artifacts/agent2_research/W140_REPORT.md",
     "artifacts/agent2_research/W141_PROTOCOL.md",
     "artifacts/agent2_research/W141_REPORT.md",
-    "artifacts/agent2_research/W142_PROTOCOL.md"
+    "artifacts/agent2_research/W142_PROTOCOL.md",
+    "artifacts/agent2_research/W142_REPORT.md",
+    "artifacts/agent2_research/W143_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -234,7 +236,8 @@
     "research/agent2_w139_fusion_input_signal_inventory.py",
     "research/agent2_w140_nested_fusion_input_schema.py",
     "research/agent2_w141_input_derived_crossview_reliability_weights.py",
-    "research/agent2_w142_crossview_residual_surface_error_association.py"
+    "research/agent2_w142_crossview_residual_surface_error_association.py",
+    "research/agent2_w143_upweight_crossview_distinct_views.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -244,6 +247,22 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w142_crossview_residual_surface_error_association",
+      "status": "completed on Colab L4; residual penalty proxy rejected",
+      "job_id": "20261229_040514_agent2_w142_crossview_residual_surface_error_association",
+      "exit_code": 0,
+      "gpu": "NVIDIA L4",
+      "runtime_sec": 98.926,
+      "subjects": 232,
+      "views": 1160,
+      "evidence": [
+        "artifacts/agent2_research/W142_PROTOCOL.md",
+        "artifacts/agent2_research/W142_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w142_crossview_residual_surface_error_association_result.json"
+      ],
+      "result": "Within-subject-centered residual-error Spearman -0.7064 [-0.7363,-0.6753]; fixed permutation null +0.0663 [-0.0038,+0.1349]; matched-minus-null -0.7727 [-0.8484,-0.6946]. Higher residual marked lower-error views; zero guarded flips."
+    },
     {
       "id": "agent2_w141_input_derived_crossview_reliability_weights",
       "status": "completed on Colab L4; strict gate failed; initial implementation deviation excluded",
