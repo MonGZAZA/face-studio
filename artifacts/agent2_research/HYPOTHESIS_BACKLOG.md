@@ -18,6 +18,7 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Comparisons:** raw, local strength 0%, new 25/50/75% blend levels, full W78 strength 100%, nonlocal, and subject-deranged residual null; paired 10,000-subject bootstrap CIs.
 - **Claim boundary:** development-only synthetic replay. No RDF-11 or established external scan cohorts, no handheld claim, no production change.
 - **Status:** protocol frozen; generated script syntax-checked; awaiting preregistration commit and Colab L4 run.
+- **Completed on L4; Pareto gate failed:** support was 1,077/1,160 slots (92.84%), and 3,016 meshes retained zero flips. The 25/50/75% blends improved scan RMS versus raw by 1.3688/1.3890/1.4012 mm and versus local by 0.0157/0.0358/0.0480 mm, but `refRatio` APE regressed significantly by +0.6537/+0.7689/+1.1985 pp. No strength passed the frozen gate. The initial job failed only in summary assembly; cache-only L4 scoring succeeded. See [`W124_REPORT.md`](W124_REPORT.md).
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 

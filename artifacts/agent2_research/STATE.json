@@ -35,19 +35,12 @@
     "geometry_gate": "zero triangle flips",
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
-  "active_experiment": {
-    "id": "agent2_w124_soft_ratio_anchor_sweep",
-    "status": "protocol frozen; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W124_PROTOCOL.md",
-    "script": "research/agent2_w124_soft_ratio_anchor_sweep.py",
-    "data": "RDF-232 synthetic fixed-photo trajectory; five-view reconstruction, development-only",
-    "locked_and_external_scan_cohorts_opened": false
-  },
-  "next_action": "Run preregistered W124 on Colab L4 and report the full soft ratio-anchor Pareto sweep against raw, W77 local, full W78 anchoring, and the shuffled null. Keep RDF-11 and external scan cohorts unopened.",
+  "active_experiment": null,
+  "next_action": "W124 rejected partial ratio-anchor preservation: all three strengths retained scan gains but failed the strict ratio-error gate. Keep the entire Pareto sweep frozen. Continue with a distinct development-only reconstruction signal hypothesis that does not repeat ratio-anchor strength tuning, image-quality ranking, or fixed-view selector sweeps; keep RDF-11 and established external scan cohorts unopened.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T02:04:52Z",
-    "bridge_wait": "W123 closed-loop yaw-gap guidance and its paired control bootstrap completed successfully on Colab Pro NVIDIA L4. 776/777 frames passed support. At five views guided-minus-quantile gap +20.73 deg [CI +17.20,+24.69], guided-minus-random +3.08 [+0.24,+6.25], quantile-minus-random -17.65 [-19.30,-15.98]. The preregistered fixed-rig guidance hypothesis failed; no reconstruction or physical-surface result.",
+    "observed_utc": "2026-12-29T02:34:54Z",
+    "bridge_wait": "W124 fused 13 arms across 232 RDF-232 subjects and the cache-only exact surface scorer completed on Colab Pro NVIDIA L4. Support 1077/1160 slots (92.84%), zero flips over 3016 meshes. All partial anchor strengths reduced exact scan RMS but failed the strict refRatio no-regression gate; the 25% arm had +0.6537 pp refRatio APE [CI +0.0448,+1.2801]. No RDF-11/external scan cohort or production file was used.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -124,7 +117,8 @@
     "artifacts/agent2_research/W122_REPORT.md",
     "artifacts/agent2_research/W123_PROTOCOL.md",
     "artifacts/agent2_research/W123_REPORT.md",
-    "artifacts/agent2_research/W124_PROTOCOL.md"
+    "artifacts/agent2_research/W124_PROTOCOL.md",
+    "artifacts/agent2_research/W124_REPORT.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -190,6 +184,21 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w124_soft_ratio_anchor_sweep",
+      "status": "completed on Colab L4; preregistered Pareto gate failed",
+      "job_id": "20261229_021921_agent2_w124_soft_ratio_anchor_sweep",
+      "score_job_id": "20261229_023253_agent2_w124_cached_surface_scoring",
+      "initial_job_exit_code": 1,
+      "scoring_job_exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W124_PROTOCOL.md",
+        "artifacts/agent2_research/W124_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w124_soft_ratio_anchor_sweep_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w124_soft_ratio_anchor_sweep_progress.json"
+      ],
+      "result": "The 25/50/75% blends improved exact scan RMS by 1.3688/1.3890/1.4012 mm versus raw and beat W77 local by 0.0157/0.0358/0.0480 mm, with zero flips. All three failed the strict ratio gate: refRatio APE regressed +0.6537/+0.7689/+1.1985 pp; 75% also significantly regressed baryRef. Development-only synthetic fixed-photo evidence; no locked or external cohort opened."
+    },
     {
       "id": "agent2_w123_closed_loop_yaw_gap_guidance",
       "status": "completed on Colab L4; preregistered hypothesis failed",
