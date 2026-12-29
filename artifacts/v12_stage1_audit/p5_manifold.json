@@ -1,0 +1,93 @@
+{
+  "pillar": "V",
+  "elapsedSec": 16.632776737213135,
+  "frontiers": [
+    {
+      "id": "F18",
+      "pillar": "V \u2014 Manifold, Symmetry & Diffeomorphism",
+      "name": "Bilateral O(3) Even/Odd Basis Decomposition",
+      "physicalSignal": "Clean midline slope: 0.751 -> 0.751",
+      "cleanDeltaWhole": 0.0006238181015540814,
+      "cleanDeltaNose": 0.0005675263959785987,
+      "cleanDelta5023": 0.0017358471864256366,
+      "ci95Whole": [
+        2.0570333661704228e-05,
+        0.0012146449037666977
+      ],
+      "ci95Nose": [
+        5.213682507646496e-05,
+        0.0010864462510778985
+      ],
+      "ci95Scan5023": [
+        0.0011082381523888686,
+        0.0023751640852926106
+      ],
+      "stressOrSlopeGain": "DeviatedNose asym slope: 0.606 -> 0.941",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real dW=+0.001 vs shuffled-parity=+0.000 mm",
+      "flips": 0,
+      "browserMsEst": 0.3,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F19",
+      "pillar": "V \u2014 Manifold, Symmetry & Diffeomorphism",
+      "name": "NIS-Calibrated Per-Subject SURE Shrinkage",
+      "physicalSignal": "Clean dW=+0.073 mm | d5023=+0.225 mm",
+      "cleanDeltaWhole": 0.07272054922991786,
+      "cleanDeltaNose": 0.07172618395295637,
+      "cleanDelta5023": 0.22536469366529893,
+      "ci95Whole": [
+        0.053472156951139715,
+        0.09303149796765425
+      ],
+      "ci95Nose": [
+        0.05223378720211572,
+        0.09253133522539303
+      ],
+      "ci95Scan5023": [
+        0.2026549145129734,
+        0.24926540030744568
+      ],
+      "stressOrSlopeGain": "vs fixed tau=0.05: dW=+0.073 mm CI95 [0.053, 0.093]",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real dW=+0.073 vs shuffled-variance=+0.066 mm",
+      "flips": 0,
+      "browserMsEst": 0.2,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F20",
+      "pillar": "V \u2014 Manifold, Symmetry & Diffeomorphism",
+      "name": "Differentiable Log-Det / Sym-Dirichlet Barrier",
+      "physicalSignal": "Exact 0 flips | mean shift=0.0000 mm | grad_finite=True",
+      "cleanDeltaWhole": -3.288532125538793e-08,
+      "cleanDeltaNose": 3.8280569273850016e-08,
+      "cleanDelta5023": 5.138331446154364e-08,
+      "ci95Whole": [
+        -7.399197282462285e-08,
+        7.19366402461611e-09
+      ],
+      "ci95Nose": [
+        -2.4663990941540948e-08,
+        9.968363005539466e-08
+      ],
+      "ci95Scan5023": [
+        1.9911034353848162e-08,
+        8.157101170770054e-08
+      ],
+      "stressOrSlopeGain": "Unbroken interior-point gradients=True vs post-hoc guard clipping",
+      "nullControlPassed": true,
+      "nullControlDetail": "Finite nonzero gradient=True; exact 0 flips asserted",
+      "flips": 0,
+      "browserMsEst": 0.2,
+      "browserKbEst": 0.0,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": ""
+    }
+  ]
+}

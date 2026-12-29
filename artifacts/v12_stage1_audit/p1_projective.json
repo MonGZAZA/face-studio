@@ -1,0 +1,122 @@
+{
+  "pillar": "I",
+  "elapsedSec": 83.06296944618225,
+  "frontiers": [
+    {
+      "id": "F01",
+      "pillar": "I \u2014 Projective & Lie Sync",
+      "name": "LTS Sim(3) Sync & S5 Karcher Mean",
+      "physicalSignal": "120-perm std: 0.1337 -> 6.15e-14 mm",
+      "cleanDeltaWhole": 0.13225332416337113,
+      "cleanDeltaNose": 0.21360540749697848,
+      "cleanDelta5023": 0.19936473719004927,
+      "ci95Whole": [
+        0.11418786906990512,
+        0.15078062620656243
+      ],
+      "ci95Nose": [
+        0.1930681165693135,
+        0.2362354940124627
+      ],
+      "ci95Scan5023": [
+        0.18251683392786772,
+        0.21657227647715602
+      ],
+      "stressOrSlopeGain": "k=1: -0.593 mm | k=2: -0.765 mm | permStd=6.15e-14 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "Karcher=7.267 vs random-weight null=7.259 mm; permStd=6.15e-14",
+      "flips": 0,
+      "browserMsEst": 1.8,
+      "browserKbEst": 0.0,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": "Order-invariant S5 Karcher mean with exact sum w_i log s_i = 0 gauge lock."
+    },
+    {
+      "id": "F02",
+      "pillar": "I \u2014 Projective & Lie Sync",
+      "name": "Anisotropic Contour-Tangent 2x2 Precision",
+      "physicalSignal": "Stage-1 delta=+0.273 mm vs iso",
+      "cleanDeltaWhole": 0.04645945902528434,
+      "cleanDeltaNose": 0.12856936223548035,
+      "cleanDelta5023": 0.07920139372862618,
+      "ci95Whole": [
+        0.02045516220146212,
+        0.07239959740947033
+      ],
+      "ci95Nose": [
+        0.08074923085755314,
+        0.17820418115448336
+      ],
+      "ci95Scan5023": [
+        0.046202244879356744,
+        0.11252808737857586
+      ],
+      "stressOrSlopeGain": "Stage-1 whole=+0.273 mm | shuffled=+0.164 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real S1=+0.273 mm vs shuffled-angle=+0.164 mm",
+      "flips": 0,
+      "browserMsEst": 2.4,
+      "browserKbEst": 3.6,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F03",
+      "pillar": "I \u2014 Projective & Lie Sync",
+      "name": "Pre-Unwarp Barrel-Only k1 / Principal-Point Self-Calib",
+      "physicalSignal": "Wide k1_hat=0.000 (true -0.20) | Clean k1_hat=0.000",
+      "cleanDeltaWhole": 3.3912987544618805e-08,
+      "cleanDeltaNose": -2.0296409212309738e-08,
+      "cleanDelta5023": 1.4772702907693798e-08,
+      "ci95Whole": [
+        -1.2331995470770474e-08,
+        8.118563684923895e-08
+      ],
+      "ci95Nose": [
+        -4.084973499692719e-08,
+        6.4229143075994894e-12
+      ],
+      "ci95Scan5023": [
+        -2.0553325784617458e-08,
+        5.138331446154364e-08
+      ],
+      "stressOrSlopeGain": "Wide-angle delta=+0.000 mm CI95 [-0.0, 0.0] | Clean FP=+0.000 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "k1 MAE=0.200 vs shuffled=0.200; clean FP drift=+0.000 mm",
+      "flips": 0,
+      "browserMsEst": 1.4,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": "Barrel-only constraint (k1 <= 0) eliminates clean-studio pincushion false positives."
+    },
+    {
+      "id": "F04",
+      "pillar": "I \u2014 Projective & Lie Sync",
+      "name": "Orthogonalized CMOS Rolling-Shutter Deshearing",
+      "physicalSignal": "RS recovery=-0.011 mm | Static drift=0.06457 mm",
+      "cleanDeltaWhole": -0.0011932952650662127,
+      "cleanDeltaNose": 0.0016800843436142493,
+      "cleanDelta5023": -0.011642880994698098,
+      "ci95Whole": [
+        -0.0027933415153930928,
+        0.0003999167475207092
+      ],
+      "ci95Nose": [
+        0.0009183002122003457,
+        0.002449432734785409
+      ],
+      "ci95Scan5023": [
+        -0.012708102641948339,
+        -0.010609070738327914
+      ],
+      "stressOrSlopeGain": "Env-RS delta=-0.011 mm | static drift=0.06457 mm | noseAsymEat=0.01165 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "RS des=7.282 vs shuffled-row=7.303 mm; asymEat=0.01165 mm",
+      "flips": 0,
+      "browserMsEst": 0.5,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    }
+  ]
+}

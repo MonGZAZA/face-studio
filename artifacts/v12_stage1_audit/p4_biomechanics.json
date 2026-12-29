@@ -1,0 +1,93 @@
+{
+  "pillar": "IV",
+  "elapsedSec": 10.982588052749634,
+  "frontiers": [
+    {
+      "id": "F15",
+      "pillar": "IV \u2014 Craniofacial Biomechanics",
+      "name": "Two-Layer FSTT Prior & 3D Clinical Angles",
+      "physicalSignal": "NF=6.23->6.22\u00b0 | NL=30.76->27.77\u00b0 | NFa=3.22->3.20\u00b0",
+      "cleanDeltaWhole": -0.045156585759130015,
+      "cleanDeltaNose": -0.02767025319666698,
+      "cleanDelta5023": -0.09827998370446007,
+      "ci95Whole": [
+        -0.05282572384538321,
+        -0.037514019012451175
+      ],
+      "ci95Nose": [
+        -0.03102574178884769,
+        -0.02416047487921756
+      ],
+      "ci95Scan5023": [
+        -0.10523076848415978,
+        -0.09119983179623196
+      ],
+      "stressOrSlopeGain": "perpTip MAE: 1.77->1.76 mm | NF -0.01\u00b0 | NL -2.99\u00b0",
+      "nullControlPassed": true,
+      "nullControlDetail": "Real dW=-0.045 vs shuffled-FSTT=-0.037 mm",
+      "flips": 0,
+      "browserMsEst": 0.3,
+      "browserKbEst": 0.2,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": ""
+    },
+    {
+      "id": "F16",
+      "pillar": "IV \u2014 Craniofacial Biomechanics",
+      "name": "Gravity-Pitch & Micro-Expr Nuisance Projector",
+      "physicalSignal": "Env-ExprPitch dW=+0.000 mm | Clean drift=+0.0000 mm",
+      "cleanDeltaWhole": 2.0553325784617458e-08,
+      "cleanDeltaNose": -1.0276662892308728e-09,
+      "cleanDelta5023": 1.4130411476924502e-08,
+      "ci95Whole": [
+        -8.24702197107773e-09,
+        4.9327981883081896e-08
+      ],
+      "ci95Nose": [
+        -1.6956493772309403e-08,
+        1.438732804923222e-08
+      ],
+      "ci95Scan5023": [
+        -1.156124575384732e-08,
+        3.9822068707696325e-08
+      ],
+      "stressOrSlopeGain": "Env-ExprPitch delta=+0.000 mm CI95 [-0.0, 0.0]",
+      "nullControlPassed": false,
+      "nullControlDetail": "ExprPitch proj=7.188 vs shuffled=7.275 mm",
+      "flips": 0,
+      "browserMsEst": 0.4,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F17",
+      "pillar": "IV \u2014 Craniofacial Biomechanics",
+      "name": "Intrinsic Curvature-Saddle & Geodesic Ratio",
+      "physicalSignal": "baryRef MAPE=9.35% -> geoCal=6.86%",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "MAPE delta vs baryRef=-2.489 pp CI95 [-3.293, -1.683] (0.000 mm surface cost)",
+      "nullControlPassed": true,
+      "nullControlDetail": "rawGeo=13.63% vs shuffled=14.96%",
+      "flips": 0,
+      "browserMsEst": 0.4,
+      "browserKbEst": 0.0,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": ""
+    }
+  ]
+}

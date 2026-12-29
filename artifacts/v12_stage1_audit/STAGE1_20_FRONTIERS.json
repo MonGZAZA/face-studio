@@ -1,0 +1,640 @@
+{
+  "generatedUtc": "2026-12-29T14:21:31.913394+00:00",
+  "anchor": {
+    "anchorName": "Anchor-v11-Clean",
+    "device": "cuda",
+    "nSubjects": 232,
+    "folds": 5,
+    "seed": 20261229,
+    "elapsedSec": 163.3105297088623,
+    "flips": 0,
+    "stage1WholeMm": 8.927923202514648,
+    "stage1NoseMm": 4.167552471160889,
+    "wholeMm": 5.4748687744140625,
+    "noseMm": 2.165905237197876,
+    "scan5023Mm": 4.450052613713618,
+    "refRatioMape": 9.785592054400938,
+    "baryRefMape": 9.345040286769043,
+    "tgtRatioMape": 4.497977843675221,
+    "tipSlope": 0.3336403965950012,
+    "alarSlope": 0.7717872858047485,
+    "perpTipSlope": 0.1366744488477707,
+    "perpTipMaeMm": 1.774462342262268,
+    "clinicalAngles": {
+      "nasofrontalMaeDeg": 6.23279333114624,
+      "nasolabialMaeDeg": 30.756553649902344,
+      "nasofacialMaeDeg": 3.224539279937744,
+      "dorsalLinearityMaeMm": 0.42908424139022827,
+      "dorsalLinearityMaeDeg": 0.7605551481246948
+    },
+    "asymmetry": {
+      "midlineDevSlope": 0.7511693835258484,
+      "midlineDevMaeMm": 0.772034227848053,
+      "alarAsymSlope": 0.2692645192146301,
+      "alarAsymMaeMm": 1.5978325605392456
+    },
+    "perm120View0StdMm": 0.13393096858039208,
+    "meanAlphaNull": 0.9808076620101929,
+    "meanAlphaGauge": 0.9864597916603088,
+    "meanGWild": 0.05561748147010803
+  },
+  "pillarElapsedSec": {
+    "I": 83.06,
+    "II": 27.71,
+    "III": 3.55,
+    "IV": 10.98,
+    "V": 16.63
+  },
+  "totalFlips": 0,
+  "leakageSelfCheck": {
+    "passed": true,
+    "hits": []
+  },
+  "counts": {
+    "total": 20,
+    "promote": 5,
+    "prune": 15
+  },
+  "frontiersRanked": [
+    {
+      "id": "F15",
+      "pillar": "IV \u2014 Craniofacial Biomechanics",
+      "name": "Two-Layer FSTT Prior & 3D Clinical Angles",
+      "physicalSignal": "NF=6.23->6.22\u00b0 | NL=30.76->27.77\u00b0 | NFa=3.22->3.20\u00b0",
+      "cleanDeltaWhole": -0.045156585759130015,
+      "cleanDeltaNose": -0.02767025319666698,
+      "cleanDelta5023": -0.09827998370446007,
+      "ci95Whole": [
+        -0.05282572384538321,
+        -0.037514019012451175
+      ],
+      "ci95Nose": [
+        -0.03102574178884769,
+        -0.02416047487921756
+      ],
+      "ci95Scan5023": [
+        -0.10523076848415978,
+        -0.09119983179623196
+      ],
+      "stressOrSlopeGain": "perpTip MAE: 1.77->1.76 mm | NF -0.01\u00b0 | NL -2.99\u00b0",
+      "nullControlPassed": true,
+      "nullControlDetail": "Real dW=-0.045 vs shuffled-FSTT=-0.037 mm",
+      "flips": 0,
+      "browserMsEst": 0.3,
+      "browserKbEst": 0.2,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": ""
+    },
+    {
+      "id": "F06",
+      "pillar": "II \u2014 Differential Geometry",
+      "name": "Interior-Only Hinge Willmore Bending Energy",
+      "physicalSignal": "Apex Z MAE: Lap=1.79 mm vs Willmore=1.82 mm",
+      "cleanDeltaWhole": -0.003243524452735638,
+      "cleanDeltaNose": -0.005749980180427946,
+      "cleanDelta5023": -0.0009944039429056234,
+      "ci95Whole": [
+        -0.003585974769345645,
+        -0.0029022804878909014
+      ],
+      "ci95Nose": [
+        -0.00616882017588821,
+        -0.005334809383955495
+      ],
+      "ci95Scan5023": [
+        -0.0013052777322972641,
+        -0.0006869695117247516
+      ],
+      "stressOrSlopeGain": "tipSlope delta=+0.003 | boundary verts masked=72",
+      "nullControlPassed": true,
+      "nullControlDetail": "Real d5023=-0.001 mm vs shuffled-mask=-0.000 mm",
+      "flips": 0,
+      "browserMsEst": 0.8,
+      "browserKbEst": 0.0,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": ""
+    },
+    {
+      "id": "F20",
+      "pillar": "V \u2014 Manifold, Symmetry & Diffeomorphism",
+      "name": "Differentiable Log-Det / Sym-Dirichlet Barrier",
+      "physicalSignal": "Exact 0 flips | mean shift=0.0000 mm | grad_finite=True",
+      "cleanDeltaWhole": -3.288532125538793e-08,
+      "cleanDeltaNose": 3.8280569273850016e-08,
+      "cleanDelta5023": 5.138331446154364e-08,
+      "ci95Whole": [
+        -7.399197282462285e-08,
+        7.19366402461611e-09
+      ],
+      "ci95Nose": [
+        -2.4663990941540948e-08,
+        9.968363005539466e-08
+      ],
+      "ci95Scan5023": [
+        1.9911034353848162e-08,
+        8.157101170770054e-08
+      ],
+      "stressOrSlopeGain": "Unbroken interior-point gradients=True vs post-hoc guard clipping",
+      "nullControlPassed": true,
+      "nullControlDetail": "Finite nonzero gradient=True; exact 0 flips asserted",
+      "flips": 0,
+      "browserMsEst": 0.2,
+      "browserKbEst": 0.0,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": ""
+    },
+    {
+      "id": "F17",
+      "pillar": "IV \u2014 Craniofacial Biomechanics",
+      "name": "Intrinsic Curvature-Saddle & Geodesic Ratio",
+      "physicalSignal": "baryRef MAPE=9.35% -> geoCal=6.86%",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "MAPE delta vs baryRef=-2.489 pp CI95 [-3.293, -1.683] (0.000 mm surface cost)",
+      "nullControlPassed": true,
+      "nullControlDetail": "rawGeo=13.63% vs shuffled=14.96%",
+      "flips": 0,
+      "browserMsEst": 0.4,
+      "browserKbEst": 0.0,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": ""
+    },
+    {
+      "id": "F01",
+      "pillar": "I \u2014 Projective & Lie Sync",
+      "name": "LTS Sim(3) Sync & S5 Karcher Mean",
+      "physicalSignal": "120-perm std: 0.1337 -> 6.15e-14 mm",
+      "cleanDeltaWhole": 0.13225332416337113,
+      "cleanDeltaNose": 0.21360540749697848,
+      "cleanDelta5023": 0.19936473719004927,
+      "ci95Whole": [
+        0.11418786906990512,
+        0.15078062620656243
+      ],
+      "ci95Nose": [
+        0.1930681165693135,
+        0.2362354940124627
+      ],
+      "ci95Scan5023": [
+        0.18251683392786772,
+        0.21657227647715602
+      ],
+      "stressOrSlopeGain": "k=1: -0.593 mm | k=2: -0.765 mm | permStd=6.15e-14 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "Karcher=7.267 vs random-weight null=7.259 mm; permStd=6.15e-14",
+      "flips": 0,
+      "browserMsEst": 1.8,
+      "browserKbEst": 0.0,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": "Order-invariant S5 Karcher mean with exact sum w_i log s_i = 0 gauge lock."
+    },
+    {
+      "id": "F04",
+      "pillar": "I \u2014 Projective & Lie Sync",
+      "name": "Orthogonalized CMOS Rolling-Shutter Deshearing",
+      "physicalSignal": "RS recovery=-0.011 mm | Static drift=0.06457 mm",
+      "cleanDeltaWhole": -0.0011932952650662127,
+      "cleanDeltaNose": 0.0016800843436142493,
+      "cleanDelta5023": -0.011642880994698098,
+      "ci95Whole": [
+        -0.0027933415153930928,
+        0.0003999167475207092
+      ],
+      "ci95Nose": [
+        0.0009183002122003457,
+        0.002449432734785409
+      ],
+      "ci95Scan5023": [
+        -0.012708102641948339,
+        -0.010609070738327914
+      ],
+      "stressOrSlopeGain": "Env-RS delta=-0.011 mm | static drift=0.06457 mm | noseAsymEat=0.01165 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "RS des=7.282 vs shuffled-row=7.303 mm; asymEat=0.01165 mm",
+      "flips": 0,
+      "browserMsEst": 0.5,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F09",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "ISP LTM & Unsharp-Halo Weber De-Rendering",
+      "physicalSignal": "Nose n_z RMSE: ISP=0.0716 -> Weber=0.0765",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Normal n_z RMSE delta=+0.0049 CI95 [0.0026, 0.0074] | has_rgb=0=0.00000",
+      "nullControlPassed": true,
+      "nullControlDetail": "Weber=0.0765 vs shuffled=0.0942",
+      "flips": 0,
+      "browserMsEst": 0.8,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F10",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "Linearized Blue-vs-Red SSS Curvature/Normal",
+      "physicalSignal": "Nose H_k RMSE clean: gray=0.0799 -> SSS=0.0884",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Clean dH=+0.0085 | Harsh dH=+0.0094 (detached 0.000 mm surface cost)",
+      "nullControlPassed": true,
+      "nullControlDetail": "SSS=0.0884 vs shuffled-channel=0.1173",
+      "flips": 0,
+      "browserMsEst": 1.2,
+      "browserKbEst": 24.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F11",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "Grazing 1/cos Vellus Asperity Rim Stripper",
+      "physicalSignal": "corr(1/cos, linear lum)=+0.1521 (shuf=-0.0019)",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Normal n_z RMSE delta=+0.0001 CI95 [-0.0002, 0.0004]",
+      "nullControlPassed": false,
+      "nullControlDetail": "corr real=+0.1521 vs shuf=-0.0019; dRMSE=+0.0001",
+      "flips": 0,
+      "browserMsEst": 0.3,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F12",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "Nasal Cast-Shadow Sundial & Nostril AO",
+      "physicalSignal": "tip_proj MAE: base=1.89 -> clean=1.83 mm (harsh=1.85)",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Detached tipSlope: 0.237 -> 0.269 (harsh 0.285) | MAE -0.064 mm",
+      "nullControlPassed": true,
+      "nullControlDetail": "Clean MAE=1.828 vs shuffled-shadow=1.903 mm",
+      "flips": 0,
+      "browserMsEst": 0.5,
+      "browserKbEst": 0.1,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": "Strictly detached clinical readout (0.000 mm surface cost)."
+    },
+    {
+      "id": "F13",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "Concave Two-Bounce R/B Interreflection",
+      "physicalSignal": "refRatio MAPE: base=7.07% -> RB=7.08%",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "refRatio MAPE delta=+0.008 pp CI95 [-0.138, 0.158]",
+      "nullControlPassed": true,
+      "nullControlDetail": "RB MAPE=7.082% vs shuffled=7.185%",
+      "flips": 0,
+      "browserMsEst": 0.3,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F14",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "3D Eyeball 12mm Rotation-Center Gaze Stabilizer",
+      "physicalSignal": "UNAVAILABLE_IN_CACHE (iris keys=['tr_hvid_px', 'tr_ipd_est_mm', 'tr_iris_conf', 'tr_pupil_ipd_px', 'tr_sids']; no 2D pupil-offset/gaze vector staged)",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Scalar HVID already pruned in v10; 2D gaze-offset vectors absent locally & on Drive",
+      "nullControlPassed": false,
+      "nullControlDetail": "Cannot falsify without staged per-view iris-center offsets (zero fabrication)",
+      "flips": 0,
+      "browserMsEst": 0.2,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": "Honest data-availability audit: requires raw full-res 478 iris center coords."
+    },
+    {
+      "id": "F16",
+      "pillar": "IV \u2014 Craniofacial Biomechanics",
+      "name": "Gravity-Pitch & Micro-Expr Nuisance Projector",
+      "physicalSignal": "Env-ExprPitch dW=+0.000 mm | Clean drift=+0.0000 mm",
+      "cleanDeltaWhole": 2.0553325784617458e-08,
+      "cleanDeltaNose": -1.0276662892308728e-09,
+      "cleanDelta5023": 1.4130411476924502e-08,
+      "ci95Whole": [
+        -8.24702197107773e-09,
+        4.9327981883081896e-08
+      ],
+      "ci95Nose": [
+        -1.6956493772309403e-08,
+        1.438732804923222e-08
+      ],
+      "ci95Scan5023": [
+        -1.156124575384732e-08,
+        3.9822068707696325e-08
+      ],
+      "stressOrSlopeGain": "Env-ExprPitch delta=+0.000 mm CI95 [-0.0, 0.0]",
+      "nullControlPassed": false,
+      "nullControlDetail": "ExprPitch proj=7.188 vs shuffled=7.275 mm",
+      "flips": 0,
+      "browserMsEst": 0.4,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F03",
+      "pillar": "I \u2014 Projective & Lie Sync",
+      "name": "Pre-Unwarp Barrel-Only k1 / Principal-Point Self-Calib",
+      "physicalSignal": "Wide k1_hat=0.000 (true -0.20) | Clean k1_hat=0.000",
+      "cleanDeltaWhole": 3.3912987544618805e-08,
+      "cleanDeltaNose": -2.0296409212309738e-08,
+      "cleanDelta5023": 1.4772702907693798e-08,
+      "ci95Whole": [
+        -1.2331995470770474e-08,
+        8.118563684923895e-08
+      ],
+      "ci95Nose": [
+        -4.084973499692719e-08,
+        6.4229143075994894e-12
+      ],
+      "ci95Scan5023": [
+        -2.0553325784617458e-08,
+        5.138331446154364e-08
+      ],
+      "stressOrSlopeGain": "Wide-angle delta=+0.000 mm CI95 [-0.0, 0.0] | Clean FP=+0.000 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "k1 MAE=0.200 vs shuffled=0.200; clean FP drift=+0.000 mm",
+      "flips": 0,
+      "browserMsEst": 1.4,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": "Barrel-only constraint (k1 <= 0) eliminates clean-studio pincushion false positives."
+    },
+    {
+      "id": "F18",
+      "pillar": "V \u2014 Manifold, Symmetry & Diffeomorphism",
+      "name": "Bilateral O(3) Even/Odd Basis Decomposition",
+      "physicalSignal": "Clean midline slope: 0.751 -> 0.751",
+      "cleanDeltaWhole": 0.0006238181015540814,
+      "cleanDeltaNose": 0.0005675263959785987,
+      "cleanDelta5023": 0.0017358471864256366,
+      "ci95Whole": [
+        2.0570333661704228e-05,
+        0.0012146449037666977
+      ],
+      "ci95Nose": [
+        5.213682507646496e-05,
+        0.0010864462510778985
+      ],
+      "ci95Scan5023": [
+        0.0011082381523888686,
+        0.0023751640852926106
+      ],
+      "stressOrSlopeGain": "DeviatedNose asym slope: 0.606 -> 0.941",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real dW=+0.001 vs shuffled-parity=+0.000 mm",
+      "flips": 0,
+      "browserMsEst": 0.3,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F07",
+      "pillar": "II \u2014 Differential Geometry",
+      "name": "Weak-Perspective Trifocal Rim Curve Transfer",
+      "physicalSignal": "Mean nose edge mag=0.168 | has_rgb=0 diff=0.00000 mm",
+      "cleanDeltaWhole": 0.0007666852967492465,
+      "cleanDeltaNose": 0.012277594671167177,
+      "cleanDelta5023": 0.0012662730597216509,
+      "ci95Whole": [
+        0.00030224390071013874,
+        0.001239181926538204
+      ],
+      "ci95Nose": [
+        0.006967338373691871,
+        0.017805703761505667
+      ],
+      "ci95Scan5023": [
+        0.0007409605293952186,
+        0.0018040127731088933
+      ],
+      "stressOrSlopeGain": "Real dNose=+0.012 mm | has_rgb=0 fallback exact 0.00000 mm",
+      "nullControlPassed": true,
+      "nullControlDetail": "Real dNose=+0.012 vs shuffled-edge=+0.016 mm",
+      "flips": 0,
+      "browserMsEst": 1.1,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F05",
+      "pillar": "II \u2014 Differential Geometry",
+      "name": "Koenderink Apparent-Contour Horizon-Sliding",
+      "physicalSignal": "Nose grazing err=7.36 mm | tipSlide=+14.83 | alaSlide=+1.74 mm",
+      "cleanDeltaWhole": 0.014447982968955204,
+      "cleanDeltaNose": 0.1616948475611621,
+      "cleanDelta5023": -0.14937847403102908,
+      "ci95Whole": [
+        0.00032921240761362363,
+        0.02826363917054801
+      ],
+      "ci95Nose": [
+        0.1365503816383666,
+        0.18662035406791957
+      ],
+      "ci95Scan5023": [
+        -0.1630359416634872,
+        -0.13588168109156964
+      ],
+      "stressOrSlopeGain": "tipSlope delta=+0.008 | zero-mean centered OOF (no b_reg double-sub)",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real dW=+0.014 mm vs shuffled-incidence=+0.005 mm",
+      "flips": 0,
+      "browserMsEst": 0.7,
+      "browserKbEst": 0.4,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F02",
+      "pillar": "I \u2014 Projective & Lie Sync",
+      "name": "Anisotropic Contour-Tangent 2x2 Precision",
+      "physicalSignal": "Stage-1 delta=+0.273 mm vs iso",
+      "cleanDeltaWhole": 0.04645945902528434,
+      "cleanDeltaNose": 0.12856936223548035,
+      "cleanDelta5023": 0.07920139372862618,
+      "ci95Whole": [
+        0.02045516220146212,
+        0.07239959740947033
+      ],
+      "ci95Nose": [
+        0.08074923085755314,
+        0.17820418115448336
+      ],
+      "ci95Scan5023": [
+        0.046202244879356744,
+        0.11252808737857586
+      ],
+      "stressOrSlopeGain": "Stage-1 whole=+0.273 mm | shuffled=+0.164 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real S1=+0.273 mm vs shuffled-angle=+0.164 mm",
+      "flips": 0,
+      "browserMsEst": 2.4,
+      "browserKbEst": 3.6,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F08",
+      "pillar": "II \u2014 Differential Geometry",
+      "name": "Unrolled 3-Step GN + Linear Shading Azimuth",
+      "physicalSignal": "Clean dW=+0.061 mm | Selfie dW=+0.119 mm",
+      "cleanDeltaWhole": 0.06080373196766294,
+      "cleanDeltaNose": 0.02219349659722427,
+      "cleanDelta5023": 0.2795866639192762,
+      "ci95Whole": [
+        0.03941938288766762,
+        0.08297320779027609
+      ],
+      "ci95Nose": [
+        0.006657902922095924,
+        0.037879429911745005
+      ],
+      "ci95Scan5023": [
+        0.25998602512067764,
+        0.2995775851967006
+      ],
+      "stressOrSlopeGain": "Env-Selfie GN delta=+0.119 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real dW=+0.061 vs shuffled-shading=+0.059 mm",
+      "flips": 0,
+      "browserMsEst": 0.9,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F19",
+      "pillar": "V \u2014 Manifold, Symmetry & Diffeomorphism",
+      "name": "NIS-Calibrated Per-Subject SURE Shrinkage",
+      "physicalSignal": "Clean dW=+0.073 mm | d5023=+0.225 mm",
+      "cleanDeltaWhole": 0.07272054922991786,
+      "cleanDeltaNose": 0.07172618395295637,
+      "cleanDelta5023": 0.22536469366529893,
+      "ci95Whole": [
+        0.053472156951139715,
+        0.09303149796765425
+      ],
+      "ci95Nose": [
+        0.05223378720211572,
+        0.09253133522539303
+      ],
+      "ci95Scan5023": [
+        0.2026549145129734,
+        0.24926540030744568
+      ],
+      "stressOrSlopeGain": "vs fixed tau=0.05: dW=+0.073 mm CI95 [0.053, 0.093]",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real dW=+0.073 vs shuffled-variance=+0.066 mm",
+      "flips": 0,
+      "browserMsEst": 0.2,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    }
+  ]
+}

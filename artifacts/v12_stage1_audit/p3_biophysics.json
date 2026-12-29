@@ -1,0 +1,180 @@
+{
+  "pillar": "III",
+  "elapsedSec": 3.554980516433716,
+  "frontiers": [
+    {
+      "id": "F09",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "ISP LTM & Unsharp-Halo Weber De-Rendering",
+      "physicalSignal": "Nose n_z RMSE: ISP=0.0716 -> Weber=0.0765",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Normal n_z RMSE delta=+0.0049 CI95 [0.0026, 0.0074] | has_rgb=0=0.00000",
+      "nullControlPassed": true,
+      "nullControlDetail": "Weber=0.0765 vs shuffled=0.0942",
+      "flips": 0,
+      "browserMsEst": 0.8,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F10",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "Linearized Blue-vs-Red SSS Curvature/Normal",
+      "physicalSignal": "Nose H_k RMSE clean: gray=0.0799 -> SSS=0.0884",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Clean dH=+0.0085 | Harsh dH=+0.0094 (detached 0.000 mm surface cost)",
+      "nullControlPassed": true,
+      "nullControlDetail": "SSS=0.0884 vs shuffled-channel=0.1173",
+      "flips": 0,
+      "browserMsEst": 1.2,
+      "browserKbEst": 24.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F11",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "Grazing 1/cos Vellus Asperity Rim Stripper",
+      "physicalSignal": "corr(1/cos, linear lum)=+0.1521 (shuf=-0.0019)",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Normal n_z RMSE delta=+0.0001 CI95 [-0.0002, 0.0004]",
+      "nullControlPassed": false,
+      "nullControlDetail": "corr real=+0.1521 vs shuf=-0.0019; dRMSE=+0.0001",
+      "flips": 0,
+      "browserMsEst": 0.3,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F12",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "Nasal Cast-Shadow Sundial & Nostril AO",
+      "physicalSignal": "tip_proj MAE: base=1.89 -> clean=1.83 mm (harsh=1.85)",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Detached tipSlope: 0.237 -> 0.269 (harsh 0.285) | MAE -0.064 mm",
+      "nullControlPassed": true,
+      "nullControlDetail": "Clean MAE=1.828 vs shuffled-shadow=1.903 mm",
+      "flips": 0,
+      "browserMsEst": 0.5,
+      "browserKbEst": 0.1,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": "Strictly detached clinical readout (0.000 mm surface cost)."
+    },
+    {
+      "id": "F13",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "Concave Two-Bounce R/B Interreflection",
+      "physicalSignal": "refRatio MAPE: base=7.07% -> RB=7.08%",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "refRatio MAPE delta=+0.008 pp CI95 [-0.138, 0.158]",
+      "nullControlPassed": true,
+      "nullControlDetail": "RB MAPE=7.082% vs shuffled=7.185%",
+      "flips": 0,
+      "browserMsEst": 0.3,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F14",
+      "pillar": "III \u2014 Skin Biophysics & ISP",
+      "name": "3D Eyeball 12mm Rotation-Center Gaze Stabilizer",
+      "physicalSignal": "UNAVAILABLE_IN_CACHE (iris keys=['tr_hvid_px', 'tr_ipd_est_mm', 'tr_iris_conf', 'tr_pupil_ipd_px', 'tr_sids']; no 2D pupil-offset/gaze vector staged)",
+      "cleanDeltaWhole": 0.0,
+      "cleanDeltaNose": 0.0,
+      "cleanDelta5023": 0.0,
+      "ci95Whole": [
+        0.0,
+        0.0
+      ],
+      "ci95Nose": [
+        0.0,
+        0.0
+      ],
+      "ci95Scan5023": [
+        0.0,
+        0.0
+      ],
+      "stressOrSlopeGain": "Scalar HVID already pruned in v10; 2D gaze-offset vectors absent locally & on Drive",
+      "nullControlPassed": false,
+      "nullControlDetail": "Cannot falsify without staged per-view iris-center offsets (zero fabrication)",
+      "flips": 0,
+      "browserMsEst": 0.2,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": "Honest data-availability audit: requires raw full-res 478 iris center coords."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "pillar": "II",
+  "elapsedSec": 27.71284580230713,
+  "frontiers": [
+    {
+      "id": "F05",
+      "pillar": "II \u2014 Differential Geometry",
+      "name": "Koenderink Apparent-Contour Horizon-Sliding",
+      "physicalSignal": "Nose grazing err=7.36 mm | tipSlide=+14.83 | alaSlide=+1.74 mm",
+      "cleanDeltaWhole": 0.014447982968955204,
+      "cleanDeltaNose": 0.1616948475611621,
+      "cleanDelta5023": -0.14937847403102908,
+      "ci95Whole": [
+        0.00032921240761362363,
+        0.02826363917054801
+      ],
+      "ci95Nose": [
+        0.1365503816383666,
+        0.18662035406791957
+      ],
+      "ci95Scan5023": [
+        -0.1630359416634872,
+        -0.13588168109156964
+      ],
+      "stressOrSlopeGain": "tipSlope delta=+0.008 | zero-mean centered OOF (no b_reg double-sub)",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real dW=+0.014 mm vs shuffled-incidence=+0.005 mm",
+      "flips": 0,
+      "browserMsEst": 0.7,
+      "browserKbEst": 0.4,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F06",
+      "pillar": "II \u2014 Differential Geometry",
+      "name": "Interior-Only Hinge Willmore Bending Energy",
+      "physicalSignal": "Apex Z MAE: Lap=1.79 mm vs Willmore=1.82 mm",
+      "cleanDeltaWhole": -0.003243524452735638,
+      "cleanDeltaNose": -0.005749980180427946,
+      "cleanDelta5023": -0.0009944039429056234,
+      "ci95Whole": [
+        -0.003585974769345645,
+        -0.0029022804878909014
+      ],
+      "ci95Nose": [
+        -0.00616882017588821,
+        -0.005334809383955495
+      ],
+      "ci95Scan5023": [
+        -0.0013052777322972641,
+        -0.0006869695117247516
+      ],
+      "stressOrSlopeGain": "tipSlope delta=+0.003 | boundary verts masked=72",
+      "nullControlPassed": true,
+      "nullControlDetail": "Real d5023=-0.001 mm vs shuffled-mask=-0.000 mm",
+      "flips": 0,
+      "browserMsEst": 0.8,
+      "browserKbEst": 0.0,
+      "verdict": "PROMOTE TO STAGE II",
+      "notes": ""
+    },
+    {
+      "id": "F07",
+      "pillar": "II \u2014 Differential Geometry",
+      "name": "Weak-Perspective Trifocal Rim Curve Transfer",
+      "physicalSignal": "Mean nose edge mag=0.168 | has_rgb=0 diff=0.00000 mm",
+      "cleanDeltaWhole": 0.0007666852967492465,
+      "cleanDeltaNose": 0.012277594671167177,
+      "cleanDelta5023": 0.0012662730597216509,
+      "ci95Whole": [
+        0.00030224390071013874,
+        0.001239181926538204
+      ],
+      "ci95Nose": [
+        0.006967338373691871,
+        0.017805703761505667
+      ],
+      "ci95Scan5023": [
+        0.0007409605293952186,
+        0.0018040127731088933
+      ],
+      "stressOrSlopeGain": "Real dNose=+0.012 mm | has_rgb=0 fallback exact 0.00000 mm",
+      "nullControlPassed": true,
+      "nullControlDetail": "Real dNose=+0.012 vs shuffled-edge=+0.016 mm",
+      "flips": 0,
+      "browserMsEst": 1.1,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    },
+    {
+      "id": "F08",
+      "pillar": "II \u2014 Differential Geometry",
+      "name": "Unrolled 3-Step GN + Linear Shading Azimuth",
+      "physicalSignal": "Clean dW=+0.061 mm | Selfie dW=+0.119 mm",
+      "cleanDeltaWhole": 0.06080373196766294,
+      "cleanDeltaNose": 0.02219349659722427,
+      "cleanDelta5023": 0.2795866639192762,
+      "ci95Whole": [
+        0.03941938288766762,
+        0.08297320779027609
+      ],
+      "ci95Nose": [
+        0.006657902922095924,
+        0.037879429911745005
+      ],
+      "ci95Scan5023": [
+        0.25998602512067764,
+        0.2995775851967006
+      ],
+      "stressOrSlopeGain": "Env-Selfie GN delta=+0.119 mm",
+      "nullControlPassed": false,
+      "nullControlDetail": "Real dW=+0.061 vs shuffled-shading=+0.059 mm",
+      "flips": 0,
+      "browserMsEst": 0.9,
+      "browserKbEst": 0.0,
+      "verdict": "PRUNE (FALSIFIED)",
+      "notes": ""
+    }
+  ]
+}
