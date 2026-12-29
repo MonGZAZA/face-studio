@@ -126,3 +126,18 @@ W155 stage 1 is preregistered as one-image CUDA inference feasibility only. No m
 W155 DAViD Base one-image CUDA feasibility: passed on L4, finite 512x512 normal output, 1.280 s first call. This is not a reconstruction or normal-accuracy score. Model remained on Colab ephemeral storage. [`W155_REPORT.md`](W155_REPORT.md)
 
 W156 is preregistered to test landmark-pose canonical normal consistency against raw and shuffled-rotation controls; no scan endpoint. [`W156_PROTOCOL.md`](W156_PROTOCOL.md)
+
+
+## W155 - DAViD runtime feasibility (not a geometry leaderboard row)
+
+Official DAViD Base: one-image CUDA inference passed on Colab L4; finite normal tensor, 1.280 s first call. Model remained on Colab ephemeral storage. No accuracy claim. [`W155_REPORT.md`](W155_REPORT.md)
+
+## W156 - DAViD pose-normal consistency (failed; conditional axis convention)
+
+| Method | Mean angular disagreement | Paired contrast, 95% CI | Subjects / support | Gate | Evidence |
+|---|---:|---:|---:|---|---|
+| Raw camera-frame normals | 40.448° | — | 232; all five photos and 468 samples | Reference | [`W156_REPORT.md`](W156_REPORT.md) |
+| Landmark-pose canonicalized | 68.327° | +9.155° vs shuffled [+8.512,+9.790]; +27.879° vs raw [+27.309,+28.443] | 232; 10,000 bootstrap draws | Failed; more disagreement, and axis mapping is unverified | [`W156_REPORT.md`](W156_REPORT.md) |
+| Shuffled landmark rotations | 59.171° | — | 232; paired by subject | Null control | [`W156_REPORT.md`](W156_REPORT.md) |
+
+W157 official source audit found DAViD does not define an output coordinate contract sufficient to resolve the assumed mapping. No scan evaluation or promotion. [`W157_REPORT.md`](W157_REPORT.md)

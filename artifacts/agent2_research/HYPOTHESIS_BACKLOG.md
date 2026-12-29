@@ -707,22 +707,16 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - Facility-minus-uniform exact scan RMS was -0.1539 mm [95% CI -0.3615,+0.0500]; the interval crossed zero. Facility-minus-shuffled-quality was -0.0428 mm [-0.1578,+0.0669], also inconclusive. Whole/nose noninferiority gates failed, both ratio CIs crossed zero, candidate support was 99.15%, and all 1,160 meshes retained zero flips.
 - Follow-up source audit found uniform selected a mean 3.02 distinct original photos (0/232 subjects had five), while facility and shuffled-quality had five for 230/232 and 229/232 subjects. Uniform comparison is source-diversity-confounded; the clean quality-weight contrast did not show a gain. No promotion. See [`W154_REPORT.md`](W154_REPORT.md).
 
-## W155 - DAViD normal-teacher input-contract feasibility (scout complete)
+## W155 - DAViD normal-teacher inference feasibility (passed; no accuracy claim)
 
-- **Question:** is a public human normal teacher usable under exactly five uncalibrated RGB inputs, and is an exact compatible checkpoint already staged?
-- **Evidence so far:** Skullptor needs known camera parameters and its custom model is not redistributable; DAViD Base normal is MIT, single-image, and 428.42 MB. Independent camera-space normal predictions do not provide a common frame automatically. No payload downloaded.
-- **Next:** audit Colab staged paths, exact SHA/license, and a contract-compatible orientation mechanism before any inference or scan score. See [`LITERATURE_SCOUT_W155_2026-12-29.md`](LITERATURE_SCOUT_W155_2026-12-29.md).
+- Official Microsoft DAViD Base was checksum-verified and ran one RGB image on the Colab L4 with ONNX Runtime GPU 1.30.0. The 449,232,211-byte model stayed on Colab ephemeral storage. One finite `(1,3,512,512)` result and 1.280 s first-call latency establish runtime feasibility only. See [`W155_REPORT.md`](W155_REPORT.md).
 
-- **W155 asset audit:** Colab L4 found no DAViD/Skullptor checkpoint in bounded existing roots (0 matches); no download. Face Studio fusion exposes a per-view landmark-derived rotation that may support canonical normal orientation, but DAViD axes and GPU runtime remain unverified. Next is a bounded official DAViD Base pilot in Colab; no scan claim before a frozen protocol.
+## W156 - Five-view landmark-pose DAViD normal consistency (failed under explicit axis assumption)
 
-- **W155 stage 1 preregistration:** on Colab L4, download official Microsoft DAViD Base only to ephemeral workspace; require a recorded SHA-256/size, CUDAExecutionProvider, finite `(1,3,512,512)` output for one existing RDF-232 RGB image. Collect a small JSON only. This proves runtime feasibility, not normal accuracy. Follow-up multi-view orientation/scan protocol is gated separately. See [`W155_PROTOCOL.md`](W155_PROTOCOL.md).
+- 232 RDF-232 development identities, each with five detected distinct source photos and 468 valid landmark samples per view. Normalized landmarks were passed to the Face Studio fusion API. No scan targets or locked/external cohorts were opened.
+- Raw disagreement was 40.448°, pose-canonicalized 68.327°, and shuffled-rotation 59.171°. Canonicalized-minus-shuffled was +9.155° [95% CI +8.512,+9.790]; canonicalized-minus-raw was +27.879° [+27.309,+28.443], using 10,000 paired subject bootstraps. Gate failed. See [`W156_REPORT.md`](W156_REPORT.md).
+- DAViD's output axis convention was not documented. The tested `diag(1,-1,-1)` conversion was an assumption, so this result is conditional and says nothing about normal accuracy. Do not tune alternate axes on the same RDF-232 cohort.
 
-## W155 - Result (inference feasibility passed)
+## W157 - Official DAViD output-axis contract audit (failed)
 
-- Official DAViD Base ran with ONNX Runtime GPU 1.30.0 on L4. Model 449,232,211 bytes, SHA-256 `3d37ecc812b6b50a09c514f3c8c8ad95da5cd6ae9b68c425bc52f1c9cd78c344`; one 512x512 BGR image produced a finite 1x3x512x512 output, first call 1.280 s. Model stayed on Colab ephemeral disk. This is not an accuracy result. See [`W155_REPORT.md`](W155_REPORT.md).
-
-## W156 - Five-view landmark-pose normal consistency (preregistered)
-
-- **Hypothesis:** Face Studio landmark-derived per-view rotations canonicalize five independent DAViD normal maps better than raw camera-frame maps and within-subject shuffled rotations.
-- **Method:** 232 RDF-232 development identities, five unique RGB photos per subject chosen by image-only yaw quantiles, normalized landmark contract, 468-point visibility-filtered angular disagreement, 10k paired subject bootstrap. No camera metadata or scan target enters.
-- **Decision:** consistency only; a pass allows a separate scan-scored preregistration, not a geometry claim. See [`W156_PROTOCOL.md`](W156_PROTOCOL.md).
+- Official Microsoft model-card and runtime source specify tensor format and preserve/normalize output channels but do not state axis signs, handedness, or front-facing convention. No unique Face Studio mapping can be derived from those sources. DAViD scan scoring is blocked until an independent contract exists. See [`W157_REPORT.md`](W157_REPORT.md) and [`W157_PROTOCOL.md`](W157_PROTOCOL.md).
