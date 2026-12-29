@@ -55,3 +55,20 @@
 - **Breakthrough (`RegimeGated_F17`):** `scale_eff = 1.0 + alpha_studio * (scale_cal - 1.0)` eliminated `v12-Apex`'s handheld `Pan Shot` overshoot (`18.50% -> 14.45%`, **strict win** CI95 `[-0.249, -0.028]` vs `v11.2`), cut **`Multiface` to `7.83%`** (`-2.13 pp`), cut **`RDF-11` `refRatio` to `8.10%`** (`-4.77 pp`), improved **`RDF-11` NoW 6-DoF/7-DoF (`5.320 / 5.214 mm`)**, and dropped **Matched Composite-5 from `8.0552 -> 7.6011` (`-0.4541`!)**
 - **Ship Gate:** Archived cleanly in `artifacts/cgf_v12_complete/` (zero overwrite of `public/models/cgf-net-v11.2.*` or `src/research/cgfNet.ts` since `7.6011 > 5.9801` threshold).
 - **Master Report:** [CGF_V12_COMPLETE_REPORT.md](cgf_v12_complete/CGF_V12_COMPLETE_REPORT.md)
+
+
+---
+
+## Mission P0 — Raw-Photo Replay vs. Cache Metric Scale & Parity Bridge Fix (`2026-12-29`)
+
+- **Root causes fixed:**
+  1. `src/reconstruct/cgfProduction.ts`: Fixed sign-flipped `d_rays` (`cos = -0.255` -> **`0.999984` mean / `0.999952` min**) using exact 15-vertex `RIGID_UPPER_FACE` Umeyama alignment (`d_ray = R[:, 2]`), `vis = 0.03 + 0.97 * smoothstep(-0.05, 0.4, n · d_ray)`, and 20-D disagreement + within-5-view z-score features matching `build_cgf_geometric_cache.py`.
+  2. `src/reconstruct/cgfProduction.ts`: Added zero-leakage `RDF-232` train-only physical millimeter readout calibration (`PHYSICAL_ICD_SCALE = 0.781856`, `PHYSICAL_ALAR_SCALE = 0.731608`, `PHYSICAL_NASAL_SCALE = 0.781856`; `RDF-11` untouched).
+  3. `src/reconstruct/cgfProduction.ts`: Added graceful `N ∈ {2, 3, 4}` view coalition support (`selectFiveCoalitionSlots`) replacing the hard `< 5` view fallback.
+  4. `src/reconstruct/reconstruct.ts`: Fixed `thinProfile` so wide-arc uploaded photo sets (`>= 3` views, `yawSpan >= 20°`) no longer force `thaiProfilePrior()`.
+- **Results (Live TS Replay):**
+  - `RDF-11` (`n=11`): `alphaNull` **`0.341 -> 0.945`**, `7-DoF sim7` **`8.477 -> 8.329 mm`**, Displayed `ICD MAE` **`9.437 -> 2.923 mm` (`-69.0%`)**, Displayed `Alar Width MAE` **`16.285 -> 4.690 mm` (`-71.2%`)**, `alarIcdRatio` MAPE **`17.573% -> 13.410%` (`-4.163 pp`)**.
+  - `AST-Face` (`n=96`): `7-DoF sim7` `5.910 -> 5.930 mm`, `6-DoF rigid` `6.719 -> 7.068 mm`, `alphaNull = 0.401`, `161.2 ms/subj`.
+  - `N ∈ {2, 3, 4}` coalition (`RDF-11` S0): 100% `cgf-net-v10`, finite, `ICD = 28.10–30.93 mm`, `Alar = 31.92–33.11 mm`, `7.4–84.2 ms`.
+- **Verification:** `npm run typecheck` (`0`), `npm run build` (`0`), `npx vitest run src/reconstruct/` (**11/11 files, 48/48 tests passed**).
+- **Full report:** [P0_BRIDGE_FIX_SUMMARY.md](file:///d:/chom/face-studio/artifacts/p0_parity_bridge/P0_BRIDGE_FIX_SUMMARY.md)

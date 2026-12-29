@@ -8,6 +8,7 @@
  * when disabled, missing weights, or < 5 views.
  */
 import { publicUrl } from '../basePath';
+import { CANONICAL_TRIANGLES } from '../data/canonicalFace';
 import type { FaceModel } from '../core/types';
 import { MESH_VERTEX_COUNT } from '../core/types';
 import type { RGBAImage } from '../core/image';
@@ -18,7 +19,9 @@ import {
   type CgfProdExport,
   type CgfProdInput,
 } from '../research/cgfNetProd';
+import { applySim, hornSimilarity } from './align';
 import { fuseShape, type FusionResult, type ViewObservation } from './fusion';
+import { vertexNormals } from './mesh';
 
 export type EngineMode = 'cgf-net-v10' | 'baseline';
 
@@ -176,35 +179,77 @@ export function selectFivePoseDiverseViews(
 }
 
 /**
- * Compute per-view aligned 3D mesh in canonical cm by inverting similarity (s, R, t):
- *   p_canon = R^T * ((x*W, -y*H, -z*W) - t) / s
+ * Rigid upper-face anchors matching `research/build_cgf_geometric_cache.py`
+ * (excluding deformable jaw, mouth, and alar flare).
  */
-function alignViewLandmarksToCanon(
-  obs: ViewObservation,
-  sim: { s: number; R: ArrayLike<number>; t: ArrayLike<number> },
-): number[][] {
-  const s = Math.max(sim.s, 1e-8);
-  const R = sim.R;
-  const t0 = sim.t[0], t1 = sim.t[1], t2 = sim.t[2];
-  const W = obs.width, H = obs.height;
+export const RIGID_UPPER_FACE = [168, 6, 197, 195, 9, 151, 10, 33, 133, 263, 362, 234, 454, 127, 356] as const;
+
+/**
+ * Zero-leakage physical millimeter readout factors calibrated strictly on RDF-232
+ * training scan landmarks (`anchorIds = [129, 358, 133, 362]` vs mapped-468 FLAME
+ * `targetPositionsCm`, n = 232; RDF-11 validation never touched).
+ */
+export const PHYSICAL_ICD_SCALE = 0.781856;
+export const PHYSICAL_ALAR_SCALE = 0.731608;
+export const PHYSICAL_NASAL_SCALE = 0.781856;
+
+const ZSCORE_IDX = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19] as const;
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / Math.max(edge1 - edge0, 1e-8)));
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * Convert normalized MediaPipe landmarks to canonical-handed 3D points (x*W, -y*H, -z*W),
+ * preserving exact W×H aspect ratio (matching `build_cgf_geometric_cache.py`).
+ */
+function landmarksToCanonicalHanded(obs: ViewObservation, nVerts = MESH_VERTEX_COUNT): Float64Array {
+  const out = new Float64Array(nVerts * 3);
   const lm = obs.landmarks;
-  const out: number[][] = new Array(MESH_VERTEX_COUNT);
-  for (let i = 0; i < MESH_VERTEX_COUNT; i++) {
-    const q0 = lm[i * 3] * W - t0;
-    const q1 = -lm[i * 3 + 1] * H - t1;
-    const q2 = -lm[i * 3 + 2] * W - t2;
-    // R is row-major 3x3; R^T * q:
-    out[i] = [
-      (R[0] * q0 + R[3] * q1 + R[6] * q2) / s,
-      (R[1] * q0 + R[4] * q1 + R[7] * q2) / s,
-      (R[2] * q0 + R[5] * q1 + R[8] * q2) / s,
-    ];
+  const W = obs.width;
+  const H = obs.height;
+  for (let i = 0; i < nVerts; i++) {
+    out[i * 3] = lm[i * 3] * W;
+    out[i * 3 + 1] = -lm[i * 3 + 1] * H;
+    out[i * 3 + 2] = -lm[i * 3 + 2] * W;
   }
   return out;
 }
 
+/**
+ * Rigid-upper-face Umeyama similarity aligning a view onto `mFull` (matching
+ * `align_similarity_to_target` in `build_cgf_geometric_cache.py`).
+ *
+ * Returns aligned canonical-frame coordinates `X_view` and the camera's +Z
+ * viewing ray expressed in the `mFull` frame: `d_ray = normalize(R[:, 2])`.
+ */
+function alignViewRigidUpperFace(
+  obs: ViewObservation,
+  mFullFlat: Float32Array,
+  nVerts = MESH_VERTEX_COUNT,
+): { aligned: number[][]; dRay: [number, number, number] } {
+  const src = landmarksToCanonicalHanded(obs, nVerts);
+  const w = new Float64Array(nVerts);
+  for (const idx of RIGID_UPPER_FACE) {
+    if (idx < nVerts) w[idx] = 1;
+  }
+  const sim = hornSimilarity(src, mFullFlat, w);
+  const aligned: number[][] = new Array(nVerts);
+  for (let i = 0; i < nVerts; i++) {
+    const p = applySim(sim, src, i);
+    aligned[i] = [p[0], p[1], p[2]];
+  }
+  // Row-major R column 2 is R[:, 2] = [R[2], R[5], R[8]]
+  const rx = sim.R[2];
+  const ry = sim.R[5];
+  const rz = sim.R[8];
+  const rl = Math.max(Math.hypot(rx, ry, rz), 1e-8);
+  return { aligned, dRay: [rx / rl, ry / rl, rz / rl] };
+}
+
 /** Build a CgfProdInput from 5 selected observations and their fused baseline + LOO meshes. */
-function buildCgfV10Input(
+export function buildCgfV10Input(
   obs5: ViewObservation[],
   fused5: FusionResult,
   mLoo5: number[][][],
@@ -214,44 +259,53 @@ function buildCgfV10Input(
   const N = model.vertexCount;
   const R_cnt = model.nRegions;
   const mFull = flatToTriples(fused5.positions, N);
+  const normals = vertexNormals(fused5.positions, CANONICAL_TRIANGLES, N);
   const xViews: number[][][] = new Array(V);
   const dRays: number[][] = new Array(V);
   const vis: number[][] = new Array(V);
 
   for (let v = 0; v < V; v++) {
-    const al = fused5.alignments[v];
-    xViews[v] = alignViewLandmarksToCanon(obs5[v], al.sim);
-    const yaw = (al.yawDeg * Math.PI) / 180;
-    const pitch = (al.pitchDeg * Math.PI) / 180;
-    const dx = Math.sin(yaw) * Math.cos(pitch);
-    const dy = Math.sin(pitch);
-    const dz = Math.cos(yaw) * Math.cos(pitch);
-    const dl = Math.max(Math.hypot(dx, dy, dz), 1e-8);
-    dRays[v] = [dx / dl, dy / dl, dz / dl];
-
+    const { aligned, dRay } = alignViewRigidUpperFace(obs5[v], fused5.positions, N);
+    xViews[v] = aligned;
+    dRays[v] = dRay;
     const row = new Array(N);
-    const vw = al.vertexWeights;
     for (let k = 0; k < N; k++) {
-      row[k] = vw && k < vw.length && Number.isFinite(vw[k]) ? Math.max(0.05, Math.min(1, vw[k])) : 0.85;
+      const nz = normals[k * 3] * dRay[0] + normals[k * 3 + 1] * dRay[1] + normals[k * 3 + 2] * dRay[2];
+      row[k] = 0.03 + 0.97 * smoothstep(-0.05, 0.4, nz);
     }
     vis[v] = row;
   }
 
-  // Lightweight 20-D per-(view, region) descriptor matching training scale conventions
+  // Exact cache-parity 20-D per-(view, region) descriptor:
+  // channels [0..3]: pose sin/cos (yaw, pitch)
+  // channel [16]: raw visibility
+  // channels [17..19]: cross-view geometric disagreement (looDisp, tanRes, rayNovelty)
+  // within-5-view z-score normalization applied per region on ZSCORE_IDX clamped to [-4, 4]
   const X: number[][][] = new Array(V);
   for (let v = 0; v < V; v++) {
-    const yawRad = (fused5.alignments[v].yawDeg * Math.PI) / 180;
-    const pitchRad = (fused5.alignments[v].pitchDeg * Math.PI) / 180;
-    const cYaw = Math.cos(yawRad);
+    const d = dRays[v];
+    const yawRad = Math.atan2(d[0], Math.max(d[2], 1e-4));
+    const pitchRad = Math.asin(Math.max(-0.999, Math.min(0.999, d[1])));
     const sYaw = Math.sin(yawRad);
-    const cPitch = Math.cos(pitchRad);
+    const cYaw = Math.cos(yawRad);
     const sPitch = Math.sin(pitchRad);
+    const cPitch = Math.cos(pitchRad);
+
+    let maxDot = -1;
+    for (let j = 0; j < V; j++) {
+      if (j === v) continue;
+      const dot = d[0] * dRays[j][0] + d[1] * dRays[j][1] + d[2] * dRays[j][2];
+      if (dot > maxDot) maxDot = dot;
+    }
+    const novelty = V > 1 ? 1 - maxDot : 0;
+
     const regs: number[][] = new Array(R_cnt);
     for (let r = 0; r < R_cnt; r++) {
       let wSum = 0;
       let resSum = 0;
-      let looSum = 0;
-      let zSum = 0;
+      let looSum2 = 0;
+      let tanSum2 = 0;
+      let visSum = 0;
       for (let k = 0; k < N; k++) {
         const a = model.regionAlpha[k][r];
         if (a < 1e-3) continue;
@@ -260,41 +314,68 @@ function buildCgfV10Input(
         const dy = xViews[v][k][1] - mFull[k][1];
         const dz = xViews[v][k][2] - mFull[k][2];
         resSum += a * Math.hypot(dx, dy, dz);
-        const lx = mFull[k][0] - mLoo5[v][k][0];
-        const ly = mFull[k][1] - mLoo5[v][k][1];
-        const lz = mFull[k][2] - mLoo5[v][k][2];
-        looSum += a * Math.hypot(lx, ly, lz);
-        zSum += a * vis[v][k];
+        const lx = mLoo5[v][k][0] - mFull[k][0];
+        const ly = mLoo5[v][k][1] - mFull[k][1];
+        const lz = mLoo5[v][k][2] - mFull[k][2];
+        looSum2 += a * (lx * lx + ly * ly + lz * lz);
+        const rdx = xViews[v][k][0] - mLoo5[v][k][0];
+        const rdy = xViews[v][k][1] - mLoo5[v][k][1];
+        const rdz = xViews[v][k][2] - mLoo5[v][k][2];
+        const proj = rdx * d[0] + rdy * d[1] + rdz * d[2];
+        const tx = rdx - proj * d[0];
+        const ty = rdy - proj * d[1];
+        const tz = rdz - proj * d[2];
+        tanSum2 += a * (tx * tx + ty * ty + tz * tz);
+        visSum += a * vis[v][k];
       }
       const invW = wSum > 1e-6 ? 1 / wSum : 1;
       const meanRes = resSum * invW;
-      const meanLoo = looSum * invW;
-      const meanVis = zSum * invW;
+      const looDisp = Math.sqrt(Math.max(looSum2 * invW, 0));
+      const tanRes = Math.sqrt(Math.max(tanSum2 * invW, 0));
+      const meanVis = visSum * invW;
       const wView = Math.max(0.05, Math.min(1, obs5[v].weight ?? 1));
       regs[r] = [
-        meanVis,
-        Math.abs(cYaw),
         sYaw,
         cYaw,
-        Math.abs(sYaw),
         sPitch,
         cPitch,
+        Math.abs(yawRad) / (Math.PI / 2),
+        Math.abs(pitchRad) / (Math.PI / 3),
+        Math.abs(sYaw),
         meanRes,
-        meanLoo,
-        wView,
-        meanVis * Math.abs(cYaw),
         meanRes * meanVis,
+        meanVis * Math.abs(cYaw),
+        wView,
+        meanVis * wView,
+        Math.min(1, meanRes / 1.5),
+        Math.min(1, looDisp / 0.5),
         v / Math.max(V - 1, 1),
         r / Math.max(R_cnt - 1, 1),
-        fused5.alignments[v].yawDeg / 60,
-        fused5.alignments[v].pitchDeg / 45,
-        Math.min(1, Math.abs(fused5.alignments[v].yawDeg) / 45),
-        Math.min(1, meanRes / 1.5),
-        Math.min(1, meanLoo / 0.5),
-        meanVis * wView,
+        meanVis,
+        looDisp,
+        tanRes,
+        novelty,
       ];
     }
     X[v] = regs;
+  }
+
+  // Within-5-view z-score normalization per region on continuous channels (matching build_cgf_geometric_cache.py)
+  for (const ch of ZSCORE_IDX) {
+    for (let r = 0; r < R_cnt; r++) {
+      let sum = 0;
+      for (let v = 0; v < V; v++) sum += X[v][r][ch];
+      const mu = sum / V;
+      let varSum = 0;
+      for (let v = 0; v < V; v++) {
+        const diff = X[v][r][ch] - mu;
+        varSum += diff * diff;
+      }
+      const sd = Math.max(Math.sqrt(varSum / V), 1e-4);
+      for (let v = 0; v < V; v++) {
+        X[v][r][ch] = Math.max(-4, Math.min(4, (X[v][r][ch] - mu) / sd));
+      }
+    }
   }
 
   return {
@@ -306,6 +387,41 @@ function buildCgfV10Input(
     m_loo: mLoo5,
     domain: 'canonical',
   };
+}
+
+/**
+ * Select 5 view indices for coalition execution, supporting N >= 2 views gracefully.
+ * For N >= 5, selects 5 pose-diverse views starting with `refIndex`.
+ * For 2 <= N < 5, pads to 5 slots by repeating the highest-weight / frontal views.
+ */
+export function selectFiveCoalitionSlots(
+  observations: ReadonlyArray<ViewObservation>,
+  alignments: ReadonlyArray<{ yawDeg: number; pitchDeg: number }>,
+  refIndex: number,
+): { slots: number[]; uniqueCount: number } {
+  const n = observations.length;
+  if (n >= 5) {
+    return { slots: selectFivePoseDiverseViews(alignments, refIndex), uniqueCount: 5 };
+  }
+  const ref = Math.max(0, Math.min(n - 1, refIndex));
+  const slots: number[] = [];
+  for (let i = 0; i < n; i++) slots.push(i);
+  const ranked = [...slots].sort((a, b) => {
+    if (a === ref) return -1;
+    if (b === ref) return 1;
+    const wa = observations[a].weight ?? 1;
+    const wb = observations[b].weight ?? 1;
+    if (wb !== wa) return wb - wa;
+    const pa = Math.hypot(alignments[a].yawDeg, alignments[a].pitchDeg);
+    const pb = Math.hypot(alignments[b].yawDeg, alignments[b].pitchDeg);
+    return pa - pb;
+  });
+  let cursor = 0;
+  while (slots.length < 5) {
+    slots.push(ranked[cursor % ranked.length]);
+    cursor++;
+  }
+  return { slots, uniqueCount: n };
 }
 
 export interface CgfProductionResult {
@@ -389,23 +505,41 @@ export async function maybeApplyCgfNetV10(
   };
 
   if ((engineOverride ?? getPreferredEngine()) === 'baseline') return baseline;
-  if (observations.length < 5) return baseline;
+  if (observations.length < 2) return baseline;
 
   const model = explicitModel !== undefined ? explicitModel : await loadCgfProductionModel();
   if (!model) return baseline;
 
   try {
     const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    const pick = selectFivePoseDiverseViews(fusedAll.alignments, refIndex);
+    const { slots: pick, uniqueCount } = selectFiveCoalitionSlots(observations, fusedAll.alignments, refIndex);
     if (pick.length !== 5) return baseline;
 
     const obs5 = pick.map((i) => observations[i]);
-    const fused5 = fuseShape(obs5, { perspective });
+    // For full 5+ unique views, run exact 5-view fuseShape; for N in {2,3,4}, keep fusedAll
+    // (or fuse the unique set) so repeated padding slots don't skew view weights unnecessarily.
+    const fused5 = uniqueCount === 5 ? fuseShape(obs5, { perspective }) : fusedAll;
+    const mFullTriples = flatToTriples(fused5.positions, model.vertexCount);
     const mLoo5: number[][][] = new Array(5);
     for (let k = 0; k < 5; k++) {
-      const sub = obs5.filter((_, j) => j !== k);
-      const res = fuseShape(sub, { perspective });
-      mLoo5[k] = flatToTriples(res.positions, model.vertexCount);
+      const slotId = pick[k];
+      const uniqueOthers: ViewObservation[] = [];
+      const seen = new Set<number>();
+      for (let j = 0; j < 5; j++) {
+        if (j === k || pick[j] === slotId || seen.has(pick[j])) continue;
+        seen.add(pick[j]);
+        uniqueOthers.push(observations[pick[j]]);
+      }
+      if (uniqueCount === 5) {
+        const sub = obs5.filter((_, j) => j !== k);
+        const res = fuseShape(sub, { perspective });
+        mLoo5[k] = flatToTriples(res.positions, model.vertexCount);
+      } else if (uniqueOthers.length >= 2) {
+        const res = fuseShape(uniqueOthers, { perspective });
+        mLoo5[k] = flatToTriples(res.positions, model.vertexCount);
+      } else {
+        mLoo5[k] = mFullTriples;
+      }
     }
 
     const input = buildCgfV10Input(obs5, fused5, mLoo5, model);
@@ -422,6 +556,13 @@ export async function maybeApplyCgfNetV10(
       if (!Number.isFinite(flat[i])) return baseline;
     }
 
+    // Apply zero-leakage RDF-232 train-only physical millimeter readout calibration
+    const icdMm = out.clinical.icdMm * PHYSICAL_ICD_SCALE;
+    const alarWidthMm = out.clinical.alarWidthMm * PHYSICAL_ALAR_SCALE;
+    const alarIcdRatio = icdMm > 1e-4 ? alarWidthMm / icdMm : out.clinical.alarIcdRatio;
+    const nasalLengthMm = out.clinical.nasalLengthMm * PHYSICAL_NASAL_SCALE;
+    const tipProjectionMm = out.clinical.tipProjectionMm * PHYSICAL_NASAL_SCALE;
+
     const latencyMs = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10;
     return {
       positions: flat,
@@ -431,15 +572,15 @@ export async function maybeApplyCgfNetV10(
         conformalQ90Mm: out.clinical.conformalQ90Mm,
         reliability: out.clinical.reliability,
         clinicalMetrics: {
-          alarWidthMm: out.clinical.alarWidthMm,
-          icdMm: out.clinical.icdMm,
-          alarIcdRatio: out.clinical.alarIcdRatio,
+          alarWidthMm,
+          icdMm,
+          alarIcdRatio,
           baryRatio: out.baryRatio,
           pnCurvedRatio: out.clinical.pnCurvedRatio,
-          nasalLengthMm: out.clinical.nasalLengthMm,
-          tipProjectionMm: out.clinical.tipProjectionMm,
+          nasalLengthMm,
+          tipProjectionMm,
           conformalQ90Mm: out.clinical.conformalQ90Mm,
-          cleanViewsUsed: out.clinical.cleanViewsUsed,
+          cleanViewsUsed: uniqueCount < 5 ? Math.min(uniqueCount, out.clinical.cleanViewsUsed) : out.clinical.cleanViewsUsed,
           usedRgbDistiller: out.usedRgbDistiller,
           alphaNull: out.alphaNull,
           latencyMs,

@@ -38,6 +38,8 @@ export interface ReconstructOptions {
   counterfactualGraphRefiner?: boolean;
   /** Engine preference passed from main thread so Web Workers honor `?engine=baseline` / localStorage. */
   engine?: EngineMode;
+  /** Opt-in iris perspective research comparison for five uploaded photos. */
+  irisPerspectiveTrial?: boolean;
 }
 
 const yieldToEventLoop = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
@@ -281,8 +283,9 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
   // Without turned views nothing measures how far the nose and lower lip stand out (the tracker's depth is nearly the same for every face), so the
   // fusion's prior decides: use a typical Thai profile instead of the generic face (populationPrior.ts). With a wide head turn the generic prior stays.
   const yawSpan = Math.max(...views.map((v) => v.yawDeg)) - Math.min(...views.map((v) => v.yawDeg));
-  const thinProfile = scan.source === 'photo' || views.length < 3 || yawSpan < 20;
-  const fused = fuseShape(observations, { perspective: scan.source !== 'photo', ...(thinProfile ? { priorShape: thaiProfilePrior(), priorDepth: THIN_PRIOR_DEPTH } : {}), ...opts.fusion });
+  const thinProfile = views.length < 3 || yawSpan < 20;
+  const fusionOptions = { perspective: scan.source !== 'photo', ...(thinProfile ? { priorShape: thaiProfilePrior(), priorDepth: THIN_PRIOR_DEPTH } : {}), ...opts.fusion };
+  const fused = fuseShape(observations, fusionOptions);
   // Keep this opt-in: the checkpoint is a research transfer model and has not
   // replaced the validated default correction path. Baking uses the same
   // positions that are returned so geometry and texture remain consistent.
@@ -295,7 +298,13 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
         return { positions: applyCounterfactualGraphRefinerToMesh(fused.positions, counterfactualGraphRefinerModel), statsPatch: { engine: 'baseline' as const } };
       })()
     : await maybeApplyCgfNetV10(observations, fused, ref, scan.source !== 'photo', undefined, views.map((v) => v.image), opts.engine);
-  const shapePositions = cgfRes.positions;
+  let shapePositions = cgfRes.positions;
+  let irisTrialApplied = false;
+  if (opts.irisPerspectiveTrial && scan.source === 'photo') {
+    const { irisPerspectiveTrial } = await import('../research/irisPerspectiveTrial');
+    const trial = irisPerspectiveTrial(observations, fused.positions, fusionOptions);
+    if (trial) { shapePositions = trial; irisTrialApplied = true; }
+  }
   report('Building 3D shape', 0.25);
   await yieldToEventLoop();
 
@@ -342,7 +351,7 @@ export async function reconstruct(scan: ScanResult, onProgress?: ProgressFn, opt
       meanResidualCm: fused.meanResidualCm,
       profilePrior: thinProfile ? 'thai' as const : 'generic' as const,
       ...(cameraVfovDeg !== undefined ? { cameraVfovDeg } : {}),
-      ...cgfRes.statsPatch,
+      ...(irisTrialApplied ? { engine: 'iris-trial' as const } : cgfRes.statsPatch),
     },
   };
   // Perspective distance per view (same rule as the fusion) so later steps can re-project like the photo.

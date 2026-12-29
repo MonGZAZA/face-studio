@@ -1,0 +1,342 @@
+{
+  "started_at": "2026-12-29T15:54:09.893276+00:00",
+  "elapsed_s": 137.423,
+  "canonical_template": {
+    "icd_mm": 37.12860107421875,
+    "alar_mm": 35.71579933166504,
+    "alar_icd_ratio": 0.9619484251580185,
+    "eye_c_ipd_mm": 63.02289962768555,
+    "face_w_mm": 153.28359603881836
+  },
+  "rdf11_population_scale": {
+    "scan_icd_mm_mean": 30.082654685589205,
+    "scan_alar_mm_mean": 31.35760140307095,
+    "flame_tgt_icd_mm_mean": 40.329612731933594,
+    "flame_tgt_alar_mm_mean": 45.10097122192383,
+    "v11_2_disp_icd_mm_mean": 39.519997663525615,
+    "v11_2_disp_alar_mm_mean": 47.642151097584765,
+    "ratio_scan_icd_over_disp_icd": 0.7633994243716157,
+    "ratio_scan_icd_over_flame_tgt_icd": 0.7480212412953698,
+    "ratio_scan_alar_over_flame_tgt_alar": 0.6945930795688285,
+    "ratio_scan_icd_over_canon_icd": 0.8102286058517274,
+    "ratio_scan_alar_over_canon_alar": 0.8779756295491844
+  },
+  "rdf0": {
+    "subject": 1,
+    "sizes": [
+      [
+        667,
+        1024
+      ],
+      [
+        667,
+        1024
+      ],
+      [
+        667,
+        1024
+      ],
+      [
+        667,
+        1024
+      ],
+      [
+        667,
+        1024
+      ]
+    ],
+    "lm_count_per_view": [
+      478,
+      478,
+      478,
+      478,
+      478
+    ],
+    "cache_ref_ratio": 0.9034749865531921,
+    "cache_m_full_meas": {
+      "icd_mm": 39.648321539852645,
+      "alar_mm": 45.870162237644024,
+      "alar_icd_ratio": 1.1569257021772656,
+      "eye_c_ipd_mm": 70.7367752032801,
+      "face_w_mm": 167.56865650225382
+    },
+    "cache_target_meas": {
+      "icd_mm": 41.16601375641207,
+      "alar_mm": 42.73056061736024,
+      "alar_icd_ratio": 1.0380057896838377,
+      "eye_c_ipd_mm": 71.52417259313401,
+      "face_w_mm": 196.78137497335786
+    },
+    "scan_s0_meas": {
+      "icd_mm": 33.16080381284155,
+      "alar_mm": 29.959956772240815,
+      "ratio": 0.9034749863523753
+    },
+    "ortho_vs_cache_m_full": {
+      "raw_mm": 1.9126313543797553,
+      "rigid6_mm": 1.6735701191173828,
+      "sim7_mm": 0.7266092150162431,
+      "sim7_scale": 1.027081327111766
+    },
+    "ortho_vs_cache_target": {
+      "raw_mm": 11.01037420587467,
+      "rigid6_mm": 9.735763830184915,
+      "sim7_mm": 9.549050644781977,
+      "sim7_scale": 0.9659139011553913
+    },
+    "persp_vs_cache_m_full": {
+      "raw_mm": 5.308928493843428,
+      "rigid6_mm": 4.6871908943386265,
+      "sim7_mm": 3.123884621099776,
+      "sim7_scale": 1.0651923625615636
+    },
+    "persp_vs_cache_target": {
+      "raw_mm": 10.451266728530182,
+      "rigid6_mm": 9.41320369048117,
+      "sim7_mm": 9.411197156957682,
+      "sim7_scale": 1.0036257934292814
+    },
+    "iris_vs_cache_m_full": {
+      "raw_mm": 3.291489337243784,
+      "rigid6_mm": 2.821052117889657,
+      "sim7_mm": 1.3508698001890158,
+      "sim7_scale": 1.045284719514007
+    },
+    "iris_vs_cache_target": {
+      "raw_mm": 10.540293806116244,
+      "rigid6_mm": 9.390334418742553,
+      "sim7_mm": 9.348815383320295,
+      "sim7_scale": 0.9838714038343779
+    },
+    "pred_ortho_vs_cache_target": {
+      "raw_mm": 9.622729849218679,
+      "rigid6_mm": 9.02536985419489,
+      "sim7_mm": 9.003112532659264,
+      "sim7_scale": 0.9883768737710739
+    },
+    "pred_persp_vs_cache_target": {
+      "raw_mm": 10.500018678226478,
+      "rigid6_mm": 9.747380462504907,
+      "sim7_mm": 9.629402179824,
+      "sim7_scale": 1.028939507060478
+    },
+    "ortho_scale_source": "iris",
+    "persp_scale_source": "iris",
+    "ortho_norm_ratio_vs_cache": 0.9760221421204477,
+    "persp_norm_ratio_vs_cache": 0.9403495916216515,
+    "ortho_meas": {
+      "icd_mm": 38.567638798017725,
+      "alar_mm": 44.59365802453544,
+      "alar_icd_ratio": 1.1562454797421367,
+      "eye_c_ipd_mm": 68.83068429367343,
+      "face_w_mm": 160.8334200202066
+    },
+    "persp_meas": {
+      "icd_mm": 36.940163391099325,
+      "alar_mm": 42.495306632583564,
+      "alar_icd_ratio": 1.1503822054783532,
+      "eye_c_ipd_mm": 66.06302950627895,
+      "face_w_mm": 172.91406478396317
+    },
+    "pred_ortho_stats": {
+      "engine": "cgf-net-v10",
+      "conformalQ90Mm": 6.78393,
+      "reliability": "high",
+      "clinicalMetrics": {
+        "alarWidthMm": 45.282611210074734,
+        "icdMm": 38.285762113189996,
+        "alarIcdRatio": 1.1827532928872853,
+        "baryRatio": 1.1427666142286512,
+        "pnCurvedRatio": 1.2759272267086499,
+        "nasalLengthMm": 42.14082088090751,
+        "tipProjectionMm": 22.467511885068518,
+        "conformalQ90Mm": 6.78393,
+        "cleanViewsUsed": 5,
+        "usedRgbDistiller": false,
+        "alphaNull": 0.34145635908883176,
+        "latencyMs": 271.1
+      }
+    },
+    "pred_persp_stats": {
+      "engine": "cgf-net-v10",
+      "conformalQ90Mm": 6.78393,
+      "reliability": "moderate",
+      "clinicalMetrics": {
+        "alarWidthMm": 41.79158364760481,
+        "icdMm": 35.41891584105671,
+        "alarIcdRatio": 1.17992272364139,
+        "baryRatio": 1.1494179327587426,
+        "pnCurvedRatio": 1.2890602406675964,
+        "nasalLengthMm": 36.15654978675329,
+        "tipProjectionMm": 20.674685229882055,
+        "conformalQ90Mm": 6.78393,
+        "cleanViewsUsed": 4,
+        "usedRgbDistiller": false,
+        "alphaNull": 0.02,
+        "latencyMs": 247.5
+      }
+    },
+    "d_ray_cos_current_vs_cache": [
+      -0.2549401637787583,
+      0.5561617394941765,
+      0.7939615568321432,
+      0.6854669749102763,
+      0.26750342228691104
+    ],
+    "cache_d_rays": [
+      [
+        0.7665838599205017,
+        -0.06422101706266403,
+        0.638924777507782
+      ],
+      [
+        0.446103036403656,
+        0.13054534792900085,
+        0.8854095339775085
+      ],
+      [
+        0.09203839302062988,
+        0.280595988035202,
+        0.9554029703140259
+      ],
+      [
+        -0.3682814836502075,
+        0.1002250537276268,
+        0.9242963194847107
+      ],
+      [
+        -0.5957942605018616,
+        -0.054699622094631195,
+        0.8012722134590149
+      ]
+    ],
+    "live_d_rays_current": [
+      [
+        -0.7994981616786528,
+        0.16693571835265983,
+        0.5770053339532801
+      ],
+      [
+        -0.466857023681383,
+        -0.1021166520508756,
+        0.8784171610421105
+      ],
+      [
+        -0.13126258097758534,
+        -0.3209924619085019,
+        0.9379413490368265
+      ],
+      [
+        0.38782675402288447,
+        -0.1389295393137703,
+        0.9112019490596673
+      ],
+      [
+        0.6069044800630163,
+        0.08093198370917366,
+        0.7906433874335116
+      ]
+    ]
+  },
+  "ast0": {
+    "subject": 0,
+    "sizes": [
+      [
+        640,
+        640
+      ],
+      [
+        640,
+        640
+      ],
+      [
+        640,
+        640
+      ],
+      [
+        640,
+        640
+      ],
+      [
+        640,
+        640
+      ]
+    ],
+    "lm_count_per_view": [
+      468,
+      468,
+      468,
+      468,
+      468
+    ],
+    "ortho_scale_source": "faceWidth",
+    "persp_scale_source": "faceWidth",
+    "ortho_meas": {
+      "icd_mm": 35.91727682338411,
+      "alar_mm": 45.05605470032954,
+      "alar_icd_ratio": 1.2544396091575514,
+      "eye_c_ipd_mm": 64.51291726847957,
+      "face_w_mm": 149.37089946883424
+    },
+    "persp_meas": {
+      "icd_mm": 35.91727682338411,
+      "alar_mm": 45.05605470032954,
+      "alar_icd_ratio": 1.2544396091575514,
+      "eye_c_ipd_mm": 64.51291726847957,
+      "face_w_mm": 149.37089946883424
+    },
+    "pred_ortho_stats": {
+      "engine": "cgf-net-v10",
+      "conformalQ90Mm": 6.78393,
+      "reliability": "high",
+      "clinicalMetrics": {
+        "alarWidthMm": 47.042973196493634,
+        "icdMm": 36.168198109804905,
+        "alarIcdRatio": 1.3006722937557862,
+        "baryRatio": 1.2558925634485525,
+        "pnCurvedRatio": 1.3811849404599343,
+        "nasalLengthMm": 45.97087989924029,
+        "tipProjectionMm": 21.456109663797964,
+        "conformalQ90Mm": 6.78393,
+        "cleanViewsUsed": 5,
+        "usedRgbDistiller": false,
+        "alphaNull": 0.5193623918781582,
+        "latencyMs": 218.4
+      }
+    },
+    "pred_persp_stats": {
+      "engine": "cgf-net-v10",
+      "conformalQ90Mm": 6.78393,
+      "reliability": "high",
+      "clinicalMetrics": {
+        "alarWidthMm": 47.042973196493634,
+        "icdMm": 36.168198109804905,
+        "alarIcdRatio": 1.3006722937557862,
+        "baryRatio": 1.2558925634485525,
+        "pnCurvedRatio": 1.3811849404599343,
+        "nasalLengthMm": 45.97087989924029,
+        "tipProjectionMm": 21.456109663797964,
+        "conformalQ90Mm": 6.78393,
+        "cleanViewsUsed": 5,
+        "usedRgbDistiller": false,
+        "alphaNull": 0.5193623918781582,
+        "latencyMs": 196.9
+      }
+    },
+    "ast_npz_keys": [
+      "subjects",
+      "prediction",
+      "reference",
+      "baseline",
+      "input_image_hashes",
+      "topology_flips"
+    ],
+    "ast_browser_pair_summary": {
+      "n_subjects": 96,
+      "b0_mean_icd_mm": 36.695247650146484,
+      "v11_2_mean_icd_mm": 36.81056213378906,
+      "b0_mean_alar_mm": 45.41090774536133,
+      "v11_2_mean_alar_mm": 46.048404693603516
+    }
+  }
+}
