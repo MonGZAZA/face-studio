@@ -35,8 +35,15 @@
     "geometry_gate": "zero triangle flips",
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
-  "active_experiment": null,
-  "next_action": "W124 rejected partial ratio-anchor preservation: all three strengths retained scan gains but failed the strict ratio-error gate. Keep the entire Pareto sweep frozen. Continue with a distinct development-only reconstruction signal hypothesis that does not repeat ratio-anchor strength tuning, image-quality ranking, or fixed-view selector sweeps; keep RDF-11 and established external scan cohorts unopened.",
+  "active_experiment": {
+    "id": "agent2_w125_postfusion_ratio_anchor_transfer",
+    "status": "protocol frozen; awaiting Colab L4 run",
+    "protocol": "artifacts/agent2_research/W125_PROTOCOL.md",
+    "script": "research/agent2_w125_postfusion_ratio_anchor_transfer.py",
+    "data": "W124 cached RDF-232 synthetic five-view fusions and existing exact scan cache",
+    "locked_and_external_scan_cohorts_opened": false
+  },
+  "next_action": "Run preregistered W125 post-fusion 3D raw-anchor transfer using the W124 fused cache. Score exact scan RMS, both ratio APEs, whole/nose error and topology on RDF-232 only.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T02:34:54Z",
@@ -118,7 +125,8 @@
     "artifacts/agent2_research/W123_PROTOCOL.md",
     "artifacts/agent2_research/W123_REPORT.md",
     "artifacts/agent2_research/W124_PROTOCOL.md",
-    "artifacts/agent2_research/W124_REPORT.md"
+    "artifacts/agent2_research/W124_REPORT.md",
+    "artifacts/agent2_research/W125_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -174,7 +182,8 @@
     "research/agent2_w123_bootstrap_control_contrasts.py",
     "research/agent2_w124_soft_ratio_anchor_sweep.py",
     "research/agent2_w124_score_cached_fusions.py",
-    "scripts/agent2_research/build_w124_soft_ratio_anchor.py"
+    "scripts/agent2_research/build_w124_soft_ratio_anchor.py",
+    "research/agent2_w125_postfusion_ratio_anchor_transfer.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",

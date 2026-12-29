@@ -20,6 +20,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Status:** protocol frozen; generated script syntax-checked; awaiting preregistration commit and Colab L4 run.
 - **Completed on L4; Pareto gate failed:** support was 1,077/1,160 slots (92.84%), and 3,016 meshes retained zero flips. The 25/50/75% blends improved scan RMS versus raw by 1.3688/1.3890/1.4012 mm and versus local by 0.0157/0.0358/0.0480 mm, but `refRatio` APE regressed significantly by +0.6537/+0.7689/+1.1985 pp. No strength passed the frozen gate. The initial job failed only in summary assembly; cache-only L4 scoring succeeded. See [`W124_REPORT.md`](W124_REPORT.md).
 
+## W125 - Post-fusion 3D ratio-anchor transfer (preregistered)
+
+- **Hypothesis:** transferring the four raw-fusion 3D positions that define `refRatio` into the W77 local-consensus mesh after fusion can retain the local method's exact-surface gain while preventing the ratio regressions observed when anchoring only the 2D inputs.
+- **Intervention:** exact copy at vertices 129, 358, 133, and 362; all other local fused vertices remain as produced; then apply the existing B0-relative topology guard. No target scan or ratio target enters the intervention.
+- **Evaluation:** cached W124 raw/local/blend/full-anchor/null fusions; RDF-232 exact 5,023-triangle scan metrics; paired 10,000-subject bootstrap; zero retained flips.
+- **Claim boundary:** development-only synthetic fixed-photo result. No RDF-11 or established external scan cohort.
+- **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
+
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 
 - **Status:** already completed in the current project history; do not rerun unchanged.
