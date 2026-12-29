@@ -36,13 +36,13 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w153_submodular_yaw_coverage",
-    "status": "preregistered; awaiting Colab L4 execution",
-    "protocol": "artifacts/agent2_research/W153_PROTOCOL.md",
-    "data": "13 staged RealDenseFace-Ava256 validation subject TARs; RGB-only selector, evaluator-only fixed-rig camera geometry",
+    "id": "agent2_w154_geometry_linked_selector_evaluation",
+    "status": "W153 completed; choose an authorized geometry-linked development evaluation or another unmet mission item",
+    "protocol": "to be preregistered after checking available reconstruction paths and preserving W153 selector frozen",
+    "data": "use existing RDF-232 development data if compatible; do not tune on W153 validation outcomes",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Run preregistered W153 on staged L4 inputs; report whether submodular selection improves five-view azimuth coverage. Then choose a distinct remaining mission gap. Keep RDF-11 and established physical-scan external cohorts closed.",
+  "next_action": "Audit authorized geometry path for W153 frozen selected-view rule; if unavailable, select a distinct unmet mission gap on RDF-232 development data. Keep W153 validation, RDF-11, and established external cohorts closed.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T05:40:06Z",
@@ -786,7 +786,7 @@
         "artifacts/agent2_colab_explorer/agent2_w78_ratio_anchor_holdout_progress.json",
         "artifacts/agent2_research/W78_REPORT.md"
       ],
-      "result": "On 232 RDF subjects, preserving the four ratio-defining landmarks worsened refRatio APE by +1.484 pp (95% CI [+0.811,+2.168]) and baryRef APE by +1.031 pp ([+0.451,+1.623]) versus raw, despite scan RMS -1.427 mm ([âˆ’1.738,âˆ’1.107]) and zero flips. Full W77 local fusion also ratio-regressed. A subject-deranged correction null improved scan RMS by 0.740 mm ([âˆ’1.135,âˆ’0.336]) but worsened both ratio errors, indicating shared systematic correction. Gate failed; synthetic fixed-photo only."
+      "result": "On 232 RDF subjects, preserving the four ratio-defining landmarks worsened refRatio APE by +1.484 pp (95% CI [+0.811,+2.168]) and baryRef APE by +1.031 pp ([+0.451,+1.623]) versus raw, despite scan RMS -1.427 mm ([\u00c3\u00a2\u00cb\u2020\u00e2\u20ac\u21221.738,\u00c3\u00a2\u00cb\u2020\u00e2\u20ac\u21221.107]) and zero flips. Full W77 local fusion also ratio-regressed. A subject-deranged correction null improved scan RMS by 0.740 mm ([\u00c3\u00a2\u00cb\u2020\u00e2\u20ac\u21221.135,\u00c3\u00a2\u00cb\u2020\u00e2\u20ac\u21220.336]) but worsened both ratio errors, indicating shared systematic correction. Gate failed; synthetic fixed-photo only."
     },
     {
       "id": "agent2_w79_multiscale_landmark_tta",
@@ -878,7 +878,7 @@
       "subjects": 232,
       "gpu": "NVIDIA L4",
       "runtime_sec": 346.88,
-      "headline": "Image-only minus sequence-aware whole/nose/scan +0.0592/+0.0602/+0.0521 mm; scan CI [−0.0280,+0.1344]. Same five source IDs for all subjects; zero flips over 464 meshes. Fixed-photo synthetic only."
+      "headline": "Image-only minus sequence-aware whole/nose/scan +0.0592/+0.0602/+0.0521 mm; scan CI [\u00e2\u02c6\u20190.0280,+0.1344]. Same five source IDs for all subjects; zero flips over 464 meshes. Fixed-photo synthetic only."
     },
     {
       "id": "agent2_w86_image_only_score_component_ablation",
@@ -1204,7 +1204,7 @@
         "artifacts/agent2_research/W117_REPORT.md",
         "artifacts/agent2_colab_explorer/agent2_w117_crop_mesh_distance_audit_result.json"
       ],
-      "result": "Brown3 rerun audited all 45 frozen views with hashes. In ten zero-raster views, nearest projected mesh vertex was median 307.39 px from crop (range 26.54–1548.59); full projected mesh bbox intersected crop in 9/10, but no vertex or rasterized triangle entered. Nearest vertices remained in source frame. No crop edits or score changes."
+      "result": "Brown3 rerun audited all 45 frozen views with hashes. In ten zero-raster views, nearest projected mesh vertex was median 307.39 px from crop (range 26.54\u00e2\u20ac\u201c1548.59); full projected mesh bbox intersected crop in 9/10, but no vertex or rasterized triangle entered. Nearest vertices remained in source frame. No crop edits or score changes."
     },
     {
       "id": "agent2_w118_rgb_scan_headbox_audit",
@@ -1419,5 +1419,10 @@
       "artifacts/agent2_research/OBJECTIVE_REQUIREMENTS_AUDIT_W152.md",
       "artifacts/agent2_colab_explorer/agent2_w152_public_data_readiness_result.json"
     ]
+  },
+  "latest_w153": {
+    "job_id": "20261229_054819_agent2_w153_submodular_yaw_coverage",
+    "status": "completed on NVIDIA L4, exit 0",
+    "result": "776/777 frames; facility minus W92 quantile K5 -4.3665 deg [-6.1926,-2.6450]; minus W123 -25.0976 deg [-27.6697,-22.9376]; minus random -21.9473 deg [-23.7298,-20.2211]. Mean remaining gap 256.83 deg. Coverage only."
   }
-}
+}\n

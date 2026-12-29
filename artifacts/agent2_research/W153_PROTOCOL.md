@@ -10,7 +10,7 @@ The falsifiable hypothesis is that facility-location's diminishing-return covera
 
 For each synchronized frame, run the existing MediaPipe FaceLandmarker on RGB images and compute the same clipped 2D yaw proxy used by W92/W123. Define the facility-location objective for selected set `S` over all detected candidates `C` as:
 
-`F(S) = sum(i in C) max(j in S) exp(-abs(yaw_i - yaw_j) / 20 degrees)`.
+`F(S) = sum(i in C) q_i * max(j in S) exp(-abs(yaw_i - yaw_j) / 20 degrees)`, where `q_i` is the per-frame log-Laplacian sharpness rank linearly mapped from the 5th–95th percentile range into `[0.5, 1.0]`.
 
 Starting from the empty set, greedily add the candidate with the largest marginal gain until five distinct images are selected. The 20-degree kernel scale is fixed before evaluation. Resolve ties by RGB SHA-256. Camera IDs, camera extrinsics, registered geometry, frame targets, and subject identity are excluded from selection.
 
