@@ -70,6 +70,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Frozen intervention:** exact two-vertex transfer; no scan/target input and no fitted strength; apply the same B0-relative topology guard.
 - **Evaluation:** RDF-232 exact scan surface, whole/nose RMSE, both ratio APEs, W125 full-anchor and shuffled controls, 10,000 paired subject bootstrap. Apply the unchanged W125 strict gate.
 - **Boundary:** one fixed development-only candidate. RDF-11 and external cohorts remain unopened.
+- **Status:** completed on L4; strict gate failed on `baryRef` only.
+- **Completed on L4:** denominator-only transfer improved exact scan RMS by 1.3840 mm versus raw [95% CI −1.7146,−1.0596] and `refRatio` APE by 1.1050 pp [−1.9426,−0.2466]. `baryRef` changed +0.0317 pp [−0.6557,+0.7342], so its CI crossed zero. Support 92.84%; zero flips across 1,160 meshes. Keep research-only. See [`W130_REPORT.md`](W130_REPORT.md).
+
+## W131 - Anchor displacement direction versus exact scan residual (preregistered)
+
+- **Question:** at each of the four ratio anchors, does the raw-minus-local displacement point toward the exact nearest point on the registered scan, and does raw reduce anchor surface distance?
+- **Frozen diagnostic:** report per-anchor cosine alignment and raw-minus-local exact scan distance, with paired 10,000-subject bootstrap CIs. No mesh edits, tuning, or arm selection.
+- **Boundary:** RDF-232 diagnostic only; RDF-11 and external cohorts stay unopened.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)

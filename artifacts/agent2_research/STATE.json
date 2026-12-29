@@ -36,18 +36,18 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w130_denominator_only_anchor_transfer",
+    "id": "agent2_w131_anchor_scan_residual_direction_audit",
     "status": "protocol frozen; runner syntax-checked; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W130_PROTOCOL.md",
-    "script": "research/agent2_w130_denominator_only_anchor_transfer.py",
-    "data": "W124 cached RDF-232 five-view fusion outputs, W78 support cache, exact scan and geometric caches",
+    "protocol": "artifacts/agent2_research/W131_PROTOCOL.md",
+    "script": "research/agent2_w131_anchor_scan_residual_direction_audit.py",
+    "data": "W124 cached RDF-232 raw/local fusions and existing exact scan/geometric caches",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Run the single preregistered denominator-only W130 arm on Colab L4 and apply the unchanged W125 strict gate; report all paired metrics and stop candidate selection if any gate fails.",
+  "next_action": "Run W131 read-only per-anchor residual-direction diagnostic on Colab L4. Report bootstrap intervals for scan-distance change and displacement alignment; use results only to identify whether anchor transfer directions are supported by exact scan residuals.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T03:04:00Z",
-    "bridge_wait": "W129 completed on Colab Pro NVIDIA L4, exit 0. Numerator-only transfer improved exact scan RMS by 1.3689 mm vs raw but regressed refRatio APE by +1.0735 pp [95% CI +0.3651,+1.7945] and baryRef APE by +0.7217 pp [+0.1078,+1.3253]. Strict gate failed both ratio checks. Support 92.84%, zero flips across 1,160 meshes. No locked/external cohorts opened.",
+    "observed_utc": "2026-12-29T03:07:17Z",
+    "bridge_wait": "W130 completed on Colab Pro NVIDIA L4, exit 0. Denominator-only transfer improved exact scan RMS by 1.3840 mm vs raw [95% CI -1.7146,-1.0596] and refRatio APE by 1.1050 pp [-1.9426,-0.2466]. baryRef APE changed +0.0317 pp [-0.6557,+0.7342], so strict gate failed only there. Support 92.84%, zero flips over 1,160 meshes. No locked/external cohorts opened.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -136,7 +136,9 @@
     "artifacts/agent2_research/W128_REPORT.md",
     "artifacts/agent2_research/W129_PROTOCOL.md",
     "artifacts/agent2_research/W129_REPORT.md",
-    "artifacts/agent2_research/W130_PROTOCOL.md"
+    "artifacts/agent2_research/W130_PROTOCOL.md",
+    "artifacts/agent2_research/W130_REPORT.md",
+    "artifacts/agent2_research/W131_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -198,7 +200,8 @@
     "research/agent2_w127_one_ring_anchor_diffusion.py",
     "research/agent2_w128_anchor_leave_one_out_attribution.py",
     "research/agent2_w129_numerator_only_anchor_transfer.py",
-    "research/agent2_w130_denominator_only_anchor_transfer.py"
+    "research/agent2_w130_denominator_only_anchor_transfer.py",
+    "research/agent2_w131_anchor_scan_residual_direction_audit.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -208,6 +211,19 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w130_denominator_only_anchor_transfer",
+      "status": "completed on Colab L4; strict gate failed on baryRef only",
+      "job_id": "20261229_030558_agent2_w130_denominator_only_anchor_transfer",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W130_PROTOCOL.md",
+        "artifacts/agent2_research/W130_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w130_denominator_only_anchor_transfer_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w130_denominator_only_anchor_transfer_progress.json"
+      ],
+      "result": "Denominator-only transfer improved exact scan RMS by 1.3840 mm vs raw [95% CI -1.7146,-1.0596] and refRatio APE by 1.1050 pp [-1.9426,-0.2466]. baryRef APE changed +0.0317 pp [-0.6557,+0.7342], so strict gate failed only there. Support 92.84%, zero flips over 1,160 meshes."
+    },
     {
       "id": "agent2_w129_numerator_only_anchor_transfer",
       "status": "completed on Colab L4; strict gate failed on both ratio metrics",
