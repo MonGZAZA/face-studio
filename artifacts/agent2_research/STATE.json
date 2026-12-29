@@ -39,7 +39,7 @@
     "id": "agent2_w161_uvfacefusion_rdf232_surface_diagnostic",
     "status": "W160 passed on L4: 10/10 exact five-view subjects produced finite common-topology meshes; W161 all-232 inference and frozen development scan diagnostic is running",
     "protocol": "artifacts/agent2_research/W161_PROTOCOL.md",
-    "data": "All 232 W156-selected RDF-232 development subjects; exact five RGB photos; tr_* scan arrays only after inference",
+    "data": "All 232 W156-selected RDF-232 development subjects; exact five RGB photos; only tr_* scan arrays loaded in the parent process for scoring and not passed to inference",
     "locked_and_external_scan_cohorts_opened": false,
     "implementation_deviation": "The W161 orchestrator preloads only tr_verts, tr_sids, and faces into its parent process before launching the inference subprocess; no scan arrays are passed to that subprocess and no va_* arrays are read. Record this ordering deviation in the final W161 report."
   },
