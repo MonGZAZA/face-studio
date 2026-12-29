@@ -36,13 +36,13 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w155_david_normal_teacher_contract_feasibility",
-    "status": "bounded Colab inventory complete: no exact DAViD/Skullptor model staged; Face Studio exposes landmark-derived per-view rotations; normal-axis convention and inference runtime remain to verify",
-    "protocol": "research feasibility pilot only; freeze scan-scored selector protocol after coordinate and inference checks",
-    "data": "official DAViD Base model is public MIT 428.42 MB; not downloaded yet; no new cohort; Colab L4 only",
+    "id": "agent2_w155_david_single_image_gpu_pilot",
+    "status": "stage-1 protocol preregistered; model absent from Colab; pending official Base download to ephemeral Colab workspace and one-image CUDA inference",
+    "protocol": "artifacts/agent2_research/W155_PROTOCOL.md",
+    "data": "one existing RDF-232 development RGB image; no scan, locked cohort, or external cohort; official Microsoft DAViD Base MIT model only",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Download only the official Microsoft DAViD Base normal ONNX to Colab ephemeral workspace (never C:), record SHA-256/size, verify ONNX Runtime CUDA EP on L4, and test finite normal output plus camera-to-canonical axis/rotation consistency on a bounded five-view RDF-232 development pilot. If the axis convention or runtime fails, stop that branch and record why; no scan-accuracy claim until protocol is frozen.",
+  "next_action": "Commit and push W155 stage-1 protocol and runner. Check Colab L4 idle, download the official DAViD Base ONNX only to Colab ephemeral workspace, verify SHA-256/size and CUDAExecutionProvider, run one-image finite-output feasibility check, and collect JSON only. If successful, freeze a separate five-view orientation/consistency protocol before any scan metrics.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T06:21:28Z",
@@ -148,6 +148,7 @@
     "artifacts/agent2_research/W152_PROTOCOL.md",
     "artifacts/agent2_research/W153_PROTOCOL.md",
     "artifacts/agent2_research/W154_PROTOCOL.md",
+    "artifacts/agent2_research/W155_PROTOCOL.md",
     "artifacts/agent2_research/W67_PROTOCOL.md",
     "artifacts/agent2_research/W69_PROTOCOL.md",
     "artifacts/agent2_research/W70_PROTOCOL.md",
@@ -239,6 +240,8 @@
     "scripts/agent2_research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
     "scripts/agent2_research/agent2_w153_submodular_yaw_coverage.py",
     "scripts/agent2_research/agent2_w154_geometry_linked_selector_evaluation.py",
+    "scripts/agent2_research/agent2_w155_david_asset_contract_audit.py",
+    "scripts/agent2_research/agent2_w155_david_single_image_gpu_pilot.py",
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
     "scripts/agent2_research/agent2_w63_preview_structure_audit.py",
     "scripts/agent2_research/agent2_w64_nested_iris_residual_policy.py",
@@ -1468,6 +1471,8 @@
     "evidence": [
       "artifacts/agent2_research/LITERATURE_SCOUT_W155_2026-12-29.md",
       "artifacts/agent2_colab_explorer/agent2_w155_david_asset_contract_audit.json"
-    ]
+    ],
+    "corrected_job_id": "20261229_062524_agent2_w155_david_asset_contract_audit_corrected",
+    "result": "No exact model in bounded roots, including the existing evaluator default path; prepared RealDenseFace normals directory is absent from this Colab workspace."
   }
 }

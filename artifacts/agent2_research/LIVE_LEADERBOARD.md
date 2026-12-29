@@ -120,3 +120,5 @@ No metrics yet. W154 will compare frozen W153 quality-weighted facility selectio
 W155 is an asset/input-contract feasibility scout for DAViD normals. No model download or accuracy result yet; see [`LITERATURE_SCOUT_W155_2026-12-29.md`](LITERATURE_SCOUT_W155_2026-12-29.md).
 
 W155 asset/input-contract audit: no exact DAViD or Skullptor checkpoint was staged; no downloads, inference, or accuracy metrics. Face Studio has landmark-derived per-view rotations that may align single-view normals, but DAViD axis convention remains open. See [`LITERATURE_SCOUT_W155_2026-12-29.md`](LITERATURE_SCOUT_W155_2026-12-29.md).
+
+W155 stage 1 is preregistered as one-image CUDA inference feasibility only. No model has been downloaded yet and no accuracy metric is available. See [`W155_PROTOCOL.md`](W155_PROTOCOL.md).

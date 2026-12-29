@@ -714,3 +714,5 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Next:** audit Colab staged paths, exact SHA/license, and a contract-compatible orientation mechanism before any inference or scan score. See [`LITERATURE_SCOUT_W155_2026-12-29.md`](LITERATURE_SCOUT_W155_2026-12-29.md).
 
 - **W155 asset audit:** Colab L4 found no DAViD/Skullptor checkpoint in bounded existing roots (0 matches); no download. Face Studio fusion exposes a per-view landmark-derived rotation that may support canonical normal orientation, but DAViD axes and GPU runtime remain unverified. Next is a bounded official DAViD Base pilot in Colab; no scan claim before a frozen protocol.
+
+- **W155 stage 1 preregistration:** on Colab L4, download official Microsoft DAViD Base only to ephemeral workspace; require a recorded SHA-256/size, CUDAExecutionProvider, finite `(1,3,512,512)` output for one existing RDF-232 RGB image. Collect a small JSON only. This proves runtime feasibility, not normal accuracy. Follow-up multi-view orientation/scan protocol is gated separately. See [`W155_PROTOCOL.md`](W155_PROTOCOL.md).

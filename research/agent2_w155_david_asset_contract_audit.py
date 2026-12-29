@@ -19,6 +19,8 @@ NAMES = {
 ROOTS = [
     ROOT / '.data/david_models', ROOT / 'models', ROOT / 'public/models',
     ROOT / 'artifacts/agent2_colab_explorer', ROOT / 'data',
+    ROOT / 'work/skullptor/.data/david_models',
+    ROOT / 'research-data/skullptor-realdenseface',
     DRIVE / 'data', DRIVE / 'models', DRIVE / 'artifacts',
     Path('/content/nvme_cache'),
 ]
@@ -59,6 +61,7 @@ def main():
         'status': 'assets_found' if found else 'no_exact_candidate_asset_staged',
         'scannedBoundedRoots': scanned_roots,
         'matches': list(found.values()),
+        'preparedRealDenseFaceExists': (ROOT / 'research-data/skullptor-realdenseface/manifest.json').is_file(),
         'officialContext': {
             'DAViDBaseLicense': 'MIT',
             'DAViDBasePublishedSizeMB': 428.42,
