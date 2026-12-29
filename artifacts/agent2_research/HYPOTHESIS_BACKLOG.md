@@ -112,6 +112,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Boundary:** diagnostic only, no seed/arm selection or promotion; RDF-11 and external cohorts remain unopened.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
+## W136 - Denominator-anchor plus half-strength one-ring hybrid (preregistered)
+
+- **Hypothesis:** denominator-only anchor transfer plus the fixed half-strength one-ring correction may retain scan-directed guard behavior while leaving numerator anchors local.
+- **Frozen intervention:** copy raw 3D positions only at [133,362]; add half the mean raw-minus-local delta to non-anchor one-ring vertices; keep [129,358] local; same topology guard.
+- **Evaluation:** raw, local, W130 denominator-only, W125 full-anchor, shuffled null; exact scan, whole/nose and both ratio APEs; 10,000 paired subject bootstrap and unchanged W125 gate.
+- **Boundary:** one fixed development-only candidate; no RDF-11/external or production claim.
+- **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
+
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 
 - **Status:** already completed in the current project history; do not rerun unchanged.

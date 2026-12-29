@@ -36,18 +36,18 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w135_guard_displacement_alignment_audit",
+    "id": "agent2_w136_denominator_anchor_ring_hybrid",
     "status": "protocol frozen; runner syntax-checked; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W135_PROTOCOL.md",
-    "script": "research/agent2_w135_guard_displacement_alignment_audit.py",
-    "data": "W124 cached RDF-232 raw/local fusions and existing exact scan/geometric caches",
+    "protocol": "artifacts/agent2_research/W136_PROTOCOL.md",
+    "script": "research/agent2_w136_denominator_anchor_ring_hybrid.py",
+    "data": "W124 cached RDF-232 five-view fusions, W78 support cache, exact scan/geometric caches",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Run W135 read-only audit of guard displacement alignment with exact scan residuals for local, full-anchor, and all ten fixed null arms. Report category CIs, near-zero vector counts, and zero-flip checks; do not select an arm.",
+  "next_action": "Syntax-check W136 runner, then run the single frozen denominator-anchor plus half-strength one-ring hybrid on Colab L4 under the unchanged W125 strict gate.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T03:23:31Z",
-    "bridge_wait": "W134 completed on Colab Pro NVIDIA L4, exit 0. W125 full-anchor beat the per-subject mean of ten magnitude-matched random-direction nulls by 0.01911 mm exact scan RMS [95% CI -0.02576,-0.01301]. All ten random nulls also beat local by 0.02234-0.03201 mm. Zero flips across 2,784 meshes. No locked/external cohorts opened.",
+    "observed_utc": "2026-12-29T03:27:59Z",
+    "bridge_wait": "W135 completed on Colab Pro NVIDIA L4, exit 0. Full-anchor guard motion vs ten magnitude-matched random controls was more scan-directed in one-ring: cosine +0.05045 [95% CI +0.03677,+0.06401], projection +0.3014 mm [+0.2041,+0.4011]; less scan-directed at anchors: cosine -0.01734 [-0.03683,+0.00235], projection -0.2442 mm [-0.4715,-0.0165]. Remaining-mesh advantages were small positive. Zero guarded flips.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -146,7 +146,9 @@
     "artifacts/agent2_research/W133_REPORT.md",
     "artifacts/agent2_research/W134_PROTOCOL.md",
     "artifacts/agent2_research/W134_REPORT.md",
-    "artifacts/agent2_research/W135_PROTOCOL.md"
+    "artifacts/agent2_research/W135_PROTOCOL.md",
+    "artifacts/agent2_research/W135_REPORT.md",
+    "artifacts/agent2_research/W136_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -213,7 +215,8 @@
     "research/agent2_w132_guard_footprint_scan_error_audit.py",
     "research/agent2_w133_prepost_guard_surface_error_audit.py",
     "research/agent2_w134_magnitude_matched_anchor_null.py",
-    "research/agent2_w135_guard_displacement_alignment_audit.py"
+    "research/agent2_w135_guard_displacement_alignment_audit.py",
+    "research/agent2_w136_denominator_anchor_ring_hybrid.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -223,6 +226,19 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w135_guard_displacement_alignment_audit",
+      "status": "completed on Colab L4; read-only diagnostic",
+      "job_id": "20261229_032555_agent2_w135_guard_displacement_alignment_audit",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W135_PROTOCOL.md",
+        "artifacts/agent2_research/W135_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w135_guard_displacement_alignment_audit_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w135_guard_displacement_alignment_audit_progress.json"
+      ],
+      "result": "Full-anchor guard motion vs ten magnitude-matched random controls was more scan-directed in one-ring: cosine +0.05045 [95% CI +0.03677,+0.06401], projection +0.3014 mm [+0.2041,+0.4011]; less scan-directed at anchors: cosine -0.01734 [-0.03683,+0.00235], projection -0.2442 mm [-0.4715,-0.0165]. Remaining-mesh advantages were small positive. Zero guarded flips."
+    },
     {
       "id": "agent2_w134_magnitude_matched_anchor_null",
       "status": "completed on Colab L4; diagnostic null comparison",
