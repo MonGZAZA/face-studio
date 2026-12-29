@@ -1,0 +1,1383 @@
+# PART 06 — Raw Artifact JSON Dumps & Open Bottlenecks
+
+- **Generated:** `2026-12-29T15:39:21.814342+00:00`
+- **Project:** Face Studio (`d:\chom\face-studio`, branch `research` / `research/accuracy-noncommercial`)
+- **Self-Contained Notice:** All tables, equations, code signatures, tensor metadata, and metrics are embedded directly inside this volume.
+
+---
+
+## 6.1 Stage I — 20 Frontiers JSON
+
+- **`generatedUtc`**: `2026-12-29T14:21:31.913394+00:00`
+- **`anchor`**:
+  - **`anchorName`**: `Anchor-v11-Clean`
+  - **`device`**: `cuda`
+  - **`nSubjects`**: `232`
+  - **`folds`**: `5`
+  - **`seed`**: `20261229`
+  - **`elapsedSec`**: `163.3105297088623`
+  - **`flips`**: `0`
+  - **`stage1WholeMm`**: `8.927923202514648`
+  - **`stage1NoseMm`**: `4.167552471160889`
+  - **`wholeMm`**: `5.4748687744140625`
+  - **`noseMm`**: `2.165905237197876`
+  - **`scan5023Mm`**: `4.450052613713618`
+  - **`refRatioMape`**: `9.785592054400938`
+  - **`baryRefMape`**: `9.345040286769043`
+  - **`tgtRatioMape`**: `4.497977843675221`
+  - **`tipSlope`**: `0.3336403965950012`
+  - **`alarSlope`**: `0.7717872858047485`
+  - **`perpTipSlope`**: `0.1366744488477707`
+  - **`perpTipMaeMm`**: `1.774462342262268`
+  - **`clinicalAngles`**:
+    - **`nasofrontalMaeDeg`**: `6.23279333114624`
+    - **`nasolabialMaeDeg`**: `30.756553649902344`
+    - **`nasofacialMaeDeg`**: `3.224539279937744`
+    - **`dorsalLinearityMaeMm`**: `0.42908424139022827`
+    - **`dorsalLinearityMaeDeg`**: `0.7605551481246948`
+  - **`asymmetry`**:
+    - **`midlineDevSlope`**: `0.7511693835258484`
+    - **`midlineDevMaeMm`**: `0.772034227848053`
+    - **`alarAsymSlope`**: `0.2692645192146301`
+    - **`alarAsymMaeMm`**: `1.5978325605392456`
+  - **`perm120View0StdMm`**: `0.13393096858039208`
+  - **`meanAlphaNull`**: `0.9808076620101929`
+  - **`meanAlphaGauge`**: `0.9864597916603088`
+  - **`meanGWild`**: `0.05561748147010803`
+- **`pillarElapsedSec`**:
+  - **`I`**: `83.06`
+  - **`II`**: `27.71`
+  - **`III`**: `3.55`
+  - **`IV`**: `10.98`
+  - **`V`**: `16.63`
+- **`totalFlips`**: `0`
+- **`leakageSelfCheck`**:
+  - **`passed`**: `True`
+  - **`hits`**:
+    - `[]`
+- **`counts`**:
+  - **`total`**: `20`
+  - **`promote`**: `5`
+  - **`prune`**: `15`
+- **`frontiersRanked`**:
+  - `[0]`:
+    - **`id`**: `F15`
+    - **`pillar`**: `IV — Craniofacial Biomechanics`
+    - **`name`**: `Two-Layer FSTT Prior & 3D Clinical Angles`
+    - **`physicalSignal`**: `NF=6.23->6.22° | NL=30.76->27.77° | NFa=3.22->3.20°`
+    - **`cleanDeltaWhole`**: `-0.045156585759130015`
+    - **`cleanDeltaNose`**: `-0.02767025319666698`
+    - **`cleanDelta5023`**: `-0.09827998370446007`
+    - **`ci95Whole`**:
+      - `[-0.05282572384538321, -0.037514019012451175]`
+    - **`ci95Nose`**:
+      - `[-0.03102574178884769, -0.02416047487921756]`
+    - **`ci95Scan5023`**:
+      - `[-0.10523076848415978, -0.09119983179623196]`
+    - **`stressOrSlopeGain`**: `perpTip MAE: 1.77->1.76 mm | NF -0.01° | NL -2.99°`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `Real dW=-0.045 vs shuffled-FSTT=-0.037 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.3`
+    - **`browserKbEst`**: `0.2`
+    - **`verdict`**: `PROMOTE TO STAGE II`
+    - **`notes`**: ``
+  - `[1]`:
+    - **`id`**: `F06`
+    - **`pillar`**: `II — Differential Geometry`
+    - **`name`**: `Interior-Only Hinge Willmore Bending Energy`
+    - **`physicalSignal`**: `Apex Z MAE: Lap=1.79 mm vs Willmore=1.82 mm`
+    - **`cleanDeltaWhole`**: `-0.003243524452735638`
+    - **`cleanDeltaNose`**: `-0.005749980180427946`
+    - **`cleanDelta5023`**: `-0.0009944039429056234`
+    - **`ci95Whole`**:
+      - `[-0.003585974769345645, -0.0029022804878909014]`
+    - **`ci95Nose`**:
+      - `[-0.00616882017588821, -0.005334809383955495]`
+    - **`ci95Scan5023`**:
+      - `[-0.0013052777322972641, -0.0006869695117247516]`
+    - **`stressOrSlopeGain`**: `tipSlope delta=+0.003 | boundary verts masked=72`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `Real d5023=-0.001 mm vs shuffled-mask=-0.000 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.8`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PROMOTE TO STAGE II`
+    - **`notes`**: ``
+  - `[2]`:
+    - **`id`**: `F20`
+    - **`pillar`**: `V — Manifold, Symmetry & Diffeomorphism`
+    - **`name`**: `Differentiable Log-Det / Sym-Dirichlet Barrier`
+    - **`physicalSignal`**: `Exact 0 flips | mean shift=0.0000 mm | grad_finite=True`
+    - **`cleanDeltaWhole`**: `-3.288532125538793e-08`
+    - **`cleanDeltaNose`**: `3.8280569273850016e-08`
+    - **`cleanDelta5023`**: `5.138331446154364e-08`
+    - **`ci95Whole`**:
+      - `[-7.399197282462285e-08, 7.19366402461611e-09]`
+    - **`ci95Nose`**:
+      - `[-2.4663990941540948e-08, 9.968363005539466e-08]`
+    - **`ci95Scan5023`**:
+      - `[1.9911034353848162e-08, 8.157101170770054e-08]`
+    - **`stressOrSlopeGain`**: `Unbroken interior-point gradients=True vs post-hoc guard clipping`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `Finite nonzero gradient=True; exact 0 flips asserted`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.2`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PROMOTE TO STAGE II`
+    - **`notes`**: ``
+  - `[3]`:
+    - **`id`**: `F17`
+    - **`pillar`**: `IV — Craniofacial Biomechanics`
+    - **`name`**: `Intrinsic Curvature-Saddle & Geodesic Ratio`
+    - **`physicalSignal`**: `baryRef MAPE=9.35% -> geoCal=6.86%`
+    - **`cleanDeltaWhole`**: `0.0`
+    - **`cleanDeltaNose`**: `0.0`
+    - **`cleanDelta5023`**: `0.0`
+    - **`ci95Whole`**:
+      - `[0.0, 0.0]`
+    - **`ci95Nose`**:
+      - `[0.0, 0.0]`
+    - **`ci95Scan5023`**:
+      - `[0.0, 0.0]`
+    - **`stressOrSlopeGain`**: `MAPE delta vs baryRef=-2.489 pp CI95 [-3.293, -1.683] (0.000 mm surface cost)`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `rawGeo=13.63% vs shuffled=14.96%`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.4`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PROMOTE TO STAGE II`
+    - **`notes`**: ``
+  - `[4]`:
+    - **`id`**: `F01`
+    - **`pillar`**: `I — Projective & Lie Sync`
+    - **`name`**: `LTS Sim(3) Sync & S5 Karcher Mean`
+    - **`physicalSignal`**: `120-perm std: 0.1337 -> 6.15e-14 mm`
+    - **`cleanDeltaWhole`**: `0.13225332416337113`
+    - **`cleanDeltaNose`**: `0.21360540749697848`
+    - **`cleanDelta5023`**: `0.19936473719004927`
+    - **`ci95Whole`**:
+      - `[0.11418786906990512, 0.15078062620656243]`
+    - **`ci95Nose`**:
+      - `[0.1930681165693135, 0.2362354940124627]`
+    - **`ci95Scan5023`**:
+      - `[0.18251683392786772, 0.21657227647715602]`
+    - **`stressOrSlopeGain`**: `k=1: -0.593 mm | k=2: -0.765 mm | permStd=6.15e-14 mm`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `Karcher=7.267 vs random-weight null=7.259 mm; permStd=6.15e-14`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `1.8`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PROMOTE TO STAGE II`
+    - **`notes`**: `Order-invariant S5 Karcher mean with exact sum w_i log s_i = 0 gauge lock.`
+  - `[5]`:
+    - **`id`**: `F04`
+    - **`pillar`**: `I — Projective & Lie Sync`
+    - **`name`**: `Orthogonalized CMOS Rolling-Shutter Deshearing`
+    - **`physicalSignal`**: `RS recovery=-0.011 mm | Static drift=0.06457 mm`
+    - **`cleanDeltaWhole`**: `-0.0011932952650662127`
+    - **`cleanDeltaNose`**: `0.0016800843436142493`
+    - **`cleanDelta5023`**: `-0.011642880994698098`
+    - **`ci95Whole`**:
+      - `[-0.0027933415153930928, 0.0003999167475207092]`
+    - **`ci95Nose`**:
+      - `[0.0009183002122003457, 0.002449432734785409]`
+    - **`ci95Scan5023`**:
+      - `[-0.012708102641948339, -0.010609070738327914]`
+    - **`stressOrSlopeGain`**: `Env-RS delta=-0.011 mm | static drift=0.06457 mm | noseAsymEat=0.01165 mm`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `RS des=7.282 vs shuffled-row=7.303 mm; asymEat=0.01165 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.5`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[6]`:
+    - **`id`**: `F09`
+    - **`pillar`**: `III — Skin Biophysics & ISP`
+    - **`name`**: `ISP LTM & Unsharp-Halo Weber De-Rendering`
+    - **`physicalSignal`**: `Nose n_z RMSE: ISP=0.0716 -> Weber=0.0765`
+    - **`cleanDeltaWhole`**: `0.0`
+    - **`cleanDeltaNose`**: `0.0`
+    - **`cleanDelta5023`**: `0.0`
+    - **`ci95Whole`**:
+      - `[0.0, 0.0]`
+    - **`ci95Nose`**:
+      - `[0.0, 0.0]`
+    - **`ci95Scan5023`**:
+      - `[0.0, 0.0]`
+    - **`stressOrSlopeGain`**: `Normal n_z RMSE delta=+0.0049 CI95 [0.0026, 0.0074] | has_rgb=0=0.00000`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `Weber=0.0765 vs shuffled=0.0942`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.8`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[7]`:
+    - **`id`**: `F10`
+    - **`pillar`**: `III — Skin Biophysics & ISP`
+    - **`name`**: `Linearized Blue-vs-Red SSS Curvature/Normal`
+    - **`physicalSignal`**: `Nose H_k RMSE clean: gray=0.0799 -> SSS=0.0884`
+    - **`cleanDeltaWhole`**: `0.0`
+    - **`cleanDeltaNose`**: `0.0`
+    - **`cleanDelta5023`**: `0.0`
+    - **`ci95Whole`**:
+      - `[0.0, 0.0]`
+    - **`ci95Nose`**:
+      - `[0.0, 0.0]`
+    - **`ci95Scan5023`**:
+      - `[0.0, 0.0]`
+    - **`stressOrSlopeGain`**: `Clean dH=+0.0085 | Harsh dH=+0.0094 (detached 0.000 mm surface cost)`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `SSS=0.0884 vs shuffled-channel=0.1173`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `1.2`
+    - **`browserKbEst`**: `24.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[8]`:
+    - **`id`**: `F11`
+    - **`pillar`**: `III — Skin Biophysics & ISP`
+    - **`name`**: `Grazing 1/cos Vellus Asperity Rim Stripper`
+    - **`physicalSignal`**: `corr(1/cos, linear lum)=+0.1521 (shuf=-0.0019)`
+    - **`cleanDeltaWhole`**: `0.0`
+    - **`cleanDeltaNose`**: `0.0`
+    - **`cleanDelta5023`**: `0.0`
+    - **`ci95Whole`**:
+      - `[0.0, 0.0]`
+    - **`ci95Nose`**:
+      - `[0.0, 0.0]`
+    - **`ci95Scan5023`**:
+      - `[0.0, 0.0]`
+    - **`stressOrSlopeGain`**: `Normal n_z RMSE delta=+0.0001 CI95 [-0.0002, 0.0004]`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `corr real=+0.1521 vs shuf=-0.0019; dRMSE=+0.0001`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.3`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[9]`:
+    - **`id`**: `F12`
+    - **`pillar`**: `III — Skin Biophysics & ISP`
+    - **`name`**: `Nasal Cast-Shadow Sundial & Nostril AO`
+    - **`physicalSignal`**: `tip_proj MAE: base=1.89 -> clean=1.83 mm (harsh=1.85)`
+    - **`cleanDeltaWhole`**: `0.0`
+    - **`cleanDeltaNose`**: `0.0`
+    - **`cleanDelta5023`**: `0.0`
+    - **`ci95Whole`**:
+      - `[0.0, 0.0]`
+    - **`ci95Nose`**:
+      - `[0.0, 0.0]`
+    - **`ci95Scan5023`**:
+      - `[0.0, 0.0]`
+    - **`stressOrSlopeGain`**: `Detached tipSlope: 0.237 -> 0.269 (harsh 0.285) | MAE -0.064 mm`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `Clean MAE=1.828 vs shuffled-shadow=1.903 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.5`
+    - **`browserKbEst`**: `0.1`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: `Strictly detached clinical readout (0.000 mm surface cost).`
+  - `[10]`:
+    - **`id`**: `F13`
+    - **`pillar`**: `III — Skin Biophysics & ISP`
+    - **`name`**: `Concave Two-Bounce R/B Interreflection`
+    - **`physicalSignal`**: `refRatio MAPE: base=7.07% -> RB=7.08%`
+    - **`cleanDeltaWhole`**: `0.0`
+    - **`cleanDeltaNose`**: `0.0`
+    - **`cleanDelta5023`**: `0.0`
+    - **`ci95Whole`**:
+      - `[0.0, 0.0]`
+    - **`ci95Nose`**:
+      - `[0.0, 0.0]`
+    - **`ci95Scan5023`**:
+      - `[0.0, 0.0]`
+    - **`stressOrSlopeGain`**: `refRatio MAPE delta=+0.008 pp CI95 [-0.138, 0.158]`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `RB MAPE=7.082% vs shuffled=7.185%`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.3`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[11]`:
+    - **`id`**: `F14`
+    - **`pillar`**: `III — Skin Biophysics & ISP`
+    - **`name`**: `3D Eyeball 12mm Rotation-Center Gaze Stabilizer`
+    - **`physicalSignal`**: `UNAVAILABLE_IN_CACHE (iris keys=['tr_hvid_px', 'tr_ipd_est_mm', 'tr_iris_conf', 'tr_pupil_ipd_px', 'tr_sids']; no 2D pupil-offset/gaze vector staged)`
+    - **`cleanDeltaWhole`**: `0.0`
+    - **`cleanDeltaNose`**: `0.0`
+    - **`cleanDelta5023`**: `0.0`
+    - **`ci95Whole`**:
+      - `[0.0, 0.0]`
+    - **`ci95Nose`**:
+      - `[0.0, 0.0]`
+    - **`ci95Scan5023`**:
+      - `[0.0, 0.0]`
+    - **`stressOrSlopeGain`**: `Scalar HVID already pruned in v10; 2D gaze-offset vectors absent locally & on Drive`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `Cannot falsify without staged per-view iris-center offsets (zero fabrication)`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.2`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: `Honest data-availability audit: requires raw full-res 478 iris center coords.`
+  - `[12]`:
+    - **`id`**: `F16`
+    - **`pillar`**: `IV — Craniofacial Biomechanics`
+    - **`name`**: `Gravity-Pitch & Micro-Expr Nuisance Projector`
+    - **`physicalSignal`**: `Env-ExprPitch dW=+0.000 mm | Clean drift=+0.0000 mm`
+    - **`cleanDeltaWhole`**: `2.0553325784617458e-08`
+    - **`cleanDeltaNose`**: `-1.0276662892308728e-09`
+    - **`cleanDelta5023`**: `1.4130411476924502e-08`
+    - **`ci95Whole`**:
+      - `[-8.24702197107773e-09, 4.9327981883081896e-08]`
+    - **`ci95Nose`**:
+      - `[-1.6956493772309403e-08, 1.438732804923222e-08]`
+    - **`ci95Scan5023`**:
+      - `[-1.156124575384732e-08, 3.9822068707696325e-08]`
+    - **`stressOrSlopeGain`**: `Env-ExprPitch delta=+0.000 mm CI95 [-0.0, 0.0]`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `ExprPitch proj=7.188 vs shuffled=7.275 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.4`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[13]`:
+    - **`id`**: `F03`
+    - **`pillar`**: `I — Projective & Lie Sync`
+    - **`name`**: `Pre-Unwarp Barrel-Only k1 / Principal-Point Self-Calib`
+    - **`physicalSignal`**: `Wide k1_hat=0.000 (true -0.20) | Clean k1_hat=0.000`
+    - **`cleanDeltaWhole`**: `3.3912987544618805e-08`
+    - **`cleanDeltaNose`**: `-2.0296409212309738e-08`
+    - **`cleanDelta5023`**: `1.4772702907693798e-08`
+    - **`ci95Whole`**:
+      - `[-1.2331995470770474e-08, 8.118563684923895e-08]`
+    - **`ci95Nose`**:
+      - `[-4.084973499692719e-08, 6.4229143075994894e-12]`
+    - **`ci95Scan5023`**:
+      - `[-2.0553325784617458e-08, 5.138331446154364e-08]`
+    - **`stressOrSlopeGain`**: `Wide-angle delta=+0.000 mm CI95 [-0.0, 0.0] | Clean FP=+0.000 mm`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `k1 MAE=0.200 vs shuffled=0.200; clean FP drift=+0.000 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `1.4`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: `Barrel-only constraint (k1 <= 0) eliminates clean-studio pincushion false positives.`
+  - `[14]`:
+    - **`id`**: `F18`
+    - **`pillar`**: `V — Manifold, Symmetry & Diffeomorphism`
+    - **`name`**: `Bilateral O(3) Even/Odd Basis Decomposition`
+    - **`physicalSignal`**: `Clean midline slope: 0.751 -> 0.751`
+    - **`cleanDeltaWhole`**: `0.0006238181015540814`
+    - **`cleanDeltaNose`**: `0.0005675263959785987`
+    - **`cleanDelta5023`**: `0.0017358471864256366`
+    - **`ci95Whole`**:
+      - `[2.0570333661704228e-05, 0.0012146449037666977]`
+    - **`ci95Nose`**:
+      - `[5.213682507646496e-05, 0.0010864462510778985]`
+    - **`ci95Scan5023`**:
+      - `[0.0011082381523888686, 0.0023751640852926106]`
+    - **`stressOrSlopeGain`**: `DeviatedNose asym slope: 0.606 -> 0.941`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `Real dW=+0.001 vs shuffled-parity=+0.000 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.3`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[15]`:
+    - **`id`**: `F07`
+    - **`pillar`**: `II — Differential Geometry`
+    - **`name`**: `Weak-Perspective Trifocal Rim Curve Transfer`
+    - **`physicalSignal`**: `Mean nose edge mag=0.168 | has_rgb=0 diff=0.00000 mm`
+    - **`cleanDeltaWhole`**: `0.0007666852967492465`
+    - **`cleanDeltaNose`**: `0.012277594671167177`
+    - **`cleanDelta5023`**: `0.0012662730597216509`
+    - **`ci95Whole`**:
+      - `[0.00030224390071013874, 0.001239181926538204]`
+    - **`ci95Nose`**:
+      - `[0.006967338373691871, 0.017805703761505667]`
+    - **`ci95Scan5023`**:
+      - `[0.0007409605293952186, 0.0018040127731088933]`
+    - **`stressOrSlopeGain`**: `Real dNose=+0.012 mm | has_rgb=0 fallback exact 0.00000 mm`
+    - **`nullControlPassed`**: `True`
+    - **`nullControlDetail`**: `Real dNose=+0.012 vs shuffled-edge=+0.016 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `1.1`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[16]`:
+    - **`id`**: `F05`
+    - **`pillar`**: `II — Differential Geometry`
+    - **`name`**: `Koenderink Apparent-Contour Horizon-Sliding`
+    - **`physicalSignal`**: `Nose grazing err=7.36 mm | tipSlide=+14.83 | alaSlide=+1.74 mm`
+    - **`cleanDeltaWhole`**: `0.014447982968955204`
+    - **`cleanDeltaNose`**: `0.1616948475611621`
+    - **`cleanDelta5023`**: `-0.14937847403102908`
+    - **`ci95Whole`**:
+      - `[0.00032921240761362363, 0.02826363917054801]`
+    - **`ci95Nose`**:
+      - `[0.1365503816383666, 0.18662035406791957]`
+    - **`ci95Scan5023`**:
+      - `[-0.1630359416634872, -0.13588168109156964]`
+    - **`stressOrSlopeGain`**: `tipSlope delta=+0.008 | zero-mean centered OOF (no b_reg double-sub)`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `Real dW=+0.014 mm vs shuffled-incidence=+0.005 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.7`
+    - **`browserKbEst`**: `0.4`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[17]`:
+    - **`id`**: `F02`
+    - **`pillar`**: `I — Projective & Lie Sync`
+    - **`name`**: `Anisotropic Contour-Tangent 2x2 Precision`
+    - **`physicalSignal`**: `Stage-1 delta=+0.273 mm vs iso`
+    - **`cleanDeltaWhole`**: `0.04645945902528434`
+    - **`cleanDeltaNose`**: `0.12856936223548035`
+    - **`cleanDelta5023`**: `0.07920139372862618`
+    - **`ci95Whole`**:
+      - `[0.02045516220146212, 0.07239959740947033]`
+    - **`ci95Nose`**:
+      - `[0.08074923085755314, 0.17820418115448336]`
+    - **`ci95Scan5023`**:
+      - `[0.046202244879356744, 0.11252808737857586]`
+    - **`stressOrSlopeGain`**: `Stage-1 whole=+0.273 mm | shuffled=+0.164 mm`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `Real S1=+0.273 mm vs shuffled-angle=+0.164 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `2.4`
+    - **`browserKbEst`**: `3.6`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[18]`:
+    - **`id`**: `F08`
+    - **`pillar`**: `II — Differential Geometry`
+    - **`name`**: `Unrolled 3-Step GN + Linear Shading Azimuth`
+    - **`physicalSignal`**: `Clean dW=+0.061 mm | Selfie dW=+0.119 mm`
+    - **`cleanDeltaWhole`**: `0.06080373196766294`
+    - **`cleanDeltaNose`**: `0.02219349659722427`
+    - **`cleanDelta5023`**: `0.2795866639192762`
+    - **`ci95Whole`**:
+      - `[0.03941938288766762, 0.08297320779027609]`
+    - **`ci95Nose`**:
+      - `[0.006657902922095924, 0.037879429911745005]`
+    - **`ci95Scan5023`**:
+      - `[0.25998602512067764, 0.2995775851967006]`
+    - **`stressOrSlopeGain`**: `Env-Selfie GN delta=+0.119 mm`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `Real dW=+0.061 vs shuffled-shading=+0.059 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.9`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+  - `[19]`:
+    - **`id`**: `F19`
+    - **`pillar`**: `V — Manifold, Symmetry & Diffeomorphism`
+    - **`name`**: `NIS-Calibrated Per-Subject SURE Shrinkage`
+    - **`physicalSignal`**: `Clean dW=+0.073 mm | d5023=+0.225 mm`
+    - **`cleanDeltaWhole`**: `0.07272054922991786`
+    - **`cleanDeltaNose`**: `0.07172618395295637`
+    - **`cleanDelta5023`**: `0.22536469366529893`
+    - **`ci95Whole`**:
+      - `[0.053472156951139715, 0.09303149796765425]`
+    - **`ci95Nose`**:
+      - `[0.05223378720211572, 0.09253133522539303]`
+    - **`ci95Scan5023`**:
+      - `[0.2026549145129734, 0.24926540030744568]`
+    - **`stressOrSlopeGain`**: `vs fixed tau=0.05: dW=+0.073 mm CI95 [0.053, 0.093]`
+    - **`nullControlPassed`**: `False`
+    - **`nullControlDetail`**: `Real dW=+0.073 vs shuffled-variance=+0.066 mm`
+    - **`flips`**: `0`
+    - **`browserMsEst`**: `0.2`
+    - **`browserKbEst`**: `0.0`
+    - **`verdict`**: `PRUNE (FALSIFIED)`
+    - **`notes`**: ``
+
+---
+
+## 6.2 Stage II — Solver Matrix JSON
+
+- **`generatedUtc`**: `2026-12-29T14:44:34.976838+00:00`
+- **`totalFlips`**: `0`
+- **`leakageSelfCheck`**:
+  - **`passed`**: `True`
+  - **`hits`**:
+    - `[]`
+- **`arms`**:
+  - **`Anchor`**:
+    - **`arm`**: `Anchor`
+    - **`elapsedSec`**: `163.1375617980957`
+    - **`flips`**: `0`
+    - **`trainWholeMm`**: `5.058218574523925`
+    - **`wholeMm`**: `5.4748687744140625`
+    - **`trainOofGapMm`**: `0.4166501998901371`
+    - **`gapGatePass`**: `False`
+    - **`noseMm`**: `2.165905237197876`
+    - **`scan5023Mm`**: `4.450052613713618`
+    - **`refRatioMape`**: `9.785592054400938`
+    - **`baryRefMape`**: `9.345040286769043`
+    - **`tgtRatioMape`**: `4.497977843675221`
+    - **`tipSlope`**: `0.3336403965950012`
+    - **`alarSlope`**: `0.7717872858047485`
+    - **`nfMaeDeg`**: `6.232793807983398`
+    - **`nlMaeDeg`**: `30.756553649902344`
+    - **`nfaMaeDeg`**: `3.2245399951934814`
+    - **`midlineDevSlope`**: `0.7511693835258484`
+    - **`stress`**:
+      - **`envTurntableMP`**: `10.493549540125091`
+      - **`envSelfie`**: `10.80053067618403`
+      - **`envRollingShutter`**: `9.414894054675925`
+      - **`envHarshLight`**: `5.4748687744140625`
+      - **`corr_k0`**: `10.35493691419733`
+      - **`corr_k1`**: `9.428573951638977`
+      - **`corr_k2`**: `8.203727512524045`
+      - **`corr_k3`**: `14.08390094082931`
+  - **`F01`**:
+    - **`arm`**: `F01`
+    - **`elapsedSec`**: `161.98007583618164`
+    - **`flips`**: `0`
+    - **`trainWholeMm`**: `5.342204284667969`
+    - **`wholeMm`**: `5.826395511627197`
+    - **`trainOofGapMm`**: `0.48419122695922834`
+    - **`gapGatePass`**: `False`
+    - **`noseMm`**: `2.422542095184326`
+    - **`scan5023Mm`**: `4.758058542321468`
+    - **`refRatioMape`**: `10.427362509723157`
+    - **`baryRefMape`**: `9.75302470012177`
+    - **`tgtRatioMape`**: `4.730816135089909`
+    - **`tipSlope`**: `0.280642569065094`
+    - **`alarSlope`**: `0.7677757143974304`
+    - **`nfMaeDeg`**: `6.130414009094238`
+    - **`nlMaeDeg`**: `30.668638229370117`
+    - **`nfaMaeDeg`**: `3.3503775596618652`
+    - **`midlineDevSlope`**: `0.6330313682556152`
+    - **`stress`**:
+      - **`envTurntableMP`**: `10.43407636469808`
+      - **`envSelfie`**: `10.065925980436392`
+      - **`envRollingShutter`**: `8.762770658936994`
+      - **`envHarshLight`**: `5.826395511627197`
+      - **`corr_k0`**: `9.610864341259003`
+      - **`corr_k1`**: `9.03307722765824`
+      - **`corr_k2`**: `8.617165454502764`
+      - **`corr_k3`**: `13.873116920734274`
+  - **`F06`**:
+    - **`arm`**: `F06`
+    - **`elapsedSec`**: `167.36555576324463`
+    - **`flips`**: `0`
+    - **`trainWholeMm`**: `5.068828105926514`
+    - **`wholeMm`**: `5.475144863128662`
+    - **`trainOofGapMm`**: `0.40631675720214844`
+    - **`gapGatePass`**: `False`
+    - **`noseMm`**: `2.160536766052246`
+    - **`scan5023Mm`**: `4.45480365755743`
+    - **`refRatioMape`**: `9.59804740312045`
+    - **`baryRefMape`**: `9.185346988513697`
+    - **`tgtRatioMape`**: `4.46866326301515`
+    - **`tipSlope`**: `0.33648326992988586`
+    - **`alarSlope`**: `0.7718216180801392`
+    - **`nfMaeDeg`**: `6.221867561340332`
+    - **`nlMaeDeg`**: `31.18216896057129`
+    - **`nfaMaeDeg`**: `3.2266571521759033`
+    - **`midlineDevSlope`**: `0.7482067942619324`
+    - **`stress`**:
+      - **`envTurntableMP`**: `10.49093722474986`
+      - **`envSelfie`**: `10.797053918756287`
+      - **`envRollingShutter`**: `9.411239443154171`
+      - **`envHarshLight`**: `5.475144863128662`
+      - **`corr_k0`**: `10.35765613975196`
+      - **`corr_k1`**: `9.43297153711319`
+      - **`corr_k2`**: `8.21089374608007`
+      - **`corr_k3`**: `13.975641299938333`
+  - **`F15`**:
+    - **`arm`**: `F15`
+    - **`elapsedSec`**: `165.43619060516357`
+    - **`flips`**: `0`
+    - **`trainWholeMm`**: `5.416274452209473`
+    - **`wholeMm`**: `5.748338222503662`
+    - **`trainOofGapMm`**: `0.3320637702941891`
+    - **`gapGatePass`**: `False`
+    - **`noseMm`**: `2.1133718490600586`
+    - **`scan5023Mm`**: `4.886699109498797`
+    - **`refRatioMape`**: `9.838676283479396`
+    - **`baryRefMape`**: `9.391427703886556`
+    - **`tgtRatioMape`**: `4.5105150844059185`
+    - **`tipSlope`**: `0.31861206889152527`
+    - **`alarSlope`**: `0.7599160671234131`
+    - **`nfMaeDeg`**: `6.189331531524658`
+    - **`nlMaeDeg`**: `25.07963752746582`
+    - **`nfaMaeDeg`**: `3.178999185562134`
+    - **`midlineDevSlope`**: `0.7470223903656006`
+    - **`stress`**:
+      - **`envTurntableMP`**: `10.073744773864746`
+      - **`envSelfie`**: `10.439086346790708`
+      - **`envRollingShutter`**: `9.135925321743406`
+      - **`envHarshLight`**: `5.748338222503662`
+      - **`corr_k0`**: `10.187138335458163`
+      - **`corr_k1`**: `9.355508656337344`
+      - **`corr_k2`**: `8.277433119971176`
+      - **`corr_k3`**: `13.76489270555562`
+  - **`F17`**:
+    - **`arm`**: `F17`
+    - **`elapsedSec`**: `164.22061371803284`
+    - **`flips`**: `0`
+    - **`trainWholeMm`**: `5.058218574523925`
+    - **`wholeMm`**: `5.4748687744140625`
+    - **`trainOofGapMm`**: `0.4166501998901371`
+    - **`gapGatePass`**: `False`
+    - **`noseMm`**: `2.165905237197876`
+    - **`scan5023Mm`**: `4.450052613713618`
+    - **`refRatioMape`**: `7.010095185888082`
+    - **`baryRefMape`**: `9.345040286769043`
+    - **`tgtRatioMape`**: `7.042411776294934`
+    - **`tipSlope`**: `0.3336403965950012`
+    - **`alarSlope`**: `0.7717872858047485`
+    - **`nfMaeDeg`**: `6.232793807983398`
+    - **`nlMaeDeg`**: `30.756553649902344`
+    - **`nfaMaeDeg`**: `3.2245399951934814`
+    - **`midlineDevSlope`**: `0.7511693835258484`
+    - **`stress`**:
+      - **`envTurntableMP`**: `10.493549540125091`
+      - **`envSelfie`**: `10.80053067618403`
+      - **`envRollingShutter`**: `9.414894054675925`
+      - **`envHarshLight`**: `5.4748687744140625`
+      - **`corr_k0`**: `10.35493691419733`
+      - **`corr_k1`**: `9.428573951638977`
+      - **`corr_k2`**: `8.203727512524045`
+      - **`corr_k3`**: `14.08390094082931`
+  - **`F20`**:
+    - **`arm`**: `F20`
+    - **`elapsedSec`**: `164.16721320152283`
+    - **`flips`**: `0`
+    - **`trainWholeMm`**: `5.058218574523925`
+    - **`wholeMm`**: `5.4748687744140625`
+    - **`trainOofGapMm`**: `0.4166501998901371`
+    - **`gapGatePass`**: `False`
+    - **`noseMm`**: `2.165905237197876`
+    - **`scan5023Mm`**: `4.450052613713618`
+    - **`refRatioMape`**: `9.785592054400938`
+    - **`baryRefMape`**: `9.345040286769043`
+    - **`tgtRatioMape`**: `4.497977843675221`
+    - **`tipSlope`**: `0.3336403965950012`
+    - **`alarSlope`**: `0.7717872858047485`
+    - **`nfMaeDeg`**: `6.232793807983398`
+    - **`nlMaeDeg`**: `30.756553649902344`
+    - **`nfaMaeDeg`**: `3.2245399951934814`
+    - **`midlineDevSlope`**: `0.7511693835258484`
+    - **`stress`**:
+      - **`envTurntableMP`**: `10.493549540125091`
+      - **`envSelfie`**: `10.80053067618403`
+      - **`envRollingShutter`**: `9.414894054675925`
+      - **`envHarshLight`**: `5.4748687744140625`
+      - **`corr_k0`**: `10.35493691419733`
+      - **`corr_k1`**: `9.462085197711813`
+      - **`corr_k2`**: `8.203727512524045`
+      - **`corr_k3`**: `14.08390094082931`
+- **`vsAnchor10kBootstrap`**:
+  - **`F01`**:
+    - **`whole`**:
+      - **`meanDelta`**: `0.3515269221930668`
+      - **`ci95`**:
+        - `[0.253572672117373, 0.4465137707776036]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `True`
+    - **`nose`**:
+      - **`meanDelta`**: `0.2566371614049221`
+      - **`ci95`**:
+        - `[0.17499108831558763, 0.337820842573098]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `True`
+    - **`scan5023`**:
+      - **`meanDelta`**: `0.30800592860785025`
+      - **`ci95`**:
+        - `[0.18560249119162045, 0.43017412253237997]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `True`
+    - **`dRefRatioPp`**: `0.6417704553222183`
+    - **`dNlDeg`**: `-0.08791542053222656`
+    - **`dNfDeg`**: `-0.10237979888916016`
+    - **`oodRegressionFlags`**:
+      - `['envHarshLight', 'corr_k2']`
+  - **`F06`**:
+    - **`whole`**:
+      - **`meanDelta`**: `0.00027637954415946173`
+      - **`ci95`**:
+        - `[-0.002542154388181094, 0.004243943891648587]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+    - **`nose`**:
+      - **`meanDelta`**: `-0.005368485019124788`
+      - **`ci95`**:
+        - `[-0.005756696050280128, -0.004982792759506867]`
+      - **`strictWin`**: `True`
+      - **`strictLoss`**: `False`
+    - **`scan5023`**:
+      - **`meanDelta`**: `0.004751043843811956`
+      - **`ci95`**:
+        - `[0.0014266763524762517, 0.009056951047788404]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `True`
+    - **`dRefRatioPp`**: `-0.18754465128048814`
+    - **`dNlDeg`**: `0.4256153106689453`
+    - **`dNfDeg`**: `-0.010926246643066406`
+    - **`oodRegressionFlags`**:
+      - `[]`
+  - **`F15`**:
+    - **`whole`**:
+      - **`meanDelta`**: `0.2734699608950779`
+      - **`ci95`**:
+        - `[0.21460436690470266, 0.33679682697201596]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `True`
+    - **`nose`**:
+      - **`meanDelta`**: `-0.05253351659610354`
+      - **`ci95`**:
+        - `[-0.06978895553740962, -0.033104612768210216]`
+      - **`strictWin`**: `True`
+      - **`strictLoss`**: `False`
+    - **`scan5023`**:
+      - **`meanDelta`**: `0.43664649578517883`
+      - **`ci95`**:
+        - `[0.3491721445662451, 0.529664092520573]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `True`
+    - **`dRefRatioPp`**: `0.05308422907845767`
+    - **`dNlDeg`**: `-5.676916122436523`
+    - **`dNfDeg`**: `-0.043462276458740234`
+    - **`oodRegressionFlags`**:
+      - `['envHarshLight', 'corr_k2']`
+  - **`F17`**:
+    - **`whole`**:
+      - **`meanDelta`**: `0.0`
+      - **`ci95`**:
+        - `[0.0, 0.0]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+    - **`nose`**:
+      - **`meanDelta`**: `0.0`
+      - **`ci95`**:
+        - `[0.0, 0.0]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+    - **`scan5023`**:
+      - **`meanDelta`**: `0.0`
+      - **`ci95`**:
+        - `[0.0, 0.0]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+    - **`dRefRatioPp`**: `-2.7754968685128567`
+    - **`dNlDeg`**: `0.0`
+    - **`dNfDeg`**: `0.0`
+    - **`oodRegressionFlags`**:
+      - `[]`
+  - **`F20`**:
+    - **`whole`**:
+      - **`meanDelta`**: `0.0`
+      - **`ci95`**:
+        - `[0.0, 0.0]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+    - **`nose`**:
+      - **`meanDelta`**: `0.0`
+      - **`ci95`**:
+        - `[0.0, 0.0]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+    - **`scan5023`**:
+      - **`meanDelta`**: `0.0`
+      - **`ci95`**:
+        - `[0.0, 0.0]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+    - **`dRefRatioPp`**: `0.0`
+    - **`dNlDeg`**: `0.0`
+    - **`dNfDeg`**: `0.0`
+    - **`oodRegressionFlags`**:
+      - `[]`
+- **`pairwiseResidualCorr`**:
+  - **`F01`**:
+    - **`F01`**: `1.0`
+    - **`F06`**: `-0.0038044741296378126`
+    - **`F15`**: `0.37383916133606815`
+    - **`F17`**: `0.0`
+    - **`F20`**: `0.0`
+  - **`F06`**:
+    - **`F01`**: `-0.0038044741296378126`
+    - **`F06`**: `1.0`
+    - **`F15`**: `-0.005161020160210125`
+    - **`F17`**: `0.0`
+    - **`F20`**: `0.0`
+  - **`F15`**:
+    - **`F01`**: `0.37383916133606815`
+    - **`F06`**: `-0.005161020160210126`
+    - **`F15`**: `1.0`
+    - **`F17`**: `0.0`
+    - **`F20`**: `0.0`
+  - **`F17`**:
+    - **`F01`**: `0.0`
+    - **`F06`**: `0.0`
+    - **`F15`**: `0.0`
+    - **`F17`**: `1.0`
+    - **`F20`**: `0.0`
+  - **`F20`**:
+    - **`F01`**: `0.0`
+    - **`F06`**: `0.0`
+    - **`F15`**: `0.0`
+    - **`F17`**: `0.0`
+    - **`F20`**: `1.0`
+- **`recommendedStage3Order`**:
+  - `['F17', 'F06', 'F20', 'F15', 'F01']`
+- **`browserBudget`**:
+  - **`F01_LTSKarcherSim3Sync`**:
+    - **`params`**: `0`
+    - **`fp32_kb`**: `0.0`
+    - **`fp16_kb`**: `0.0`
+    - **`ts_ms_est`**: `1.8`
+  - **`F06_InteriorWillmoreBendingSolver`**:
+    - **`params`**: `1`
+    - **`fp32_kb`**: `0.004`
+    - **`fp16_kb`**: `0.002`
+    - **`ts_ms_est`**: `0.8`
+  - **`F15_FsttClinicalAngleSolver`**:
+    - **`params`**: `1`
+    - **`fp32_kb`**: `0.2`
+    - **`fp16_kb`**: `0.1`
+    - **`ts_ms_est`**: `0.3`
+  - **`F17_CurvatureSaddleGeodesicReadout`**:
+    - **`params`**: `2`
+    - **`fp32_kb`**: `0.012`
+    - **`fp16_kb`**: `0.006`
+    - **`ts_ms_est`**: `0.4`
+  - **`F20_LogDetSymmetricDirichletBarrier`**:
+    - **`params`**: `0`
+    - **`fp32_kb`**: `0.0`
+    - **`fp16_kb`**: `0.0`
+    - **`ts_ms_est`**: `0.2`
+
+---
+
+## 6.3 Stage III — LOMO & Freeze JSON
+
+- **`phase`**: `lomo_freeze`
+- **`finalModules`**:
+  - `['F06', 'F17', 'F20']`
+- **`apexMetrics`**:
+  - **`name`**: `CGF-v12-Apex`
+  - **`modules`**:
+    - `['F06', 'F17', 'F20']`
+  - **`elapsedSec`**: `164.28384518623352`
+  - **`flips`**: `0`
+  - **`wholeMm`**: `5.475144863128662`
+  - **`trainWholeMm`**: `5.068828105926514`
+  - **`trainOofGapMm`**: `0.40631675720214844`
+  - **`noseMm`**: `2.160536766052246`
+  - **`scan5023Mm`**: `4.45480365755743`
+  - **`refRatioMape`**: `6.990985215199708`
+  - **`baryRefMape`**: `9.185346988513697`
+  - **`tgtRatioMape`**: `7.220285949405146`
+  - **`tipSlope`**: `0.33648326992988586`
+  - **`alarSlope`**: `0.7718216180801392`
+  - **`nfMaeDeg`**: `6.221867561340332`
+  - **`nlMaeDeg`**: `31.18216896057129`
+  - **`nfaMaeDeg`**: `3.2266571521759033`
+  - **`gates`**:
+    - **`alphaStudio`**: `0.9808825016021728`
+    - **`alphaGauge`**: `0.986389410495758`
+    - **`gWild`**: `0.05572566017508507`
+  - **`stress`**:
+    - **`envTurntableMP`**: `10.49093722474986`
+    - **`envSelfie`**: `10.797053918756287`
+    - **`envRollingShutter`**: `9.411239443154171`
+    - **`envHarshLight`**: `5.475144863128662`
+    - **`corr_k0`**: `10.35765613975196`
+    - **`corr_k1`**: `9.43297153711319`
+    - **`corr_k2`**: `8.21089374608007`
+    - **`corr_k3`**: `13.975641299938333`
+- **`lomoAblation`**:
+  - `[0]`:
+    - **`dropped`**: `F06`
+    - **`dWholeMm`**: `-0.0002760887145996094`
+    - **`dNoseMm`**: `0.005368471145629883`
+    - **`dRefRatioPp`**: `0.0191099706883735`
+    - **`flips`**: `0`
+  - `[1]`:
+    - **`dropped`**: `F17`
+    - **`dWholeMm`**: `0.0`
+    - **`dNoseMm`**: `0.0`
+    - **`dRefRatioPp`**: `2.607062187920742`
+    - **`flips`**: `0`
+  - `[2]`:
+    - **`dropped`**: `F20`
+    - **`dWholeMm`**: `0.0`
+    - **`dNoseMm`**: `0.0`
+    - **`dRefRatioPp`**: `0.0`
+    - **`flips`**: `0`
+- **`checkpointPath`**: `CGF-v12-Apex-Frozen.pt`
+- **`checkpointMB`**: `5.027`
+- **`sha256`**: `6ddace35adb2ad780ee2af2d3117ae2a23e8f10fb5ab95324e475b41f2e1514b`
+- **`flips`**: `0`
+- **`paretoGates`**:
+  - **`alphaStudio`**: `0.9808825016021728`
+  - **`alphaGauge`**: `0.986389410495758`
+  - **`gWild`**: `0.05572566017508507`
+
+---
+
+## 6.4 Stage IV — Blind Vault Results JSON
+
+- **`generatedUtc`**: `2026-12-29T15:21:47.761819+00:00`
+- **`elapsedSec`**: `7.32`
+- **`device`**: `cuda`
+- **`peakVramMb`**: `130.0`
+- **`verifiedApexSha256`**: `6ddace35adb2ad780ee2af2d3117ae2a23e8f10fb5ab95324e475b41f2e1514b`
+- **`totalFlips`**: `0`
+- **`rdf11`**:
+  - **`B0`**:
+    - **`wholeMm`**: `10.937326431274414`
+    - **`noseMm`**: `4.700621128082275`
+    - **`scan5023Mm`**: `11.531230265443975`
+    - **`refRatioMape`**: `14.95040535224835`
+    - **`baryRefMape`**: `14.631438418624128`
+    - **`tgtRatioMape`**: `7.1758537977037635`
+    - **`tipSlope`**: `0.4482503831386566`
+    - **`alarSlope`**: `0.5171565413475037`
+    - **`nfMaeDeg`**: `8.006239891052246`
+    - **`nlMaeDeg`**: `11.276850700378418`
+    - **`nfaMaeDeg`**: `5.3016886711120605`
+    - **`midlineSlope`**: `0.8182715177536011`
+  - **`CGF_v11_2`**:
+    - **`wholeMm`**: `5.681110858917236`
+    - **`noseMm`**: `2.3339598178863525`
+    - **`scan5023Mm`**: `4.83334790576588`
+    - **`refRatioMape`**: `12.872080880076199`
+    - **`baryRefMape`**: `12.033374530185931`
+    - **`tgtRatioMape`**: `5.704489819234076`
+    - **`tipSlope`**: `0.3862643241882324`
+    - **`alarSlope`**: `0.4839624762535095`
+    - **`nfMaeDeg`**: `5.239300727844238`
+    - **`nlMaeDeg`**: `30.864582061767578`
+    - **`nfaMaeDeg`**: `1.6902915239334106`
+    - **`midlineSlope`**: `0.6208465099334717`
+  - **`CGF_v12_Apex`**:
+    - **`wholeMm`**: `5.56480598449707`
+    - **`noseMm`**: `2.1410927772521973`
+    - **`scan5023Mm`**: `4.780762656168505`
+    - **`refRatioMape`**: `12.491971987250128`
+    - **`baryRefMape`**: `11.690197675664216`
+    - **`tgtRatioMape`**: `5.5194498425674245`
+    - **`tipSlope`**: `0.4686066806316376`
+    - **`alarSlope`**: `0.5751294493675232`
+    - **`nfMaeDeg`**: `5.116571426391602`
+    - **`nlMaeDeg`**: `31.453035354614258`
+    - **`nfaMaeDeg`**: `1.8205552101135254`
+    - **`midlineSlope`**: `0.6071133017539978`
+  - **`CGF_v12_Apex_geoRatioMape`**: `8.076760918091942`
+  - **`ci12vs11Whole`**:
+    - **`meanDelta`**: `-0.11630474437366832`
+    - **`ci95`**:
+      - `[-0.3643631274049932, 0.07456196763298725]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `False`
+  - **`ci12vsB0Whole`**:
+    - **`meanDelta`**: `-5.372520901940086`
+    - **`ci95`**:
+      - `[-6.303016604618593, -4.372982799465007]`
+    - **`strictWin`**: `True`
+    - **`strictLoss`**: `False`
+  - **`corruptionPure`**:
+    - **`k=0`**:
+      - **`v11`**: `6.762206554412842`
+      - **`v12`**: `6.643303394317627`
+    - **`k=1`**:
+      - **`v11`**: `7.048913478851318`
+      - **`v12`**: `6.884091377258301`
+    - **`k=2`**:
+      - **`v11`**: `8.036983489990234`
+      - **`v12`**: `7.957754611968994`
+    - **`k=3`**:
+      - **`v11`**: `9.626378059387207`
+      - **`v12`**: `9.770617485046387`
+  - **`corruptionCompound`**:
+    - **`k=0`**:
+      - **`v11`**: `9.207087516784668`
+      - **`v12`**: `9.10788631439209`
+    - **`k=1`**:
+      - **`v11`**: `8.677159309387207`
+      - **`v12`**: `8.441130638122559`
+    - **`k=2`**:
+      - **`v11`**: `7.715753078460693`
+      - **`v12`**: `7.62022066116333`
+    - **`k=3`**:
+      - **`v11`**: `9.93050765991211`
+      - **`v12`**: `10.103981971740723`
+  - **`perm120StdMm`**: `0.106017270731932`
+  - **`gates`**:
+    - **`alphaStudio`**: `0.9964090585708618`
+    - **`alphaGauge`**: `1.0`
+    - **`gWild`**: `0.03737225756049156`
+- **`astFace_n96`**:
+  - **`B0_wholeMm`**: `3.325942277908325`
+  - **`v11_wholeMm`**: `3.389857053756714`
+  - **`v12_wholeMm`**: `3.425121307373047`
+  - **`v12_noseMm`**: `1.905551552772522`
+  - **`ci12vs11`**:
+    - **`meanDelta`**: `0.035264295836289726`
+    - **`ci95`**:
+      - `[-0.019007744391759236, 0.08644056267415481]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `False`
+  - **`gates`**:
+    - **`alphaStudio`**: `0.3168572187423706`
+    - **`alphaGauge`**: `0.31964561343193054`
+    - **`gWild`**: `0.0857739970088005`
+- **`ibug3dmdlab_8scans`**:
+  - **`B0_iwdPct`**: `6.905913151031397`
+  - **`v11_iwdPct`**: `6.829801120645529`
+  - **`v12_iwdPct`**: `6.818788209623847`
+  - **`v11_refRatio`**: `6.9230888891053874`
+  - **`v12_refRatio`**: `7.1208813110215665`
+  - **`v12_geoRatio`**: `4.890952048091155`
+  - **`ci12vs11`**:
+    - **`meanDelta`**: `-0.011012911021683336`
+    - **`ci95`**:
+      - `[-0.07493013712378882, 0.04572033668137421]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `False`
+  - **`gates`**:
+    - **`alphaStudio`**: `0.019999999552965164`
+    - **`alphaGauge`**: `0.019999999552965164`
+    - **`gWild`**: `0.06379345059394836`
+- **`multiface_n8`**:
+  - **`B0_refRatio`**: `12.516243053565407`
+  - **`v11_refRatio`**: `9.96107037527706`
+  - **`v12_refRatio`**: `10.87437419722974`
+  - **`v12_geoRatio`**: `8.593908735021328`
+  - **`v11_baryRef`**: `9.331949595317331`
+  - **`v12_baryRef`**: `10.181208753722373`
+  - **`ci12vs11`**:
+    - **`meanDelta`**: `0.9133038219526803`
+    - **`ci95`**:
+      - `[0.16474575056800708, 1.8567657502481527]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `True`
+  - **`gates`**:
+    - **`alphaStudio`**: `0.8237117528915405`
+    - **`alphaGauge`**: `0.9619110226631165`
+    - **`gWild`**: `0.034985192120075226`
+- **`panshot_n15`**:
+  - **`B0_refRatio`**: `14.503419504030838`
+  - **`v11_refRatio`**: `14.605279463888987`
+  - **`v12_refRatio`**: `14.373775670325895`
+  - **`v12_geoRatio`**: `18.49735830081693`
+  - **`ci12vs11`**:
+    - **`meanDelta`**: `-0.2315037935630967`
+    - **`ci95`**:
+      - `[-0.36393042344311116, -0.055617981864589126]`
+    - **`strictWin`**: `True`
+    - **`strictLoss`**: `False`
+  - **`gates`**:
+    - **`alphaStudio`**: `0.020000001415610313`
+    - **`alphaGauge`**: `0.8445101976394653`
+    - **`gWild`**: `0.03484967723488808`
+- **`composite5`**:
+  - **`v11_2_matched`**: `8.055201604621008`
+  - **`v12_Apex_meshRatio`**: `8.19344094490367`
+  - **`v12_Apex_geoRatio`**: `8.562064378560194`
+  - **`reference_v11_threshold`**: `5.9801`
+  - **`beats_5_9801_mesh`**: `False`
+  - **`beats_5_9801_geo`**: `False`
+
+---
+
+## 6.5 Stage IV — TS Parity Report JSON
+
+- **`passed`**: `True`
+- **`nGoldenCases`**: `3`
+- **`maxVertexDiscrepancyMm`**: `4.330973393251725e-06`
+- **`maxRatioDiscrepancy`**: `1.1032271263200499e-07`
+- **`latencyP50Ms`**: `0.523`
+- **`latencyP95Ms`**: `0.805`
+- **`exportSizeMB`**: `2.17`
+
+---
+
+## 6.6 Unified CGF-v12 — Phase 2 Ablation JSON
+
+- **`generatedUtc`**: `2026-12-29T15:31:03.361063+00:00`
+- **`elapsedSec`**: `220.33`
+- **`peakVramMb`**: `550.49`
+- **`totalFlips`**: `0`
+- **`acceptedModules`**:
+  - `['F06_InteriorWillmore', 'F20_LogDetBarrier', 'RegimeGated_F17']`
+- **`useSpreadGatedF01`**: `False`
+- **`useDetachedOptCal`**: `False`
+- **`checkpointMB`**: `5.027`
+- **`sha256`**: `22cdb816f4263023cdb3d3e58e8fe15c40d59e57a4203bb457b704264fed17fa`
+- **`ablation`**:
+  - **`anchor`**:
+    - **`wholeMm`**: `5.4748687744140625`
+    - **`noseMm`**: `2.165905237197876`
+    - **`scan5023Mm`**: `4.450052613713618`
+    - **`refRatioMape`**: `9.785592054400938`
+    - **`baryRefMape`**: `9.185346988513697`
+  - **`v12_core_F06_F20`**:
+    - **`wholeMm`**: `5.475144863128662`
+    - **`noseMm`**: `2.160536766052246`
+    - **`scan5023Mm`**: `4.45480365755743`
+    - **`ciNoseVsAnchor`**:
+      - **`meanDelta`**: `-0.005368485019124788`
+      - **`ci95`**:
+        - `[-0.005756696050280128, -0.004982792759506867]`
+      - **`strictWin`**: `True`
+      - **`strictLoss`**: `False`
+    - **`refRatioUngatedF17`**: `6.990985215199708`
+    - **`refRatioRegimeGatedF17`**: `7.029705276362391`
+  - **`v12_plus_SpreadGated_F01`**:
+    - **`wholeMm`**: `5.489436626434326`
+    - **`noseMm`**: `2.1811017990112305`
+    - **`scan5023Mm`**: `4.459028786754813`
+    - **`ciWholeVsCore`**:
+      - **`meanDelta`**: `0.014291372792474154`
+      - **`ci95`**:
+        - `[0.0, 0.03371435814890368]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+    - **`actRates`**:
+      - **`clean`**: `0.012950971322849215`
+      - **`sf`**: `0.021646623496762257`
+      - **`k1`**: `1.0`
+      - **`k2`**: `1.0`
+  - **`detachedLinearRgbTip`**:
+    - **`baseMaeMm`**: `1.9092767197510292`
+    - **`optMaeMm`**: `1.8191414236959391`
+    - **`baseSlope`**: `0.3364832572502461`
+    - **`optSlope`**: `0.3807707265070958`
+    - **`ci`**:
+      - **`meanDelta`**: `-0.0901352960550901`
+      - **`ci95`**:
+        - `[-0.19061870888837315, 0.010221377596879713]`
+      - **`strictWin`**: `False`
+      - **`strictLoss`**: `False`
+- **`stress`**:
+  - **`anchor`**:
+    - **`tt`**: `10.493549540125091`
+    - **`sf`**: `10.80053067618403`
+    - **`k1`**: `9.428573951638977`
+    - **`k2`**: `8.203727512524045`
+    - **`k3`**: `14.08390094082931`
+  - **`v12_core`**:
+    - **`tt`**: `10.49093722474986`
+    - **`sf`**: `10.797053918756287`
+    - **`k1`**: `9.43297153711319`
+    - **`k2`**: `8.21089374608007`
+    - **`k3`**: `13.975641299938333`
+  - **`v12_f01`**:
+    - **`tt`**: `10.49093722474986`
+    - **`sf`**: `10.79671369544391`
+    - **`k1`**: `9.821980716853306`
+    - **`k2`**: `9.363583161913116`
+    - **`k3`**: `13.890213596409765`
+
+---
+
+## 6.7 Unified CGF-v12 — Phase 3 Showdown JSON
+
+- **`generatedUtc`**: `2026-12-29T15:32:10.402014+00:00`
+- **`elapsedSec`**: `1.79`
+- **`peakVramMb`**: `120.76`
+- **`l4MsPerSubject`**: `44.429`
+- **`verifiedSha256`**: `22cdb816f4263023cdb3d3e58e8fe15c40d59e57a4203bb457b704264fed17fa`
+- **`totalFlips`**: `0`
+- **`useSpreadGatedF01`**: `False`
+- **`rdf232_cv_whole_mm`**: `5.475144863128662`
+- **`rdf11`**:
+  - **`v11_whole`**: `5.681110858917236`
+  - **`v12_whole`**: `5.56480598449707`
+  - **`v11_nose`**: `2.3339598178863525`
+  - **`v12_nose`**: `2.1410927772521973`
+  - **`v12_5023`**: `4.780762656168505`
+  - **`v12_gatedRefRatio`**: `8.102931516311592`
+  - **`ciWhole`**:
+    - **`meanDelta`**: `-0.11630474437366832`
+    - **`ci95`**:
+      - `[-0.3643631274049932, 0.07456196763298725]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `False`
+  - **`nowRealy_v11`**:
+    - **`now6DofMm`**: `5.4229708446329585`
+    - **`now7DofMm`**: `5.300834780965151`
+    - **`realy`**:
+      - **`forehead`**: `7.6312504223967`
+      - **`nose`**: `2.4931437750975878`
+      - **`cheek`**: `4.526476800389803`
+      - **`mouth`**: `6.970600111931131`
+  - **`nowRealy_v12`**:
+    - **`now6DofMm`**: `5.319728963567437`
+    - **`now7DofMm`**: `5.213983407898827`
+    - **`realy`**:
+      - **`forehead`**: `7.773723068850952`
+      - **`nose`**: `2.354576855616374`
+      - **`cheek`**: `4.4624826113018266`
+      - **`mouth`**: `6.727695345579264`
+- **`astFace_n96`**:
+  - **`v11_whole`**: `3.389857053756714`
+  - **`v12_whole`**: `3.425121307373047`
+  - **`v12_nose`**: `1.905551552772522`
+  - **`ciWhole`**:
+    - **`meanDelta`**: `0.035264295836289726`
+    - **`ci95`**:
+      - `[-0.019007744391759236, 0.08644056267415481]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `False`
+  - **`nowRealy_v11`**:
+    - **`now6DofMm`**: `2.5804061529127122`
+    - **`now7DofMm`**: `1.7355484474523373`
+    - **`realy`**:
+      - **`forehead`**: `3.76225875832008`
+      - **`nose`**: `1.5539362532295538`
+      - **`cheek`**: `2.7766059068855427`
+      - **`mouth`**: `1.9320245680247343`
+  - **`nowRealy_v12`**:
+    - **`now6DofMm`**: `2.594550273239827`
+    - **`now7DofMm`**: `1.8491424794818119`
+    - **`realy`**:
+      - **`forehead`**: `3.729859154032363`
+      - **`nose`**: `1.5788128130530634`
+      - **`cheek`**: `2.7873534525406853`
+      - **`mouth`**: `1.8976188720200604`
+- **`ibug3dmdlab_8scans`**:
+  - **`v11_iwdPct`**: `6.829801120645529`
+  - **`v12_iwdPct`**: `6.818788209623847`
+  - **`v12_gatedGeoRatio`**: `7.009624695233971`
+  - **`ciIwd`**:
+    - **`meanDelta`**: `-0.011012911021683336`
+    - **`ci95`**:
+      - `[-0.07493013712378882, 0.04572033668137421]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `False`
+- **`multiface_n8`**:
+  - **`v11_refRatio`**: `9.96107037527706`
+  - **`v12_refRatio`**: `10.87437419722974`
+  - **`v12_gatedGeoRatio`**: `7.832714479895682`
+  - **`ciRef`**:
+    - **`meanDelta`**: `0.9133038219526803`
+    - **`ci95`**:
+      - `[0.16474575056800708, 1.8567657502481527]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `True`
+  - **`ciGatedGeo`**:
+    - **`meanDelta`**: `-2.1283558953813775`
+    - **`ci95`**:
+      - `[-5.064233800781656, 0.9296300722248675]`
+    - **`strictWin`**: `False`
+    - **`strictLoss`**: `False`
+- **`panshot_n15`**:
+  - **`v11_refRatio`**: `14.605279463888987`
+  - **`v12_refRatio`**: `14.373775670325895`
+  - **`v12_gatedGeoRatio`**: `14.453651244102282`
+  - **`ciRef`**:
+    - **`meanDelta`**: `-0.2315037935630967`
+    - **`ci95`**:
+      - `[-0.36393042344311116, -0.055617981864589126]`
+    - **`strictWin`**: `True`
+    - **`strictLoss`**: `False`
+  - **`ciGatedGeo`**:
+    - **`meanDelta`**: `-0.15162821978670402`
+    - **`ci95`**:
+      - `[-0.24859962557431695, -0.028278618010435633]`
+    - **`strictWin`**: `True`
+    - **`strictLoss`**: `False`
+- **`composite5`**:
+  - **`v11_2_matched`**: `8.055201604621008`
+  - **`v12_meshRatio`**: `8.19344094490367`
+  - **`v12_regimeGatedGeo`**: `7.601084116192135`
+  - **`threshold_v11`**: `5.9801`
+  - **`beats_5_9801`**: `False`
+
+---
+
+## 6.8 Unified CGF-v12 — Phase 4 TS Parity JSON
+
+- **`passed`**: `True`
+- **`nGoldenCases`**: `3`
+- **`maxVertexDiscrepancyMm`**: `4.330973393251725e-06`
+- **`maxRatioDiscrepancy`**: `1.294709652821524e-07`
+- **`latencyP50Ms`**: `0.524`
+- **`latencyP95Ms`**: `1.333`
+- **`exportSizeMB`**: `2.17`
+
+---
+
+## 6.9 Unexplored Physics Track 7 Vault JSON
+
+- **`campaign`**: `Agent 1 — Unexplored Differential Geometry, Computational Optics & Inverse-Problems`
+- **`elapsedSec`**: `2.78`
+- **`totalFlipsAllCohorts`**: `0`
+- **`shippedModelRetained`**: `CGF-v11.2-Full (no dead complexity promoted into prod!)`
+- **`prodBundleMB`**: `2.2`
+- **`vaultResults_v11_2`**:
+  - **`rdf11_val`**:
+    - **`wholeMm`**: `5.681110430847514`
+    - **`noseMm`**: `2.333959239450368`
+    - **`scan5023Mm`**: `4.8333465240218425`
+    - **`tipMaeBaseMm`**: `1.9598602056503296`
+    - **`tipMaeDetachedOptMm`**: `1.5505356788635254`
+    - **`corruption`**:
+      - **`k=0`**: `6.762205524878069`
+      - **`k=1`**: `7.048912752758373`
+      - **`k=2`**: `8.03698398850181`
+      - **`k=3`**: `9.626378579573197`
+    - **`flips`**: `0`
+  - **`astFace_n96`**:
+    - **`wholeMm`**: `3.3898569798717895`
+    - **`noseMm`**: `1.8884791728730004`
+    - **`alphaNull`**: `0.23525971174240112`
+    - **`alphaGauge`**: `0.32436761260032654`
+    - **`gWild`**: `0.06990364193916321`
+    - **`flips`**: `0`
+  - **`ibug3dmdlab_8scans`**:
+    - **`nasalIwdPct`**: `6.829799823036563`
+    - **`refRatioMape`**: `6.923082989858351`
+    - **`alphaNull`**: `0.019999999552965164`
+    - **`gWild`**: `0.07724310457706451`
+    - **`flips`**: `0`
+  - **`multiface_n8`**:
+    - **`refRatioMape`**: `9.961068584450487`
+    - **`baryRefMape`**: `9.331949577821717`
+    - **`alphaNull`**: `0.8108049631118774`
+    - **`gWild`**: `0.029933487996459007`
+    - **`flips`**: `0`
+  - **`panshot_n15`**:
+    - **`refRatioMape`**: `14.605282159734484`
+    - **`alphaNull`**: `0.020000001415610313`
+    - **`gWild`**: `0.03329300135374069`
+    - **`flips`**: `0`
+  - **`composite5`**: `8.055189327468637`
+- **`trackPromotions`**:
+  - **`track1_koenderink`**: `False`
+  - **`track2_unrolledGN`**: `False`
+  - **`track3_intrinsicARAP`**: `False`
+  - **`track4_cornealSpecular`**: `False`
+  - **`track5_radialK1`**: `False`
+  - **`track6_skinStereo`**: `False`
+
+---
+
+## 6.10 Exhaustive Open Mathematical & Data Bottlenecks
+
+1. **Cross-Domain Ratio Calibration:** Global affine scale factors fit on `RDF-232` improve studio/multi-cam cohorts (`RDF-11 12.49% -> 8.10%`, `Multiface 10.87% -> 7.83%`) but overshoot handheld phones unless regime-gated (`scale_eff = 1.0 + alpha_studio * (scale_cal - 1.0)`).
+2. **Dense Physical Scan Cohort Scale:** Current physical raw-scan external test (`3dMDLab`) contains `8` scans across `4` subjects with `2` photos each; larger 5-view physical scan benchmarks are needed for tighter confidence intervals.
+3. **Pretrained External Vision Models:** Raw `.tar`/`.pth` weights for `MICA`, `VGGT-1B`, `MASt3R`, and `SMIRK`/`3DDFA-V3` are not staged locally or on Drive, limiting apples-to-apples direct L4 inference against those backbones.
+4. **Full-Resolution Eye/Iris & Skin Crops:** Raw full-res eye iris crops (needed for Purkinje corneal catchlights & 2D 12mm eyeball rotation-center gaze offsets) and full-res multi-view RGB frames (needed for sub-pixel Lucas-Kanade skin stereo) are absent from compact caches.
+5. **Nasolabial Angle & Alar Asymmetry Slope:** `Anchor-v11-Clean` exhibits `30.76 deg` nasolabial angle MAE and `0.269` alar asymmetry slope; `F15` reduces NL MAE to `25.08 deg` and nose to `2.113 mm` but needs decoupled per-region gating to avoid `+0.273 mm` whole-face regression.
+6. **Train-OOF Generalization Gap:** Baseline `v11.2` Stage-2 trunk exhibits `+0.417 mm` Train-OOF gap (`F06` trims to `+0.406`, `F15` to `+0.332`).
+7. **Target Mobile Device Profiling:** Desktop Node/JS latency is verified (`p50 = 0.524 ms`, `p95 = 1.333 ms`), whereas live iPhone 14+ (iOS 18) and Android 2021+ handset profiling remains open.
+
+---
