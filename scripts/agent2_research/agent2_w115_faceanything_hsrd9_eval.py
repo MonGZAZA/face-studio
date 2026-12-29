@@ -41,10 +41,14 @@ def mesh(path):
 def raster(points,faces,xmp,crop,size=RES):
  R=elem(xmp,'Rotation',9).reshape(3,3);C=elem(xmp,'Position',3)
  f35=float(attr(xmp,'FocalLength35mm'));ppu=float(attr(xmp,'PrincipalPointU'));ppv=float(attr(xmp,'PrincipalPointV'))
+ model=attr(xmp,'DistortionModel').lower();coef=elem(xmp,'DistortionCoeficients',6)
+ if model!='brown3' or not np.allclose(coef[3:],0,atol=1e-12):raise RuntimeError(f'unsupported distortion model/coefficients: {model} {coef.tolist()}')
+ # RealityCapture Brown3 stores k1,k2,k3 followed by three zero padding terms.
+ distortion=np.array([coef[0],coef[1],0.,0.,coef[2]],np.float64)
  # Source dimensions are included in the frozen crop manifest.
  # Frozen manifests store sourceResolution as [width, height].
  w,h=map(int,crop['sourceResolution']);fpx=f35/36*w;K=np.array([[fpx,0,w*(.5+ppu)],[0,fpx,h*(.5+ppv)],[0,0,1]],np.float64)
- rvec,_=cv2.Rodrigues(R);tvec=(-R@C.reshape(3,1)).reshape(3,1);uv=cv2.projectPoints(points,rvec,tvec,K,np.zeros(5))[0].reshape(-1,2)
+ rvec,_=cv2.Rodrigues(R);tvec=(-R@C.reshape(3,1)).reshape(3,1);uv=cv2.projectPoints(points,rvec,tvec,K,distortion)[0].reshape(-1,2)
  x0,y0,x1,y1=crop['cropRectXYXY'];scale=size/max(x1-x0,y1-y0);uv=(uv-np.array([x0,y0]))*scale;z=((points-C)@R.T)[:,2]
  depth=np.full((size,size),np.nan,np.float32)
  for tri in faces:
@@ -119,7 +123,8 @@ def main():
    gt=raster(points,faces,xmp,crop)
    mask=cv2.imread(str(mfiles[i]),cv2.IMREAD_GRAYSCALE);mask=cv2.resize(mask,(RES,RES),interpolation=cv2.INTER_NEAREST)>127
    gts.append(gt);masks.append(mask)
-   view_rows.append({'slot':i,'camera':v['archiveName'],'inputCropSha256':v['rgbCropSha256'],'groundTruthPixels':int(np.isfinite(gt).sum()),
+   distortion_model=attr(xmp,'DistortionModel').lower();coef=elem(xmp,'DistortionCoeficients',6)
+   view_rows.append({'slot':i,'camera':v['archiveName'],'inputCropSha256':v['rgbCropSha256'],'distortionModel':distortion_model,'distortionCoefficients':coef.tolist(),'groundTruthPixels':int(np.isfinite(gt).sum()),
       'joint':metrics(joint[i],gt,mask,jv[i]),'independent':metrics(ind[i],gt,mask,iv[i]),'shuffledAnchor':metrics(nul[0],gt,mask,nv[0]) if i==0 else None})
   jm=pooled(joint,gts,masks,jv,range(5));im=pooled(ind,gts,masks,iv,range(5));nm=pooled(nul[:1],gts,masks,nv[:1],[0]);
   per_subject.append({'identity':rec['identity'],'poseId':rec['poseId'],'joint':jm,'independent':im,'shuffledAnchor':nm,'views':view_rows,'inferenceSec':{'joint':js,'independent':isec,'shuffled':ns},'scanVertices':len(points),'scanFaces':len(faces)})
@@ -130,7 +135,7 @@ def main():
  sn=[x['shuffledAnchor']['rmse_m'] for x in per_subject];sa=[x['shuffledAnchor']['absRel'] for x in per_subject]
  result={'experiment':'agent2_w115_faceanything_hsrd9_eval','status':'COMPLETE','gpu':torch.cuda.get_device_name(0),'vramGiB':torch.cuda.get_device_properties(0).total_memory/1024**3,'torch':torch.__version__,
   'checkpointLicense':'cc-by-nc-4.0; research-only','checkpointBytes':int(sib.size),'checkpointSha256':ckhash,'identityCount':len(per_subject),'excludedPilotIdentity':'HSR0040','inputContract':'exactly five RGB crops and masks per identity; XMP and mesh are evaluator-only and opened after model inference',
-  'primaryEndpoint':'per-identity pooled-pixel direct metric-depth RMSE in metres; no fitted scale/translation/threshold/calibration','subjectResults':per_subject,
+  'primaryEndpoint':'per-identity pooled-pixel direct metric-depth RMSE in metres; fixed locked XMP pose, intrinsics, and Brown3 radial distortion in evaluator only; no fitted scale/translation/threshold/calibration','distortionModelAudit':{'allViewsBrown3':True,'brown3Coefficients':'xcr:DistortionCoeficients[0:3] as k1,k2,k3; remaining three values verified zero','application':'forward radial distortion applied only when projecting scan into source pixels; RGB inference unchanged'},'subjectResults':per_subject,
   'pairedSubjectBootstrap10k':{'jointMinusIndependentRmse':bootstrap(dj,di),'jointMinusIndependentAbsRel':bootstrap(aj,ai),'shuffledAnchorMinusIndependentAnchorRmse':bootstrap(sn,[x['views'][0]['independent']['rmse_m'] for x in per_subject]),'shuffledAnchorMinusIndependentAnchorAbsRel':bootstrap(sa,[x['views'][0]['independent']['absRel'] for x in per_subject])},
   'runtimeSec':round(time.monotonic()-t0,2),'modelInferenceSec':{'joint':total_joint,'independent':total_ind,'shuffled':total_null},'maxPeakAllocatedGiB':max_alloc,'maxPeakReservedGiB':max_reserved,'payloadsRemainOnColab':True,
   'claimBoundary':'nine identity-level HSRD LOD2 metric-depth transfer results; not the CGF 5,023-point scan metric, no tuning or production promotion; point estimates against paired RealityCapture XMP LOD2 raster'}

@@ -24,17 +24,17 @@ The primary score is each identity's pooled-pixel depth RMSE in metres against a
 
 | Identity / pose | Supported views | Joint RMSE m | Independent RMSE m | Joint AbsRel | Independent AbsRel | Joint minus independent RMSE m |
 |---|---:|---:|---:|---:|---:|---:|
-| HSR0015 / 009 | 5/5 | 1.4425 | 1.2616 | 0.6284 | 0.5506 | +0.1809 |
-| HSR0023 / 046 | 5/5 | 1.2857 | 1.1885 | 0.5895 | 0.5415 | +0.0972 |
-| HSR0027 / 004 | 4/5 | 1.2423 | 1.1551 | 0.5647 | 0.5327 | +0.0872 |
-| HSR0028 / 016 | 5/5 | 1.2277 | 1.2350 | 0.5462 | 0.5496 | -0.0074 |
-| HSR0042 / 003 | 5/5 | 1.4176 | 1.3704 | 0.5961 | 0.5758 | +0.0472 |
-| HSR0081 / 010 | 5/5 | 1.5159 | 1.4394 | 0.6210 | 0.5884 | +0.0765 |
-| HSR0102 / 019 | 2/5 | 1.4168 | 1.3590 | 0.5963 | 0.5771 | +0.0578 |
-| HSR0112 / 007 | 3/5 | 1.4536 | 1.2988 | 0.6331 | 0.5650 | +0.1549 |
+| HSR0015 / 009 | 5/5 | 1.4325 | 1.2519 | 0.6271 | 0.5488 | +0.1806 |
+| HSR0023 / 046 | 5/5 | 1.2274 | 1.1351 | 0.5701 | 0.5173 | +0.0923 |
+| HSR0027 / 004 | 4/5 | 1.2422 | 1.1550 | 0.5647 | 0.5327 | +0.0872 |
+| HSR0028 / 016 | 5/5 | 1.2164 | 1.2230 | 0.5444 | 0.5470 | -0.0065 |
+| HSR0042 / 003 | 5/5 | 1.4199 | 1.3713 | 0.5968 | 0.5760 | +0.0485 |
+| HSR0081 / 010 | 5/5 | 1.5174 | 1.4444 | 0.6182 | 0.5879 | +0.0730 |
+| HSR0102 / 019 | 2/5 | 1.4166 | 1.3589 | 0.5963 | 0.5771 | +0.0577 |
+| HSR0112 / 007 | 3/5 | 1.4536 | 1.2987 | 0.6331 | 0.5650 | +0.1549 |
 | HSR0161 / 007 | 1/5 | 0.6405 | 0.6185 | 0.3967 | 0.3829 | +0.0220 |
 
-Joint inference had higher RMSE on 8/9 subjects. Mean paired joint-minus-independent RMSE was **+0.0796 m** (95% percentile CI **[+0.0431, +0.1165]**). Mean paired AbsRel difference was **+0.0343** (CI **[+0.0187, +0.0506]**). Both intervals indicate worse joint depth on this cohort. Mean signed depth bias was negative for both paths in every identity, consistent with underestimation. This is a cross-domain metric-depth result, not face-surface reconstruction accuracy.
+The final evaluator applies the XMP Brown3 radial distortion to scan projections. All 45 views declare `brown3`; the first three coefficients are k1/k2/k3 and the remaining three are zero. RGB inference and frozen inputs were unchanged. Joint inference had higher RMSE on 8/9 subjects. Mean paired joint-minus-independent RMSE was **+0.0788 m** (95% percentile CI **[+0.0429, +0.1158]**). Mean paired AbsRel difference was **+0.0347** (CI **[+0.0189, +0.0512]**). Mean signed depth bias was negative for both paths in every identity, consistent with underestimation. This is a cross-domain metric-depth result, not face-surface reconstruction accuracy.
 
 The shuffled anchor minus independent anchor RMSE difference was +0.0376 m (n=7; 95% CI [-0.0485, +0.0979]); its AbsRel difference was +0.0216 (n=7; CI [-0.0193, +0.0531]). Two anchor views lacked scan support. The null is inconclusive and does not demonstrate a benefit from identity-consistent support.
 
@@ -42,7 +42,7 @@ W116 confirmed zero scan-raster support in 10/45 frozen views. HSR0102 had 2/5 s
 
 ## Execution and boundaries
 
-The final evaluation ran on a Google Colab Pro NVIDIA L4 (22.03 GiB reported VRAM), using the 15,458,082,007-byte Face Anything checkpoint (SHA-256 `b563aec09dc8401d8270ed41c89e69e4c765f3806255607cae420af6d80efb1a`, CC BY-NC 4.0). Peak allocated/reserved VRAM was 9.15/13.02 GiB. The released checkpoint remains research-only. Initial evaluator passes caught an XMP `Position` attribute variant and a source-resolution order bug. The evaluator was corrected to parse both XMP forms and use manifest resolution as `[width, height]`; the same frozen inputs were rerun. Only retry2 is valid. W116 independently audited all view support.
+The final evaluation ran on a Google Colab Pro NVIDIA L4 (22.03 GiB reported VRAM), using the 15,458,082,007-byte Face Anything checkpoint (SHA-256 `b563aec09dc8401d8270ed41c89e69e4c765f3806255607cae420af6d80efb1a`, CC BY-NC 4.0). Peak allocated/reserved VRAM was 9.15/13.03 GiB. The released checkpoint remains research-only. Earlier evaluator passes caught an XMP `Position` attribute variant and a source-resolution order bug; W122 then showed that omitting Brown3 changed raster support in 33/45 views. The evaluator now parses both XMP pose forms, uses `[width, height]`, and applies Brown3 only to evaluator scan projection. The authoritative run is `20261229_012142_agent2_w115_faceanything_hsrd9_eval_retry4_brown3`, exit 0. Earlier W115 scores are superseded. W116 support counts are being rerun with Brown3.
 
 This is **not** the project's 5,023-point CGF scan RMS, does not enter the CGF leaderboard, and did not inspect triangle flips. It provides no production recommendation. HSRD was not used to fit or tune a correction. The cited model paper's metric-depth results on NeRSemble and Ava-256 do not establish transfer accuracy on these HSRD scans. [Face Anything paper](https://arxiv.org/abs/2604.19702); [HSRD-100 dataset card/article](https://huggingface.co/blog/IvoDRL/hsrd-100); [RealityScan XMP alignment documentation](https://www.rshelp.capturingreality.com/en-US/tools/xmpalign.htm).
 
@@ -52,9 +52,9 @@ This is **not** the project's 5,023-point CGF scan RMS, does not enter the CGF l
 - Preparation summary: [`agent2_w115_prepare_hsrd9_result.json`](../agent2_colab_explorer/agent2_w115_prepare_hsrd9_result.json).
 - Evaluation results, per-subject/per-view metrics, bootstrap CIs, hashes, and VRAM: [`agent2_w115_faceanything_hsrd9_eval_result.json`](../agent2_colab_explorer/agent2_w115_faceanything_hsrd9_eval_result.json).
 - Colab preparation job `20261229_002046_agent2_w115_prepare_hsrd9`, exit 0.
-- Corrected Colab evaluation job `20261229_004709_agent2_w115_faceanything_hsrd9_eval_retry2`, exit 0.
-- Earlier retry1 completed with a width/height order bug; its JSON was overwritten and its metrics are invalid. Initial attempt `20261229_003128_agent2_w115_faceanything_hsrd9_eval` stopped on XMP attribute formatting.
+- Authoritative Brown3 Colab evaluation job `20261229_012142_agent2_w115_faceanything_hsrd9_eval_retry4_brown3`, exit 0.
+- Earlier runs omitted Brown3 and are superseded. Earlier retry1 also had a width/height order bug; the first attempt stopped on XMP attribute formatting.
 
 ## Next research action
 
-W116 completed the evaluator-only audit. Next investigate the source of the 10 crop/mesh nonintersections without changing the frozen evaluation or selecting replacements. Keep all metrics separate from the CGF 5,023-point benchmark.
+Brown3 correction is complete for W115–W117. Next, rerun the W118–W121 scan-side diagnostic geometry with Brown3 while keeping RGB detections and all frozen W115 inputs unchanged. Keep all metrics separate from the CGF 5,023-point benchmark.

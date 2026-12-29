@@ -10,70 +10,93 @@
   "identityCount": 9,
   "excludedPilotIdentity": "HSR0040",
   "inputContract": "exactly five RGB crops and masks per identity; XMP and mesh are evaluator-only and opened after model inference",
-  "primaryEndpoint": "per-identity pooled-pixel direct metric-depth RMSE in metres; no fitted scale/translation/threshold/calibration",
+  "primaryEndpoint": "per-identity pooled-pixel direct metric-depth RMSE in metres; fixed locked XMP pose, intrinsics, and Brown3 radial distortion in evaluator only; no fitted scale/translation/threshold/calibration",
+  "distortionModelAudit": {
+    "allViewsBrown3": true,
+    "brown3Coefficients": "xcr:DistortionCoeficients[0:3] as k1,k2,k3; remaining three values verified zero",
+    "application": "forward radial distortion applied only when projecting scan into source pixels; RGB inference unchanged"
+  },
   "subjectResults": [
     {
       "identity": "HSR0015",
       "poseId": "009",
       "joint": {
-        "pixels": 375306,
-        "rmse_m": 1.4424562454223633,
-        "absRel": 0.6284441351890564,
-        "bias_m": -1.4338198900222778
+        "pixels": 376250,
+        "rmse_m": 1.4324839115142822,
+        "absRel": 0.6271006464958191,
+        "bias_m": -1.4242870807647705
       },
       "independent": {
-        "pixels": 375306,
-        "rmse_m": 1.2615835666656494,
-        "absRel": 0.5506342649459839,
-        "bias_m": -1.2559810876846313
+        "pixels": 376250,
+        "rmse_m": 1.2518813610076904,
+        "absRel": 0.5488486886024475,
+        "bias_m": -1.2464334964752197
       },
       "shuffledAnchor": {
-        "pixels": 189,
-        "rmse_m": 0.5217215418815613,
-        "absRel": 0.35561278462409973,
-        "bias_m": -0.5215131044387817
+        "pixels": 195,
+        "rmse_m": 0.5219302773475647,
+        "absRel": 0.35577088594436646,
+        "bias_m": -0.5217167139053345
       },
       "views": [
         {
           "slot": 0,
           "camera": "HSR0015-Body-009_B01.jpg",
           "inputCropSha256": "afc2562153355b87f4a36ee26a993aa2c9dd2e50972f0f6fccc1f73b0d9bec2c",
-          "groundTruthPixels": 189,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0029640083404293,
+            0.360026937526479,
+            -3.92054577823816,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 195,
           "joint": {
-            "pixels": 189,
-            "rmse_m": 0.5925841927528381,
-            "absRel": 0.4039296805858612,
-            "bias_m": -0.5923460125923157
+            "pixels": 195,
+            "rmse_m": 0.5926781892776489,
+            "absRel": 0.4040203392505646,
+            "bias_m": -0.5924441814422607
           },
           "independent": {
-            "pixels": 189,
-            "rmse_m": 0.40532854199409485,
-            "absRel": 0.27625682950019836,
-            "bias_m": -0.40514910221099854
+            "pixels": 195,
+            "rmse_m": 0.4054809808731079,
+            "absRel": 0.27637049555778503,
+            "bias_m": -0.4052940309047699
           },
           "shuffledAnchor": {
-            "pixels": 189,
-            "rmse_m": 0.5217215418815613,
-            "absRel": 0.35561278462409973,
-            "bias_m": -0.5215131044387817
+            "pixels": 195,
+            "rmse_m": 0.5219302773475647,
+            "absRel": 0.35577088594436646,
+            "bias_m": -0.5217167139053345
           }
         },
         {
           "slot": 1,
           "camera": "HSR0015-Body-009_B04.jpg",
           "inputCropSha256": "1b424fd89b451725b1714b2e9c3830d72bdd6e083fd0268e683f51e472a47442",
-          "groundTruthPixels": 64690,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.218684345978661,
+            -9.41242278115836,
+            112.627580705212,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 64737,
           "joint": {
-            "pixels": 58556,
-            "rmse_m": 1.1625869274139404,
-            "absRel": 0.5539296865463257,
-            "bias_m": -1.161694884300232
+            "pixels": 58583,
+            "rmse_m": 1.1625958681106567,
+            "absRel": 0.5539358854293823,
+            "bias_m": -1.1617035865783691
           },
           "independent": {
-            "pixels": 58556,
-            "rmse_m": 1.0283310413360596,
-            "absRel": 0.48953068256378174,
-            "bias_m": -1.02665114402771
+            "pixels": 58583,
+            "rmse_m": 1.0283424854278564,
+            "absRel": 0.48953768610954285,
+            "bias_m": -1.0266623497009277
           },
           "shuffledAnchor": null
         },
@@ -81,18 +104,27 @@
           "slot": 2,
           "camera": "HSR0015-Body-009_A03.jpg",
           "inputCropSha256": "2eb3c7504bf60fea0c02133e9a157a410f987e75b3838e710689177a8e4653c8",
-          "groundTruthPixels": 84936,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.214996402040292,
+            -13.0384324376906,
+            157.146718344478,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 85053,
           "joint": {
-            "pixels": 82951,
-            "rmse_m": 1.481379508972168,
-            "absRel": 0.6355074048042297,
-            "bias_m": -1.4808357954025269
+            "pixels": 83069,
+            "rmse_m": 1.481391191482544,
+            "absRel": 0.6355141997337341,
+            "bias_m": -1.480846643447876
           },
           "independent": {
-            "pixels": 82951,
-            "rmse_m": 1.281545639038086,
-            "absRel": 0.5493037700653076,
-            "bias_m": -1.279968500137329
+            "pixels": 83069,
+            "rmse_m": 1.281583547592163,
+            "absRel": 0.549321174621582,
+            "bias_m": -1.2800050973892212
           },
           "shuffledAnchor": null
         },
@@ -100,18 +132,27 @@
           "slot": 3,
           "camera": "HSR0015-Body-009_A04.jpg",
           "inputCropSha256": "d263e60958220e96eb6d4c885a0a3b1f3011b95f25a0f77af9740d2a1eb7daf9",
-          "groundTruthPixels": 49072,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0429248717775185,
+            -0.28382668479092,
+            -13.1784023914816,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 49153,
           "joint": {
-            "pixels": 49072,
-            "rmse_m": 1.2567516565322876,
-            "absRel": 0.5481955409049988,
-            "bias_m": -1.255759596824646
+            "pixels": 49153,
+            "rmse_m": 1.2567574977874756,
+            "absRel": 0.5481971502304077,
+            "bias_m": -1.2557649612426758
           },
           "independent": {
-            "pixels": 49072,
-            "rmse_m": 1.2630996704101562,
-            "absRel": 0.551145613193512,
-            "bias_m": -1.2624528408050537
+            "pixels": 49153,
+            "rmse_m": 1.2631152868270874,
+            "absRel": 0.5511511564254761,
+            "bias_m": -1.2624675035476685
           },
           "shuffledAnchor": null
         },
@@ -119,26 +160,35 @@
           "slot": 4,
           "camera": "HSR0015-Body-009_F05.jpg",
           "inputCropSha256": "3d66e5f9b17dec781ce1351417407ed9314a8700f19b42fe6978b7f8e5c112ee",
-          "groundTruthPixels": 189936,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.462896543989167,
+            19.9516704739448,
+            -425.165228367866,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 190600,
           "joint": {
-            "pixels": 184538,
-            "rmse_m": 1.547879695892334,
-            "absRel": 0.6704824566841125,
-            "bias_m": -1.5472450256347656
+            "pixels": 185250,
+            "rmse_m": 1.5286506414413452,
+            "absRel": 0.6676359176635742,
+            "bias_m": -1.5275534391403198
           },
           "independent": {
-            "pixels": 184538,
-            "rmse_m": 1.3185986280441284,
-            "absRel": 0.5707659721374512,
-            "bias_m": -1.3171179294586182
+            "pixels": 185250,
+            "rmse_m": 1.299474835395813,
+            "absRel": 0.5670689940452576,
+            "bias_m": -1.2975109815597534
           },
           "shuffledAnchor": null
         }
       ],
       "inferenceSec": {
-        "joint": 2.229253358003916,
-        "independent": 1.933204476001265,
-        "shuffled": 1.5567486090003513
+        "joint": 2.1812924289988587,
+        "independent": 1.921141261998855,
+        "shuffled": 1.558269658999052
       },
       "scanVertices": 4995,
       "scanFaces": 10002
@@ -147,64 +197,82 @@
       "identity": "HSR0023",
       "poseId": "046",
       "joint": {
-        "pixels": 600307,
-        "rmse_m": 1.285701870918274,
-        "absRel": 0.5894862413406372,
-        "bias_m": -1.2810789346694946
+        "pixels": 611605,
+        "rmse_m": 1.2274112701416016,
+        "absRel": 0.5701401829719543,
+        "bias_m": -1.205854058265686
       },
       "independent": {
-        "pixels": 600307,
-        "rmse_m": 1.188516616821289,
-        "absRel": 0.541519045829773,
-        "bias_m": -1.1802767515182495
+        "pixels": 611605,
+        "rmse_m": 1.1351373195648193,
+        "absRel": 0.5172845125198364,
+        "bias_m": -1.1034929752349854
       },
       "shuffledAnchor": {
-        "pixels": 87405,
-        "rmse_m": 1.2577297687530518,
-        "absRel": 0.5871968865394592,
-        "bias_m": -1.2574082612991333
+        "pixels": 87621,
+        "rmse_m": 1.257764220237732,
+        "absRel": 0.5872135758399963,
+        "bias_m": -1.2574427127838135
       },
       "views": [
         {
           "slot": 0,
           "camera": "HSR0023-Body-046_BC01.jpg",
           "inputCropSha256": "a473eeb0f7ebe729867755a2c188ca7935128d6d0d0bb44143860df5ab8113f2",
-          "groundTruthPixels": 87405,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.115834662046882,
+            -3.91384015215586,
+            33.944280239456,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 87621,
           "joint": {
-            "pixels": 87405,
-            "rmse_m": 1.378862977027893,
-            "absRel": 0.6438171863555908,
-            "bias_m": -1.378645420074463
+            "pixels": 87621,
+            "rmse_m": 1.3788834810256958,
+            "absRel": 0.6438273787498474,
+            "bias_m": -1.378665804862976
           },
           "independent": {
-            "pixels": 87405,
-            "rmse_m": 1.1549437046051025,
-            "absRel": 0.5392026901245117,
-            "bias_m": -1.154646396636963
+            "pixels": 87621,
+            "rmse_m": 1.1549663543701172,
+            "absRel": 0.5392138361930847,
+            "bias_m": -1.154669165611267
           },
           "shuffledAnchor": {
-            "pixels": 87405,
-            "rmse_m": 1.2577297687530518,
-            "absRel": 0.5871968865394592,
-            "bias_m": -1.2574082612991333
+            "pixels": 87621,
+            "rmse_m": 1.257764220237732,
+            "absRel": 0.5872135758399963,
+            "bias_m": -1.2574427127838135
           }
         },
         {
           "slot": 1,
           "camera": "HSR0023-Body-046_BC03.jpg",
           "inputCropSha256": "5fbfd279886a168b9d91bf3c7a6bc2d9c156c182de461c6127b732c0e3fa5b10",
-          "groundTruthPixels": 177138,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.0465471112755708,
+            3.09322376569311,
+            -45.569550041662,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 191817,
           "joint": {
-            "pixels": 117997,
-            "rmse_m": 1.2095104455947876,
-            "absRel": 0.5981952548027039,
-            "bias_m": -1.2091013193130493
+            "pixels": 128938,
+            "rmse_m": 0.8851631879806519,
+            "absRel": 0.5056056976318359,
+            "bias_m": -0.8581287264823914
           },
           "independent": {
-            "pixels": 117997,
-            "rmse_m": 1.0408623218536377,
-            "absRel": 0.5145831108093262,
-            "bias_m": -1.0401160717010498
+            "pixels": 128938,
+            "rmse_m": 0.7229251861572266,
+            "absRel": 0.40187573432922363,
+            "bias_m": -0.6876388192176819
           },
           "shuffledAnchor": null
         },
@@ -212,18 +280,27 @@
           "slot": 2,
           "camera": "HSR0023-Body-046_B07.jpg",
           "inputCropSha256": "754ada827f4bb534be8135fc26f6b48613ad081fd78a8ace35ef3bdc87dbb45b",
-          "groundTruthPixels": 123275,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.11681878173562,
+            -22.2346706663825,
+            1003.0244531609,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 123284,
           "joint": {
-            "pixels": 117220,
-            "rmse_m": 1.260799527168274,
-            "absRel": 0.5607233643531799,
-            "bias_m": -1.2588492631912231
+            "pixels": 117229,
+            "rmse_m": 1.2607982158660889,
+            "absRel": 0.5607237815856934,
+            "bias_m": -1.2588480710983276
           },
           "independent": {
-            "pixels": 117220,
-            "rmse_m": 1.232742190361023,
-            "absRel": 0.5481091737747192,
-            "bias_m": -1.2305339574813843
+            "pixels": 117229,
+            "rmse_m": 1.232741355895996,
+            "absRel": 0.548109769821167,
+            "bias_m": -1.230533480644226
           },
           "shuffledAnchor": null
         },
@@ -231,18 +308,27 @@
           "slot": 3,
           "camera": "HSR0023-Body-046_FA04.jpg",
           "inputCropSha256": "14be5361a255e0ead74e7faff1cec450da9e4a72307c396ea17be187ae50dc4c",
-          "groundTruthPixels": 176276,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0306707221229233,
+            0.0887836457957375,
+            -6.51465602613503,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 176500,
           "joint": {
-            "pixels": 119084,
-            "rmse_m": 1.3929651975631714,
-            "absRel": 0.5873010754585266,
-            "bias_m": -1.3886991739273071
+            "pixels": 119220,
+            "rmse_m": 1.3929426670074463,
+            "absRel": 0.5872933268547058,
+            "bias_m": -1.388677954673767
           },
           "independent": {
-            "pixels": 119084,
-            "rmse_m": 1.3784904479980469,
-            "absRel": 0.5810301303863525,
-            "bias_m": -1.3740112781524658
+            "pixels": 119220,
+            "rmse_m": 1.3784726858139038,
+            "absRel": 0.5810244083404541,
+            "bias_m": -1.3739951848983765
           },
           "shuffledAnchor": null
         },
@@ -250,26 +336,35 @@
           "slot": 4,
           "camera": "HSR0023-Body-046_F05.jpg",
           "inputCropSha256": "218350ab45c08b9103b48dc8483a51fb6467563fe530b9b5d08ed403a13de95d",
-          "groundTruthPixels": 169945,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.164772121201359,
+            -37.3512070094163,
+            1205.08913838978,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 169934,
           "joint": {
-            "pixels": 158601,
-            "rmse_m": 1.2201658487319946,
-            "absRel": 0.5759633779525757,
-            "bias_m": -1.216484785079956
+            "pixels": 158597,
+            "rmse_m": 1.220156192779541,
+            "absRel": 0.5759614706039429,
+            "bias_m": -1.2164747714996338
           },
           "independent": {
-            "pixels": 158601,
-            "rmse_m": 1.1205060482025146,
-            "absRel": 0.5282981991767883,
-            "bias_m": -1.1160701513290405
+            "pixels": 158597,
+            "rmse_m": 1.1204966306686401,
+            "absRel": 0.5282959938049316,
+            "bias_m": -1.1160601377487183
           },
           "shuffledAnchor": null
         }
       ],
       "inferenceSec": {
-        "joint": 1.5547933790003299,
-        "independent": 1.8050640000001295,
-        "shuffled": 1.361521876999177
+        "joint": 1.5515957660027198,
+        "independent": 1.7734557090007002,
+        "shuffled": 1.3790567700052634
       },
       "scanVertices": 4997,
       "scanFaces": 9994
@@ -278,64 +373,82 @@
       "identity": "HSR0027",
       "poseId": "004",
       "joint": {
-        "pixels": 365734,
-        "rmse_m": 1.242296576499939,
-        "absRel": 0.5647097826004028,
-        "bias_m": -1.216036081314087
+        "pixels": 366279,
+        "rmse_m": 1.2422049045562744,
+        "absRel": 0.5646788477897644,
+        "bias_m": -1.215927004814148
       },
       "independent": {
-        "pixels": 365734,
-        "rmse_m": 1.1550711393356323,
-        "absRel": 0.5327005386352539,
-        "bias_m": -1.1418534517288208
+        "pixels": 366279,
+        "rmse_m": 1.1550062894821167,
+        "absRel": 0.5326870083808899,
+        "bias_m": -1.1417796611785889
       },
       "shuffledAnchor": {
-        "pixels": 88739,
-        "rmse_m": 1.2061142921447754,
-        "absRel": 0.5509116649627686,
-        "bias_m": -1.2054139375686646
+        "pixels": 88821,
+        "rmse_m": 1.206115961074829,
+        "absRel": 0.550913393497467,
+        "bias_m": -1.2054160833358765
       },
       "views": [
         {
           "slot": 0,
           "camera": "HSR0027-Body-004_B04.jpg",
           "inputCropSha256": "3b903382641ae05331ad356cd3d8a77fcc20b4d2a882c203283000ebff4fabe9",
-          "groundTruthPixels": 88739,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0899818020408418,
+            -3.25830314776664,
+            29.502630930947,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 88821,
           "joint": {
-            "pixels": 88739,
-            "rmse_m": 1.2178400754928589,
-            "absRel": 0.5562338829040527,
-            "bias_m": -1.2170703411102295
+            "pixels": 88821,
+            "rmse_m": 1.2178395986557007,
+            "absRel": 0.55623459815979,
+            "bias_m": -1.2170699834823608
           },
           "independent": {
-            "pixels": 88739,
-            "rmse_m": 1.2019634246826172,
-            "absRel": 0.549043595790863,
-            "bias_m": -1.2013119459152222
+            "pixels": 88821,
+            "rmse_m": 1.2019673585891724,
+            "absRel": 0.5490463972091675,
+            "bias_m": -1.201316237449646
           },
           "shuffledAnchor": {
-            "pixels": 88739,
-            "rmse_m": 1.2061142921447754,
-            "absRel": 0.5509116649627686,
-            "bias_m": -1.2054139375686646
+            "pixels": 88821,
+            "rmse_m": 1.206115961074829,
+            "absRel": 0.550913393497467,
+            "bias_m": -1.2054160833358765
           }
         },
         {
           "slot": 1,
           "camera": "HSR0027-Body-004_E14.jpg",
           "inputCropSha256": "40f1461c1e6e64ceb721358febeff487abbc5b5c7fe701c8fd5ffe96ed7d0e54",
-          "groundTruthPixels": 123800,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.129223066019094,
+            -5.99474038736358,
+            82.6890312475603,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 123934,
           "joint": {
-            "pixels": 109929,
-            "rmse_m": 1.4426677227020264,
-            "absRel": 0.6427472233772278,
-            "bias_m": -1.4425431489944458
+            "pixels": 110060,
+            "rmse_m": 1.4426707029342651,
+            "absRel": 0.6427521705627441,
+            "bias_m": -1.4425462484359741
           },
           "independent": {
-            "pixels": 109929,
-            "rmse_m": 1.253585934638977,
-            "absRel": 0.5584619045257568,
-            "bias_m": -1.253382921218872
+            "pixels": 110060,
+            "rmse_m": 1.2535970211029053,
+            "absRel": 0.5584699511528015,
+            "bias_m": -1.2533941268920898
           },
           "shuffledAnchor": null
         },
@@ -343,6 +456,15 @@
           "slot": 2,
           "camera": "HSR0027-Body-004_D04.jpg",
           "inputCropSha256": "4b16201c7cacde034e2a3ee97fc4d36bb25bfcc1005b3894ef77657e8b8baabd",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0304422490698375,
+            0.146441725326532,
+            -16.6498308045423,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -362,18 +484,27 @@
           "slot": 3,
           "camera": "HSR0027-Body-004_F04.jpg",
           "inputCropSha256": "8618a1027c560c364ff183ba3b0ab15a63c86c6484150020015a10b0ed1cd407",
-          "groundTruthPixels": 103576,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.121342023923519,
+            -3.07595510149731,
+            25.4311771822323,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 103735,
           "joint": {
-            "pixels": 103576,
-            "rmse_m": 1.2909971475601196,
-            "absRel": 0.5948001742362976,
-            "bias_m": -1.2904306650161743
+            "pixels": 103735,
+            "rmse_m": 1.2910131216049194,
+            "absRel": 0.5948067903518677,
+            "bias_m": -1.2904469966888428
           },
           "independent": {
-            "pixels": 103576,
-            "rmse_m": 1.1977870464324951,
-            "absRel": 0.5516537427902222,
-            "bias_m": -1.196853756904602
+            "pixels": 103735,
+            "rmse_m": 1.1978014707565308,
+            "absRel": 0.5516599416732788,
+            "bias_m": -1.196869134902954
           },
           "shuffledAnchor": null
         },
@@ -381,26 +512,35 @@
           "slot": 4,
           "camera": "HSR0027-Body-004_FA01.jpg",
           "inputCropSha256": "e2e5f7bb2804190d7d9fda914662c67775f453e893275da42d375d4aeea6bb70",
-          "groundTruthPixels": 63490,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0702239473699507,
+            -1.61647868703219,
+            10.2998967961861,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 63663,
           "joint": {
-            "pixels": 63490,
-            "rmse_m": 0.7032999396324158,
-            "absRel": 0.3923508822917938,
-            "bias_m": -0.7010423541069031
+            "pixels": 63663,
+            "rmse_m": 0.7033871412277222,
+            "absRel": 0.3923960328102112,
+            "bias_m": -0.7011285424232483
           },
           "independent": {
-            "pixels": 63490,
-            "rmse_m": 0.7777519822120667,
-            "absRel": 0.4343341886997223,
-            "bias_m": -0.775916337966919
+            "pixels": 63663,
+            "rmse_m": 0.7778298258781433,
+            "absRel": 0.43437403440475464,
+            "bias_m": -0.7759936451911926
           },
           "shuffledAnchor": null
         }
       ],
       "inferenceSec": {
-        "joint": 1.4097536310000578,
-        "independent": 1.5844139469991205,
-        "shuffled": 1.5633837600034894
+        "joint": 1.3878607399965404,
+        "independent": 1.5851710490023834,
+        "shuffled": 1.5810744320042431
       },
       "scanVertices": 5000,
       "scanFaces": 10000
@@ -409,64 +549,82 @@
       "identity": "HSR0028",
       "poseId": "016",
       "joint": {
-        "pixels": 660693,
-        "rmse_m": 1.227662444114685,
-        "absRel": 0.5462010502815247,
-        "bias_m": -1.2167279720306396
+        "pixels": 667077,
+        "rmse_m": 1.2164069414138794,
+        "absRel": 0.5443558096885681,
+        "bias_m": -1.2059353590011597
       },
       "independent": {
-        "pixels": 660693,
-        "rmse_m": 1.2350170612335205,
-        "absRel": 0.5495551228523254,
-        "bias_m": -1.2256077527999878
+        "pixels": 667077,
+        "rmse_m": 1.2229533195495605,
+        "absRel": 0.5469803810119629,
+        "bias_m": -1.2134515047073364
       },
       "shuffledAnchor": {
-        "pixels": 144013,
-        "rmse_m": 1.1810413599014282,
-        "absRel": 0.5686315894126892,
-        "bias_m": -1.1806939840316772
+        "pixels": 149791,
+        "rmse_m": 1.1870002746582031,
+        "absRel": 0.5693233609199524,
+        "bias_m": -1.1862847805023193
       },
       "views": [
         {
           "slot": 0,
           "camera": "HSR0028-Body-016_B06.jpg",
           "inputCropSha256": "e4c1bd4ebb8aef77bd32f4c1b9169e53054eb38bc0333cbf933403d29916d9b9",
-          "groundTruthPixels": 154393,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.00725051564356026,
+            1.64473087953253,
+            -58.44054879152,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 163920,
           "joint": {
-            "pixels": 144013,
-            "rmse_m": 1.2100151777267456,
-            "absRel": 0.5825760960578918,
-            "bias_m": -1.2096673250198364
+            "pixels": 149791,
+            "rmse_m": 1.2162669897079468,
+            "absRel": 0.5833447575569153,
+            "bias_m": -1.215537667274475
           },
           "independent": {
-            "pixels": 144013,
-            "rmse_m": 1.07393217086792,
-            "absRel": 0.5169368386268616,
-            "bias_m": -1.0733213424682617
+            "pixels": 149791,
+            "rmse_m": 1.0797942876815796,
+            "absRel": 0.517732560634613,
+            "bias_m": -1.0787816047668457
           },
           "shuffledAnchor": {
-            "pixels": 144013,
-            "rmse_m": 1.1810413599014282,
-            "absRel": 0.5686315894126892,
-            "bias_m": -1.1806939840316772
+            "pixels": 149791,
+            "rmse_m": 1.1870002746582031,
+            "absRel": 0.5693233609199524,
+            "bias_m": -1.1862847805023193
           }
         },
         {
           "slot": 1,
           "camera": "HSR0028-Body-016_B04.jpg",
           "inputCropSha256": "5c0609c7605b29ca90838184d1f61557f4237dfb52d785877d286a4e8ae5595c",
-          "groundTruthPixels": 116750,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0595720297369853,
+            -1.05572111501235,
+            -2.26162029051285,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 116927,
           "joint": {
-            "pixels": 116750,
-            "rmse_m": 1.076729416847229,
-            "absRel": 0.5056617856025696,
-            "bias_m": -1.0749744176864624
+            "pixels": 116927,
+            "rmse_m": 1.0767565965652466,
+            "absRel": 0.5056746006011963,
+            "bias_m": -1.0750023126602173
           },
           "independent": {
-            "pixels": 116750,
-            "rmse_m": 1.135361671447754,
-            "absRel": 0.5333940386772156,
-            "bias_m": -1.1338032484054565
+            "pixels": 116927,
+            "rmse_m": 1.135391116142273,
+            "absRel": 0.533407986164093,
+            "bias_m": -1.1338335275650024
           },
           "shuffledAnchor": null
         },
@@ -474,18 +632,27 @@
           "slot": 2,
           "camera": "HSR0028-Body-016_A05.jpg",
           "inputCropSha256": "acb14f78e9aa831b57778e6732c0bc06e38039b1bdec1752c730dfdfc4f989e4",
-          "groundTruthPixels": 144676,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.164134584189467,
+            -14.4241063589105,
+            260.32604536538,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 144749,
           "joint": {
-            "pixels": 138140,
-            "rmse_m": 1.050894856452942,
-            "absRel": 0.4740449786186218,
-            "bias_m": -1.0447803735733032
+            "pixels": 138176,
+            "rmse_m": 1.0508861541748047,
+            "absRel": 0.4740416407585144,
+            "bias_m": -1.0447728633880615
           },
           "independent": {
-            "pixels": 138140,
-            "rmse_m": 1.2143080234527588,
-            "absRel": 0.5489258766174316,
-            "bias_m": -1.2091437578201294
+            "pixels": 138176,
+            "rmse_m": 1.2142999172210693,
+            "absRel": 0.5489226579666138,
+            "bias_m": -1.2091364860534668
           },
           "shuffledAnchor": null
         },
@@ -493,18 +660,27 @@
           "slot": 3,
           "camera": "HSR0028-Body-016_F03.jpg",
           "inputCropSha256": "26cf3215695337cf7ca9d69a65ee384acc46424f49e0c7094bba76c4e76f53f9",
-          "groundTruthPixels": 154248,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.103026313210421,
+            -11.9780785486884,
+            451.202144178318,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 154290,
           "joint": {
-            "pixels": 123389,
-            "rmse_m": 1.4343225955963135,
-            "absRel": 0.5824428200721741,
-            "bias_m": -1.4321510791778564
+            "pixels": 123403,
+            "rmse_m": 1.4343136548995972,
+            "absRel": 0.5824443697929382,
+            "bias_m": -1.4321433305740356
           },
           "independent": {
-            "pixels": 123389,
-            "rmse_m": 1.4636285305023193,
-            "absRel": 0.594393789768219,
-            "bias_m": -1.4615113735198975
+            "pixels": 123403,
+            "rmse_m": 1.4636194705963135,
+            "absRel": 0.5943954586982727,
+            "bias_m": -1.461503028869629
           },
           "shuffledAnchor": null
         },
@@ -512,26 +688,35 @@
           "slot": 4,
           "camera": "HSR0028-Body-016_F05.jpg",
           "inputCropSha256": "8f28ef4505425a5c8cc241b20aec8b59a1cb5764e77f1c424f3fe6ea10f23125",
-          "groundTruthPixels": 178758,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.166635502913306,
+            49.0136700985474,
+            -2792.28348515465,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 179128,
           "joint": {
-            "pixels": 138401,
-            "rmse_m": 1.3254722356796265,
-            "absRel": 0.5822574496269226,
-            "bias_m": -1.3232206106185913
+            "pixels": 138780,
+            "rmse_m": 1.268805980682373,
+            "absRel": 0.571003258228302,
+            "bias_m": -1.2652043104171753
           },
           "independent": {
-            "pixels": 138401,
-            "rmse_m": 1.2697076797485352,
-            "absRel": 0.5577811598777771,
-            "bias_m": -1.2676280736923218
+            "pixels": 138780,
+            "rmse_m": 1.2130484580993652,
+            "absRel": 0.5458888411521912,
+            "bias_m": -1.209616780281067
           },
           "shuffledAnchor": null
         }
       ],
       "inferenceSec": {
-        "joint": 1.576710892994015,
-        "independent": 1.8466734459943837,
-        "shuffled": 1.4149954820022685
+        "joint": 1.562381692994677,
+        "independent": 1.8659365259954939,
+        "shuffled": 1.4114223450014833
       },
       "scanVertices": 5001,
       "scanFaces": 10006
@@ -540,64 +725,82 @@
       "identity": "HSR0042",
       "poseId": "003",
       "joint": {
-        "pixels": 321882,
-        "rmse_m": 1.4176414012908936,
-        "absRel": 0.5961199402809143,
-        "bias_m": -1.4109359979629517
+        "pixels": 324502,
+        "rmse_m": 1.4198838472366333,
+        "absRel": 0.5967589616775513,
+        "bias_m": -1.412984848022461
       },
       "independent": {
-        "pixels": 321882,
-        "rmse_m": 1.3704147338867188,
-        "absRel": 0.5758436918258667,
-        "bias_m": -1.3641647100448608
+        "pixels": 324502,
+        "rmse_m": 1.3713396787643433,
+        "absRel": 0.5760248303413391,
+        "bias_m": -1.365057110786438
       },
       "shuffledAnchor": {
-        "pixels": 37416,
-        "rmse_m": 1.0639262199401855,
-        "absRel": 0.4655166566371918,
-        "bias_m": -1.0623960494995117
+        "pixels": 37473,
+        "rmse_m": 1.0639493465423584,
+        "absRel": 0.4655253291130066,
+        "bias_m": -1.0624189376831055
       },
       "views": [
         {
           "slot": 0,
           "camera": "HSR0042-Body-003_B04.jpg",
           "inputCropSha256": "3ae34ecf5788028ce9bca5ffd8bbe8bed5480276dba71478ae32b9855fb274d2",
-          "groundTruthPixels": 37944,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0852011010521446,
+            -3.53871147599169,
+            34.5338360016144,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 38001,
           "joint": {
-            "pixels": 37416,
-            "rmse_m": 1.272660493850708,
-            "absRel": 0.5572173595428467,
-            "bias_m": -1.271506667137146
+            "pixels": 37473,
+            "rmse_m": 1.2726826667785645,
+            "absRel": 0.5572254061698914,
+            "bias_m": -1.2715284824371338
           },
           "independent": {
-            "pixels": 37416,
-            "rmse_m": 1.268531084060669,
-            "absRel": 0.5554242730140686,
-            "bias_m": -1.2673953771591187
+            "pixels": 37473,
+            "rmse_m": 1.2685506343841553,
+            "absRel": 0.5554311871528625,
+            "bias_m": -1.2674146890640259
           },
           "shuffledAnchor": {
-            "pixels": 37416,
-            "rmse_m": 1.0639262199401855,
-            "absRel": 0.4655166566371918,
-            "bias_m": -1.0623960494995117
+            "pixels": 37473,
+            "rmse_m": 1.0639493465423584,
+            "absRel": 0.4655253291130066,
+            "bias_m": -1.0624189376831055
           }
         },
         {
           "slot": 1,
           "camera": "HSR0042-Body-003_AB04.jpg",
           "inputCropSha256": "966e67c3e7ca9358f20b8ad47feb355ed423741d7ef20133346fa92b6785eae8",
-          "groundTruthPixels": 77764,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.0128363943227107,
+            0.556280475637656,
+            -3.79902944524832,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 77750,
           "joint": {
-            "pixels": 77034,
-            "rmse_m": 1.4870970249176025,
-            "absRel": 0.5893762707710266,
-            "bias_m": -1.485556960105896
+            "pixels": 77020,
+            "rmse_m": 1.487095832824707,
+            "absRel": 0.5893760919570923,
+            "bias_m": -1.4855560064315796
           },
           "independent": {
-            "pixels": 77034,
-            "rmse_m": 1.5391654968261719,
-            "absRel": 0.6100900173187256,
-            "bias_m": -1.5377355813980103
+            "pixels": 77020,
+            "rmse_m": 1.5391647815704346,
+            "absRel": 0.610089898109436,
+            "bias_m": -1.537735104560852
           },
           "shuffledAnchor": null
         },
@@ -605,18 +808,27 @@
           "slot": 2,
           "camera": "HSR0042-Body-003_D06.jpg",
           "inputCropSha256": "2647b4b238c3c046d5b4a2450564195430384a24f14568d53072672a66d2b26a",
-          "groundTruthPixels": 82488,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0551961183919674,
+            -1.95427140145838,
+            14.9733733729135,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 82533,
           "joint": {
-            "pixels": 75371,
-            "rmse_m": 1.284540057182312,
-            "absRel": 0.5802173614501953,
-            "bias_m": -1.2839806079864502
+            "pixels": 75413,
+            "rmse_m": 1.2845466136932373,
+            "absRel": 0.5802212953567505,
+            "bias_m": -1.2839874029159546
           },
           "independent": {
-            "pixels": 75371,
-            "rmse_m": 1.2062276601791382,
-            "absRel": 0.5447113513946533,
-            "bias_m": -1.2054544687271118
+            "pixels": 75413,
+            "rmse_m": 1.2062430381774902,
+            "absRel": 0.5447190403938293,
+            "bias_m": -1.2054697275161743
           },
           "shuffledAnchor": null
         },
@@ -624,18 +836,27 @@
           "slot": 3,
           "camera": "HSR0042-Body-003_F06.jpg",
           "inputCropSha256": "e5c874a041685bf5da7e36079ce28431cfa795da45d5a76d73080a0fb6da4c90",
-          "groundTruthPixels": 68339,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0875776121965449,
+            -2.66578561104306,
+            22.906635619396,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 68517,
           "joint": {
-            "pixels": 68339,
-            "rmse_m": 1.3516685962677002,
-            "absRel": 0.5745725631713867,
-            "bias_m": -1.351076602935791
+            "pixels": 68517,
+            "rmse_m": 1.3516806364059448,
+            "absRel": 0.5745761394500732,
+            "bias_m": -1.3510879278182983
           },
           "independent": {
-            "pixels": 68339,
-            "rmse_m": 1.3549374341964722,
-            "absRel": 0.5760028958320618,
-            "bias_m": -1.354417085647583
+            "pixels": 68517,
+            "rmse_m": 1.3549401760101318,
+            "absRel": 0.5760024785995483,
+            "bias_m": -1.3544189929962158
           },
           "shuffledAnchor": null
         },
@@ -643,26 +864,35 @@
           "slot": 4,
           "camera": "HSR0042-Body-003_F02.jpg",
           "inputCropSha256": "da1bc1cec7412b7da4dd8843a6de70d53703d8659bc08d605b87ad007758f620",
-          "groundTruthPixels": 71204,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.257445875329551,
+            34.580804159462,
+            -1535.60985748025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 73561,
           "joint": {
-            "pixels": 63722,
-            "rmse_m": 1.6174618005752563,
-            "absRel": 0.669033944606781,
-            "bias_m": -1.6169562339782715
+            "pixels": 66079,
+            "rmse_m": 1.6207457780838013,
+            "absRel": 0.669658362865448,
+            "bias_m": -1.6200158596038818
           },
           "independent": {
-            "pixels": 63722,
-            "rmse_m": 1.4099537134170532,
-            "absRel": 0.5830857753753662,
-            "bias_m": -1.4093329906463623
+            "pixels": 66079,
+            "rmse_m": 1.4132024049758911,
+            "absRel": 0.5837489366531372,
+            "bias_m": -1.4123212099075317
           },
           "shuffledAnchor": null
         }
       ],
       "inferenceSec": {
-        "joint": 1.44677447599679,
-        "independent": 1.6499911999999313,
-        "shuffled": 1.531883920004475
+        "joint": 1.4342838169977767,
+        "independent": 1.648000168002909,
+        "shuffled": 1.5314633479938493
       },
       "scanVertices": 5004,
       "scanFaces": 10004
@@ -671,64 +901,82 @@
       "identity": "HSR0081",
       "poseId": "010",
       "joint": {
-        "pixels": 408144,
-        "rmse_m": 1.5158907175064087,
-        "absRel": 0.6210160255432129,
-        "bias_m": -1.5119043588638306
+        "pixels": 449445,
+        "rmse_m": 1.5173742771148682,
+        "absRel": 0.6181994080543518,
+        "bias_m": -1.509053349494934
       },
       "independent": {
-        "pixels": 408144,
-        "rmse_m": 1.439406156539917,
-        "absRel": 0.5883700251579285,
-        "bias_m": -1.4340919256210327
+        "pixels": 449445,
+        "rmse_m": 1.4443953037261963,
+        "absRel": 0.587874710559845,
+        "bias_m": -1.4361212253570557
       },
       "shuffledAnchor": {
         "pixels": 254016,
-        "rmse_m": 1.4802045822143555,
-        "absRel": 0.6120353937149048,
-        "bias_m": -1.480115294456482
+        "rmse_m": 1.4801591634750366,
+        "absRel": 0.6120281219482422,
+        "bias_m": -1.480069875717163
       },
       "views": [
         {
           "slot": 0,
           "camera": "HSR0081-Body-010_F05.jpg",
           "inputCropSha256": "00844bd450414cc57a863245127b7bed7fbbb0fdd2a784bde21e77f1809d47b1",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.47084514250791,
+            -43.2605674784827,
+            1129.01194592064,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 254016,
           "joint": {
             "pixels": 254016,
-            "rmse_m": 1.5147576332092285,
-            "absRel": 0.6263509392738342,
-            "bias_m": -1.5147120952606201
+            "rmse_m": 1.5147122144699097,
+            "absRel": 0.6263440251350403,
+            "bias_m": -1.51466703414917
           },
           "independent": {
             "pixels": 254016,
-            "rmse_m": 1.4243862628936768,
-            "absRel": 0.5889447927474976,
-            "bias_m": -1.4242912530899048
+            "rmse_m": 1.4243407249450684,
+            "absRel": 0.5889369249343872,
+            "bias_m": -1.4242457151412964
           },
           "shuffledAnchor": {
             "pixels": 254016,
-            "rmse_m": 1.4802045822143555,
-            "absRel": 0.6120353937149048,
-            "bias_m": -1.480115294456482
+            "rmse_m": 1.4801591634750366,
+            "absRel": 0.6120281219482422,
+            "bias_m": -1.480069875717163
           }
         },
         {
           "slot": 1,
           "camera": "HSR0081-Body-010_A05.jpg",
           "inputCropSha256": "b5d9470d97cfa725f0c8c8471f0d9ec2657b0e56afa9d248033fa115d0c0346b",
-          "groundTruthPixels": 126879,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.20949981593077,
+            36.9076879783581,
+            -1885.76605657936,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 164201,
           "joint": {
-            "pixels": 106650,
-            "rmse_m": 1.4579721689224243,
-            "absRel": 0.593858540058136,
-            "bias_m": -1.4562482833862305
+            "pixels": 136365,
+            "rmse_m": 1.409834384918213,
+            "absRel": 0.5822826623916626,
+            "bias_m": -1.4064457416534424
           },
           "independent": {
-            "pixels": 106650,
-            "rmse_m": 1.468044638633728,
-            "absRel": 0.598112940788269,
-            "bias_m": -1.4665749073028564
+            "pixels": 136365,
+            "rmse_m": 1.4211593866348267,
+            "absRel": 0.5870304703712463,
+            "bias_m": -1.4178991317749023
           },
           "shuffledAnchor": null
         },
@@ -736,18 +984,27 @@
           "slot": 2,
           "camera": "HSR0081-Body-010_A02.jpg",
           "inputCropSha256": "3ed96ef3c66b56518c440502fdbfccacac3578a0b1b62b65ae475d4875fa4bba",
-          "groundTruthPixels": 73917,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.0218544287819873,
+            -1.86921742510799,
+            -67.0669069470168,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 85546,
           "joint": {
-            "pixels": 25876,
-            "rmse_m": 1.8319989442825317,
-            "absRel": 0.6698703169822693,
-            "bias_m": -1.8312231302261353
+            "pixels": 37480,
+            "rmse_m": 1.9292759895324707,
+            "absRel": 0.6846705675125122,
+            "bias_m": -1.9237356185913086
           },
           "independent": {
-            "pixels": 25876,
-            "rmse_m": 1.7007615566253662,
-            "absRel": 0.6218125820159912,
-            "bias_m": -1.6997950077056885
+            "pixels": 37480,
+            "rmse_m": 1.7995431423187256,
+            "absRel": 0.6381320953369141,
+            "bias_m": -1.7933597564697266
           },
           "shuffledAnchor": null
         },
@@ -755,18 +1012,27 @@
           "slot": 3,
           "camera": "HSR0081-Body-010_F06.jpg",
           "inputCropSha256": "35b9c247f746d19183cefac3f164e72aab644f53bb398f7f5405141b93f21945",
-          "groundTruthPixels": 23917,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.000963009651524814,
+            -0.811418716931837,
+            9.78683176711586,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 23902,
           "joint": {
-            "pixels": 20791,
-            "rmse_m": 1.3659706115722656,
-            "absRel": 0.6327833533287048,
-            "bias_m": -1.3537003993988037
+            "pixels": 20777,
+            "rmse_m": 1.3659871816635132,
+            "absRel": 0.6327818036079407,
+            "bias_m": -1.3537147045135498
           },
           "independent": {
-            "pixels": 20791,
-            "rmse_m": 1.060600757598877,
-            "absRel": 0.4895904064178467,
-            "bias_m": -1.0488132238388062
+            "pixels": 20777,
+            "rmse_m": 1.0606099367141724,
+            "absRel": 0.48958659172058105,
+            "bias_m": -1.0488194227218628
           },
           "shuffledAnchor": null
         },
@@ -774,26 +1040,35 @@
           "slot": 4,
           "camera": "HSR0081-Body-010_F03.jpg",
           "inputCropSha256": "dbb73a2d3ca9e479b8faf959bf9b06080112896c443e7bb4f8e7825fd51d0a67",
-          "groundTruthPixels": 31026,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.130475190763706,
+            -16.2667523217789,
+            665.445442987611,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 31049,
           "joint": {
-            "pixels": 811,
-            "rmse_m": 1.8258789777755737,
-            "absRel": 0.6609706878662109,
-            "bias_m": -1.818932294845581
+            "pixels": 807,
+            "rmse_m": 1.8272905349731445,
+            "absRel": 0.6610754728317261,
+            "bias_m": -1.8205397129058838
           },
           "independent": {
-            "pixels": 811,
-            "rmse_m": 1.6392027139663696,
-            "absRel": 0.592436671257019,
-            "bias_m": -1.6315505504608154
+            "pixels": 807,
+            "rmse_m": 1.6405624151229858,
+            "absRel": 0.5925887227058411,
+            "bias_m": -1.6331212520599365
           },
           "shuffledAnchor": null
         }
       ],
       "inferenceSec": {
-        "joint": 1.4958733550010948,
-        "independent": 1.7412394120037789,
-        "shuffled": 1.6114686289947713
+        "joint": 1.499794880997797,
+        "independent": 1.711304153999663,
+        "shuffled": 1.59020383299503
       },
       "scanVertices": 5017,
       "scanFaces": 10000
@@ -802,16 +1077,16 @@
       "identity": "HSR0102",
       "poseId": "019",
       "joint": {
-        "pixels": 288792,
-        "rmse_m": 1.4167547225952148,
-        "absRel": 0.5963200926780701,
-        "bias_m": -1.402970790863037
+        "pixels": 288402,
+        "rmse_m": 1.4166114330291748,
+        "absRel": 0.5962798595428467,
+        "bias_m": -1.4028339385986328
       },
       "independent": {
-        "pixels": 288792,
-        "rmse_m": 1.3589638471603394,
-        "absRel": 0.5771341323852539,
-        "bias_m": -1.3538000583648682
+        "pixels": 288402,
+        "rmse_m": 1.358923077583313,
+        "absRel": 0.5771344304084778,
+        "bias_m": -1.3537617921829224
       },
       "shuffledAnchor": {
         "pixels": 0,
@@ -824,6 +1099,15 @@
           "slot": 0,
           "camera": "HSR0102-Body-019_B06.JPG",
           "inputCropSha256": "23f5400d90e0f99c64cb49efd1fc39ae6b607b7f85cb3cca0a3e3a1c3cdf3952",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0200368208201523,
+            -1.9500659085764,
+            41.5240183085033,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -848,6 +1132,15 @@
           "slot": 1,
           "camera": "HSR0102-Body-019_B15.JPG",
           "inputCropSha256": "945aa58c3c132d336325b365d873fb63e58b60d55bfce1300da740c7b0603503",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0683688716830173,
+            -3.41927170613579,
+            57.5786446006612,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -867,18 +1160,27 @@
           "slot": 2,
           "camera": "HSR0102-Body-019_A05.JPG",
           "inputCropSha256": "93b85a1166918d52bf5d69144e97959f71e87e6297a0dc1219f1f9f006a5f403",
-          "groundTruthPixels": 165464,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.160574599126386,
+            0.848530867806608,
+            -137.233398345486,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 165412,
           "joint": {
-            "pixels": 148193,
-            "rmse_m": 1.2303826808929443,
-            "absRel": 0.5486471056938171,
-            "bias_m": -1.2281651496887207
+            "pixels": 148144,
+            "rmse_m": 1.2305105924606323,
+            "absRel": 0.5486775636672974,
+            "bias_m": -1.2282899618148804
           },
           "independent": {
-            "pixels": 148193,
-            "rmse_m": 1.2733579874038696,
-            "absRel": 0.5678025484085083,
-            "bias_m": -1.2710963487625122
+            "pixels": 148144,
+            "rmse_m": 1.2734893560409546,
+            "absRel": 0.567833662033081,
+            "bias_m": -1.2712244987487793
           },
           "shuffledAnchor": null
         },
@@ -886,18 +1188,27 @@
           "slot": 3,
           "camera": "HSR0102-Body-019_F03.JPG",
           "inputCropSha256": "9efccec95b0b86442b71773ab86e793dd74552c1c51d4148fa9104cfae6ca85a",
-          "groundTruthPixels": 169177,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.272456650821637,
+            6.13346414501028,
+            -0.274258631861831,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 168838,
           "joint": {
-            "pixels": 140599,
-            "rmse_m": 1.5897146463394165,
-            "absRel": 0.6465679407119751,
-            "bias_m": -1.587218165397644
+            "pixels": 140258,
+            "rmse_m": 1.5896912813186646,
+            "absRel": 0.6465584635734558,
+            "bias_m": -1.5871919393539429
           },
           "independent": {
-            "pixels": 140599,
-            "rmse_m": 1.443709135055542,
-            "absRel": 0.586969792842865,
-            "bias_m": -1.44097101688385
+            "pixels": 140258,
+            "rmse_m": 1.4436805248260498,
+            "absRel": 0.5869582891464233,
+            "bias_m": -1.4409396648406982
           },
           "shuffledAnchor": null
         },
@@ -905,6 +1216,15 @@
           "slot": 4,
           "camera": "HSR0102-Body-019_F01.JPG",
           "inputCropSha256": "e16336614ef226105c05ae26395f6389c386b7f45d19702e17217f0bda79d179",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.0315005159445128,
+            0.789623285887363,
+            -2.11580087521819,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -922,9 +1242,9 @@
         }
       ],
       "inferenceSec": {
-        "joint": 1.6276977809975506,
-        "independent": 1.8243277670044336,
-        "shuffled": 1.395578598996508
+        "joint": 1.6119293199953972,
+        "independent": 1.8512105839981814,
+        "shuffled": 1.396092677001434
       },
       "scanVertices": 5006,
       "scanFaces": 10016
@@ -933,64 +1253,82 @@
       "identity": "HSR0112",
       "poseId": "007",
       "joint": {
-        "pixels": 241230,
-        "rmse_m": 1.4536378383636475,
-        "absRel": 0.6330763101577759,
-        "bias_m": -1.4501590728759766
+        "pixels": 241227,
+        "rmse_m": 1.453601598739624,
+        "absRel": 0.6330685615539551,
+        "bias_m": -1.4501203298568726
       },
       "independent": {
-        "pixels": 241230,
-        "rmse_m": 1.2987794876098633,
-        "absRel": 0.5649760961532593,
-        "bias_m": -1.2955564260482788
+        "pixels": 241227,
+        "rmse_m": 1.298744797706604,
+        "absRel": 0.564967155456543,
+        "bias_m": -1.2955174446105957
       },
       "shuffledAnchor": {
-        "pixels": 102233,
-        "rmse_m": 1.3164747953414917,
-        "absRel": 0.5946369767189026,
-        "bias_m": -1.3131557703018188
+        "pixels": 102238,
+        "rmse_m": 1.316398024559021,
+        "absRel": 0.5946188569068909,
+        "bias_m": -1.3130745887756348
       },
       "views": [
         {
           "slot": 0,
           "camera": "HSR0112-Body-007_B09.JPG",
           "inputCropSha256": "3687edd689eaa032768375720d7b0486750e74b997f09c41180f1eec9cfcae4d",
-          "groundTruthPixels": 102233,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.24666064673512,
+            6.36292005649605,
+            -0.739740212918812,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 102238,
           "joint": {
-            "pixels": 102233,
-            "rmse_m": 1.4177194833755493,
-            "absRel": 0.640934944152832,
-            "bias_m": -1.414963722229004
+            "pixels": 102238,
+            "rmse_m": 1.4176428318023682,
+            "absRel": 0.6409189701080322,
+            "bias_m": -1.4148833751678467
           },
           "independent": {
-            "pixels": 102233,
-            "rmse_m": 1.2350752353668213,
-            "absRel": 0.5573740601539612,
-            "bias_m": -1.2312151193618774
+            "pixels": 102238,
+            "rmse_m": 1.2349988222122192,
+            "absRel": 0.5573545098304749,
+            "bias_m": -1.2311335802078247
           },
           "shuffledAnchor": {
-            "pixels": 102233,
-            "rmse_m": 1.3164747953414917,
-            "absRel": 0.5946369767189026,
-            "bias_m": -1.3131557703018188
+            "pixels": 102238,
+            "rmse_m": 1.316398024559021,
+            "absRel": 0.5946188569068909,
+            "bias_m": -1.3130745887756348
           }
         },
         {
           "slot": 1,
           "camera": "HSR0112-Body-007_C02.JPG",
           "inputCropSha256": "0e018a19742046f1d5a72c7bea321208a5d7b4e7e1df5f1e3e191dea1b1909b9",
-          "groundTruthPixels": 144608,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.116924149854907,
+            -57.4477752201649,
+            3576.9265316293,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 144589,
           "joint": {
-            "pixels": 98940,
-            "rmse_m": 1.5358922481536865,
-            "absRel": 0.6535401940345764,
-            "bias_m": -1.5353065729141235
+            "pixels": 98932,
+            "rmse_m": 1.5358906984329224,
+            "absRel": 0.6535394787788391,
+            "bias_m": -1.535305142402649
           },
           "independent": {
-            "pixels": 98940,
-            "rmse_m": 1.3427547216415405,
-            "absRel": 0.5710949897766113,
-            "bias_m": -1.3417285680770874
+            "pixels": 98932,
+            "rmse_m": 1.3427526950836182,
+            "absRel": 0.5710940361022949,
+            "bias_m": -1.3417266607284546
           },
           "shuffledAnchor": null
         },
@@ -998,6 +1336,15 @@
           "slot": 2,
           "camera": "HSR0112-Body-007_D05.JPG",
           "inputCropSha256": "6fe6d1d67186b23fa290d547ada0c5596e36c29bc768e5e06e0964c024c9e1b5",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.554347570281679,
+            63.1854525820395,
+            -2377.00758329227,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -1017,18 +1364,27 @@
           "slot": 3,
           "camera": "HSR0112-Body-007_A04.JPG",
           "inputCropSha256": "31f190b1a3ef61efd59ee88f1f25d2df9e1bb3be145b0e6cd63b7dd71305386d",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0630097921297708,
+            -2.05180808290659,
+            31.8701296890842,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 40057,
           "joint": {
             "pixels": 40057,
-            "rmse_m": 1.3300031423568726,
-            "absRel": 0.5624741315841675,
-            "bias_m": -1.329670786857605
+            "rmse_m": 1.330000638961792,
+            "absRel": 0.562473714351654,
+            "bias_m": -1.329668402671814
           },
           "independent": {
             "pixels": 40057,
-            "rmse_m": 1.3460607528686523,
-            "absRel": 0.5692649483680725,
-            "bias_m": -1.3457225561141968
+            "rmse_m": 1.3460581302642822,
+            "absRel": 0.5692644715309143,
+            "bias_m": -1.3457202911376953
           },
           "shuffledAnchor": null
         },
@@ -1036,6 +1392,15 @@
           "slot": 4,
           "camera": "HSR0112-Body-007_D03.JPG",
           "inputCropSha256": "6a8d8ad8e01e86c4771a94faaf6c223ad3e9242d4b3d9e92567df39f44b55009",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0297634195747595,
+            -1.13540618097203,
+            22.7071146588713,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -1053,9 +1418,9 @@
         }
       ],
       "inferenceSec": {
-        "joint": 1.4193077340023592,
-        "independent": 1.6226338660053443,
-        "shuffled": 1.400137929005723
+        "joint": 1.4237481290037977,
+        "independent": 1.6171677149977768,
+        "shuffled": 1.3998785320000025
       },
       "scanVertices": 5009,
       "scanFaces": 10002
@@ -1064,16 +1429,16 @@
       "identity": "HSR0161",
       "poseId": "007",
       "joint": {
-        "pixels": 152213,
-        "rmse_m": 0.6405119299888611,
-        "absRel": 0.3966754376888275,
-        "bias_m": -0.6384028792381287
+        "pixels": 152205,
+        "rmse_m": 0.6405170559883118,
+        "absRel": 0.3966781795024872,
+        "bias_m": -0.638408362865448
       },
       "independent": {
-        "pixels": 152213,
-        "rmse_m": 0.6185342073440552,
-        "absRel": 0.3828549087047577,
-        "bias_m": -0.6162222623825073
+        "pixels": 152205,
+        "rmse_m": 0.6185399293899536,
+        "absRel": 0.38285812735557556,
+        "bias_m": -0.6162283420562744
       },
       "shuffledAnchor": {
         "pixels": 0,
@@ -1086,6 +1451,15 @@
           "slot": 0,
           "camera": "HSR0161-Body-007_B06.JPG",
           "inputCropSha256": "912dd881de0ddac60aee2e503c0166874a8e7fb9079a92ed8a40c797a5812770",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0355984031554991,
+            -2.20879932370194,
+            35.3034374169805,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -1110,6 +1484,15 @@
           "slot": 1,
           "camera": "HSR0161-Body-007_C09.JPG",
           "inputCropSha256": "03a943fb87a3665ef046cb44a19b7de057bc1e7c3e5b549ad13fd1d3dcedc0d3",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.0244568644246667,
+            0.808429310919113,
+            0.658195761796053,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -1129,18 +1512,27 @@
           "slot": 2,
           "camera": "HSR0161-Body-007_A01.JPG",
           "inputCropSha256": "65c69c7a6d00c66dece6a38b886cb14c3d8861dc648babcfd4be2038daa1c18a",
-          "groundTruthPixels": 152213,
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.013383226958495,
+            0.553276821878143,
+            -5.92843413118932,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "groundTruthPixels": 152205,
           "joint": {
-            "pixels": 152213,
-            "rmse_m": 0.6405119299888611,
-            "absRel": 0.3966754376888275,
-            "bias_m": -0.6384028792381287
+            "pixels": 152205,
+            "rmse_m": 0.6405170559883118,
+            "absRel": 0.3966781795024872,
+            "bias_m": -0.638408362865448
           },
           "independent": {
-            "pixels": 152213,
-            "rmse_m": 0.6185342073440552,
-            "absRel": 0.3828549087047577,
-            "bias_m": -0.6162222623825073
+            "pixels": 152205,
+            "rmse_m": 0.6185399293899536,
+            "absRel": 0.38285812735557556,
+            "bias_m": -0.6162283420562744
           },
           "shuffledAnchor": null
         },
@@ -1148,6 +1540,15 @@
           "slot": 3,
           "camera": "HSR0161-Body-007_F13.JPG",
           "inputCropSha256": "f11f6f01ec7660090f4138313ffb7c32345e9b1e54693267560e99fb9c7d1569",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            -0.1614662387403,
+            15.1795211255089,
+            -440.940336747232,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -1167,6 +1568,15 @@
           "slot": 4,
           "camera": "HSR0161-Body-007_EF01.JPG",
           "inputCropSha256": "9125ace9299f771d19cf18f540c3d056b5ae25ee811ce13f401535edee752bec",
+          "distortionModel": "brown3",
+          "distortionCoefficients": [
+            0.0506533857994871,
+            -3.09404015464263,
+            57.8178828926713,
+            0.0,
+            0.0,
+            0.0
+          ],
           "groundTruthPixels": 0,
           "joint": {
             "pixels": 0,
@@ -1184,9 +1594,9 @@
         }
       ],
       "inferenceSec": {
-        "joint": 1.3601446630054852,
-        "independent": 1.5544136019962025,
-        "shuffled": 1.447599809995154
+        "joint": 1.3843763260010746,
+        "independent": 1.5749346960001276,
+        "shuffled": 1.46732372999395
       },
       "scanVertices": 5015,
       "scanFaces": 10002
@@ -1195,49 +1605,49 @@
   "pairedSubjectBootstrap10k": {
     "jointMinusIndependentRmse": {
       "n": 9,
-      "meanDifference": 0.07958521445592244,
+      "meanDifference": 0.07884157366222805,
       "ci95Percentile": [
-        0.04308386428488625,
-        0.11654279314809374
+        0.04291703320211835,
+        0.11583526697423722
       ],
       "direction": "candidate minus independent baseline"
     },
     "jointMinusIndependentAbsRel": {
       "n": 9,
-      "meanDifference": 0.03427346547444662,
+      "meanDifference": 0.03473340140448676,
       "ci95Percentile": [
-        0.018651849693722196,
-        0.050555731356143954
+        0.01893874489598804,
+        0.05118755234612358
       ],
       "direction": "candidate minus independent baseline"
     },
     "shuffledAnchorMinusIndependentAnchorRmse": {
       "n": 7,
-      "meanDifference": 0.03757887652942112,
+      "meanDifference": 0.03760258640561785,
       "ci95Percentile": [
-        -0.048536487988063266,
-        0.09791081292288643
+        -0.04852155276707241,
+        0.09794342517852783
       ],
       "direction": "candidate minus independent baseline"
     },
     "shuffledAnchorMinusIndependentAnchorAbsRel": {
       "n": 7,
-      "meanDifference": 0.021622696093150547,
+      "meanDifference": 0.02161537323679243,
       "ci95Percentile": [
-        -0.01930859312415122,
-        0.05306123388665055
+        -0.01930845379829406,
+        0.0530107350221701
       ],
       "direction": "candidate minus independent baseline"
     }
   },
-  "runtimeSec": 136.9,
+  "runtimeSec": 138.29,
   "modelInferenceSec": {
-    "joint": 14.120309270001599,
-    "independent": 15.561961716004589,
-    "shuffled": 13.283318615001917
+    "joint": 14.037263100988639,
+    "independent": 15.54832186299609,
+    "shuffled": 13.314785325994308
   },
   "maxPeakAllocatedGiB": 9.148799419403076,
-  "maxPeakReservedGiB": 13.021484375,
+  "maxPeakReservedGiB": 13.03125,
   "payloadsRemainOnColab": true,
   "claimBoundary": "nine identity-level HSRD LOD2 metric-depth transfer results; not the CGF 5,023-point scan metric, no tuning or production promotion; point estimates against paired RealityCapture XMP LOD2 raster"
 }

@@ -20,6 +20,12 @@ def attr(s,k):
  m=re.search(rf'xcr:{k}="([^"]+)"',s)
  if not m:raise RuntimeError(f'missing XMP attribute {k}')
  return float(m.group(1))
+def distortion(s):
+ model=re.search(r'xcr:DistortionModel="([^"]+)"',s);m=re.search(r'<xcr:DistortionCoeficients>([^<]+)</xcr:DistortionCoeficients>',s)
+ if not model or model.group(1).lower()!='brown3' or not m:raise RuntimeError('expected Brown3 XMP distortion')
+ a=np.fromstring(m.group(1),sep=' ')
+ if len(a)!=6 or not np.allclose(a[3:],0,atol=1e-12):raise RuntimeError('unsupported Brown3 coefficients')
+ return a
 def vertices(path):
  out=[]
  with path.open('rb') as f:
@@ -38,8 +44,8 @@ def main():
   for i,v in enumerate(rec['views']):
    rgb=folder/f'view_{i:02d}.jpg';mask=folder/f'view_{i:02d}.mask.png';xp=folder/f'view_{i:02d}.xmp'
    if sha(rgb)!=v['rgbCropSha256'] or sha(mask)!=v['maskSha256'] or sha(xp)!=v['xmpSha256']:raise RuntimeError(f'frozen hash mismatch {rec["identity"]}:{i}')
-   s=xp.read_text(errors='ignore');R=value(s,'Rotation',9).reshape(3,3);C=value(s,'Position',3);f35=attr(s,'FocalLength35mm');ppu=attr(s,'PrincipalPointU');ppv=attr(s,'PrincipalPointV');w,h=v['sourceResolution'];fpx=f35/36*w
-   cam=(pts-C)@R.T;z=cam[:,2];good=z>1e-5;u=np.full(len(pts),np.nan);q=np.full(len(pts),np.nan);u[good]=fpx*cam[good,0]/z[good]+w*(.5+ppu);q[good]=fpx*cam[good,1]/z[good]+h*(.5+ppv)
+   s=xp.read_text(errors='ignore');R=value(s,'Rotation',9).reshape(3,3);C=value(s,'Position',3);f35=attr(s,'FocalLength35mm');ppu=attr(s,'PrincipalPointU');ppv=attr(s,'PrincipalPointV');d=distortion(s);w,h=v['sourceResolution'];fpx=f35/36*w
+   cam=(pts-C)@R.T;z=cam[:,2];good=z>1e-5;u=np.full(len(pts),np.nan);q=np.full(len(pts),np.nan);xn=cam[good,0]/z[good];yn=cam[good,1]/z[good];r2=xn*xn+yn*yn;rad=1+d[0]*r2+d[1]*r2*r2+d[2]*r2*r2*r2;u[good]=fpx*xn*rad+w*(.5+ppu);q[good]=fpx*yn*rad+h*(.5+ppv)
    inframe=good&(u>=0)&(u<w)&(q>=0)&(q<h);x0,y0,x1,y1=v['cropRectXYXY'];dx=np.maximum(np.maximum(x0-u,0),u-x1);dy=np.maximum(np.maximum(y0-q,0),q-y1);dist=np.hypot(dx,dy);eligible=good&np.isfinite(dist)
    if eligible.any():
     ids=np.flatnonzero(eligible);j=int(ids[np.argmin(dist[ids])]);near=float(dist[j]);nearest=[float(u[j]),float(q[j])];nearestInFrame=bool(inframe[j])
@@ -56,7 +62,7 @@ def main():
  summary={'viewCount':len(rows),'w116ZeroRasterViewCount':len(zeros),'zeroRasterDistancePxMedian':float(np.median(gaps)) if gaps else None,'zeroRasterDistancePxMinMax':[float(min(gaps)),float(max(gaps))] if gaps else [None,None],
   'zeroRasterMeshBoundsIntersectCropCount':sum(bool(r['meshBoundsIntersectCrop']) for r in zeros),'zeroRasterNearestVertexOutsideSourceFrameCount':sum(not r['nearestVertexInsideSourceFrame'] for r in zeros)}
  result={'experiment':'agent2_w117_crop_mesh_distance_audit','status':'COMPLETE','gpu':torch.cuda.get_device_name(0),'vramGiB':torch.cuda.get_device_properties(0).total_memory/1024**3,'summary':summary,'views':rows,
-  'fixedInputs':'45 W115 manifests and RGB/mask/XMP hashes reverified; mesh vertices and XMP evaluator-only; no model inference or view edits','runtimeSec':round(time.monotonic()-t0,1),'claimBoundary':'projected point-to-crop geometry only; no registration truth judgment, crop repair, metric-depth accuracy, or CGF score'}
+  'fixedInputs':'45 W115 manifests and RGB/mask/XMP hashes reverified; mesh vertices and XMP evaluator-only; Brown3 distortion applied; no model inference or view edits','runtimeSec':round(time.monotonic()-t0,1),'claimBoundary':'projected point-to-crop geometry only; no registration truth judgment, crop repair, metric-depth accuracy, or CGF score'}
  OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'status':result['status'],'summary':summary},indent=2),flush=True)
 if __name__=='__main__':
  try:main()
