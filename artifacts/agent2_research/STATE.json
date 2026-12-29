@@ -36,18 +36,18 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w129_numerator_only_anchor_transfer",
+    "id": "agent2_w130_denominator_only_anchor_transfer",
     "status": "protocol frozen; runner syntax-checked; awaiting Colab L4 run",
-    "protocol": "artifacts/agent2_research/W129_PROTOCOL.md",
-    "script": "research/agent2_w129_numerator_only_anchor_transfer.py",
+    "protocol": "artifacts/agent2_research/W130_PROTOCOL.md",
+    "script": "research/agent2_w130_denominator_only_anchor_transfer.py",
     "data": "W124 cached RDF-232 five-view fusion outputs, W78 support cache, exact scan and geometric caches",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Run the single preregistered numerator-only W129 arm on Colab L4 and apply the unchanged W125 strict gate; report all paired metrics and stop candidate selection if any gate fails.",
+  "next_action": "Run the single preregistered denominator-only W130 arm on Colab L4 and apply the unchanged W125 strict gate; report all paired metrics and stop candidate selection if any gate fails.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T02:59:29Z",
-    "bridge_wait": "W128 completed on Colab Pro NVIDIA L4, exit 0. Four leave-one-anchor-out arms all improved exact scan RMS and refRatio APE vs raw, while all baryRef APE CIs crossed zero. Omitting anchor 133 gave refRatio APE -1.8412 pp [-2.5805,-1.1127] vs raw; omission of 362 gave -0.9913 pp [-1.6962,-0.2719]. Zero flips over 1,624 meshes; support 92.84%. No locked/external cohorts opened.",
+    "observed_utc": "2026-12-29T03:04:00Z",
+    "bridge_wait": "W129 completed on Colab Pro NVIDIA L4, exit 0. Numerator-only transfer improved exact scan RMS by 1.3689 mm vs raw but regressed refRatio APE by +1.0735 pp [95% CI +0.3651,+1.7945] and baryRef APE by +0.7217 pp [+0.1078,+1.3253]. Strict gate failed both ratio checks. Support 92.84%, zero flips across 1,160 meshes. No locked/external cohorts opened.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -134,7 +134,9 @@
     "artifacts/agent2_research/W127_REPORT.md",
     "artifacts/agent2_research/W128_PROTOCOL.md",
     "artifacts/agent2_research/W128_REPORT.md",
-    "artifacts/agent2_research/W129_PROTOCOL.md"
+    "artifacts/agent2_research/W129_PROTOCOL.md",
+    "artifacts/agent2_research/W129_REPORT.md",
+    "artifacts/agent2_research/W130_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -195,7 +197,8 @@
     "research/agent2_w126_ratio_target_disagreement_audit.py",
     "research/agent2_w127_one_ring_anchor_diffusion.py",
     "research/agent2_w128_anchor_leave_one_out_attribution.py",
-    "research/agent2_w129_numerator_only_anchor_transfer.py"
+    "research/agent2_w129_numerator_only_anchor_transfer.py",
+    "research/agent2_w130_denominator_only_anchor_transfer.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -205,6 +208,19 @@
     "last_job_exit_code": 0
   },
   "completed_experiments": [
+    {
+      "id": "agent2_w129_numerator_only_anchor_transfer",
+      "status": "completed on Colab L4; strict gate failed on both ratio metrics",
+      "job_id": "20261229_030230_agent2_w129_numerator_only_anchor_transfer",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W129_PROTOCOL.md",
+        "artifacts/agent2_research/W129_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w129_numerator_only_anchor_transfer_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w129_numerator_only_anchor_transfer_progress.json"
+      ],
+      "result": "Numerator-only transfer improved exact scan RMS by 1.3689 mm vs raw [95% CI -1.6913,-1.0348], but regressed refRatio APE +1.0735 pp [+0.3651,+1.7945] and baryRef APE +0.7217 pp [+0.1078,+1.3253]. Strict gate failed both ratio checks. Support 92.84%, zero flips across 1,160 meshes."
+    },
     {
       "id": "agent2_w128_anchor_leave_one_out_attribution",
       "status": "completed on Colab L4; diagnostic only; no arm selected",

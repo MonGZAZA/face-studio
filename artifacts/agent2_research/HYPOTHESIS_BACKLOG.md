@@ -61,6 +61,15 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Frozen intervention:** exact two-vertex transfer, no scan/target input and no fitted strength; apply the same B0-relative topology guard.
 - **Evaluation:** RDF-232 exact 5,023-triangle scan, whole/nose RMSE, both ratio APEs, W125 full-anchor and shuffled controls, 10,000 paired subject bootstrap.
 - **Boundary:** one fixed development-only candidate. Keep RDF-11 and external cohorts unopened; do not select another arm or change the gate after results.
+- **Status:** completed on L4; strict gate failed on both ratio metrics.
+- **Completed on L4:** numerator-only transfer improved exact scan RMS by 1.3689 mm versus raw [95% CI −1.6913,−1.0348], but regressed `refRatio` APE by +1.0735 pp [+0.3651,+1.7945] and `baryRef` APE by +0.7217 pp [+0.1078,+1.3253]. Support 92.84%; zero flips across 1,160 meshes. Keep research-only. See [`W129_REPORT.md`](W129_REPORT.md).
+
+## W130 - Denominator-only post-fusion anchor transfer (preregistered)
+
+- **Hypothesis:** copying only denominator vertices [133,362] from raw fusion into W77 local geometry may preserve the ratio gains observed in W125 without the numerator-only regressions from W129.
+- **Frozen intervention:** exact two-vertex transfer; no scan/target input and no fitted strength; apply the same B0-relative topology guard.
+- **Evaluation:** RDF-232 exact scan surface, whole/nose RMSE, both ratio APEs, W125 full-anchor and shuffled controls, 10,000 paired subject bootstrap. Apply the unchanged W125 strict gate.
+- **Boundary:** one fixed development-only candidate. RDF-11 and external cohorts remain unopened.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
