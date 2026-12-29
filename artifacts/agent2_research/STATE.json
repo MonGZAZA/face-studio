@@ -37,16 +37,16 @@
   },
   "active_experiment": {
     "id": "agent2_w155_david_normal_teacher_contract_feasibility",
-    "status": "W154 completed; official DAViD and Skullptor assets/contract scouted; next audit exact staged assets and five-view uncalibrated orientation path before any inference",
-    "protocol": "to be frozen after Colab asset/license/cache inventory and input-contract feasibility check",
-    "data": "no new cohort; reuse only existing RDF-232 development assets if feasible; no model or dataset downloaded in the scout",
+    "status": "bounded Colab inventory complete: no exact DAViD/Skullptor model staged; Face Studio exposes landmark-derived per-view rotations; normal-axis convention and inference runtime remain to verify",
+    "protocol": "research feasibility pilot only; freeze scan-scored selector protocol after coordinate and inference checks",
+    "data": "official DAViD Base model is public MIT 428.42 MB; not downloaded yet; no new cohort; Colab L4 only",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "On Colab L4, audit whether an exact DAViD normal checkpoint or Skullptor asset is already staged, record size/hash/license, and test whether per-view normal outputs can be consistently oriented from exactly five uncalibrated RGB inputs. Do not use Skullptor camera extrinsics or nonredistributable custom weights. If the path fails, record the block and choose another Wave 7+ idea.",
+  "next_action": "Download only the official Microsoft DAViD Base normal ONNX to Colab ephemeral workspace (never C:), record SHA-256/size, verify ONNX Runtime CUDA EP on L4, and test finite normal output plus camera-to-canonical axis/rotation consistency on a bounded five-view RDF-232 development pilot. If the axis convention or runtime fails, stop that branch and record why; no scan-accuracy claim until protocol is frozen.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T06:15:43Z",
-    "bridge_wait": "W154 exact 5,023-vertex surface evaluation completed in 427.344 runner seconds (445.57 bridge seconds); source-photo diversity audit completed in 7.29 seconds. Both jobs exited 0 on L4.",
+    "observed_utc": "2026-12-29T06:21:28Z",
+    "bridge_wait": "W155 bounded asset inventory exited 0 on L4 in 1.23 s. No exact DAViD/Skullptor model was staged and no network download was performed.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -214,6 +214,7 @@
     "research/agent2_w150_oof_routed_fusion.py",
     "research/agent2_w151_threshold_sensitivity.py",
     "research/agent2_w154_source_view_support_audit.py",
+    "research/agent2_w155_david_asset_contract_audit.py",
     "research/run_cgf_v11_2_dev.py",
     "scripts/agent2_research/agent2_w101_transfer_w3_controls_to_v112.py",
     "scripts/agent2_research/agent2_w102_nonnasal_mean_transfer_v112.py",
@@ -268,7 +269,7 @@
     "gpu": "NVIDIA L4",
     "vram_gb": 22.03,
     "status": "idle",
-    "last_job_id": "20261229_061518_agent2_w154_source_view_support_audit",
+    "last_job_id": "20261229_062107_agent2_w155_david_asset_contract_audit",
     "last_job_exit_code": 0
   },
   "completed_experiments": [
@@ -1456,6 +1457,17 @@
       "artifacts/agent2_research/W154_REPORT.md",
       "artifacts/agent2_colab_explorer/agent2_w154_geometry_linked_selector_evaluation_result.json",
       "artifacts/agent2_colab_explorer/agent2_w154_source_view_support_audit.json"
+    ]
+  },
+  "latest_w155_asset_audit": {
+    "job_id": "20261229_062107_agent2_w155_david_asset_contract_audit",
+    "status": "completed on NVIDIA L4; no exact candidate checkpoint staged",
+    "matches": 0,
+    "downloads": 0,
+    "finding": "Face Studio FusionResult exposes landmark-derived per-view alignment rotations; DAViD normal-axis convention and a verified GPU runtime remain outstanding.",
+    "evidence": [
+      "artifacts/agent2_research/LITERATURE_SCOUT_W155_2026-12-29.md",
+      "artifacts/agent2_colab_explorer/agent2_w155_david_asset_contract_audit.json"
     ]
   }
 }

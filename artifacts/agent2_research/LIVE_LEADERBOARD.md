@@ -118,3 +118,5 @@ No metrics yet. W154 will compare frozen W153 quality-weighted facility selectio
 | W154 frozen facility selector | −0.154 mm scan vs uniform [CI −0.362,+0.050]; −0.043 vs shuffled-quality [−0.158,+0.067] | — | — | — | — | — | 0/1,160 | 232 RDF-232 dev subjects, L4, 10k paired bootstrap; strict gate failed (whole/nose CI upper +0.074/+0.299 mm). Uniform arm used mean 3.02 distinct original photos vs facility/null 4.99; clean quality-weight contrast inconclusive. No promotion. [`W154_REPORT.md`](W154_REPORT.md) |
 
 W155 is an asset/input-contract feasibility scout for DAViD normals. No model download or accuracy result yet; see [`LITERATURE_SCOUT_W155_2026-12-29.md`](LITERATURE_SCOUT_W155_2026-12-29.md).
+
+W155 asset/input-contract audit: no exact DAViD or Skullptor checkpoint was staged; no downloads, inference, or accuracy metrics. Face Studio has landmark-derived per-view rotations that may align single-view normals, but DAViD axis convention remains open. See [`LITERATURE_SCOUT_W155_2026-12-29.md`](LITERATURE_SCOUT_W155_2026-12-29.md).

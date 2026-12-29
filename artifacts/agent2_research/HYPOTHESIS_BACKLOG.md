@@ -712,3 +712,5 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Question:** is a public human normal teacher usable under exactly five uncalibrated RGB inputs, and is an exact compatible checkpoint already staged?
 - **Evidence so far:** Skullptor needs known camera parameters and its custom model is not redistributable; DAViD Base normal is MIT, single-image, and 428.42 MB. Independent camera-space normal predictions do not provide a common frame automatically. No payload downloaded.
 - **Next:** audit Colab staged paths, exact SHA/license, and a contract-compatible orientation mechanism before any inference or scan score. See [`LITERATURE_SCOUT_W155_2026-12-29.md`](LITERATURE_SCOUT_W155_2026-12-29.md).
+
+- **W155 asset audit:** Colab L4 found no DAViD/Skullptor checkpoint in bounded existing roots (0 matches); no download. Face Studio fusion exposes a per-view landmark-derived rotation that may support canonical normal orientation, but DAViD axes and GPU runtime remain unverified. Next is a bounded official DAViD Base pilot in Colab; no scan claim before a frozen protocol.
