@@ -1,0 +1,150 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w147_ratio_component_attribution",
+  "status": "diagnostic_complete",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 56.369,
+  "subjects": 232,
+  "viewsPerSubject": 5,
+  "pairedContrastsWeightedMinusRaw": {
+    "wholeMm": {
+      "meanCandidateMinusBaseline": -0.1543295301240066,
+      "ci95": [
+        -0.23366023733698088,
+        -0.07545091252902458
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "noseMm": {
+      "meanCandidateMinusBaseline": -0.21875787192377552,
+      "ci95": [
+        -0.289771984389116,
+        -0.14846368193112572
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "scanRmsMm": {
+      "meanCandidateMinusBaseline": -0.18344044171530624,
+      "ci95": [
+        -0.32074328653257467,
+        -0.05035899695137452
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "refRatioApePct": {
+      "meanCandidateMinusBaseline": -0.29844118261402325,
+      "ci95": [
+        -0.5924833918338066,
+        -0.020335828472404616
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "baryRefApePct": {
+      "meanCandidateMinusBaseline": 0.13321701442668218,
+      "ci95": [
+        -0.130759485993302,
+        0.37210742739696406
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "numeratorLenMm": {
+      "meanCandidateMinusBaseline": 0.03645891773289647,
+      "ci95": [
+        -0.06808596566833298,
+        0.13552176412837258
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "denominatorLenMm": {
+      "meanCandidateMinusBaseline": 0.3273654292369711,
+      "ci95": [
+        0.2626245967273054,
+        0.3921641206433033
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "numeratorRelErrorPct": {
+      "meanCandidateMinusBaseline": 0.11279655794495787,
+      "ci95": [
+        -0.1434263927824054,
+        0.359818892249377
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "denominatorRelErrorPct": {
+      "meanCandidateMinusBaseline": 0.8580783467322229,
+      "ci95": [
+        0.6913936335692391,
+        1.0284559978847478
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "signedLogRatioResidual": {
+      "meanCandidateMinusBaseline": -0.00772976601256564,
+      "ci95": [
+        -0.010496609760517393,
+        -0.005139623479994064
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    }
+  },
+  "scanGainVsBaryRefApeChangeSpearman": {
+    "rho": 0.06066916655935449,
+    "bootstrapCi95": [
+      -0.0827519272593833,
+      0.200095229663407
+    ],
+    "permutationNull95": [
+      -0.1289169336657127,
+      0.12719221913205928
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000,
+    "permutationResamples": 10000
+  },
+  "absoluteMeanMetrics": {
+    "raw": {
+      "wholeMm": 15.703615085832004,
+      "noseMm": 8.154907159764191,
+      "scanRmsMm": 21.236361331980802,
+      "refRatioApePct": 11.593448192555924,
+      "baryRefApePct": 6.073552552823989,
+      "numeratorLenMm": 42.3792525817608,
+      "denominatorLenMm": 37.483578005741386,
+      "numeratorRelErrorPct": -0.302737226569863,
+      "denominatorRelErrorPct": -2.8644130956369227,
+      "signedLogRatioResidual": 0.025085956502720493
+    },
+    "distinctWeighted": {
+      "wholeMm": 15.549285555707998,
+      "noseMm": 7.936149287840416,
+      "scanRmsMm": 21.052920890265497,
+      "refRatioApePct": 11.295007009941898,
+      "baryRefApePct": 6.20676956725067,
+      "numeratorLenMm": 42.415711499493696,
+      "denominatorLenMm": 37.810943434978356,
+      "numeratorRelErrorPct": -0.18994066862490527,
+      "denominatorRelErrorPct": -2.0063347489047,
+      "signedLogRatioResidual": 0.017356190490154848
+    }
+  },
+  "topology": {
+    "meshesChecked": 464,
+    "retainedTriangleFlips": 0,
+    "meanDisplacementRetention": {
+      "raw": 0.9506466388702393,
+      "distinctWeighted": 0.9484553933143616
+    }
+  },
+  "claimBoundary": "RDF-232 diagnostic attribution only; no candidate selection, RDF-11, external, or production claim."
+}
