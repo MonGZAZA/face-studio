@@ -37,18 +37,18 @@
   },
   "active_experiment": {
     "id": "agent2_w146_fresh_seed_null_sensitivity",
-    "status": "protocol frozen; runner prepared; awaiting preregistration push and Colab L4 run",
+    "status": "protocol frozen; corrected compact-payload runner prepared; implementation-only first attempt failed before scoring; awaiting corrected L4 retry",
     "protocol": "artifacts/agent2_research/W146_PROTOCOL.md",
     "script": "scripts/agent2_research/agent2_w146_fresh_seed_null_sensitivity.py",
     "data": "W124 RDF-232 raw five-view inputs and exact development scan cache",
     "locked_and_external_scan_cohorts_opened": false,
     "bridge_entrypoint": "research/agent2_w146_fresh_seed_null_sensitivity.py"
   },
-  "next_action": "Commit and push W145 result evidence plus W146 preregistration and runner, then run the fresh 20-seed null block on the idle NVIDIA L4. Keep all locked and external cohorts closed.",
+  "next_action": "Commit the compact-payload correction, then retry W146 on the idle NVIDIA L4. The failed first attempt has no metric interpretation.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T04:36:35Z",
-    "bridge_wait": "W145 completed on NVIDIA L4 in 328.4 seconds; 232 subjects, 12 arms, 10,000 paired bootstrap, 0/2,784 flips. Weighted scan beat raw and subject-mean ten-null by -0.12783 mm [-0.25863,-0.00023], but only 3/10 per-null CIs excluded zero. baryRef non-regression inconclusive; strict gate failed.",
+    "observed_utc": "2026-12-29T04:42:31Z",
+    "bridge_wait": "W146 first implementation attempt exited 1 before scoring: Node RangeError Invalid string length while parsing duplicated per-arm landmark JSON. No metric outputs collected. Payload refactor stores source views once and only per-arm weights; protocol and seeds unchanged.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -1278,6 +1278,16 @@
         "artifacts/agent2_colab_explorer/agent2_w145_multi_null_weight_sensitivity_result.json"
       ],
       "result": "232 RDF-232 subjects, 10,000 paired bootstraps, 0/2,784 flips. Weighted-minus-raw scan -0.18344 mm [-0.32011,-0.05107], refRatio -0.29844 pp [-0.59599,-0.01558], baryRef +0.13322 pp [-0.13084,+0.37442]. Against subject-wise mean of ten nulls, scan -0.12783 mm [-0.25863,-0.00023]; only 3/10 individual null scan CIs excluded zero. Not promoted."
+    },
+    {
+      "id": "agent2_w146_fresh_seed_null_sensitivity_implementation_attempt1",
+      "status": "implementation-only failure before metric scoring; not a hypothesis result",
+      "job_id": "20261229_044118_agent2_w146_fresh_seed_null_sensitivity",
+      "exit_code": 1,
+      "evidence": [
+        "artifacts/agent2_research/W146_PROTOCOL.md"
+      ],
+      "result": "Node JSON parsing hit RangeError: Invalid string length because the first implementation duplicated each five-view landmark payload across all 20 permutation arms. No metric outputs were collected. Corrected by storing each view once and storing only per-arm weight vectors; rerun under a new job ID."
     }
   ],
   "blockers": [],

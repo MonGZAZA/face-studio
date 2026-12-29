@@ -80,9 +80,7 @@ def main() -> None:
         weights = np.exp(residuals / scale)
         weights /= weights.mean()
         weights = np.clip(weights, 0.5, 2.0)
-        arms = {}
-        common = lambda i: {'landmarks': views[i]['landmarks'], 'width': views[i]['width'], 'height': views[i]['height']}
-        arms['distinctWeighted'] = [{**common(i), 'weight': float(weights[i])} for i in range(5)]
+        weights_by_method = {'distinctWeighted': weights.tolist()}
         seen = set()
         for seed, name in zip(SEEDS, NULLS):
             rng = np.random.default_rng(seed + row_index)
@@ -90,12 +88,12 @@ def main() -> None:
             while np.array_equal(perm, np.arange(5)) or tuple(perm) in seen:
                 perm = rng.permutation(5)
             seen.add(tuple(perm))
-            arms[name] = [{**common(i), 'weight': float(weights[perm[i]])} for i in range(5)]
-        prepared.append({'subject': int(row['subject']), 'raw': views, **arms})
+            weights_by_method[name] = weights[perm].tolist()
+        prepared.append({'subject': int(row['subject']), 'raw': views, 'weightsByMethod': weights_by_method})
         all_weights.append(weights.tolist())
 
     INPUT.write_text(json.dumps(prepared, separators=(',', ':')))
-    RUNNER.write_text(r'''import{createServer}from'vite';import{readFile,writeFile}from'node:fs/promises';const rows=JSON.parse(await readFile(process.argv[2],'utf8'));const methods=process.argv[4].split(',');const s=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});try{const{fuseShape}=await s.ssrLoadModule('/src/reconstruct/fusion.ts');const{thaiProfilePrior,THIN_PRIOR_DEPTH}=await s.ssrLoadModule('/src/reconstruct/populationPrior.ts');for(const r of rows)for(const k of methods){const v=r[k].map(x=>({...x,landmarks:Float32Array.from(x.landmarks.flat())}));r[k+'Mesh']=Array.from(fuseShape(v,{perspective:false,priorShape:thaiProfilePrior(),priorDepth:THIN_PRIOR_DEPTH}).positions)}await writeFile(process.argv[3],JSON.stringify(rows))}finally{await s.close()}''', encoding='utf-8')
+    RUNNER.write_text(r'''import{createServer}from'vite';import{readFile,writeFile}from'node:fs/promises';const rows=JSON.parse(await readFile(process.argv[2],'utf8'));const methods=process.argv[4].split(',');const s=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});try{const{fuseShape}=await s.ssrLoadModule('/src/reconstruct/fusion.ts');const{thaiProfilePrior,THIN_PRIOR_DEPTH}=await s.ssrLoadModule('/src/reconstruct/populationPrior.ts');for(const r of rows)for(const k of methods){const v=r.raw.map((x,i)=>({...x,weight:r.weightsByMethod[k][i],landmarks:Float32Array.from(x.landmarks.flat())}));r[k+'Mesh']=Array.from(fuseShape(v,{perspective:false,priorShape:thaiProfilePrior(),priorDepth:THIN_PRIOR_DEPTH}).positions)}await writeFile(process.argv[3],JSON.stringify(rows))}finally{await s.close()}''', encoding='utf-8')
     method_arg = ','.join(METHODS[1:])
     subprocess.run(['node', str(RUNNER), str(INPUT), str(FUSE_OUT), method_arg, method_arg], cwd=ROOT, check=True)
     fused = json.loads(FUSE_OUT.read_text())
