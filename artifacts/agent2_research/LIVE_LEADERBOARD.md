@@ -110,3 +110,7 @@ W119's Brown3 face-specific MediaPipe Face Landmarker detected 26/45 crops (vers
 W120 detected 21/45 original selected photos, below the 26/45 frozen-crop detections. All 21 detected source boxes had their centers inside the frozen crop. Under Brown3, the 21 scan-proxy pairs had median IoU 0.284 and center distance 581.0 px. This remains a separate diagnostic only.
 
 W121's six-axis comparison with Brown3 still places +Z closest to the frozen RGB face boxes (21 comparable views, median IoU 0.284, center gap 581.0 px); the other signed axes have zero median IoU. This remains an exploratory proxy comparison. W122 found that every selected HSRD XMP specifies Brown3; applying it changed raster pixel counts in 33/45 views. The zero-support count stayed at ten. All W115–W121 scan projections now use Brown3. See [`W121_REPORT.md`](W121_REPORT.md) and [`W122_REPORT.md`](W122_REPORT.md).
+
+## W154 preregistration (result pending)
+
+No metrics yet. W154 will compare frozen W153 quality-weighted facility selection to W70 uniform selection and a within-subject shuffled-quality null on 232 RDF-232 development subjects, using the same exact FusionShape + 5,023-vertex scan scorer. Colab L4 execution pending. Synthetic fixed-photo trajectory only; no promotion claim. See [`W154_PROTOCOL.md`](W154_PROTOCOL.md).

@@ -694,3 +694,10 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Boundary:** synchronized fixed-camera coverage only, not hand-held capture or reconstruction accuracy; no production promotion. Existing staged TARs only; no download. See [`W153_PROTOCOL.md`](W153_PROTOCOL.md).
 
 - **Pre-W144 paper/data scout (2026-12-29):** MOCHI (arXiv:2605.01450) is face-specific but calibrated-multiview; MUSt3R (arXiv:2503.01661) is uncalibrated but general-scene; FaceSnap/Multi4D (arXiv:2608.31033) is personalized/calibrated and its 6 identities derive from Multiface; RealDenseFace-Ava256 uses fitted FLAME registrations rather than independent physical scan truth. Multi4D is ~44 GB under a research-only copyleft license and was not downloaded. No source changes W144's RDF-232 scope. Full notes and links: [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).
+
+## W154 - Geometry-linked frozen quality-weighted selector (preregistered)
+
+- **Hypothesis:** the W153 image-only quality-weighted yaw facility selector lowers exact 5,023-vertex scan RMS versus W70 uniform five-slot selection on RDF-232 synthetic fixed-photo development trajectories.
+- **Falsification:** same-yaw candidate set with within-subject shuffled W153 quality weights must also be beaten; otherwise the image-quality weighting claim fails.
+- **Frozen method:** `exp(-abs(yaw_i-yaw_j)/20 degrees)`, log-Laplacian ROI quality mapped by within-subject 5th–95th percentiles to `[0.5,1.0]`, deterministic RGB SHA-256 ties; no scan or target input to selection.
+- **Gates:** 10,000 paired subject bootstrap; scan CI below zero against uniform and shuffled-quality null; whole/nose noninferiority +0.05 mm; separate `refRatio`/`baryRef`; zero flips; at least 90% of 6,960 possible slots detected. Dev-only; no locked/external cohort access. Protocol: [`W154_PROTOCOL.md`](W154_PROTOCOL.md).
