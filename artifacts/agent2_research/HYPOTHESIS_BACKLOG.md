@@ -29,6 +29,13 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 - **Completed on L4; strict gate failed on `baryRef` only:** the post-fusion raw-anchor candidate improved exact scan RMS by 1.3998 mm versus raw [95% CI −1.7279,−1.0705] and `refRatio` APE by 1.2535 pp [−1.9340,−0.5786]. `baryRef` APE changed −0.2026 pp [−0.7588,+0.3408], so its CI crossed zero. Support was 92.84%; zero flips over 2,088 meshes. Keep the candidate research-only and diagnose target disagreement before another correction. See [`W125_REPORT.md`](W125_REPORT.md).
 
+## W126 - Ratio target definition and subject disagreement audit (preregistered)
+
+- **Question:** how much do the stored `refRatio` targets and ratios computed from target mesh vertices differ, and does per-subject target disagreement track W125's paired ratio-APE changes?
+- **Analysis:** all 232 RDF-232 subjects; signed/absolute relative target disagreement; W125 candidate-minus-raw ratio APE; 10,000 subject bootstrap CIs and Spearman association CIs.
+- **Boundary:** metric-definition audit only. No model fitting, candidate selection, RDF-11, or external scan cohort.
+- **Status:** protocol frozen; runner syntax-check pending; awaiting Colab L4 run.
+
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 
 - **Status:** already completed in the current project history; do not rerun unchanged.

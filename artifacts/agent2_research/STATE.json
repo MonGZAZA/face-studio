@@ -35,8 +35,15 @@
     "geometry_gate": "zero triangle flips",
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
-  "active_experiment": null,
-  "next_action": "W125 significantly improved exact scan RMS and refRatio while its baryRef APE CI crossed zero, failing the preregistered strict gate. Before any next correction, run a development-only audit of the refRatio versus baryRef targets and subject-level disagreement to understand that limit; keep RDF-11 and external scan cohorts unopened.",
+  "active_experiment": {
+    "id": "agent2_w126_ratio_target_disagreement_audit",
+    "status": "protocol frozen; awaiting Colab L4 run",
+    "protocol": "artifacts/agent2_research/W126_PROTOCOL.md",
+    "script": "research/agent2_w126_ratio_target_disagreement_audit.py",
+    "data": "RDF-232 geometric cache and W125 subject-level result only",
+    "locked_and_external_scan_cohorts_opened": false
+  },
+  "next_action": "Run preregistered W126 target-definition and subject-disagreement audit on Colab L4; no model fitting or retuning.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T02:42:38Z",
@@ -120,7 +127,8 @@
     "artifacts/agent2_research/W124_PROTOCOL.md",
     "artifacts/agent2_research/W124_REPORT.md",
     "artifacts/agent2_research/W125_PROTOCOL.md",
-    "artifacts/agent2_research/W125_REPORT.md"
+    "artifacts/agent2_research/W125_REPORT.md",
+    "artifacts/agent2_research/W126_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -177,7 +185,8 @@
     "research/agent2_w124_soft_ratio_anchor_sweep.py",
     "research/agent2_w124_score_cached_fusions.py",
     "scripts/agent2_research/build_w124_soft_ratio_anchor.py",
-    "research/agent2_w125_postfusion_ratio_anchor_transfer.py"
+    "research/agent2_w125_postfusion_ratio_anchor_transfer.py",
+    "research/agent2_w126_ratio_target_disagreement_audit.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
