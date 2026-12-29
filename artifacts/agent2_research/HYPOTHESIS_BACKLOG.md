@@ -623,4 +623,13 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Evaluation:** 232 RDF-232 subjects, five views, exact 5,023-triangle scan RMS, whole/nose, both ratio APEs, 10,000 paired subject bootstrap, and zero-flip guard. Report each null and the subject-wise mean-null contrast.
 - **Boundary:** development-only. RDF-11 and external cohorts stay closed. L4 only. See [`W145_PROTOCOL.md`](W145_PROTOCOL.md).
 
+- **Completed on Colab L4; strict gate failed on inconclusive `baryRef` non-regression:** weighted-minus-raw scan RMS −0.18344 mm [95% CI −0.32011,−0.05107], whole −0.15433 mm, nose −0.21876 mm, and `refRatio` −0.29844 pp [−0.59599,−0.01558]. Against the per-subject mean of ten nulls, scan was −0.12783 mm [−0.25863,−0.00023], narrowly below zero; only 3/10 individual null scan CIs excluded zero. `baryRef` versus raw was +0.13322 pp [−0.13084,+0.37442], crossing zero. Zero flips/2,784. Keep research-only. See [`W145_REPORT.md`](W145_REPORT.md).
+
+## W146 - Fresh-seed null sensitivity (preregistered)
+
+- **Question:** does the fixed W143 weighted candidate beat a fresh block of 20 deterministic permutation nulls, or was W145's barely significant mean-null scan contrast seed-sensitive?
+- **Frozen method:** unchanged W143 weights and fusion; 20 distinct within-subject nonidentity permutations with seeds 20261461–20261480. No anchor transfer, candidate change, seed selection, or gate relaxation.
+- **Evaluation:** 232 RDF-232 subjects, five views, exact scan surface, whole/nose, both ratio APEs, 10,000 paired subject bootstrap, and zero-flip guard. Report mean-null and each seed contrast.
+- **Boundary:** development-only; RDF-11 and all external cohorts closed; L4 only. See [`W146_PROTOCOL.md`](W146_PROTOCOL.md).
+
 - **Pre-W144 paper/data scout (2026-12-29):** MOCHI (arXiv:2605.01450) is face-specific but calibrated-multiview; MUSt3R (arXiv:2503.01661) is uncalibrated but general-scene; FaceSnap/Multi4D (arXiv:2608.31033) is personalized/calibrated and its 6 identities derive from Multiface; RealDenseFace-Ava256 uses fitted FLAME registrations rather than independent physical scan truth. Multi4D is ~44 GB under a research-only copyleft license and was not downloaded. No source changes W144's RDF-232 scope. Full notes and links: [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).

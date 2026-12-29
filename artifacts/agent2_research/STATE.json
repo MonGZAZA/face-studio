@@ -36,19 +36,19 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w145_multi_null_weight_sensitivity",
-    "status": "literature scout complete; protocol frozen; runner prepared; awaiting preregistration push and Colab L4 run",
-    "protocol": "artifacts/agent2_research/W145_PROTOCOL.md",
-    "script": "scripts/agent2_research/agent2_w145_multi_null_weight_sensitivity.py",
+    "id": "agent2_w146_fresh_seed_null_sensitivity",
+    "status": "protocol frozen; runner prepared; awaiting preregistration push and Colab L4 run",
+    "protocol": "artifacts/agent2_research/W146_PROTOCOL.md",
+    "script": "scripts/agent2_research/agent2_w146_fresh_seed_null_sensitivity.py",
     "data": "W124 RDF-232 raw five-view inputs and exact development scan cache",
     "locked_and_external_scan_cohorts_opened": false,
-    "bridge_entrypoint": "research/agent2_w145_multi_null_weight_sensitivity.py"
+    "bridge_entrypoint": "research/agent2_w146_fresh_seed_null_sensitivity.py"
   },
-  "next_action": "Commit and push W144 result evidence plus W145 preregistration and runner, then execute W145 on the idle NVIDIA L4. Keep locked and external cohorts closed.",
+  "next_action": "Commit and push W145 result evidence plus W146 preregistration and runner, then run the fresh 20-seed null block on the idle NVIDIA L4. Keep all locked and external cohorts closed.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T04:24:36Z",
-    "bridge_wait": "W144 completed on Colab Pro NVIDIA L4, exit 0 in 109.104 seconds. 232 RDF-232 subjects, 10,000 paired bootstrap, 0/1,160 flips. Strict gate failed on both ratio non-regression gates and scan superiority to one anchored permutation null.",
+    "observed_utc": "2026-12-29T04:36:35Z",
+    "bridge_wait": "W145 completed on NVIDIA L4 in 328.4 seconds; 232 subjects, 12 arms, 10,000 paired bootstrap, 0/2,784 flips. Weighted scan beat raw and subject-mean ten-null by -0.12783 mm [-0.25863,-0.00023], but only 3/10 per-null CIs excluded zero. baryRef non-regression inconclusive; strict gate failed.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -168,7 +168,8 @@
     "artifacts/agent2_research/W144_PROTOCOL.md",
     "artifacts/agent2_research/LITERATURE_SCOUT_W144_2026-12-29.md",
     "artifacts/agent2_research/W145_PROTOCOL.md",
-    "artifacts/agent2_research/LITERATURE_SCOUT_W145_2026-12-29.md"
+    "artifacts/agent2_research/LITERATURE_SCOUT_W145_2026-12-29.md",
+    "artifacts/agent2_research/W146_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -246,7 +247,8 @@
     "research/agent2_w143_upweight_crossview_distinct_views.py",
     "scripts/agent2_research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
     "research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
-    "research/agent2_w145_multi_null_weight_sensitivity.py"
+    "research/agent2_w145_multi_null_weight_sensitivity.py",
+    "research/agent2_w146_fresh_seed_null_sensitivity.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -1264,6 +1266,18 @@
         "artifacts/agent2_colab_explorer/agent2_w144_distinct_weighted_ratio_anchor_transfer_result.json"
       ],
       "result": "232 RDF-232 subjects, 10,000 paired subject bootstrap, 0/1,160 retained flips. Anchored-weighted minus raw scan -0.1874 mm [-0.3239,-0.0557]; refRatio +0.0250 pp [-0.2472,+0.2836], baryRef +0.1057 pp [-0.1240,+0.3231]. Scan vs anchored permutation null -0.1233 mm [-0.2753,+0.0288] inconclusive. Anchor transfer significantly worsened refRatio vs W143 by +0.3234 pp. Gate failed; no promotion."
+    },
+    {
+      "id": "agent2_w145_multi_null_weight_sensitivity",
+      "status": "completed on Colab L4; strict gate failed because baryRef non-regression was inconclusive",
+      "job_id": "20261229_042919_agent2_w145_multi_null_weight_sensitivity",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W145_PROTOCOL.md",
+        "artifacts/agent2_research/W145_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w145_multi_null_weight_sensitivity_result.json"
+      ],
+      "result": "232 RDF-232 subjects, 10,000 paired bootstraps, 0/2,784 flips. Weighted-minus-raw scan -0.18344 mm [-0.32011,-0.05107], refRatio -0.29844 pp [-0.59599,-0.01558], baryRef +0.13322 pp [-0.13084,+0.37442]. Against subject-wise mean of ten nulls, scan -0.12783 mm [-0.25863,-0.00023]; only 3/10 individual null scan CIs excluded zero. Not promoted."
     }
   ],
   "blockers": [],
