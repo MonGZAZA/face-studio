@@ -668,4 +668,13 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Evaluation:** all 232 RDF-232 subjects; raw, weighted, and routed meshes under identical topology guard; exact scan surface, whole/nose, both ratio APEs, 10,000 paired bootstrap; unchanged strict gates.
 - **Boundary:** internal development OOF only; no locked/external cohort or production change. See [`W150_PROTOCOL.md`](W150_PROTOCOL.md).
 
+- **Completed on Colab L4; strict gate failed on both ratio CIs:** the fixed 0.5 OOF route selected weighted for 129/232 subjects. Routed-minus-raw scan RMS −0.08088 mm [95% CI −0.14508,−0.02006], whole −0.06290 mm and nose −0.10626 mm; `refRatio` −0.06692 pp [−0.22850,+0.09645] and `baryRef` +0.04257 pp [−0.10060,+0.19331]. Zero flips/696. The route gave up some whole/nose gains versus full weighting. No promotion. See [`W150_REPORT.md`](W150_REPORT.md).
+
+## W151 - Fixed OOF routing threshold sensitivity (preregistered)
+
+- **Question:** how do three predeclared classifier probability thresholds affect route coverage and the scan/ratio tradeoff?
+- **Frozen thresholds:** 0.50, 0.65, and 0.80 on the same W149 OOF probabilities; no threshold selection after results.
+- **Evaluation:** raw, full weighted, and each route under identical topology guard; exact scan surface, whole/nose, both ratio APEs, 10,000 paired bootstraps, all arms reported.
+- **Boundary:** exploratory RDF-232 OOF only; no threshold promotion or external cohort access. See [`W151_PROTOCOL.md`](W151_PROTOCOL.md).
+
 - **Pre-W144 paper/data scout (2026-12-29):** MOCHI (arXiv:2605.01450) is face-specific but calibrated-multiview; MUSt3R (arXiv:2503.01661) is uncalibrated but general-scene; FaceSnap/Multi4D (arXiv:2608.31033) is personalized/calibrated and its 6 identities derive from Multiface; RealDenseFace-Ava256 uses fitted FLAME registrations rather than independent physical scan truth. Multi4D is ~44 GB under a research-only copyleft license and was not downloaded. No source changes W144's RDF-232 scope. Full notes and links: [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).

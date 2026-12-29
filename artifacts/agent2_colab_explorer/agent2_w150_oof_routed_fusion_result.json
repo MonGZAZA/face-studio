@@ -1,0 +1,228 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w150_oof_routed_fusion",
+  "status": "research_gate_failed",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 51.551,
+  "subjects": 232,
+  "viewsPerSubject": 5,
+  "oofClassifier": {
+    "auc": 0.6218750000000001,
+    "balancedAccuracy": 0.6095394736842106,
+    "weightedRouteCount": 129,
+    "rawRouteCount": 103,
+    "threshold": 0.5,
+    "seed": 20261490
+  },
+  "pairedComparisons": {
+    "routedMinusraw": {
+      "wholeMm": {
+        "meanCandidateMinusBaseline": -0.06290142700589936,
+        "ci95": [
+          -0.10479582024031672,
+          -0.023940500411494026
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "noseMm": {
+        "meanCandidateMinusBaseline": -0.10626185248638022,
+        "ci95": [
+          -0.1479598713846042,
+          -0.06818144598911549
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "scanRmsMm": {
+        "meanCandidateMinusBaseline": -0.0808813243076719,
+        "ci95": [
+          -0.1450771541687949,
+          -0.02006178824552175
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApePct": {
+        "meanCandidateMinusBaseline": -0.0669155580230795,
+        "ci95": [
+          -0.2285001093793386,
+          0.09644568707121626
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApePct": {
+        "meanCandidateMinusBaseline": 0.0425652394764156,
+        "ci95": [
+          -0.10059839718679195,
+          0.19330480870697314
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "tgtRatio": {
+        "meanCandidateMinusBaseline": -0.003080769859511277,
+        "ci95": [
+          -0.004770160800424115,
+          -0.0013869657213317938
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "routedMinusdistinctWeighted": {
+      "wholeMm": {
+        "meanCandidateMinusBaseline": 0.09142810311810724,
+        "ci95": [
+          0.02244011862524625,
+          0.1620138322484904
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "noseMm": {
+        "meanCandidateMinusBaseline": 0.11249601943739529,
+        "ci95": [
+          0.05049920359562183,
+          0.17762536848413532
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "scanRmsMm": {
+        "meanCandidateMinusBaseline": 0.10255911740763433,
+        "ci95": [
+          -0.014640691208428347,
+          0.2256920950423026
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApePct": {
+        "meanCandidateMinusBaseline": 0.2315258071627495,
+        "ci95": [
+          0.010916206324333091,
+          0.48275440693813526
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApePct": {
+        "meanCandidateMinusBaseline": -0.09065166507892736,
+        "ci95": [
+          -0.2850210705852452,
+          0.12701465869175077
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "tgtRatio": {
+        "meanCandidateMinusBaseline": 0.005596597389928226,
+        "ci95": [
+          0.0032069418386652553,
+          0.008384389411015757
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "distinctWeightedMinusraw": {
+      "wholeMm": {
+        "meanCandidateMinusBaseline": -0.1543295301240066,
+        "ci95": [
+          -0.23703859921159415,
+          -0.0736591209625376
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "noseMm": {
+        "meanCandidateMinusBaseline": -0.21875787192377552,
+        "ci95": [
+          -0.29226018002834814,
+          -0.1478303727404825
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "scanRmsMm": {
+        "meanCandidateMinusBaseline": -0.18344044171530624,
+        "ci95": [
+          -0.3240574911750596,
+          -0.04844730963994717
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "refRatioApePct": {
+        "meanCandidateMinusBaseline": -0.298441365185829,
+        "ci95": [
+          -0.5963890024661385,
+          -0.020789097528298595
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "baryRefApePct": {
+        "meanCandidateMinusBaseline": 0.13321690455534296,
+        "ci95": [
+          -0.13146379846578327,
+          0.37778057711123436
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "tgtRatio": {
+        "meanCandidateMinusBaseline": -0.008677367249439502,
+        "ci95": [
+          -0.011871655959764431,
+          -0.005784812492543255
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "decisionGates": {
+    "scanGainOverRaw": true,
+    "wholeNoninferiorWithin0p05mm": true,
+    "noseNoninferiorWithin0p05mm": true,
+    "refRatioNoRegression": false,
+    "baryRefNoRegression": false,
+    "allFiveViewsFiniteForEverySubject": true,
+    "zeroRetainedTriangleFlips": true,
+    "allPass": false
+  },
+  "absoluteMetrics": {
+    "raw": {
+      "wholeMm": 15.703615085832004,
+      "noseMm": 8.154907159764191,
+      "scanRmsMm": 21.236361331980802,
+      "refRatioApePct": 11.59344857902157,
+      "baryRefApePct": 6.073552724422063,
+      "tgtRatio": 1.1327670160038719
+    },
+    "distinctWeighted": {
+      "wholeMm": 15.549285555707998,
+      "noseMm": 7.936149287840416,
+      "scanRmsMm": 21.052920890265497,
+      "refRatioApePct": 11.295007213835742,
+      "baryRefApePct": 6.206769628977407,
+      "tgtRatio": 1.1240896487544323
+    },
+    "routed": {
+      "wholeMm": 15.640713658826105,
+      "noseMm": 8.04864530727781,
+      "scanRmsMm": 21.15548000767313,
+      "refRatioApePct": 11.526533020998492,
+      "baryRefApePct": 6.116117963898479,
+      "tgtRatio": 1.1296862461443604
+    }
+  },
+  "topology": {
+    "meshesChecked": 696,
+    "retainedTriangleFlips": 0
+  },
+  "claimBoundary": "RDF-232 internal subject-disjoint OOF routing diagnostic; no locked/external or production claim."
+}

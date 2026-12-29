@@ -2,7 +2,7 @@
 
 **Campaign status:** active. W1-E1 already exists in project history and was verified from its source logs and result JSON; it was not rerun. W62 found no compatible independent physical-scan cohort. W63 L4 metadata audit found HumanStereoPreview is 3.80 GiB, synthetic and CC BY-NC 4.0; its 1,113.6 GiB parent repo is not viable to stage. W70 completed on L4: local burst consensus reduced exact surface RMS by 0.420 mm (95% CI [−0.610, −0.244]) and beat the nonlocal control by 0.167 mm, but support was only 29.91%, failing the 90% gate. W78 ratio-anchor holdout and W79 scale TTA did not pass promotion gates. W80 flip TTA had no scan gain over raw and was worse than the nonlocal control; its canonical mirror map was verified. W81 epipolar denoising did not pass; its 5 slots repeated source photos. W95 DenseMarks ran on all 195 external validation images, passed runtime/memory gates, and beat a shuffled canonical-anchor control; it is not independent geometry validation. W96 found no official stereo module and the demonstrated stereo path requires known camera poses/intrinsics. W97 found no staged external photometric feature/prediction plus independent surface bundle. W98 found W3's subject-deranged SH9 null reproduced its RDF-232 OOF scan gain. W99 found a no-photo train-fold mean residual beat W3 matched SH9 by 0.132 mm scan RMS (95% CI [0.108, 0.156]) on RDF-232 OOF; both retained zero flips. This remains a fold-retrained v9 comparison. W100-W104 completed exact-baseline, locked, and external transfer checks. W104 failed the external transfer gate. No production files changed.
 
-## Recent input-fusion diagnostics (W138–W150)
+## Recent input-fusion diagnostics (W138–W151)
 
 These rows are RDF-232 development diagnostics and are not additions to the cross-cohort champion table below. W138 ran the full W125 gate at topology thresholds 0.05/0.10/0.20; every setting passed scan and `refRatio` but failed the strict `baryRef` CI. W139–W140 found only landmarks, width, height, and constant weight in the cached per-view inputs. No explicit detector confidence or image-quality field exists.
 
@@ -20,7 +20,9 @@ These rows are RDF-232 development diagnostics and are not additions to the cros
 
 | W149 guarded-label sign classifier | OOF AUC 0.6219 [0.5418,0.7027]; balanced accuracy 0.6095 [0.5437,0.6744] | 999-permutation p=0.008; Brier 0.2432; zero flips in guarded labels | Moderate above-chance input-only signal; not an accuracy or promotion result |
 
-W150 is the active preregistered follow-up: apply the frozen W149 OOF probability threshold of 0.5 to route between raw and W143 weighted fusion, then test the original strict gates. No threshold tuning or external cohort opening. See [`W149_REPORT.md`](W149_REPORT.md).
+| W150 frozen 0.5 OOF route | scan −0.08088 mm [−0.14508,−0.02006]; whole −0.06290 mm; nose −0.10626 mm | `refRatio` −0.06692 pp [−0.22850,+0.09645]; `baryRef` +0.04257 pp [−0.10060,+0.19331]; 0/696 flips | Scan gain retained; ratio gate inconclusive; not promoted |
+
+W151 is the active preregistered follow-up: report the full fixed 0.50/0.65/0.80 OOF routing sensitivity curve, with no threshold selected. RDF-11 and external cohorts remain closed. See [`W150_REPORT.md`](W150_REPORT.md).
 
 | Method | RDF-232 OOF | RDF-11 locked | AST-Face | 3dMDLab | Multiface | Pan Shot | Triangle flips | Evidence status |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
