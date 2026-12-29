@@ -151,10 +151,10 @@ def main() -> None:
 
     null_mean = {k: np.mean(np.stack([metrics[m][k] for m in NULLS]), axis=0) for k in KEYS}
     comparisons = {'distinctWeightedMinusRaw': {k: boot(metrics['distinctWeighted'][k], metrics['raw'][k], 20261500+i) for i,k in enumerate(KEYS)},
-                   'distinctWeightedMinusSubjectMeanOfTenNulls': {k: boot(metrics['distinctWeighted'][k], null_mean[k], 20261520+i) for i,k in enumerate(KEYS)}}
+                   'distinctWeightedMinusSubjectMeanOfTwentyNulls': {k: boot(metrics['distinctWeighted'][k], null_mean[k], 20261520+i) for i,k in enumerate(KEYS)}}
     per_seed = {m: {k: boot(metrics['distinctWeighted'][k], metrics[m][k], 20261600+10*j+i) for i,k in enumerate(KEYS)}
                 for j,m in enumerate(NULLS)}
-    raw, null = comparisons['distinctWeightedMinusRaw'], comparisons['distinctWeightedMinusSubjectMeanOfTenNulls']
+    raw, null = comparisons['distinctWeightedMinusRaw'], comparisons['distinctWeightedMinusSubjectMeanOfTwentyNulls']
     gates = {'scanGainOverUniform': raw['scanRmsMm']['ci95'][1] < 0,
              'scanGainOverMeanPermutationNull': null['scanRmsMm']['ci95'][1] < 0,
              'wholeNoninferiorWithin0p05mm': raw['wholeMm']['ci95'][1] <= .05,

@@ -632,4 +632,13 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Evaluation:** 232 RDF-232 subjects, five views, exact scan surface, whole/nose, both ratio APEs, 10,000 paired subject bootstrap, and zero-flip guard. Report mean-null and each seed contrast.
 - **Boundary:** development-only; RDF-11 and all external cohorts closed; L4 only. See [`W146_PROTOCOL.md`](W146_PROTOCOL.md).
 
+- **Completed on Colab L4; strict gate failed on inconclusive `baryRef` non-regression:** weighted-minus-raw scan RMS −0.18344 mm [95% CI −0.32011,−0.05107], `refRatio` −0.29844 pp [−0.59599,−0.01558], and `baryRef` +0.13322 pp [−0.13084,+0.37442]. Against a fresh subject-wise mean of 20 nulls, scan −0.12685 mm [−0.24926,−0.00629], `refRatio` −0.27171 pp [−0.52616,−0.01651], `baryRef` +0.04413 pp [−0.16719,+0.25740]. Eight of 20 individual null scan CIs excluded zero. Zero flips/5,104. Scan signal replicated; do not promote because the strict `baryRef` gate remains unresolved. See [`W146_REPORT.md`](W146_REPORT.md).
+
+## W147 - Ratio-component attribution for distinct-view fusion (preregistered)
+
+- **Question:** does the unresolved `baryRef` change come primarily from numerator edge 129–358 or denominator edge 133–362, and is either movement associated with the scan gain?
+- **Frozen comparison:** W143 weighted candidate versus raw, after the unchanged W125/B0 topology guard. No arm edits or subject selection.
+- **Evaluation:** exact scan RMS, both ratio APEs, signed log-ratio residual, numerator/denominator lengths and relative errors; 10,000 paired subject bootstrap and subject-level scan/ratio-change association CI.
+- **Boundary:** diagnostic only; RDF-11 and external cohorts closed; L4 only. See [`W147_PROTOCOL.md`](W147_PROTOCOL.md).
+
 - **Pre-W144 paper/data scout (2026-12-29):** MOCHI (arXiv:2605.01450) is face-specific but calibrated-multiview; MUSt3R (arXiv:2503.01661) is uncalibrated but general-scene; FaceSnap/Multi4D (arXiv:2608.31033) is personalized/calibrated and its 6 identities derive from Multiface; RealDenseFace-Ava256 uses fitted FLAME registrations rather than independent physical scan truth. Multi4D is ~44 GB under a research-only copyleft license and was not downloaded. No source changes W144's RDF-232 scope. Full notes and links: [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).
