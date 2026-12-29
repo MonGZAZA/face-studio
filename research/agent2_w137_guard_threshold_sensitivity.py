@@ -24,7 +24,7 @@ def main():
  from cgf_net import closest_point_on_scan_gpu,local_jacobian_topology_guard
  safe_by={}; ret_by={}; flips_by={}
  for th in THRESHOLDS:
-  safe,ret,flip=local_jacobian_topology_guard(torch.as_tensor(bt,device='cuda'),torch.as_tensor(pred-bt,device='cuda'),faces,adj,min_ratio=th,steps=12); safe_by[th]=safe.cpu().numpy(); ret_by[th]=ret.cpu().numpy(); flips_by[th]=int(flip.sum().item())
+  safe,ret,flip=local_jacobian_topology_guard(torch.as_tensor(bt.reshape(-1,468,3),device='cuda'),torch.as_tensor((pred-bt).reshape(-1,468,3),device='cuda'),faces,adj,min_ratio=th,steps=12); safe_by[th]=safe.cpu().numpy().reshape(N,2,468,3); ret_by[th]=ret.cpu().numpy().reshape(N,2); flips_by[th]=int(flip.sum().item())
   if flips_by[th]: raise RuntimeError(f'W137 guard retained flips at threshold {th}: {flips_by[th]}')
  metrics={th:{m:{k:np.zeros(N,dtype=np.float64) for k in ('wholeMm','noseMm','scanRmsMm','refRatioApePct','baryRefApePct')} for m in ('local','fullAnchor')} for th in THRESHOLDS}; target=geo['tr_b_target'].astype(np.float32); labels=geo['region_labels']; names=[x.decode() if isinstance(x,bytes) else str(x) for x in geo['region_names']]; nose=labels==next(i for i,n in enumerate(names) if 'nose' in n.lower()); ref=geo['tr_b_ref_ratio'].astype(np.float64); bary=ratio(target).astype(np.float64); sf=torch.as_tensor(scan['faces'].astype(np.int64),device='cuda',dtype=torch.long); smap={int(s):i for i,s in enumerate(scan['tr_sids'])}
  for i,sid in enumerate(ids):

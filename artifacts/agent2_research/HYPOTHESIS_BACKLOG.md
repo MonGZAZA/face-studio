@@ -126,7 +126,7 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Question:** are local-versus-full-anchor exact scan and ratio differences stable across fixed guard minimum-Jacobian values?
 - **Frozen settings:** 0.05, 0.10 (original), and 0.20; 12 guard steps; local and W125 full-anchor on all 232 RDF subjects. Report all thresholds and paired 10,000-subject bootstrap deltas.
 - **Boundary:** robustness audit only; no threshold selection or promotion; RDF-11/external remain unopened.
-- **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
+- **Status:** frozen protocol; first runner attempt failed before scoring due to a non-flattened guard batch; shape corrected and awaiting L4 rerun.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 
