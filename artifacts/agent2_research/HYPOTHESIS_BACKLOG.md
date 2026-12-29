@@ -52,6 +52,15 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Frozen arms:** four W77 local meshes, each copying raw 3D positions at exactly three of `[129, 358, 133, 362]`; compare with raw, local, and complete W125 transfer.
 - **Evaluation:** RDF-232, exact scan surface, whole/nose error, both ratio APEs, 10,000 paired subject bootstrap, same topology guard. No target input to edits, no arm selection.
 - **Boundary:** diagnostic only; RDF-11 and external cohorts remain unopened.
+- **Status:** completed on L4; attribution diagnostic; no arm selected.
+- **Completed on L4:** all four leave-one-anchor-out arms improved exact scan RMS and `refRatio` APE versus raw, but every `baryRef` CI crossed zero. Omitting 133 gave the largest `refRatio` change, −1.8412 pp [95% CI −2.5805,−1.1127]; omitting 362 gave −0.9913 pp [−1.6962,−0.2719]. Support 92.84%; zero flips over 1,624 meshes. No arm selected. See [`W128_REPORT.md`](W128_REPORT.md).
+
+## W129 - Numerator-only post-fusion anchor transfer (preregistered)
+
+- **Hypothesis:** copying only the two numerator vertices [129,358] from raw fusion into W77 local geometry may retain scan gain while avoiding the ratio movement contributed by denominator-anchor transfer.
+- **Frozen intervention:** exact two-vertex transfer, no scan/target input and no fitted strength; apply the same B0-relative topology guard.
+- **Evaluation:** RDF-232 exact 5,023-triangle scan, whole/nose RMSE, both ratio APEs, W125 full-anchor and shuffled controls, 10,000 paired subject bootstrap.
+- **Boundary:** one fixed development-only candidate. Keep RDF-11 and external cohorts unopened; do not select another arm or change the gate after results.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
