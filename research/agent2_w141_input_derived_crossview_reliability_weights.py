@@ -85,7 +85,6 @@ def main() -> None:
         weights = np.exp(-residuals / scale)
         weights /= weights.mean()
         weights = np.clip(weights, 0.5, 2.0)
-        weights /= weights.mean()
         rng = np.random.default_rng(SEED + row_index)
         perm = rng.permutation(5)
         while np.array_equal(perm, np.arange(5)):

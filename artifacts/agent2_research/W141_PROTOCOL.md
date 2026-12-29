@@ -8,7 +8,7 @@ Can a deterministic per-view reliability weight derived only from the five RGB-v
 
 Use the five `raw` 468-point landmark arrays and dimensions from each W124 RDF-232 subject. For each view, similarity-align the other four views into that view using the existing fixed eight upper-face anchors. Compute the view's reliability residual as the median 2D landmark distance from its points to the aligned four-view pointwise median, normalized by that view's interocular pixel distance. Convert the five residuals to weights with `exp(-r / median(r))`, then normalize weights to mean one and clip to [0.5, 2.0]. If a subject has a non-finite or zero scale, fail the run; do not add a fallback or tune a scale.
 
-Run the existing Face Studio `fuseShape` path with the weighted five-view inputs. Compare to the same raw five views with uniform weights and to a deterministic within-subject permutation of the five derived weights (fixed seed 2026141). Apply the same frozen topology guard to every arm.
+Run the existing Face Studio `fuseShape` path with the weighted five-view inputs. Normalize weights to mean one, then clip once to [0.5, 2.0] with no subsequent renormalization. Compare to the same raw five views with uniform weights and to a deterministic within-subject permutation of the five derived weights (fixed seed 2026141). Apply the same frozen topology guard to every arm.
 
 ## Evaluation and gate
 

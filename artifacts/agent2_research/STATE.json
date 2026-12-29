@@ -37,13 +37,14 @@
   },
   "active_experiment": {
     "id": "agent2_w141_input_derived_crossview_reliability_weights",
-    "status": "protocol frozen; runner syntax-checked; awaiting Colab L4 run",
+    "status": "protocol-faithful rerun required after post-clip renormalization implementation deviation",
     "protocol": "artifacts/agent2_research/W141_PROTOCOL.md",
     "script": "research/agent2_w141_input_derived_crossview_reliability_weights.py",
     "data": "W124 RDF-232 raw five-view landmarks and dimensions; exact development scan evaluation only",
-    "locked_and_external_scan_cohorts_opened": false
+    "locked_and_external_scan_cohorts_opened": false,
+    "implementation_deviation": "First scoring job normalized weights after clipping, producing a minimum below the frozen 0.5 lower bound. Its metrics are preserved as an invalid implementation check and will not be interpreted as W141 evidence."
   },
-  "next_action": "Implement W141 exactly as preregistered; then validate script and run on idle Colab L4. No reliability formula or threshold changes after metric results.",
+  "next_action": "Run corrected W141 with normalize-then-clip exactly once; only interpret the protocol-faithful rerun.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T03:52:47Z",
