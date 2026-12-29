@@ -94,6 +94,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Question:** how much of W125 full-anchor scan-error change is present before topology guarding, and how much changes after the guard?
 - **Frozen diagnostic:** compare unguarded local/full-anchor and guarded local/full-anchor exact scan RMS and fixed category squared-distance metrics; count pre-guard orientation reversals and verify zero guarded flips. Paired 10,000-subject bootstrap.
 - **Boundary:** decomposition only, no candidate selection or promotion; RDF-11/external stay unopened.
+- **Status:** completed on L4; diagnostic decomposition.
+- **Completed on L4:** unguarded full-anchor minus local scan RMS was +0.00061 mm [95% CI +0.00025,+0.00101]; guarded full-anchor minus guarded local was −0.04665 mm [−0.05606,−0.03777]. The guard reduced scan RMS by 0.9399 mm for full-anchor and 0.8926 mm for local. Pre-guard orientation reversals: 416 local, 991 full-anchor; zero guarded flips. The gain is a topology-guard interaction. See [`W133_REPORT.md`](W133_REPORT.md).
+
+## W134 - Magnitude-matched random anchor-direction null (preregistered)
+
+- **Question:** does the raw-minus-local anchor correction direction outperform fixed random directions with the same subject-anchor displacement magnitudes after the same topology guard?
+- **Frozen controls:** ten seeded isotropic direction sets, all four anchor magnitudes preserved; score local, W125 full-anchor, and all ten guarded null arms on exact scan RMS. Paired 10,000-subject bootstrap; zero flips.
+- **Boundary:** fixed diagnostic null comparison only. No seed selection, RDF-11, external cohort, or production change.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
