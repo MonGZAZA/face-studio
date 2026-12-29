@@ -1,0 +1,179 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w132_guard_footprint_scan_error_audit",
+  "status": "diagnostic_complete",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 45.062,
+  "subjects": 232,
+  "meshesGuarded": 464,
+  "retainedTriangleFlips": 0,
+  "categories": {
+    "anchors": {
+      "vertices": 4,
+      "meanPerSubject": {
+        "localScanMseMm2": {
+          "mean": 26.1020193246418,
+          "ci95": [
+            23.724651214596012,
+            28.493585766659216
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateScanMseMm2": {
+          "mean": 18.792416541740813,
+          "ci95": [
+            16.94806396786509,
+            20.704298753920817
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateMinusLocalMseMm2": {
+          "mean": -7.309602929576268,
+          "ci95": [
+            -8.936960362590014,
+            -5.809730787799043
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateGuardShiftMm": {
+          "mean": 5.722288664045005,
+          "ci95": [
+            5.20239145000433,
+            6.255463883768895
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "localGuardShiftMm": {
+          "mean": 0.5839375293460386,
+          "ci95": [
+            0.40681267356949635,
+            0.7839238568369684
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "guardChangedVertexCount": {
+        "mean": 2.4008620689655173,
+        "min": 0,
+        "max": 4
+      }
+    },
+    "oneRing": {
+      "vertices": 24,
+      "meanPerSubject": {
+        "localScanMseMm2": {
+          "mean": 60.01898228711095,
+          "ci95": [
+            55.280584427046364,
+            64.80670624961112
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateScanMseMm2": {
+          "mean": 49.22222422320267,
+          "ci95": [
+            45.12076351411384,
+            53.340338049751935
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateMinusLocalMseMm2": {
+          "mean": -10.79675765765895,
+          "ci95": [
+            -13.31832514502638,
+            -8.459177615601925
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateGuardShiftMm": {
+          "mean": 3.8900742330963065,
+          "ci95": [
+            3.5268030965612427,
+            4.270796584425462
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "localGuardShiftMm": {
+          "mean": 0.7450008007608669,
+          "ci95": [
+            0.5321691954863645,
+            0.9778127962469157
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "guardChangedVertexCount": {
+        "mean": 13.068965517241379,
+        "min": 0,
+        "max": 24
+      }
+    },
+    "remaining": {
+      "vertices": 440,
+      "meanPerSubject": {
+        "localScanMseMm2": {
+          "mean": 435.49756165208487,
+          "ci95": [
+            413.19861469022163,
+            459.38614401406255
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateScanMseMm2": {
+          "mean": 434.1974196927301,
+          "ci95": [
+            411.77670411405893,
+            457.83534715175625
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateMinusLocalMseMm2": {
+          "mean": -1.3001412754509085,
+          "ci95": [
+            -1.5825758114312614,
+            -1.0346591966763614
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "candidateGuardShiftMm": {
+          "mean": 1.9853522834905253,
+          "ci95": [
+            1.721427628777635,
+            2.265866494123741
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        },
+        "localGuardShiftMm": {
+          "mean": 1.357644730093155,
+          "ci95": [
+            1.1067612337038408,
+            1.619166970785652
+          ],
+          "subjects": 232,
+          "bootstrapResamples": 10000
+        }
+      },
+      "guardChangedVertexCount": {
+        "mean": 76.41810344827586,
+        "min": 0,
+        "max": 239
+      }
+    }
+  },
+  "interpretationSign": "candidateMinusLocalMseMm2 < 0 favors the guarded full-anchor candidate over guarded local geometry; guard shift is mean Euclidean displacement caused by the guard in mm.",
+  "claimBoundary": "RDF-232 development-only decomposition diagnostic; no model selection, locked/external cohort, or production claim."
+}

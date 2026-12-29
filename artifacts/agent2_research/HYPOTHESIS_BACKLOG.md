@@ -86,6 +86,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Question:** where does the W125 guarded full-anchor candidate change exact scan error relative to guarded local: at anchors, their one-ring, or elsewhere?
 - **Frozen diagnostic:** exact per-vertex nearest-scan squared distance by three fixed template categories; measure topology-guard displacement by category. Paired 10,000-subject bootstrap; zero-flip and finite-value gates.
 - **Boundary:** decomposition only, no candidate selection; RDF-11 and external cohorts remain unopened.
+- **Status:** completed on L4; diagnostic decomposition.
+- **Completed on L4:** guarded full-anchor candidate reduced mean per-vertex exact scan squared distance versus guarded local at anchors by 7.310 mm² [95% CI −8.937,−5.810], one-ring by 10.797 mm² [−13.318,−8.459], and remaining vertices by 1.300 mm² [−1.583,−1.035]. Guard shifted 76.42 remaining vertices per subject on average; zero flips. See [`W132_REPORT.md`](W132_REPORT.md).
+
+## W133 - Pre-guard versus post-guard scan-error audit (preregistered)
+
+- **Question:** how much of W125 full-anchor scan-error change is present before topology guarding, and how much changes after the guard?
+- **Frozen diagnostic:** compare unguarded local/full-anchor and guarded local/full-anchor exact scan RMS and fixed category squared-distance metrics; count pre-guard orientation reversals and verify zero guarded flips. Paired 10,000-subject bootstrap.
+- **Boundary:** decomposition only, no candidate selection or promotion; RDF-11/external stay unopened.
 - **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
