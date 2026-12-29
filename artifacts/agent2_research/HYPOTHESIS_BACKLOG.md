@@ -126,7 +126,15 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Question:** are local-versus-full-anchor exact scan and ratio differences stable across fixed guard minimum-Jacobian values?
 - **Frozen settings:** 0.05, 0.10 (original), and 0.20; 12 guard steps; local and W125 full-anchor on all 232 RDF subjects. Report all thresholds and paired 10,000-subject bootstrap deltas.
 - **Boundary:** robustness audit only; no threshold selection or promotion; RDF-11/external remain unopened.
-- **Status:** frozen protocol; two runner defects corrected. First attempt failed before scoring on batch shape; second completed all threshold scores but failed final paired contrast assembly. Corrected and awaiting L4 rerun.
+- **Status:** completed on L4; sensitivity diagnostic; no threshold selected. First attempt had a guard-batch shape bug; second had a final contrast-assembly bug after scoring; both were corrected.
+- **Completed on L4:** full-anchor scan advantage versus local was −0.0431 mm at 0.05, −0.0466 at 0.10, and −0.0608 at 0.20; `baryRef` CI crossed zero at all thresholds. Zero flips at all settings. See [`W137_REPORT.md`](W137_REPORT.md).
+
+## W138 - Complete strict-gate sensitivity across guard thresholds (preregistered)
+
+- **Question:** does full-anchor pass the entire frozen W125 gate at any of the fixed 0.05, 0.10, 0.20 guard thresholds when raw/local/shuffled controls are evaluated under the same setting?
+- **Frozen arms:** raw, local, full-anchor, shuffled at all three thresholds; exact scan, whole/nose, both ratios, support, topology; 10,000 paired subject bootstrap.
+- **Boundary:** complete sensitivity diagnostic only; no threshold selection, RDF-11/external, or production promotion.
+- **Status:** protocol frozen; runner syntax-checked; awaiting Colab L4 run.
 
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 
