@@ -36,17 +36,17 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": {
-    "id": "agent2_w153_next_capture_or_reconstruction_candidate",
-    "status": "W152 completed; next candidate selection must target an open mission gap using existing authorized data",
-    "protocol": "select and preregister after integrating W152 with W67-W123 and current cached evidence",
-    "data": "existing development-only caches or previously authorized HSRD evidence; no new bulk download",
+    "id": "agent2_w153_submodular_yaw_coverage",
+    "status": "preregistered; awaiting Colab L4 execution",
+    "protocol": "artifacts/agent2_research/W153_PROTOCOL.md",
+    "data": "13 staged RealDenseFace-Ava256 validation subject TARs; RGB-only selector, evaluator-only fixed-rig camera geometry",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Choose W153 from the open Wave 1-6 gaps using the completed W152 audit and W67-W123 evidence; preregister before any new L4 evaluation. Keep RDF-11 and external cohorts closed until a candidate clears development.",
+  "next_action": "Run preregistered W153 on staged L4 inputs; report whether submodular selection improves five-view azimuth coverage. Then choose a distinct remaining mission gap. Keep RDF-11 and established physical-scan external cohorts closed.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-29T05:22:38Z",
-    "bridge_wait": "W151 completed on NVIDIA L4 in 60.9 seconds. Threshold 0.50 retains scan gain but ratio CIs cross; 0.65 loses scan significance; 0.80 selects raw for every subject. Zero flips/1,160. No threshold selected; this routing branch is closed.",
+    "observed_utc": "2026-12-29T05:40:06Z",
+    "bridge_wait": "Archive-aware W152 correction completed on NVIDIA L4 in 4.281 seconds. The 13 staged TARs contain 37,270 RGB image members with 1,041,073,149 declared bytes; no payload was extracted.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -172,7 +172,9 @@
     "artifacts/agent2_research/W148_PROTOCOL.md",
     "artifacts/agent2_research/W149_PROTOCOL.md",
     "artifacts/agent2_research/W150_PROTOCOL.md",
-    "artifacts/agent2_research/W151_PROTOCOL.md"
+    "artifacts/agent2_research/W151_PROTOCOL.md",
+    "artifacts/agent2_research/W152_PROTOCOL.md",
+    "artifacts/agent2_research/W153_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -256,7 +258,8 @@
     "research/agent2_w148_signed_ratio_direction.py",
     "research/agent2_w149_ratio_sign_predictability.py",
     "research/agent2_w150_oof_routed_fusion.py",
-    "research/agent2_w151_threshold_sensitivity.py"
+    "research/agent2_w151_threshold_sensitivity.py",
+    "scripts/agent2_research/agent2_w153_submodular_yaw_coverage.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -1406,9 +1409,9 @@
   },
   "latest_data_readiness_audit": {
     "experiment": "agent2_w152_public_data_readiness",
-    "job_id": "20261229_053121_agent2_w152_public_data_readiness",
-    "status": "completed on NVIDIA L4; metadata-only; no dataset payload or model weights downloaded",
-    "result": "Three audited Colab workspace roots contained zero image-extension files. TopoRig and HSRD-100 and RealDenseFace-Ava256 are public/ungated; Hub license metadata is other, CC BY 4.0, and CC BY-NC 4.0 respectively. Multi4D metadata request returned 401. No new source cleared a bulk-staging decision.",
+    "job_id": "20261229_054024_agent2_w152_archive_aware_readiness_correction",
+    "status": "completed on NVIDIA L4; archive headers inspected; no payload or model weights downloaded",
+    "result": "13 TARs (1,069,783,040 compressed bytes) contained 37,270 RGB image members (1,041,073,149 declared bytes); no archive scan errors. TopoRig, HSRD-100, and RealDenseFace-Ava256 are public/ungated with Hub license tags other, CC BY 4.0, and CC BY-NC 4.0. Multi4D metadata request returned 401.",
     "evidence": [
       "artifacts/agent2_research/W152_PROTOCOL.md",
       "artifacts/agent2_research/W152_REPORT.md",

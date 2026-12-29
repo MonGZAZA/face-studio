@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import tarfile
 import time
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT=Path('/content/workspace')
@@ -57,17 +59,38 @@ def audit_repo(repo):
 
 def inventory(root):
     path=ROOT/root
-    result={'root':str(root),'exists':path.exists(),'imageFileCount':0,'imageBytes':0}
+    result={'root':str(root),'exists':path.exists(),'looseImageFileCount':0,'looseImageBytes':0,
+            'archiveCount':0,'archiveBytes':0,'archivedImageMemberCount':0,'archivedImageDeclaredBytes':0,
+            'archiveScanErrors':0}
     if not path.exists(): return result
     for base,dirs,files in __import__('os').walk(path):
         # Ignore cache/build internals that cannot be source RGB inputs.
         dirs[:]=[d for d in dirs if d not in {'.git','node_modules','__pycache__','.cache'}]
         for name in files:
-            if Path(name).suffix.lower() not in IMAGE_EXTS: continue
             p=Path(base)/name
             try:
-                result['imageFileCount']+=1
-                result['imageBytes']+=p.stat().st_size
+                suffix=Path(name).suffix.lower()
+                if suffix in IMAGE_EXTS:
+                    result['looseImageFileCount']+=1
+                    result['looseImageBytes']+=p.stat().st_size
+                elif suffix in {'.tar','.tgz','.gz','.zip'}:
+                    result['archiveCount']+=1
+                    result['archiveBytes']+=p.stat().st_size
+                    try:
+                        if suffix=='.zip':
+                            with zipfile.ZipFile(p) as archive:
+                                for item in archive.infolist():
+                                    if Path(item.filename).suffix.lower() in IMAGE_EXTS:
+                                        result['archivedImageMemberCount']+=1
+                                        result['archivedImageDeclaredBytes']+=int(item.file_size)
+                        else:
+                            with tarfile.open(p,'r:*') as archive:
+                                for item in archive:
+                                    if item.isfile() and Path(item.name).suffix.lower() in IMAGE_EXTS:
+                                        result['archivedImageMemberCount']+=1
+                                        result['archivedImageDeclaredBytes']+=int(item.size)
+                    except Exception:
+                        result['archiveScanErrors']+=1
             except OSError:
                 pass
     return result
@@ -84,7 +107,7 @@ def main():
             'status':'audit_complete','gpu':torch.cuda.get_device_name(0),'runtimeSec':round(time.time()-started,3),
             'hubMetadataOnly':True,'datasetPayloadDownloaded':False,'modelWeightsDownloaded':False,
             'hubRepositories':repos,'workspaceImageInventory':images,
-            'claimBoundary':'Public metadata and workspace file-count audit only; no dataset or model content fetched, no accuracy experiment, no locked or external cohort opened.'}
+            'claimBoundary':'Public metadata and archive-directory inventory only; no archive member content extracted, no dataset or model content fetched, no accuracy experiment, no locked or external cohort opened.'}
     RESULT.parent.mkdir(parents=True,exist_ok=True)
     RESULT.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     print(json.dumps(result,indent=2,allow_nan=False),flush=True)

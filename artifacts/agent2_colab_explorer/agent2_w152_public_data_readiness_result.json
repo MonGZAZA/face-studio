@@ -3,7 +3,7 @@
   "experiment": "agent2_w152_public_data_readiness",
   "status": "audit_complete",
   "gpu": "NVIDIA L4",
-  "runtimeSec": 3.108,
+  "runtimeSec": 4.281,
   "hubMetadataOnly": true,
   "datasetPayloadDownloaded": false,
   "modelWeightsDownloaded": false,
@@ -183,21 +183,36 @@
     {
       "root": "research-data",
       "exists": true,
-      "imageFileCount": 0,
-      "imageBytes": 0
+      "looseImageFileCount": 0,
+      "looseImageBytes": 0,
+      "archiveCount": 0,
+      "archiveBytes": 0,
+      "archivedImageMemberCount": 0,
+      "archivedImageDeclaredBytes": 0,
+      "archiveScanErrors": 0
     },
     {
       "root": "data",
       "exists": true,
-      "imageFileCount": 0,
-      "imageBytes": 0
+      "looseImageFileCount": 0,
+      "looseImageBytes": 0,
+      "archiveCount": 13,
+      "archiveBytes": 1069783040,
+      "archivedImageMemberCount": 37270,
+      "archivedImageDeclaredBytes": 1041073149,
+      "archiveScanErrors": 0
     },
     {
       "root": "artifacts/agent2_colab_explorer",
       "exists": true,
-      "imageFileCount": 0,
-      "imageBytes": 0
+      "looseImageFileCount": 0,
+      "looseImageBytes": 0,
+      "archiveCount": 0,
+      "archiveBytes": 0,
+      "archivedImageMemberCount": 0,
+      "archivedImageDeclaredBytes": 0,
+      "archiveScanErrors": 0
     }
   ],
-  "claimBoundary": "Public metadata and workspace file-count audit only; no dataset or model content fetched, no accuracy experiment, no locked or external cohort opened."
+  "claimBoundary": "Public metadata and archive-directory inventory only; no archive member content extracted, no dataset or model content fetched, no accuracy experiment, no locked or external cohort opened."
 }

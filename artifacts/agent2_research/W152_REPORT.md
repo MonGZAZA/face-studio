@@ -2,7 +2,7 @@
 
 ## Execution
 
-Job `20261229_053121_agent2_w152_public_data_readiness` completed on the NVIDIA L4 in 3.108 seconds. The runner queried Hugging Face repository metadata only and counted image-extension files under `/content/workspace/research-data`, `/content/workspace/data`, and `/content/workspace/artifacts/agent2_colab_explorer`. It fetched no dataset payload or model weights. No locked or external accuracy cohort was opened.
+The first job, `20261229_053121_agent2_w152_public_data_readiness`, completed on the NVIDIA L4 in 3.108 seconds but counted only loose image files. That omission led to an incorrect broad statement that no raw RGB inputs were staged. The archive-aware correction, `20261229_054024_agent2_w152_archive_aware_readiness_correction`, inspected TAR/ZIP member headers without extracting payloads and supersedes the initial inventory. Neither job fetched dataset payloads or model weights, and neither opened a locked or external accuracy cohort.
 
 ## Results
 
@@ -10,14 +10,14 @@ Job `20261229_053121_agent2_w152_public_data_readiness` completed on the NVIDIA 
 |---|---|---|---|
 | TopoRig_Dataset | public / ungated | `other` | 1,235 listed siblings; Hub API did not provide sizes. License and subset suitability remain unresolved. |
 | HSRD-100 | public / ungated | CC BY 4.0 | 1,305 listed siblings; Hub API did not provide sizes. Prior path-scoped W106–W115 work is more informative: a one-pose pilot and nine-identity scan evaluation already exist, with registration/alignment caveats. |
-| RealDenseFace-Ava256 | public / ungated | CC BY-NC 4.0 | 1,056 listed siblings; Hub API did not provide sizes. Registered FLAME data remain unsuitable as independent physical-surface truth. |
+| RealDenseFace-Ava256 | public / ungated | CC BY-NC 4.0 | 1,056 listed siblings; Hub API did not provide sizes. The already staged 13 validation TARs contain the RGB inputs described below. Registered FLAME data remain unsuitable as independent physical-surface truth. |
 | Ubisoft Multi4D | request returned HTTP 401 | unknown | No file metadata was inspected. |
 
-The three audited Colab workspace roots each contained **0 image-extension files** at audit time. This does not mean no RGB evidence exists in arrays, parquet, archives, or other runtime paths; it means a raw-image experiment cannot be assumed ready from those roots. W95/W92 previously decoded remote or staged RealDenseFace images during their own jobs, and W107/W115 already processed HSRD image archives, so those historical results remain valid for their stated scopes.
+The corrected inventory found 0 loose image files, but found **13 archives totaling 1,069,783,040 bytes** under `/content/workspace/data`. Their headers list **37,270 RGB image members** with **1,041,073,149 declared uncompressed bytes**; archive scanning reported zero errors. No image bytes were extracted in this audit. The staged RealDenseFace RGB inputs therefore are available for a bounded experiment without another download. The W95/W92 and W107/W115 historical runs remain valid for their stated scopes.
 
 ## Decision
 
-W152 found no new dataset cleared for bulk staging. TopoRig remains unsuitable for a bounded acquisition decision until its `other` license and per-file/subset sizes are resolved. HSRD is still the strongest scan-paired lead, but it is not unexplored: W115 already evaluated nine identities and W119–W122 documented registration/alignment limitations. Multi4D remains unavailable to this unauthenticated metadata request. No new accuracy claim or candidate promotion follows from W152.
+W152 found no new dataset cleared for bulk staging. TopoRig remains unsuitable for a bounded acquisition decision until its `other` license and per-file/subset sizes are resolved. HSRD is still the strongest scan-paired lead, but it is not unexplored: W115 already evaluated nine identities and W119–W122 documented registration/alignment limitations. Multi4D remains unavailable to this unauthenticated metadata request. W152 does verify the already staged RealDenseFace archive set and supports W153's bounded selector-coverage experiment. No new accuracy claim or candidate promotion follows from W152.
 
 ## Mission status update
 

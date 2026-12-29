@@ -6,7 +6,7 @@ Do the newly surfaced TopoRig/Skullptor leads provide an ungated, size-feasible 
 
 ## Frozen scope
 
-Query Hugging Face metadata only for `SoroushMehraban/TopoRig_Dataset`, `digitalrealitylab/HSRD-100`, `LinzhouLi/RealDenseFace-Ava256`, and `Ubisoft/ubisoft-laforge-multi4D`. Read public repository metadata and count/size information; for any repo marked gated, record that fact and do not inspect its files. Do not fetch dataset payloads or model weights. Inventory only counts and aggregate byte totals for RGB image extensions under the Colab workspace's `research-data`, `data`, and `artifacts/agent2_colab_explorer` roots; do not print subject-level paths.
+Query Hugging Face metadata only for `SoroushMehraban/TopoRig_Dataset`, `digitalrealitylab/HSRD-100`, `LinzhouLi/RealDenseFace-Ava256`, and `Ubisoft/ubisoft-laforge-multi4D`. Read public repository metadata and count/size information; for any repo marked gated, record that fact and do not inspect its files. Do not fetch dataset payloads or model weights. Inventory loose RGB image files and RGB members inside existing TAR/ZIP archives under the Colab workspace's `research-data`, `data`, and `artifacts/agent2_colab_explorer` roots. Read archive member headers only; do not extract or decode member payloads and do not print subject-level paths.
 
 ## Decision criteria
 
@@ -14,7 +14,7 @@ An experiment-data candidate must be publicly ungated, have an explicit license 
 
 ## Compute and output
 
-Metadata-only job on the Colab Pro NVIDIA L4 through `research/colab_bridge.py`; no training or dataset download. Save one JSON summary and a Markdown literature/data scout. Failure condition: no new source satisfies the requirements or raw images are absent from the Colab workspace; in that case pick the next experiment only from already staged data and report the limitation.
+Metadata-only job on the Colab Pro NVIDIA L4 through `research/colab_bridge.py`; no training or dataset download. Save one JSON summary and a Markdown literature/data scout. Failure condition: no new source satisfies the requirements or usable image inputs are absent from existing workspace files and archives; in that case pick the next experiment only from already staged data and report the limitation.
 
 ## Literature basis
 
