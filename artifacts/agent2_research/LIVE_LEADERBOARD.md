@@ -145,4 +145,6 @@ W157 official source audit found DAViD does not define an output coordinate cont
 
 ## W158 - Pixel3DMM one-image L4 feasibility (pending; not a geometry leaderboard row)
 
-Preregistered a one-image inference check for the official 1.47 GB normal checkpoint. Colab reports 188.5 GiB free; no checkpoint downloaded yet. The candidate's normals are documented in FLAME coordinates. No accuracy claim. [`W158_PROTOCOL.md`](W158_PROTOCOL.md)
+One-image runtime feasibility passed on L4: official 1,469,022,184-byte checkpoint, verified SHA-256, finite `(1,1,3,512,512)` output, 0.408 s two-pass inference. Direct resize/all-foreground input is a smoke-only preprocessing path; no accuracy claim. Checkpoint remained in Colab ephemeral storage. [`W158_REPORT.md`](W158_REPORT.md)
+
+W159 is being prepared as a five-view FLAME-frame consistency diagnostic. No scan accuracy row exists yet; crop/mask handling must be frozen first.

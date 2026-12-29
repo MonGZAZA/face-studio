@@ -725,5 +725,10 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 ## W158 - Pixel3DMM canonical-frame normal teacher feasibility (preregistered)
 
 - Pixel3DMM is face-specific; the official README states normal predictions use the FLAME coordinate frame. Its code and weights are CC BY-NC 4.0, suitable for this research-only campaign. The author-hosted normal checkpoint is about 1.47 GB; the separate UV model is not needed.
-- Colab L4 had 188.5 GiB free and no staged checkpoint. W158 downloads only the normal checkpoint to ephemeral storage, verifies exact size and SHA-256, and runs one RGB input through official model code with a clearly labeled runtime-smoke preprocessing. No accuracy claim is allowed. See [`LITERATURE_SCOUT_W158_2026-12-29.md`](LITERATURE_SCOUT_W158_2026-12-29.md) and [`W158_PROTOCOL.md`](W158_PROTOCOL.md).
+- Colab L4 had 188.5 GiB free. The author checkpoint passed its frozen 1,469,022,184-byte and SHA-256 checks and produced a finite `(1,1,3,512,512)` tensor in 0.408 s on L4. A PyTorch weights-only loading failure was fixed with an explicit trusted-source loader flag; no inference occurred on the failed attempt. The runtime smoke used square-resized RGB and an all-foreground mask, not official face-crop/parser preprocessing. No accuracy claim. See [`W158_REPORT.md`](W158_REPORT.md).
 - Sapiens2 is excluded because its license prohibits biometric processing; DSINE's camera-intrinsics dependence is a lower fit to the no-calibration contract.
+
+
+## W159 - Pixel3DMM five-view FLAME-frame consistency (design pending source-image framing audit)
+
+- W158 verified the official normal checkpoint and L4 execution. W159 must first establish source image dimensions and face framing, then freeze a reproducible crop/mask path before evaluating cross-view normal consistency. W158's direct square resize is smoke-only and must not be silently reused as faithful preprocessing.
