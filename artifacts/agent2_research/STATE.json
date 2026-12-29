@@ -35,8 +35,15 @@
     "geometry_gate": "zero triangle flips",
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
-  "active_experiment": null,
-  "next_action": "W123 rejected sequential yaw-gap guidance on the five-view fixed-rig coverage endpoint. Keep that negative result frozen. Continue with a distinct development-only capture/reconstruction-support hypothesis; do not tune against RDF-11 or the opened fixed-rig validation outcomes, and make no production claim without independent surface evaluation.",
+  "active_experiment": {
+    "id": "agent2_w124_soft_ratio_anchor_sweep",
+    "status": "protocol frozen; awaiting Colab L4 run",
+    "protocol": "artifacts/agent2_research/W124_PROTOCOL.md",
+    "script": "research/agent2_w124_soft_ratio_anchor_sweep.py",
+    "data": "RDF-232 synthetic fixed-photo trajectory; five-view reconstruction, development-only",
+    "locked_and_external_scan_cohorts_opened": false
+  },
+  "next_action": "Run preregistered W124 on Colab L4 and report the full soft ratio-anchor Pareto sweep against raw, W77 local, full W78 anchoring, and the shuffled null. Keep RDF-11 and external scan cohorts unopened.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T02:04:52Z",
@@ -116,7 +123,8 @@
     "artifacts/agent2_research/W122_PROTOCOL.md",
     "artifacts/agent2_research/W122_REPORT.md",
     "artifacts/agent2_research/W123_PROTOCOL.md",
-    "artifacts/agent2_research/W123_REPORT.md"
+    "artifacts/agent2_research/W123_REPORT.md",
+    "artifacts/agent2_research/W124_PROTOCOL.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -169,7 +177,9 @@
     "scripts/agent2_research/agent2_w121_signed_axis_head_proxy_audit.py",
     "scripts/agent2_research/agent2_w122_brown3_distortion_audit.py",
     "research/agent2_w123_closed_loop_yaw_gap_guidance.py",
-    "research/agent2_w123_bootstrap_control_contrasts.py"
+    "research/agent2_w123_bootstrap_control_contrasts.py",
+    "research/agent2_w124_soft_ratio_anchor_sweep.py",
+    "scripts/agent2_research/build_w124_soft_ratio_anchor.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",

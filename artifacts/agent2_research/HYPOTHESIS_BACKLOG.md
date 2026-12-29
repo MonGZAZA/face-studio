@@ -11,6 +11,14 @@ Campaign protocol: exactly five uncalibrated RGB views; subject-disjoint RDF-232
 - **Status:** completed on L4; preregistered hypothesis rejected.
 - **Completed on L4; rejected:** support passed on 776/777 frames across 13 subjects. At five views, guided-minus-yaw-quantile azimuth gap was +20.73° [95% CI +17.20,+24.69], and guided-minus-random was +3.08° [+0.24,+6.25]; fixed quantiles beat random by 17.65° [−19.30,−15.98]. Early prefix gains at K=2/3 did not hold at K=5. Do not promote this guidance rule. See [`W123_REPORT.md`](W123_REPORT.md).
 
+## W124 - Soft ratio-anchor preservation sweep (preregistered)
+
+- **Hypothesis:** blending 25%, 50%, or 75% of the raw detector x/y displacement into the four ratio-defining landmarks can preserve W77's scan gain while avoiding the ratio regressions measured in W78's full anchor restoration.
+- **Fixed context:** same RDF-232 30-step synthetic fixed-photo trajectory, five selected views, W77 local rule, fusion, exact 5,023-triangle scan metric, support, and topology guard. Only anchor restoration strength changes.
+- **Comparisons:** raw, local strength 0%, new 25/50/75% blend levels, full W78 strength 100%, nonlocal, and subject-deranged residual null; paired 10,000-subject bootstrap CIs.
+- **Claim boundary:** development-only synthetic replay. No RDF-11 or established external scan cohorts, no handheld claim, no production change.
+- **Status:** protocol frozen; generated script syntax-checked; awaiting preregistration commit and Colab L4 run.
+
 ## W1-E1 — Decouple studio gauge from wild-view damping (already completed)
 
 - **Status:** already completed in the current project history; do not rerun unchanged.
