@@ -1,0 +1,246 @@
+{
+  "experiment": "agent2_w114_hsrd_faceanything_depth_surface_probe",
+  "status": "COMPLETE",
+  "gpu": "NVIDIA L4",
+  "vramGiB": 22.0343017578125,
+  "python": "3.12 isolated venv",
+  "torch": "2.9.0+cu128",
+  "subject": "HSR0040",
+  "pose": "HSR0040-Body-004",
+  "inputContract": "exactly five crop hashes match W108; inference receives RGB and RGB-derived masks only; XMP/scan held until scoring",
+  "checkpointLicense": "cc-by-nc-4.0; research-only",
+  "checkpointBytes": 15458082007,
+  "checkpointSha256": "b563aec09dc8401d8270ed41c89e69e4c765f3806255607cae420af6d80efb1a",
+  "scanLod2Vertices": 5002,
+  "scanLod2Faces": 9996,
+  "photoArchive": {
+    "bytes": 1166678818,
+    "sha256": "cb94743c0bf06aeca419743cbf0306089833aec87f04343d2fdb6f565516d8d3"
+  },
+  "scanArchive": {
+    "bytes": 23356602,
+    "sha256": "21a4af8dbb047115069491ba27b474e4b3d9e2a88b183e2d4b08337082ca1c81"
+  },
+  "inferenceSec": 1.94,
+  "peakAllocatedGiB": 9.148799419403076,
+  "peakReservedGiB": 12.32421875,
+  "independentPerFrameInferenceSec": 2.154,
+  "independentPeakAllocatedGiB": 7.767163276672363,
+  "independentPeakReservedGiB": 8.712890625,
+  "depthShape": [
+    5,
+    504,
+    504
+  ],
+  "viewMetrics": [
+    {
+      "camera": "HSR0040-Body-004_BC01",
+      "inputCropSha256": "d1f316c39c2febca5f8839f8703102d8fc68b5c404cb4ca9c15bd226ebf4bf92",
+      "cropRectXYXY": [
+        786,
+        618,
+        1981,
+        1813
+      ],
+      "groundTruthRasterPixels": 52652,
+      "rgbMaskPixels": 202988,
+      "modelValidPixels": 203289,
+      "evaluatedPixels": 52652,
+      "jointFiveViewDepthMetrics": {
+        "rmse_m": 1.4711761474609375,
+        "absRel": 0.6377060413360596,
+        "medianAbsError_m": 1.4688624143600464,
+        "meanBias_m": -1.4707608222961426,
+        "predictionQuantiles_m": [
+          0.8119370341300964,
+          0.8270061910152435,
+          0.8343658745288849,
+          0.84366075694561,
+          0.8667559623718262
+        ],
+        "scanDepthQuantiles_m": [
+          2.2623162269592285,
+          2.2821918725967407,
+          2.2995632886886597,
+          2.3237703442573547,
+          2.4225974082946777
+        ]
+      },
+      "independentSingleViewDepthMetrics": {
+        "rmse_m": 1.3189327716827393,
+        "absRel": 0.5716382265090942,
+        "medianAbsError_m": 1.3161070346832275,
+        "meanBias_m": -1.3184423446655273
+      },
+      "independentEvaluatedPixels": 52652
+    },
+    {
+      "camera": "HSR0040-Body-004_C01",
+      "inputCropSha256": "841118ecc40d3d242d01a85fb141f4670b3aff18eb8aa4ebc1c5a7f701cacaf1",
+      "cropRectXYXY": [
+        1879,
+        2383,
+        2450,
+        2955
+      ],
+      "groundTruthRasterPixels": 241231,
+      "rgbMaskPixels": 254016,
+      "modelValidPixels": 254016,
+      "evaluatedPixels": 241231,
+      "jointFiveViewDepthMetrics": {
+        "rmse_m": 0.7248383164405823,
+        "absRel": 0.503119170665741,
+        "medianAbsError_m": 0.7241275906562805,
+        "meanBias_m": -0.7244023084640503,
+        "predictionQuantiles_m": [
+          0.6873419284820557,
+          0.6959020495414734,
+          0.7095834016799927,
+          0.7307126820087433,
+          0.813353419303894
+        ],
+        "scanDepthQuantiles_m": [
+          1.375529408454895,
+          1.404402732849121,
+          1.4342495203018188,
+          1.4646482467651367,
+          1.6426055431365967
+        ]
+      },
+      "independentSingleViewDepthMetrics": {
+        "rmse_m": 0.4492044448852539,
+        "absRel": 0.3113962411880493,
+        "medianAbsError_m": 0.4475734233856201,
+        "meanBias_m": -0.4485504925251007
+      },
+      "independentEvaluatedPixels": 241231
+    },
+    {
+      "camera": "HSR0040-Body-004_A17",
+      "inputCropSha256": "36391639386d3f73d207746fc94440f79c442cb6f3e7006d73123a612ea78a83",
+      "cropRectXYXY": [
+        2302,
+        123,
+        3516,
+        1337
+      ],
+      "groundTruthRasterPixels": 140323,
+      "rgbMaskPixels": 152004,
+      "modelValidPixels": 152297,
+      "evaluatedPixels": 130510,
+      "jointFiveViewDepthMetrics": {
+        "rmse_m": 1.1479933261871338,
+        "absRel": 0.5111213326454163,
+        "medianAbsError_m": 1.1872494220733643,
+        "meanBias_m": -1.1406002044677734,
+        "predictionQuantiles_m": [
+          0.9541491866111755,
+          1.0515090227127075,
+          1.0879573822021484,
+          1.138665497303009,
+          1.2527376413345337
+        ],
+        "scanDepthQuantiles_m": [
+          1.8841240406036377,
+          2.206669867038727,
+          2.2783966064453125,
+          2.3234519958496094,
+          2.4269139766693115
+        ]
+      },
+      "independentSingleViewDepthMetrics": {
+        "rmse_m": 1.24794602394104,
+        "absRel": 0.5568020343780518,
+        "medianAbsError_m": 1.2892991304397583,
+        "meanBias_m": -1.2416247129440308
+      },
+      "independentEvaluatedPixels": 130510
+    },
+    {
+      "camera": "HSR0040-Body-004_F06",
+      "inputCropSha256": "060837a4d04c886888c367b6ea2e48f6ef02fa73fc09084618dbd3e258da5af2",
+      "cropRectXYXY": [
+        1134,
+        506,
+        2554,
+        1926
+      ],
+      "groundTruthRasterPixels": 80263,
+      "rgbMaskPixels": 213718,
+      "modelValidPixels": 213623,
+      "evaluatedPixels": 80263,
+      "jointFiveViewDepthMetrics": {
+        "rmse_m": 1.4531222581863403,
+        "absRel": 0.6003928780555725,
+        "medianAbsError_m": 1.4480266571044922,
+        "meanBias_m": -1.4528380632400513,
+        "predictionQuantiles_m": [
+          0.9163312911987305,
+          0.9516139030456543,
+          0.960513174533844,
+          0.9797975122928619,
+          1.0648642778396606
+        ],
+        "scanDepthQuantiles_m": [
+          2.3685338497161865,
+          2.39838707447052,
+          2.410902500152588,
+          2.4329618215560913,
+          2.57332706451416
+        ]
+      },
+      "independentSingleViewDepthMetrics": {
+        "rmse_m": 1.4395931959152222,
+        "absRel": 0.5947923064231873,
+        "medianAbsError_m": 1.435452938079834,
+        "meanBias_m": -1.4392781257629395
+      },
+      "independentEvaluatedPixels": 80263
+    },
+    {
+      "camera": "HSR0040-Body-004_F04",
+      "inputCropSha256": "67342400659dfcb8d8e05616534e60999948c237880fb12fe9063215e35da4bb",
+      "cropRectXYXY": [
+        1775,
+        665,
+        3050,
+        1940
+      ],
+      "groundTruthRasterPixels": 56244,
+      "rgbMaskPixels": 190802,
+      "modelValidPixels": 190605,
+      "evaluatedPixels": 56244,
+      "jointFiveViewDepthMetrics": {
+        "rmse_m": 1.4488195180892944,
+        "absRel": 0.6254802346229553,
+        "medianAbsError_m": 1.4464695453643799,
+        "meanBias_m": -1.4486582279205322,
+        "predictionQuantiles_m": [
+          0.8474070429801941,
+          0.8601317703723907,
+          0.8640609383583069,
+          0.8726802617311478,
+          0.9010486602783203
+        ],
+        "scanDepthQuantiles_m": [
+          2.293635129928589,
+          2.3040992617607117,
+          2.311370849609375,
+          2.3220073580741882,
+          2.398689031600952
+        ]
+      },
+      "independentSingleViewDepthMetrics": {
+        "rmse_m": 1.3313884735107422,
+        "absRel": 0.5747334957122803,
+        "medianAbsError_m": 1.3284940719604492,
+        "meanBias_m": -1.331147313117981
+      },
+      "independentEvaluatedPixels": 56244
+    }
+  ],
+  "archivesRemovedAfterInspection": true,
+  "payloadsRemainOnColabOnly": true,
+  "runtimeSec": 90.58,
+  "claimBoundary": "one identity only; diagnostic metric-depth comparison against projected LOD2 mesh; no cohort accuracy claim, bootstrap, 5,023-vertex metric, or production conclusion"
+}

@@ -36,11 +36,11 @@
     "uncertainty": "10,000-resample paired subject bootstrap 95% CIs with shuffled/null controls"
   },
   "active_experiment": null,
-  "next_action": "W108 passed single-identity five-view inference feasibility on Colab L4, but has no surface-accuracy evidence. Next perform metadata-only HSRD pairing and exact-size audit across the advertised identities; preregister a subject-disjoint scan evaluation before opening scan geometry. Keep the CC BY-NC checkpoint research-only, review the full-support RGB mask and near-zero predicted translation, and do not tune on RDF-11 or the opened external bundle. W102 remains rejected after W104 external regressions.",
+  "next_action": "W115 (corrected source-resolution order) found joint Face Anything depth worse than independent depth on 8/9 HSRD identities: mean paired RMSE +0.07959 m (95% CI [+0.04308,+0.11654]). W116 found zero raster support in 10/45 views; W117 measured a median nearest-mesh-to-crop gap of 545.6 px for those views. Next run W118 evaluator-only comparison of image-only MediaPipe head boxes with projected LOD2 head-vertex bounds on the same frozen images. Do not replace views, tune on HSRD, promote the research-only checkpoint, or mix this endpoint into CGF 5,023-point results.",
   "active_job_id": null,
   "latest_remote_observation": {
-    "observed_utc": "2026-12-28T23:33:18Z",
-    "bridge_wait": "W108 Face Anything completed joint inference on exactly five uncalibrated RGB crops at 504px on NVIDIA L4. Depth/canonical maps finite for all views; intrinsics/extrinsics returned; peak allocated/reserved VRAM 9.15/12.32 GiB; inference 4.422 s. One mask had 100% support and one predicted translation was near zero. No scan score or accuracy claim. Checkpoint and all model payloads stayed on Colab; only JSON collected. See W108_REPORT.md.",
+    "observed_utc": "2026-12-29T00:55:13Z",
+    "bridge_wait": "W117 completed on Colab L4. For the ten W116 zero-raster views, nearest positive-depth mesh vertex was median 545.64 source-image px from frozen crop (range 26.56–1548.54); 8/10 whole-mesh projected bounds intersected crop despite no vertex/triangle raster support; nearest vertex in source frame in all ten. W115 current values are from corrected retry2: joint RMSE delta +0.079585 m [CI +0.043084,+0.116543], joint worse on 8/9. W115/W116/W117 are evaluator-only; no input/view changes or production changes.",
     "worker_status": "idle",
     "worker_gpu": "NVIDIA L4",
     "worker_vram_gb": 22.03,
@@ -98,7 +98,13 @@
     "artifacts/agent2_research/W105_REPORT.md",
     "artifacts/agent2_research/W106_W107_REPORT.md",
     "artifacts/agent2_research/W108_PROTOCOL.md",
-    "artifacts/agent2_research/W108_REPORT.md"
+    "artifacts/agent2_research/W108_REPORT.md",
+    "artifacts/agent2_research/W115_PROTOCOL.md",
+    "artifacts/agent2_research/W115_REPORT.md",
+    "artifacts/agent2_research/W116_PROTOCOL.md",
+    "artifacts/agent2_research/W116_REPORT.md",
+    "artifacts/agent2_research/W117_PROTOCOL.md",
+    "artifacts/agent2_research/W117_REPORT.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -139,13 +145,18 @@
     "scripts/agent2_research/agent2_w107_image_only_five_view_selector.py",
     "scripts/agent2_research/agent2_w108_faceanything_bootstrap.py",
     "scripts/agent2_research/agent2_w108_runtime_dependency_repair.py",
-    "scripts/agent2_research/agent2_w108_faceanything_five_view_pilot.py"
+    "scripts/agent2_research/agent2_w108_faceanything_five_view_pilot.py",
+    "scripts/agent2_research/agent2_w115_prepare_hsrd9.py",
+    "scripts/agent2_research/agent2_w115_faceanything_hsrd9_eval.py",
+    "scripts/agent2_research/agent2_w115_xmp_format_diagnostic.py",
+    "scripts/agent2_research/agent2_w116_hsrd_registration_support_forensics.py",
+    "scripts/agent2_research/agent2_w117_crop_mesh_distance_audit.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
     "vram_gb": 22.03,
     "status": "idle",
-    "last_job_id": "20261228_233123_agent2_w108_faceanything_five_view_pilot_retry5",
+    "last_job_id": "20261229_005452_agent2_w117_crop_mesh_distance_audit",
     "last_job_exit_code": 0
   },
   "completed_experiments": [
@@ -744,6 +755,43 @@
         "artifacts/agent2_colab_explorer/agent2_w108_faceanything_five_view_pilot_result.json"
       ],
       "result": "Five-view 504px joint inference completed; finite depth/canonical outputs and valid rotation matrices; peak allocated/reserved VRAM 9.15/12.32 GiB. No scan score or accuracy claim; CC BY-NC weights research-only."
+    },
+    {
+      "id": "agent2_w115_faceanything_hsrd9_eval",
+      "status": "completed on Colab L4; joint depth path rejected for this HSRD transfer question",
+      "job_id": "20261229_004709_agent2_w115_faceanything_hsrd9_eval_retry2",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W115_PROTOCOL.md",
+        "artifacts/agent2_research/W115_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w115_prepare_hsrd9_result.json",
+        "artifacts/agent2_colab_explorer/agent2_w115_faceanything_hsrd9_eval_result.json"
+      ],
+      "result": "Corrected source-resolution order and rerun on the same nine frozen identity-disjoint five-view sets. Joint-minus-independent RMSE +0.079585 m (95% identity-bootstrap CI [+0.043084,+0.116543]) and AbsRel +0.034273 [+0.018652,+0.050556]; joint worse on 8/9. W116 found only 1/5 supported views for HSR0161, 2/5 HSR0102, 3/5 HSR0112; the other six identities had 4/5 or 5/5. Shuffled anchor was inconclusive (n=7). Not CGF 5,023-point surface accuracy; no tuning or production change."
+    },
+    {
+      "id": "agent2_w116_hsrd_registration_support_forensics",
+      "status": "completed on Colab L4; support-only evaluator audit",
+      "job_id": "20261229_004438_agent2_w116_hsrd_registration_support_forensics_retry1",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W116_PROTOCOL.md",
+        "artifacts/agent2_research/W116_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w116_hsrd_registration_support_forensics_result.json"
+      ],
+      "result": "Audited 45 frozen W115 views and verified RGB/mask/XMP hashes. Ten had zero scan-raster support; all had positive source-frame mesh projections and zero projected mesh vertices within the frozen crop. Per-identity support: 5/5,5/5,4/5,5/5,5/5,5/5,2/5,3/5,1/5. No changes to model inputs or view selection."
+    },
+    {
+      "id": "agent2_w117_crop_mesh_distance_audit",
+      "status": "completed on Colab L4; projection-distance forensic audit",
+      "job_id": "20261229_005452_agent2_w117_crop_mesh_distance_audit",
+      "exit_code": 0,
+      "evidence": [
+        "artifacts/agent2_research/W117_PROTOCOL.md",
+        "artifacts/agent2_research/W117_REPORT.md",
+        "artifacts/agent2_colab_explorer/agent2_w117_crop_mesh_distance_audit_result.json"
+      ],
+      "result": "Audited all 45 frozen views with hashes. In ten zero-raster views, nearest projected mesh vertex was median 545.64 px from crop (range 26.56–1548.54); full projected mesh bbox intersected crop in 8/10, but no vertex or rasterized triangle entered. Nearest vertices remained in source frame. No crop edits or score changes."
     }
   ],
   "blockers": [],

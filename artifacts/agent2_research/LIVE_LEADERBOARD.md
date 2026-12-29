@@ -73,3 +73,9 @@ W105 did not evaluate reconstruction accuracy. Its metadata-only public benchmar
 ## W108 model execution feasibility (not an accuracy leaderboard row)
 
 Face Anything completed joint five-view inference at 504 px on one HSRD identity on Colab L4. Peak allocated/reserved VRAM was 9.15/12.32 GiB. Depth and canonical coordinates were finite across all pixels; predicted camera rotations were numerically valid. No scan was scored, so this is excluded from reconstruction rankings. Mask coverage and pose translation diagnostics require follow-up. CC BY-NC checkpoint is research-only. See [`W108_REPORT.md`](W108_REPORT.md).
+
+## W109–W115 metric-depth transfer (separate endpoint; not a CGF ranking row)
+
+W115 evaluated Face Anything against XMP-projected HSRD LOD2 depth for nine identity-disjoint subjects, with exactly five RGB-only views per subject. After correcting evaluator source-dimension order and rerunning, joint five-view minus independent per-view RMSE was +0.0796 m (95% paired identity bootstrap CI [+0.0431,+0.1165]); AbsRel was +0.0343 [+0.0187,+0.0506]. Joint depth was worse on 8/9 subjects. W116 found zero scan-raster support in 10/45 views, including identities with only 2/5, 3/5, and 1/5 supported views. The identity-shuffled anchor control was inconclusive (n=7). This is not the CGF 5,023-point scan RMS, does not include triangle flips, and cannot be pooled with the rows above. No HSRD tuning or production promotion. See [`W115_REPORT.md`](W115_REPORT.md) and [`W116_REPORT.md`](W116_REPORT.md).
+
+W117 then found that, in those ten unsupported views, the nearest projected scan vertex was a median 545.6 source-image px from the frozen crop; eight full-mesh bounding boxes overlapped the crop even though no vertex or rasterized triangle did. This is support forensics only and does not alter W115 scores.
