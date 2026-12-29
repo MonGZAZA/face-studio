@@ -147,4 +147,4 @@ W157 official source audit found DAViD does not define an output coordinate cont
 
 One-image runtime feasibility passed on L4: official 1,469,022,184-byte checkpoint, verified SHA-256, finite `(1,1,3,512,512)` output, 0.408 s two-pass inference. Direct resize/all-foreground input is a smoke-only preprocessing path; no accuracy claim. Checkpoint remained in Colab ephemeral storage. [`W158_REPORT.md`](W158_REPORT.md)
 
-W159 is being prepared as a five-view FLAME-frame consistency diagnostic. No scan accuracy row exists yet; crop/mask handling must be frozen first.
+W159 is preregistered as a five-view FLAME-frame consistency diagnostic with a fixed MediaPipe-derived crop adaptation and per-view landmark-shuffle null. Its crop differs from official MICA/parser preprocessing; no scan accuracy row exists. [`W159_PROTOCOL.md`](W159_PROTOCOL.md)

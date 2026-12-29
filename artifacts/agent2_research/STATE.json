@@ -37,12 +37,12 @@
   },
   "active_experiment": {
     "id": "agent2_w159_pixel3dmm_five_view_normal_consistency",
-    "status": "W158 Pixel3DMM normal checkpoint and CUDA inference passed; W159 crop/mask contract audit and preregistration next",
-    "protocol": "artifacts/agent2_research/W158_PROTOCOL.md",
-    "data": "232 RDF-232 development subjects may be considered after source-image framing and preprocessing audit; no scan targets or locked/external cohort access",
+    "status": "W158 passed one-image L4 runtime; W159 preregistered a five-view FLAME-frame consistency test with fixed MediaPipe crop adaptation and spatial null",
+    "protocol": "artifacts/agent2_research/W159_PROTOCOL.md",
+    "data": "RDF-232 development only; five image-only yaw-quantile photos per identity; no scans or locked/external cohorts",
     "locked_and_external_scan_cohorts_opened": false
   },
-  "next_action": "Audit RDF-232 source image shape/face framing on Colab and inspect Pixel3DMM crop/parser preprocessing requirements. Freeze a five-view RGB-only preprocessing and consistency protocol before any multi-view inference.",
+  "next_action": "Audit source image framing and dimensions on Colab, then run W159 if the fixed crop protocol has adequate five-view support. Keep model and outputs remote except a small metrics JSON.",
   "active_job_id": null,
   "latest_remote_observation": {
     "observed_utc": "2026-12-29T06:57:16Z",

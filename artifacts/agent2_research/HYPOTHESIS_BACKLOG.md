@@ -729,6 +729,7 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - Sapiens2 is excluded because its license prohibits biometric processing; DSINE's camera-intrinsics dependence is a lower fit to the no-calibration contract.
 
 
-## W159 - Pixel3DMM five-view FLAME-frame consistency (design pending source-image framing audit)
+## W159 - Pixel3DMM five-view FLAME-frame consistency (preregistered)
 
-- W158 verified the official normal checkpoint and L4 execution. W159 must first establish source image dimensions and face framing, then freeze a reproducible crop/mask path before evaluating cross-view normal consistency. W158's direct square resize is smoke-only and must not be silently reused as faithful preprocessing.
+- Reuse W156 image-only yaw-quantile photo selection; crop each image from the 468-point box with frozen 1.8 expansion and replicated borders; predict per-view Pixel3DMM normals without Face Studio pose rotation. This is explicitly a Face Studio crop adaptation, not official MICA/parser preprocessing.
+- Primary paired 10k-bootstrap contrast is matched landmark correspondence versus an independent per-view landmark-index shuffle. Secondary contrasts use W156 raw and assumed-canonical DAViD scores on the same photos. Require ≥90% complete five-view support and direction dispersion. No scans or production claim. See [`W159_PROTOCOL.md`](W159_PROTOCOL.md).
