@@ -122,7 +122,10 @@ def main():
     tar_mask = torch.ones((1, 1, 512, 512), dtype=torch.long, device='cuda')
     batch = {'tar_rgb': tar_rgb, 'tar_msk': tar_mask}
     mirrored = {'tar_rgb': torch.flip(tar_rgb, dims=[3]), 'tar_msk': torch.flip(tar_mask, dims=[3])}
-    model = P3DMMSystem.load_from_checkpoint(str(MODEL), strict=False)
+    # PyTorch 2.6+ defaults to weights_only=True. Pixel3DMM's official Lightning
+    # checkpoint stores its OmegaConf hyperparameters, so explicitly permit full
+    # deserialization only after the author artifact's frozen SHA/size passed.
+    model = P3DMMSystem.load_from_checkpoint(str(MODEL), strict=False, weights_only=False)
     model = model.cuda()
     model.net.eval()
     torch.cuda.synchronize()
