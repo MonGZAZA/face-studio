@@ -1,0 +1,194 @@
+{
+  "phase": "forward2",
+  "survivingModules": [
+    "F06",
+    "F17",
+    "F20"
+  ],
+  "finalMetrics": {
+    "name": "Cand_+F20",
+    "modules": [
+      "F06",
+      "F17",
+      "F20"
+    ],
+    "elapsedSec": 162.4660506248474,
+    "flips": 0,
+    "wholeMm": 5.475144863128662,
+    "trainWholeMm": 5.068828105926514,
+    "trainOofGapMm": 0.40631675720214844,
+    "noseMm": 2.160536766052246,
+    "scan5023Mm": 4.45480365755743,
+    "refRatioMape": 6.990985215199708,
+    "baryRefMape": 9.185346988513697,
+    "tgtRatioMape": 7.220285949405146,
+    "tipSlope": 0.33648326992988586,
+    "alarSlope": 0.7718216180801392,
+    "nfMaeDeg": 6.221867561340332,
+    "nlMaeDeg": 31.18216896057129,
+    "nfaMaeDeg": 3.2266571521759033,
+    "gates": {
+      "alphaStudio": 0.9808825016021728,
+      "alphaGauge": 0.986389410495758,
+      "gWild": 0.05572566017508507
+    },
+    "stress": {
+      "envTurntableMP": 10.49093722474986,
+      "envSelfie": 10.797053918756287,
+      "envRollingShutter": 9.411239443154171,
+      "envHarshLight": 5.475144863128662,
+      "corr_k0": 10.35765613975196,
+      "corr_k1": 9.43297153711319,
+      "corr_k2": 8.21089374608007,
+      "corr_k3": 13.975641299938333
+    }
+  },
+  "steps": [
+    {
+      "step": 4,
+      "candidate": "F15",
+      "metrics": {
+        "name": "Cand_+F15",
+        "modules": [
+          "F06",
+          "F15",
+          "F17",
+          "F20"
+        ],
+        "elapsedSec": 165.84907841682434,
+        "flips": 0,
+        "wholeMm": 5.748080253601074,
+        "trainWholeMm": 5.414570713043213,
+        "trainOofGapMm": 0.333509540557861,
+        "noseMm": 2.1129097938537598,
+        "scan5023Mm": 4.879277082609719,
+        "refRatioMape": 6.968157085027938,
+        "baryRefMape": 9.244147452323185,
+        "tgtRatioMape": 7.186053176911893,
+        "tipSlope": 0.3218890130519867,
+        "alarSlope": 0.7595410943031311,
+        "nfMaeDeg": 6.175450325012207,
+        "nlMaeDeg": 25.53301429748535,
+        "nfaMaeDeg": 3.1727793216705322,
+        "gates": {
+          "alphaStudio": 0.9808825016021728,
+          "alphaGauge": 0.986389410495758,
+          "gWild": 0.05572566017508507
+        },
+        "stress": {
+          "envTurntableMP": 10.069751022190884,
+          "envSelfie": 10.436750796334497,
+          "envRollingShutter": 9.132496728979309,
+          "envHarshLight": 5.748080253601074,
+          "corr_k0": 10.178802426519065,
+          "corr_k1": 9.345326386649033,
+          "corr_k2": 8.268250588713022,
+          "corr_k3": 13.656916651232489
+        }
+      },
+      "ciVsPrev": {
+        "whole": {
+          "meanDelta": 0.2729351150578466,
+          "ci95": [
+            0.21313681743782142,
+            0.33740886943093656
+          ],
+          "strictWin": false,
+          "strictLoss": true
+        },
+        "nose": {
+          "meanDelta": -0.047626882534602594,
+          "ci95": [
+            -0.06404549563624735,
+            -0.029335172962525802
+          ],
+          "strictWin": true,
+          "strictLoss": false
+        },
+        "scan5023": {
+          "meanDelta": 0.4244734250522893,
+          "ci95": [
+            0.3350241577477548,
+            0.5197705571250669
+          ],
+          "strictWin": false,
+          "strictLoss": true
+        }
+      },
+      "decision": "REJECT: whole regressed +0.273 mm (> +0.015)"
+    },
+    {
+      "step": 5,
+      "candidate": "F01",
+      "metrics": {
+        "name": "Cand_+F01",
+        "modules": [
+          "F01",
+          "F06",
+          "F17",
+          "F20"
+        ],
+        "elapsedSec": 164.22293090820312,
+        "flips": 0,
+        "wholeMm": 5.827037811279297,
+        "trainWholeMm": 5.343981552124023,
+        "trainOofGapMm": 0.4830562591552736,
+        "noseMm": 2.4176719188690186,
+        "scan5023Mm": 4.763494144868234,
+        "refRatioMape": 7.012774781030885,
+        "baryRefMape": 9.55689137580868,
+        "tgtRatioMape": 7.38486523422309,
+        "tipSlope": 0.2817573845386505,
+        "alarSlope": 0.7665488719940186,
+        "nfMaeDeg": 6.129189491271973,
+        "nlMaeDeg": 31.161052703857422,
+        "nfaMaeDeg": 3.358844041824341,
+        "gates": {
+          "alphaStudio": 0.9837722778320312,
+          "alphaGauge": 0.9923265218734741,
+          "gWild": 0.05456613004207611
+        },
+        "stress": {
+          "envTurntableMP": 10.431464622760641,
+          "envSelfie": 10.06251389404823,
+          "envRollingShutter": 8.759003448075262,
+          "envHarshLight": 5.827037811279297,
+          "corr_k0": 9.613937310103712,
+          "corr_k1": 9.036769587418128,
+          "corr_k2": 8.633988655846695,
+          "corr_k3": 13.786118199085367
+        }
+      },
+      "ciVsPrev": {
+        "whole": {
+          "meanDelta": 0.35189279811135654,
+          "ci95": [
+            0.25567894580549205,
+            0.4456002949640668
+          ],
+          "strictWin": false,
+          "strictLoss": true
+        },
+        "nose": {
+          "meanDelta": 0.25713534473345195,
+          "ci95": [
+            0.17595269745536918,
+            0.3387597455867919
+          ],
+          "strictWin": false,
+          "strictLoss": true
+        },
+        "scan5023": {
+          "meanDelta": 0.3086904873108042,
+          "ci95": [
+            0.18690415269470423,
+            0.42992910938658585
+          ],
+          "strictWin": false,
+          "strictLoss": true
+        }
+      },
+      "decision": "REJECT: whole regressed +0.352 mm (> +0.015)"
+    }
+  ]
+}

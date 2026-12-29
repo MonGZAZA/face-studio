@@ -1,0 +1,78 @@
+{
+  "phase": "lomo_freeze",
+  "finalModules": [
+    "F06",
+    "F17",
+    "F20"
+  ],
+  "apexMetrics": {
+    "name": "CGF-v12-Apex",
+    "modules": [
+      "F06",
+      "F17",
+      "F20"
+    ],
+    "elapsedSec": 164.28384518623352,
+    "flips": 0,
+    "wholeMm": 5.475144863128662,
+    "trainWholeMm": 5.068828105926514,
+    "trainOofGapMm": 0.40631675720214844,
+    "noseMm": 2.160536766052246,
+    "scan5023Mm": 4.45480365755743,
+    "refRatioMape": 6.990985215199708,
+    "baryRefMape": 9.185346988513697,
+    "tgtRatioMape": 7.220285949405146,
+    "tipSlope": 0.33648326992988586,
+    "alarSlope": 0.7718216180801392,
+    "nfMaeDeg": 6.221867561340332,
+    "nlMaeDeg": 31.18216896057129,
+    "nfaMaeDeg": 3.2266571521759033,
+    "gates": {
+      "alphaStudio": 0.9808825016021728,
+      "alphaGauge": 0.986389410495758,
+      "gWild": 0.05572566017508507
+    },
+    "stress": {
+      "envTurntableMP": 10.49093722474986,
+      "envSelfie": 10.797053918756287,
+      "envRollingShutter": 9.411239443154171,
+      "envHarshLight": 5.475144863128662,
+      "corr_k0": 10.35765613975196,
+      "corr_k1": 9.43297153711319,
+      "corr_k2": 8.21089374608007,
+      "corr_k3": 13.975641299938333
+    }
+  },
+  "lomoAblation": [
+    {
+      "dropped": "F06",
+      "dWholeMm": -0.0002760887145996094,
+      "dNoseMm": 0.005368471145629883,
+      "dRefRatioPp": 0.0191099706883735,
+      "flips": 0
+    },
+    {
+      "dropped": "F17",
+      "dWholeMm": 0.0,
+      "dNoseMm": 0.0,
+      "dRefRatioPp": 2.607062187920742,
+      "flips": 0
+    },
+    {
+      "dropped": "F20",
+      "dWholeMm": 0.0,
+      "dNoseMm": 0.0,
+      "dRefRatioPp": 0.0,
+      "flips": 0
+    }
+  ],
+  "checkpointPath": "CGF-v12-Apex-Frozen.pt",
+  "checkpointMB": 5.027,
+  "sha256": "6ddace35adb2ad780ee2af2d3117ae2a23e8f10fb5ab95324e475b41f2e1514b",
+  "flips": 0,
+  "paretoGates": {
+    "alphaStudio": 0.9808825016021728,
+    "alphaGauge": 0.986389410495758,
+    "gWild": 0.05572566017508507
+  }
+}

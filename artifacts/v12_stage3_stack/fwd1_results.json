@@ -1,0 +1,300 @@
+{
+  "phase": "forward1",
+  "survivingModules": [
+    "F06",
+    "F17",
+    "F20"
+  ],
+  "finalMetrics": {
+    "name": "Cand_+F20",
+    "modules": [
+      "F06",
+      "F17",
+      "F20"
+    ],
+    "elapsedSec": 162.4660506248474,
+    "flips": 0,
+    "wholeMm": 5.475144863128662,
+    "trainWholeMm": 5.068828105926514,
+    "trainOofGapMm": 0.40631675720214844,
+    "noseMm": 2.160536766052246,
+    "scan5023Mm": 4.45480365755743,
+    "refRatioMape": 6.990985215199708,
+    "baryRefMape": 9.185346988513697,
+    "tgtRatioMape": 7.220285949405146,
+    "tipSlope": 0.33648326992988586,
+    "alarSlope": 0.7718216180801392,
+    "nfMaeDeg": 6.221867561340332,
+    "nlMaeDeg": 31.18216896057129,
+    "nfaMaeDeg": 3.2266571521759033,
+    "gates": {
+      "alphaStudio": 0.9808825016021728,
+      "alphaGauge": 0.986389410495758,
+      "gWild": 0.05572566017508507
+    },
+    "stress": {
+      "envTurntableMP": 10.49093722474986,
+      "envSelfie": 10.797053918756287,
+      "envRollingShutter": 9.411239443154171,
+      "envHarshLight": 5.475144863128662,
+      "corr_k0": 10.35765613975196,
+      "corr_k1": 9.43297153711319,
+      "corr_k2": 8.21089374608007,
+      "corr_k3": 13.975641299938333
+    }
+  },
+  "steps": [
+    {
+      "step": 0,
+      "metrics": {
+        "name": "Stack_0_Anchor",
+        "modules": [],
+        "elapsedSec": 162.6094012260437,
+        "flips": 0,
+        "wholeMm": 5.4748687744140625,
+        "trainWholeMm": 5.058218574523925,
+        "trainOofGapMm": 0.4166501998901371,
+        "noseMm": 2.165905237197876,
+        "scan5023Mm": 4.450052613713618,
+        "refRatioMape": 9.785592054400938,
+        "baryRefMape": 9.345040286769043,
+        "tgtRatioMape": 4.497977843675221,
+        "tipSlope": 0.3336403965950012,
+        "alarSlope": 0.7717872858047485,
+        "nfMaeDeg": 6.232793807983398,
+        "nlMaeDeg": 30.756553649902344,
+        "nfaMaeDeg": 3.2245399951934814,
+        "gates": {
+          "alphaStudio": 0.9808825016021728,
+          "alphaGauge": 0.986389410495758,
+          "gWild": 0.05572566017508507
+        },
+        "stress": {
+          "envTurntableMP": 10.493549540125091,
+          "envSelfie": 10.80053067618403,
+          "envRollingShutter": 9.414894054675925,
+          "envHarshLight": 5.4748687744140625,
+          "corr_k0": 10.35493691419733,
+          "corr_k1": 9.428573951638977,
+          "corr_k2": 8.203727512524045,
+          "corr_k3": 14.08390094082931
+        }
+      },
+      "ciVsPrev": null,
+      "decision": "BASELINE"
+    },
+    {
+      "step": 1,
+      "candidate": "F17",
+      "metrics": {
+        "name": "Cand_+F17",
+        "modules": [
+          "F17"
+        ],
+        "elapsedSec": 160.01633834838867,
+        "flips": 0,
+        "wholeMm": 5.4748687744140625,
+        "trainWholeMm": 5.058218574523925,
+        "trainOofGapMm": 0.4166501998901371,
+        "noseMm": 2.165905237197876,
+        "scan5023Mm": 4.450052613713618,
+        "refRatioMape": 7.010095185888082,
+        "baryRefMape": 9.345040286769043,
+        "tgtRatioMape": 7.042411776294934,
+        "tipSlope": 0.3336403965950012,
+        "alarSlope": 0.7717872858047485,
+        "nfMaeDeg": 6.232793807983398,
+        "nlMaeDeg": 30.756553649902344,
+        "nfaMaeDeg": 3.2245399951934814,
+        "gates": {
+          "alphaStudio": 0.9808825016021728,
+          "alphaGauge": 0.986389410495758,
+          "gWild": 0.05572566017508507
+        },
+        "stress": {
+          "envTurntableMP": 10.493549540125091,
+          "envSelfie": 10.80053067618403,
+          "envRollingShutter": 9.414894054675925,
+          "envHarshLight": 5.4748687744140625,
+          "corr_k0": 10.35493691419733,
+          "corr_k1": 9.428573951638977,
+          "corr_k2": 8.203727512524045,
+          "corr_k3": 14.08390094082931
+        }
+      },
+      "ciVsPrev": {
+        "whole": {
+          "meanDelta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "strictWin": false,
+          "strictLoss": false
+        },
+        "nose": {
+          "meanDelta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "strictWin": false,
+          "strictLoss": false
+        },
+        "scan5023": {
+          "meanDelta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "strictWin": false,
+          "strictLoss": false
+        }
+      },
+      "decision": "ACCEPT"
+    },
+    {
+      "step": 2,
+      "candidate": "F06",
+      "metrics": {
+        "name": "Cand_+F06",
+        "modules": [
+          "F06",
+          "F17"
+        ],
+        "elapsedSec": 161.76190280914307,
+        "flips": 0,
+        "wholeMm": 5.475144863128662,
+        "trainWholeMm": 5.068828105926514,
+        "trainOofGapMm": 0.40631675720214844,
+        "noseMm": 2.160536766052246,
+        "scan5023Mm": 4.45480365755743,
+        "refRatioMape": 6.990985215199708,
+        "baryRefMape": 9.185346988513697,
+        "tgtRatioMape": 7.220285949405146,
+        "tipSlope": 0.33648326992988586,
+        "alarSlope": 0.7718216180801392,
+        "nfMaeDeg": 6.221867561340332,
+        "nlMaeDeg": 31.18216896057129,
+        "nfaMaeDeg": 3.2266571521759033,
+        "gates": {
+          "alphaStudio": 0.9808825016021728,
+          "alphaGauge": 0.986389410495758,
+          "gWild": 0.05572566017508507
+        },
+        "stress": {
+          "envTurntableMP": 10.49093722474986,
+          "envSelfie": 10.797053918756287,
+          "envRollingShutter": 9.411239443154171,
+          "envHarshLight": 5.475144863128662,
+          "corr_k0": 10.35765613975196,
+          "corr_k1": 9.43297153711319,
+          "corr_k2": 8.21089374608007,
+          "corr_k3": 13.975641299938333
+        }
+      },
+      "ciVsPrev": {
+        "whole": {
+          "meanDelta": 0.00027637954415946173,
+          "ci95": [
+            -0.002542154388181094,
+            0.004243943891648587
+          ],
+          "strictWin": false,
+          "strictLoss": false
+        },
+        "nose": {
+          "meanDelta": -0.005368485019124788,
+          "ci95": [
+            -0.005756696050280128,
+            -0.004982792759506867
+          ],
+          "strictWin": true,
+          "strictLoss": false
+        },
+        "scan5023": {
+          "meanDelta": 0.004751043843811956,
+          "ci95": [
+            0.0014266763524762517,
+            0.009056951047788404
+          ],
+          "strictWin": false,
+          "strictLoss": true
+        }
+      },
+      "decision": "ACCEPT"
+    },
+    {
+      "step": 3,
+      "candidate": "F20",
+      "metrics": {
+        "name": "Cand_+F20",
+        "modules": [
+          "F06",
+          "F17",
+          "F20"
+        ],
+        "elapsedSec": 162.4660506248474,
+        "flips": 0,
+        "wholeMm": 5.475144863128662,
+        "trainWholeMm": 5.068828105926514,
+        "trainOofGapMm": 0.40631675720214844,
+        "noseMm": 2.160536766052246,
+        "scan5023Mm": 4.45480365755743,
+        "refRatioMape": 6.990985215199708,
+        "baryRefMape": 9.185346988513697,
+        "tgtRatioMape": 7.220285949405146,
+        "tipSlope": 0.33648326992988586,
+        "alarSlope": 0.7718216180801392,
+        "nfMaeDeg": 6.221867561340332,
+        "nlMaeDeg": 31.18216896057129,
+        "nfaMaeDeg": 3.2266571521759033,
+        "gates": {
+          "alphaStudio": 0.9808825016021728,
+          "alphaGauge": 0.986389410495758,
+          "gWild": 0.05572566017508507
+        },
+        "stress": {
+          "envTurntableMP": 10.49093722474986,
+          "envSelfie": 10.797053918756287,
+          "envRollingShutter": 9.411239443154171,
+          "envHarshLight": 5.475144863128662,
+          "corr_k0": 10.35765613975196,
+          "corr_k1": 9.43297153711319,
+          "corr_k2": 8.21089374608007,
+          "corr_k3": 13.975641299938333
+        }
+      },
+      "ciVsPrev": {
+        "whole": {
+          "meanDelta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "strictWin": false,
+          "strictLoss": false
+        },
+        "nose": {
+          "meanDelta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "strictWin": false,
+          "strictLoss": false
+        },
+        "scan5023": {
+          "meanDelta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "strictWin": false,
+          "strictLoss": false
+        }
+      },
+      "decision": "ACCEPT"
+    }
+  ]
+}
