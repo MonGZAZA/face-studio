@@ -2,6 +2,18 @@
 
 **Campaign status:** active. W1-E1 already exists in project history and was verified from its source logs and result JSON; it was not rerun. W62 found no compatible independent physical-scan cohort. W63 L4 metadata audit found HumanStereoPreview is 3.80 GiB, synthetic and CC BY-NC 4.0; its 1,113.6 GiB parent repo is not viable to stage. W70 completed on L4: local burst consensus reduced exact surface RMS by 0.420 mm (95% CI [−0.610, −0.244]) and beat the nonlocal control by 0.167 mm, but support was only 29.91%, failing the 90% gate. W78 ratio-anchor holdout and W79 scale TTA did not pass promotion gates. W80 flip TTA had no scan gain over raw and was worse than the nonlocal control; its canonical mirror map was verified. W81 epipolar denoising did not pass; its 5 slots repeated source photos. W95 DenseMarks ran on all 195 external validation images, passed runtime/memory gates, and beat a shuffled canonical-anchor control; it is not independent geometry validation. W96 found no official stereo module and the demonstrated stereo path requires known camera poses/intrinsics. W97 found no staged external photometric feature/prediction plus independent surface bundle. W98 found W3's subject-deranged SH9 null reproduced its RDF-232 OOF scan gain. W99 found a no-photo train-fold mean residual beat W3 matched SH9 by 0.132 mm scan RMS (95% CI [0.108, 0.156]) on RDF-232 OOF; both retained zero flips. This remains a fold-retrained v9 comparison. W100-W104 completed exact-baseline, locked, and external transfer checks. W104 failed the external transfer gate. No production files changed.
 
+## Recent input-fusion diagnostics (W138–W143)
+
+These rows are RDF-232 development diagnostics and are not additions to the cross-cohort champion table below. W138 ran the full W125 gate at topology thresholds 0.05/0.10/0.20; every setting passed scan and `refRatio` but failed the strict `baryRef` CI. W139–W140 found only landmarks, width, height, and constant weight in the cached per-view inputs. No explicit detector confidence or image-quality field exists.
+
+| Experiment | Paired result vs raw/uniform | Null / guard | Decision |
+|---|---|---|---|
+| W141 downweight high cross-view residual | scan +0.0318 mm [−0.0649,+0.1292]; `refRatio` +0.3613 pp [+0.0694,+0.6790]; nose +0.0833 mm [+0.0143,+0.1505] | Did not beat permuted-weight null; 0/696 flips | Rejected; first clip-order implementation is separately marked invalid |
+| W142 residual vs single-view scan error | within-subject Spearman ρ −0.7064 [−0.7363,−0.6753] | Permuted residual ρ +0.0663 [−0.0038,+0.1349]; difference −0.7727 [−0.8484,−0.6946]; 0/1,160 flips | Residual is not validated as a reliability penalty; higher residual marked lower-error views |
+| W143 upweight cross-view-distinct views | scan −0.1834 mm [−0.3192,−0.0524]; whole −0.1543 mm; nose −0.2188 mm; `refRatio` −0.2984 pp [−0.5916,−0.0157] | `baryRef` +0.1332 pp [−0.1270,+0.3747]; vs permuted null scan −0.1220 mm [−0.2718,+0.0290]; 0/696 flips | Partial gains; strict gate failed |
+
+W144 is the active preregistered follow-up: combine W143 weights with W125's frozen four-anchor transfer, compare raw/unanchored/anchored-null, and keep RDF-11 and the external suite closed. Its pre-wave paper/dataset scan is in [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).
+
 | Method | RDF-232 OOF | RDF-11 locked | AST-Face | 3dMDLab | Multiface | Pan Shot | Triangle flips | Evidence status |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | B0 | — | — | — | — | — | — | — | Per-metric B0 rows are in source reports; not one pooled score |

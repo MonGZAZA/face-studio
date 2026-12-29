@@ -15,3 +15,7 @@ Use all 232 RDF-232 subjects, exact 5,023-triangle scan RMS, whole/nose error, `
 ## Boundaries
 
 Development-only. RDF-11 and all external cohorts remain closed. No production changes or promotion claim. Run on Colab Pro L4 through the bridge and collect result/progress JSON.
+
+## Pre-wave literature and dataset scout
+
+See [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md). The scout found that recent face-specific MOCHI and FaceSnap depend on calibrated multi-camera capture, while MUSt3R matches uncalibrated inputs but is not face-specific metrology. Multi4D is 44 GB, research-only, and derived from already-used Multiface identities. None changes W144's frozen RDF-232 design or authorizes opening locked/external data.

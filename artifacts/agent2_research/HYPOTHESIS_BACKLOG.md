@@ -613,3 +613,5 @@ Add one falsifiable question per entry after inspecting residuals and current ar
 - **Frozen method:** recompute W143 weights and null, copy only raw-fusion vertices [129,358,133,362] into weighted and null meshes, then use the same topology guard.
 - **Evaluation:** compare to raw, W143 unanchored weighted, and anchored permuted null; exact 5,023-triangle scan RMS, whole/nose and both ratio APEs; 10,000 paired subject bootstrap; zero flips.
 - **Boundary:** RDF-232 development only; RDF-11 and external cohorts stay closed. See [`W144_PROTOCOL.md`](W144_PROTOCOL.md).
+
+- **Pre-W144 paper/data scout (2026-12-29):** MOCHI (arXiv:2605.01450) is face-specific but calibrated-multiview; MUSt3R (arXiv:2503.01661) is uncalibrated but general-scene; FaceSnap/Multi4D (arXiv:2608.31033) is personalized/calibrated and its 6 identities derive from Multiface; RealDenseFace-Ava256 uses fitted FLAME registrations rather than independent physical scan truth. Multi4D is ~44 GB under a research-only copyleft license and was not downloaded. No source changes W144's RDF-232 scope. Full notes and links: [`LITERATURE_SCOUT_W144_2026-12-29.md`](LITERATURE_SCOUT_W144_2026-12-29.md).

@@ -37,11 +37,12 @@
   },
   "active_experiment": {
     "id": "agent2_w144_distinct_weighted_ratio_anchor_transfer",
-    "status": "protocol frozen; implementation pending",
+    "status": "literature scout complete; protocol committed; runner syntax-checked; awaiting Colab L4 run",
     "protocol": "artifacts/agent2_research/W144_PROTOCOL.md",
-    "script": "research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
+    "script": "scripts/agent2_research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
     "data": "W124 RDF-232 raw five-view inputs; exact development scan metric",
-    "locked_and_external_scan_cohorts_opened": false
+    "locked_and_external_scan_cohorts_opened": false,
+    "bridge_entrypoint": "research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py"
   },
   "next_action": "Implement W144 exactly as preregistered and run on Colab L4. Keep the protocol-faithful W143 evidence and do not open locked/external cohorts.",
   "active_job_id": null,
@@ -164,7 +165,8 @@
     "artifacts/agent2_research/W142_REPORT.md",
     "artifacts/agent2_research/W143_PROTOCOL.md",
     "artifacts/agent2_research/W143_REPORT.md",
-    "artifacts/agent2_research/W144_PROTOCOL.md"
+    "artifacts/agent2_research/W144_PROTOCOL.md",
+    "artifacts/agent2_research/LITERATURE_SCOUT_W144_2026-12-29.md"
   ],
   "prepared_scripts": [
     "scripts/agent2_research/agent2_w63_humanstereo_feasibility.py",
@@ -239,7 +241,9 @@
     "research/agent2_w140_nested_fusion_input_schema.py",
     "research/agent2_w141_input_derived_crossview_reliability_weights.py",
     "research/agent2_w142_crossview_residual_surface_error_association.py",
-    "research/agent2_w143_upweight_crossview_distinct_views.py"
+    "research/agent2_w143_upweight_crossview_distinct_views.py",
+    "scripts/agent2_research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py",
+    "research/agent2_w144_distinct_weighted_ratio_anchor_transfer.py"
   ],
   "last_colab_check": {
     "gpu": "NVIDIA L4",
@@ -1258,5 +1262,16 @@
     "positive_evidence": "RDF-232 OOF scan -0.3765mm and locked RDF-11 scan -0.3554mm; zero flips and nose held fixed",
     "negative_evidence": "AST-Face whole RMSE +0.2391mm [CI +0.2048,+0.2717]; Pan Shot ratio MAPE +0.7391pp [CI +0.2453,+1.0926]",
     "constraint": "No retuning on opened external outcomes; next candidates require new development-only selection and fresh independent surface evidence."
+  },
+  "latest_literature_scout": {
+    "date": "2026-12-29",
+    "file": "artifacts/agent2_research/LITERATURE_SCOUT_W144_2026-12-29.md",
+    "key_findings": [
+      "MOCHI is calibrated multi-view face capture, so not a direct match to the five-uncalibrated-RGB contract.",
+      "MUSt3R supports uncalibrated multi-view geometry but is general scene reconstruction, not face-specific dense-surface metrology.",
+      "Multi4D contains 6 Multiface-derived identities, 8004 frames, about 44 GB, research-only copyleft; no download and not an independent cohort.",
+      "RealDenseFace-Ava256 has 256 subjects and 367983 images with fitted FLAME registrations, not independent physical scans."
+    ],
+    "effect_on_active_design": "W144 remains a fixed RDF-232 development ablation; locked and external cohorts stay closed."
   }
 }
