@@ -267,9 +267,9 @@ Because compressor settings alone saved only 2.2 KB, a compression-only probe by
 - The transformed `TFL3` wire candidate is **not a valid inference model until the FP16 buffers are unshuffled**. No browser unshuffle/reconstruction path was added because this candidate still misses the requested transfer-size gate. The production TFLite and detector path are unchanged.
 - Reproduction: `scripts/agent2_fp16_litert/build_shuffled_wire_candidate.py`, `scripts/agent2_fp16_litert/brotli_parameter_sweep.mjs`; measurements/manifests are in `brotli_shuffled_wire_sweep.json`, `brotli_bitplanes_q11.json`, `shuffled_wire_manifest.json`, and `bitplanes_wire_manifest.json`.
 
-## Acceptance status after final rerun (2026-12-30)
+## Historical acceptance status (superseded by later full-suite runs)
 
-Plain `npx vitest run`, `npm run typecheck`, and `npm run build` all pass with the current source/configuration. The full test run reports **818 passed, 12 skipped, 0 failed**. The model acceptance objective remains open: the FP16 numerical and transfer-size thresholds fail, v13.2 Composite-5 fails, its TS parity is unverified, and device profiling is unavailable. No model promotion was made.
+At this earlier checkpoint, plain `npx vitest run`, `npm run typecheck`, and `npm run build` passed with 818 tests passed, 12 skipped, and 0 failed. Later fresh full-suite runs superseded that result; the current full-suite result at the top of this report and in the complete timing ledger is **16 failed, 804 passed, 12 skipped**. Model acceptance was already open at this historical checkpoint because FP16 numerical and transfer-size thresholds failed, v13.2 Composite-5 failed, final TS parity was unverified, and device profiling was unavailable. No model promotion was made.
 
 ## Pairwise FP32 tensor preservation search (2026-12-30)
 
