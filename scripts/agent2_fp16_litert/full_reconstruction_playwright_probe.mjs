@@ -96,8 +96,17 @@ try {
       const slotResults = await Promise.all(slots);
       const glrQueueWaitMs = performance.now() - afterPhoto5;
       const reconstructStart = performance.now();
-      const model = await reconstructOffThread(scan);
+      const reconstructionProgress = [];
+      const model = await reconstructOffThread(scan, (stage, fraction) => {
+        reconstructionProgress.push({ stage, fraction, elapsedMs: performance.now() - reconstructStart });
+      });
       const reconstructWorkerMs = performance.now() - reconstructStart;
+      const stageBounds = {};
+      for (const event of reconstructionProgress) {
+        const bounds = stageBounds[event.stage] ??= { firstMs: event.elapsedMs, lastMs: event.elapsedMs };
+        bounds.lastMs = event.elapsedMs;
+      }
+      const reconstructionStageMs = Object.fromEntries(Object.entries(stageBounds).map(([stage, bounds]) => [stage, bounds.lastMs - bounds.firstMs]));
       const totalAfterPhoto5Ms = performance.now() - afterPhoto5;
       client.dispose();
       runs.push({
@@ -107,6 +116,8 @@ try {
         glrSlotInferenceMs: slotResults.map((entry) => entry.inferenceMs),
         glrQueueWaitMs,
         reconstructWorkerMs,
+        reconstructionStageMs,
+        reconstructionProgress,
         totalAfterPhoto5Ms,
         result: {
           source: model.source,

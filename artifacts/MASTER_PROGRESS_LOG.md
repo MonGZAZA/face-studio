@@ -466,3 +466,9 @@
 - Photo-#5-to-final-FaceModel totals were **1,493.395 ms**, **1,277.865 ms**, and **1,310.230 ms** (p50 **1,310.230 ms**, observed range **1,277.865–1,493.395 ms**). GLR queue drain was **76.065–83.900 ms**; reconstruction-worker time **1,201.800–1,409.490 ms**. The 1024² texture bake is included. This exceeds the rough 28–30 ms target and is desktop-only, not device profiling.
 - Input rows were cached MediaPipe 478-point landmarks; the GLR results were not substituted into the solver because FP16 parity fails. The local manifest omits pose labels, so guided slot labels `[-40,-20,0,20,40]` were supplied only for scan metadata; fusion estimates per-view pose from landmark geometry. This artifact is latency evidence, not an accuracy claim.
 - Reproducer and metrics: `scripts/agent2_fp16_litert/full_reconstruction_playwright_probe.mjs`, `artifacts/agent2_fp16_litert/full_reconstruction_playwright_metrics.json`; details added to the full runtime report.
+
+## 2026-12-30 — Photo-#5 stage breakdown
+
+- Added progress-event timestamps to the full reconstruction Playwright probe and collected three more runs. The instrumented p50 total after Photo #5 was **1,471.405 ms** (range **1,440.520–1,554.700 ms**); GLR queue p50 **89.640 ms** (range 81.335–115.285 ms), reconstruction worker p50 **1,381.730 ms**.
+- Latest stage p50s were alignment **126.535 ms**, shape building **462.515 ms**, texture bake **313.845 ms**, and finishing **247.835 ms**. These span worker progress events and are not pure kernel timers; unreported worker startup and work remain in the full reconstruction total. The earlier uninstrumented three-run batch (p50 1,310.230 ms) is preserved separately and not pooled because it ran at another time and had no stage instrumentation.
+- The roughly 1.4–1.6 s observed full textured reconstruction remains far above the requested 28–30 ms target. Latest runner, current metrics, and preserved initial metrics are linked in the Agent 2 report.

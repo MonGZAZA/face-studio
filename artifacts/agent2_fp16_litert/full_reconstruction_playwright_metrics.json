@@ -1,93 +1,8 @@
 {
-  "measuredUtc": "2026-12-30T15:26:13.514Z",
+  "measuredUtc": "2026-12-30T15:34:11.032Z",
   "modelSha256": "6975368e9d66e3cd1ef07757759c9de68be87ce807860c0797a9fb49bd7ee57c",
-  "dataset": "local RealDenseFace cached five-view subject; photos and landmarks never leave this machine",
-  "poseLabels": "guided slot labels [-40,-20,0,20,40] degrees; pose is estimated by production fusion from landmarks; source manifest has no pose fields",
-  "backend": "LiteRT XNNPACK WASM, four threads; reconstruction worker uses default CGF-Net v11.2 production selection",
-  "fullTextureBake": true,
-  "repetitions": 3,
-  "afterPhoto5TotalP50Ms": 1310.2299999892712,
-  "afterPhoto5MaxMs": 1493.3949999809265,
-  "subject": 1,
-  "slots": 5,
-  "crossOriginIsolated": true,
-  "hardwareConcurrency": 16,
-  "runs": [
-    {
-      "trial": 1,
-      "initMs": 10778.25,
-      "warmupMs": 146.0300000011921,
-      "glrSlotInferenceMs": [
-        85.83499997854233,
-        72.85000002384186,
-        74.28499999642372,
-        99.02500000596046,
-        75.81000000238419
-      ],
-      "glrQueueWaitMs": 83.89999997615814,
-      "reconstructWorkerMs": 1409.4899999797344,
-      "totalAfterPhoto5Ms": 1493.3949999809265,
-      "result": {
-        "source": "scan",
-        "vertexCount": 468,
-        "textureWidth": 1024,
-        "textureHeight": 1024,
-        "viewsUsed": 5,
-        "engine": "cgf-net-v10",
-        "finitePositions": true
-      }
-    },
-    {
-      "trial": 2,
-      "initMs": 296.5149999856949,
-      "warmupMs": 82.0450000166893,
-      "glrSlotInferenceMs": [
-        61.125,
-        82.625,
-        82.47499999403954,
-        66.28499999642372,
-        66.84000000357628
-      ],
-      "glrQueueWaitMs": 76.06499999761581,
-      "reconstructWorkerMs": 1201.7999999821186,
-      "totalAfterPhoto5Ms": 1277.8649999797344,
-      "result": {
-        "source": "scan",
-        "vertexCount": 468,
-        "textureWidth": 1024,
-        "textureHeight": 1024,
-        "viewsUsed": 5,
-        "engine": "cgf-net-v10",
-        "finitePositions": true
-      }
-    },
-    {
-      "trial": 3,
-      "initMs": 259.3250000178814,
-      "warmupMs": 81.22499999403954,
-      "glrSlotInferenceMs": [
-        69.77500000596046,
-        104.80500000715256,
-        73.94499999284744,
-        74.4500000178814,
-        69.01499998569489
-      ],
-      "glrQueueWaitMs": 77.71500000357628,
-      "reconstructWorkerMs": 1232.5099999904633,
-      "totalAfterPhoto5Ms": 1310.2299999892712,
-      "result": {
-        "source": "scan",
-        "vertexCount": 468,
-        "textureWidth": 1024,
-        "textureHeight": 1024,
-        "viewsUsed": 5,
-        "engine": "cgf-net-v10",
-        "finitePositions": true
-      }
-    }
-  ],
-  "workerEvents": [],
   "sourceManifestSha256": "1f37c64c233cc91fa9c704ae9a26ed2d5f4c8a1037fbc2c23d85d99ff3e6b6b2",
+  "dataset": "local RealDenseFace cached five-view subject; photos and landmarks never leave this machine",
   "imageRows": [
     {
       "subject": 1,
@@ -124,5 +39,294 @@
       "width": 667,
       "height": 1024
     }
-  ]
+  ],
+  "poseLabels": "guided slot labels [-40,-20,0,20,40] degrees; pose is estimated by production fusion from landmarks; source manifest has no pose fields",
+  "backend": "LiteRT XNNPACK WASM, four threads; reconstruction worker uses default CGF-Net v11.2 production selection",
+  "fullTextureBake": true,
+  "repetitions": 3,
+  "afterPhoto5TotalP50Ms": 1471.405000001192,
+  "afterPhoto5MaxMs": 1554.699999988079,
+  "subject": 1,
+  "slots": 5,
+  "crossOriginIsolated": true,
+  "hardwareConcurrency": 16,
+  "runs": [
+    {
+      "trial": 1,
+      "initMs": 8384.310000002384,
+      "warmupMs": 133.11000001430511,
+      "glrSlotInferenceMs": [
+        68.4050000011921,
+        67.60500001907349,
+        84.06000000238419,
+        84.93999999761581,
+        70.16499999165535
+      ],
+      "glrQueueWaitMs": 81.33499997854233,
+      "reconstructWorkerMs": 1352.1650000214577,
+      "reconstructionStageMs": {
+        "Aligning views": 112.13999998569489,
+        "Building 3D shape": 462.5149999856949,
+        "Painting skin texture": 324.4350000023842,
+        "Finishing": 202.9699999988079
+      },
+      "reconstructionProgress": [
+        {
+          "stage": "Aligning views",
+          "fraction": 0,
+          "elapsedMs": 42.76000002026558
+        },
+        {
+          "stage": "Aligning views",
+          "fraction": 0.06,
+          "elapsedMs": 154.90000000596046
+        },
+        {
+          "stage": "Building 3D shape",
+          "fraction": 0.1,
+          "elapsedMs": 155.2950000166893
+        },
+        {
+          "stage": "Building 3D shape",
+          "fraction": 0.25,
+          "elapsedMs": 617.8100000023842
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.25,
+          "elapsedMs": 618.5600000023842
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.39,
+          "elapsedMs": 695.0300000011921
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.53,
+          "elapsedMs": 759.7800000011921
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.6699999999999999,
+          "elapsedMs": 862.9350000023842
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.8099999999999999,
+          "elapsedMs": 907.5400000214577
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.95,
+          "elapsedMs": 942.9950000047684
+        },
+        {
+          "stage": "Finishing",
+          "fraction": 0.96,
+          "elapsedMs": 1140.0550000071526
+        },
+        {
+          "stage": "Finishing",
+          "fraction": 1,
+          "elapsedMs": 1343.0250000059605
+        }
+      ],
+      "totalAfterPhoto5Ms": 1440.5199999809265,
+      "result": {
+        "source": "scan",
+        "vertexCount": 468,
+        "textureWidth": 1024,
+        "textureHeight": 1024,
+        "viewsUsed": 5,
+        "engine": "cgf-net-v10",
+        "finitePositions": true
+      }
+    },
+    {
+      "trial": 2,
+      "initMs": 307.6100000143051,
+      "warmupMs": 116.88999998569489,
+      "glrSlotInferenceMs": [
+        90.15999999642372,
+        132.38000002503395,
+        89.81499999761581,
+        76.43000000715256,
+        108.8449999988079
+      ],
+      "glrQueueWaitMs": 115.28499999642372,
+      "reconstructWorkerMs": 1439.3899999856949,
+      "reconstructionStageMs": {
+        "Aligning views": 131.11999997496605,
+        "Building 3D shape": 470.81999999284744,
+        "Painting skin texture": 278.5349999964237,
+        "Finishing": 269.8400000035763
+      },
+      "reconstructionProgress": [
+        {
+          "stage": "Aligning views",
+          "fraction": 0,
+          "elapsedMs": 47.860000014305115
+        },
+        {
+          "stage": "Aligning views",
+          "fraction": 0.06,
+          "elapsedMs": 178.97999998927116
+        },
+        {
+          "stage": "Building 3D shape",
+          "fraction": 0.1,
+          "elapsedMs": 179.55500000715256
+        },
+        {
+          "stage": "Building 3D shape",
+          "fraction": 0.25,
+          "elapsedMs": 650.375
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.25,
+          "elapsedMs": 650.6500000059605
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.39,
+          "elapsedMs": 712.0099999904633
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.53,
+          "elapsedMs": 786.1949999928474
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.6699999999999999,
+          "elapsedMs": 840.2249999940395
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.8099999999999999,
+          "elapsedMs": 880.3849999904633
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.95,
+          "elapsedMs": 929.1850000023842
+        },
+        {
+          "stage": "Finishing",
+          "fraction": 0.96,
+          "elapsedMs": 1159.4950000047684
+        },
+        {
+          "stage": "Finishing",
+          "fraction": 1,
+          "elapsedMs": 1429.3350000083447
+        }
+      ],
+      "totalAfterPhoto5Ms": 1554.699999988079,
+      "result": {
+        "source": "scan",
+        "vertexCount": 468,
+        "textureWidth": 1024,
+        "textureHeight": 1024,
+        "viewsUsed": 5,
+        "engine": "cgf-net-v10",
+        "finitePositions": true
+      }
+    },
+    {
+      "trial": 3,
+      "initMs": 273.2399999797344,
+      "warmupMs": 85.60000002384186,
+      "glrSlotInferenceMs": [
+        63.520000010728836,
+        68.68500000238419,
+        72.65999999642372,
+        77.69499999284744,
+        78.10500001907349
+      ],
+      "glrQueueWaitMs": 89.63999998569489,
+      "reconstructWorkerMs": 1381.7300000190735,
+      "reconstructionStageMs": {
+        "Aligning views": 126.53499999642372,
+        "Building 3D shape": 455.05000001192093,
+        "Painting skin texture": 313.8449999988079,
+        "Finishing": 247.83500000834465
+      },
+      "reconstructionProgress": [
+        {
+          "stage": "Aligning views",
+          "fraction": 0,
+          "elapsedMs": 36.47500002384186
+        },
+        {
+          "stage": "Aligning views",
+          "fraction": 0.06,
+          "elapsedMs": 163.01000002026558
+        },
+        {
+          "stage": "Building 3D shape",
+          "fraction": 0.1,
+          "elapsedMs": 163.50499999523163
+        },
+        {
+          "stage": "Building 3D shape",
+          "fraction": 0.25,
+          "elapsedMs": 618.5550000071526
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.25,
+          "elapsedMs": 619.2750000059605
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.39,
+          "elapsedMs": 676.7450000047684
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.53,
+          "elapsedMs": 729.4900000095367
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.6699999999999999,
+          "elapsedMs": 810.8850000202656
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.8099999999999999,
+          "elapsedMs": 876.0649999976158
+        },
+        {
+          "stage": "Painting skin texture",
+          "fraction": 0.95,
+          "elapsedMs": 933.1200000047684
+        },
+        {
+          "stage": "Finishing",
+          "fraction": 0.96,
+          "elapsedMs": 1127.0850000083447
+        },
+        {
+          "stage": "Finishing",
+          "fraction": 1,
+          "elapsedMs": 1374.9200000166893
+        }
+      ],
+      "totalAfterPhoto5Ms": 1471.405000001192,
+      "result": {
+        "source": "scan",
+        "vertexCount": 468,
+        "textureWidth": 1024,
+        "textureHeight": 1024,
+        "viewsUsed": 5,
+        "engine": "cgf-net-v10",
+        "finitePositions": true
+      }
+    }
+  ],
+  "workerEvents": []
 }
