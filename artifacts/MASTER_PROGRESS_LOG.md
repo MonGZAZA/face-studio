@@ -472,3 +472,9 @@
 - Added progress-event timestamps to the full reconstruction Playwright probe and collected three more runs. The instrumented p50 total after Photo #5 was **1,471.405 ms** (range **1,440.520–1,554.700 ms**); GLR queue p50 **89.640 ms** (range 81.335–115.285 ms), reconstruction worker p50 **1,381.730 ms**.
 - Latest stage p50s were alignment **126.535 ms**, shape building **462.515 ms**, texture bake **313.845 ms**, and finishing **247.835 ms**. These span worker progress events and are not pure kernel timers; unreported worker startup and work remain in the full reconstruction total. The earlier uninstrumented three-run batch (p50 1,310.230 ms) is preserved separately and not pooled because it ran at another time and had no stage instrumentation.
 - The roughly 1.4–1.6 s observed full textured reconstruction remains far above the requested 28–30 ms target. Latest runner, current metrics, and preserved initial metrics are linked in the Agent 2 report.
+
+## 2026-12-30 — Mixed-precision FP32-preservation frontier
+
+- Re-ran the existing cumulative ranked tensor-preservation experiment on ten hash-verified images at 15 preservation counts from 1 through all 237 eligible tensors. Evidence: `artifacts/agent2_fp16_litert/precision_frontier_followup.json`.
+- Preservation counts 1 and 3 fit the raw-size band at **16,760,784 B** and **16,922,784 B**, but max drift remained **0.8369 px** and **0.8570 px**. At 200 preserved tensors, drift was still **0.5307 px** and size was **31,156,548 B**. Exact parity required all 237 tensors in FP32, **33,359,088 B**.
+- No tested mixed-precision point passes both gates. Updated the detailed Agent 2 report; no production model or default changed. The complete objective remains open.
