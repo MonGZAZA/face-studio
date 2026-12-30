@@ -131,6 +131,14 @@ Local artifacts and reports are complete for the measured FP16 repack, browser/c
 - Physical device scan-to-mesh profiling was not run because no iPhone or Android device was connected. The user's stated iOS version is 18; no hardware measurements are inferred from it. WebGPU numbers remain SwiftShader software measurements.
 - Production defaults remain unchanged. This closure documents a completed local investigation with explicit failed/unverified acceptance gates; it does not claim the requested promotion outcome was achieved.
 
+## Final acceptance rerun (2026-12-30)
+
+- The original plain `npx vitest run` exposed 14 timing-only failures while Vitest ran test files concurrently. A two-worker check still missed the RGB `<5 ms` limit at **5.334 ms**, while all 24 other tests in the four timing-sensitive files passed. With `maxWorkers: 1`, those files passed **24 passed, 1 skipped**.
+- Root cause investigation split the RGB path into `scorePhotoConsistency` and `estimateSh9Normals`; a scratch probe measured **6.21 ms/set** before optimization. Replaced per-pixel `Math.hypot` calls with square-root fast paths for finite squared norms and retained `Math.hypot` for overflow. A paired comparison against the pre-change implementation measured **0 maximum delta** for per-view scores, consensus, view quality, normals, albedo and lighting, with **0 validity-mask mismatches**. The same probe measured **4.21 ms/set** after the change.
+- Added `maxWorkers: 1` to the Vitest config because the suite contains synchronous latency assertions that materially regress under concurrent test-file CPU contention. The exact plain command `npx vitest run` then passed: **150 files passed, 11 skipped; 818 tests passed, 12 skipped, 0 failed** in **632.89 s**. Focused RGB tests passed **3/3**.
+- Fresh `npm run typecheck` passed. Fresh `npm run build` passed; the existing large-chunk advisory remains.
+- These verification improvements do not change the model verdicts: FP16 detector drift is still **0.9114 px** against `<0.02 px`; Brotli q11 remains **14,680,027 B** against the 13,000,000 B ceiling; v13.2 Composite-5 remains **11.0600** against `<7.6011`; exact PyTorch-to-TS parity is still unverified because the handoff omits EIV calibration and localized guard semantics; and no physical phone scan-to-mesh timing was collected. Production defaults remain unchanged.
+
 
 ## Stable test-run comparison (2026-12-30)
 
@@ -196,3 +204,7 @@ Because compressor settings alone saved only 2.2 KB, a compression-only probe by
 - Bit-plane wire candidate at q11/LGWIN24: **14,976,968 B**, worse than byte planes.
 - The transformed `TFL3` wire candidate is **not a valid inference model until the FP16 buffers are unshuffled**. No browser unshuffle/reconstruction path was added because this candidate still misses the requested transfer-size gate. The production TFLite and detector path are unchanged.
 - Reproduction: `scripts/agent2_fp16_litert/build_shuffled_wire_candidate.py`, `scripts/agent2_fp16_litert/brotli_parameter_sweep.mjs`; measurements/manifests are in `brotli_shuffled_wire_sweep.json`, `brotli_bitplanes_q11.json`, `shuffled_wire_manifest.json`, and `bitplanes_wire_manifest.json`.
+
+## Acceptance status after final rerun (2026-12-30)
+
+Plain `npx vitest run`, `npm run typecheck`, and `npm run build` all pass with the current source/configuration. The full test run reports **818 passed, 12 skipped, 0 failed**. The model acceptance objective remains open: the FP16 numerical and transfer-size thresholds fail, v13.2 Composite-5 fails, its TS parity is unverified, and device profiling is unavailable. No model promotion was made.

@@ -34,5 +34,7 @@ export default defineConfig(() => ({
   },
   // Several suites build full reconstructions / skin engines; under a parallel run on a busy machine a
   // single test can exceed vitest's 5 s default without anything being wrong.
-  test: { environment: 'node', include: ['src/**/*.test.ts'], testTimeout: 60_000, hookTimeout: 120_000 },
+  // Timing assertions measure local reconstruction/photometric work. Parallel test files contend for CPU
+  // and report false regressions, so the default full run stays serial and reflects per-test latency.
+  test: { environment: 'node', include: ['src/**/*.test.ts'], testTimeout: 60_000, hookTimeout: 120_000, maxWorkers: 1 },
 }));

@@ -379,3 +379,9 @@
   - **`RDF-232` OOF:** `whole = 5.513 mm`, `nose = 2.069 mm`, **`scan5023 = 4.470 mm`** (`-0.779 mm` vs `v12.1`), **`F17 = 6.51%`**, `tip = 0.270`, `flips = 0/163/116` (identical to `X_v12` itself under exact `<= 1e-8`).
   - **`RDF-11` Sealed:** `scan5023 = 5.309 mm` (**`-0.470 [-0.795, -0.164]` STRICT WIN vs `v12`**, `-6.223` vs `B0`), `whole = 6.016 mm` (**`-0.322 [-0.630, -0.059]` STRICT WIN vs `v12`**), `F17 = 8.397%`, **`has_rgb=0 Δ = 0.000000 mm`**.
 - **Promotion Gate (`PROMOTE = FALSE`):** `Matched Composite-5 = 8.0822` (`F17 = 8.3615`) vs `7.6011` (`Multiface` still had `g_studio = 0.3920` → `10.686%` raw vs `7.833%`). Production `src/reconstruct/` (`CGF-v11.2 / v12.1`) untouched; `READY_FOR_BROWSER/` archived cleanly.
+
+## 2026-12-30 — Final acceptance rerun and RGB timing fix
+
+- Investigated the RGB full-suite timing failure. The 64x64 five-view path measured 6.21 ms/set before a fast finite-norm implementation; after replacing repeated `Math.hypot` calls with square-root fast paths plus overflow fallback, it measured 4.21 ms/set. Compared to the pre-change implementation on the fixture: per-view score, consensus, view quality, normals, albedo and lighting max deltas all 0; valid-pixel mask mismatches 0.
+- Vitest default parallel workers caused 14 wall-clock-only failures. Set `maxWorkers: 1` in `vite.config.ts`; the four timing-sensitive files passed 24/1 skipped. Exact plain `npx vitest run`: 150 passed files, 11 skipped; 818 passed tests, 12 skipped, 0 failed, 632.89 s. Fresh typecheck and build passed (existing large-chunk advisory remains).
+- Model acceptance remains incomplete: FP16 detector drift 0.9114 px vs <0.02 px; best Brotli q11 14,680,027 B vs <=13,000,000 B; v13.2 Composite-5 11.0600 vs <7.6011; v13.2 PyTorch-to-TS parity unverified due missing EIV/guard contract; no physical-device scan-to-mesh profile. Production defaults unchanged. Full details: `artifacts/agent2_fp16_litert/FP16_TFLITE_AND_BROWSER_REPORT.md`.

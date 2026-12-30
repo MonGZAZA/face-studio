@@ -43,6 +43,16 @@ function lum(input: CanonicalRgbSet, sample: number): number {
   return 0.2126 * input.rgb[i] + 0.7152 * input.rgb[i + 1] + 0.0722 * input.rgb[i + 2];
 }
 
+function norm2(x: number, y: number): number {
+  const square = x * x + y * y;
+  return Number.isFinite(square) ? Math.sqrt(square) : Math.hypot(x, y);
+}
+
+function norm3(x: number, y: number, z: number): number {
+  const square = x * x + y * y + z * z;
+  return Number.isFinite(square) ? Math.sqrt(square) : Math.hypot(x, y, z);
+}
+
 function median(values: number[], count: number): number {
   if (count === 0) return 0;
   // In-place insertion sort is faster than allocating/sorting thousands of
@@ -83,7 +93,7 @@ export function scorePhotoConsistency(input: CanonicalRgbSet): PhotoConsistencyR
         const right = lum(input, offset + y * input.width + Math.min(input.width - 1, x + 1));
         const up = lum(input, offset + Math.max(0, y - 1) * input.width + x);
         const down = lum(input, offset + Math.min(input.height - 1, y + 1) * input.width + x);
-        grad[sample] = Math.hypot(right - left, down - up);
+        grad[sample] = norm2(right - left, down - up);
       }
     }
   }
@@ -115,7 +125,7 @@ export function scorePhotoConsistency(input: CanonicalRgbSet): PhotoConsistencyR
       const sample = view * pixels + p;
       if (input.valid && input.valid[sample] === 0) continue;
       const c = sample * 2;
-      const chromaError = Math.hypot(chroma[c] - cr, chroma[c + 1] - cg);
+      const chromaError = norm2(chroma[c] - cr, chroma[c + 1] - cg);
       const intensityError = Math.abs(luma[sample] - lumaMedian) / Math.max(lumaMedian, 0.04);
       const gradientError = Math.abs(grad[sample] - gradientMedian) / Math.max(gradientMedian, 0.015);
       const exposurePenalty = luma[sample] < 0.025 || luma[sample] > 0.985 ? 0.35 : 1;
@@ -179,7 +189,7 @@ export function estimateSh9Normals(input: CanonicalRgbSet, initialNormals: Float
   const allValid = !input.valid || input.valid.every((value) => value !== 0);
   for (let p = 0; p < pixels; p += 1) {
     const i = p * 3;
-    const invN = 1 / Math.max(Math.hypot(initialNormals[i], initialNormals[i + 1], initialNormals[i + 2]), 1e-12);
+    const invN = 1 / Math.max(norm3(initialNormals[i], initialNormals[i + 1], initialNormals[i + 2]), 1e-12);
     sh9(initialNormals[i] * invN, initialNormals[i + 1] * invN, initialNormals[i + 2] * invN, basis);
     const offset = p * 9;
     for (let a = 0; a < 9; a += 1) basisByPixel[offset + a] = basis[a];
@@ -220,14 +230,14 @@ export function estimateSh9Normals(input: CanonicalRgbSet, initialNormals: Float
   for (let p = 0; p < pixels; p += 1) {
     const ix = p * 3;
     const nx0 = initialNormals[ix], ny0 = initialNormals[ix + 1], nz0 = initialNormals[ix + 2];
-    const invN = 1 / Math.max(Math.hypot(nx0, ny0, nz0), 1e-12);
+    const invN = 1 / Math.max(norm3(nx0, ny0, nz0), 1e-12);
     const nx = nx0 * invN, ny = ny0 * invN, nz = nz0 * invN;
     let e1x: number, e1y: number, e1z: number;
     if (Math.abs(nx) < 0.8) {
-      const inv = 1 / Math.max(Math.hypot(nz, ny), 1e-12);
+      const inv = 1 / Math.max(norm2(nz, ny), 1e-12);
       e1x = 0; e1y = nz * inv; e1z = -ny * inv;
     } else {
-      const inv = 1 / Math.max(Math.hypot(nz, nx), 1e-12);
+      const inv = 1 / Math.max(norm2(nz, nx), 1e-12);
       e1x = -nz * inv; e1y = 0; e1z = nx * inv;
     }
     const e2x = ny * e1z - nz * e1y;
@@ -290,7 +300,7 @@ export function estimateSh9Normals(input: CanonicalRgbSet, initialNormals: Float
     const nx1 = nx + dx * e1x + dy * e2x;
     const ny1 = ny + dx * e1y + dy * e2y;
     const nz1 = nz + dx * e1z + dy * e2z;
-    const invUpdated = 1 / Math.max(Math.hypot(nx1, ny1, nz1), 1e-12);
+    const invUpdated = 1 / Math.max(norm3(nx1, ny1, nz1), 1e-12);
     normals[ix] = nx1 * invUpdated; normals[ix + 1] = ny1 * invUpdated; normals[ix + 2] = nz1 * invUpdated;
     albedo[p] = alb;
     validPixels[p] = 1;
