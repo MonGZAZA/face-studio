@@ -360,3 +360,10 @@
 - Brotli q9/q10/q11 and LGWIN 18/20/22/24 sweep completed on the unchanged FP16 TFLite. Best: q11/LGWIN24 = 14,677,845 B, only 2,182 B below current default q11/LGWIN22 and 1,677,845 B over the 13,000,000 B target ceiling. Compressor settings alone cannot close the target gap. Details: `artifacts/agent2_fp16_litert/brotli_parameter_sweep.json`.
 
 - Compression-only wire transforms: byte-plane ordering reduced q11/LGWIN24 to 14,106,090 B (571,755 B below standard Brotli) but remains 1,106,090 B over the 13,000,000 B ceiling and requires browser unshuffle before LiteRT. Bit-plane ordering was 14,976,968 B. No unshuffle runtime was wired and the production TFLite artifact remains unchanged.
+
+## 2026-12-30 — Agent 2 final closure
+
+- v13.2 browser handoff integrity verified: 475,880-byte Float16 bundle, SHA-256 `194b7f18f45d5014d670cab4f9d73d65354f7aa04eabbb61a5be1c5f937aab59`, 24 contiguous finite tensors, and three matching golden/input-supplement records.
+- Added a research-only TypeScript tensor parser and forward core in `src/research/cgfNetV13_2Glr.ts`. It covers RRR, residual, nasal and gauge paths before EIV calibration and localized topology guard. It is not wired into production. Raw output versus final fixture RMS errors were 1.65141, 3.94007 and 2.12430 mm; because the fixture includes undocumented postprocessing these do not establish PyTorch-to-TS parity. The required `<1e-4 mm` parity remains unverified.
+- The full task remains unpromoted: FP16 detector max drift 0.9114 px fails `<0.02 px`; v13.2 Composite-5 11.0600 fails `<7.6011`; no physical phone timing was available. Production defaults unchanged.
+- Latest full sequential Vitest: 818 passed, 12 skipped, 0 failed. Typecheck and build passed; existing chunk advisory remains. Detailed measurements and qualifications: `artifacts/agent2_fp16_litert/FP16_TFLITE_AND_BROWSER_REPORT.md`.

@@ -117,6 +117,20 @@ Local artifacts and reports are complete for the measured FP16 repack, browser/c
 - Added `scripts/agent2_fp16_litert/audit_v13_2_browser_handoff.py`. It verified the model SHA-256 (`194b7f18f45d5014d670cab4f9d73d65354f7aa04eabbb61a5be1c5f937aab59`), exact 475,880-byte length, 24 contiguous Float16 tensors, finite tensor values, and matching three-subject fixture/supplement shapes. Audit output: `v13_2_handoff_audit.json`.
 - This audit confirms transport/layout integrity only; it does not establish inference parity, apply the final calibration/guard, or change the failed promotion verdict.
 
+## Final v13.2 TypeScript core investigation (2026-12-30)
+
+- Implemented `src/research/cgfNetV13_2Glr.ts` as a research-only TypeScript tensor parser and forward core. It reads the 24 Float16 tensors, reconstructs the rank-48 RRR path, residual MLP, nasal head and gauge gate, and emits the raw mesh before EIV calibration and the localized zero-flip guard. It is not wired into the production reconstruction path.
+- Reconstructed the three fixture inputs from the cached GLR points and verified fixture `zCam`/`nasalObs` against those rows. The TypeScript core ran on all three golden subjects. RMS mesh error against the final postprocessed golden mesh was **1.65141 mm**, **3.94007 mm**, and **2.12430 mm**; maximum per-vertex errors were **8.55052 mm**, **13.8796 mm**, and **10.2728 mm**. Gauge alpha values were **0.002543**, **0.002993**, and **0.003014**.
+- These are not PyTorch-to-TypeScript parity measurements: the expected fixture meshes include postprocessing, while the handoff does not specify the EIV calibration and localized topology-guard behavior required to reproduce them. Therefore the `<1e-4 mm` TS parity gate remains **unverified**, and the observed raw-core differences must not be interpreted as a parity failure of the network core alone.
+- `npm run typecheck` passed after adding the research-only core. The exploratory print-only scratch test was removed. No production engine or default changed.
+
+## Final verification and disposition (2026-12-30)
+
+- Latest full sequential Vitest run: **818 passed, 12 skipped, 0 failed** in 687.47 s. Focused RGB suite: **3/3 passed**. `npm run typecheck` and `npm run build` passed; Vite emitted the existing large-chunk advisory. This supersedes the earlier full-suite failure counts in the initial report and continuation notes.
+- Promotion is still blocked independently: FP16 detector max drift is **0.9114 px** against `<0.02 px`; v13.2 Matched Composite-5 is **11.0600** against `<7.6011`; and the required exact PyTorch-to-TypeScript parity cannot be established without the missing postprocess contract. The RDF-11 and 0/0/0 flip metrics pass their listed gates.
+- Physical device scan-to-mesh profiling was not run because no iPhone or Android device was connected. The user's stated iOS version is 18; no hardware measurements are inferred from it. WebGPU numbers remain SwiftShader software measurements.
+- Production defaults remain unchanged. This closure documents a completed local investigation with explicit failed/unverified acceptance gates; it does not claim the requested promotion outcome was achieved.
+
 
 ## Stable test-run comparison (2026-12-30)
 
