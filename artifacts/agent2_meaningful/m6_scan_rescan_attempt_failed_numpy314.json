@@ -1,0 +1,8 @@
+{
+  "status": "FAILED_BEFORE_FIRST_SUBJECT_NO_HOLDOUT",
+  "seed": 10322945708439629574,
+  "startedUnix": 1798671750.1361785,
+  "subjects": 100,
+  "failure": "NumPy 2.5.2 changed batched np.linalg.solve RHS interpretation; no subject scan-rescan pair was produced.",
+  "rerunRationale": "Synthetic diagnostic only; corrected batched RHS shape in gnm_synth_lab.py. Fresh cryptographic subject seed required; no RDF or holdout arrays were opened."
+}

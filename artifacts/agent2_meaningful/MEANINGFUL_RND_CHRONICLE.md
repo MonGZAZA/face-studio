@@ -1,8 +1,8 @@
 # Agent 2 Meaningful R&D Chronicle
 
 **Updated:** 2026-12-31 (workspace local time)  
-**Repository:** `D:\chom\face-studio`, branch `research`, latest committed base `99147d8`  
-**Disposition:** M1 and M2 are not promoted. M1 RDF-232 failed before fold training; M2 completed one five-fold RDF-232 comparison and was rejected. M3 passed synthetic stress/control gates, but its RDF-232 one-shot was stopped at user wrap-up before fold fitting; it produced no scan comparison. M5 compression candidates fail their pixel-precision gates. No candidate is promoted. M4 and M6 remain incomplete.
+**Repository:** `D:\chom\face-studio`, branch `research`, latest pushed Agent 2 closeout `c4a193a`  
+**Disposition:** M1 and M2 are not promoted. M1 RDF-232 failed before fold training; M2 completed one five-fold RDF-232 comparison and was rejected. M3 passed synthetic stress/control gates, but its RDF-232 one-shot was stopped at user wrap-up before fold fitting; it produced no scan comparison. M5 compression candidates fail their pixel-precision gates. No candidate is promoted. M4 remains incomplete pending the Colab worker. M6 synthetic checks pass at point-estimate level, with the 95% TEM interval marginally crossing 0.45 mm. M7 synthetic gates pass; its one-shot RDF-232 evaluation is running and not yet scored.
 
 ## Scope and integrity
 
@@ -59,9 +59,22 @@ The exact-camera oracle is only an upper bound. Earlier affine and joint bundle 
 - Timing/complexity: INT8 repack 4.38 s; paired CPU inference 5.13 s for 10 images (about 513 ms/image); GPU VRAM 0 MB; 8,312,888 constant values unchanged in count, stored as INT8 plus per-channel scales; 474 restore operators; browser TypeScript runtime not measured. This artifact tests detector output precision only. Since its 2D gate fails, no 3D RDF evaluation was spent and no 3D parity claim is made.
 - Artifacts: `m5_compression/m5_int8_parity.json`, `m5_compression/glr_head_small_int8_per_channel.tflite`, script `scripts/agent2_meaningful/m5_int8_repack_lab.py`; FP16 comparator `artifacts/agent2_fp16_litert/python_parity.json`.
 
-## M6 — scan–rescan repeatability
+## M6 — synthetic scan–rescan repeatability (diagnostic gates pass; no real-scan promotion)
 
-Not run yet. Pair-draw subject-level TEM/ICC and a frozen consistency-preserving candidate remain outstanding.
+- Fresh GNM-Synth cohort: 100 unseen identities, each rendered as two independent five-view bursts with independently drawn lens/focal, pose, distance, expression, and 0.7–1.8 px detector-noise levels. The same neutral identity is the synthetic reference. Candidate is the zero-learned-parameter four-mode expression variable-projection solver, using exact synthetic camera calibration; this is a known-camera upper-bound test.
+- Baseline TEM was **0.69196 mm** (subject-bootstrap 95% CI **[0.64702, 0.73762]**). Candidate TEM was **0.42130 mm** (95% CI **[0.39033, 0.45251]**); paired candidate-minus-baseline mean per-subject TEM was **-0.26047 mm** (10,000-resample paired subject-bootstrap 95% CI **[-0.29810, -0.22418] mm**); all 100 subjects improved. Candidate TEM point estimate is below 0.45 mm, but its CI upper bound slightly exceeds 0.45 mm, so this synthetic result is marginal against the clinical threshold.
+- ICC(2,1) for candidate scan-rescan descriptors: width **0.9924** (CI [0.9879, 0.9954]), height **0.9878** ([0.9814, 0.9923]), depth span **0.9944** ([0.9912, 0.9964]), and RMS radius **0.9998** ([0.9997, 0.9999]). All point estimates exceed 0.95. Neutral-geometry RMS against known synthetic identity fell from **0.72565 to 0.42154 mm**.
+- Timing/complexity: **82.17 s** CPU; **0 MB GPU VRAM**; 0 learned parameters; 0 KB candidate weights; browser runtime not measured; 0 vault reads. This synthetic result does not establish phone scan-rescan repeatability or estimated-camera robustness.
+- A first M6 run failed before its first subject because NumPy 2.5.2 changed batched `solve` RHS interpretation. The pointwise solver now passes an explicit RHS axis; the failed attempt is preserved. The fresh-seed rerun completed all 100 subjects. Artifacts: `m6_scan_rescan_attempt_failed_numpy314.json`, `m6_scan_rescan_attempt.json`, `m6_scan_rescan_result.json`, and `scripts/agent2_meaningful/m6_scan_rescan_lab.py`.
+
+### M7 — residual-derived per-view precision weighting (GNM-Synth pass; RDF-232 one-shot running)
+
+The fixed candidate first fits neutral geometry, estimates a per-view isotropic pixel noise scale as median reprojection radius / 1.1774100, takes inverse variance, normalizes the five view weights to mean one, multiplies those by the existing per-point GLR precision, and refits. It has zero learned parameters.
+
+- Fresh stress cohort: 100 subjects, five views per scan, per-view sigma uniform 0.55–3.5 px and sparse 2.5% point outliers. Baseline scan-rescan TEM **0.74124 mm**; weighted candidate **0.67204 mm**; paired delta **-0.06920 mm** (95% CI **[-0.07762, -0.06104] mm**), all 100 subjects improved. Neutral geometry RMS changed **0.77440 -> 0.70459 mm**.
+- Fresh clean control: 100 subjects, per-view sigma uniform 0.65–0.95 px. Baseline TEM **0.26332 mm**, candidate **0.26220 mm**, mean delta **-0.00112 mm**. Neutral geometry RMS **0.27617 -> 0.27514 mm**. Synthetic gates pass.
+- Runtime **337.52 s** CPU, 0 MB GPU VRAM, 0 learned parameters, 0 KB weights, browser TS unmeasured, 0 vault reads. Seed **15032535808357073833**. Artifact `m7_residual_weighting_result.json`; failed/complete sentinel `m7_residual_weighting_attempt.json`; code `m7_residual_uncertainty_lab.py`.
+- The single subject-disjoint RDF-232 query is currently running. Stress and clean real-data groups were frozen before cache access as max estimated sigma >=1.50 px and <=1.25 px, respectively; subjects in the interval are reported but excluded from these subgroup contrasts. No result or promotion claim exists yet.
 
 ## M2 — local cross-view occlusion rejection (synthetic and RDF-232 evaluation complete; candidate rejected)
 
@@ -100,3 +113,10 @@ Not run yet. Pair-draw subject-level TEM/ICC and a frozen consistency-preserving
 
 - The only new M5 run was one predeclared per-channel INT8 storage candidate on the fixed 10-image validation set. It is rejected from its measured >59 px error; no threshold or scale search followed.
 - The M4 high-compute run remains unsubmitted until the required Colab L4 heartbeat is live and recent. The queue reported one existing Agent 3 job; no queue entry was modified.
+
+
+## Latest continuation checkpoint — M7 RDF-232 in progress
+
+- M6 completed the fresh 100-subject synthetic pair run; TEM point estimate 0.4213 mm, 95% CI [0.3903, 0.4525], with all descriptor ICC point estimates above 0.95. The interval marginally crosses the clinical threshold.
+- M7 passed one frozen synthetic stress/clean evaluation. Its single subject-disjoint RDF-232 attempt was opened after code, cache-presence, and synthetic-gate preflight. At the latest checkpoint the process is alive and calculating input geometry; no fold output or scan score is available yet.
+- M4 still awaits a recent Colab L4 heartbeat. M5/M6 did not consume RDF-232.

@@ -281,7 +281,10 @@ def expression_fit_variable_projection(observations: np.ndarray, K: np.ndarray,
             # case and use the Moore-Penrose solution only for singular blocks.
             A += np.eye(3)[None] * 1e-10
             try:
-                step = np.linalg.solve(A, b)
+                # NumPy 2.x interprets a batched ``(n, 3)`` RHS as a matrix
+                # when A is ``(n, 3, 3)``. Add the vector axis explicitly so
+                # this remains a batched per-point solve across NumPy versions.
+                step = np.linalg.solve(A, b[..., None])[..., 0]
             except np.linalg.LinAlgError:
                 step = np.empty_like(b)
                 for point_i in range(n):
