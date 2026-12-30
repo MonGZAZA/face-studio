@@ -1,6 +1,6 @@
 """Research-only symmetric per-axis INT16 storage with FP32 DEQUANTIZE outputs."""
 from __future__ import annotations
-import json, math, sys
+import argparse, json, sys
 from pathlib import Path
 import numpy as np
 import flatbuffers
@@ -15,26 +15,42 @@ from tflite.Buffer import BufferT
 from tflite.QuantizationParameters import QuantizationParametersT
 from tflite.TensorType import TensorType
 from tflite.BuiltinOperator import BuiltinOperator
+from tflite.BuiltinOptions import BuiltinOptions
+from tflite.CastOptions import CastOptionsT
+from tflite.MulOptions import MulOptionsT
 import parity_tflite_fp16 as parity
 
 ROOT=HERE.parents[1]
-OUT=ROOT/"artifacts/agent2_fp16_litert/glr_head_small_int16_per_axis.tflite"
-REPORT=ROOT/"artifacts/agent2_fp16_litert/int16_per_axis_experiment.json"
+ART=ROOT/"artifacts/agent2_fp16_litert"
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--axis-policy",choices=("max-dimension","operator-output"),default="max-dimension")
+    args=parser.parse_args()
+    OUT=ART/f"glr_head_small_int16_{args.axis_policy.replace('-', '_')}.tflite"
+    REPORT=ART/f"int16_axis_{args.axis_policy.replace('-', '_')}_experiment.json"
     raw=parity.FP32.read_bytes()
     model=ModelT.InitFromObj(Model.GetRootAsModel(raw,0))
     selected=parity_candidates(model)
-    deq_code=next((i for i,o in enumerate(model.operatorCodes) if o.builtinCode==BuiltinOperator.DEQUANTIZE or o.deprecatedBuiltinCode==BuiltinOperator.DEQUANTIZE),None)
-    if deq_code is None:
-        deq_code=len(model.operatorCodes)
-        model.operatorCodes.append(OperatorCodeT(deprecatedBuiltinCode=BuiltinOperator.DEQUANTIZE,version=2,builtinCode=BuiltinOperator.DEQUANTIZE))
+    cast_code=opcode(model,BuiltinOperator.CAST)
+    mul_code=opcode(model,BuiltinOperator.MUL)
     records=[]
     for sg_i,ti,bi in selected:
         sg=model.subgraphs[sg_i];t=sg.tensors[ti];source_data=model.buffers[bi].data
         buf=b"" if source_data is None else np.asarray(source_data,dtype=np.uint8).tobytes()
         shape=[int(v) for v in t.shape] if t.shape is not None else []
-        axis=int(np.argmax(shape)) if shape else 0
+        consumers=[]
+        for op in sg.operators:
+            if op.inputs is None:continue
+            for input_pos,input_index in enumerate(op.inputs):
+                if int(input_index)==ti:
+                    consumers.append((model.operatorCodes[op.opcodeIndex].builtinCode,input_pos))
+        code,_=consumers[0] if consumers else (None,None)
+        if args.axis_policy=="max-dimension":axis=int(np.argmax(shape)) if shape else 0
+        elif len(shape)<=1:axis=0
+        elif code==BuiltinOperator.DEPTHWISE_CONV_2D:axis=len(shape)-1
+        elif code==BuiltinOperator.BATCH_MATMUL:axis=len(shape)-1
+        else:axis=0
         x=np.frombuffer(buf,dtype="<f4").reshape(shape)
         by_channel=np.moveaxis(x,axis,0).reshape(shape[axis],-1)
         maxima=np.max(np.abs(by_channel),axis=1)
@@ -43,18 +59,39 @@ def main():
         q=np.moveaxis(q_by_channel.reshape(np.moveaxis(x,axis,0).shape),0,axis).copy()
         qbuf=len(model.buffers);model.buffers.append(BufferT(data=list(q.tobytes())))
         qt=TensorT(shape=shape,type=TensorType.INT16,buffer=qbuf,name=(t.name or b"")+b"_int16_weight",
-                   quantization=QuantizationParametersT(min=(-maxima).astype(float).tolist(),max=maxima.astype(float).tolist(),
-                                                        scale=scales.astype(float).tolist(),zeroPoint=[0]*len(scales),quantizedDimension=axis),
+                   quantization=None,
                    isVariable=False,shapeSignature=list(t.shapeSignature) if t.shapeSignature is not None else None,
                    hasRank=t.hasRank)
-        qi=len(sg.tensors);sg.tensors.append(qt);t.buffer=0
-        op=OperatorT();op.opcodeIndex=deq_code;op.inputs=[qi];op.outputs=[ti];op.builtinOptionsType=0;op.builtinOptions=None
-        sg.operators.insert(0,op);model.buffers[bi].data=[]
+        qi=len(sg.tensors);sg.tensors.append(qt)
+        cast_tensor=TensorT(shape=shape,type=TensorType.FLOAT32,buffer=0,name=(t.name or b"")+b"_int16_cast",
+                            isVariable=False,shapeSignature=list(t.shapeSignature) if t.shapeSignature is not None else None,
+                            hasRank=t.hasRank)
+        cast_i=len(sg.tensors);sg.tensors.append(cast_tensor)
+        scale_shape=[1]*len(shape);scale_shape[axis]=len(scales)
+        scale_values=scales.astype("<f4").reshape(scale_shape).ravel()
+        scale_buf=len(model.buffers);model.buffers.append(BufferT(data=list(scale_values.tobytes())))
+        scale_i=len(sg.tensors)
+        sg.tensors.append(TensorT(shape=scale_shape,type=TensorType.FLOAT32,buffer=scale_buf,
+                                  name=(t.name or b"")+b"_int16_scales",isVariable=False,hasRank=True))
+        t.buffer=0
+        cast=OperatorT();cast.opcodeIndex=cast_code;cast.inputs=[qi];cast.outputs=[cast_i]
+        cast.builtinOptionsType=BuiltinOptions.CastOptions;cast.builtinOptions=CastOptionsT(inDataType=TensorType.INT16,outDataType=TensorType.FLOAT32)
+        mul=OperatorT();mul.opcodeIndex=mul_code;mul.inputs=[cast_i,scale_i];mul.outputs=[ti]
+        mul.builtinOptionsType=BuiltinOptions.MulOptions;mul.builtinOptions=MulOptionsT(fusedActivationFunction=0)
+        sg.operators[0:0]=[cast,mul]
+        model.buffers[bi].data=[]
         records.append({"subgraph":sg_i,"tensor":ti,"shape":shape,"axis":axis,"scale_count":len(scales),"bytes":len(buf)})
     b=flatbuffers.Builder(1024*1024);root=model.Pack(b);b.Finish(root,file_identifier=b"TFL3")
     OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_bytes(bytes(b.Output()))
-    REPORT.write_text(json.dumps({"source_bytes":len(raw),"candidate_bytes":OUT.stat().st_size,"converted_tensors":len(records),"tensors":records},indent=2)+"\n")
-    print(json.dumps({"source_bytes":len(raw),"candidate_bytes":OUT.stat().st_size,"converted_tensors":len(records),"output":str(OUT)}))
+    REPORT.write_text(json.dumps({"axis_policy":args.axis_policy,"source_bytes":len(raw),"candidate_bytes":OUT.stat().st_size,"converted_tensors":len(records),"tensors":records},indent=2)+"\n")
+    print(json.dumps({"axis_policy":args.axis_policy,"source_bytes":len(raw),"candidate_bytes":OUT.stat().st_size,"converted_tensors":len(records),"output":str(OUT)}))
+
+def opcode(model,builtin):
+    for i,op in enumerate(model.operatorCodes):
+        if op.builtinCode==builtin or op.deprecatedBuiltinCode==builtin:return i
+    i=len(model.operatorCodes)
+    model.operatorCodes.append(OperatorCodeT(deprecatedBuiltinCode=builtin,version=1,builtinCode=builtin))
+    return i
 
 def parity_candidates(model):
     return __import__("repack_tflite_fp16").candidates(model)
