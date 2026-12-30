@@ -46,6 +46,16 @@ Focused Vitest passed **2/2**; `npm run typecheck` and `npm run build` passed (e
 
 These guard-only results show that enforcing topology alone does not reproduce the final fixture and moves it farther away on these samples. The separate EIV tip-slope transform remains necessary for final parity, and its general v13.2 definition is still absent from the published handoff. Metrics: [`v13_2_ts_guard_metrics.json`](v13_2_ts_guard_metrics.json); implementation and fixture replay: [`cgfNetV13_2Glr.ts`](../../src/research/cgfNetV13_2Glr.ts) and [`cgfNetV13_2Glr.test.ts`](../../src/research/__tests__/cgfNetV13_2Glr.test.ts).
 
+The same test records 30 synchronous CPU runs per subject after three combined warmups, with file loading and Float16 tensor decoding excluded:
+
+| Subject | Raw forward p50/p95 (ms) | Guard-only p50/p95 (ms) | Forward + guard p50/p95 (ms) |
+|---:|---:|---:|---:|
+| 1 | 1.381 / 2.601 | 2.449 / 7.803 | 5.675 / 10.164 |
+| 2 | 1.285 / 2.094 | 2.986 / 5.027 | 4.755 / 7.644 |
+| 3 | 1.227 / 4.853 | 3.414 / 5.770 | 5.861 / 11.159 |
+
+The raw forward median is below 2 ms on these three fixture inputs. The guard-only work is not included in that sub-2-ms figure. The p95 values come from 30 repetitions on a local Node CPU and are exploratory, not a device guarantee. Full EIV/final pipeline timing remains unmeasured.
+
 ### Current full-suite timing failures
 
 The fresh suite's failures are not numerical parity or topology failures. They report elapsed-time limits exceeded in the existing CGF v3–v11.2 research benchmarks, RGB cue benchmark, GLB export benchmark, and UI main-thread benchmark. A focused rerun of those five unchanged files reproduced the same timing-only pattern (15 failed, 12 passed, 1 skipped), with observed values including v3 CGF at 99.74 ms vs <60 ms, v11.2 production path at 196.45 ms vs <150 ms, RGB cues at 10.29 ms vs <5 ms, and GLB export at 53.6 ms vs <50 ms. No thresholds were loosened. The full suite must be treated as red for the current worktree.

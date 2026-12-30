@@ -2,6 +2,7 @@
   "guard": "repository localJacobianTopologyGuard; minRatio=0.1, steps=12, fallback=64",
   "topologySource": "public/models/cgf-net-v11.2 meta triangles + adj1Ring; canonical 468 topology",
   "comparison": "guarded raw v13.2 TS core vs final golden fixture; EIV is not applied",
+  "timing": "30 synchronous local Node CPU runs per subject after 3 combined warmups; reports forward, guard-only, and combined p50/p95; excludes file read and tensor decode",
   "samples": [
     {
       "subjectId": 1,
@@ -9,7 +10,14 @@
       "guardFlipsVsStage1": 0,
       "rawCoreVsFinalRmsVertexMm": 1.655071649843004,
       "guardedCoreVsFinalRmsVertexMm": 1.8170479432990683,
-      "guardedCoreVsFinalMaxVertexMm": 6.946400543665323
+      "guardedCoreVsFinalMaxVertexMm": 6.946400543665323,
+      "measuredRuns": 30,
+      "forwardCoreP50Ms": 1.4877000000001317,
+      "forwardCoreP95Ms": 3.675899999999956,
+      "guardOnlyP50Ms": 4.332099999999855,
+      "guardOnlyP95Ms": 9.30340000000001,
+      "forwardPlusGuardP50Ms": 5.899699999999939,
+      "forwardPlusGuardP95Ms": 12.473799999999983
     },
     {
       "subjectId": 2,
@@ -17,7 +25,14 @@
       "guardFlipsVsStage1": 0,
       "rawCoreVsFinalRmsVertexMm": 3.9369544848061437,
       "guardedCoreVsFinalRmsVertexMm": 4.743460134142334,
-      "guardedCoreVsFinalMaxVertexMm": 13.964120166760509
+      "guardedCoreVsFinalMaxVertexMm": 13.964120166760509,
+      "measuredRuns": 30,
+      "forwardCoreP50Ms": 1.4626000000000658,
+      "forwardCoreP95Ms": 2.039099999999962,
+      "guardOnlyP50Ms": 4.617600000000039,
+      "guardOnlyP95Ms": 6.189600000000155,
+      "forwardPlusGuardP50Ms": 6.100799999999936,
+      "forwardPlusGuardP95Ms": 11.245000000000118
     },
     {
       "subjectId": 3,
@@ -25,7 +40,14 @@
       "guardFlipsVsStage1": 0,
       "rawCoreVsFinalRmsVertexMm": 2.1189400510858416,
       "guardedCoreVsFinalRmsVertexMm": 3.259890853385016,
-      "guardedCoreVsFinalMaxVertexMm": 13.811605213980993
+      "guardedCoreVsFinalMaxVertexMm": 13.811605213980993,
+      "measuredRuns": 30,
+      "forwardCoreP50Ms": 0.9834000000000742,
+      "forwardCoreP95Ms": 2.069300000000112,
+      "guardOnlyP50Ms": 1.7200000000000273,
+      "guardOnlyP95Ms": 2.878300000000081,
+      "forwardPlusGuardP50Ms": 2.736099999999851,
+      "forwardPlusGuardP95Ms": 5.2543000000000575
     }
   ]
 }
