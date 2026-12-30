@@ -11,6 +11,26 @@ This status supersedes earlier interim closure and verification statements below
 - A CPU output-calibration diagnostic found no useful stable bias correction: global translation only reduced the max error from **0.9114 px** to **0.8996 px**; cross-subject held-out affine and per-landmark corrections remained **0.80–0.90 px**. The `<0.02 px` precision gate remains far out of reach for a simple output correction.
 - The original size and browser tables remain the base measurements. The later Brotli sweep, mixed-precision searches, worker profile, and raw-core parity addenda provide subsequent experiments and must be read together with them. q=11/LGWIN24 is the best tested transfer size; q=5 values and compression times are in the initial size table and timing ledger.
 
+## Objective requirement audit (2026-12-30)
+
+This table maps the requested four steps to the strongest local evidence and distinguishes passed subchecks from unmet gates. “Passed” here means the named check passed; it does not imply the complete step or promotion objective passed.
+
+| Requested requirement | Current evidence | Status |
+|---|---|---|
+| Pure-Python, zero-TensorFlow FP32-to-FP16 TFLite repack | [`repack_tflite_fp16.py`](../../scripts/agent2_fp16_litert/repack_tflite_fp16.py) converted 237 constant buffers and validated allocation/invocation with ai-edge-litert XNNPACK CPU. Output: 16,759,932 B = **15.984 MiB / 16.760 MB decimal**. | Repacker and runtime validation passed. Against a literal 15.9–16.2 **decimal MB** target, raw size is 0.560 MB over; it fits only if that range was intended as MiB. |
+| Brotli transfer target <=13,000,000 B | Best tested lossless representation is byte-plane q11/LGWIN24 at 14,106,090 B. | **Fail**, 1,106,090 B over. |
+| Ten-image FP16 detector max landmark drift <0.02 px | Python CPU 0.911359 px; threaded WASM 1.3033 px; SwiftShader WebGPU 1.8663 px. Minimum variance correlation remains above 0.9999. | **Accuracy fail** on all three backends; variance-correlation check passes. |
+| Persistent hash-keyed browser cache and repeat load <15 ms | SHA-256 keyed Cache Storage; 9 repeat reads measured 8.42–11.84 ms with no repeat fetch/network bytes. | **Passed** in local Playwright Chromium. |
+| Camera-start warmup, per-slot worker pipeline, and cross-origin isolation | COOP/COEP/CORP enabled; `crossOriginIsolated` and `SharedArrayBuffer` true. Worker replay processed five real slots on four-thread WASM. | **Passed** in local Chromium. The path is opt-in (`?glr-probe=1`), not the production solver path. |
+| Requested Photo #5 wait near 28 ms / complete reconstruction latency | Four-thread replay measured 96.98 ms remaining worker queue wait after Photo #5. This excludes CGF-Net and mesh reconstruction. | **Not met / incomplete**; no complete end-to-end scan-to-mesh latency was measured. |
+| Full inference p50/p95 profile | `browser_latency.json` contains 30 runs per case. FP16-storage WASM four-thread p50/p95 = 52.955/56.680 ms; SwiftShader WebGPU = 2368.275/2470.535 ms. | **Measured locally**; WebGPU values are software adapter numbers, not device GPU performance. |
+| Pure-TS v13.2 solver parity <1e-4 mm | Independent CPU PyTorch raw-core parity on three fixture subjects: max 0.0000196605 mm. | **Raw core passed**. Final-mesh parity after EIV and localized zero-flip guard remains unverified because the published handoff omits their general equations and acceptance rules. |
+| v13.2 promotion gates and default promotion | Matched Composite-5 = 11.0600 vs <7.6011; RDF-11 scan RMS = 4.3820 mm; listed flips = 0/0/0. | **Promotion gate fails** on Composite-5. No production default switch is justified. |
+| Full Vitest, typecheck, and build | Latest recorded full run: 819 passed, 12 skipped, 0 failed; typecheck and build passed with an existing chunk-size advisory. | **Passed** for that recorded source state. |
+| Physical iPhone profiling | No iPhone connected; the local browser runs are desktop Chromium CPU/SwiftShader. | **Unverified**. |
+
+Therefore the four-step objective is not complete. The locally measured browser plumbing and raw-core math pass their named checks, while model accuracy, transfer size, Composite-5 promotion, final postprocessed parity, complete end-to-end latency, and physical-device profiling remain open or failed. Production defaults remain unchanged.
+
 ## Result
 
 **Repacker implemented and output validated structurally. Promotion blocked.** The model is 15.983 MiB raw, within the requested raw range, but the strict numerical gate fails decisively: across 10 hash-verified real images the maximum Euclidean landmark drift is 0.9114 px (required <0.02 px). Variance correlation passes (minimum 0.9999953). Keep the existing MediaPipe production detector and do not promote this compressed model.

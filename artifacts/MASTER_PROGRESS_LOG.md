@@ -434,3 +434,10 @@
 - Best: byte planes at **14,248,853 B (q5)** and **14,106,090 B (q11)**. q11 remains **1,106,090 B over** the 13,000,000-byte ceiling. XOR+byte planes measured 14,691,605 B at q11; delta+byte planes 14,576,438 B. No inference decoder or production change was made because the size gate still fails.
 - Detailed records: `artifacts/agent2_fp16_litert/compression_transform_sweep_q5.json` and `_q11.json`; reproducible generator/runner under `scripts/agent2_fp16_litert/`. Temporary candidate FlatBuffers are not retained; scripts and compact measurements are retained.
 - Acceptance remains open. FP16 accuracy, transfer size, v13.2 Composite-5, complete postprocessed parity, and physical-device latency gates are not satisfied or verified. Production defaults unchanged.
+
+## 2026-12-30 — Four-step objective audit
+
+- Added a requirement-by-requirement status ledger to `artifacts/agent2_fp16_litert/FP16_TFLITE_AND_BROWSER_REPORT.md`, including passed cache/COOP-COEP/raw-core checks and failed or unverified promotion, accuracy, size, end-to-end latency, final postprocessing parity, and phone checks.
+- Clarified FP16 size units: **16,759,932 B = 15.984 MiB = 16.760 MB decimal**. It fits the stated 15.9–16.2 range only under a binary MiB interpretation; under decimal MB it is 0.560 MB over. Best byte-plane Brotli q11 is still 14,106,090 B vs 13,000,000 B.
+- Reconfirmed the available 30-run profile is inference-only and its WebGPU backend is SwiftShader software; the four-thread Photo-5 wait is 96.98 ms and excludes solver/mesh reconstruction. No iPhone profile exists.
+- Full objective remains open; no model or production default was promoted.
