@@ -4,7 +4,7 @@
 
 This status supersedes earlier interim closure and verification statements below wherever they conflict. The v13.2 raw-core parity work and report reconciliation are pushed on `origin/research/agent2-fp16-litert`; the threaded capture-worker fix and paired latency measurements are documented in the final addendum below.
 
-- After the localized-guard wrapper was added, a fresh full `npx vitest run` finished with **16 failed, 804 passed, 12 skipped** across 162 files. Failures are timing assertions in five unchanged files (`cgfNet.test.ts`, `cgfNetProd.test.ts`, `rgbNormalCues.test.ts`, `modulesV2Bridge.test.ts`, `ux.mainThreadBudget.test.ts`); none is in the v13.2 parity/guard file. A focused rerun of those five files reproduced **15 timing failures**. The new focused v13.2 tests pass **2/2**; typecheck and build pass. These results supersede the older full-suite pass for current-state verification.
+- Fresh serial `npx vitest run` on 2026-12-30 finished in **2,212.15 s**: **16 failed, 804 passed, 12 skipped** across 162 files (145 passed files, 6 failed files, 11 skipped files). Failures cover legacy CGF timing thresholds, production v11.2 timing, RGB cue timing, GLB export timing, UI main-thread timing, and a 1,000-forward v11.2 stress test that exceeded its 60 s timeout. This full run is red; the focused v13.2 guard tests passed 2/2 and typecheck/build passed after the guard-cache edit.
 - Historical verification before the guard wrapper: full plain `npx vitest run` passed **819 tests, 12 skipped, 0 failed** (151 passed files, 11 skipped); `npm run typecheck` and `npm run build` passed. The build retains the existing large-chunk advisory. This is not the current full-suite result.
 - The Agent 1 v13.2 browser handoff is present. A research-only TypeScript raw-core implementation now matches an independent CPU PyTorch forward reference on all three fixture subjects: aggregate maximum vertex error **0.0000196605 mm**, below the raw-core `<1e-4 mm` threshold. This check covers the raw neural forward path only. Final-mesh parity after EIV calibration and localized topology guard remains unverified because those postprocessing definitions are not in the handoff.
 - The full promotion/acceptance objective remains unmet: FP16 detector drift is **0.9114 px** in Python, **1.3033 px** in threaded browser WASM, and **1.8663 px** in software SwiftShader WebGPU against `<0.02 px`; best standard Brotli q=11/LGWIN24 is **14,677,845 B**, above the **13,000,000 B** ceiling; v13.2 Matched Composite-5 is **11.0600** against `<7.6011`. RDF-11 5,023-scan RMS (**4.3820 mm**) and the listed **0/0/0** flip checks pass. No physical phone timing was collected. Production defaults remain unchanged.
@@ -50,15 +50,15 @@ The same test records 30 synchronous CPU runs per subject after three combined w
 
 | Subject | Raw forward p50/p95 (ms) | Matrix-built guard p50/p95 (ms) | Precompiled-ring guard p50/p95 (ms) | Forward + cached guard p50/p95 (ms) |
 |---:|---:|---:|---:|---:|
-| 1 | 1.895 / 2.798 | 2.568 / 9.101 | **1.714 / 7.153** | 4.440 / 14.022 |
-| 2 | 0.979 / 1.920 | 2.764 / 4.555 | **1.773 / 3.968** | 2.994 / 5.737 |
-| 3 | 0.971 / 3.345 | 1.270 / 3.489 | **0.723 / 1.550** | 1.958 / 3.104 |
+| 1 | 0.551 / 0.952 | 0.634 / 3.018 | 0.930 / 2.344 | 1.603 / 3.145 |
+| 2 | 0.387 / 0.737 | 1.067 / 2.506 | 1.052 / 1.617 | 1.551 / 2.540 |
+| 3 | 0.340 / 0.619 | 0.383 / 0.503 | 0.411 / 0.685 | 0.826 / 1.459 |
 
-Precompiled rings reduced guard p50 by **33%**, **36%**, and **43%** on the three subjects relative to rebuilding neighbors from the dense matrix. The raw forward median is below 2 ms on these fixture inputs; full forward-plus-guard p50 ranges from 1.96 to 4.44 ms. p95 is noisy in 30 local Node CPU repetitions and is not a device guarantee. Full EIV/final pipeline timing remains unmeasured.
+The latest 30-run local Node measurements show compiled-ring guard p50 of 0.930 / 1.052 / 0.411 ms versus matrix-built guard p50 of 0.634 / 1.067 / 0.383 ms for subjects 1–3. Thus this latest rerun does not show a consistent p50 speedup (it is faster only on subject 2); the earlier 33% / 36% / 43% reductions were a previous measurement and are superseded. Positions, retention, and flip counts remain exact between implementations. Full EIV/final pipeline timing remains unmeasured.
 
 ### Current full-suite timing failures
 
-The fresh suite's failures are not numerical parity or topology failures. They report elapsed-time limits exceeded in the existing CGF v3–v11.2 research benchmarks, RGB cue benchmark, GLB export benchmark, and UI main-thread benchmark. A focused rerun of those five unchanged files reproduced the same timing-only pattern (15 failed, 12 passed, 1 skipped), with observed values including v3 CGF at 99.74 ms vs <60 ms, v11.2 production path at 196.45 ms vs <150 ms, RGB cues at 10.29 ms vs <5 ms, and GLB export at 53.6 ms vs <50 ms. No thresholds were loosened. The full suite must be treated as red for the current worktree.
+The fresh serial suite finished in 2,212.15 s with 16 failures, 804 passes, and 12 skips (162 files). Fifteen failures were timing assertions: CGF v3–v11.1 and v11.2 paths (including FP16 binary), RGB cues, GLB export, and UI main-thread work. The remaining failure was `src/modules_v2/__tests__/cgfStress.test.ts`: its 1,000 randomized v11.2 forwards exceeded the configured 60 s timeout (the test reported 86.1 s at file completion). Observed timing examples include v3 at 91.41 ms vs <60 ms, v11.2 production JSON at 232.76 ms vs <150 ms, v11.2 FP16 binary at 361.65 ms vs <150 ms, RGB cues at 11.26 ms vs <5 ms, and GLB export at 77 ms vs <50 ms. No timing thresholds were loosened. The full suite is red in this worktree.
 
 To test whether isolated per-file workers caused the slow measurements, reran `src/research/cgfNet.test.ts` with Vitest `--no-isolate`. It still had **11 timing failures / 3 passes**: the v3 case measured **115.73 ms** against `<60 ms`, and v11.2 measured **170.31 ms** against `<150 ms`. Disabling isolation therefore did not resolve the timing failures; no test configuration change was made.
 
@@ -354,3 +354,36 @@ The shared TypeScript topology guard now caches one-ring neighbor lists by adjac
 The targeted `cgfNetProd.test.ts` run remains red on its existing `<150 ms` single-call timing assertion: v11.2 JSON measured **231.63 ms** and the Float16 binary path measured **265.38 ms**. That assertion precedes the mesh and clinical parity assertions, so these runs do not establish production-runtime parity. One v11.3 test was skipped because its fixture pair is unavailable. The latest full-suite result remains **16 failed, 804 passed, 12 skipped**, all reported failures being timing thresholds; no threshold was loosened. The guard cache is a measured optimization for the v13.2 guard-only fixture path, not evidence that the broader v11.2 runtime meets its latency gate.
 
 Promotion remains blocked by the failed FP16 landmark drift and transfer-size gates, v13.2 Composite-5, and missing general EIV/postprocessing contract for final TypeScript parity. No production default changed and no physical-device latency was measured.
+
+## Complete timing ledger (latest local evidence, 2026-12-30)
+
+All wall-clock results below are from local desktop Chromium/Node or the local Windows test host. SwiftShader is software rendering. The five-slot Playwright capture test used 500 ms simulated spacing and only five samples per thread setting; phone performance must not be inferred from these numbers.
+
+| Stage / artifact | FP32 or baseline | FP16 / candidate | Method and scope |
+|---|---:|---:|---|
+| Raw model file | 33,359,088 B | 16,759,932 B | FP16 is 50.24% smaller. It fits the stated size band only as MiB; decimal size is 16.760 MB. |
+| Brotli q=5 standard | 30,886,217 B | 15,369,829 B | Node zlib; best reversible byte-plane candidate is 14,248,853 B. |
+| Brotli q=11 standard | 30,569,116 B | 14,680,027 B | Node zlib; best reversible byte-plane candidate is 14,106,090 B, still 1,106,090 B above the 13,000,000 B ceiling. |
+| Brotli compression elapsed, standard | 113.846 s | 29.224 s | Earlier standard-model q11 run; q5 was 0.229 s / 0.144 s. Best byte-plane q11 took 118.659 s in its separate transform run. |
+| Cold browser fetch | — | 868.795 ms; 16,759,932 network bytes | Playwright Chromium; one fetch and SHA-256 validation. |
+| Repeat SHA-keyed Cache Storage read | — | 8.42–11.84 ms | Nine same-page reads, no repeat request/network bytes. |
+| LiteRT init, WASM 1 thread | 997.730 ms | 368.575 ms | 30-run profile setup measurements; FP16-storage model. |
+| LiteRT init, WASM 4 threads | 658.380 ms | 355.245 ms | `crossOriginIsolated=true`, 16 reported logical processors. |
+| One-frame warmup, WASM 1 thread | 212.260 ms | 209.980 ms | One 448x448 zero-crop pass. |
+| One-frame warmup, WASM 4 threads | 99.810 ms | 94.850 ms | Same profile harness. |
+| Inference p50 / p95, WASM 1 thread | 181.690 / 196.195 ms | 187.185 / 197.000 ms | 30 inference samples per case. |
+| Inference p50 / p95, WASM 4 threads | 53.700 / 56.775 ms | 52.955 / 56.680 ms | 30 samples; 3.37x FP32 and 3.53x FP16-storage p50 speedup vs single-thread. |
+| Inference p50 / p95, WebGPU SwiftShader | 2,174.905 / 2,428.705 ms | 2,368.275 / 2,470.535 ms | 30 samples; software adapter, not hardware GPU evidence. |
+| Worker init / warmup, WASM 1 thread | — | 1,184.205 / 321.295 ms | Five-slot replay, real image slots. |
+| Worker init / warmup, WASM 4 threads | — | 652.900 / 169.325 ms | Paired capture-worker run. |
+| Five per-slot inferences, WASM 1 thread | — | 240.185, 297.650, 246.050, 263.450, 267.210 ms | Median 263.450 ms. |
+| Five per-slot inferences, WASM 4 threads | — | 62.180, 92.170, 63.895, 58.990, 86.680 ms | Median 63.895 ms (63.90 rounded). |
+| Queue wait after Photo #5 | — | 274.800 ms / 96.980 ms | 1-thread / 4-thread respectively; worker queue only, excludes solver and mesh reconstruction. |
+| v13.2 raw forward p50 / p95 | — | 0.340–0.551 / 0.619–0.952 ms | Three golden subjects, 30 synchronous local Node CPU runs each; model file read and tensor decode excluded. |
+| v13.2 forward + cached guard p50 / p95 | — | 0.826–1.603 / 1.459–3.145 ms | Same three fixtures; EIV/final mesh and phone not included. |
+| Full Photo-#5-to-final-mesh latency | — | **Not measured** | Worker queue measurement stops before CGF solver completion and mesh reconstruction. |
+| iPhone 14+ / iOS 18 and post-2020 Android | — | **Not measured** | No device was connected. |
+| Full `npx vitest run` | — | 2,212.15 s; 16 failed, 804 passed, 12 skipped | 162 files; six failed files. Fifteen elapsed-time assertions and one stress-test 60 s timeout. |
+| `npm run typecheck` / `npm run build` | — | Both passed after guard-cache changes | Build retains its existing large-chunk advisory. |
+
+Sources: `browser_latency.json`, `browser_cache_metrics.json`, `worker_pipeline_singlethread_metrics.json`, `worker_pipeline_threaded_metrics.json`, `v13_2_ts_guard_metrics.json`, and the raw/compressed byte-size tables above. The full-run timing failures include the v11.2 JSON and FP16 production paths (232.76 ms and 361.65 ms in this run); these exceed the existing `<150 ms` assertions. No test threshold was relaxed.
