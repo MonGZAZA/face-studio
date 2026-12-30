@@ -1,5 +1,14 @@
 # FP16 TFLite Repack and Browser Runtime
 
+## Current authoritative status (2026-12-30)
+
+This status supersedes earlier interim closure and verification statements below wherever they conflict. The implementation and raw-core parity evidence were pushed in `deac7e5` on `origin/research/agent2-fp16-litert`; this section reconciles the report with that evidence.
+
+- The full plain `npx vitest run` passed **819 tests, 12 skipped, 0 failed** (151 passed files, 11 skipped); `npm run typecheck` and `npm run build` passed. The build retains the existing large-chunk advisory.
+- The Agent 1 v13.2 browser handoff is present. A research-only TypeScript raw-core implementation now matches an independent CPU PyTorch forward reference on all three fixture subjects: aggregate maximum vertex error **0.0000196605 mm**, below the raw-core `<1e-4 mm` threshold. This check covers the raw neural forward path only. Final-mesh parity after EIV calibration and localized topology guard remains unverified because those postprocessing definitions are not in the handoff.
+- The full promotion/acceptance objective remains unmet: FP16 detector drift is **0.9114 px** in Python, **1.3033 px** in threaded browser WASM, and **1.8663 px** in software SwiftShader WebGPU against `<0.02 px`; best standard Brotli q=11/LGWIN24 is **14,677,845 B**, above the **13,000,000 B** ceiling; v13.2 Matched Composite-5 is **11.0600** against `<7.6011`. RDF-11 5,023-scan RMS (**4.3820 mm**) and the listed **0/0/0** flip checks pass. No physical phone timing was collected. Production defaults remain unchanged.
+- The original size and browser tables remain the base measurements. The later Brotli sweep, mixed-precision searches, worker profile, and raw-core parity addenda provide subsequent experiments and must be read together with them. q=11/LGWIN24 is the best tested transfer size; q=5 values and compression times are in the initial size table and timing ledger.
+
 ## Result
 
 **Repacker implemented and output validated structurally. Promotion blocked.** The model is 15.983 MiB raw, within the requested raw range, but the strict numerical gate fails decisively: across 10 hash-verified real images the maximum Euclidean landmark drift is 0.9114 px (required <0.02 px). Variance correlation passes (minimum 0.9999953). Keep the existing MediaPipe production detector and do not promote this compressed model.
@@ -52,7 +61,7 @@ Raw size target passed. Brotli target 12.4–13.0 MB did not pass. Brotli q=11 t
 - LiteRT WASM runtime files and a classic worker bundle are copied from the installed package into `public/litert/wasm/` by [`copy_litert_wasm.mjs`](../../scripts/agent2_fp16_litert/copy_litert_wasm.mjs), run by `predev`, `prebuild`, and `dev:phone`. The four JSPI/threaded runtime files total 24,344,766 bytes, plus a 109,196-byte worker bundle (24,453,962 bytes total). The classic worker is necessary because LiteRT.js's Emscripten runtime uses `importScripts()` for its own worker loading.
 - An opt-in `?glr-probe=1` capture path now warms the model after camera startup and submits the first captured image per center/left/right/up/down side to the background worker. The worker caches `(u,v,variance)` results by slot and the app drains the queue after Photo #5 before starting reconstruction. It does not replace MediaPipe points in the shape solver because parity fails. A five-real-image worker replay at 500 ms simulated capture spacing took 194.12 ms after Photo #5; per-slot inference was 183.84–218.26 ms. Evidence: [`worker_pipeline_metrics.json`](worker_pipeline_metrics.json). This is a worker-pipeline latency, not complete mesh reconstruction latency.
 - Four-thread WASM runs in the page. The background worker currently uses single-thread WASM: LiteRT.js's threaded Emscripten worker path recursively loads the app worker bundle and did not complete in the worker; the standalone threaded browser benchmark passed. The worker fallback is therefore stable and off-main-thread, but does not carry the 4-thread acceleration.
-- Agent1's `artifacts/cgf_v13_2_glr/READY_FOR_BROWSER/` export remains absent. The read-only v13.2 waterfall shows best `scan_5023_rms_mm` 5.077995 mm, above the requested <5.0 mm, with post-guard flips 0. The requested Composite-5 and TS parity gates are consequently unproven. No v13.2 solver promotion or production default switch was made.
+- At this report's initial measurement stage, the Agent 1 browser export was absent and the available waterfall reported 5.077995 mm. The export later appeared; its blind-vault report records RDF-11 5,023-scan RMS 4.3820 mm, Composite-5 11.0600 (gate fails), and 0/0/0 flips. The raw-core TS parity update is documented below. No v13.2 solver promotion or production default switch was made.
 - No physical iPhone/Android timing was available. No measured full scan-to-mesh Photo #5 latency is claimed.
 
 ## Verification
@@ -60,7 +69,7 @@ Raw size target passed. Brotli target 12.4–13.0 MB did not pass. Brotli q=11 t
 - `npx vitest run src/reconstruct/glrLiteRtBrowser.test.ts`: **passed**, 1 file / 5 tests.
 - `npm run typecheck`: **passed** after the browser and worker changes.
 - `npm run build`: **passed** after copying the LiteRT WASM runtime and classic worker to `public/` (Vite emitted the existing large-chunk advisory).
-- Latest full `npx vitest run`: **failed**, 10 files failed / 140 passed / 11 skipped; 25 tests failed / 804 passed / 12 skipped, 126.98 s. Failures include a stale missing `src/scan/ScanScreen.tsx` test reference, missing `src/screens/WelcomeScreen.tsx`, outdated manifest/theme and accessibility expectations, unrelated runtime parity/performance limits, and a high-load performance assertion. No unrelated UI or research fixes were applied.
+- The run recorded at this initial stage failed under parallel load. It is superseded by the latest sequential plain `npx vitest run` recorded below: **819 passed, 12 skipped, 0 failed**.
 
 ## Timing ledger (local Windows CPU, 2026-12-30)
 
@@ -80,14 +89,14 @@ Raw size target passed. Brotli target 12.4–13.0 MB did not pass. Brotli q=11 t
 | Browser parity, threaded WASM / SwiftShader WebGPU | 10 images per backend | 1.3033 / 1.8663 px max Euclidean drift; accuracy gate failed |
 | Five-slot worker replay | 5 real RGB images, 500 ms simulated spacing | 194.12 ms wait after Photo #5; excludes reconstruction |
 | Focused GLR Vitest | 175 ms | 5/5 passed |
-| Full Vitest suite | 126.98 s | 25 failed; 804 passed; 12 skipped |
+| Full Vitest suite (initial parallel run) | 126.98 s | 25 failed; 804 passed; 12 skipped; superseded by the latest sequential pass below |
 | Typecheck | Passed | Passed |
 | Build including static LiteRT assets | Passed | Passed |
 | Physical phone / complete scan-to-mesh profile | Not run | No connected device; solver promotion gates also fail/unavailable |
 
 ## Decision
 
-Do not promote FP16 GLR or v13.2. Keep production detector and solver selection unchanged. The WASM assets, cache, browser measurements, and opt-in worker slot path are now present. Remaining acceptance blockers are the FP16 landmark drift, the background worker threaded-WASM limitation, missing Agent1 READY_FOR_BROWSER export / unmet v13.2 scan gate, and absent full-device scan-to-mesh measurement. This report records measured work and explicit blockers; no push or deployment was performed.
+Do not promote FP16 GLR or v13.2. Keep production detector and solver selection unchanged. The WASM assets, cache, browser measurements, and opt-in worker slot path are present. Remaining acceptance failures are FP16 landmark drift and v13.2 Composite-5; final postprocessed TS parity and physical-device scan-to-mesh latency are unverified, and the background worker remains single-thread WASM. The report and code updates were pushed; no deployment occurred.
 
 
 

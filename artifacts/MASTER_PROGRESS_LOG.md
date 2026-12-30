@@ -403,3 +403,9 @@
 - TypeScript raw-core parity on 3 golden subjects passed `<1e-4 mm`: aggregate max vertex error 0.0000196605 mm; subject maxima 0.0000191942 / 0.0000196605 / 0.0000192242 mm. Metrics: `artifacts/agent2_fp16_litert/v13_2_ts_core_parity_metrics.json`.
 - Raw core vs final postprocessed fixture RMS remains 1.65507 / 3.93695 / 2.11894 mm because EIV calibration and localized zero-flip guard are absent from the browser handoff. Final postprocessed TS parity remains unverified.
 - Focused test 1/1 passed; full plain Vitest 819 passed, 12 skipped, 0 failed; typecheck and build passed.
+
+## 2026-12-30 — Agent 2 report reconciliation and final state
+
+- Reconciled stale interim closure statements in `artifacts/agent2_fp16_litert/FP16_TFLITE_AND_BROWSER_REPORT.md` with the later v13.2 handoff, independent raw-core parity run, and latest suite verification. The report distinguishes raw-core parity from still-unverified final-mesh postprocessing parity and corrects earlier unpushed/absent-handoff statements.
+- Confirmed the latest exact plain `npx vitest run` result: **819 passed, 12 skipped, 0 failed**; typecheck and build passed (existing large-chunk advisory).
+- Acceptance remains open: FP16 max landmark drift **0.9114 px** vs `<0.02 px`; best standard Brotli q=11/LGWIN24 **14,677,845 B** vs `<=13,000,000 B`; v13.2 Composite-5 **11.0600** vs `<7.6011`; final postprocessed parity and physical-device scan-to-mesh latency remain unverified. Production defaults unchanged; no deployment.
