@@ -276,8 +276,16 @@ def expression_fit_variable_projection(observations: np.ndarray, K: np.ndarray,
             w = weights[:, :, None, None]
             A = np.einsum("vnai,vnaj->nij", J*w, J)
             b = np.einsum("vnai,vna->ni", J*weights[:, :, None, None], err)
+            # A real five-view capture can contain nearly parallel or invalid
+            # rays for individual landmarks. Keep the fast solve in the normal
+            # case and use the Moore-Penrose solution only for singular blocks.
             A += np.eye(3)[None] * 1e-10
-            step = np.linalg.solve(A, b)
+            try:
+                step = np.linalg.solve(A, b)
+            except np.linalg.LinAlgError:
+                step = np.empty_like(b)
+                for point_i in range(n):
+                    step[point_i] = np.linalg.pinv(A[point_i], rcond=1e-10) @ b[point_i]
             X += step
             if float(np.max(np.linalg.norm(step, axis=1))) < 1e-8:
                 break
@@ -602,8 +610,9 @@ def align_similarity(src: np.ndarray, dst: np.ndarray) -> np.ndarray:
 def estimate_pinhole_cameras(xy5: np.ndarray, model: dict[str, np.ndarray],
                              anchors: np.ndarray, rigid_mask: np.ndarray,
                              image_wh: tuple[int, int] | np.ndarray,
-                             weights: np.ndarray | None = None):
-    """Fit shared focal, GNM identity, and five pinhole poses from rigid points."""
+                             weights: np.ndarray | None = None,
+                             fit_cx_offset: bool = False):
+    """Fit shared focal, optional shared horizontal principal shift, identity, and poses."""
     image_wh = np.asarray(image_wh, dtype=np.float64)
     if image_wh.ndim == 1:
         image_wh = np.repeat(image_wh[None], VIEWS, axis=0)
@@ -623,6 +632,9 @@ def estimate_pinhole_cameras(xy5: np.ndarray, model: dict[str, np.ndarray],
     for a in yaw0:
         x0.extend([Rotation.from_matrix(rot_y(a)).as_rotvec(), [0.0, 0.0, 0.62]])
     x0.append(np.array([50.0]))
+    focal_index = len(np.concatenate([np.asarray(q, dtype=np.float64).reshape(-1) for q in x0])) - 1
+    if fit_cx_offset:
+        x0.append(np.array([0.0]))
     x0 = np.concatenate([np.asarray(q, dtype=np.float64).reshape(-1) for q in x0])
     lo = np.full_like(x0, -np.inf); hi = np.full_like(x0, np.inf)
     lo[:len(active)], hi[:len(active)] = -3.0, 3.0
@@ -631,7 +643,11 @@ def estimate_pinhole_cameras(xy5: np.ndarray, model: dict[str, np.ndarray],
         lo[off:off+3], hi[off:off+3] = -1.25, 1.25
         lo[off+3:off+5], hi[off+3:off+5] = -0.25, 0.25
         lo[off+5], hi[off+5] = 0.25, 2.0
-    lo[-1], hi[-1] = 22.0, 85.0
+    lo[focal_index], hi[focal_index] = 22.0, 85.0
+    cx_index = len(x0)-1 if fit_cx_offset else None
+    if fit_cx_offset:
+        max_shift = 0.12 * float(np.max(image_wh[:, 0]))
+        lo[cx_index], hi[cx_index] = -max_shift, max_shift
 
     def unpack(p):
         alpha = p[:len(active)]
@@ -639,16 +655,17 @@ def estimate_pinhole_cameras(xy5: np.ndarray, model: dict[str, np.ndarray],
         for v in range(VIEWS):
             off = len(active) + 6*v
             cams.append((Rotation.from_rotvec(p[off:off+3]).as_matrix(), p[off+3:off+6]))
-        fmm = p[-1]
+        fmm = p[focal_index]
+        cx_offset = float(p[cx_index]) if fit_cx_offset else 0.0
         Ks = []
         for width, height in image_wh:
             sensor_w, sensor_h = ((36.0,24.0) if width >= height else (24.0,36.0))
-            Ks.append(np.array([[fmm/sensor_w*width, 0, width/2],
+            Ks.append(np.array([[fmm/sensor_w*width, 0, width/2+cx_offset],
                                 [0, fmm/sensor_h*height, height/2], [0,0,1]], dtype=np.float64))
-        return alpha, cams, np.asarray(Ks), fmm
+        return alpha, cams, np.asarray(Ks), fmm, cx_offset
 
     def residual(p):
-        alpha, cams, Ks, _ = unpack(p)
+        alpha, cams, Ks, _, _ = unpack(p)
         points = template + np.einsum("k,kij->ij", alpha, ib)
         r = []
         for v, (R, t) in enumerate(cams):
@@ -660,7 +677,7 @@ def estimate_pinhole_cameras(xy5: np.ndarray, model: dict[str, np.ndarray],
         return np.asarray(r)
 
     def jac(p):
-        alpha, cams, Ks, fmm = unpack(p)
+        alpha, cams, Ks, fmm, _ = unpack(p)
         points = template + np.einsum("k,kij->ij", alpha, ib)
         nres=VIEWS*len(ids)*2+len(active)
         J=np.zeros((nres,len(p)),dtype=np.float64)
@@ -690,21 +707,26 @@ def estimate_pinhole_cameras(xy5: np.ndarray, model: dict[str, np.ndarray],
             width,height=image_wh[v]
             sw,sh=((36.0,24.0) if width>=height else (24.0,36.0))
             deriv=np.column_stack((cam[:,0]/zz*width/sw,cam[:,1]/zz*height/sh))
-            J[row:row+2*len(ids),-1]=deriv.ravel()*np.sqrt(w_rigid[v]).repeat(2)
+            J[row:row+2*len(ids),focal_index]=deriv.ravel()*np.sqrt(w_rigid[v]).repeat(2)
+            if fit_cx_offset:
+                J[row:row+2*len(ids),cx_index]=np.tile(
+                    np.array([1.0,0.0]),len(ids))*np.sqrt(w_rigid[v]).repeat(2)
         J[VIEWS*len(ids)*2:,:len(active)]=np.eye(len(active))*(1.2/0.35)
         return J
 
     x_scale=np.full_like(x0,0.35)
     for v in range(VIEWS):
         off=len(active)+6*v;x_scale[off:off+3]=0.2;x_scale[off+3:off+5]=0.01;x_scale[off+5]=0.03
-    x_scale[-1]=15.0
+    x_scale[focal_index]=15.0
+    if fit_cx_offset: x_scale[cx_index]=30.0
     fit = least_squares(residual, x0, jac=jac, bounds=(lo, hi), method="trf",
                         max_nfev=120, ftol=1e-9, xtol=1e-9, gtol=1e-9,
                         x_scale=x_scale)
-    alpha, cams, Ks, fmm = unpack(fit.x)
+    alpha, cams, Ks, fmm, cx_offset = unpack(fit.x)
     Rs = np.asarray([c[0] for c in cams]); ts = np.asarray([c[1] for c in cams])
     return Ks, Rs, ts, {"identity_modes": int(len(active)), "identity_coefficients": alpha.tolist(),
-                       "focal_mm_estimate": float(fmm), "fit_rms_px": float(np.sqrt(np.mean(fit.fun[:VIEWS*len(ids)*2]**2))),
+                       "focal_mm_estimate": float(fmm), "cx_offset_px": float(cx_offset),
+                       "fit_rms_px": float(np.sqrt(np.mean(fit.fun[:VIEWS*len(ids)*2]**2))),
                        "nfev": int(fit.nfev), "success": bool(fit.success)}
 
 

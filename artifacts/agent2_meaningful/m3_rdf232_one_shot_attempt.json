@@ -1,0 +1,15 @@
+{
+  "status": "INTERRUPTED_BY_USER_WRAP_UP",
+  "syntheticGate": {
+    "artifact": "artifacts\\agent2_meaningful\\m3_gnm_synth_20261230_213744_cd9cca50692433fd.json",
+    "stressMeanDeltaMm": -4.685025225266248,
+    "stressCi95Mm": [
+      -5.151454575980032,
+      -4.169959628625783
+    ],
+    "cleanMeanDeltaMm": -0.0004151974646694456
+  },
+  "startedUnix": 1798666834.749909,
+  "stoppedUnix": 1798670969,
+  "note": "User requested wrap-up before the one-shot reached the five-fold evaluation. Cached GLR and development arrays had been opened, but no fold fits, OOF predictions, or scan scores were produced. This attempt is consumed; do not rerun."
+}

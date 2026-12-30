@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys_path = ROOT / "research"
 import sys
 sys.path.insert(0, str(sys_path))
-from cgf_net import dual_reference_jacobian_guard
+from cgf_net import closest_point_on_scan_gpu, dual_reference_jacobian_guard
 from gnm_synth_lab import (ASSET, GLR_META, EXPR_MODES, estimate_pinhole_cameras,
                            expression_fit_variable_projection, load_model)
 
@@ -33,6 +33,9 @@ SCAN_CACHE = ROOT / "artifacts/v9_campaign/rdf_5023_scan_cache.npz"
 V112_CACHE = ROOT / "artifacts/v11_2_campaign/v11_2_rdf232_oof_cache.npz"
 CAPTURE_ROOT = ROOT / "research-data/realdenseface-av256-train/captures"
 RESULT = ROOT / "artifacts/agent2_meaningful/m1_rdf232_one_shot_result.json"
+ATTEMPT = ROOT / "artifacts/agent2_meaningful/m1_rdf232_one_shot_attempt.json"
+SYNTH_STRESS = ROOT / "artifacts/agent2_meaningful/m1_gnm_synth_20261231_012107_0df0523bcc7aa527.json"
+SYNTH_NEUTRAL = ROOT / "artifacts/agent2_meaningful/m1_gnm_synth_20261231_012603_3c639470c61c1f4e.json"
 VAULT_READ_COUNT = 0
 RIDGE_ALPHA = 500.0  # fixed before the only OOF query; no alpha sweep
 BOOTSTRAP_RESAMPLES = 10_000
@@ -62,12 +65,17 @@ def whole_rmse_mm(pred: np.ndarray, target: np.ndarray) -> np.ndarray:
     return np.sqrt(np.mean(np.sum(((pred-target)*10.0)**2, axis=-1), axis=-1))
 
 
-def scan_rms_mm(pred: np.ndarray, scans: np.ndarray) -> np.ndarray:
+def scan_rms_mm(pred: np.ndarray, scans: np.ndarray, scan_faces: np.ndarray) -> np.ndarray:
     out = np.empty(len(pred), dtype=np.float64)
     for i, (mesh, scan) in enumerate(zip(pred, scans)):
-        tree = cKDTree(np.asarray(scan, dtype=np.float64)*10.0)
-        d, _ = tree.query(np.asarray(mesh, dtype=np.float64)*10.0, k=1)
-        out[i] = np.sqrt(np.mean(d*d))
+        # Match the project's 5,023-scan metric: exact point-to-triangle
+        # distance in the cache's registered coordinate frame, reported mm.
+        _, _, d_cm = closest_point_on_scan_gpu(
+            torch.as_tensor(mesh, dtype=torch.float32, device="cpu"),
+            torch.as_tensor(scan, dtype=torch.float32, device="cpu"),
+            torch.as_tensor(scan_faces, dtype=torch.long, device="cpu"),
+            chunk=768)
+        out[i] = float(torch.sqrt(torch.mean(d_cm*d_cm)).item() * 10.0)
     return out
 
 
@@ -99,12 +107,31 @@ def guard_batch(pred: np.ndarray, b0: np.ndarray, template: np.ndarray,
 
 
 def main():
-    if RESULT.exists():
-        raise FileExistsError(f"One-shot RDF-232 result already exists: {RESULT}")
+    if RESULT.exists() or ATTEMPT.exists():
+        raise FileExistsError(f"RDF-232 one-shot already consumed; see {ATTEMPT}")
     t0 = time.perf_counter()
-    for p in (GLR_CACHE, GEO_CACHE, SCAN_CACHE, V112_CACHE, ASSET, GLR_META):
+    for p in (GLR_CACHE, GEO_CACHE, SCAN_CACHE, V112_CACHE, ASSET, GLR_META,
+              SYNTH_STRESS, SYNTH_NEUTRAL):
         if not p.is_file():
             raise FileNotFoundError(p)
+
+    # Verify the only two pre-holdout M1 synthetic gates from exact-topology,
+    # fresh-subject batches. A failed gate must not consume RDF-232.
+    synth_stress = json.loads(SYNTH_STRESS.read_text(encoding="utf-8"))
+    synth_neutral = json.loads(SYNTH_NEUTRAL.read_text(encoding="utf-8"))
+    if (synth_stress.get("topology") != "glr663" or
+            synth_stress.get("stress") != "asymmetric transient expression" or
+            synth_stress.get("subjects", 0) < 100 or
+            synth_stress.get("relative_rms_reduction", 0.0) <= 0.35 or
+            synth_stress.get("vault_reads") != 0):
+        raise ValueError("GLR-663 synthetic expression gate did not pass")
+    neutral_harm = (float(synth_neutral["candidate_rms_mean_mm"])
+                    - float(synth_neutral["baseline_rms_mean_mm"]))
+    if (synth_neutral.get("topology") != "glr663" or
+            synth_neutral.get("stress") != "neutral" or
+            synth_neutral.get("subjects", 0) < 100 or neutral_harm > 0.005 or
+            synth_neutral.get("vault_reads") != 0):
+        raise ValueError("GLR-663 synthetic neutral-harm gate did not pass")
 
     model = load_model(ASSET)
     # Import the frozen geometric baseline implementation without invoking its
@@ -131,6 +158,7 @@ def main():
     with load_npz(SCAN_CACHE) as z:
         scan_ids = z["tr_sids"].astype(np.int64)
         scan_verts = z["tr_verts"].astype(np.float64)
+        scan_faces = z["faces"].astype(np.int64)
     with load_npz(GLR_CACHE) as z:
         subjects = z["subject"].astype(np.int64)
         views = z["view"].astype(np.int64)
@@ -148,6 +176,8 @@ def main():
         raise ValueError("unexpected target or anchor mesh shape")
     if len(set(v_ids.tolist()) - set(scan_ids.tolist())):
         raise ValueError("scan cache misses one or more RDF-232 subjects")
+    if scan_verts.ndim != 3 or scan_verts.shape[1:] != (5023, 3) or scan_faces.ndim != 2 or scan_faces.shape[1] != 3:
+        raise ValueError("scan cache is not the expected 5,023-vertex triangle surface")
     if xy_all.shape[1:] != (663,2) or variance_all.shape != xy_all.shape[:2]:
         raise ValueError("GLR cache is not five-view 663-point input")
     if mp_all.ndim != 3 or mp_all.shape[1:] != (468,2):
@@ -245,8 +275,8 @@ def main():
 
     # The frozen v11.2 anchor is already out of fold and paired by exact subject.
     anchor_safe, anchor_guard = guard_batch(v_anchor,b0,template,faces,adj)
-    scan_metrics={name:scan_rms_mm(pred,scans) for name,pred in outputs.items()}
-    scan_metrics["v11_2_anchor"]=scan_rms_mm(anchor_safe,scans)
+    scan_metrics={name:scan_rms_mm(pred,scans,scan_faces) for name,pred in outputs.items()}
+    scan_metrics["v11_2_anchor"]=scan_rms_mm(anchor_safe,scans,scan_faces)
     whole_metrics={name:whole_rmse_mm(pred,target) for name,pred in outputs.items()}
     whole_metrics["v11_2_anchor"]=whole_rmse_mm(anchor_safe,target)
     stress=np.flatnonzero(accepted); clean=np.flatnonzero(~accepted)
@@ -261,8 +291,8 @@ def main():
     candidate_guard={key:int(sum(fr["m1_expression"]["heldoutGuard"].get(key,0) for fr in fold_audit))
                      for key in ("flips_vs_template","flips_vs_stage1","flips_vs_b0")}
     max_train_oof_gap=float(abs(whole_oof_mean["m1_expression"]-fold_train_mean["m1_expression"]))
-    gate_checks={"syntheticStressReductionAbove35Percent":True,
-          "syntheticNeutralHarmAtMost005Mm":True,
+    gate_checks={"syntheticStressReductionAbove35Percent":float(synth_stress["relative_rms_reduction"])>0.35,
+          "syntheticNeutralHarmAtMost005Mm":neutral_harm<=0.005,
           "trainMinusOofGapAtMost015Mm":max_train_oof_gap<=0.15,
           "pairedStressOofImprovementAtMostMinus006Mm":boot["stressAcceptedMinusV11_2"]["meanMm"] is not None and boot["stressAcceptedMinusV11_2"]["meanMm"]<=-0.06,
           "pairedStressCiStrictlyBelowZero":boot["stressAcceptedMinusV11_2"]["ci95Mm"] is not None and boot["stressAcceptedMinusV11_2"]["ci95Mm"][1]<0,
@@ -277,6 +307,10 @@ def main():
             "subjectDisjoint":True,"ridgeAlphaFixed":RIDGE_ALPHA,"bootstrapResamples":BOOTSTRAP_RESAMPLES,
             "modelAssetSha256":"89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
             "glrMetadataSha256":str(model["glr_meta_sha256"]),"vaultReads":VAULT_READ_COUNT,
+            "syntheticGateEvidence":{"stressArtifact":str(SYNTH_STRESS.relative_to(ROOT)),
+              "stressReduction":float(synth_stress["relative_rms_reduction"]),
+              "neutralArtifact":str(SYNTH_NEUTRAL.relative_to(ROOT)),
+              "neutralHarmMm":neutral_harm},
             "meanScan5023RmsMm":scan_mean,"meanWholeRmseMm":whole_oof_mean,
             "meanTrainWholeRmseMm":fold_train_mean,"absoluteTrainOofGapMm":max_train_oof_gap,
             "pairedBootstrap":boot,"expressionAcceptedSubjects":int(len(stress)),
@@ -294,7 +328,8 @@ def main():
                            "scanRmsMm":{k:float(v[i]) for k,v in scan_metrics.items()},
                            "wholeRmseMm":{k:float(v[i]) for k,v in whole_metrics.items()}}
                           for i in range(n)],
-            "claimBoundary":"RDF-232 five-fold OOF and 5,023-point scan comparison; no RDF-11, sealed vault, or external cohort access."}
+            "scanMetric":"Per-subject RMS nearest point from each predicted 468-vertex mesh to the exact 5,023-vertex scan triangle surface; cache-registered coordinates, no extra alignment; mm.",
+            "claimBoundary":"RDF-232 five-fold OOF and exact 5,023-scan-surface comparison; no RDF-11, sealed vault, or external cohort access."}
     assert VAULT_READ_COUNT==0
     RESULT.parent.mkdir(parents=True,exist_ok=True)
     RESULT.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

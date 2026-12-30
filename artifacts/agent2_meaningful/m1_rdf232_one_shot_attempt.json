@@ -1,0 +1,12 @@
+{
+  "status": "FAILED_AFTER_RDF232_CACHE_READ",
+  "attempts": 1,
+  "folds_completed": 0,
+  "ridge_models_fit": 0,
+  "oof_predictions_written": false,
+  "result_artifact": "artifacts/agent2_meaningful/m1_rdf232_one_shot_result.json",
+  "result_artifact_exists": false,
+  "failure": "numpy.linalg.LinAlgError: Singular matrix in expression_fit_variable_projection -> solve_points -> np.linalg.solve(A,b), first subject, before fold training.",
+  "integrity": "RDF-232 target/fold arrays were opened by this attempt. Do not rerun this one-shot evaluator on RDF-232; no scan metrics or model-selection outputs were produced.",
+  "vault_reads": 0
+}
