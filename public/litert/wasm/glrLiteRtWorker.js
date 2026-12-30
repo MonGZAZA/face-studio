@@ -2529,17 +2529,25 @@
 		}
 		liteRtInitializationKey = key;
 		const workerScope = typeof document === "undefined";
-		if (workerScope) Object.defineProperty(globalThis, "document", {
-			configurable: true,
-			value: { currentScript: { src: runtimePath } }
-		});
+		if (workerScope) {
+			Object.defineProperty(globalThis, "document", {
+				configurable: true,
+				value: { currentScript: { src: runtimePath } }
+			});
+			if (threads) Object.defineProperty(globalThis, "__litertThreadMainScriptUrl", {
+				configurable: true,
+				value: runtimePath
+			});
+		}
 		liteRtInitialization = loadLiteRt(runtimePath, {
 			jspi,
 			threads
 		}).then(() => {
 			if (workerScope) Reflect.deleteProperty(globalThis, "document");
+			if (workerScope && threads) Reflect.deleteProperty(globalThis, "__litertThreadMainScriptUrl");
 		}).catch((error) => {
 			if (workerScope) Reflect.deleteProperty(globalThis, "document");
+			if (workerScope && threads) Reflect.deleteProperty(globalThis, "__litertThreadMainScriptUrl");
 			liteRtInitialization = null;
 			liteRtInitializationKey = null;
 			throw error;

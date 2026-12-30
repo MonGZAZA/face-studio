@@ -220,11 +220,19 @@ function ensureLiteRtLoaded(
     // Emscripten uses document.currentScript.src as its pthread entry URL. In a worker
     // LiteRT.js is loaded by importScripts(), so supply that URL explicitly while it boots.
     Object.defineProperty(globalThis, 'document', { configurable: true, value: { currentScript: { src: runtimePath } } });
+    if (threads) {
+      // The threaded LiteRT runtime overwrites document.currentScript with self.location.href
+      // in worker scope. The copied runtime honors this explicit URL so pthreads load LiteRT,
+      // not the app's glrLiteRtWorker.js entry point.
+      Object.defineProperty(globalThis, '__litertThreadMainScriptUrl', { configurable: true, value: runtimePath });
+    }
   }
   liteRtInitialization = (loadLiteRt as (path: string, opts?: { jspi?: boolean; threads?: boolean }) => Promise<void>)(runtimePath, { jspi, threads }).then(() => {
     if (workerScope) Reflect.deleteProperty(globalThis, 'document');
+    if (workerScope && threads) Reflect.deleteProperty(globalThis, '__litertThreadMainScriptUrl');
   }).catch((error) => {
     if (workerScope) Reflect.deleteProperty(globalThis, 'document');
+    if (workerScope && threads) Reflect.deleteProperty(globalThis, '__litertThreadMainScriptUrl');
     liteRtInitialization = null;
     liteRtInitializationKey = null;
     throw error;

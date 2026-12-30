@@ -409,3 +409,10 @@
 - Reconciled stale interim closure statements in `artifacts/agent2_fp16_litert/FP16_TFLITE_AND_BROWSER_REPORT.md` with the later v13.2 handoff, independent raw-core parity run, and latest suite verification. The report distinguishes raw-core parity from still-unverified final-mesh postprocessing parity and corrects earlier unpushed/absent-handoff statements.
 - Confirmed the latest exact plain `npx vitest run` result: **819 passed, 12 skipped, 0 failed**; typecheck and build passed (existing large-chunk advisory).
 - Acceptance remains open: FP16 max landmark drift **0.9114 px** vs `<0.02 px`; best standard Brotli q=11/LGWIN24 **14,677,845 B** vs `<=13,000,000 B`; v13.2 Composite-5 **11.0600** vs `<7.6011`; final postprocessed parity and physical-device scan-to-mesh latency remain unverified. Production defaults unchanged; no deployment.
+
+## 2026-12-30 — Four-thread WASM in the capture worker
+
+- Diagnosed the nested-worker hang in LiteRT.js 2.6.0: its Emscripten runtime replaced the threaded runtime script URL with the parent app worker URL. Updated the copied runtime patch and worker initialization to give pthreads the correct runtime entry. The 45-second pre-fix timeout was followed by a successful five-slot worker replay.
+- Added reproducible paired Playwright data: `worker_pipeline_singlethread_metrics.json`, `worker_pipeline_threaded_metrics.json`; runner `scripts/agent2_fp16_litert/worker_pipeline_threaded_probe.mjs`. Both runs used the same FP16 model hash, five real image slots, 500 ms simulated capture spacing, and isolated Chromium.
+- Median slot inference: **263.45 ms** single-thread vs **63.90 ms** four-thread (**4.12x**). Post-Photo-5 queue wait: **274.80 ms** vs **96.98 ms** (**2.83x**). Five samples per mode; no p95 claim. Queue wait excludes solver/mesh reconstruction and is not a phone measurement.
+- After patch: `npm run typecheck` passed; focused GLR test **5/5**; `npm run build` passed with existing chunk advisory; exact full `npx vitest run` passed **819 tests, 12 skipped, 0 failed** in **680.28 s**.

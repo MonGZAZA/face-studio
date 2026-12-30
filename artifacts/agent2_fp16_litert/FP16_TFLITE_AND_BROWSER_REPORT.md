@@ -2,11 +2,12 @@
 
 ## Current authoritative status (2026-12-30)
 
-This status supersedes earlier interim closure and verification statements below wherever they conflict. The implementation and raw-core parity evidence were pushed in `deac7e5` on `origin/research/agent2-fp16-litert`; this section reconciles the report with that evidence.
+This status supersedes earlier interim closure and verification statements below wherever they conflict. The v13.2 raw-core parity work and report reconciliation are pushed on `origin/research/agent2-fp16-litert`; the threaded capture-worker fix and paired latency measurements are documented in the final addendum below.
 
 - The full plain `npx vitest run` passed **819 tests, 12 skipped, 0 failed** (151 passed files, 11 skipped); `npm run typecheck` and `npm run build` passed. The build retains the existing large-chunk advisory.
 - The Agent 1 v13.2 browser handoff is present. A research-only TypeScript raw-core implementation now matches an independent CPU PyTorch forward reference on all three fixture subjects: aggregate maximum vertex error **0.0000196605 mm**, below the raw-core `<1e-4 mm` threshold. This check covers the raw neural forward path only. Final-mesh parity after EIV calibration and localized topology guard remains unverified because those postprocessing definitions are not in the handoff.
 - The full promotion/acceptance objective remains unmet: FP16 detector drift is **0.9114 px** in Python, **1.3033 px** in threaded browser WASM, and **1.8663 px** in software SwiftShader WebGPU against `<0.02 px`; best standard Brotli q=11/LGWIN24 is **14,677,845 B**, above the **13,000,000 B** ceiling; v13.2 Matched Composite-5 is **11.0600** against `<7.6011`. RDF-11 5,023-scan RMS (**4.3820 mm**) and the listed **0/0/0** flip checks pass. No physical phone timing was collected. Production defaults remain unchanged.
+- Four-thread XNNPACK WASM now works in the background capture worker. The Emscripten worker-entry URL cause and fix, plus paired single/four-thread measurements, are in the final addendum. This reduced the five-slot post-Photo-5 worker queue wait, but does not establish complete scan-to-mesh latency.
 - The original size and browser tables remain the base measurements. The later Brotli sweep, mixed-precision searches, worker profile, and raw-core parity addenda provide subsequent experiments and must be read together with them. q=11/LGWIN24 is the best tested transfer size; q=5 values and compression times are in the initial size table and timing ledger.
 
 ## Result
@@ -60,7 +61,7 @@ Raw size target passed. Brotli target 12.4–13.0 MB did not pass. Brotli q=11 t
 - SHA-keyed Cache Storage was measured in [`browser_cache_metrics.json`](browser_cache_metrics.json): one 16,759,932-byte network fetch, then 8.42–11.84 ms in-page reads and zero further network requests. The hash is verified on initial fetch; the cache entry carries the matching digest header under the immutable digest-keyed cache name.
 - LiteRT WASM runtime files and a classic worker bundle are copied from the installed package into `public/litert/wasm/` by [`copy_litert_wasm.mjs`](../../scripts/agent2_fp16_litert/copy_litert_wasm.mjs), run by `predev`, `prebuild`, and `dev:phone`. The four JSPI/threaded runtime files total 24,344,766 bytes, plus a 109,196-byte worker bundle (24,453,962 bytes total). The classic worker is necessary because LiteRT.js's Emscripten runtime uses `importScripts()` for its own worker loading.
 - An opt-in `?glr-probe=1` capture path now warms the model after camera startup and submits the first captured image per center/left/right/up/down side to the background worker. The worker caches `(u,v,variance)` results by slot and the app drains the queue after Photo #5 before starting reconstruction. It does not replace MediaPipe points in the shape solver because parity fails. A five-real-image worker replay at 500 ms simulated capture spacing took 194.12 ms after Photo #5; per-slot inference was 183.84–218.26 ms. Evidence: [`worker_pipeline_metrics.json`](worker_pipeline_metrics.json). This is a worker-pipeline latency, not complete mesh reconstruction latency.
-- Four-thread WASM runs in the page. The background worker currently uses single-thread WASM: LiteRT.js's threaded Emscripten worker path recursively loads the app worker bundle and did not complete in the worker; the standalone threaded browser benchmark passed. The worker fallback is therefore stable and off-main-thread, but does not carry the 4-thread acceleration.
+- At the initial worker run, threaded Emscripten startup recursively loaded the app worker and the capture worker used single-thread WASM. The later runtime-URL patch and successful four-thread capture-worker measurements supersede that limitation; details are in the final addendum.
 - At this report's initial measurement stage, the Agent 1 browser export was absent and the available waterfall reported 5.077995 mm. The export later appeared; its blind-vault report records RDF-11 5,023-scan RMS 4.3820 mm, Composite-5 11.0600 (gate fails), and 0/0/0 flips. The raw-core TS parity update is documented below. No v13.2 solver promotion or production default switch was made.
 - No physical iPhone/Android timing was available. No measured full scan-to-mesh Photo #5 latency is claimed.
 
@@ -96,7 +97,7 @@ Raw size target passed. Brotli target 12.4–13.0 MB did not pass. Brotli q=11 t
 
 ## Decision
 
-Do not promote FP16 GLR or v13.2. Keep production detector and solver selection unchanged. The WASM assets, cache, browser measurements, and opt-in worker slot path are present. Remaining acceptance failures are FP16 landmark drift and v13.2 Composite-5; final postprocessed TS parity and physical-device scan-to-mesh latency are unverified, and the background worker remains single-thread WASM. The report and code updates were pushed; no deployment occurred.
+Do not promote FP16 GLR or v13.2. Keep production detector and solver selection unchanged. The WASM assets, cache, browser measurements, and opt-in worker slot path are present. Remaining acceptance failures are FP16 landmark drift and v13.2 Composite-5; final postprocessed TS parity and physical-device scan-to-mesh latency are unverified. The background worker now uses four-thread WASM in verified local Chromium replay; no deployment occurred.
 
 
 
@@ -106,7 +107,7 @@ The Agent 1 browser handoff is now present under `artifacts/cgf_v13_2_glr/READY_
 
 The candidate must remain unpromoted. Agent 1's blind-vault report records Matched Composite-5 = **11.0600** against the strict `< 7.6011` promotion gate, so that gate fails. RDF-11 5,023-scan RMS = **4.3820 mm** and flips = **0/0/0** pass their respective gates. The handoff fixture's stated FP16-versus-FP32 maximum vertex difference is **0.01887 mm**; that is distinct from the required PyTorch-to-TypeScript `<1e-4 mm` parity check. This pass did not implement or verify the TypeScript v13.2 inference kernel, so TS parity is unverified and v13.2 was not wired as the default.
 
-The FP16 GLR detector remains blocked by the independently measured >0.02 px landmark-drift gate (Python max 0.9114 px; browser threaded WASM 1.3033 px; SwiftShader WebGPU 1.8663 px). Browser WebGPU timings are software-only. Full Vitest remains red at the last recorded run (25 failures, 804 passed, 12 skipped); typecheck and build passed in the recorded verification. No push or deployment was performed.
+At this earlier closure point, full Vitest was recorded red and no push had occurred. Later sequential verification passed 819 tests with 12 skipped, and report/code changes were pushed. The FP16 detector drift gate still fails (Python max 0.9114 px; browser threaded WASM 1.3033 px; SwiftShader WebGPU 1.8663 px); WebGPU timings are software-only.
 
 ## Final disposition
 
@@ -242,3 +243,18 @@ The first TypeScript core had left the 36 normalized SH9 values unused in the 10
 - Maximum TypeScript vs PyTorch raw-core vertex error: **0.0000196605 mm**; per-subject maxima are **0.0000191942**, **0.0000196605**, and **0.0000192242 mm**. This passes the `<1e-4 mm` threshold for the raw network forward stage.
 - Raw-core vs Agent 1 final (post-EIV/post-guard) golden mesh RMS is still **1.65507**, **3.93695**, and **2.11894 mm** for the three subjects. That comparison is not the same parity gate: final fixture meshes include EIV calibration and localized zero-flip guard, which are absent from the published browser handoff. Final postprocessed PyTorch-to-TypeScript parity therefore remains unverified.
 - Focused parity test passed **1/1**. The full plain `npx vitest run` passed **819 tests, 12 skipped, 0 failed** across 151 passed and 11 skipped files. Typecheck and build passed; the existing large-chunk advisory remains.
+
+## Threaded WASM capture-worker fix and measured replay (2026-12-30)
+
+The original worker-thread hang came from the LiteRT 2.6.0 Emscripten runtime overriding its saved script URL with `self.location.href` whenever it ran inside a worker. That made pthread workers load the app's `glrLiteRtWorker.js` entry instead of `litert_wasm_threaded_internal.js`. `ensureLiteRtLoaded` now supplies the threaded-runtime URL through `globalThis.__litertThreadMainScriptUrl`, and `copy_litert_wasm.mjs` patches the copied Emscripten worker fallback to honor it. The patch is applied only to the copied runtime in `public/litert/wasm/`; the dependency under `node_modules` is untouched. Before the fix, the capture worker returned no init response and timed out after 45 seconds; after the fix it initialized and returned all five 729-landmark slot results.
+
+A paired Playwright Chromium replay used the same FP16 model (SHA-256 `6975368e9d66e3cd1ef07757759c9de68be87ce807860c0797a9fb49bd7ee57c`), five real image slots, 500 ms simulated spacing, and `crossOriginIsolated === true`. The test host reported 16 logical processors. These are local browser results, not phone timings.
+
+| Capture-worker WASM setting | Init | Warmup inference | Five slot inference samples | Median slot inference | Wait after Photo #5 |
+|---|---:|---:|---|---:|---:|
+| 1 thread | 1,184.20 ms | 321.30 ms | 240.19, 297.65, 246.05, 263.45, 267.21 ms | 263.45 ms | 274.80 ms |
+| 4 threads | 652.90 ms | 169.33 ms | 62.18, 92.17, 63.90, 58.99, 86.68 ms | 63.90 ms | 96.98 ms |
+
+For this five-sample replay, median slot inference improved **4.12x** and the post-Photo-5 queue wait improved **2.83x**. Sample count is five, so no p95 claim is made. The measured wait is only the remaining GLR worker queue drain; it excludes CGF-Net and complete mesh reconstruction. Per-run evidence is in [`worker_pipeline_singlethread_metrics.json`](worker_pipeline_singlethread_metrics.json) and [`worker_pipeline_threaded_metrics.json`](worker_pipeline_threaded_metrics.json); the reproducer is [`worker_pipeline_threaded_probe.mjs`](../../scripts/agent2_fp16_litert/worker_pipeline_threaded_probe.mjs).
+
+After the runtime patch: `npm run typecheck` passed; `npx vitest run src/reconstruct/glrLiteRtBrowser.test.ts` passed **5/5**; `npm run build` passed with the existing large-chunk advisory; exact plain `npx vitest run` passed **151 files, 11 skipped; 819 tests passed, 12 skipped, 0 failed** in **680.28 s**.

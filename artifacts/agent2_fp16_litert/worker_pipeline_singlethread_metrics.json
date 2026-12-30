@@ -1,0 +1,92 @@
+{
+  "measuredUtc": "2026-12-30T12:35:00.911Z",
+  "fiveRealImageSlots": true,
+  "backgroundWorker": true,
+  "modelSha256": "6975368e9d66e3cd1ef07757759c9de68be87ce807860c0797a9fb49bd7ee57c",
+  "backend": "wasm",
+  "initMs": 1184.2049999833107,
+  "warmupMs": 321.2950000166893,
+  "warmWallMs": 338.80000001192093,
+  "slots": 5,
+  "perSlotInferenceMs": [
+    240.1850000023842,
+    297.65000000596046,
+    246.0499999821186,
+    263.44999998807907,
+    267.21000000834465
+  ],
+  "postPhoto5WaitMs": 274.7999999821186,
+  "simulatedCaptureSpacingMs": 500,
+  "wasmThreads": false,
+  "numThreads": 1,
+  "crossOriginIsolated": true,
+  "hardwareConcurrency": 16,
+  "workerMessages": [
+    {
+      "type": "ready",
+      "id": 1,
+      "backend": "wasm"
+    },
+    {
+      "type": "warmed",
+      "id": 2
+    },
+    {
+      "type": "slot-result",
+      "id": 3,
+      "slot": 0,
+      "backend": "wasm",
+      "landmarkCount": 729
+    },
+    {
+      "type": "slot-result",
+      "id": 4,
+      "slot": 1,
+      "backend": "wasm",
+      "landmarkCount": 729
+    },
+    {
+      "type": "slot-result",
+      "id": 5,
+      "slot": 2,
+      "backend": "wasm",
+      "landmarkCount": 729
+    },
+    {
+      "type": "slot-result",
+      "id": 6,
+      "slot": 3,
+      "backend": "wasm",
+      "landmarkCount": 729
+    }
+  ],
+  "workerEvents": [
+    "debug: [vite] connecting...",
+    "debug: [vite] connected.",
+    "warning: The `jspi` option was specified, but the wasm path http://127.0.0.1:5189/litert/wasm/litert_wasm_jspi_internal.js is a full file path. Whether JSPI is available or not will depend on the loaded file. To allow LiteRT.js to load the JSPI wasm file, use a directory path instead of a full file path.",
+    "error: INFO: [environment.cc:36] Creating LiteRT environment with options",
+    "error: WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xf5980, name=WebNN",
+    "error: INFO: [webnn_registry.cc:35] Statically linked WebNN accelerator registered.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xf5a20, name=GPU WebGPU",
+    "error: INFO: [tensor_buffer_registry.cc:42] Same custom tensor buffer handler has already been registered for buffer type WebGpuTexture",
+    "error: INFO: [tensor_buffer_registry.cc:42] Same custom tensor buffer handler has already been registered for buffer type WebGpuTextureFp16",
+    "error: INFO: [gpu_registry.cc:121] Statically linked GPU accelerator registered.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xf5b88, name=CpuAccelerator",
+    "error: INFO: [cpu_registry.cc:73] XNNPACK CPU accelerator registered.",
+    "error: INFO: [gpu_environment.h:155] Created LiteRT GpuEnvironment.",
+    "error: INFO: [environment.cc:47] Adding options to the existing LiteRT environment",
+    "error: INFO: [environment.cc:36] Creating LiteRT environment with options",
+    "error: WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xf5820, name=WebNN",
+    "error: INFO: [webnn_registry.cc:35] Statically linked WebNN accelerator registered.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x10f1df8, name=GPU WebGPU",
+    "error: INFO: [tensor_buffer_registry.cc:42] Same custom tensor buffer handler has already been registered for buffer type WebGpuTexture",
+    "error: INFO: [tensor_buffer_registry.cc:42] Same custom tensor buffer handler has already been registered for buffer type WebGpuTextureFp16",
+    "error: INFO: [gpu_registry.cc:121] Statically linked GPU accelerator registered.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x10f1f60, name=CpuAccelerator",
+    "error: INFO: [cpu_registry.cc:73] XNNPACK CPU accelerator registered.",
+    "error: INFO: [compiled_model.cc:966] Flatbuffer model initialized directly from incoming litert model.",
+    "error: INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+  ]
+}

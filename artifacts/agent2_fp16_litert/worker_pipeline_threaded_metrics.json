@@ -1,0 +1,84 @@
+{
+  "measuredUtc": "2026-12-30T12:35:08.784Z",
+  "fiveRealImageSlots": true,
+  "backgroundWorker": true,
+  "modelSha256": "6975368e9d66e3cd1ef07757759c9de68be87ce807860c0797a9fb49bd7ee57c",
+  "backend": "wasm",
+  "initMs": 652.9000000059605,
+  "warmupMs": 169.3250000178814,
+  "warmWallMs": 173.65999999642372,
+  "slots": 5,
+  "perSlotInferenceMs": [
+    62.179999977350235,
+    92.16999998688698,
+    63.894999980926514,
+    58.99000000953674,
+    86.68000000715256
+  ],
+  "postPhoto5WaitMs": 96.97999998927116,
+  "simulatedCaptureSpacingMs": 500,
+  "wasmThreads": true,
+  "numThreads": 4,
+  "crossOriginIsolated": true,
+  "hardwareConcurrency": 16,
+  "workerMessages": [
+    {
+      "type": "ready",
+      "id": 1,
+      "backend": "wasm"
+    },
+    {
+      "type": "warmed",
+      "id": 2
+    },
+    {
+      "type": "slot-result",
+      "id": 3,
+      "slot": 0,
+      "backend": "wasm",
+      "landmarkCount": 729
+    },
+    {
+      "type": "slot-result",
+      "id": 4,
+      "slot": 1,
+      "backend": "wasm",
+      "landmarkCount": 729
+    },
+    {
+      "type": "slot-result",
+      "id": 5,
+      "slot": 2,
+      "backend": "wasm",
+      "landmarkCount": 729
+    },
+    {
+      "type": "slot-result",
+      "id": 6,
+      "slot": 3,
+      "backend": "wasm",
+      "landmarkCount": 729
+    }
+  ],
+  "workerEvents": [
+    "debug: [vite] connecting...",
+    "debug: [vite] connected.",
+    "warning: The `threads` option was specified, but the wasm path http://127.0.0.1:5189/litert/wasm/litert_wasm_threaded_internal.js is a full file path. Whether threads are available or not will depend on the loaded file. To allow LiteRT.js to load the threaded wasm file, use a directory path instead of a full file path.",
+    "error: INFO: [environment.cc:36] Creating LiteRT environment with options",
+    "error: WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xd5d50, name=GPU WebGPU",
+    "error: INFO: [gpu_registry.cc:121] Statically linked GPU accelerator registered.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xd5f28, name=CpuAccelerator",
+    "error: INFO: [cpu_registry.cc:73] XNNPACK CPU accelerator registered.",
+    "error: INFO: [gpu_environment.h:155] Created LiteRT GpuEnvironment.",
+    "error: INFO: [environment.cc:47] Adding options to the existing LiteRT environment",
+    "error: INFO: [environment.cc:36] Creating LiteRT environment with options",
+    "error: WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xd5c00, name=GPU WebGPU",
+    "error: INFO: [gpu_registry.cc:121] Statically linked GPU accelerator registered.",
+    "error: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x10d22c0, name=CpuAccelerator",
+    "error: INFO: [cpu_registry.cc:73] XNNPACK CPU accelerator registered.",
+    "error: INFO: [compiled_model.cc:966] Flatbuffer model initialized directly from incoming litert model.",
+    "error: INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+  ]
+}

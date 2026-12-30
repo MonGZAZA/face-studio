@@ -68,7 +68,7 @@ if (typeof __filename != "undefined") {
   // Node
   _scriptName = __filename;
 } else if (ENVIRONMENT_IS_WORKER) {
-  _scriptName = self.location.href;
+  _scriptName = globalThis.__litertThreadMainScriptUrl || self.location.href;
 }
 
 // `/` should be present at the end if `scriptDirectory` is not empty
