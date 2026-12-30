@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-31 (workspace local time)  
 **Repository:** `D:\chom\face-studio`, branch `research`, latest committed base `99147d8`  
-**Disposition:** M1 and M2 are not promoted. M1 RDF-232 failed before fold training; M2 completed one five-fold RDF-232 comparison and was rejected. M3 passed synthetic stress/control gates, but its RDF-232 one-shot was stopped at user wrap-up before fold fitting; it produced no scan comparison. No milestone is promoted. M4–M6 were not run.
+**Disposition:** M1 and M2 are not promoted. M1 RDF-232 failed before fold training; M2 completed one five-fold RDF-232 comparison and was rejected. M3 passed synthetic stress/control gates, but its RDF-232 one-shot was stopped at user wrap-up before fold fitting; it produced no scan comparison. M5 compression candidates fail their pixel-precision gates. No candidate is promoted. M4 and M6 remain incomplete.
 
 ## Scope and integrity
 
@@ -46,9 +46,22 @@ The single RDF-232 run opened the development target/fold and supporting caches,
 
 The exact-camera oracle is only an upper bound. Earlier affine and joint bundle attempts were exploratory falsifications. No RGB-off behavior or device runtime was measured.
 
-## M4–M6
+## M4 — single-pass architecture compression (not run; L4 worker unavailable for a valid campaign run)
 
-Not run in this work package. Single-pass architecture compression, GLR model compression, and scan–rescan repeatability remain outstanding.
+- Required target remains a single-pass unified solver under 450 KB, with subject-disjoint train–OOF gap <=0.12 mm and no worse exact 5,023-scan RMS than the declared baseline. No M4 candidate or holdout query was run.
+- The bridge status check at wrap-up reported an idle NVIDIA L4, but its last heartbeat was 2026-12-30T00:27:07Z while the workspace date was 2026-12-31. AGENTS.md requires a recent heartbeat before submitting a high-performance job. I did not submit a job against the stale worker. Resume M4 after the user starts/reconnects the Colab worker and its heartbeat is recent; this is a concrete environment blocker, not evidence that M4 passed.
+
+## M5 — GLR-Small storage compression (one fixed INT8 candidate evaluated; rejected)
+
+- The source is the pinned local GLR-Small FP32 TFLite model (33,359,088 bytes; SHA-256 `3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174`). The one fixed converter stores 237 large constants as symmetric per-channel INT8 and inserts standard CAST+MUL restoration before the original FP32 operators. It uses pure Python FlatBuffers and NumPy; no TensorFlow conversion or parameter sweep.
+- One 10-image, hash-verified RealDenseFace validation comparison produced an **8,805,268-byte (8.40 MiB)** candidate, a **73.6%** raw reduction. Maximum Euclidean landmark drift was **59.9125 px** (target <0.12 px); minimum variance correlation was **0.98886** (target >0.9999). Both accuracy gates failed decisively. Candidate rejected; no retuning.
+- Existing FP16-storage evidence on the same 10-image protocol produced 16,759,932 bytes (15.98 MiB), maximum Euclidean drift **0.91136 px** (target <0.02 px; fail), with minimum variance correlation 0.9999953 (pass). FP16 also fails its precision gate.
+- Timing/complexity: INT8 repack 4.38 s; paired CPU inference 5.13 s for 10 images (about 513 ms/image); GPU VRAM 0 MB; 8,312,888 constant values unchanged in count, stored as INT8 plus per-channel scales; 474 restore operators; browser TypeScript runtime not measured. This artifact tests detector output precision only. Since its 2D gate fails, no 3D RDF evaluation was spent and no 3D parity claim is made.
+- Artifacts: `m5_compression/m5_int8_parity.json`, `m5_compression/glr_head_small_int8_per_channel.tflite`, script `scripts/agent2_meaningful/m5_int8_repack_lab.py`; FP16 comparator `artifacts/agent2_fp16_litert/python_parity.json`.
+
+## M6 — scan–rescan repeatability
+
+Not run yet. Pair-draw subject-level TEM/ICC and a frozen consistency-preserving candidate remain outstanding.
 
 ## M2 — local cross-view occlusion rejection (synthetic and RDF-232 evaluation complete; candidate rejected)
 
@@ -81,3 +94,9 @@ Not run in this work package. Single-pass architecture compression, GLR model co
 - M1 and M3 do not have completed RDF-232 scan comparisons: M1 failed before fitting; M3 was stopped before fold fitting at wrap-up. Their single-use attempts must not be rerun.
 - No candidate passed all requested promotion gates. `has_rgb=0` drift remains unverified for M2/M3; the M2 triple-reference flips were 0/0/0.
 - Across reported experiments, the sealed blind vault was never read.
+
+
+## Latest continuation checkpoint — M4/M5
+
+- The only new M5 run was one predeclared per-channel INT8 storage candidate on the fixed 10-image validation set. It is rejected from its measured >59 px error; no threshold or scale search followed.
+- The M4 high-compute run remains unsubmitted until the required Colab L4 heartbeat is live and recent. The queue reported one existing Agent 3 job; no queue entry was modified.
