@@ -12,7 +12,7 @@
   --fs-hairline: #DFDAD0;
   --fs-ink: #171614;
   --fs-ink-2: #625E56;
-  --fs-ink-3: #8D887E;
+  --fs-ink-3: #706B63;
   --fs-obsidian: #181715;
   --fs-mineral: #1C4D3E;
   --fs-mineral-soft: rgba(28, 77, 62, 0.11);
@@ -36,6 +36,18 @@
   font-family: var(--fs-sans);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+.fs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------------- Whisper-Quiet Top Bar ---------------- */

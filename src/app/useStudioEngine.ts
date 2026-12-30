@@ -36,6 +36,7 @@ import { detectPhoto } from '../scan/photo';
 import { extractPortraitMetrics, type PortraitMetrics } from './measurements';
 import { AutoCaptureGate, sampleCaptureFrame } from '../modules_v2/autoCapture';
 import { reconstructViaV2Worker } from './modulesV2Bridge';
+import { GlrLiteRtWorkerClient } from '../reconstruct/glrLiteRtWorkerClient';
 
 export type AppStage = 'welcome' | 'capture' | 'building' | 'result';
 export type SlotId = BinSide;
@@ -254,6 +255,8 @@ export function useStudioEngine(): UseStudioEngineReturn {
   const burstRef = useRef<BurstMedianBuffer>(new BurstMedianBuffer(5));
   const timerRef = useRef<number | null>(null);
   const leaseRef = useRef<(() => void) | null>(null);
+  const glrProbeRef = useRef<GlrLiteRtWorkerClient | null>(null);
+  const glrCapturedSidesRef = useRef<Set<BinSide>>(new Set());
   const manualSnapRef = useRef(false);
   const finishingRef = useRef(false);
   const thRef = useRef(th);
@@ -363,7 +366,18 @@ export function useStudioEngine(): UseStudioEngineReturn {
     finishingRef.current = true;
     stopCamera();
     const id = ++jobRef.current;
-    void runReconstruction(res, id);
+    const glrProbe = glrProbeRef.current;
+    void (async () => {
+      if (glrProbe) {
+        try {
+          // Photos 1..4 were submitted at capture time; only in-flight slot work remains here.
+          await glrProbe.waitAll();
+        } catch (err) {
+          console.warn('Optional GLR slot probe did not finish; continuing with the production detector.', err);
+        }
+      }
+      await runReconstruction(res, id);
+    })();
   }, [runReconstruction, stopCamera]);
 
   // Camera capture loop while `stage === 'capture'`.
@@ -378,6 +392,8 @@ export function useStudioEngine(): UseStudioEngineReturn {
     const ctrl = new CaptureController();
     ctrl.setGuide({ cx: 0.5, cy: 0.48 + oval.y / 100, w: 0.5 * oval.s, h: 0.68 * oval.s });
     ctrlRef.current = ctrl;
+    const glrProbeEnabled = new URLSearchParams(window.location.search).get('glr-probe') === '1';
+    glrCapturedSidesRef.current.clear();
     setCapture({
       ready: false,
       cameraError: null,
@@ -414,6 +430,19 @@ export function useStudioEngine(): UseStudioEngineReturn {
         const release = leaseVideo();
         leaseRef.current = release;
         await acquireVideo();
+        if (!alive) return;
+        if (glrProbeEnabled) {
+          const glrProbe = new GlrLiteRtWorkerClient({ wasmPath: publicUrl('litert/wasm/'), modelUrl: publicUrl('models/glr_head_small_fp16.tflite'), wasmThreads: false, numThreads: 1 });
+          glrProbeRef.current = glrProbe;
+          try {
+            await glrProbe.ready;
+            await glrProbe.warmup();
+          } catch (err) {
+            console.warn('Optional GLR worker failed to initialize; continuing with the production detector.', err);
+            glrProbe.dispose();
+            if (glrProbeRef.current === glrProbe) glrProbeRef.current = null;
+          }
+        }
         if (!alive) return;
         setCapture((c) => ({ ...c, ready: true, hint: thRef.current ? 'มองตรงเข้าหากล้อง' : 'Look straight ahead' }));
 
@@ -469,6 +498,22 @@ export function useStudioEngine(): UseStudioEngineReturn {
             },
             () => grabThumb(v),
           );
+
+          if (glrProbeEnabled && status.capturedBin && glrProbeRef.current) {
+            const side = status.bins.find((bin) => bin.id === status.capturedBin)?.side;
+            const captured = ctrl.views().find((view) => view.id.startsWith(`${status.capturedBin}-`));
+            if (side && captured && !glrCapturedSidesRef.current.has(side)) {
+              glrCapturedSidesRef.current.add(side);
+              const points = new Float64Array(478 * 2);
+              for (let i = 0; i < 478; i++) {
+                points[i * 2] = captured.landmarks[i * 3]! * captured.image.width;
+                points[i * 2 + 1] = captured.landmarks[i * 3 + 1]! * captured.image.height;
+              }
+              const slotIndex = ANGLE_SLOTS.findIndex((slot) => slot.id === side);
+              void glrProbeRef.current.onPhotoSlotCaptured(slotIndex, captured.image.data, captured.image.width, captured.image.height, points)
+                .catch((err) => console.warn(`Optional GLR slot ${side} failed.`, err));
+            }
+          }
 
           if (autoSnapRef.current && smoothedLandmarks && !tooClose) {
             try {
@@ -551,6 +596,8 @@ export function useStudioEngine(): UseStudioEngineReturn {
     return () => {
       alive = false;
       stopCamera();
+      glrProbeRef.current?.dispose();
+      glrProbeRef.current = null;
     };
   }, [stage, stopCamera, finishWithController]);
 
@@ -588,6 +635,7 @@ export function useStudioEngine(): UseStudioEngineReturn {
     const ctrl = ctrlRef.current;
     if (!ctrl) return;
     ctrl.clearSide(slot);
+    glrCapturedSidesRef.current.delete(slot);
     setCapture((prev) => {
       const nextThumbs = { ...prev.slotThumbs };
       delete nextThumbs[slot];

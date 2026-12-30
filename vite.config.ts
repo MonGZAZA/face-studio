@@ -6,7 +6,21 @@ export default defineConfig(() => ({
   // BASE_PATH=/face-studio/ for GitHub Pages (.github/workflows/pages.yml); '/' everywhere else. Public files go through src/basePath.ts.
   base: process.env.BASE_PATH || '/',
   plugins: [react()],
-  server: { port: 5173 },
+  server: {
+    port: 5173,
+    headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Embedder-Policy': 'require-corp',
+      'Cross-Origin-Resource-Policy': 'same-origin',
+    },
+  },
+  preview: {
+    headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Embedder-Policy': 'require-corp',
+      'Cross-Origin-Resource-Policy': 'same-origin',
+    },
+  },
   build: {
     // The only chunk over 500 kB is three.js itself (~540 kB minified, ~133 kB gzip). It is
     // lazy-loaded with the studio and prefetched on the welcome screen, so it is not a real problem.

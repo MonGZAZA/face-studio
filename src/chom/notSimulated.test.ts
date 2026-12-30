@@ -10,7 +10,7 @@ afterAll(() => setLang('en'));
 
 describe('procedures the editor cannot show', () => {
   it('are listed in the procedures panel', () => {
-    const tsx = readFileSync(new URL('../studio/chomPanels.tsx', import.meta.url), 'utf8');
+    const tsx = readFileSync(new URL('../app/StudioWorkspace.tsx', import.meta.url), 'utf8');
     expect(tsx).toContain('NOT_SIMULATED.map');
   });
   it('every name and reason has a Thai translation', () => {

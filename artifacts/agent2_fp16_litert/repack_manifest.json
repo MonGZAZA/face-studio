@@ -1,0 +1,3416 @@
+{
+  "start_utc": "2026-12-30T07:20:59.483061+00:00",
+  "end_utc": "2026-12-30T07:21:08.063837+00:00",
+  "input": "D:\\chom\\face-studio\\artifacts\\agent2_fp16_litert\\weights\\glr_head_small_fp32.tflite",
+  "output": "D:\\chom\\face-studio\\public\\models\\glr_head_small_fp16.tflite",
+  "input_bytes": 33359088,
+  "output_bytes": 16759932,
+  "raw_reduction_fraction": 0.49759022189095814,
+  "input_sha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174",
+  "output_sha256": "6975368e9d66e3cd1ef07757759c9de68be87ce807860c0797a9fb49bd7ee57c",
+  "schema_version": 3,
+  "subgraphs": 1,
+  "selected_constants": 237,
+  "converted_fp32_bytes": 33251552,
+  "converted_fp16_bytes": 16625776,
+  "dequantize_ops_inserted": 237,
+  "operator_code_index": 23,
+  "runtime_compute_type": "FP32 (constant tensors stored FP16 and expanded by standard DEQUANTIZE)",
+  "constants": [
+    {
+      "subgraph": 0,
+      "tensor": 6,
+      "fp16_tensor": 898,
+      "old_buffer": 7,
+      "fp16_buffer": 902,
+      "shape": [
+        4,
+        729,
+        64
+      ],
+      "bytes_fp32": 746496,
+      "bytes_fp16": 373248,
+      "name": "b't_6'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 15,
+      "fp16_tensor": 899,
+      "old_buffer": 16,
+      "fp16_buffer": 903,
+      "shape": [
+        4,
+        2,
+        64
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_15'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 24,
+      "fp16_tensor": 900,
+      "old_buffer": 25,
+      "fp16_buffer": 904,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_24'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 25,
+      "fp16_tensor": 901,
+      "old_buffer": 26,
+      "fp16_buffer": 905,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_25'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 26,
+      "fp16_tensor": 902,
+      "old_buffer": 27,
+      "fp16_buffer": 906,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_26'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 27,
+      "fp16_tensor": 903,
+      "old_buffer": 28,
+      "fp16_buffer": 907,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_27'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 28,
+      "fp16_tensor": 904,
+      "old_buffer": 29,
+      "fp16_buffer": 908,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_28'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 29,
+      "fp16_tensor": 905,
+      "old_buffer": 30,
+      "fp16_buffer": 909,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_29'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 30,
+      "fp16_tensor": 906,
+      "old_buffer": 31,
+      "fp16_buffer": 910,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_30'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 31,
+      "fp16_tensor": 907,
+      "old_buffer": 32,
+      "fp16_buffer": 911,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_31'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 32,
+      "fp16_tensor": 908,
+      "old_buffer": 33,
+      "fp16_buffer": 912,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_32'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 33,
+      "fp16_tensor": 909,
+      "old_buffer": 34,
+      "fp16_buffer": 913,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_33'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 35,
+      "fp16_tensor": 910,
+      "old_buffer": 36,
+      "fp16_buffer": 914,
+      "shape": [
+        192,
+        256
+      ],
+      "bytes_fp32": 196608,
+      "bytes_fp16": 98304,
+      "name": "b't_35'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 37,
+      "fp16_tensor": 911,
+      "old_buffer": 38,
+      "fp16_buffer": 915,
+      "shape": [
+        192,
+        256
+      ],
+      "bytes_fp32": 196608,
+      "bytes_fp16": 98304,
+      "name": "b't_37'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 40,
+      "fp16_tensor": 912,
+      "old_buffer": 41,
+      "fp16_buffer": 916,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_40'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 41,
+      "fp16_tensor": 913,
+      "old_buffer": 42,
+      "fp16_buffer": 917,
+      "shape": [
+        512
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_41'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 42,
+      "fp16_tensor": 914,
+      "old_buffer": 43,
+      "fp16_buffer": 918,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_42'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 43,
+      "fp16_tensor": 915,
+      "old_buffer": 44,
+      "fp16_buffer": 919,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_43'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 44,
+      "fp16_tensor": 916,
+      "old_buffer": 45,
+      "fp16_buffer": 920,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_44'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 46,
+      "fp16_tensor": 917,
+      "old_buffer": 47,
+      "fp16_buffer": 921,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_46'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 47,
+      "fp16_tensor": 918,
+      "old_buffer": 48,
+      "fp16_buffer": 922,
+      "shape": [
+        512
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_47'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 48,
+      "fp16_tensor": 919,
+      "old_buffer": 49,
+      "fp16_buffer": 923,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_48'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 49,
+      "fp16_tensor": 920,
+      "old_buffer": 50,
+      "fp16_buffer": 924,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_49'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 50,
+      "fp16_tensor": 921,
+      "old_buffer": 51,
+      "fp16_buffer": 925,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_50'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 52,
+      "fp16_tensor": 922,
+      "old_buffer": 53,
+      "fp16_buffer": 926,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_52'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 53,
+      "fp16_tensor": 923,
+      "old_buffer": 54,
+      "fp16_buffer": 927,
+      "shape": [
+        512
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_53'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 54,
+      "fp16_tensor": 924,
+      "old_buffer": 55,
+      "fp16_buffer": 928,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_54'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 55,
+      "fp16_tensor": 925,
+      "old_buffer": 56,
+      "fp16_buffer": 929,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_55'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 56,
+      "fp16_tensor": 926,
+      "old_buffer": 57,
+      "fp16_buffer": 930,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_56'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 58,
+      "fp16_tensor": 927,
+      "old_buffer": 59,
+      "fp16_buffer": 931,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_58'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 59,
+      "fp16_tensor": 928,
+      "old_buffer": 60,
+      "fp16_buffer": 932,
+      "shape": [
+        512
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_59'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 60,
+      "fp16_tensor": 929,
+      "old_buffer": 61,
+      "fp16_buffer": 933,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_60'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 61,
+      "fp16_tensor": 930,
+      "old_buffer": 62,
+      "fp16_buffer": 934,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_61'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 62,
+      "fp16_tensor": 931,
+      "old_buffer": 63,
+      "fp16_buffer": 935,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_62'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 63,
+      "fp16_tensor": 932,
+      "old_buffer": 64,
+      "fp16_buffer": 936,
+      "shape": [
+        512
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_63'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 64,
+      "fp16_tensor": 933,
+      "old_buffer": 65,
+      "fp16_buffer": 937,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_64'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 65,
+      "fp16_tensor": 934,
+      "old_buffer": 66,
+      "fp16_buffer": 938,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_65'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 66,
+      "fp16_tensor": 935,
+      "old_buffer": 67,
+      "fp16_buffer": 939,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_66'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 67,
+      "fp16_tensor": 936,
+      "old_buffer": 68,
+      "fp16_buffer": 940,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_67'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 68,
+      "fp16_tensor": 937,
+      "old_buffer": 69,
+      "fp16_buffer": 941,
+      "shape": [
+        512
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_68'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 69,
+      "fp16_tensor": 938,
+      "old_buffer": 70,
+      "fp16_buffer": 942,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_69'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 70,
+      "fp16_tensor": 939,
+      "old_buffer": 71,
+      "fp16_buffer": 943,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_70'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 71,
+      "fp16_tensor": 940,
+      "old_buffer": 72,
+      "fp16_buffer": 944,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_71'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 72,
+      "fp16_tensor": 941,
+      "old_buffer": 73,
+      "fp16_buffer": 945,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_72'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 73,
+      "fp16_tensor": 942,
+      "old_buffer": 74,
+      "fp16_buffer": 946,
+      "shape": [
+        512
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_73'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 74,
+      "fp16_tensor": 943,
+      "old_buffer": 75,
+      "fp16_buffer": 947,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_74'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 75,
+      "fp16_tensor": 944,
+      "old_buffer": 76,
+      "fp16_buffer": 948,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_75'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 76,
+      "fp16_tensor": 945,
+      "old_buffer": 77,
+      "fp16_buffer": 949,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_76'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 77,
+      "fp16_tensor": 946,
+      "old_buffer": 78,
+      "fp16_buffer": 950,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_77'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 78,
+      "fp16_tensor": 947,
+      "old_buffer": 79,
+      "fp16_buffer": 951,
+      "shape": [
+        1024
+      ],
+      "bytes_fp32": 4096,
+      "bytes_fp16": 2048,
+      "name": "b't_78'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 79,
+      "fp16_tensor": 948,
+      "old_buffer": 80,
+      "fp16_buffer": 952,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_79'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 80,
+      "fp16_tensor": 949,
+      "old_buffer": 81,
+      "fp16_buffer": 953,
+      "shape": [
+        768
+      ],
+      "bytes_fp32": 3072,
+      "bytes_fp16": 1536,
+      "name": "b't_80'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 82,
+      "fp16_tensor": 950,
+      "old_buffer": 83,
+      "fp16_buffer": 954,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_82'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 83,
+      "fp16_tensor": 951,
+      "old_buffer": 84,
+      "fp16_buffer": 955,
+      "shape": [
+        1024
+      ],
+      "bytes_fp32": 4096,
+      "bytes_fp16": 2048,
+      "name": "b't_83'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 84,
+      "fp16_tensor": 952,
+      "old_buffer": 85,
+      "fp16_buffer": 956,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_84'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 85,
+      "fp16_tensor": 953,
+      "old_buffer": 86,
+      "fp16_buffer": 957,
+      "shape": [
+        768
+      ],
+      "bytes_fp32": 3072,
+      "bytes_fp16": 1536,
+      "name": "b't_85'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 87,
+      "fp16_tensor": 954,
+      "old_buffer": 88,
+      "fp16_buffer": 958,
+      "shape": [
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_87'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 88,
+      "fp16_tensor": 955,
+      "old_buffer": 89,
+      "fp16_buffer": 959,
+      "shape": [
+        2,
+        256
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_88'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 89,
+      "fp16_tensor": 956,
+      "old_buffer": 90,
+      "fp16_buffer": 960,
+      "shape": [
+        256,
+        512
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_89'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 90,
+      "fp16_tensor": 957,
+      "old_buffer": 91,
+      "fp16_buffer": 961,
+      "shape": [
+        512,
+        256
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_90'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 91,
+      "fp16_tensor": 958,
+      "old_buffer": 92,
+      "fp16_buffer": 962,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_91'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 92,
+      "fp16_tensor": 959,
+      "old_buffer": 93,
+      "fp16_buffer": 963,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_92'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 93,
+      "fp16_tensor": 960,
+      "old_buffer": 94,
+      "fp16_buffer": 964,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_93'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 94,
+      "fp16_tensor": 961,
+      "old_buffer": 95,
+      "fp16_buffer": 965,
+      "shape": [
+        2,
+        256
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_94'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 95,
+      "fp16_tensor": 962,
+      "old_buffer": 96,
+      "fp16_buffer": 966,
+      "shape": [
+        256,
+        512
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_95'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 96,
+      "fp16_tensor": 963,
+      "old_buffer": 97,
+      "fp16_buffer": 967,
+      "shape": [
+        512,
+        256
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_96'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 97,
+      "fp16_tensor": 964,
+      "old_buffer": 98,
+      "fp16_buffer": 968,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_97'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 98,
+      "fp16_tensor": 965,
+      "old_buffer": 99,
+      "fp16_buffer": 969,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_98'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 99,
+      "fp16_tensor": 966,
+      "old_buffer": 100,
+      "fp16_buffer": 970,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_99'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 100,
+      "fp16_tensor": 967,
+      "old_buffer": 101,
+      "fp16_buffer": 971,
+      "shape": [
+        2,
+        256
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_100'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 101,
+      "fp16_tensor": 968,
+      "old_buffer": 102,
+      "fp16_buffer": 972,
+      "shape": [
+        256,
+        512
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_101'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 102,
+      "fp16_tensor": 969,
+      "old_buffer": 103,
+      "fp16_buffer": 973,
+      "shape": [
+        512,
+        256
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_102'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 103,
+      "fp16_tensor": 970,
+      "old_buffer": 104,
+      "fp16_buffer": 974,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_103'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 104,
+      "fp16_tensor": 971,
+      "old_buffer": 105,
+      "fp16_buffer": 975,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_104'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 105,
+      "fp16_tensor": 972,
+      "old_buffer": 106,
+      "fp16_buffer": 976,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_105'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 106,
+      "fp16_tensor": 973,
+      "old_buffer": 107,
+      "fp16_buffer": 977,
+      "shape": [
+        2,
+        256
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_106'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 107,
+      "fp16_tensor": 974,
+      "old_buffer": 108,
+      "fp16_buffer": 978,
+      "shape": [
+        256,
+        512
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_107'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 108,
+      "fp16_tensor": 975,
+      "old_buffer": 109,
+      "fp16_buffer": 979,
+      "shape": [
+        512,
+        256
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_108'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 109,
+      "fp16_tensor": 976,
+      "old_buffer": 110,
+      "fp16_buffer": 980,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_109'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 110,
+      "fp16_tensor": 977,
+      "old_buffer": 111,
+      "fp16_buffer": 981,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_110'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 111,
+      "fp16_tensor": 978,
+      "old_buffer": 112,
+      "fp16_buffer": 982,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_111'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 112,
+      "fp16_tensor": 979,
+      "old_buffer": 113,
+      "fp16_buffer": 983,
+      "shape": [
+        256,
+        512
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_112'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 113,
+      "fp16_tensor": 980,
+      "old_buffer": 114,
+      "fp16_buffer": 984,
+      "shape": [
+        512,
+        256
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_113'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 114,
+      "fp16_tensor": 981,
+      "old_buffer": 115,
+      "fp16_buffer": 985,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_114'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 115,
+      "fp16_tensor": 982,
+      "old_buffer": 116,
+      "fp16_buffer": 986,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_115'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 116,
+      "fp16_tensor": 983,
+      "old_buffer": 117,
+      "fp16_buffer": 987,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_116'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 117,
+      "fp16_tensor": 984,
+      "old_buffer": 118,
+      "fp16_buffer": 988,
+      "shape": [
+        256,
+        512
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_117'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 118,
+      "fp16_tensor": 985,
+      "old_buffer": 119,
+      "fp16_buffer": 989,
+      "shape": [
+        512,
+        256
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_118'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 119,
+      "fp16_tensor": 986,
+      "old_buffer": 120,
+      "fp16_buffer": 990,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_119'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 120,
+      "fp16_tensor": 987,
+      "old_buffer": 121,
+      "fp16_buffer": 991,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_120'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 121,
+      "fp16_tensor": 988,
+      "old_buffer": 122,
+      "fp16_buffer": 992,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_121'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 122,
+      "fp16_tensor": 989,
+      "old_buffer": 123,
+      "fp16_buffer": 993,
+      "shape": [
+        256,
+        512
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_122'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 123,
+      "fp16_tensor": 990,
+      "old_buffer": 124,
+      "fp16_buffer": 994,
+      "shape": [
+        512,
+        256
+      ],
+      "bytes_fp32": 524288,
+      "bytes_fp16": 262144,
+      "name": "b't_123'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 124,
+      "fp16_tensor": 991,
+      "old_buffer": 125,
+      "fp16_buffer": 995,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_124'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 125,
+      "fp16_tensor": 992,
+      "old_buffer": 126,
+      "fp16_buffer": 996,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_125'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 126,
+      "fp16_tensor": 993,
+      "old_buffer": 127,
+      "fp16_buffer": 997,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_126'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 127,
+      "fp16_tensor": 994,
+      "old_buffer": 128,
+      "fp16_buffer": 998,
+      "shape": [
+        256,
+        256
+      ],
+      "bytes_fp32": 262144,
+      "bytes_fp16": 131072,
+      "name": "b't_127'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 128,
+      "fp16_tensor": 995,
+      "old_buffer": 129,
+      "fp16_buffer": 999,
+      "shape": [
+        256,
+        1024
+      ],
+      "bytes_fp32": 1048576,
+      "bytes_fp16": 524288,
+      "name": "b't_128'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 129,
+      "fp16_tensor": 996,
+      "old_buffer": 130,
+      "fp16_buffer": 1000,
+      "shape": [
+        1024,
+        256
+      ],
+      "bytes_fp32": 1048576,
+      "bytes_fp16": 524288,
+      "name": "b't_129'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 130,
+      "fp16_tensor": 997,
+      "old_buffer": 131,
+      "fp16_buffer": 1001,
+      "shape": [
+        256,
+        768
+      ],
+      "bytes_fp32": 786432,
+      "bytes_fp16": 393216,
+      "name": "b't_130'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 131,
+      "fp16_tensor": 998,
+      "old_buffer": 132,
+      "fp16_buffer": 1002,
+      "shape": [
+        768,
+        256
+      ],
+      "bytes_fp32": 786432,
+      "bytes_fp16": 393216,
+      "name": "b't_131'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 132,
+      "fp16_tensor": 999,
+      "old_buffer": 133,
+      "fp16_buffer": 1003,
+      "shape": [
+        192,
+        256
+      ],
+      "bytes_fp32": 196608,
+      "bytes_fp16": 98304,
+      "name": "b't_132'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 133,
+      "fp16_tensor": 1000,
+      "old_buffer": 134,
+      "fp16_buffer": 1004,
+      "shape": [
+        256,
+        1024
+      ],
+      "bytes_fp32": 1048576,
+      "bytes_fp16": 524288,
+      "name": "b't_133'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 134,
+      "fp16_tensor": 1001,
+      "old_buffer": 135,
+      "fp16_buffer": 1005,
+      "shape": [
+        1024,
+        256
+      ],
+      "bytes_fp32": 1048576,
+      "bytes_fp16": 524288,
+      "name": "b't_134'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 135,
+      "fp16_tensor": 1002,
+      "old_buffer": 136,
+      "fp16_buffer": 1006,
+      "shape": [
+        256,
+        768
+      ],
+      "bytes_fp32": 786432,
+      "bytes_fp16": 393216,
+      "name": "b't_135'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 136,
+      "fp16_tensor": 1003,
+      "old_buffer": 137,
+      "fp16_buffer": 1007,
+      "shape": [
+        768,
+        256
+      ],
+      "bytes_fp32": 786432,
+      "bytes_fp16": 393216,
+      "name": "b't_136'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 137,
+      "fp16_tensor": 1004,
+      "old_buffer": 138,
+      "fp16_buffer": 1008,
+      "shape": [
+        192,
+        256
+      ],
+      "bytes_fp32": 196608,
+      "bytes_fp16": 98304,
+      "name": "b't_137'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 139,
+      "fp16_tensor": 1005,
+      "old_buffer": 140,
+      "fp16_buffer": 1009,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_139'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 140,
+      "fp16_tensor": 1006,
+      "old_buffer": 141,
+      "fp16_buffer": 1010,
+      "shape": [
+        768
+      ],
+      "bytes_fp32": 3072,
+      "bytes_fp16": 1536,
+      "name": "b't_140'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 141,
+      "fp16_tensor": 1007,
+      "old_buffer": 142,
+      "fp16_buffer": 1011,
+      "shape": [
+        768
+      ],
+      "bytes_fp32": 3072,
+      "bytes_fp16": 1536,
+      "name": "b't_141'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 142,
+      "fp16_tensor": 1008,
+      "old_buffer": 143,
+      "fp16_buffer": 1012,
+      "shape": [
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_142'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 143,
+      "fp16_tensor": 1009,
+      "old_buffer": 144,
+      "fp16_buffer": 1013,
+      "shape": [
+        800
+      ],
+      "bytes_fp32": 3200,
+      "bytes_fp16": 1600,
+      "name": "b't_143'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 144,
+      "fp16_tensor": 1010,
+      "old_buffer": 145,
+      "fp16_buffer": 1014,
+      "shape": [
+        800
+      ],
+      "bytes_fp32": 3200,
+      "bytes_fp16": 1600,
+      "name": "b't_144'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 146,
+      "fp16_tensor": 1011,
+      "old_buffer": 147,
+      "fp16_buffer": 1015,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_146'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 147,
+      "fp16_tensor": 1012,
+      "old_buffer": 148,
+      "fp16_buffer": 1016,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_147'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 149,
+      "fp16_tensor": 1013,
+      "old_buffer": 150,
+      "fp16_buffer": 1017,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_149'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 150,
+      "fp16_tensor": 1014,
+      "old_buffer": 151,
+      "fp16_buffer": 1018,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_150'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 152,
+      "fp16_tensor": 1015,
+      "old_buffer": 153,
+      "fp16_buffer": 1019,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_152'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 153,
+      "fp16_tensor": 1016,
+      "old_buffer": 154,
+      "fp16_buffer": 1020,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_153'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 155,
+      "fp16_tensor": 1017,
+      "old_buffer": 156,
+      "fp16_buffer": 1021,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_155'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 156,
+      "fp16_tensor": 1018,
+      "old_buffer": 157,
+      "fp16_buffer": 1022,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_156'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 158,
+      "fp16_tensor": 1019,
+      "old_buffer": 159,
+      "fp16_buffer": 1023,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_158'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 159,
+      "fp16_tensor": 1020,
+      "old_buffer": 160,
+      "fp16_buffer": 1024,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_159'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 161,
+      "fp16_tensor": 1021,
+      "old_buffer": 162,
+      "fp16_buffer": 1025,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_161'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 162,
+      "fp16_tensor": 1022,
+      "old_buffer": 163,
+      "fp16_buffer": 1026,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_162'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 164,
+      "fp16_tensor": 1023,
+      "old_buffer": 165,
+      "fp16_buffer": 1027,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_164'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 165,
+      "fp16_tensor": 1024,
+      "old_buffer": 166,
+      "fp16_buffer": 1028,
+      "shape": [
+        480
+      ],
+      "bytes_fp32": 1920,
+      "bytes_fp16": 960,
+      "name": "b't_165'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 167,
+      "fp16_tensor": 1025,
+      "old_buffer": 168,
+      "fp16_buffer": 1029,
+      "shape": [
+        768
+      ],
+      "bytes_fp32": 3072,
+      "bytes_fp16": 1536,
+      "name": "b't_167'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 168,
+      "fp16_tensor": 1026,
+      "old_buffer": 169,
+      "fp16_buffer": 1030,
+      "shape": [
+        768
+      ],
+      "bytes_fp32": 3072,
+      "bytes_fp16": 1536,
+      "name": "b't_168'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 170,
+      "fp16_tensor": 1027,
+      "old_buffer": 171,
+      "fp16_buffer": 1031,
+      "shape": [
+        288
+      ],
+      "bytes_fp32": 1152,
+      "bytes_fp16": 576,
+      "name": "b't_170'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 171,
+      "fp16_tensor": 1028,
+      "old_buffer": 172,
+      "fp16_buffer": 1032,
+      "shape": [
+        288
+      ],
+      "bytes_fp32": 1152,
+      "bytes_fp16": 576,
+      "name": "b't_171'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 173,
+      "fp16_tensor": 1029,
+      "old_buffer": 174,
+      "fp16_buffer": 1033,
+      "shape": [
+        288
+      ],
+      "bytes_fp32": 1152,
+      "bytes_fp16": 576,
+      "name": "b't_173'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 174,
+      "fp16_tensor": 1030,
+      "old_buffer": 175,
+      "fp16_buffer": 1034,
+      "shape": [
+        288
+      ],
+      "bytes_fp32": 1152,
+      "bytes_fp16": 576,
+      "name": "b't_174'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 176,
+      "fp16_tensor": 1031,
+      "old_buffer": 177,
+      "fp16_buffer": 1035,
+      "shape": [
+        288
+      ],
+      "bytes_fp32": 1152,
+      "bytes_fp16": 576,
+      "name": "b't_176'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 177,
+      "fp16_tensor": 1032,
+      "old_buffer": 178,
+      "fp16_buffer": 1036,
+      "shape": [
+        288
+      ],
+      "bytes_fp32": 1152,
+      "bytes_fp16": 576,
+      "name": "b't_177'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 187,
+      "fp16_tensor": 1033,
+      "old_buffer": 188,
+      "fp16_buffer": 1037,
+      "shape": [
+        32,
+        3,
+        3,
+        3
+      ],
+      "bytes_fp32": 3456,
+      "bytes_fp16": 1728,
+      "name": "b't_187'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 188,
+      "fp16_tensor": 1034,
+      "old_buffer": 189,
+      "fp16_buffer": 1038,
+      "shape": [
+        256,
+        1,
+        1,
+        768
+      ],
+      "bytes_fp32": 786432,
+      "bytes_fp16": 393216,
+      "name": "b't_188'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 189,
+      "fp16_tensor": 1035,
+      "old_buffer": 190,
+      "fp16_buffer": 1039,
+      "shape": [
+        1,
+        3,
+        3,
+        768
+      ],
+      "bytes_fp32": 27648,
+      "bytes_fp16": 13824,
+      "name": "b't_189'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 190,
+      "fp16_tensor": 1036,
+      "old_buffer": 191,
+      "fp16_buffer": 1040,
+      "shape": [
+        768,
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 786432,
+      "bytes_fp16": 393216,
+      "name": "b't_190'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 191,
+      "fp16_tensor": 1037,
+      "old_buffer": 192,
+      "fp16_buffer": 1041,
+      "shape": [
+        256,
+        1,
+        1,
+        800
+      ],
+      "bytes_fp32": 819200,
+      "bytes_fp16": 409600,
+      "name": "b't_191'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 192,
+      "fp16_tensor": 1038,
+      "old_buffer": 193,
+      "fp16_buffer": 1042,
+      "shape": [
+        1,
+        3,
+        3,
+        800
+      ],
+      "bytes_fp32": 28800,
+      "bytes_fp16": 14400,
+      "name": "b't_192'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 193,
+      "fp16_tensor": 1039,
+      "old_buffer": 194,
+      "fp16_buffer": 1043,
+      "shape": [
+        800,
+        1,
+        1,
+        160
+      ],
+      "bytes_fp32": 512000,
+      "bytes_fp16": 256000,
+      "name": "b't_193'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 194,
+      "fp16_tensor": 1040,
+      "old_buffer": 195,
+      "fp16_buffer": 1044,
+      "shape": [
+        160,
+        1,
+        1,
+        480
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_194'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 195,
+      "fp16_tensor": 1041,
+      "old_buffer": 196,
+      "fp16_buffer": 1045,
+      "shape": [
+        1,
+        3,
+        3,
+        480
+      ],
+      "bytes_fp32": 17280,
+      "bytes_fp16": 8640,
+      "name": "b't_195'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 196,
+      "fp16_tensor": 1042,
+      "old_buffer": 197,
+      "fp16_buffer": 1046,
+      "shape": [
+        480,
+        1,
+        1,
+        160
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_196'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 197,
+      "fp16_tensor": 1043,
+      "old_buffer": 198,
+      "fp16_buffer": 1047,
+      "shape": [
+        160,
+        1,
+        1,
+        480
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_197'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 198,
+      "fp16_tensor": 1044,
+      "old_buffer": 199,
+      "fp16_buffer": 1048,
+      "shape": [
+        1,
+        3,
+        3,
+        480
+      ],
+      "bytes_fp32": 17280,
+      "bytes_fp16": 8640,
+      "name": "b't_198'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 199,
+      "fp16_tensor": 1045,
+      "old_buffer": 200,
+      "fp16_buffer": 1049,
+      "shape": [
+        480,
+        1,
+        1,
+        160
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_199'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 200,
+      "fp16_tensor": 1046,
+      "old_buffer": 201,
+      "fp16_buffer": 1050,
+      "shape": [
+        160,
+        1,
+        1,
+        480
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_200'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 201,
+      "fp16_tensor": 1047,
+      "old_buffer": 202,
+      "fp16_buffer": 1051,
+      "shape": [
+        1,
+        3,
+        3,
+        480
+      ],
+      "bytes_fp32": 17280,
+      "bytes_fp16": 8640,
+      "name": "b't_201'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 202,
+      "fp16_tensor": 1048,
+      "old_buffer": 203,
+      "fp16_buffer": 1052,
+      "shape": [
+        480,
+        1,
+        1,
+        160
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_202'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 203,
+      "fp16_tensor": 1049,
+      "old_buffer": 204,
+      "fp16_buffer": 1053,
+      "shape": [
+        160,
+        1,
+        1,
+        480
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_203'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 204,
+      "fp16_tensor": 1050,
+      "old_buffer": 205,
+      "fp16_buffer": 1054,
+      "shape": [
+        1,
+        3,
+        3,
+        480
+      ],
+      "bytes_fp32": 17280,
+      "bytes_fp16": 8640,
+      "name": "b't_204'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 205,
+      "fp16_tensor": 1051,
+      "old_buffer": 206,
+      "fp16_buffer": 1055,
+      "shape": [
+        480,
+        1,
+        1,
+        160
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_205'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 206,
+      "fp16_tensor": 1052,
+      "old_buffer": 207,
+      "fp16_buffer": 1056,
+      "shape": [
+        160,
+        1,
+        1,
+        480
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_206'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 207,
+      "fp16_tensor": 1053,
+      "old_buffer": 208,
+      "fp16_buffer": 1057,
+      "shape": [
+        1,
+        3,
+        3,
+        480
+      ],
+      "bytes_fp32": 17280,
+      "bytes_fp16": 8640,
+      "name": "b't_207'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 208,
+      "fp16_tensor": 1054,
+      "old_buffer": 209,
+      "fp16_buffer": 1058,
+      "shape": [
+        480,
+        1,
+        1,
+        160
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_208'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 209,
+      "fp16_tensor": 1055,
+      "old_buffer": 210,
+      "fp16_buffer": 1059,
+      "shape": [
+        160,
+        1,
+        1,
+        480
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_209'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 210,
+      "fp16_tensor": 1056,
+      "old_buffer": 211,
+      "fp16_buffer": 1060,
+      "shape": [
+        1,
+        3,
+        3,
+        480
+      ],
+      "bytes_fp32": 17280,
+      "bytes_fp16": 8640,
+      "name": "b't_210'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 211,
+      "fp16_tensor": 1057,
+      "old_buffer": 212,
+      "fp16_buffer": 1061,
+      "shape": [
+        480,
+        1,
+        1,
+        160
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_211'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 212,
+      "fp16_tensor": 1058,
+      "old_buffer": 213,
+      "fp16_buffer": 1062,
+      "shape": [
+        160,
+        1,
+        1,
+        480
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_212'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 213,
+      "fp16_tensor": 1059,
+      "old_buffer": 214,
+      "fp16_buffer": 1063,
+      "shape": [
+        1,
+        3,
+        3,
+        480
+      ],
+      "bytes_fp32": 17280,
+      "bytes_fp16": 8640,
+      "name": "b't_213'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 214,
+      "fp16_tensor": 1060,
+      "old_buffer": 215,
+      "fp16_buffer": 1064,
+      "shape": [
+        480,
+        1,
+        1,
+        160
+      ],
+      "bytes_fp32": 307200,
+      "bytes_fp16": 153600,
+      "name": "b't_214'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 215,
+      "fp16_tensor": 1061,
+      "old_buffer": 216,
+      "fp16_buffer": 1065,
+      "shape": [
+        160,
+        1,
+        1,
+        768
+      ],
+      "bytes_fp32": 491520,
+      "bytes_fp16": 245760,
+      "name": "b't_215'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 216,
+      "fp16_tensor": 1062,
+      "old_buffer": 217,
+      "fp16_buffer": 1066,
+      "shape": [
+        1,
+        3,
+        3,
+        768
+      ],
+      "bytes_fp32": 27648,
+      "bytes_fp16": 13824,
+      "name": "b't_216'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 217,
+      "fp16_tensor": 1063,
+      "old_buffer": 218,
+      "fp16_buffer": 1067,
+      "shape": [
+        768,
+        1,
+        1,
+        96
+      ],
+      "bytes_fp32": 294912,
+      "bytes_fp16": 147456,
+      "name": "b't_217'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 218,
+      "fp16_tensor": 1064,
+      "old_buffer": 219,
+      "fp16_buffer": 1068,
+      "shape": [
+        96,
+        1,
+        1,
+        288
+      ],
+      "bytes_fp32": 110592,
+      "bytes_fp16": 55296,
+      "name": "b't_218'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 219,
+      "fp16_tensor": 1065,
+      "old_buffer": 220,
+      "fp16_buffer": 1069,
+      "shape": [
+        1,
+        3,
+        3,
+        288
+      ],
+      "bytes_fp32": 10368,
+      "bytes_fp16": 5184,
+      "name": "b't_219'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 220,
+      "fp16_tensor": 1066,
+      "old_buffer": 221,
+      "fp16_buffer": 1070,
+      "shape": [
+        288,
+        1,
+        1,
+        96
+      ],
+      "bytes_fp32": 110592,
+      "bytes_fp16": 55296,
+      "name": "b't_220'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 221,
+      "fp16_tensor": 1067,
+      "old_buffer": 222,
+      "fp16_buffer": 1071,
+      "shape": [
+        96,
+        1,
+        1,
+        288
+      ],
+      "bytes_fp32": 110592,
+      "bytes_fp16": 55296,
+      "name": "b't_221'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 222,
+      "fp16_tensor": 1068,
+      "old_buffer": 223,
+      "fp16_buffer": 1072,
+      "shape": [
+        1,
+        3,
+        3,
+        288
+      ],
+      "bytes_fp32": 10368,
+      "bytes_fp16": 5184,
+      "name": "b't_222'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 223,
+      "fp16_tensor": 1069,
+      "old_buffer": 224,
+      "fp16_buffer": 1073,
+      "shape": [
+        288,
+        1,
+        1,
+        96
+      ],
+      "bytes_fp32": 110592,
+      "bytes_fp16": 55296,
+      "name": "b't_223'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 224,
+      "fp16_tensor": 1070,
+      "old_buffer": 225,
+      "fp16_buffer": 1074,
+      "shape": [
+        96,
+        1,
+        1,
+        288
+      ],
+      "bytes_fp32": 110592,
+      "bytes_fp16": 55296,
+      "name": "b't_224'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 225,
+      "fp16_tensor": 1071,
+      "old_buffer": 226,
+      "fp16_buffer": 1075,
+      "shape": [
+        1,
+        3,
+        3,
+        288
+      ],
+      "bytes_fp32": 10368,
+      "bytes_fp16": 5184,
+      "name": "b't_225'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 226,
+      "fp16_tensor": 1072,
+      "old_buffer": 227,
+      "fp16_buffer": 1076,
+      "shape": [
+        288,
+        1,
+        1,
+        48
+      ],
+      "bytes_fp32": 55296,
+      "bytes_fp16": 27648,
+      "name": "b't_226'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 227,
+      "fp16_tensor": 1073,
+      "old_buffer": 228,
+      "fp16_buffer": 1077,
+      "shape": [
+        48,
+        1,
+        1,
+        144
+      ],
+      "bytes_fp32": 27648,
+      "bytes_fp16": 13824,
+      "name": "b't_227'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 228,
+      "fp16_tensor": 1074,
+      "old_buffer": 229,
+      "fp16_buffer": 1078,
+      "shape": [
+        1,
+        3,
+        3,
+        144
+      ],
+      "bytes_fp32": 5184,
+      "bytes_fp16": 2592,
+      "name": "b't_228'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 229,
+      "fp16_tensor": 1075,
+      "old_buffer": 230,
+      "fp16_buffer": 1079,
+      "shape": [
+        144,
+        1,
+        1,
+        48
+      ],
+      "bytes_fp32": 27648,
+      "bytes_fp16": 13824,
+      "name": "b't_229'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 230,
+      "fp16_tensor": 1076,
+      "old_buffer": 231,
+      "fp16_buffer": 1080,
+      "shape": [
+        48,
+        1,
+        1,
+        144
+      ],
+      "bytes_fp32": 27648,
+      "bytes_fp16": 13824,
+      "name": "b't_230'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 231,
+      "fp16_tensor": 1077,
+      "old_buffer": 232,
+      "fp16_buffer": 1081,
+      "shape": [
+        1,
+        3,
+        3,
+        144
+      ],
+      "bytes_fp32": 5184,
+      "bytes_fp16": 2592,
+      "name": "b't_231'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 232,
+      "fp16_tensor": 1078,
+      "old_buffer": 233,
+      "fp16_buffer": 1082,
+      "shape": [
+        144,
+        1,
+        1,
+        48
+      ],
+      "bytes_fp32": 27648,
+      "bytes_fp16": 13824,
+      "name": "b't_232'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 233,
+      "fp16_tensor": 1079,
+      "old_buffer": 234,
+      "fp16_buffer": 1083,
+      "shape": [
+        48,
+        1,
+        1,
+        192
+      ],
+      "bytes_fp32": 36864,
+      "bytes_fp16": 18432,
+      "name": "b't_233'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 234,
+      "fp16_tensor": 1080,
+      "old_buffer": 235,
+      "fp16_buffer": 1084,
+      "shape": [
+        1,
+        3,
+        3,
+        192
+      ],
+      "bytes_fp32": 6912,
+      "bytes_fp16": 3456,
+      "name": "b't_234'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 235,
+      "fp16_tensor": 1081,
+      "old_buffer": 236,
+      "fp16_buffer": 1085,
+      "shape": [
+        192,
+        1,
+        1,
+        32
+      ],
+      "bytes_fp32": 24576,
+      "bytes_fp16": 12288,
+      "name": "b't_235'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 236,
+      "fp16_tensor": 1082,
+      "old_buffer": 237,
+      "fp16_buffer": 1086,
+      "shape": [
+        1,
+        729,
+        256
+      ],
+      "bytes_fp32": 746496,
+      "bytes_fp16": 373248,
+      "name": "b't_236'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 237,
+      "fp16_tensor": 1083,
+      "old_buffer": 238,
+      "fp16_buffer": 1087,
+      "shape": [
+        1,
+        2,
+        256
+      ],
+      "bytes_fp32": 2048,
+      "bytes_fp16": 1024,
+      "name": "b't_237'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 250,
+      "fp16_tensor": 1084,
+      "old_buffer": 251,
+      "fp16_buffer": 1088,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_250'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 251,
+      "fp16_tensor": 1085,
+      "old_buffer": 252,
+      "fp16_buffer": 1089,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_251'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 252,
+      "fp16_tensor": 1086,
+      "old_buffer": 253,
+      "fp16_buffer": 1090,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_252'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 253,
+      "fp16_tensor": 1087,
+      "old_buffer": 254,
+      "fp16_buffer": 1091,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_253'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 254,
+      "fp16_tensor": 1088,
+      "old_buffer": 255,
+      "fp16_buffer": 1092,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_254'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 255,
+      "fp16_tensor": 1089,
+      "old_buffer": 256,
+      "fp16_buffer": 1093,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_255'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 256,
+      "fp16_tensor": 1090,
+      "old_buffer": 257,
+      "fp16_buffer": 1094,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_256'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 257,
+      "fp16_tensor": 1091,
+      "old_buffer": 258,
+      "fp16_buffer": 1095,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_257'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 258,
+      "fp16_tensor": 1092,
+      "old_buffer": 259,
+      "fp16_buffer": 1096,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_258'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 259,
+      "fp16_tensor": 1093,
+      "old_buffer": 260,
+      "fp16_buffer": 1097,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_259'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 260,
+      "fp16_tensor": 1094,
+      "old_buffer": 261,
+      "fp16_buffer": 1098,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_260'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 261,
+      "fp16_tensor": 1095,
+      "old_buffer": 262,
+      "fp16_buffer": 1099,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_261'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 262,
+      "fp16_tensor": 1096,
+      "old_buffer": 263,
+      "fp16_buffer": 1100,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_262'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 263,
+      "fp16_tensor": 1097,
+      "old_buffer": 264,
+      "fp16_buffer": 1101,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_263'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 264,
+      "fp16_tensor": 1098,
+      "old_buffer": 265,
+      "fp16_buffer": 1102,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_264'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 265,
+      "fp16_tensor": 1099,
+      "old_buffer": 266,
+      "fp16_buffer": 1103,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_265'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 266,
+      "fp16_tensor": 1100,
+      "old_buffer": 267,
+      "fp16_buffer": 1104,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_266'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 267,
+      "fp16_tensor": 1101,
+      "old_buffer": 268,
+      "fp16_buffer": 1105,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_267'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 268,
+      "fp16_tensor": 1102,
+      "old_buffer": 269,
+      "fp16_buffer": 1106,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_268'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 269,
+      "fp16_tensor": 1103,
+      "old_buffer": 270,
+      "fp16_buffer": 1107,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_269'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 270,
+      "fp16_tensor": 1104,
+      "old_buffer": 271,
+      "fp16_buffer": 1108,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_270'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 271,
+      "fp16_tensor": 1105,
+      "old_buffer": 272,
+      "fp16_buffer": 1109,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_271'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 272,
+      "fp16_tensor": 1106,
+      "old_buffer": 273,
+      "fp16_buffer": 1110,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_272'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 273,
+      "fp16_tensor": 1107,
+      "old_buffer": 274,
+      "fp16_buffer": 1111,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_273'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 274,
+      "fp16_tensor": 1108,
+      "old_buffer": 275,
+      "fp16_buffer": 1112,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_274'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 275,
+      "fp16_tensor": 1109,
+      "old_buffer": 276,
+      "fp16_buffer": 1113,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_275'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 276,
+      "fp16_tensor": 1110,
+      "old_buffer": 277,
+      "fp16_buffer": 1114,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_276'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 277,
+      "fp16_tensor": 1111,
+      "old_buffer": 278,
+      "fp16_buffer": 1115,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_277'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 278,
+      "fp16_tensor": 1112,
+      "old_buffer": 279,
+      "fp16_buffer": 1116,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_278'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 279,
+      "fp16_tensor": 1113,
+      "old_buffer": 280,
+      "fp16_buffer": 1117,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_279'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 280,
+      "fp16_tensor": 1114,
+      "old_buffer": 281,
+      "fp16_buffer": 1118,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_280'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 281,
+      "fp16_tensor": 1115,
+      "old_buffer": 282,
+      "fp16_buffer": 1119,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_281'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 282,
+      "fp16_tensor": 1116,
+      "old_buffer": 283,
+      "fp16_buffer": 1120,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_282'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 283,
+      "fp16_tensor": 1117,
+      "old_buffer": 284,
+      "fp16_buffer": 1121,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_283'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 284,
+      "fp16_tensor": 1118,
+      "old_buffer": 285,
+      "fp16_buffer": 1122,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_284'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 285,
+      "fp16_tensor": 1119,
+      "old_buffer": 286,
+      "fp16_buffer": 1123,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_285'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 286,
+      "fp16_tensor": 1120,
+      "old_buffer": 287,
+      "fp16_buffer": 1124,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_286'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 287,
+      "fp16_tensor": 1121,
+      "old_buffer": 288,
+      "fp16_buffer": 1125,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_287'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 288,
+      "fp16_tensor": 1122,
+      "old_buffer": 289,
+      "fp16_buffer": 1126,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_288'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 289,
+      "fp16_tensor": 1123,
+      "old_buffer": 290,
+      "fp16_buffer": 1127,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_289'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 290,
+      "fp16_tensor": 1124,
+      "old_buffer": 291,
+      "fp16_buffer": 1128,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_290'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 291,
+      "fp16_tensor": 1125,
+      "old_buffer": 292,
+      "fp16_buffer": 1129,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_291'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 292,
+      "fp16_tensor": 1126,
+      "old_buffer": 293,
+      "fp16_buffer": 1130,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_292'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 293,
+      "fp16_tensor": 1127,
+      "old_buffer": 294,
+      "fp16_buffer": 1131,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_293'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 294,
+      "fp16_tensor": 1128,
+      "old_buffer": 295,
+      "fp16_buffer": 1132,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_294'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 295,
+      "fp16_tensor": 1129,
+      "old_buffer": 296,
+      "fp16_buffer": 1133,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_295'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 296,
+      "fp16_tensor": 1130,
+      "old_buffer": 297,
+      "fp16_buffer": 1134,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_296'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 297,
+      "fp16_tensor": 1131,
+      "old_buffer": 298,
+      "fp16_buffer": 1135,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_297'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 298,
+      "fp16_tensor": 1132,
+      "old_buffer": 299,
+      "fp16_buffer": 1136,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_298'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 299,
+      "fp16_tensor": 1133,
+      "old_buffer": 300,
+      "fp16_buffer": 1137,
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "bytes_fp32": 1024,
+      "bytes_fp16": 512,
+      "name": "b't_299'"
+    },
+    {
+      "subgraph": 0,
+      "tensor": 383,
+      "fp16_tensor": 1134,
+      "old_buffer": 899,
+      "fp16_buffer": 1138,
+      "shape": [
+        28,
+        10
+      ],
+      "bytes_fp32": 1120,
+      "bytes_fp16": 560,
+      "name": "b't_383'"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+# FP16 TFLite Repack and Browser Runtime
+
+## Result
+
+**Repacker implemented and output validated structurally. Promotion blocked.** The model is 15.983 MiB raw, within the requested raw range, but the strict numerical gate fails decisively: across 10 hash-verified real images the maximum Euclidean landmark drift is 0.9114 px (required <0.02 px). Variance correlation passes (minimum 0.9999953). Keep the existing MediaPipe production detector and do not promote this compressed model.
+
+The FP16 file uses 16-bit constant storage followed by 237 DEQUANTIZE operators into the unchanged FP32 graph. It is a storage compression artifact; the computation is still FP32. No evidence supports the original request's claim that these operators fuse to native FP16 compute.
+
+## Artifacts and methods
+
+- Source: cached Google GLR-v4 Small TFLite, SHA-256 `3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174`, 33,359,088 bytes.
+- Repacked output: [`public/models/glr_head_small_fp16.tflite`](../../public/models/glr_head_small_fp16.tflite), SHA-256 `6975368e9d66e3cd1ef07757759c9de68be87ce807860c0797a9fb49bd7ee57c`, 16,759,932 bytes (15.983 MiB; 16.760 MB decimal).
+- Repacker: [`repack_tflite_fp16.py`](../../scripts/agent2_fp16_litert/repack_tflite_fp16.py), pure Python FlatBuffers object API + NumPy; TensorFlow was not installed or used. It converted 237 constant buffers, 33,251,552 FP32 bytes to 16,625,776 FP16 bytes and inserted 237 DEQUANTIZE ops. Structural validation and ai-edge-litert 2.5.0 XNNPACK CPU allocation/invocation passed.
+- Parity runner: [`parity_tflite_fp16.py`](../../scripts/agent2_fp16_litert/parity_tflite_fp16.py). Paired FP32/FP16-storage inference used 10 local RGB images whose file hashes match the existing RealDenseFace manifest. The same 448-square ROI and inverse map were applied to both outputs.
+
+## Measured parity
+
+| Measure | FP32 vs repacked FP16 storage | Gate | Result |
+|---|---:|---:|---|
+| Max absolute axis drift | 0.9031 px | <0.02 px | FAIL |
+| Max Euclidean landmark drift | 0.9114 px | <0.02 px | FAIL |
+| Minimum per-image variance correlation | 0.9999953 | >0.9999 | PASS |
+| Mean variance correlation | 0.9999979 | >0.9999 | PASS |
+
+All 10 per-image measurements and source hashes are in [`python_parity.json`](python_parity.json). This disparity is too large to ship behind a production default; the model may be retained as an opt-in compression experiment only. Two selective FP32-preservation probes did not recover the gate: keeping tensor 6 at FP32 raised raw output to 17,133,068 bytes and still drifted 0.8667 px; keeping tensors 260–299 at FP32 yielded 16,775,772 bytes and 0.9161 px drift. Their manifests and parity JSON files are retained alongside the primary artifacts.
+
+## Size and compression
+
+| Artifact | Raw bytes | Brotli q=5 bytes | Brotli q=11 bytes |
+|---|---:|---:|---:|
+| FP32 input | 33,359,088 | 30,886,217 | 30,569,116 |
+| FP16-storage repack | 16,759,932 | 15,369,829 | 14,680,027 |
+
+Raw size target passed. Brotli target 12.4–13.0 MB did not pass. Brotli q=11 took 113.846 s for FP32 and 29.224 s for FP16-storage; q=5 took 0.229 s and 0.144 s respectively. These are local Node zlib Brotli measurements, bytes shown in decimal units.
+
+## Browser and pipeline status
+
+- Playwright Chromium 159 loaded and ran the FP32 and FP16-storage files through LiteRT.js 2.6.0. Thirty inference samples were collected for each model/backend. Full data: [`browser_latency.json`](browser_latency.json). The WebGPU backend was SwiftShader software, so its times are not hardware-GPU estimates.
+
+| Model | Backend | p50 | p95 | One-frame warmup |
+|---|---|---:|---:|---:|
+| FP32 | WASM, 1 thread | 181.69 ms | 196.20 ms | 212.26 ms |
+| FP32 | WASM, 4 threads | 53.70 ms | 56.78 ms | 99.81 ms |
+| FP32 | WebGPU, SwiftShader | 2,174.91 ms | 2,428.71 ms | 3,495.99 ms |
+| FP16-storage | WASM, 1 thread | 187.19 ms | 197.00 ms | 209.98 ms |
+| FP16-storage | WASM, 4 threads | 52.96 ms | 56.68 ms | 94.85 ms |
+| FP16-storage | WebGPU, SwiftShader | 2,368.28 ms | 2,470.54 ms | 3,498.88 ms |
+
+  Four-thread WASM improved p50 by 3.37x for FP32 and 3.53x for FP16-storage. Vite dev and preview headers now set COOP `same-origin`, COEP `require-corp`, and CORP `same-origin`; Chromium reported `crossOriginIsolated === true` and `SharedArrayBuffer` available.
+- Browser parity on the same 10 hash-verified RGB images is in [`browser_parity.json`](browser_parity.json). Threaded WASM reached 1.3033 px max Euclidean drift and 0.9999941 minimum variance correlation. WebGPU reached 1.8663 px drift and 0.9999374 minimum variance correlation. Both fail the <0.02 px landmark gate; both pass the >0.9999 variance gate.
+- SHA-keyed Cache Storage was measured in [`browser_cache_metrics.json`](browser_cache_metrics.json): one 16,759,932-byte network fetch, then 8.42–11.84 ms in-page reads and zero further network requests. The hash is verified on initial fetch; the cache entry carries the matching digest header under the immutable digest-keyed cache name.
+- LiteRT WASM runtime files and a classic worker bundle are copied from the installed package into `public/litert/wasm/` by [`copy_litert_wasm.mjs`](../../scripts/agent2_fp16_litert/copy_litert_wasm.mjs), run by `predev`, `prebuild`, and `dev:phone`. The four JSPI/threaded runtime files total 24,344,766 bytes, plus a 109,196-byte worker bundle (24,453,962 bytes total). The classic worker is necessary because LiteRT.js's Emscripten runtime uses `importScripts()` for its own worker loading.
+- An opt-in `?glr-probe=1` capture path now warms the model after camera startup and submits the first captured image per center/left/right/up/down side to the background worker. The worker caches `(u,v,variance)` results by slot and the app drains the queue after Photo #5 before starting reconstruction. It does not replace MediaPipe points in the shape solver because parity fails. A five-real-image worker replay at 500 ms simulated capture spacing took 194.12 ms after Photo #5; per-slot inference was 183.84–218.26 ms. Evidence: [`worker_pipeline_metrics.json`](worker_pipeline_metrics.json). This is a worker-pipeline latency, not complete mesh reconstruction latency.
+- Four-thread WASM runs in the page. The background worker currently uses single-thread WASM: LiteRT.js's threaded Emscripten worker path recursively loads the app worker bundle and did not complete in the worker; the standalone threaded browser benchmark passed. The worker fallback is therefore stable and off-main-thread, but does not carry the 4-thread acceleration.
+- Agent1's `artifacts/cgf_v13_2_glr/READY_FOR_BROWSER/` export remains absent. The read-only v13.2 waterfall shows best `scan_5023_rms_mm` 5.077995 mm, above the requested <5.0 mm, with post-guard flips 0. The requested Composite-5 and TS parity gates are consequently unproven. No v13.2 solver promotion or production default switch was made.
+- No physical iPhone/Android timing was available. No measured full scan-to-mesh Photo #5 latency is claimed.
+
+## Verification
+
+- `npx vitest run src/reconstruct/glrLiteRtBrowser.test.ts`: **passed**, 1 file / 5 tests.
+- `npm run typecheck`: **passed** after the browser and worker changes.
+- `npm run build`: **passed** after copying the LiteRT WASM runtime and classic worker to `public/` (Vite emitted the existing large-chunk advisory).
+- Latest full `npx vitest run`: **failed**, 10 files failed / 140 passed / 11 skipped; 25 tests failed / 804 passed / 12 skipped, 126.98 s. Failures include a stale missing `src/scan/ScanScreen.tsx` test reference, missing `src/screens/WelcomeScreen.tsx`, outdated manifest/theme and accessibility expectations, unrelated runtime parity/performance limits, and a high-load performance assertion. No unrelated UI or research fixes were applied.
+
+## Timing ledger (local Windows CPU, 2026-12-30)
+
+| Step | Wall time / measurement | Outcome |
+|---|---:|---|
+| Cached source copy + SHA check | Copy was already available; exact hash matched | Passed |
+| FlatBuffers schema / generated parser setup | Completed; per-step timer not separately captured | Passed; no TensorFlow |
+| FP16 repack + structural validation | Completed; per-step timer not emitted by repacker | Passed |
+| Python interpreter load + allocate both models | 68.73 ms | Passed |
+| Paired Python inference, 10 images | 1.709 s total; 170.93 ms/image for paired calls | Completed |
+| Python parity | 1.801 s total | 0.9114 px max Euclidean drift; variance gate passed |
+| Brotli q=5, FP32 / FP16 | 0.229 s / 0.144 s | Completed |
+| Brotli q=11, FP32 / FP16 | 113.846 s / 29.224 s | Completed |
+| Cache Storage cold fetch | 822.28 ms; 16,759,932 bytes | One network request, then persisted |
+| Cache Storage warm reads | 8.42–11.84 ms | <15 ms; zero extra network bytes |
+| Browser latency profile | 30 samples per model/backend | See `browser_latency.json` |
+| Browser parity, threaded WASM / SwiftShader WebGPU | 10 images per backend | 1.3033 / 1.8663 px max Euclidean drift; accuracy gate failed |
+| Five-slot worker replay | 5 real RGB images, 500 ms simulated spacing | 194.12 ms wait after Photo #5; excludes reconstruction |
+| Focused GLR Vitest | 175 ms | 5/5 passed |
+| Full Vitest suite | 126.98 s | 25 failed; 804 passed; 12 skipped |
+| Typecheck | Passed | Passed |
+| Build including static LiteRT assets | Passed | Passed |
+| Physical phone / complete scan-to-mesh profile | Not run | No connected device; solver promotion gates also fail/unavailable |
+
+## Decision
+
+Do not promote FP16 GLR or v13.2. Keep production detector and solver selection unchanged. The WASM assets, cache, browser measurements, and opt-in worker slot path are now present. Remaining acceptance blockers are the FP16 landmark drift, the background worker threaded-WASM limitation, missing Agent1 READY_FOR_BROWSER export / unmet v13.2 scan gate, and absent full-device scan-to-mesh measurement. This report records measured work and explicit blockers; no push or deployment was performed.
+
+
+
+## Closure update: v13.2 handoff observed (2026-12-30)
+
+The Agent 1 browser handoff is now present under `artifacts/cgf_v13_2_glr/READY_FOR_BROWSER/` (the earlier decision text above predates that export). The bundle contains a 475,880-byte Float16 model (`cgf-net-v13.2-glr.bin`, SHA-256 `194b7f18f45d5014d670cab4f9d73d65354f7aa04eabbb61a5be1c5f937aab59`), `tensor_spec.json`, metadata, and a 3-subject golden fixture. Its shapes describe a 2,676-value normalized input, rank-48 RRR factors, 1,404 output values, gauge/residual/gating heads, and a 468-vertex nasal head.
+
+The candidate must remain unpromoted. Agent 1's blind-vault report records Matched Composite-5 = **11.0600** against the strict `< 7.6011` promotion gate, so that gate fails. RDF-11 5,023-scan RMS = **4.3820 mm** and flips = **0/0/0** pass their respective gates. The handoff fixture's stated FP16-versus-FP32 maximum vertex difference is **0.01887 mm**; that is distinct from the required PyTorch-to-TypeScript `<1e-4 mm` parity check. This pass did not implement or verify the TypeScript v13.2 inference kernel, so TS parity is unverified and v13.2 was not wired as the default.
+
+The FP16 GLR detector remains blocked by the independently measured >0.02 px landmark-drift gate (Python max 0.9114 px; browser threaded WASM 1.3033 px; SwiftShader WebGPU 1.8663 px). Browser WebGPU timings are software-only. Full Vitest remains red at the last recorded run (25 failures, 804 passed, 12 skipped); typecheck and build passed in the recorded verification. No push or deployment was performed.
+
+## Final disposition
+
+Local artifacts and reports are complete for the measured FP16 repack, browser/cache/worker experiments, and v13.2 handoff review. The requested end state is **not fully achieved**: accuracy parity fails for FP16 GLR, v13.2 Composite-5 fails its promotion threshold, its TS parity/inference implementation was not completed, and the full Vitest suite is not green. Production defaults were left unchanged. The v13.2 report at `artifacts/cgf_v13_2_glr/CGF_V13_2_GLR_REPORT.md` is the source for training and blind-vault metrics; this report covers Agent 2 runtime work and the browser handoff disposition.
+
+
+## Continuation evidence (2026-12-30)
+
+- Added reproducible CPU-only input reconstruction at `scripts/agent2_fp16_litert/build_v13_2_golden_inputs.py`. It verifies the Agent 1 fixture `zCam` and `nasalObs` against cached rows for subjects 1, 2, and 3, then writes `v13_2_golden_inputs_supplement.json` with `xGeom` (2,676 values), SH9 summary (36 values), and X0 mesh (1,404 values) for each subject. The supplement records source hashes and does not modify Agent 1 artifacts.
+- This removes the missing-input obstacle for parity experiments. The precise v13.2 forward/calibration/localized-guard contract is still not present in the handoff, and no TypeScript kernel or PyTorch-to-TypeScript parity test was completed. Do not claim the TS parity gate passed.
+- Fresh `npm run typecheck`: passed. Fresh `npm run build`: passed; the existing large-chunk advisory remains. Fresh `npx vitest run`: **28 failed, 801 passed, 12 skipped** across 10 failing files / 161 total files. Several failures are stale source references after the app migration (`ScanScreen.tsx`, `WelcomeScreen.tsx`, `chomPanels.tsx`, `StudioScreen.tsx`); the rest include outdated theme/contrast expectations and CPU timing thresholds. Full output was observed on 2026-12-30.
+- No source production engine was changed and no push/deployment was performed.
+
+
+## Handoff integrity audit (2026-12-30)
+
+- Added `scripts/agent2_fp16_litert/audit_v13_2_browser_handoff.py`. It verified the model SHA-256 (`194b7f18f45d5014d670cab4f9d73d65354f7aa04eabbb61a5be1c5f937aab59`), exact 475,880-byte length, 24 contiguous Float16 tensors, finite tensor values, and matching three-subject fixture/supplement shapes. Audit output: `v13_2_handoff_audit.json`.
+- This audit confirms transport/layout integrity only; it does not establish inference parity, apply the final calibration/guard, or change the failed promotion verdict.
+
+
+## Stable test-run comparison (2026-12-30)
+
+- `npx vitest run src/research/cgfNet.test.ts src/research/cgfNetProd.test.ts src/research/__tests__/rgbNormalCues.test.ts --maxWorkers=1`: **19 passed, 1 skipped** across 3 files. The earlier apparent CGF v3–v11 latency failures were worker contention, not a model parity regression.
+- `npx vitest run src/research/__tests__/rgbNormalCues.test.ts --maxWorkers=1`: **3/3 passed** in isolation.
+- `npx vitest run --maxWorkers=1`: **18 failed, 811 passed, 12 skipped**. Remaining failures: missing legacy screen/panel source paths, old theme/contrast assumptions against the current light-theme app, and the RGB timing check crossing 5 ms while the entire suite runs. A separate default-worker full run had 28 failures. Neither full-suite command is green.
+
+## Final continuation verification (2026-12-30)
+
+- Updated migrated UI tests to target the active `StudioWorkspace` / `CaptureView` / `WelcomeView`, corrected current light-theme contrast expectations, and added a screen-reader-only workspace heading plus 44 px accordion summary target. This removed the stale-path and accessibility failures from the current suite.
+- Optimized the RGB SH9 normal estimator's allocation-heavy inner loop without changing its math contract. Focused RGB suite: **3/3 passed**. Typecheck and production build passed after the change; Vite still reports the existing >600 kB chunk advisory.
+- Latest full `npx vitest run`: **14 failed, 804 passed, 12 skipped** (161 files). All 14 failures are latency assertions under the full suite load: CGF v3–v11/v11.1 and v11.2 FP16 runtime, RGB 64x64 five-view pass (11.79 ms vs <5 ms), and GLB export (75.1 ms vs <50 ms). Functional/parity assertions in those tests passed. Focused CGF run with one worker had previously passed **19 passed, 1 skipped**; isolated RGB suite passed **3/3**. Full-suite green is still unmet.
+- Promotion remains blocked: FP16 landmark drift exceeds the <0.02 px gate; v13.2 Matched Composite-5 is 11.0600 vs <7.6011; no exact v13.2 TypeScript forward/calibration/guard contract or PyTorch-to-TS parity result is available. Production defaults remain unchanged.
+- No full scan-to-mesh phone measurement was possible because no device was connected. Browser WebGPU timings remain software-only. No deployment occurred.

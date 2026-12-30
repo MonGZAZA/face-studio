@@ -1,0 +1,143 @@
+{
+  "start_utc": "2026-12-30T08:21:49.713253+00:00",
+  "end_utc": "2026-12-30T08:21:51.569092+00:00",
+  "wall_seconds": 1.8560019000142347,
+  "cpu_only": true,
+  "fp32_sha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174",
+  "fp16_sha256": "5fc88878d4920dc36e0afec380e765cfb31bbd12bbd53201aace3387cd4e360f",
+  "images": 10,
+  "interpreter": "ai-edge-litert 2.5.0 / XNNPACK CPU",
+  "load_and_allocate_seconds_both_models": 0.0801365000079386,
+  "paired_inference_seconds": 1.7525272000057157,
+  "paired_inference_ms_per_image": 175.25272000057157,
+  "max_abs_axis_drift_px": 0.8973608097186245,
+  "max_euclidean_drift_px": 0.9160961208266387,
+  "min_variance_correlation": 0.9999955496268773,
+  "mean_variance_correlation": 0.9999980323538933,
+  "requirements": {
+    "max_landmark_drift_px_lt_0_02": false,
+    "variance_correlation_gt_0_9999": true
+  },
+  "per_image": [
+    {
+      "subject": 1,
+      "view": 0,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\0.png",
+      "input_sha256": "03e0666b052a529a9f303949e5d718d6d3b1f928cd7e143e358857f4eb80cceb",
+      "step_px_per_roi_px": 1.1152257646833148,
+      "max_abs_axis_drift_px": 0.5926338574350146,
+      "max_euclidean_drift_px": 0.7726089876322957,
+      "variance_correlation": 0.9999981288505354,
+      "variance_min_fp32": 0.8459917902946472,
+      "variance_min_fp16": 0.84321528673172
+    },
+    {
+      "subject": 1,
+      "view": 1,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\1.png",
+      "input_sha256": "d7572ec4838113544a39d636a286e3ffcaa019ec1e280358edffff533bcbcdad",
+      "step_px_per_roi_px": 1.1073066983904156,
+      "max_abs_axis_drift_px": 0.34674298193921066,
+      "max_euclidean_drift_px": 0.3916313639300115,
+      "variance_correlation": 0.9999986715603774,
+      "variance_min_fp32": 1.0217525959014893,
+      "variance_min_fp16": 1.0210578441619873
+    },
+    {
+      "subject": 1,
+      "view": 2,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\2.png",
+      "input_sha256": "901fc601c0650df6f45487b222d15aa20ddbea523446e5bed2888b20049384bd",
+      "step_px_per_roi_px": 1.0733412061418806,
+      "max_abs_axis_drift_px": 0.8973608097186245,
+      "max_euclidean_drift_px": 0.9160961208266387,
+      "variance_correlation": 0.9999975362689025,
+      "variance_min_fp32": 2.261707067489624,
+      "variance_min_fp16": 2.256395101547241
+    },
+    {
+      "subject": 1,
+      "view": 3,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\3.png",
+      "input_sha256": "b9c26d66da8229c27bc22810c155ee61979825a773cbc097d38ae7d894754d88",
+      "step_px_per_roi_px": 1.0806495666503906,
+      "max_abs_axis_drift_px": 0.26101489491120444,
+      "max_euclidean_drift_px": 0.3145740307817753,
+      "variance_correlation": 0.9999955496268773,
+      "variance_min_fp32": 0.9275246858596802,
+      "variance_min_fp16": 0.9293161630630493
+    },
+    {
+      "subject": 1,
+      "view": 4,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\4.png",
+      "input_sha256": "8e9441d9e5cb8272ce550bc97af1f12bbf8289d85c2978912b1b3dfc7151a57b",
+      "step_px_per_roi_px": 1.064346558707101,
+      "max_abs_axis_drift_px": 0.23847755230796924,
+      "max_euclidean_drift_px": 0.28683187826430495,
+      "variance_correlation": 0.9999985229779772,
+      "variance_min_fp32": 0.8240240216255188,
+      "variance_min_fp16": 0.8252958655357361
+    },
+    {
+      "subject": 2,
+      "view": 0,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\0.png",
+      "input_sha256": "2ee10ae053beb2c878b1f3d94e1e7d53fc4cb247160ced6064ef814133f78e06",
+      "step_px_per_roi_px": 0.9051852362496512,
+      "max_abs_axis_drift_px": 0.25292590402532367,
+      "max_euclidean_drift_px": 0.29196162878623755,
+      "variance_correlation": 0.99999892565731,
+      "variance_min_fp32": 1.0368046760559082,
+      "variance_min_fp16": 1.0358750820159912
+    },
+    {
+      "subject": 2,
+      "view": 1,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\1.png",
+      "input_sha256": "3629c1a1490079056ddca2600f07beb75c90e23096493cb4c2298227cf4d2fab",
+      "step_px_per_roi_px": 0.9424767085484096,
+      "max_abs_axis_drift_px": 0.14591735722788143,
+      "max_euclidean_drift_px": 0.15726914998823047,
+      "variance_correlation": 0.9999992047950774,
+      "variance_min_fp32": 1.062322735786438,
+      "variance_min_fp16": 1.0591001510620117
+    },
+    {
+      "subject": 2,
+      "view": 2,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\2.png",
+      "input_sha256": "fc9d078a591b757151841456d0191dc5efdb0cd94c24295090d0c68a7c9c68c7",
+      "step_px_per_roi_px": 1.0268777847290038,
+      "max_abs_axis_drift_px": 0.40645156457321713,
+      "max_euclidean_drift_px": 0.4133952213516082,
+      "variance_correlation": 0.9999984012574674,
+      "variance_min_fp32": 0.8166789412498474,
+      "variance_min_fp16": 0.8167901039123535
+    },
+    {
+      "subject": 2,
+      "view": 3,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\3.png",
+      "input_sha256": "f6092362df956f4765df9828d90c5e10490763b59b28b41368ce140ad6d67c8d",
+      "step_px_per_roi_px": 0.9323669161115374,
+      "max_abs_axis_drift_px": 0.7061040463325169,
+      "max_euclidean_drift_px": 0.7295771697504312,
+      "variance_correlation": 0.9999977510167473,
+      "variance_min_fp32": 0.8015430569648743,
+      "variance_min_fp16": 0.8011870980262756
+    },
+    {
+      "subject": 2,
+      "view": 4,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\4.png",
+      "input_sha256": "101ab3418f972a91d6fea842ab74875979a57e876c851c780814abd48e589669",
+      "step_px_per_roi_px": 0.9755361557006835,
+      "max_abs_axis_drift_px": 0.7337360868346877,
+      "max_euclidean_drift_px": 0.7812902424479297,
+      "variance_correlation": 0.9999976315276604,
+      "variance_min_fp32": 1.8194741010665894,
+      "variance_min_fp16": 1.8230341672897339
+    }
+  ]
+}

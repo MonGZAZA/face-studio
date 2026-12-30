@@ -1,0 +1,206 @@
+{
+  "modelSha256": "194b7f18f45d5014d670cab4f9d73d65354f7aa04eabbb61a5be1c5f937aab59",
+  "modelBytes": 475880,
+  "tensorCount": 24,
+  "allTensorsFiniteAndContiguous": true,
+  "subjects": [
+    1,
+    2,
+    3
+  ],
+  "supplementShapes": {
+    "xGeom": 2676,
+    "sh9Summary": 36,
+    "x0CmFlat": 1404
+  },
+  "goldenExpectedFlips": 0,
+  "goldenFp16VsFp32MaxVertexDiffMm": 0.01887,
+  "tsParityVerified": false,
+  "promotionGatePassed": false,
+  "tensors": [
+    {
+      "name": "x_mu",
+      "shape": [
+        1,
+        2676
+      ],
+      "bytes": 5352
+    },
+    {
+      "name": "x_sd",
+      "shape": [
+        1,
+        2676
+      ],
+      "bytes": 5352
+    },
+    {
+      "name": "U_rrr",
+      "shape": [
+        2676,
+        48
+      ],
+      "bytes": 256896
+    },
+    {
+      "name": "V_rrr",
+      "shape": [
+        48,
+        1404
+      ],
+      "bytes": 134784
+    },
+    {
+      "name": "b_rrr",
+      "shape": [
+        1404
+      ],
+      "bytes": 2808
+    },
+    {
+      "name": "n_mu",
+      "shape": [
+        1,
+        16
+      ],
+      "bytes": 32
+    },
+    {
+      "name": "n_sd",
+      "shape": [
+        1,
+        16
+      ],
+      "bytes": 32
+    },
+    {
+      "name": "s_mu",
+      "shape": [
+        1,
+        36
+      ],
+      "bytes": 72
+    },
+    {
+      "name": "s_sd",
+      "shape": [
+        1,
+        36
+      ],
+      "bytes": 72
+    },
+    {
+      "name": "nasal_w",
+      "shape": [
+        468
+      ],
+      "bytes": 936
+    },
+    {
+      "name": "net.gauge_u",
+      "shape": [
+        48,
+        16
+      ],
+      "bytes": 1536
+    },
+    {
+      "name": "net.gauge_v",
+      "shape": [
+        16,
+        1404
+      ],
+      "bytes": 44928
+    },
+    {
+      "name": "net.res_phys.0.weight",
+      "shape": [
+        64,
+        100
+      ],
+      "bytes": 12800
+    },
+    {
+      "name": "net.res_phys.0.bias",
+      "shape": [
+        64
+      ],
+      "bytes": 128
+    },
+    {
+      "name": "net.res_phys.3.weight",
+      "shape": [
+        48,
+        64
+      ],
+      "bytes": 6144
+    },
+    {
+      "name": "net.res_phys.3.bias",
+      "shape": [
+        48
+      ],
+      "bytes": 96
+    },
+    {
+      "name": "net.alpha_gate.0.weight",
+      "shape": [
+        16,
+        8
+      ],
+      "bytes": 256
+    },
+    {
+      "name": "net.alpha_gate.0.bias",
+      "shape": [
+        16
+      ],
+      "bytes": 32
+    },
+    {
+      "name": "net.alpha_gate.2.weight",
+      "shape": [
+        1,
+        16
+      ],
+      "bytes": 32
+    },
+    {
+      "name": "net.alpha_gate.2.bias",
+      "shape": [
+        1
+      ],
+      "bytes": 2
+    },
+    {
+      "name": "net.nasal_head.0.weight",
+      "shape": [
+        32,
+        52
+      ],
+      "bytes": 3328
+    },
+    {
+      "name": "net.nasal_head.0.bias",
+      "shape": [
+        32
+      ],
+      "bytes": 64
+    },
+    {
+      "name": "net.nasal_head.2.weight",
+      "shape": [
+        3,
+        32
+      ],
+      "bytes": 192
+    },
+    {
+      "name": "net.nasal_head.2.bias",
+      "shape": [
+        3
+      ],
+      "bytes": 6
+    }
+  ]
+}

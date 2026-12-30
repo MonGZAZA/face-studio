@@ -639,6 +639,7 @@ export function StudioWorkspace({
 
   return (
     <div className="fs-screen gp-studio">
+      <h1 className="fs-sr-only">{th ? 'สตูดิโอใบหน้า' : 'Face studio'}</h1>
       {/* Edge-to-edge full-bleed 3D / Photo Stage */}
       <div className="gp-stage" ref={stageRef}>
         <div className={`gp-viewer${mode === 'photo' && photo ? ' is-hidden' : ''}`} ref={viewerHostRef} />

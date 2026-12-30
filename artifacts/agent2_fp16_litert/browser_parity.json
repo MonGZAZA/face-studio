@@ -1,0 +1,176 @@
+{
+  "startedUtc": "2026-12-30T07:59:15.796Z",
+  "softwareWebGpu": true,
+  "summaries": [
+    {
+      "backend": "wasm",
+      "activeFp32": "wasm",
+      "activeFp16": "wasm",
+      "timings": {
+        "fp32InitMs": 1272.9749999940395,
+        "fp16InitMs": 203.74000000953674
+      },
+      "images": 10,
+      "maxAxisPx": 1.2690186820341296,
+      "maxEuclideanPx": 1.3032760866363695,
+      "minVarianceCorrelation": 0.99999405075992,
+      "perImage": [
+        {
+          "subject": 1,
+          "view": 0,
+          "maxAxisPx": 0.5764677124697073,
+          "maxEuclideanPx": 0.7020975239715131,
+          "varianceCorrelation": 0.9999985719724401
+        },
+        {
+          "subject": 1,
+          "view": 1,
+          "maxAxisPx": 0.4125873148802839,
+          "maxEuclideanPx": 0.47196561107042856,
+          "varianceCorrelation": 0.9999986221774695
+        },
+        {
+          "subject": 1,
+          "view": 2,
+          "maxAxisPx": 0.8949286934907263,
+          "maxEuclideanPx": 0.9106723089113232,
+          "varianceCorrelation": 0.9999977195724814
+        },
+        {
+          "subject": 1,
+          "view": 3,
+          "maxAxisPx": 0.27923156374606606,
+          "maxEuclideanPx": 0.3136747692476891,
+          "varianceCorrelation": 0.99999405075992
+        },
+        {
+          "subject": 1,
+          "view": 4,
+          "maxAxisPx": 0.26673626526189764,
+          "maxEuclideanPx": 0.31516613382877634,
+          "varianceCorrelation": 0.9999983491379624
+        },
+        {
+          "subject": 2,
+          "view": 0,
+          "maxAxisPx": 0.26834013015536584,
+          "maxEuclideanPx": 0.29140789355385477,
+          "varianceCorrelation": 0.9999988175947373
+        },
+        {
+          "subject": 2,
+          "view": 1,
+          "maxAxisPx": 0.1737303142946871,
+          "maxEuclideanPx": 0.1766654773736946,
+          "varianceCorrelation": 0.9999991714897071
+        },
+        {
+          "subject": 2,
+          "view": 2,
+          "maxAxisPx": 0.4060755106969509,
+          "maxEuclideanPx": 0.414773468435756,
+          "varianceCorrelation": 0.9999983140211774
+        },
+        {
+          "subject": 2,
+          "view": 3,
+          "maxAxisPx": 0.6975110651110299,
+          "maxEuclideanPx": 0.7078699709557534,
+          "varianceCorrelation": 0.9999980429051596
+        },
+        {
+          "subject": 2,
+          "view": 4,
+          "maxAxisPx": 1.2690186820341296,
+          "maxEuclideanPx": 1.3032760866363695,
+          "varianceCorrelation": 0.9999945458380832
+        }
+      ]
+    },
+    {
+      "backend": "webgpu",
+      "activeFp32": "webgpu",
+      "activeFp16": "webgpu",
+      "timings": {
+        "fp32InitMs": 847.0199999809265,
+        "fp16InitMs": 1402.3900000154972
+      },
+      "images": 10,
+      "maxAxisPx": 1.8182828540348055,
+      "maxEuclideanPx": 1.8663453766626503,
+      "minVarianceCorrelation": 0.9999374371366049,
+      "perImage": [
+        {
+          "subject": 1,
+          "view": 0,
+          "maxAxisPx": 0.31326585543905594,
+          "maxEuclideanPx": 0.3211797952758269,
+          "varianceCorrelation": 0.9999985797321672
+        },
+        {
+          "subject": 1,
+          "view": 1,
+          "maxAxisPx": 0.5047220717517007,
+          "maxEuclideanPx": 0.6075046806163656,
+          "varianceCorrelation": 0.9999830200114339
+        },
+        {
+          "subject": 1,
+          "view": 2,
+          "maxAxisPx": 0.22300131016277192,
+          "maxEuclideanPx": 0.23213370262839356,
+          "varianceCorrelation": 0.999999197542893
+        },
+        {
+          "subject": 1,
+          "view": 3,
+          "maxAxisPx": 0.2585043831844587,
+          "maxEuclideanPx": 0.26145155052982705,
+          "varianceCorrelation": 0.9999992342468117
+        },
+        {
+          "subject": 1,
+          "view": 4,
+          "maxAxisPx": 1.258568368026772,
+          "maxEuclideanPx": 1.5003714571837612,
+          "varianceCorrelation": 0.9999856995238293
+        },
+        {
+          "subject": 2,
+          "view": 0,
+          "maxAxisPx": 0.42394646669688996,
+          "maxEuclideanPx": 0.438394774968428,
+          "varianceCorrelation": 0.9999947240196674
+        },
+        {
+          "subject": 2,
+          "view": 1,
+          "maxAxisPx": 1.8182828540348055,
+          "maxEuclideanPx": 1.8663453766626503,
+          "varianceCorrelation": 0.9999374371366049
+        },
+        {
+          "subject": 2,
+          "view": 2,
+          "maxAxisPx": 0.16855048111460746,
+          "maxEuclideanPx": 0.17155465317310295,
+          "varianceCorrelation": 0.9999994617875123
+        },
+        {
+          "subject": 2,
+          "view": 3,
+          "maxAxisPx": 0.11964730475619945,
+          "maxEuclideanPx": 0.12406359393173776,
+          "varianceCorrelation": 0.9999995792778065
+        },
+        {
+          "subject": 2,
+          "view": 4,
+          "maxAxisPx": 0.5054520523524388,
+          "maxEuclideanPx": 0.5305469170291067,
+          "varianceCorrelation": 0.9999963635326459
+        }
+      ]
+    }
+  ]
+}\n

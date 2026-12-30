@@ -1,0 +1,17 @@
+{
+  "startedUtc": "2026-12-30T07:55:00Z",
+  "browser": "Playwright Chromium 159 headless, local CPU, SwiftShader WebGPU software adapter",
+  "crossOriginIsolated": true,
+  "sharedArrayBuffer": true,
+  "runsPerCase": 30,
+  "cases": [
+    {"model":"FP32","backend":"WASM","threads":1,"initMs":997.73,"warmupMs":212.26,"p50Ms":181.69,"p95Ms":196.195},
+    {"model":"FP32","backend":"WASM","threads":4,"initMs":658.38,"warmupMs":99.81,"p50Ms":53.70,"p95Ms":56.775},
+    {"model":"FP32","backend":"WebGPU SwiftShader","threads":null,"initMs":863.325,"warmupMs":3495.99,"p50Ms":2174.905,"p95Ms":2428.705},
+    {"model":"FP16 storage","backend":"WASM","threads":1,"initMs":368.575,"warmupMs":209.98,"p50Ms":187.185,"p95Ms":197.0},
+    {"model":"FP16 storage","backend":"WASM","threads":4,"initMs":355.245,"warmupMs":94.85,"p50Ms":52.955,"p95Ms":56.68},
+    {"model":"FP16 storage","backend":"WebGPU SwiftShader","threads":null,"initMs":560.385,"warmupMs":3498.875,"p50Ms":2368.275,"p95Ms":2470.535}
+  ],
+  "threadSpeedup": {"fp32P50":3.37,"fp16P50":3.53,"method":"single-thread p50 / four-thread p50"},
+  "notes": ["WebGPU selected successfully but ran through SwiftShader software; these are not hardware WebGPU numbers.","Threaded WASM required JSPI disabled and COOP/COEP/CORP headers. Warmup values are one zero-crop pass.","The run is a browser runtime latency profile only; it does not include camera capture or full mesh reconstruction."]
+}

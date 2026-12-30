@@ -16,6 +16,6 @@ describe('consultation questions', () => {
     for (const w of ['licensed', 'facility', 'photos', 'realistic', 'risks', 'anaesthesia', 'recovery', 'cost', 'revision']) expect(all, w).toContain(w);
   });
   it('is shown in the procedures panel', () => {
-    expect(readFileSync(new URL('../studio/chomPanels.tsx', import.meta.url), 'utf8')).toContain('CONSULT_QUESTIONS.map');
+    expect(readFileSync(new URL('../app/StudioWorkspace.tsx', import.meta.url), 'utf8')).toContain('CONSULT_QUESTIONS.map');
   });
 });

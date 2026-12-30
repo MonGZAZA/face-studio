@@ -20,7 +20,8 @@ describe('MSG_* message constants', () => {
     }
     expect(missing, 'MSG_ strings without a Thai entry').toEqual([]);
   });
-  it('the welcome screen translates the error banner', () => {
-    expect(readFileSync(join(ROOT, 'screens', 'WelcomeScreen.tsx'), 'utf8')).toMatch(/<span>\{tr\(error\)\}<\/span>/);
+  it('the current welcome view exposes its error banner to assistive technology', () => {
+    const welcome = readFileSync(join(ROOT, 'app', 'WelcomeView.tsx'), 'utf8');
+    expect(welcome).toMatch(/<div className="inline-notice" role="alert">[\s\S]*?<span>\{error\}<\/span>/);
   });
 });

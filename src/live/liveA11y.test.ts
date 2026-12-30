@@ -21,23 +21,23 @@ describe('live mirror options accessibility', () => {
 });
 
 describe('expandable notes', () => {
-  it('the "what this simulation cannot show" summary is a 44 px row (note 100)', () => {
-    const styles = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-    expect(styles).toMatch(/details\.chom-note > summary \{[^}]*min-height: 44px/);
+  it('the current studio consultation summary has a 44 px touch target', () => {
+    const styles = readFileSync(new URL('../app/studio.css', import.meta.url), 'utf8');
+    expect(styles).toMatch(/\.gp-accordion summary \{[^}]*min-height: 44px/);
   });
 });
 
 describe('studio headings', () => {
   it('the studio has a page heading for screen-reader heading navigation (note 102)', () => {
-    const studio = readFileSync(new URL('../studio/StudioScreen.tsx', import.meta.url), 'utf8');
-    expect(studio).toMatch(/<h1 className="sr-only">\{tr\('Face studio'\)\}<\/h1>/);
+    const studio = readFileSync(new URL('../app/StudioWorkspace.tsx', import.meta.url), 'utf8');
+    expect(studio).toMatch(/<h1 className="fs-sr-only">\{th \? 'สตูดิโอใบหน้า' : 'Face studio'\}<\/h1>/);
   });
 });
 
 describe('bottom sheet handle', () => {
   it('is at least 24 px tall at every width (WCAG 2.2 target size, note 107)', () => {
-    const styles = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-    const m = styles.match(/\.sheet-grip \{[^}]*height: (\d+)px/);
+    const styles = readFileSync(new URL('../app/studio.css', import.meta.url), 'utf8');
+    const m = styles.match(/\.gp-sheet-handle \{[^}]*min-height: (\d+)px/);
     expect(Number(m?.[1])).toBeGreaterThanOrEqual(24);
   });
 });
