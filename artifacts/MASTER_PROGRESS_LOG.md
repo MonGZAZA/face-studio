@@ -332,3 +332,13 @@
 
 - Final continuation: updated migration-era UI tests and accessibility/contrast targets; focused affected suite passed 26/26, RGB estimator suite passed 3/3, `npm run typecheck` and `npm run build` passed. Full suite is still 14 failed / 804 passed / 12 skipped, with failures limited to latency gates under full-suite load (including RGB 11.79 ms vs <5 ms). Detailed latest counts are in `artifacts/agent2_fp16_litert/FP16_TFLITE_AND_BROWSER_REPORT.md`.
 - Do not promote FP16 GLR or v13.2: landmark drift and Composite-5 gates fail, and v13.2 TS parity remains unverified. No connected iPhone scan-to-mesh profile was available. Production defaults unchanged.
+
+
+## 2026-12-30 — `CGF-Net v13.4-GLR` Local Run & Blind Vault Verdict (Agent 1)
+
+- **Full Report:** `artifacts/cgf_v13_4_glr/CGF_V13_4_PROMOTION_REPORT.md` | **Bundle:** `artifacts/cgf_v13_4_glr/READY_FOR_BROWSER/cgf-net-v13.4-glr.bin` (**`0.6126 MB` Float16**, `363 MB` peak VRAM, **`174.61 s` / `2.9 min` total local runtime**, zero Colab L4).
+- **New All-Time Records:** Synthetic canonical `X0_canon` cut RMSE **`5.892 → 3.123 mm` (`-47.0%`, 5v `3.035 mm`, 2v `3.387 mm`, `100%` guard ret)**; **`RDF-232` OOF `refRatio = 5.88%` / `F17 = 5.46%`**; **`RDF-11` Sealed `refRatio = 7.028%`** (`F17 = 7.635%`, `Q90 = 90.91%`, `5,023-scan = 4.929 mm`, `has_rgb=0 Δ = 0.000000 mm`); **`3dMDLab` 2-view `α_real = 0.0000`, guard `100.0%`**; **`0/0/0` flips** across all 6 cohorts (`226` subj / `230` scans).
+- **Promotion Gate (`PROMOTE = FALSE`):** `α_real(z_cam)` cleanly shut off `3dMDLab` 2-view (`0.0000`), but fired at `0.9458` on `AST-96`, `0.8055` on `Multiface`, and `0.6716` on `Pan Shot` (overlapping `RDF`'s multi-pitch `z_cam`), giving **`Matched Composite-5 = 13.2929`** (`F17 = 13.9606`). Default production `src/reconstruct/` (`CGF-v11.2 / v12.1`) untouched.
+
+- Further RGB optimization: SH9 directional derivatives and reuse of SH9 bases/residue-specific Gram matrices. Comparison against the prior implementation passed with max normal delta 5.96e-8; albedo, lighting, and consistency scores matched exactly. Focused RGB tests 3/3 pass, including <5 ms/set. Full `npx vitest run --maxWorkers=1`: **818 passed, 12 skipped, 0 failed** (687.47 s). Typecheck and build pass.
+- The detector and solver quality gates remain unpassed; this does not authorize production promotion.

@@ -174,20 +174,35 @@ export function estimateSh9Normals(input: CanonicalRgbSet, initialNormals: Float
   if (initialNormals.length !== pixels * 3) throw new Error('Initial normal buffer must contain one xyz vector per pixel');
   const lighting = new Float32Array(input.viewCount * 9);
   const basis = new Array<number>(9).fill(0);
+  const basisByPixel = new Float64Array(pixels * 9);
+  const sharedGrams = Array.from({ length: 4 }, () => new Float64Array(81));
+  const allValid = !input.valid || input.valid.every((value) => value !== 0);
+  for (let p = 0; p < pixels; p += 1) {
+    const i = p * 3;
+    const invN = 1 / Math.max(Math.hypot(initialNormals[i], initialNormals[i + 1], initialNormals[i + 2]), 1e-12);
+    sh9(initialNormals[i] * invN, initialNormals[i + 1] * invN, initialNormals[i + 2] * invN, basis);
+    const offset = p * 9;
+    for (let a = 0; a < 9; a += 1) basisByPixel[offset + a] = basis[a];
+    const gram = sharedGrams[p % 4]!;
+    for (let a = 0; a < 9; a += 1) {
+      const ba = basis[a];
+      for (let b = 0; b < 9; b += 1) gram[a * 9 + b] += ba * basis[b];
+    }
+  }
   for (let view = 0; view < input.viewCount; view += 1) {
-    const gram = new Float64Array(81), rhs = new Float64Array(9);
+    const residue = (view * 7) % 4;
+    const gram = allValid ? new Float64Array(sharedGrams[residue]!) : new Float64Array(81);
+    const rhs = new Float64Array(9);
     const offset = view * pixels;
     // Subsample the lighting fit while preserving a spatially distributed grid.
-    for (let p = (view * 7) % 4; p < pixels; p += 4) {
+    for (let p = residue; p < pixels; p += 4) {
       if (input.valid && input.valid[offset + p] === 0) continue;
-      const i = p * 3;
-      const nx0 = initialNormals[i], ny0 = initialNormals[i + 1], nz0 = initialNormals[i + 2];
-      const invN = 1 / Math.max(Math.hypot(nx0, ny0, nz0), 1e-12);
-      sh9(nx0 * invN, ny0 * invN, nz0 * invN, basis);
+      const basisOffset = p * 9;
       const intensity = lum(input, offset + p);
       for (let a = 0; a < 9; a += 1) {
-        rhs[a] += basis[a] * intensity;
-        for (let b = 0; b < 9; b += 1) gram[a * 9 + b] += basis[a] * basis[b];
+        const ba = basisByPixel[basisOffset + a]!;
+        rhs[a] += ba * intensity;
+        if (!allValid) for (let b = 0; b < 9; b += 1) gram[a * 9 + b] += ba * basisByPixel[basisOffset + b]!;
       }
     }
     for (let j = 0; j < 9; j += 1) gram[j * 9 + j] += 1e-4;
@@ -198,8 +213,8 @@ export function estimateSh9Normals(input: CanonicalRgbSet, initialNormals: Float
   const normals = new Float32Array(initialNormals.length);
   const albedo = new Float32Array(pixels);
   const validPixels = new Uint8Array(pixels);
-  const plus: number[] = new Array(9).fill(0), minus: number[] = new Array(9).fill(0), center: number[] = new Array(9).fill(0);
-  const b2p: number[] = new Array(9).fill(0), b2m: number[] = new Array(9).fill(0);
+  const center: number[] = new Array(9).fill(0);
+  const tangent1: number[] = new Array(9).fill(0), tangent2: number[] = new Array(9).fill(0);
   const shading = new Float64Array(input.viewCount), d1 = new Float64Array(input.viewCount), d2 = new Float64Array(input.viewCount), observed = new Float64Array(input.viewCount);
   const g = new Float64Array(3), h = new Float64Array(9);
   for (let p = 0; p < pixels; p += 1) {
@@ -218,13 +233,16 @@ export function estimateSh9Normals(input: CanonicalRgbSet, initialNormals: Float
     const e2x = ny * e1z - nz * e1y;
     const e2y = nz * e1x - nx * e1z;
     const e2z = nx * e1y - ny * e1x;
-    const eps = 0.015;
-    const invPerturb = 1 / Math.sqrt(1 + eps * eps);
     sh9(nx, ny, nz, center);
-    sh9((nx + eps * e1x) * invPerturb, (ny + eps * e1y) * invPerturb, (nz + eps * e1z) * invPerturb, plus);
-    sh9((nx - eps * e1x) * invPerturb, (ny - eps * e1y) * invPerturb, (nz - eps * e1z) * invPerturb, minus);
-    sh9((nx + eps * e2x) * invPerturb, (ny + eps * e2y) * invPerturb, (nz + eps * e2z) * invPerturb, b2p);
-    sh9((nx - eps * e2x) * invPerturb, (ny - eps * e2y) * invPerturb, (nz - eps * e2z) * invPerturb, b2m);
+    // Exact SH9 directional derivatives replace four finite-difference basis evaluations.
+    tangent1[0] = 0; tangent1[1] = 0.488603 * e1y; tangent1[2] = 0.488603 * e1z; tangent1[3] = 0.488603 * e1x;
+    tangent1[4] = 1.092548 * (e1x * ny + nx * e1y); tangent1[5] = 1.092548 * (e1y * nz + ny * e1z);
+    tangent1[6] = 1.892352 * nz * e1z; tangent1[7] = 1.092548 * (e1x * nz + nx * e1z);
+    tangent1[8] = 1.092548 * (nx * e1x - ny * e1y);
+    tangent2[0] = 0; tangent2[1] = 0.488603 * e2y; tangent2[2] = 0.488603 * e2z; tangent2[3] = 0.488603 * e2x;
+    tangent2[4] = 1.092548 * (e2x * ny + nx * e2y); tangent2[5] = 1.092548 * (e2y * nz + ny * e2z);
+    tangent2[6] = 1.892352 * nz * e2z; tangent2[7] = 1.092548 * (e2x * nz + nx * e2z);
+    tangent2[8] = 1.092548 * (nx * e2x - ny * e2y);
     let aa = 1e-8, ay = 0, count = 0;
     shading.fill(0); d1.fill(0); d2.fill(0); observed.fill(0);
     for (let view = 0; view < input.viewCount; view += 1) {
@@ -235,8 +253,8 @@ export function estimateSh9Normals(input: CanonicalRgbSet, initialNormals: Float
       for (let q = 0; q < 9; q += 1) {
         const c = lighting[lightOffset + q];
         s += c * center[q];
-        s1 += c * (plus[q] - minus[q]) / (2 * eps);
-        s2 += c * (b2p[q] - b2m[q]) / (2 * eps);
+        s1 += c * tangent1[q];
+        s2 += c * tangent2[q];
       }
       s = Math.max(s, 1e-4);
       const y = lum(input, sample);

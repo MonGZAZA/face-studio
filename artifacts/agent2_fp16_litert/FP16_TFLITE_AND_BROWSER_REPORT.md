@@ -131,3 +131,10 @@ Local artifacts and reports are complete for the measured FP16 repack, browser/c
 - Latest full `npx vitest run`: **14 failed, 804 passed, 12 skipped** (161 files). All 14 failures are latency assertions under the full suite load: CGF v3–v11/v11.1 and v11.2 FP16 runtime, RGB 64x64 five-view pass (11.79 ms vs <5 ms), and GLB export (75.1 ms vs <50 ms). Functional/parity assertions in those tests passed. Focused CGF run with one worker had previously passed **19 passed, 1 skipped**; isolated RGB suite passed **3/3**. Full-suite green is still unmet.
 - Promotion remains blocked: FP16 landmark drift exceeds the <0.02 px gate; v13.2 Matched Composite-5 is 11.0600 vs <7.6011; no exact v13.2 TypeScript forward/calibration/guard contract or PyTorch-to-TS parity result is available. Production defaults remain unchanged.
 - No full scan-to-mesh phone measurement was possible because no device was connected. Browser WebGPU timings remain software-only. No deployment occurred.
+
+## RGB normal hot-loop verification (2026-12-30)
+
+- Replaced per-pixel finite-difference SH9 basis evaluations with analytic directional derivatives and reused per-pixel SH9 bases plus residue-specific lighting Gram matrices when the validity mask is fully populated. Inputs with masked pixels retain a per-view Gram accumulation path.
+- The previous implementation comparison on a textured 64x64 five-view fixture measured max normal delta **5.96e-8**, max albedo delta **0**, max lighting delta **0**, and max consistency-score delta **0**. Comparison test passed.
+- Focused RGB suite now passes **3/3**, including the existing `<5 ms/set` assertion. Typecheck passes. Full one-worker Vitest passes **818 tests, 12 skipped, 0 failed** in 687.47 s. Production build passes (existing large-chunk advisory only).
+- These test/runtime improvements do not change the model promotion verdicts: FP16 landmark drift remains over the gate and v13.2 Composite-5 remains over threshold; exact TS solver parity and physical-device scan-to-mesh profile are still outstanding.
