@@ -208,3 +208,11 @@ Because compressor settings alone saved only 2.2 KB, a compression-only probe by
 ## Acceptance status after final rerun (2026-12-30)
 
 Plain `npx vitest run`, `npm run typecheck`, and `npm run build` all pass with the current source/configuration. The full test run reports **818 passed, 12 skipped, 0 failed**. The model acceptance objective remains open: the FP16 numerical and transfer-size thresholds fail, v13.2 Composite-5 fails, its TS parity is unverified, and device profiling is unavailable. No model promotion was made.
+
+## Pairwise FP32 tensor preservation search (2026-12-30)
+
+To test whether single-tensor preservation missed error cancellation, evaluated every size-feasible pair among the 20 best-ranked single-tensor candidates (18 candidates remained after the individual raw-size filter; **150 distinct pairs**). Each candidate was tested on the same ten hash-verified images against the FP32 reference with ai-edge-litert XNNPACK CPU. The runner is `scripts/agent2_fp16_litert/search_precision_pairs.py`; the complete per-pair ledger is `precision_pair_search.json`.
+
+- Best pair: tensors **149 and 194**, **16,914,264 B (16.1307 MiB)**, max Euclidean landmark drift **0.779794 px**.
+- All 150 models stayed within the 15.9–16.2 MiB raw size band; **0/150** passed both size and `<0.02 px` drift gates.
+- The best pair improves on the best single preservation (**0.836859 px**) but remains about **39×** above the accuracy limit. This is a bounded pair search over top single-tensor candidates, not an exhaustive search over every possible tensor pair or subset. No candidate was promoted.
