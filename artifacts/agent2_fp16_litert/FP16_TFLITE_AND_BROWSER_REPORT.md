@@ -138,3 +138,28 @@ Local artifacts and reports are complete for the measured FP16 repack, browser/c
 - The previous implementation comparison on a textured 64x64 five-view fixture measured max normal delta **5.96e-8**, max albedo delta **0**, max lighting delta **0**, and max consistency-score delta **0**. Comparison test passed.
 - Focused RGB suite now passes **3/3**, including the existing `<5 ms/set` assertion. Typecheck passes. Full one-worker Vitest passes **818 tests, 12 skipped, 0 failed** in 687.47 s. Production build passes (existing large-chunk advisory only).
 - These test/runtime improvements do not change the model promotion verdicts: FP16 landmark drift remains over the gate and v13.2 Composite-5 remains over threshold; exact TS solver parity and physical-device scan-to-mesh profile are still outstanding.
+
+## Full mixed-precision preservation search (2026-12-30)
+
+To test whether a small set of numerically sensitive tensors could recover detector parity without abandoning the requested FP16 size, every one of the **237 eligible FP32 constants** was evaluated individually. For each of ten hash-verified images, one original tensor was retained in FP32 while all other eligible constants were stored FP16. The six shards and aggregate ledger are `tensor_preservation_sensitivity_0.json` through `_5.json` and `tensor_preservation_sensitivity.json`; the runner is `scripts/agent2_fp16_litert/scan_precision_sensitivity.py`.
+
+- FP16 baseline: **0.911359 px** maximum Euclidean drift, **16,759,932 B**.
+- Best single preservation: tensor **149**, **0.836859 px**, **16,760,784 B** (**15.984 MiB**). It is within the 15.9–16.2 MiB raw band but still misses the `<0.02 px` drift gate by more than 41x.
+- **0/237** single-tensor candidates passed both size and drift gates.
+
+Cumulative preservation of tensors ranked by best single-tensor drift was then evaluated on the same ten images (`precision_frontier.json`, runner `scripts/agent2_fp16_litert/evaluate_precision_frontier.py`):
+
+| Preserved tensors | Raw size (MiB) | Max Euclidean drift (px) | Size gate | Drift gate |
+|---:|---:|---:|:---:|:---:|
+| 1 | 15.984 | 0.836859 | Pass | Fail |
+| 3 | 16.139 | 0.857008 | Pass | Fail |
+| 5 | 16.496 | 0.742303 | Fail | Fail |
+| 20 | 17.252 | 0.707373 | Fail | Fail |
+| 40 | 19.079 | 0.638142 | Fail | Fail |
+| 80 | 22.504 | 0.653369 | Fail | Fail |
+| 120 | 23.766 | 0.651805 | Fail | Fail |
+| 160 | 26.871 | 0.632379 | Fail | Fail |
+| 236 | 31.812 | 0.793015 | Fail | Fail |
+| 237 (FP32 reference) | 31.814 | 0.000000 | Fail | Pass |
+
+These are measured frontier points, not a proof over every possible tensor subset. They show that the tested size-preserving single and top-three sets do not approach the accuracy threshold, while the all-FP32 endpoint restores parity only by returning to source size. No mixed-precision candidate was promoted.

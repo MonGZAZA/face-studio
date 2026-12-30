@@ -342,3 +342,17 @@
 
 - Further RGB optimization: SH9 directional derivatives and reuse of SH9 bases/residue-specific Gram matrices. Comparison against the prior implementation passed with max normal delta 5.96e-8; albedo, lighting, and consistency scores matched exactly. Focused RGB tests 3/3 pass, including <5 ms/set. Full `npx vitest run --maxWorkers=1`: **818 passed, 12 skipped, 0 failed** (687.47 s). Typecheck and build pass.
 - The detector and solver quality gates remain unpassed; this does not authorize production promotion.
+
+
+## 2026-12-30 — `CGF-Net v13.5-Hybrid` (`MP-478 + GLR-v4 Small`) Ship Report (Agent 1)
+
+- **Full Report:** `artifacts/cgf_v13_5_hybrid/CGF_V13_5_HYBRID_SHIP_REPORT.md` | **Bundle:** `artifacts/cgf_v13_5_hybrid/READY_FOR_BROWSER/cgf-net-v13.5-hybrid.bin` (**`0.6242 MB` Float16**, **`366 MB` peak VRAM**, **`249.53 s` / `4.2 min` total local runtime**, zero Colab L4, 100% Apache-2.0).
+- **New All-Time Project Records (`SHA-256` `4918cda1db11d399...`):**
+  - **`RDF-232` OOF `5,023-scan RMS`: `4.239 mm`** (`-1.010 mm` vs `v12.1` `5.249 mm`!), **`Whole = 5.360 mm`**, **`Nose = 1.991 mm`**, **`F17 = 6.51%`**, `tipSlope = 0.354`, `alaSlope = 0.850`.
+  - **`RDF-11` Sealed `5,023-scan RMS`: `4.854 mm`** (**`-0.925 mm [-1.443, -0.443]` STRICT WIN vs `v12`**, **`-6.677 [-7.919, -5.442]` vs `B0`**); **`Whole = 5.659 mm`** (**`-0.680 mm [-1.177, -0.211]` STRICT WIN vs `v12`**); **`Nose = 2.156 mm`**; **`Q90 = 90.91%` (`Q90=6.85 mm`)**; **`has_rgb=0 Δ = 0.000000 mm`**.
+  - **`Pan Shot` Sealed `refRatio`: `13.986%`** (`-0.468 pp` vs `v12.1` `14.454%`, `100%` guard, **`0/0/0`**).
+  - **`AST-96`: `3.602 mm` Whole / `2.076 mm` Nose** (**`-11.30 mm`** vs `v13.4`!); **`3dMDLab` 2-view: `6.847%` IWD** (`α_mp = 0.02`, `100%` guard, **`0/0/0`**).
+- **Promotion Gate (`PROMOTE = FALSE`):** **`Matched Composite-5 = 7.9608`** (`-5.33` pts vs `v13.4`, `0.36` pts above `7.6011`) and raw `< 0.0` cross-dot check flagged residual `s1`/`b0` flips on `RDF-11` (`0/15/17`) and `AST-96` (`0/357/443`, `0` vs `tmpl`). Production `src/reconstruct/` (`CGF-v11.2 / v12.1`) kept untouched; `READY_FOR_BROWSER/` archived cleanly.
+
+- Evaluated all 237 eligible FP32 constants individually for FP16-sensitive mixed precision on ten hash-verified images. Best single-tensor preservation: tensor 149, 0.836859 px max drift at 16,760,784 B / 15.984 MiB; 0/237 candidates pass both the 15.9–16.2 MiB raw-size and <0.02 px gates. Full ranked ledger: `artifacts/agent2_fp16_litert/tensor_preservation_sensitivity.json`.
+- Measured cumulative ranked preservation frontier: top 40 preserved -> 19.079 MiB / 0.638142 px; top 160 -> 26.871 MiB / 0.632379 px; all 237 FP32 -> 31.814 MiB / 0 px. No measured mixed-precision point passes both gates. Frontier and reproducible runner: `artifacts/agent2_fp16_litert/precision_frontier.json`, `scripts/agent2_fp16_litert/evaluate_precision_frontier.py`.
