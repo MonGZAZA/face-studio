@@ -60,6 +60,8 @@ The raw forward median is below 2 ms on these three fixture inputs. The guard-on
 
 The fresh suite's failures are not numerical parity or topology failures. They report elapsed-time limits exceeded in the existing CGF v3–v11.2 research benchmarks, RGB cue benchmark, GLB export benchmark, and UI main-thread benchmark. A focused rerun of those five unchanged files reproduced the same timing-only pattern (15 failed, 12 passed, 1 skipped), with observed values including v3 CGF at 99.74 ms vs <60 ms, v11.2 production path at 196.45 ms vs <150 ms, RGB cues at 10.29 ms vs <5 ms, and GLB export at 53.6 ms vs <50 ms. No thresholds were loosened. The full suite must be treated as red for the current worktree.
 
+To test whether isolated per-file workers caused the slow measurements, reran `src/research/cgfNet.test.ts` with Vitest `--no-isolate`. It still had **11 timing failures / 3 passes**: the v3 case measured **115.73 ms** against `<60 ms`, and v11.2 measured **170.31 ms** against `<150 ms`. Disabling isolation therefore did not resolve the timing failures; no test configuration change was made.
+
 ## Result
 
 **Repacker implemented and output validated structurally. Promotion blocked.** The model is 15.983 MiB raw, within the requested raw range, but the strict numerical gate fails decisively: across 10 hash-verified real images the maximum Euclidean landmark drift is 0.9114 px (required <0.02 px). Variance correlation passes (minimum 0.9999953). Keep the existing MediaPipe production detector and do not promote this compressed model.
