@@ -358,3 +358,5 @@
 - Measured cumulative ranked preservation frontier: top 40 preserved -> 19.079 MiB / 0.638142 px; top 160 -> 26.871 MiB / 0.632379 px; all 237 FP32 -> 31.814 MiB / 0 px. No measured mixed-precision point passes both gates. Frontier and reproducible runner: `artifacts/agent2_fp16_litert/precision_frontier.json`, `scripts/agent2_fp16_litert/evaluate_precision_frontier.py`.
 
 - Brotli q9/q10/q11 and LGWIN 18/20/22/24 sweep completed on the unchanged FP16 TFLite. Best: q11/LGWIN24 = 14,677,845 B, only 2,182 B below current default q11/LGWIN22 and 1,677,845 B over the 13,000,000 B target ceiling. Compressor settings alone cannot close the target gap. Details: `artifacts/agent2_fp16_litert/brotli_parameter_sweep.json`.
+
+- Compression-only wire transforms: byte-plane ordering reduced q11/LGWIN24 to 14,106,090 B (571,755 B below standard Brotli) but remains 1,106,090 B over the 13,000,000 B ceiling and requires browser unshuffle before LiteRT. Bit-plane ordering was 14,976,968 B. No unshuffle runtime was wired and the production TFLite artifact remains unchanged.

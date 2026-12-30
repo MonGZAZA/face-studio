@@ -172,3 +172,13 @@ Swept Node zlib Brotli quality `9`, `10`, `11` across `LGWIN` 18, 20, 22, and 24
 - Existing q=11 default (LGWIN=22): **14,680,027 bytes**; the larger window saves just **2,182 bytes**.
 - Target ceiling is **13,000,000 bytes**; best tested result remains **1,677,845 bytes above** it. Changing Brotli parameters does not close the download-size gap.
 - q=9/LGWIN=18 produced 15,368,809 bytes; q=10/LGWIN=24 produced 14,684,400 bytes. All tested modes retain byte-identical decompressed model input because the sweep only measures compressor output.
+
+## Reversible wire-transform compression probe (2026-12-30)
+
+Because compressor settings alone saved only 2.2 KB, a compression-only probe byte-shuffled every unique FP16 tensor buffer into its low-byte plane followed by its high-byte plane, then measured Brotli. A second probe bit-shuffled each FP16 tensor into 16 bit planes.
+
+- Standard TFLite FP16 at q11/LGWIN24: **14,677,845 B**.
+- Byte-plane wire candidate at q11/LGWIN24: **14,106,090 B**, saving **571,755 B (3.90%)** versus standard Brotli. This is still **1,106,090 B over** the 13,000,000 B ceiling.
+- Bit-plane wire candidate at q11/LGWIN24: **14,976,968 B**, worse than byte planes.
+- The transformed `TFL3` wire candidate is **not a valid inference model until the FP16 buffers are unshuffled**. No browser unshuffle/reconstruction path was added because this candidate still misses the requested transfer-size gate. The production TFLite and detector path are unchanged.
+- Reproduction: `scripts/agent2_fp16_litert/build_shuffled_wire_candidate.py`, `scripts/agent2_fp16_litert/brotli_parameter_sweep.mjs`; measurements/manifests are in `brotli_shuffled_wire_sweep.json`, `brotli_bitplanes_q11.json`, `shuffled_wire_manifest.json`, and `bitplanes_wire_manifest.json`.

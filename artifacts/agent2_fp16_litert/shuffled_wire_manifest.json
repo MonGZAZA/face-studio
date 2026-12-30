@@ -1,0 +1,1435 @@
+{
+  "input": "D:\\chom\\face-studio\\public\\models\\glr_head_small_fp16.tflite",
+  "inputBytes": 16759932,
+  "inputSha256": "6975368e9d66e3cd1ef07757759c9de68be87ce807860c0797a9fb49bd7ee57c",
+  "output": "artifacts\\agent2_fp16_litert\\glr_head_small_fp16_shuffled_wire.tflite",
+  "outputBytes": 16759932,
+  "outputSha256": "58edd510ff43e005c097be1e4525d5388a7267e0604eec7fab4d4eefbcedc11f",
+  "format": "TFL3 container with each unique FP16 buffer byte-shuffled low-plane then high-plane",
+  "validForInferenceWithoutUnshuffle": false,
+  "transformedBufferCount": 237,
+  "buffers": [
+    {
+      "subgraph": 0,
+      "tensor": 898,
+      "buffer": 902,
+      "bytes": 373248
+    },
+    {
+      "subgraph": 0,
+      "tensor": 899,
+      "buffer": 903,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 900,
+      "buffer": 904,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 901,
+      "buffer": 905,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 902,
+      "buffer": 906,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 903,
+      "buffer": 907,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 904,
+      "buffer": 908,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 905,
+      "buffer": 909,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 906,
+      "buffer": 910,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 907,
+      "buffer": 911,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 908,
+      "buffer": 912,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 909,
+      "buffer": 913,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 910,
+      "buffer": 914,
+      "bytes": 98304
+    },
+    {
+      "subgraph": 0,
+      "tensor": 911,
+      "buffer": 915,
+      "bytes": 98304
+    },
+    {
+      "subgraph": 0,
+      "tensor": 912,
+      "buffer": 916,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 913,
+      "buffer": 917,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 914,
+      "buffer": 918,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 915,
+      "buffer": 919,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 916,
+      "buffer": 920,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 917,
+      "buffer": 921,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 918,
+      "buffer": 922,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 919,
+      "buffer": 923,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 920,
+      "buffer": 924,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 921,
+      "buffer": 925,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 922,
+      "buffer": 926,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 923,
+      "buffer": 927,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 924,
+      "buffer": 928,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 925,
+      "buffer": 929,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 926,
+      "buffer": 930,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 927,
+      "buffer": 931,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 928,
+      "buffer": 932,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 929,
+      "buffer": 933,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 930,
+      "buffer": 934,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 931,
+      "buffer": 935,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 932,
+      "buffer": 936,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 933,
+      "buffer": 937,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 934,
+      "buffer": 938,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 935,
+      "buffer": 939,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 936,
+      "buffer": 940,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 937,
+      "buffer": 941,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 938,
+      "buffer": 942,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 939,
+      "buffer": 943,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 940,
+      "buffer": 944,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 941,
+      "buffer": 945,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 942,
+      "buffer": 946,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 943,
+      "buffer": 947,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 944,
+      "buffer": 948,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 945,
+      "buffer": 949,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 946,
+      "buffer": 950,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 947,
+      "buffer": 951,
+      "bytes": 2048
+    },
+    {
+      "subgraph": 0,
+      "tensor": 948,
+      "buffer": 952,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 949,
+      "buffer": 953,
+      "bytes": 1536
+    },
+    {
+      "subgraph": 0,
+      "tensor": 950,
+      "buffer": 954,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 951,
+      "buffer": 955,
+      "bytes": 2048
+    },
+    {
+      "subgraph": 0,
+      "tensor": 952,
+      "buffer": 956,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 953,
+      "buffer": 957,
+      "bytes": 1536
+    },
+    {
+      "subgraph": 0,
+      "tensor": 954,
+      "buffer": 958,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 955,
+      "buffer": 959,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 956,
+      "buffer": 960,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 957,
+      "buffer": 961,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 958,
+      "buffer": 962,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 959,
+      "buffer": 963,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 960,
+      "buffer": 964,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 961,
+      "buffer": 965,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 962,
+      "buffer": 966,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 963,
+      "buffer": 967,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 964,
+      "buffer": 968,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 965,
+      "buffer": 969,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 966,
+      "buffer": 970,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 967,
+      "buffer": 971,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 968,
+      "buffer": 972,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 969,
+      "buffer": 973,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 970,
+      "buffer": 974,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 971,
+      "buffer": 975,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 972,
+      "buffer": 976,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 973,
+      "buffer": 977,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 974,
+      "buffer": 978,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 975,
+      "buffer": 979,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 976,
+      "buffer": 980,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 977,
+      "buffer": 981,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 978,
+      "buffer": 982,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 979,
+      "buffer": 983,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 980,
+      "buffer": 984,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 981,
+      "buffer": 985,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 982,
+      "buffer": 986,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 983,
+      "buffer": 987,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 984,
+      "buffer": 988,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 985,
+      "buffer": 989,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 986,
+      "buffer": 990,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 987,
+      "buffer": 991,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 988,
+      "buffer": 992,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 989,
+      "buffer": 993,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 990,
+      "buffer": 994,
+      "bytes": 262144
+    },
+    {
+      "subgraph": 0,
+      "tensor": 991,
+      "buffer": 995,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 992,
+      "buffer": 996,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 993,
+      "buffer": 997,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 994,
+      "buffer": 998,
+      "bytes": 131072
+    },
+    {
+      "subgraph": 0,
+      "tensor": 995,
+      "buffer": 999,
+      "bytes": 524288
+    },
+    {
+      "subgraph": 0,
+      "tensor": 996,
+      "buffer": 1000,
+      "bytes": 524288
+    },
+    {
+      "subgraph": 0,
+      "tensor": 997,
+      "buffer": 1001,
+      "bytes": 393216
+    },
+    {
+      "subgraph": 0,
+      "tensor": 998,
+      "buffer": 1002,
+      "bytes": 393216
+    },
+    {
+      "subgraph": 0,
+      "tensor": 999,
+      "buffer": 1003,
+      "bytes": 98304
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1000,
+      "buffer": 1004,
+      "bytes": 524288
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1001,
+      "buffer": 1005,
+      "bytes": 524288
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1002,
+      "buffer": 1006,
+      "bytes": 393216
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1003,
+      "buffer": 1007,
+      "bytes": 393216
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1004,
+      "buffer": 1008,
+      "bytes": 98304
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1005,
+      "buffer": 1009,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1006,
+      "buffer": 1010,
+      "bytes": 1536
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1007,
+      "buffer": 1011,
+      "bytes": 1536
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1008,
+      "buffer": 1012,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1009,
+      "buffer": 1013,
+      "bytes": 1600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1010,
+      "buffer": 1014,
+      "bytes": 1600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1011,
+      "buffer": 1015,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1012,
+      "buffer": 1016,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1013,
+      "buffer": 1017,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1014,
+      "buffer": 1018,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1015,
+      "buffer": 1019,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1016,
+      "buffer": 1020,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1017,
+      "buffer": 1021,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1018,
+      "buffer": 1022,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1019,
+      "buffer": 1023,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1020,
+      "buffer": 1024,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1021,
+      "buffer": 1025,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1022,
+      "buffer": 1026,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1023,
+      "buffer": 1027,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1024,
+      "buffer": 1028,
+      "bytes": 960
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1025,
+      "buffer": 1029,
+      "bytes": 1536
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1026,
+      "buffer": 1030,
+      "bytes": 1536
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1027,
+      "buffer": 1031,
+      "bytes": 576
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1028,
+      "buffer": 1032,
+      "bytes": 576
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1029,
+      "buffer": 1033,
+      "bytes": 576
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1030,
+      "buffer": 1034,
+      "bytes": 576
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1031,
+      "buffer": 1035,
+      "bytes": 576
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1032,
+      "buffer": 1036,
+      "bytes": 576
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1033,
+      "buffer": 1037,
+      "bytes": 1728
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1034,
+      "buffer": 1038,
+      "bytes": 393216
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1035,
+      "buffer": 1039,
+      "bytes": 13824
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1036,
+      "buffer": 1040,
+      "bytes": 393216
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1037,
+      "buffer": 1041,
+      "bytes": 409600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1038,
+      "buffer": 1042,
+      "bytes": 14400
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1039,
+      "buffer": 1043,
+      "bytes": 256000
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1040,
+      "buffer": 1044,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1041,
+      "buffer": 1045,
+      "bytes": 8640
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1042,
+      "buffer": 1046,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1043,
+      "buffer": 1047,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1044,
+      "buffer": 1048,
+      "bytes": 8640
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1045,
+      "buffer": 1049,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1046,
+      "buffer": 1050,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1047,
+      "buffer": 1051,
+      "bytes": 8640
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1048,
+      "buffer": 1052,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1049,
+      "buffer": 1053,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1050,
+      "buffer": 1054,
+      "bytes": 8640
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1051,
+      "buffer": 1055,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1052,
+      "buffer": 1056,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1053,
+      "buffer": 1057,
+      "bytes": 8640
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1054,
+      "buffer": 1058,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1055,
+      "buffer": 1059,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1056,
+      "buffer": 1060,
+      "bytes": 8640
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1057,
+      "buffer": 1061,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1058,
+      "buffer": 1062,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1059,
+      "buffer": 1063,
+      "bytes": 8640
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1060,
+      "buffer": 1064,
+      "bytes": 153600
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1061,
+      "buffer": 1065,
+      "bytes": 245760
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1062,
+      "buffer": 1066,
+      "bytes": 13824
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1063,
+      "buffer": 1067,
+      "bytes": 147456
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1064,
+      "buffer": 1068,
+      "bytes": 55296
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1065,
+      "buffer": 1069,
+      "bytes": 5184
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1066,
+      "buffer": 1070,
+      "bytes": 55296
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1067,
+      "buffer": 1071,
+      "bytes": 55296
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1068,
+      "buffer": 1072,
+      "bytes": 5184
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1069,
+      "buffer": 1073,
+      "bytes": 55296
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1070,
+      "buffer": 1074,
+      "bytes": 55296
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1071,
+      "buffer": 1075,
+      "bytes": 5184
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1072,
+      "buffer": 1076,
+      "bytes": 27648
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1073,
+      "buffer": 1077,
+      "bytes": 13824
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1074,
+      "buffer": 1078,
+      "bytes": 2592
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1075,
+      "buffer": 1079,
+      "bytes": 13824
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1076,
+      "buffer": 1080,
+      "bytes": 13824
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1077,
+      "buffer": 1081,
+      "bytes": 2592
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1078,
+      "buffer": 1082,
+      "bytes": 13824
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1079,
+      "buffer": 1083,
+      "bytes": 18432
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1080,
+      "buffer": 1084,
+      "bytes": 3456
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1081,
+      "buffer": 1085,
+      "bytes": 12288
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1082,
+      "buffer": 1086,
+      "bytes": 373248
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1083,
+      "buffer": 1087,
+      "bytes": 1024
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1084,
+      "buffer": 1088,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1085,
+      "buffer": 1089,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1086,
+      "buffer": 1090,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1087,
+      "buffer": 1091,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1088,
+      "buffer": 1092,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1089,
+      "buffer": 1093,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1090,
+      "buffer": 1094,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1091,
+      "buffer": 1095,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1092,
+      "buffer": 1096,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1093,
+      "buffer": 1097,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1094,
+      "buffer": 1098,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1095,
+      "buffer": 1099,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1096,
+      "buffer": 1100,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1097,
+      "buffer": 1101,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1098,
+      "buffer": 1102,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1099,
+      "buffer": 1103,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1100,
+      "buffer": 1104,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1101,
+      "buffer": 1105,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1102,
+      "buffer": 1106,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1103,
+      "buffer": 1107,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1104,
+      "buffer": 1108,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1105,
+      "buffer": 1109,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1106,
+      "buffer": 1110,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1107,
+      "buffer": 1111,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1108,
+      "buffer": 1112,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1109,
+      "buffer": 1113,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1110,
+      "buffer": 1114,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1111,
+      "buffer": 1115,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1112,
+      "buffer": 1116,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1113,
+      "buffer": 1117,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1114,
+      "buffer": 1118,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1115,
+      "buffer": 1119,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1116,
+      "buffer": 1120,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1117,
+      "buffer": 1121,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1118,
+      "buffer": 1122,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1119,
+      "buffer": 1123,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1120,
+      "buffer": 1124,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1121,
+      "buffer": 1125,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1122,
+      "buffer": 1126,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1123,
+      "buffer": 1127,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1124,
+      "buffer": 1128,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1125,
+      "buffer": 1129,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1126,
+      "buffer": 1130,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1127,
+      "buffer": 1131,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1128,
+      "buffer": 1132,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1129,
+      "buffer": 1133,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1130,
+      "buffer": 1134,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1131,
+      "buffer": 1135,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1132,
+      "buffer": 1136,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1133,
+      "buffer": 1137,
+      "bytes": 512
+    },
+    {
+      "subgraph": 0,
+      "tensor": 1134,
+      "buffer": 1138,
+      "bytes": 560
+    }
+  ]
+}
