@@ -346,3 +346,11 @@ Brotli measurements used Node zlib with `LGWIN=24`. q5 covered standard FP16 and
 | XOR16 | 15,768,776 | not measured |
 
 Byte planes remain best at both measured qualities. Its q11 result is **1,106,090 bytes (8.51%) over** the 13,000,000-byte ceiling. The transform search therefore does not meet transfer-size acceptance; its candidates were not inference-tested or promoted. The raw FP16 model remains 16,759,932 bytes, and the previously measured standard q11/LGWIN24 result remains 14,677,845 bytes.
+
+## Final guard-cache check (2026-12-30)
+
+The shared TypeScript topology guard now caches one-ring neighbor lists by adjacency-matrix object in both `cgfNet.ts` and the lean production runtime `cgfNetProd.ts`. The matrix-based and precompiled-ring variants are covered by exact output checks in the v13.2 test. Targeted verification after this edit: v13.2 guard tests **2/2 passed**, `npm run typecheck` passed, and `npm run build` passed (the existing large-chunk advisory remains).
+
+The targeted `cgfNetProd.test.ts` run remains red on its existing `<150 ms` single-call timing assertion: v11.2 JSON measured **231.63 ms** and the Float16 binary path measured **265.38 ms**. That assertion precedes the mesh and clinical parity assertions, so these runs do not establish production-runtime parity. One v11.3 test was skipped because its fixture pair is unavailable. The latest full-suite result remains **16 failed, 804 passed, 12 skipped**, all reported failures being timing thresholds; no threshold was loosened. The guard cache is a measured optimization for the v13.2 guard-only fixture path, not evidence that the broader v11.2 runtime meets its latency gate.
+
+Promotion remains blocked by the failed FP16 landmark drift and transfer-size gates, v13.2 Composite-5, and missing general EIV/postprocessing contract for final TypeScript parity. No production default changed and no physical-device latency was measured.

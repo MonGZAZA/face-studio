@@ -178,13 +178,19 @@ export function localJacobianTopologyGuard(
   minRatio = 0.1,
   steps = 12,
 ): { positions: number[][]; retention: number; flips: number } {
-  const ringLists = adj1Ring.map((row) => {
-    const list: number[] = [];
-    for (let j = 0; j < row.length; j++) if (row[j] > 0) list.push(j);
-    return list;
-  });
+  let ringLists = localGuardRingCache.get(adj1Ring);
+  if (!ringLists) {
+    ringLists = adj1Ring.map((row) => {
+      const list: number[] = [];
+      for (let j = 0; j < row.length; j++) if (row[j] > 0) list.push(j);
+      return list;
+    });
+    localGuardRingCache.set(adj1Ring, ringLists);
+  }
   return localJacobianTopologyGuardWithRingLists(xBase, delta, triangles, ringLists, minRatio, steps);
 }
+
+const localGuardRingCache = new WeakMap<number[][], number[][]>();
 
 /** Same localized guard with one-ring neighbors compiled once for repeated inference. */
 export function localJacobianTopologyGuardWithRingLists(

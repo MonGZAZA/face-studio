@@ -378,6 +378,8 @@ function perspectiveKappaEstV8(xViews: number[][][], xs1: number[][], rigidIdx: 
 // Topology Guard & Readouts
 // =============================================================================
 
+const prodGuardRingCache = new WeakMap<number[][], number[][]>();
+
 export function localJacobianTopologyGuard(
   xBase: number[][],
   delta: number[][],
@@ -388,6 +390,15 @@ export function localJacobianTopologyGuard(
 ): { positions: number[][]; retention: number; flips: number } {
   const N = xBase.length;
   const F = triangles.length;
+  let ringLists = prodGuardRingCache.get(adj1Ring);
+  if (!ringLists) {
+    ringLists = adj1Ring.map((row) => {
+      const neighbors: number[] = [];
+      for (let j = 0; j < row.length; j++) if (row[j]! > 0) neighbors.push(j);
+      return neighbors;
+    });
+    prodGuardRingCache.set(adj1Ring, ringLists);
+  }
   const n0Hat: [number, number, number][] = new Array(F);
   const area20 = new Float64Array(F);
   for (let f = 0; f < F; f++) {
@@ -425,8 +436,7 @@ export function localJacobianTopologyGuard(
     for (let i = 0; i < N; i++) {
       let inRing = vBad[i] === 1;
       if (!inRing) {
-        const row = adj1Ring[i];
-        for (let j = 0; j < N; j++) if (vBad[j] === 1 && row[j] > 0) { inRing = true; break; }
+        for (const neighbor of ringLists[i]!) if (vBad[neighbor] === 1) { inRing = true; break; }
       }
       if (inRing) alpha[i] *= 0.65;
     }
