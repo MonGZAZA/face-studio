@@ -23,7 +23,7 @@ This table maps the requested four steps to the strongest local evidence and dis
 | Ten-image FP16 detector max landmark drift <0.02 px | Python CPU 0.911359 px; threaded WASM 1.3033 px; SwiftShader WebGPU 1.8663 px. Minimum variance correlation remains above 0.9999. | **Accuracy fail** on all three backends; variance-correlation check passes. |
 | Persistent hash-keyed browser cache and repeat load <15 ms | SHA-256 keyed Cache Storage; 9 repeat reads measured 8.42–11.84 ms with no repeat fetch/network bytes. | **Passed** in local Playwright Chromium. |
 | Camera-start warmup, per-slot worker pipeline, and cross-origin isolation | COOP/COEP/CORP enabled; `crossOriginIsolated` and `SharedArrayBuffer` true. Worker replay processed five real slots on four-thread WASM. | **Passed** in local Chromium. The path is opt-in (`?glr-probe=1`), not the production solver path. |
-| Requested Photo #5 wait near 28 ms / complete reconstruction latency | Four-thread replay measured 96.98 ms remaining worker queue wait after Photo #5. This excludes CGF-Net and mesh reconstruction. | **Not met / incomplete**; no complete end-to-end scan-to-mesh latency was measured. |
+| Requested Photo #5 wait near 28 ms / complete reconstruction latency | Four-thread GLR queue drain was 76.06–83.90 ms. Three Playwright runs then completed the production v11.2 reconstruction worker and full 1024² texture bake in 1,277.87–1,493.39 ms total from Photo #5 (p50 1,310.23 ms). | **Measured, target not met**; this is desktop CPU/WASM with cached MediaPipe landmarks and does not use the inaccurate GLR output as solver input. |
 | Full inference p50/p95 profile | `browser_latency.json` contains 30 runs per case. FP16-storage WASM four-thread p50/p95 = 52.955/56.680 ms; SwiftShader WebGPU = 2368.275/2470.535 ms. | **Measured locally**; WebGPU values are software adapter numbers, not device GPU performance. |
 | Pure-TS v13.2 solver parity <1e-4 mm | Independent CPU PyTorch raw-core parity on three fixture subjects: max 0.0000196605 mm. | **Raw core passed**. Final-mesh parity after EIV and localized zero-flip guard remains unverified because the published handoff omits their general equations and acceptance rules. |
 | v13.2 promotion gates and default promotion | Matched Composite-5 = 11.0600 vs <7.6011; RDF-11 scan RMS = 4.3820 mm; listed flips = 0/0/0. | **Promotion gate fails** on Composite-5. No production default switch is justified. |
@@ -361,7 +361,7 @@ All wall-clock results below are from local desktop Chromium/Node or the local W
 
 | Stage / artifact | FP32 or baseline | FP16 / candidate | Method and scope |
 |---|---:|---:|---|
-| Raw model file | 33,359,088 B | 16,759,932 B | FP16 is 50.24% smaller. It fits the stated size band only as MiB; decimal size is 16.760 MB. |
+| Raw model file | 33,359,088 B | 16,759,932 B | FP16 is 49.76% smaller (50.24% of the FP32 raw bytes). It fits the stated size band only as MiB; decimal size is 16.760 MB. |
 | Brotli q=5 standard | 30,886,217 B | 15,369,829 B | Node zlib; best reversible byte-plane candidate is 14,248,853 B. |
 | Brotli q=11 standard | 30,569,116 B | 14,680,027 B | Node zlib; best reversible byte-plane candidate is 14,106,090 B, still 1,106,090 B above the 13,000,000 B ceiling. |
 | Brotli compression elapsed, standard | 113.846 s | 29.224 s | Earlier standard-model q11 run; q5 was 0.229 s / 0.144 s. Best byte-plane q11 took 118.659 s in its separate transform run. |
@@ -381,9 +381,23 @@ All wall-clock results below are from local desktop Chromium/Node or the local W
 | Queue wait after Photo #5 | — | 274.800 ms / 96.980 ms | 1-thread / 4-thread respectively; worker queue only, excludes solver and mesh reconstruction. |
 | v13.2 raw forward p50 / p95 | — | 0.340–0.551 / 0.619–0.952 ms | Three golden subjects, 30 synchronous local Node CPU runs each; model file read and tensor decode excluded. |
 | v13.2 forward + cached guard p50 / p95 | — | 0.826–1.603 / 1.459–3.145 ms | Same three fixtures; EIV/final mesh and phone not included. |
-| Full Photo-#5-to-final-mesh latency | — | **Not measured** | Worker queue measurement stops before CGF solver completion and mesh reconstruction. |
+| Full Photo-#5-to-final-mesh latency | — | 1,277.865–1,493.395 ms (p50 1,310.230 ms; 3 runs) | Playwright local desktop CPU/WASM; includes GLR queue, reconstruction worker, v11.2 selection, and full 1024² texture bake. Sample count is three; range is reported instead of a stable p95. |
 | iPhone 14+ / iOS 18 and post-2020 Android | — | **Not measured** | No device was connected. |
 | Full `npx vitest run` | — | 2,212.15 s; 16 failed, 804 passed, 12 skipped | 162 files; six failed files. Fifteen elapsed-time assertions and one stress-test 60 s timeout. |
 | `npm run typecheck` / `npm run build` | — | Both passed after guard-cache changes | Build retains its existing large-chunk advisory. |
 
 Sources: `browser_latency.json`, `browser_cache_metrics.json`, `worker_pipeline_singlethread_metrics.json`, `worker_pipeline_threaded_metrics.json`, `v13_2_ts_guard_metrics.json`, and the raw/compressed byte-size tables above. The full-run timing failures include the v11.2 JSON and FP16 production paths (232.76 ms and 361.65 ms in this run); these exceed the existing `<150 ms` assertions. No test threshold was relaxed.
+
+## Full Photo-#5 reconstruction replay (2026-12-30)
+
+Extended the five-slot local Playwright worker replay through `reconstructOffThread` and the production v11.2 engine, including its full 1024×1024 UV texture bake. It used five cached RealDenseFace images and their local cached 478-point MediaPipe landmark rows; no image or landmark data left the machine. The source manifest has no pose annotations, so guided capture labels `[-40, -20, 0, 20, 40]` degrees were assigned for the scan-selection fields; the production fusion estimates per-view pose from the landmark geometry. This is a latency replay, not an accuracy evaluation.
+
+| Trial | Four-thread GLR init | GLR warmup | GLR slot queue after Photo #5 | Reconstruction worker | Total from Photo #5 to final FaceModel |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 10,778.25 ms | 146.03 ms | 83.90 ms | 1,409.49 ms | 1,493.39 ms |
+| 2 | 296.51 ms | 82.05 ms | 76.06 ms | 1,201.80 ms | 1,277.86 ms |
+| 3 | 259.33 ms | 81.22 ms | 77.72 ms | 1,232.51 ms | 1,310.23 ms |
+
+Across three runs, Photo-#5-to-FaceModel p50 was **1,310.23 ms** and the observed range was **1,277.86–1,493.39 ms**. This is a full textured reconstruction result with 468 finite mesh vertices and five views; the resulting stats selected `cgf-net-v10` (v11.2 weights). It is about 44–47× the rough 28–30 ms target. The GLR queue's 76–84 ms component is above the target on its own. The first detector-worker initialization was a 10.78 s cold outlier; warm subsequent worker initializations were 259–297 ms and happen before the post-Photo-#5 interval. These are desktop results, not iPhone/Android measurements. The run used cached MediaPipe landmarks for the production reconstruction and retained GLR results only for the separately measured worker path; strict FP16 drift still prevents using those GLR points as production solver inputs.
+
+Reproducer: [`full_reconstruction_playwright_probe.mjs`](../../scripts/agent2_fp16_litert/full_reconstruction_playwright_probe.mjs). Measurements: [`full_reconstruction_playwright_metrics.json`](full_reconstruction_playwright_metrics.json).
