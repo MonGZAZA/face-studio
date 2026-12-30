@@ -395,3 +395,11 @@
 
 - Extended the best pair (tensors 149 and 194) with 14 remaining ranked tensors that kept the combined file within 16.2 MiB. Runner: `scripts/agent2_fp16_litert/search_bestpair_triples.py`; ledger: `artifacts/agent2_fp16_litert/precision_bestpair_triples.json`.
 - Best triple: tensors 149, 167, 194; 16,915,692 B / 16.1321 MiB; max Euclidean drift 0.721039 px. 0/14 passed both size and <0.02 px accuracy gates. This is a focused best-pair extension, not an exhaustive triple search.
+
+## 2026-12-30 — Independent v13.2 raw-core parity
+
+- Fixed `src/research/cgfNetV13_2Glr.ts`: the residual MLP consumes z(48) + normalized nasal observations(16) + normalized SH9(36); TS had left the final 36 positions zero. The core remains research-only and is not production-wired.
+- Added a CPU-only independent PyTorch reference builder using the frozen checkpoint and supplement without importing protected training-source code. It first verified all 24 exported FP16 tensors exactly against checkpoint values. No CUDA operations were invoked.
+- TypeScript raw-core parity on 3 golden subjects passed `<1e-4 mm`: aggregate max vertex error 0.0000196605 mm; subject maxima 0.0000191942 / 0.0000196605 / 0.0000192242 mm. Metrics: `artifacts/agent2_fp16_litert/v13_2_ts_core_parity_metrics.json`.
+- Raw core vs final postprocessed fixture RMS remains 1.65507 / 3.93695 / 2.11894 mm because EIV calibration and localized zero-flip guard are absent from the browser handoff. Final postprocessed TS parity remains unverified.
+- Focused test 1/1 passed; full plain Vitest 819 passed, 12 skipped, 0 failed; typecheck and build passed.

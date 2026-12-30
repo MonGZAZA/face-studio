@@ -223,3 +223,13 @@ Extended the best pair (149, 194) with each of the 14 remaining top-ranked tenso
 
 - Best triple: tensors **149, 167, and 194**, **16,915,692 B (16.1321 MiB)**, max drift **0.721039 px**.
 - **0/14** triple candidates passed both size and `<0.02 px` drift gates. The best triple is about **36×** over the drift limit. This targeted extension does not cover arbitrary triples or larger subsets.
+
+## Independent v13.2 raw-core PyTorch parity (2026-12-30)
+
+The first TypeScript core had left the 36 normalized SH9 values unused in the 100-value residual MLP input. The network input shape is 48 rank features + 16 normalized nasal observations + 36 normalized SH9 values. Updated the TS forward core to set that SH9 slice. This change is research-only; the production reconstruction path remains untouched.
+
+- Added `scripts/agent2_fp16_litert/build_v13_2_torch_core_reference.py`. It reconstructs an independent `torch.nn.functional` reference on CPU from the frozen checkpoint and supplement, without importing or reading the protected v13.2 training-source directory. Before inference it verifies that all **24** exported Float16 tensors exactly equal their checkpoint tensors rounded to Float16. No CUDA operations are invoked.
+- Added `src/research/__tests__/cgfNetV13_2Glr.test.ts`. The test checks TypeScript against that independent raw-core reference on the three supplied subjects and skips when the local handoff/reference inputs are absent from another checkout. `v13_2_ts_core_parity_metrics.json` contains the aggregate results; the raw mesh reference file is generated locally and is not included in the pushed artifacts.
+- Maximum TypeScript vs PyTorch raw-core vertex error: **0.0000196605 mm**; per-subject maxima are **0.0000191942**, **0.0000196605**, and **0.0000192242 mm**. This passes the `<1e-4 mm` threshold for the raw network forward stage.
+- Raw-core vs Agent 1 final (post-EIV/post-guard) golden mesh RMS is still **1.65507**, **3.93695**, and **2.11894 mm** for the three subjects. That comparison is not the same parity gate: final fixture meshes include EIV calibration and localized zero-flip guard, which are absent from the published browser handoff. Final postprocessed PyTorch-to-TypeScript parity therefore remains unverified.
+- Focused parity test passed **1/1**. The full plain `npx vitest run` passed **819 tests, 12 skipped, 0 failed** across 151 passed and 11 skipped files. Typecheck and build passed; the existing large-chunk advisory remains.

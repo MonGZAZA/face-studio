@@ -120,7 +120,7 @@ export function runCgfNetV13_2ForwardCore(input: CgfV13_2ForwardInput, weights: 
   for (let i = 0; i < 36; i++) sNorm[i] = Math.fround(clamp((input.sh9Summary[i] - sMu[i]) / sSd[i], -5, 5));
 
   const physIn = new Float32Array(64 + 36);
-  physIn.set(z, 0); physIn.set(nNorm, 48);
+  physIn.set(z, 0); physIn.set(nNorm, 48); physIn.set(sNorm, 64);
   let hidden = dense(physIn,
     tensor(weights, 'net.res_phys.0.weight', 64 * 100),
     tensor(weights, 'net.res_phys.0.bias', 64), 64, 100);

@@ -1,0 +1,41 @@
+{
+  "comparison": "TypeScript raw v13.2 forward core vs independent CPU PyTorch raw forward core",
+  "modelBundleSha256": "194b7f18f45d5014d670cab4f9d73d65354f7aa04eabbb61a5be1c5f937aab59",
+  "device": "cpu",
+  "cudaOperationsInvoked": false,
+  "sampleCount": 3,
+  "maxVertexErrorMm": 0.000019660499694908432,
+  "finalFixtureStage": "final fixture includes EIV calibration and localized topology guard; the TS output below is raw core only",
+  "samples": [
+    {
+      "subjectId": 1,
+      "maxVertexErrorMm": 0.00001919417642129018,
+      "rmsVertexErrorMm": 0.00000433864456002064,
+      "alphaGaugeAbsDelta": 1.4024787000146977e-9,
+      "zRrrMaxAbsDelta": 0.000003814697265625,
+      "nasalDeltaMaxAbsDelta": 1.4901161193847656e-8,
+      "rawCoreVsFinalGoldenMaxVertexMm": 8.532470170365226,
+      "rawCoreVsFinalGoldenRmsVertexMm": 1.655071649843004
+    },
+    {
+      "subjectId": 2,
+      "maxVertexErrorMm": 0.000019660499694908432,
+      "rmsVertexErrorMm": 0.000004891575829805984,
+      "alphaGaugeAbsDelta": 1.2771407716105632e-10,
+      "zRrrMaxAbsDelta": 0.000004887580871582031,
+      "nasalDeltaMaxAbsDelta": 1.1175870895385742e-8,
+      "rawCoreVsFinalGoldenMaxVertexMm": 13.9791086344052,
+      "rawCoreVsFinalGoldenRmsVertexMm": 3.9369544848061437
+    },
+    {
+      "subjectId": 3,
+      "maxVertexErrorMm": 0.000019224230555141138,
+      "rmsVertexErrorMm": 0.000008031667810285678,
+      "alphaGaugeAbsDelta": 1.4437165764095983e-9,
+      "zRrrMaxAbsDelta": 0.0000133514404296875,
+      "nasalDeltaMaxAbsDelta": 1.862645149230957e-8,
+      "rawCoreVsFinalGoldenMaxVertexMm": 10.25094439471597,
+      "rawCoreVsFinalGoldenRmsVertexMm": 2.1189400510858416
+    }
+  ]
+}
