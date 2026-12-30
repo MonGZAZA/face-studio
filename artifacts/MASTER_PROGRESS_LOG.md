@@ -356,3 +356,5 @@
 
 - Evaluated all 237 eligible FP32 constants individually for FP16-sensitive mixed precision on ten hash-verified images. Best single-tensor preservation: tensor 149, 0.836859 px max drift at 16,760,784 B / 15.984 MiB; 0/237 candidates pass both the 15.9–16.2 MiB raw-size and <0.02 px gates. Full ranked ledger: `artifacts/agent2_fp16_litert/tensor_preservation_sensitivity.json`.
 - Measured cumulative ranked preservation frontier: top 40 preserved -> 19.079 MiB / 0.638142 px; top 160 -> 26.871 MiB / 0.632379 px; all 237 FP32 -> 31.814 MiB / 0 px. No measured mixed-precision point passes both gates. Frontier and reproducible runner: `artifacts/agent2_fp16_litert/precision_frontier.json`, `scripts/agent2_fp16_litert/evaluate_precision_frontier.py`.
+
+- Brotli q9/q10/q11 and LGWIN 18/20/22/24 sweep completed on the unchanged FP16 TFLite. Best: q11/LGWIN24 = 14,677,845 B, only 2,182 B below current default q11/LGWIN22 and 1,677,845 B over the 13,000,000 B target ceiling. Compressor settings alone cannot close the target gap. Details: `artifacts/agent2_fp16_litert/brotli_parameter_sweep.json`.

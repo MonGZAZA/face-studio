@@ -163,3 +163,12 @@ Cumulative preservation of tensors ranked by best single-tensor drift was then e
 | 237 (FP32 reference) | 31.814 | 0.000000 | Fail | Pass |
 
 These are measured frontier points, not a proof over every possible tensor subset. They show that the tested size-preserving single and top-three sets do not approach the accuracy threshold, while the all-FP32 endpoint restores parity only by returning to source size. No mixed-precision candidate was promoted.
+
+## Brotli compressor-parameter sweep (2026-12-30)
+
+Swept Node zlib Brotli quality `9`, `10`, `11` across `LGWIN` 18, 20, 22, and 24 on the unchanged 16,759,932-byte FP16 TFLite artifact. Full measurements: `brotli_parameter_sweep.json`; runner: `scripts/agent2_fp16_litert/brotli_parameter_sweep.mjs`.
+
+- Best tested setting: **q=11, LGWIN=24**, **14,677,845 bytes**.
+- Existing q=11 default (LGWIN=22): **14,680,027 bytes**; the larger window saves just **2,182 bytes**.
+- Target ceiling is **13,000,000 bytes**; best tested result remains **1,677,845 bytes above** it. Changing Brotli parameters does not close the download-size gap.
+- q=9/LGWIN=18 produced 15,368,809 bytes; q=10/LGWIN=24 produced 14,684,400 bytes. All tested modes retain byte-identical decompressed model input because the sweep only measures compressor output.
