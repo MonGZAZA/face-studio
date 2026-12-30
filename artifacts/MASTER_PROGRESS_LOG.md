@@ -416,3 +416,9 @@
 - Added reproducible paired Playwright data: `worker_pipeline_singlethread_metrics.json`, `worker_pipeline_threaded_metrics.json`; runner `scripts/agent2_fp16_litert/worker_pipeline_threaded_probe.mjs`. Both runs used the same FP16 model hash, five real image slots, 500 ms simulated capture spacing, and isolated Chromium.
 - Median slot inference: **263.45 ms** single-thread vs **63.90 ms** four-thread (**4.12x**). Post-Photo-5 queue wait: **274.80 ms** vs **96.98 ms** (**2.83x**). Five samples per mode; no p95 claim. Queue wait excludes solver/mesh reconstruction and is not a phone measurement.
 - After patch: `npm run typecheck` passed; focused GLR test **5/5**; `npm run build` passed with existing chunk advisory; exact full `npx vitest run` passed **819 tests, 12 skipped, 0 failed** in **680.28 s**.
+
+## 2026-12-30 — FP16 output-drift correction diagnostic
+
+- Re-ran CPU XNNPACK FP32/FP16 inference on the same 10 hash-verified images and analyzed output residual structure. Global translation correction changed max drift only **0.911359 → 0.899600 px**. A per-landmark bias fit over all samples left **0.866353 px**.
+- Subject-held-out correction stayed far above threshold: training subject 1 / testing subject 2 yielded **0.769718 px** uncorrected, **0.891181 px** landmark bias, **0.808235 px** affine; training subject 2 / testing subject 1 yielded **0.911359 px**, **0.803214 px**, and **0.900074 px**, respectively.
+- No output correction was added. The diagnostic does not prove all correction families impossible, but rules out a stable global offset/affine fix. Runner: `scripts/agent2_fp16_litert/diagnose_fp16_drift_structure.py`; metrics: `artifacts/agent2_fp16_litert/fp16_drift_structure.json`.

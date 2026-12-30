@@ -8,6 +8,7 @@ This status supersedes earlier interim closure and verification statements below
 - The Agent 1 v13.2 browser handoff is present. A research-only TypeScript raw-core implementation now matches an independent CPU PyTorch forward reference on all three fixture subjects: aggregate maximum vertex error **0.0000196605 mm**, below the raw-core `<1e-4 mm` threshold. This check covers the raw neural forward path only. Final-mesh parity after EIV calibration and localized topology guard remains unverified because those postprocessing definitions are not in the handoff.
 - The full promotion/acceptance objective remains unmet: FP16 detector drift is **0.9114 px** in Python, **1.3033 px** in threaded browser WASM, and **1.8663 px** in software SwiftShader WebGPU against `<0.02 px`; best standard Brotli q=11/LGWIN24 is **14,677,845 B**, above the **13,000,000 B** ceiling; v13.2 Matched Composite-5 is **11.0600** against `<7.6011`. RDF-11 5,023-scan RMS (**4.3820 mm**) and the listed **0/0/0** flip checks pass. No physical phone timing was collected. Production defaults remain unchanged.
 - Four-thread XNNPACK WASM now works in the background capture worker. The Emscripten worker-entry URL cause and fix, plus paired single/four-thread measurements, are in the final addendum. This reduced the five-slot post-Photo-5 worker queue wait, but does not establish complete scan-to-mesh latency.
+- A CPU output-calibration diagnostic found no useful stable bias correction: global translation only reduced the max error from **0.9114 px** to **0.8996 px**; cross-subject held-out affine and per-landmark corrections remained **0.80–0.90 px**. The `<0.02 px` precision gate remains far out of reach for a simple output correction.
 - The original size and browser tables remain the base measurements. The later Brotli sweep, mixed-precision searches, worker profile, and raw-core parity addenda provide subsequent experiments and must be read together with them. q=11/LGWIN24 is the best tested transfer size; q=5 values and compression times are in the initial size table and timing ledger.
 
 ## Result
@@ -258,3 +259,14 @@ A paired Playwright Chromium replay used the same FP16 model (SHA-256 `6975368e9
 For this five-sample replay, median slot inference improved **4.12x** and the post-Photo-5 queue wait improved **2.83x**. Sample count is five, so no p95 claim is made. The measured wait is only the remaining GLR worker queue drain; it excludes CGF-Net and complete mesh reconstruction. Per-run evidence is in [`worker_pipeline_singlethread_metrics.json`](worker_pipeline_singlethread_metrics.json) and [`worker_pipeline_threaded_metrics.json`](worker_pipeline_threaded_metrics.json); the reproducer is [`worker_pipeline_threaded_probe.mjs`](../../scripts/agent2_fp16_litert/worker_pipeline_threaded_probe.mjs).
 
 After the runtime patch: `npm run typecheck` passed; `npx vitest run src/reconstruct/glrLiteRtBrowser.test.ts` passed **5/5**; `npm run build` passed with the existing large-chunk advisory; exact plain `npx vitest run` passed **151 files, 11 skipped; 819 tests passed, 12 skipped, 0 failed** in **680.28 s**.
+
+## FP16 landmark-drift structure diagnostic (2026-12-30)
+
+To check whether the strict FP16 mismatch was mostly a stable output bias, ran both CPU XNNPACK models on the same ten hash-verified images and tested translation, affine, and per-landmark bias corrections. The analysis used subjects 1 and 2 (five views each), and did not change the model or the production path.
+
+- Uncorrected max Euclidean drift: **0.911359 px**.
+- Subtracting the all-image global mean translation (`dx = -0.01266 px`, `dy = -0.00560 px`) left **0.899600 px** maximum drift.
+- A per-landmark mean bias fit across all ten images left **0.866353 px** maximum drift (in-sample diagnostic only).
+- Subject-held-out correction was also ineffective. Training on subject 1 and testing subject 2: uncorrected **0.769718 px**, per-landmark bias corrected **0.891181 px**, affine corrected **0.808235 px**. Training on subject 2 and testing subject 1: uncorrected **0.911359 px**, per-landmark bias corrected **0.803214 px**, affine corrected **0.900074 px**.
+
+The residual is not a common global shift or affine mapping that can plausibly close the `<0.02 px` gate. This two-subject diagnostic is not a proof over all possible correction models, and no correction was added. Reproduce with [`diagnose_fp16_drift_structure.py`](../../scripts/agent2_fp16_litert/diagnose_fp16_drift_structure.py); metrics: [`fp16_drift_structure.json`](fp16_drift_structure.json).

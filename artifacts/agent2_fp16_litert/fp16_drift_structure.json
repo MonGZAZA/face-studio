@@ -1,0 +1,86 @@
+{
+  "comparison": "FP16-storage GLR outputs vs FP32 outputs; CPU XNNPACK; same ten hash-verified images",
+  "fp32Sha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174",
+  "fp16Sha256": "6975368e9d66e3cd1ef07757759c9de68be87ce807860c0797a9fb49bd7ee57c",
+  "imageCount": 10,
+  "subjectIds": [
+    1,
+    2
+  ],
+  "uncorrectedMaxEuclideanPx": 0.9113594237318018,
+  "globalTranslationMeanPx": [
+    -0.012657734668870532,
+    -0.0056018164589507514
+  ],
+  "globalTranslationCorrectedMaxEuclideanPx": 0.8996004750388094,
+  "allImagePerLandmarkMeanBiasCorrectedMaxEuclideanPx": 0.8663532129805883,
+  "heldOutSubjectChecks": {
+    "1": {
+      "train_images": 5,
+      "test_images": 5,
+      "train_subject_landmark_bias_corrected_test_max_euclidean_px": 0.8911814969548646,
+      "train_subject_affine_corrected_test_max_euclidean_px": 0.8082346004853341,
+      "uncorrected_test_max_euclidean_px": 0.76971841549976
+    },
+    "2": {
+      "train_images": 5,
+      "test_images": 5,
+      "train_subject_landmark_bias_corrected_test_max_euclidean_px": 0.8032142842138591,
+      "train_subject_affine_corrected_test_max_euclidean_px": 0.9000737410620856,
+      "uncorrected_test_max_euclidean_px": 0.9113594237318018
+    }
+  },
+  "fitIsDiagnosticOnly": true,
+  "samples": [
+    {
+      "subject": 1,
+      "view": 0,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\0.png"
+    },
+    {
+      "subject": 1,
+      "view": 1,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\1.png"
+    },
+    {
+      "subject": 1,
+      "view": 2,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\2.png"
+    },
+    {
+      "subject": 1,
+      "view": 3,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\3.png"
+    },
+    {
+      "subject": 1,
+      "view": 4,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\1\\4.png"
+    },
+    {
+      "subject": 2,
+      "view": 0,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\0.png"
+    },
+    {
+      "subject": 2,
+      "view": 1,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\1.png"
+    },
+    {
+      "subject": 2,
+      "view": 2,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\2.png"
+    },
+    {
+      "subject": 2,
+      "view": 3,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\3.png"
+    },
+    {
+      "subject": 2,
+      "view": 4,
+      "image": "research-data\\realdenseface-av256-validation\\captures\\2\\4.png"
+    }
+  ]
+}
