@@ -4,7 +4,8 @@
 
 This status supersedes earlier interim closure and verification statements below wherever they conflict. The v13.2 raw-core parity work and report reconciliation are pushed on `origin/research/agent2-fp16-litert`; the threaded capture-worker fix and paired latency measurements are documented in the final addendum below.
 
-- The full plain `npx vitest run` passed **819 tests, 12 skipped, 0 failed** (151 passed files, 11 skipped); `npm run typecheck` and `npm run build` passed. The build retains the existing large-chunk advisory.
+- After the localized-guard wrapper was added, a fresh full `npx vitest run` finished with **16 failed, 804 passed, 12 skipped** across 162 files. Failures are timing assertions in five unchanged files (`cgfNet.test.ts`, `cgfNetProd.test.ts`, `rgbNormalCues.test.ts`, `modulesV2Bridge.test.ts`, `ux.mainThreadBudget.test.ts`); none is in the v13.2 parity/guard file. A focused rerun of those five files reproduced **15 timing failures**. The new focused v13.2 tests pass **2/2**; typecheck and build pass. These results supersede the older full-suite pass for current-state verification.
+- Historical verification before the guard wrapper: full plain `npx vitest run` passed **819 tests, 12 skipped, 0 failed** (151 passed files, 11 skipped); `npm run typecheck` and `npm run build` passed. The build retains the existing large-chunk advisory. This is not the current full-suite result.
 - The Agent 1 v13.2 browser handoff is present. A research-only TypeScript raw-core implementation now matches an independent CPU PyTorch forward reference on all three fixture subjects: aggregate maximum vertex error **0.0000196605 mm**, below the raw-core `<1e-4 mm` threshold. This check covers the raw neural forward path only. Final-mesh parity after EIV calibration and localized topology guard remains unverified because those postprocessing definitions are not in the handoff.
 - The full promotion/acceptance objective remains unmet: FP16 detector drift is **0.9114 px** in Python, **1.3033 px** in threaded browser WASM, and **1.8663 px** in software SwiftShader WebGPU against `<0.02 px`; best standard Brotli q=11/LGWIN24 is **14,677,845 B**, above the **13,000,000 B** ceiling; v13.2 Matched Composite-5 is **11.0600** against `<7.6011`. RDF-11 5,023-scan RMS (**4.3820 mm**) and the listed **0/0/0** flip checks pass. No physical phone timing was collected. Production defaults remain unchanged.
 - Four-thread XNNPACK WASM now works in the background capture worker. The Emscripten worker-entry URL cause and fix, plus paired single/four-thread measurements, are in the final addendum. This reduced the five-slot post-Photo-5 worker queue wait, but does not establish complete scan-to-mesh latency.
@@ -26,10 +27,28 @@ This table maps the requested four steps to the strongest local evidence and dis
 | Full inference p50/p95 profile | `browser_latency.json` contains 30 runs per case. FP16-storage WASM four-thread p50/p95 = 52.955/56.680 ms; SwiftShader WebGPU = 2368.275/2470.535 ms. | **Measured locally**; WebGPU values are software adapter numbers, not device GPU performance. |
 | Pure-TS v13.2 solver parity <1e-4 mm | Independent CPU PyTorch raw-core parity on three fixture subjects: max 0.0000196605 mm. | **Raw core passed**. Final-mesh parity after EIV and localized zero-flip guard remains unverified because the published handoff omits their general equations and acceptance rules. |
 | v13.2 promotion gates and default promotion | Matched Composite-5 = 11.0600 vs <7.6011; RDF-11 scan RMS = 4.3820 mm; listed flips = 0/0/0. | **Promotion gate fails** on Composite-5. No production default switch is justified. |
-| Full Vitest, typecheck, and build | Latest recorded full run: 819 passed, 12 skipped, 0 failed; typecheck and build passed with an existing chunk-size advisory. | **Passed** for that recorded source state. |
+| Full Vitest, typecheck, and build | Fresh full run after the guard wrapper: **16 failed, 804 passed, 12 skipped**. All failures are timing thresholds in five unchanged files; the focused v13.2 tests passed 2/2, typecheck passed, and build passed with the existing chunk-size advisory. | **Current full-suite check failed**; focused v13.2 checks and build/typecheck passed. The earlier 819/12/0 result is historical and does not describe this current run. |
 | Physical iPhone profiling | No iPhone connected; the local browser runs are desktop Chromium CPU/SwiftShader. | **Unverified**. |
 
 Therefore the four-step objective is not complete. The locally measured browser plumbing and raw-core math pass their named checks, while model accuracy, transfer size, Composite-5 promotion, final postprocessed parity, complete end-to-end latency, and physical-device profiling remain open or failed. Production defaults remain unchanged.
+
+## v13.2 localized topology-guard replay (2026-12-30)
+
+The browser v13.2 forward core now has a research-only wrapper that applies the repository's existing TypeScript `localJacobianTopologyGuard` with its documented parameters (`minRatio=0.1`, 12 local damping steps, 64 exact-flip fallback passes). It uses the public canonical 468 topology from the v11.2 model export (898 triangles and its 468x468 one-ring matrix) and treats the reconstructed Stage-1 `x0` as the guard base. This is a check of that shared guard on v13.2 raw outputs; it does **not** establish that v13.2 training used this exact guard invocation or that the missing EIV transform is reproduced.
+
+Focused Vitest passed **2/2**; `npm run typecheck` and `npm run build` passed (existing chunk-size advisory). On all three fixture subjects, the wrapper returned **0 flips vs Stage-1**. The comparison against the final postprocessed golden fixture worsened after guard-only application:
+
+| Subject | Guard retention | Flips vs Stage-1 | Raw core RMS to final (mm) | Guarded raw core RMS to final (mm) |
+|---:|---:|---:|---:|---:|
+| 1 | 0.8736 | 0 | 1.6551 | 1.8170 |
+| 2 | 0.7664 | 0 | 3.9370 | 4.7435 |
+| 3 | 0.8511 | 0 | 2.1189 | 3.2599 |
+
+These guard-only results show that enforcing topology alone does not reproduce the final fixture and moves it farther away on these samples. The separate EIV tip-slope transform remains necessary for final parity, and its general v13.2 definition is still absent from the published handoff. Metrics: [`v13_2_ts_guard_metrics.json`](v13_2_ts_guard_metrics.json); implementation and fixture replay: [`cgfNetV13_2Glr.ts`](../../src/research/cgfNetV13_2Glr.ts) and [`cgfNetV13_2Glr.test.ts`](../../src/research/__tests__/cgfNetV13_2Glr.test.ts).
+
+### Current full-suite timing failures
+
+The fresh suite's failures are not numerical parity or topology failures. They report elapsed-time limits exceeded in the existing CGF v3–v11.2 research benchmarks, RGB cue benchmark, GLB export benchmark, and UI main-thread benchmark. A focused rerun of those five unchanged files reproduced the same timing-only pattern (15 failed, 12 passed, 1 skipped), with observed values including v3 CGF at 99.74 ms vs <60 ms, v11.2 production path at 196.45 ms vs <150 ms, RGB cues at 10.29 ms vs <5 ms, and GLB export at 53.6 ms vs <50 ms. No thresholds were loosened. The full suite must be treated as red for the current worktree.
 
 ## Result
 

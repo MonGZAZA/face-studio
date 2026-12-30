@@ -1,0 +1,31 @@
+{
+  "guard": "repository localJacobianTopologyGuard; minRatio=0.1, steps=12, fallback=64",
+  "topologySource": "public/models/cgf-net-v11.2 meta triangles + adj1Ring; canonical 468 topology",
+  "comparison": "guarded raw v13.2 TS core vs final golden fixture; EIV is not applied",
+  "samples": [
+    {
+      "subjectId": 1,
+      "guardRetention": 0.8735737179487162,
+      "guardFlipsVsStage1": 0,
+      "rawCoreVsFinalRmsVertexMm": 1.655071649843004,
+      "guardedCoreVsFinalRmsVertexMm": 1.8170479432990683,
+      "guardedCoreVsFinalMaxVertexMm": 6.946400543665323
+    },
+    {
+      "subjectId": 2,
+      "guardRetention": 0.7663910510149579,
+      "guardFlipsVsStage1": 0,
+      "rawCoreVsFinalRmsVertexMm": 3.9369544848061437,
+      "guardedCoreVsFinalRmsVertexMm": 4.743460134142334,
+      "guardedCoreVsFinalMaxVertexMm": 13.964120166760509
+    },
+    {
+      "subjectId": 3,
+      "guardRetention": 0.8510630341880341,
+      "guardFlipsVsStage1": 0,
+      "rawCoreVsFinalRmsVertexMm": 2.1189400510858416,
+      "guardedCoreVsFinalRmsVertexMm": 3.259890853385016,
+      "guardedCoreVsFinalMaxVertexMm": 13.811605213980993
+    }
+  ]
+}

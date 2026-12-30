@@ -5,6 +5,7 @@
  * Those postprocessing contracts are not present in the browser handoff.
  */
 import { decodeFloat16 } from './cgfNetProd';
+import { localJacobianTopologyGuard } from './cgfNet';
 
 export interface CgfV13_2TensorSpec {
   name: string;
@@ -33,6 +34,17 @@ export interface CgfV13_2ForwardOutput {
   alphaGauge: number;
   zRrr: Float32Array;
   nasalDelta: Float32Array;
+}
+
+export interface CgfV13_2Topology {
+  triangles: number[][];
+  adj1Ring: number[][];
+}
+
+export interface CgfV13_2GuardedForwardOutput extends CgfV13_2ForwardOutput {
+  guardedMeshCmFlat: Float32Array;
+  guardRetention: number;
+  guardFlips: number;
 }
 
 export type CgfV13_2Weights = ReadonlyMap<string, Float32Array>;
@@ -167,4 +179,37 @@ export function runCgfNetV13_2ForwardCore(input: CgfV13_2ForwardInput, weights: 
     }
   }
   return { meshCmFlat: mesh, alphaGauge, zRrr, nasalDelta };
+}
+
+/**
+ * Apply the repository's documented localized 1-ring Jacobian guard to the
+ * v13.2 raw mesh, using the supplied Stage-1 GLR mesh as the guard base.
+ * EIV tip-slope calibration is a separate upstream/downstream postprocess and
+ * is intentionally not implied by this helper.
+ */
+export function runCgfNetV13_2WithTopologyGuard(
+  input: CgfV13_2ForwardInput,
+  weights: CgfV13_2Weights,
+  topology: CgfV13_2Topology,
+): CgfV13_2GuardedForwardOutput {
+  const forward = runCgfNetV13_2ForwardCore(input, weights);
+  if (topology.triangles.length === 0 || topology.adj1Ring.length !== 468 || topology.adj1Ring.some((row) => row.length !== 468)) {
+    throw new Error('v13.2 topology must contain triangles and a 468x468 one-ring matrix');
+  }
+  const base: number[][] = Array.from({ length: 468 }, (_, vertex) => [
+    input.x0CmFlat[vertex * 3]!, input.x0CmFlat[vertex * 3 + 1]!, input.x0CmFlat[vertex * 3 + 2]!,
+  ]);
+  const delta: number[][] = Array.from({ length: 468 }, (_, vertex) => [
+    forward.meshCmFlat[vertex * 3]! - base[vertex]![0]!,
+    forward.meshCmFlat[vertex * 3 + 1]! - base[vertex]![1]!,
+    forward.meshCmFlat[vertex * 3 + 2]! - base[vertex]![2]!,
+  ]);
+  const guarded = localJacobianTopologyGuard(base, delta, topology.triangles, topology.adj1Ring, 0.1, 12);
+  const guardedMeshCmFlat = new Float32Array(1404);
+  for (let vertex = 0; vertex < 468; vertex++) {
+    guardedMeshCmFlat[vertex * 3] = guarded.positions[vertex]![0]!;
+    guardedMeshCmFlat[vertex * 3 + 1] = guarded.positions[vertex]![1]!;
+    guardedMeshCmFlat[vertex * 3 + 2] = guarded.positions[vertex]![2]!;
+  }
+  return { ...forward, guardedMeshCmFlat, guardRetention: guarded.retention, guardFlips: guarded.flips };
 }

@@ -441,3 +441,11 @@
 - Clarified FP16 size units: **16,759,932 B = 15.984 MiB = 16.760 MB decimal**. It fits the stated 15.9–16.2 range only under a binary MiB interpretation; under decimal MB it is 0.560 MB over. Best byte-plane Brotli q11 is still 14,106,090 B vs 13,000,000 B.
 - Reconfirmed the available 30-run profile is inference-only and its WebGPU backend is SwiftShader software; the four-thread Photo-5 wait is 96.98 ms and excludes solver/mesh reconstruction. No iPhone profile exists.
 - Full objective remains open; no model or production default was promoted.
+
+## 2026-12-30 — v13.2 topology-guard replay
+
+- Added a research-only `runCgfNetV13_2WithTopologyGuard` wrapper that invokes the repository's existing localized Jacobian guard on raw v13.2 output using the public canonical 468 topology and Stage-1 `x0` as base.
+- Focused Vitest passed **2/2**; typecheck and build passed (existing chunk advisory). All three golden subjects had **0 flips vs Stage-1**.
+- Guard-only RMS distance to the final fixture worsened for each subject: **1.6551→1.8170 mm**, **3.9370→4.7435 mm**, and **2.1189→3.2599 mm**. This confirms guard-only output is not the final postprocessed contract; the EIV stage remains necessary and its v13.2 equation is still missing from the published handoff.
+- Metrics: `artifacts/agent2_fp16_litert/v13_2_ts_guard_metrics.json`. No production path or model default was changed.
+- Fresh full `npx vitest run` after this change finished **16 failed / 804 passed / 12 skipped** across 162 files; all failures are elapsed-time assertions in five unchanged files. A focused rerun of those files reproduced **15 timing failures / 12 passed / 1 skipped**. The focused v13.2 parity/guard file passed **2/2**; typecheck and build passed. No timing thresholds were weakened. Current full suite is red despite the previous historical green run.

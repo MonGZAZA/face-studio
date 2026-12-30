@@ -4,8 +4,10 @@ import { describe, expect, it } from 'vitest';
 import {
   parseCgfV13_2GlrTensors,
   runCgfNetV13_2ForwardCore,
+  runCgfNetV13_2WithTopologyGuard,
   type CgfV13_2TensorSpecDoc,
 } from '../cgfNetV13_2Glr';
+import { decodeFloat16 } from '../cgfNetProd';
 
 interface InputSupplement {
   samples: Array<{ subjectId: number; xGeom: number[]; sh9Summary: number[]; x0CmFlat: number[] }>;
@@ -20,6 +22,11 @@ interface TorchReference {
 
 interface FinalGoldenFixture {
   samples: Array<{ subjectId: number; expectedMeshCmFlat: number[] }>;
+}
+
+interface PublicTopologyMeta {
+  tensors: Record<string, { offset: number; length: number; shape: number[]; dtype: string }>;
+  model: { triangles: number[][] };
 }
 
 describe('CGF-Net v13.2 exported Float16 core', () => {
@@ -122,5 +129,70 @@ describe('CGF-Net v13.2 exported Float16 core', () => {
       samples: sampleErrorsMm,
     }, null, 2)}\n`);
     expect(maxErrorMm, JSON.stringify({ sampleErrorsMm, maxErrorMm })).toBeLessThan(1e-4);
+  });
+
+  it.skipIf(!hasLocalParityInputs)('applies the documented localized topology guard to all three golden subjects', () => {
+    const spec = JSON.parse(readFileSync(resolve(ready, 'tensor_spec.json'), 'utf8')) as CgfV13_2TensorSpecDoc;
+    const bin = readFileSync(resolve(ready, 'cgf-net-v13.2-glr.bin'));
+    const weights = parseCgfV13_2GlrTensors(spec, new Uint8Array(bin.buffer, bin.byteOffset, bin.byteLength).slice().buffer);
+    const inputs = JSON.parse(readFileSync(supplementPath, 'utf8')) as InputSupplement;
+    const finalGolden = JSON.parse(readFileSync(resolve(ready, 'golden_parity_fixture.json'), 'utf8')) as FinalGoldenFixture;
+    const topologyMeta = JSON.parse(readFileSync(resolve(root, 'public/models/cgf-net-v11.2.meta.json'), 'utf8')) as PublicTopologyMeta;
+    const topologyBin = readFileSync(resolve(root, 'public/models/cgf-net-v11.2.bin'));
+    const adjMeta = topologyMeta.tensors.adj1Ring;
+    expect(topologyMeta.model.triangles).toHaveLength(898);
+    expect(adjMeta.shape).toEqual([468, 468]);
+    const adjView = new DataView(topologyBin.buffer, topologyBin.byteOffset, topologyBin.byteLength);
+    const adj1Ring = Array.from({ length: 468 }, (_, row) => Array.from({ length: 468 }, (_, col) =>
+      decodeFloat16(adjView.getUint16(adjMeta.offset + (row * 468 + col) * 2, true))));
+    const topology = { triangles: topologyMeta.model.triangles, adj1Ring };
+
+    const sampleMetrics: Array<{
+      subjectId: number;
+      guardRetention: number;
+      guardFlipsVsStage1: number;
+      rawCoreVsFinalRmsVertexMm: number;
+      guardedCoreVsFinalRmsVertexMm: number;
+      guardedCoreVsFinalMaxVertexMm: number;
+    }> = [];
+    for (const input of inputs.samples) {
+      const expected = finalGolden.samples.find((row) => row.subjectId === input.subjectId);
+      expect(expected).toBeDefined();
+      const output = runCgfNetV13_2WithTopologyGuard(input, weights, topology);
+      let rawSqSumMm = 0;
+      let guardedSqSumMm = 0;
+      let guardedMaxVertexMm = 0;
+      for (let vertex = 0; vertex < 468; vertex++) {
+        let rawSqCm = 0;
+        let guardedSqCm = 0;
+        for (let axis = 0; axis < 3; axis++) {
+          const index = vertex * 3 + axis;
+          const rawDeltaCm = output.meshCmFlat[index]! - expected!.expectedMeshCmFlat[index]!;
+          const guardedDeltaCm = output.guardedMeshCmFlat[index]! - expected!.expectedMeshCmFlat[index]!;
+          rawSqCm += rawDeltaCm * rawDeltaCm;
+          guardedSqCm += guardedDeltaCm * guardedDeltaCm;
+        }
+        const rawMm = Math.sqrt(rawSqCm) * 10;
+        const guardedMm = Math.sqrt(guardedSqCm) * 10;
+        rawSqSumMm += rawMm * rawMm;
+        guardedSqSumMm += guardedMm * guardedMm;
+        guardedMaxVertexMm = Math.max(guardedMaxVertexMm, guardedMm);
+      }
+      sampleMetrics.push({
+        subjectId: input.subjectId,
+        guardRetention: output.guardRetention,
+        guardFlipsVsStage1: output.guardFlips,
+        rawCoreVsFinalRmsVertexMm: Math.sqrt(rawSqSumMm / 468),
+        guardedCoreVsFinalRmsVertexMm: Math.sqrt(guardedSqSumMm / 468),
+        guardedCoreVsFinalMaxVertexMm: guardedMaxVertexMm,
+      });
+      expect(output.guardFlips, `subject ${input.subjectId} must have zero Stage-1-relative flips`).toBe(0);
+    }
+    writeFileSync(resolve(root, 'artifacts/agent2_fp16_litert/v13_2_ts_guard_metrics.json'), `${JSON.stringify({
+      guard: 'repository localJacobianTopologyGuard; minRatio=0.1, steps=12, fallback=64',
+      topologySource: 'public/models/cgf-net-v11.2 meta triangles + adj1Ring; canonical 468 topology',
+      comparison: 'guarded raw v13.2 TS core vs final golden fixture; EIV is not applied',
+      samples: sampleMetrics,
+    }, null, 2)}\n`);
   });
 });
