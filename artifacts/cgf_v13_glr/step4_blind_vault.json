@@ -1,0 +1,160 @@
+{
+  "frozen_sha256": "e4af6cfa0395e628f74429b09bcc8b7538c82452cbdd482bc267dfd3a2ca4054",
+  "started_utc": "2026-12-30T05:49:03.362019+00:00",
+  "cohorts": {
+    "rdf11": {
+      "n_subjects": 11,
+      "views_per_subject": [
+        5
+      ],
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "whole_mm": 7.207915804122246,
+      "nose_mm": 5.484848739948517,
+      "scan_5023_rms_mm": 5.946980530293464,
+      "ref_ratio_mape": 7.734860011724613,
+      "bary_ratio_mape": 5.588386098007995,
+      "conformal_q90_mm": 9.64720487009198,
+      "conformal_coverage_pct": 81.81818181818183,
+      "now_realy": {
+        "now6DofMm": 6.564391355603481,
+        "now7DofMm": 5.539320333131575,
+        "realy": {
+          "forehead": 9.208666884812969,
+          "nose": 3.8759128987059097,
+          "cheek": 5.571535268098162,
+          "mouth": 7.742560330808914
+        }
+      },
+      "paired_vs_b0_whole_mm": {
+        "n": 11,
+        "meanDelta": -3.729411422761078,
+        "ci95": [
+          -4.805986054159078,
+          -2.4876933979370426
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "paired_vs_b0_scan_mm": {
+        "n": 11,
+        "meanDelta": -5.922394508987164,
+        "ci95": [
+          -7.040659221425145,
+          -4.786179045780376
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "paired_vs_b0_ref_ratio": {
+        "n": 11,
+        "meanDelta": -7.215543416250228,
+        "ci95": [
+          -11.357025197007175,
+          -3.3530463650163815
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      }
+    },
+    "ast96": {
+      "n_subjects": 96,
+      "views_per_subject": [
+        5
+      ],
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "mean_alar_icd_ratio": 1.1246535734064105,
+      "std_alar_icd_ratio": 0.04999466959981042,
+      "finite_all": true
+    },
+    "3dmdlab": {
+      "n_subjects": 4,
+      "views_per_subject": [
+        2
+      ],
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "mean_alar_icd_ratio": 1.1093469353416157,
+      "std_alar_icd_ratio": 0.1789379895494038,
+      "finite_all": true
+    },
+    "multiface": {
+      "n_subjects": 8,
+      "views_per_subject": [
+        5
+      ],
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "mean_alar_icd_ratio": 1.0878369966163712,
+      "std_alar_icd_ratio": 0.03415166213274318,
+      "finite_all": true
+    },
+    "panshot": {
+      "n_subjects": 22,
+      "views_per_subject": [
+        5
+      ],
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "mean_alar_icd_ratio": 1.061197101641838,
+      "std_alar_icd_ratio": 0.05342259392431545,
+      "finite_all": true
+    },
+    "3dwf": {
+      "n_subjects": 92,
+      "views_per_subject": [
+        5
+      ],
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "mean_alar_icd_ratio": 1.0054082071625439,
+      "std_alar_icd_ratio": 0.04912316040575707,
+      "finite_all": true
+    }
+  },
+  "vault_keys_available": [
+    "mf_bm",
+    "mf_ml",
+    "mf_xv",
+    "mf_dr",
+    "mf_vs",
+    "mf_f20",
+    "mf_tr",
+    "d3_bm",
+    "d3_xv",
+    "d3_dr",
+    "d3_vs",
+    "d3_f20",
+    "d3_ratio",
+    "d3_anc",
+    "d3_sroi",
+    "mp_anchors",
+    "ps_bm",
+    "ps_xv",
+    "ps_dr",
+    "ps_vs",
+    "ps_f20",
+    "ps_tr",
+    "ast_bm",
+    "ast_gt",
+    "ast_xv",
+    "ast_dr",
+    "ast_vs",
+    "ast_f20"
+  ],
+  "matched_composite5_partial": {
+    "rdf232_oof_whole_mm": 7.221848127231217,
+    "ast_whole_mm": null,
+    "multiface_ratio_mape": null,
+    "panshot_ratio_mape": null
+  },
+  "elapsed_s": 31.25,
+  "all_zero_dual_ref_flips": true
+}

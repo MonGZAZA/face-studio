@@ -1,0 +1,225 @@
+{
+  "started_utc": "2026-12-30T07:25:41.556330+00:00",
+  "total_s": 290.97,
+  "selected_arm": "arm3_v13_2_full_sh9_f17",
+  "frozen_pt": "d:\\chom\\face-studio\\artifacts\\cgf_v13_2_glr\\CGF-v13.2-GLR-Frozen.pt",
+  "frozen_sha256": "9c2d15e2e58ad890fbf34479f69fdc6fed8816d20c943485f167bd9c30c32a45",
+  "arms": [
+    {
+      "arm": "arm0_canon_x0_rrr48",
+      "runtime_s": 90.06,
+      "peak_vram_mb": 130.95,
+      "whole_mm": 6.626244068145752,
+      "nose_mm": 4.183934688568115,
+      "scan_5023_rms_mm": 5.14702157599145,
+      "ref_ratio_mape": 8.226641919478448,
+      "bary_ratio_mape": 3.316020762399072,
+      "tip_slope_raw": 0.20717105833779328,
+      "tip_slope_safe": 0.2071011696259814,
+      "tip_retention_pct": 99.97,
+      "alar_slope_safe": 0.48542160657914013,
+      "alpha_gauge_env0": 0.0,
+      "env1_drop234_scan5023_mm": 5.317,
+      "env1_drop234_guard_ret": 0.8965,
+      "guard_mean_retention": 0.9157,
+      "pre_guard_flips": 4755,
+      "post_guard_flips": 0,
+      "conformal_q90_mm": 8.66402463912964,
+      "conformal_oof_cov_pct": 89.65517241379311
+    },
+    {
+      "arm": "arm1_multienv_bgauge",
+      "runtime_s": 47.21,
+      "peak_vram_mb": 145.74,
+      "whole_mm": 6.611423969268799,
+      "nose_mm": 4.058049201965332,
+      "scan_5023_rms_mm": 5.152039680758427,
+      "ref_ratio_mape": 8.205221495755309,
+      "bary_ratio_mape": 3.7586604884718944,
+      "tip_slope_raw": 0.25380217203309446,
+      "tip_slope_safe": 0.23568764805987266,
+      "tip_retention_pct": 92.86,
+      "alar_slope_safe": 0.5316610620466299,
+      "alpha_gauge_env0": 0.0221,
+      "env1_drop234_scan5023_mm": 5.25,
+      "env1_drop234_guard_ret": 0.9074,
+      "guard_mean_retention": 0.9135,
+      "pre_guard_flips": 5397,
+      "post_guard_flips": 0,
+      "conformal_q90_mm": 8.632853603363037,
+      "conformal_oof_cov_pct": 89.65517241379311
+    },
+    {
+      "arm": "arm2_nasal_eiv_f20",
+      "runtime_s": 57.27,
+      "peak_vram_mb": 852.12,
+      "whole_mm": 6.516533374786377,
+      "nose_mm": 4.070071220397949,
+      "scan_5023_rms_mm": 5.002207771457475,
+      "ref_ratio_mape": 7.9660508266516015,
+      "bary_ratio_mape": 3.8144088403079714,
+      "tip_slope_raw": 0.40878245002211383,
+      "tip_slope_safe": 0.39890746786249626,
+      "tip_retention_pct": 97.58,
+      "alar_slope_safe": 0.538608854473876,
+      "alpha_gauge_env0": 0.0446,
+      "env1_drop234_scan5023_mm": 5.07,
+      "env1_drop234_guard_ret": 0.9337,
+      "guard_mean_retention": 0.9357,
+      "pre_guard_flips": 2616,
+      "post_guard_flips": 0,
+      "conformal_q90_mm": 8.843136501312255,
+      "conformal_oof_cov_pct": 89.65517241379311
+    },
+    {
+      "arm": "arm3_v13_2_full_sh9_f17",
+      "runtime_s": 54.87,
+      "peak_vram_mb": 852.41,
+      "whole_mm": 6.510090351104736,
+      "nose_mm": 4.101357936859131,
+      "scan_5023_rms_mm": 5.009204348998851,
+      "ref_ratio_mape": 7.882457011464385,
+      "bary_ratio_mape": 3.9720271109743317,
+      "tip_slope_raw": 0.33941682514713545,
+      "tip_slope_safe": 0.3254428359018755,
+      "tip_retention_pct": 95.88,
+      "alar_slope_safe": 0.5480992475140777,
+      "alpha_gauge_env0": 0.0343,
+      "env1_drop234_scan5023_mm": 5.015,
+      "env1_drop234_guard_ret": 0.9376,
+      "guard_mean_retention": 0.9349,
+      "pre_guard_flips": 2938,
+      "post_guard_flips": 0,
+      "conformal_q90_mm": 8.577855587005615,
+      "conformal_oof_cov_pct": 89.65517241379311
+    }
+  ],
+  "paired_vs_arm0": {
+    "arm1_multienv_bgauge": {
+      "whole_mm": {
+        "n": 232,
+        "meanDelta": -0.014820382512848953,
+        "ci95": [
+          -0.10689446409714633,
+          0.0786541007202247
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "nose_mm": {
+        "n": 232,
+        "meanDelta": -0.12588514798674091,
+        "ci95": [
+          -0.30095751212331756,
+          0.05951926664545591
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "scan_5023_rms_mm": {
+        "n": 232,
+        "meanDelta": 0.0050181047669772445,
+        "ci95": [
+          -0.06450614988290031,
+          0.07841115146233087
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "ref_ratio_mape": {
+        "n": 232,
+        "meanDelta": -0.021420423723139015,
+        "ci95": [
+          -0.3877752255133188,
+          0.3375546851942122
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      }
+    },
+    "arm2_nasal_eiv_f20": {
+      "whole_mm": {
+        "n": 232,
+        "meanDelta": -0.10971056284575627,
+        "ci95": [
+          -0.20285786793663585,
+          -0.01593273860113378
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "nose_mm": {
+        "n": 232,
+        "meanDelta": -0.11386349822940497,
+        "ci95": [
+          -0.28543931791109256,
+          0.06543831394921082
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "scan_5023_rms_mm": {
+        "n": 232,
+        "meanDelta": -0.14481380453397488,
+        "ci95": [
+          -0.22808539764634495,
+          -0.0613377390365149
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "ref_ratio_mape": {
+        "n": 232,
+        "meanDelta": -0.26059109282684617,
+        "ci95": [
+          -0.6424656095282518,
+          0.107397721475434
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      }
+    },
+    "arm3_v13_2_full_sh9_f17": {
+      "whole_mm": {
+        "n": 232,
+        "meanDelta": -0.11615338716013678,
+        "ci95": [
+          -0.2055083073418716,
+          -0.028889911647500672
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "nose_mm": {
+        "n": 232,
+        "meanDelta": -0.08257676095798097,
+        "ci95": [
+          -0.25940117007442587,
+          0.10040626683882589
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "scan_5023_rms_mm": {
+        "n": 232,
+        "meanDelta": -0.1378172269925989,
+        "ci95": [
+          -0.21223633771698022,
+          -0.06425748137628724
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "ref_ratio_mape": {
+        "n": 232,
+        "meanDelta": -0.34418490801406454,
+        "ci95": [
+          -0.7767217039294243,
+          0.09495625288122538
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      }
+    }
+  }
+}

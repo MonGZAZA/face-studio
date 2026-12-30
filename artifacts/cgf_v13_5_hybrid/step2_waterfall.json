@@ -1,0 +1,162 @@
+{
+  "started_utc": "2026-12-30T09:40:27.089514+00:00",
+  "total_s": 163.82,
+  "selected_arm": "arm2_hybrid_full_nasal_eiv_f20_f17",
+  "frozen_sha256": "4918cda1db11d3992df2ed52a6125eb5082c0fe3d123a8305154430497e7c332",
+  "bin_mb": 0.6242,
+  "bin_bytes": 654538,
+  "arms": [
+    {
+      "arm": "arm0_mp_only_rrr64",
+      "runtime_s": 42.03,
+      "peak_vram_mb": 129.74,
+      "whole_mm": 5.323004245758057,
+      "nose_mm": 1.9615899324417114,
+      "scan_5023_rms_mm": 4.26837839378879,
+      "ref_ratio_mape": 9.429721896582773,
+      "f17_ref_ratio_mape": 6.540282238137616,
+      "tip_slope_raw": 0.30118573502983287,
+      "tip_slope_safe": 0.2826920878370124,
+      "tip_retention_pct": 93.86,
+      "alar_slope_safe": 0.8607492171410631,
+      "guard_mean_retention": 0.9159,
+      "post_guard_flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 165,
+        "flips_vs_b0": 113
+      },
+      "conformal_q90_mm": 6.939123868942261,
+      "conformal_oof_cov_pct": 89.65517241379311
+    },
+    {
+      "arm": "arm1_hybrid_rrr64",
+      "runtime_s": 43.02,
+      "peak_vram_mb": 129.63,
+      "whole_mm": 5.325477123260498,
+      "nose_mm": 1.967955470085144,
+      "scan_5023_rms_mm": 4.279755679569368,
+      "ref_ratio_mape": 9.356618814262596,
+      "f17_ref_ratio_mape": 6.502625350859861,
+      "tip_slope_raw": 0.3057420623870501,
+      "tip_slope_safe": 0.2789773332555662,
+      "tip_retention_pct": 91.25,
+      "alar_slope_safe": 0.8656694378060764,
+      "guard_mean_retention": 0.912,
+      "post_guard_flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 171,
+        "flips_vs_b0": 116
+      },
+      "conformal_q90_mm": 6.935657024383545,
+      "conformal_oof_cov_pct": 89.65517241379311
+    },
+    {
+      "arm": "arm2_hybrid_full_nasal_eiv_f20_f17",
+      "runtime_s": 72.05,
+      "peak_vram_mb": 365.93,
+      "whole_mm": 5.3599348068237305,
+      "nose_mm": 1.9905229806900024,
+      "scan_5023_rms_mm": 4.23937495540956,
+      "ref_ratio_mape": 8.739745898600109,
+      "f17_ref_ratio_mape": 6.507994888192315,
+      "tip_slope_raw": 0.38753261046540327,
+      "tip_slope_safe": 0.354273857735378,
+      "tip_retention_pct": 91.42,
+      "alar_slope_safe": 0.8497730439314789,
+      "guard_mean_retention": 0.9378,
+      "post_guard_flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 169,
+        "flips_vs_b0": 116
+      },
+      "conformal_q90_mm": 6.849485683441162,
+      "conformal_oof_cov_pct": 89.65517241379311
+    }
+  ],
+  "paired_vs_arm0": {
+    "arm1_hybrid_rrr64": {
+      "whole_mm": {
+        "n": 232,
+        "meanDelta": 0.0024731148933542185,
+        "ci95": [
+          -0.023248789356700304,
+          0.028420131782005573
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "nose_mm": {
+        "n": 232,
+        "meanDelta": 0.006365617801403177,
+        "ci95": [
+          -0.015200332969684026,
+          0.028153596317459794
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "scan_5023_rms_mm": {
+        "n": 232,
+        "meanDelta": 0.011377285780577824,
+        "ci95": [
+          -0.017122030129720422,
+          0.041074995786465444
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "ref_ratio_mape": {
+        "n": 232,
+        "meanDelta": -0.07310308232017829,
+        "ci95": [
+          -0.22430302742244768,
+          0.0854839817088797
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      }
+    },
+    "arm2_hybrid_full_nasal_eiv_f20_f17": {
+      "whole_mm": {
+        "n": 232,
+        "meanDelta": 0.0369306586939713,
+        "ci95": [
+          0.0052543303062175875,
+          0.06715331046745696
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "nose_mm": {
+        "n": 232,
+        "meanDelta": 0.028932987872896523,
+        "ci95": [
+          -0.01584355850414983,
+          0.0737399564927508
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "scan_5023_rms_mm": {
+        "n": 232,
+        "meanDelta": -0.02900343837923017,
+        "ci95": [
+          -0.06315195643953209,
+          0.004955983576204239
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "ref_ratio_mape": {
+        "n": 232,
+        "meanDelta": -0.6899759979826657,
+        "ci95": [
+          -0.8971070855866662,
+          -0.47678826360287496
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      }
+    }
+  }
+}

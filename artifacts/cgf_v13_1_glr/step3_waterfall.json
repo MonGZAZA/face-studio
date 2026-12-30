@@ -1,0 +1,234 @@
+{
+  "started_utc": "2026-12-30T06:51:58.060025+00:00",
+  "total_s": 75.66,
+  "selected_arm": "arm2_plus_hsr_f20_5023_willmore",
+  "frozen_pt": "d:\\chom\\face-studio\\artifacts\\cgf_v13_1_glr\\CGF-v13.1-GLR-Frozen.pt",
+  "frozen_sha256": "f1c5bbe9c39a635fad984c1dc117ba3fd5fc9c85db5f9b61be64ba8334077fcc",
+  "compact_bin_mb": 5.8186,
+  "detached_clinical_cal": {
+    "tip_slope": 0.15468846880619588,
+    "alar_slope": 0.4147413537875077
+  },
+  "arms": [
+    {
+      "arm": "arm0_ridge_glr663_base",
+      "runtime_s": 1.68,
+      "peak_vram_mb": 0.0,
+      "whole_mm": 6.7481889724731445,
+      "nose_mm": 4.26062536239624,
+      "scan_5023_rms_mm": 5.237746426257594,
+      "ref_ratio_mape": 8.483461028168058,
+      "bary_ratio_mape": 3.588097163937252,
+      "tip_slope_raw": 0.21217348054342064,
+      "tip_slope_safe": 0.21270660505359565,
+      "tip_retention_pct": 100.25,
+      "alar_slope_safe": 0.4500836263819885,
+      "guard_mean_retention": 0.9125239157268672,
+      "pre_guard_flips": 5380,
+      "post_guard_flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      },
+      "conformal_q90_mm": 8.609674739837647,
+      "conformal_oof_cov_pct": 89.65517241379311
+    },
+    {
+      "arm": "arm1_ridge_plus_native663_loo",
+      "runtime_s": 3.87,
+      "peak_vram_mb": 0.0,
+      "whole_mm": 6.957857131958008,
+      "nose_mm": 4.572485446929932,
+      "scan_5023_rms_mm": 5.34041454052103,
+      "ref_ratio_mape": 9.223749546556272,
+      "bary_ratio_mape": 4.60863727818987,
+      "tip_slope_raw": 0.12836525903562437,
+      "tip_slope_safe": 0.13127061463607886,
+      "tip_retention_pct": 102.26,
+      "alar_slope_safe": 0.31474198681744003,
+      "guard_mean_retention": 0.9198342478738463,
+      "pre_guard_flips": 4362,
+      "post_guard_flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      },
+      "conformal_q90_mm": 9.05852289199829,
+      "conformal_oof_cov_pct": 89.65517241379311
+    },
+    {
+      "arm": "arm2_plus_hsr_f20_5023_willmore",
+      "runtime_s": 18.54,
+      "peak_vram_mb": 399.5,
+      "whole_mm": 6.564931869506836,
+      "nose_mm": 4.2703633308410645,
+      "scan_5023_rms_mm": 4.885215413082262,
+      "ref_ratio_mape": 7.887753736945846,
+      "bary_ratio_mape": 3.8630739009446193,
+      "tip_slope_raw": 0.2179277724616899,
+      "tip_slope_safe": 0.22224212463726542,
+      "tip_retention_pct": 101.98,
+      "alar_slope_safe": 0.4724351132141016,
+      "guard_mean_retention": 0.9638814827945914,
+      "pre_guard_flips": 1923,
+      "post_guard_flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      },
+      "conformal_q90_mm": 8.38673734664917,
+      "conformal_oof_cov_pct": 89.65517241379311
+    },
+    {
+      "arm": "arm3_v13_1_full_sh9",
+      "runtime_s": 16.32,
+      "peak_vram_mb": 400.05,
+      "whole_mm": 6.583853721618652,
+      "nose_mm": 4.258126735687256,
+      "scan_5023_rms_mm": 4.90166449469739,
+      "ref_ratio_mape": 7.88706839448009,
+      "bary_ratio_mape": 3.896857733033064,
+      "tip_slope_raw": 0.20846676529159872,
+      "tip_slope_safe": 0.21257741787143897,
+      "tip_retention_pct": 101.97,
+      "alar_slope_safe": 0.4869251277125924,
+      "guard_mean_retention": 0.9641173288681021,
+      "pre_guard_flips": 1944,
+      "post_guard_flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      },
+      "conformal_q90_mm": 8.406612396240234,
+      "conformal_oof_cov_pct": 89.65517241379311
+    }
+  ],
+  "paired_vs_arm0": {
+    "arm1_ridge_plus_native663_loo": {
+      "whole_mm": {
+        "n": 232,
+        "meanDelta": 0.2096683876267795,
+        "ci95": [
+          0.07884896150950729,
+          0.3433541630362642
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "nose_mm": {
+        "n": 232,
+        "meanDelta": 0.31185996275523614,
+        "ci95": [
+          0.1325243787133488,
+          0.48866579220469647
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "scan_5023_rms_mm": {
+        "n": 232,
+        "meanDelta": 0.10266811426343589,
+        "ci95": [
+          0.006256753129178086,
+          0.2002827112787756
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "ref_ratio_mape": {
+        "n": 232,
+        "meanDelta": 0.7402885183882136,
+        "ci95": [
+          0.34184267012754566,
+          1.1453753126132482
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      }
+    },
+    "arm2_plus_hsr_f20_5023_willmore": {
+      "whole_mm": {
+        "n": 232,
+        "meanDelta": -0.18325758494179825,
+        "ci95": [
+          -0.24450498128245615,
+          -0.12201415064006017
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "nose_mm": {
+        "n": 232,
+        "meanDelta": 0.009738277772377277,
+        "ci95": [
+          -0.07380286146854532,
+          0.09454971653377181
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "scan_5023_rms_mm": {
+        "n": 232,
+        "meanDelta": -0.3525310131753313,
+        "ci95": [
+          -0.4242657818189212,
+          -0.28206837090567266
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "ref_ratio_mape": {
+        "n": 232,
+        "meanDelta": -0.5957072912222132,
+        "ci95": [
+          -0.8265897487401719,
+          -0.36337273409600207
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      }
+    },
+    "arm3_v13_1_full_sh9": {
+      "whole_mm": {
+        "n": 232,
+        "meanDelta": -0.1643356321186855,
+        "ci95": [
+          -0.22816012296183355,
+          -0.10126568639072879
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "nose_mm": {
+        "n": 232,
+        "meanDelta": -0.002498530108353187,
+        "ci95": [
+          -0.1106700312860053,
+          0.10511589886556409
+        ],
+        "strictWin": false,
+        "strictLoss": false
+      },
+      "scan_5023_rms_mm": {
+        "n": 232,
+        "meanDelta": -0.33608193156020394,
+        "ci95": [
+          -0.4087341674121803,
+          -0.2660257130026304
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "ref_ratio_mape": {
+        "n": 232,
+        "meanDelta": -0.5963926336879685,
+        "ci95": [
+          -0.8631205486857593,
+          -0.3353468721568141
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      }
+    }
+  }
+}

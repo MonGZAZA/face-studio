@@ -367,3 +367,15 @@
 - Added a research-only TypeScript tensor parser and forward core in `src/research/cgfNetV13_2Glr.ts`. It covers RRR, residual, nasal and gauge paths before EIV calibration and localized topology guard. It is not wired into production. Raw output versus final fixture RMS errors were 1.65141, 3.94007 and 2.12430 mm; because the fixture includes undocumented postprocessing these do not establish PyTorch-to-TS parity. The required `<1e-4 mm` parity remains unverified.
 - The full task remains unpromoted: FP16 detector max drift 0.9114 px fails `<0.02 px`; v13.2 Composite-5 11.0600 fails `<7.6011`; no physical phone timing was available. Production defaults unchanged.
 - Latest full sequential Vitest: 818 passed, 12 skipped, 0 failed. Typecheck and build passed; existing chunk advisory remains. Detailed measurements and qualifications: `artifacts/agent2_fp16_litert/FP16_TFLITE_AND_BROWSER_REPORT.md`.
+
+
+## 2026-12-30 — `CGF-Net v13.6-Hybrid` Surgical Patch & Vault Verdict (Agent 1)
+
+- **Full Report:** `artifacts/cgf_v13_6_hybrid/CGF_V13_6_PROMOTION_SHIP_REPORT.md` | **Bundle:** `artifacts/cgf_v13_6_hybrid/READY_FOR_BROWSER/cgf-net-v13.6-hybrid.bin` (**`0.6243 MB` Float16**, **`364 MB` peak VRAM**, **`74.42 s` / `1.2 min` total local runtime**, zero Colab L4).
+- **Headline Results (`SHA-256 = 544c1a2b25f7f0a0...`):**
+  - **`AST-96` (`n=96`): `3.376 mm` Whole / `1.910 mm` Nose** (`g_studio = 0.0176`, matches `v12.1` `3.374 mm` to `0.0015 mm`!).
+  - **`Pan Shot` (`n=15`): `13.985%` ★ ALL-TIME RECORD** (`g_studio = 0.0000`, `100%` guard, **`0/0/0`** flips).
+  - **`3dMDLab` 2-view (`8` scans): `6.851%` IWD** (`g_studio = 0.0000`, `100%` guard, **`0/0/0`** flips).
+  - **`RDF-232` OOF:** `whole = 5.513 mm`, `nose = 2.069 mm`, **`scan5023 = 4.470 mm`** (`-0.779 mm` vs `v12.1`), **`F17 = 6.51%`**, `tip = 0.270`, `flips = 0/163/116` (identical to `X_v12` itself under exact `<= 1e-8`).
+  - **`RDF-11` Sealed:** `scan5023 = 5.309 mm` (**`-0.470 [-0.795, -0.164]` STRICT WIN vs `v12`**, `-6.223` vs `B0`), `whole = 6.016 mm` (**`-0.322 [-0.630, -0.059]` STRICT WIN vs `v12`**), `F17 = 8.397%`, **`has_rgb=0 Δ = 0.000000 mm`**.
+- **Promotion Gate (`PROMOTE = FALSE`):** `Matched Composite-5 = 8.0822` (`F17 = 8.3615`) vs `7.6011` (`Multiface` still had `g_studio = 0.3920` → `10.686%` raw vs `7.833%`). Production `src/reconstruct/` (`CGF-v11.2 / v12.1`) untouched; `READY_FOR_BROWSER/` archived cleanly.

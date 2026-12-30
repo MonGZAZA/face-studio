@@ -1,0 +1,11 @@
+{
+  "model": "d:\\chom\\face-studio-glr-local\\artifacts\\agent2_glr_local\\weights\\v4_0\\tflite\\glr_head_small\\model.tflite",
+  "flatbuffer_magic": "TFL3",
+  "fp32_raw_bytes": 33359088,
+  "fp32_raw_mb": 31.81,
+  "fp32_brotli_q5_mb": 29.46,
+  "projected_fp16_raw_mb": 15.91,
+  "tensorflow_converter_available": false,
+  "status": "SKIPPED_NO_TF_CONVERTER",
+  "note": "True TFLite FP16 quantization requires inserting DEQUANTIZE operators into the FlatBuffer subgraph (and updating tensor types/opcodes/buffers). Without TensorFlow's TFLiteConverter (or ai-edge-torch) installed locally, raw byte truncation would corrupt the FlatBuffer schema. Keeping unmodified Apache-2.0 FP32 model.tflite (31.81 MB raw / 29.46 MB Brotli) verified at 27.79 ms p50 WebGPU in Playwright Chromium."
+}

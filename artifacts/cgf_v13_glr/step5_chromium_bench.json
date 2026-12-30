@@ -1,0 +1,52 @@
+{
+  "url": "http://127.0.0.1:59317/",
+  "timestamp": "2026-12-30T05:46:35.294Z",
+  "backends": {
+    "wasm": {
+      "accelerator": "wasm",
+      "crossOriginIsolated": true,
+      "sharedArrayBuffer": true,
+      "hasWebGpu": true,
+      "ok": true,
+      "error": null,
+      "loadMs": 365.98,
+      "compileMs": 165.67,
+      "warmupMs": 214.02,
+      "runsMs": [
+        200.32,
+        203.38,
+        202.8,
+        199.42,
+        201.99
+      ],
+      "p50Ms": 201.99,
+      "p95Ms": 203.38,
+      "outputShapes": [
+        1458
+      ]
+    },
+    "webgpu": {
+      "accelerator": "webgpu",
+      "crossOriginIsolated": true,
+      "sharedArrayBuffer": true,
+      "hasWebGpu": true,
+      "ok": true,
+      "error": null,
+      "loadMs": 132.96,
+      "compileMs": 443.8,
+      "warmupMs": 3438.49,
+      "runsMs": [
+        30.16,
+        30.83,
+        26.05,
+        27.79,
+        26.77
+      ],
+      "p50Ms": 27.79,
+      "p95Ms": 30.83,
+      "outputShapes": [
+        1458
+      ]
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "frozen_sha256": "f1c5bbe9c39a635fad984c1dc117ba3fd5fc9c85db5f9b61be64ba8334077fcc",
+  "started_utc": "2026-12-30T06:57:57.615436+00:00",
+  "cohorts": {
+    "rdf11": {
+      "n_subjects": 11,
+      "views_per_subject": [
+        5
+      ],
+      "guard_retention": 0.9569271640344099,
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "whole_mm": 6.481980800628662,
+      "nose_mm": 4.389862060546875,
+      "scan_5023_rms_mm": 4.58172852342779,
+      "ref_ratio_mape": 7.4526097382003265,
+      "bary_ratio_mape": 4.822408830228887,
+      "conformal_q90_mm": 8.38673734664917,
+      "conformal_cov_pct": 81.81818181818183,
+      "has_rgb0_max_delta_mm": 0.0,
+      "paired_vs_b0_whole": {
+        "n": 11,
+        "meanDelta": -4.455346324227073,
+        "ci95": [
+          -5.605997865850275,
+          -3.2439861254258595
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "paired_vs_b0_scan5023": {
+        "n": 11,
+        "meanDelta": -6.949501742016185,
+        "ci95": [
+          -8.286195221949708,
+          -5.606334272433411
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      }
+    },
+    "ast96": {
+      "n_subjects": 96,
+      "views_per_subject": [
+        5
+      ],
+      "guard_retention": 0.8969244075318178,
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "whole_mm": 9.725804328918457,
+      "nose_mm": 6.096592426300049
+    },
+    "3dmdlab": {
+      "n_subjects": 4,
+      "views_per_subject": [
+        2
+      ],
+      "guard_retention": 0.6531042605638504,
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "n_scans": 8,
+      "mean_iwd_pct": 11.388091567327422
+    },
+    "multiface": {
+      "n_subjects": 8,
+      "views_per_subject": [
+        5
+      ],
+      "guard_retention": 0.9801539406180382,
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "ref_ratio_mape": 9.488088331273133
+    },
+    "panshot": {
+      "n_subjects": 15,
+      "views_per_subject": [
+        5
+      ],
+      "guard_retention": 0.9255146026611328,
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "ref_ratio_mape": 15.526408431133918
+    },
+    "3dwf": {
+      "n_subjects": 92,
+      "views_per_subject": [
+        5
+      ],
+      "guard_retention": 0.9443285491155542,
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0,
+      "finite_all": true
+    }
+  },
+  "selected_arm": "arm2_plus_hsr_f20_5023_willmore",
+  "rdf232_oof_whole_mm": 6.5649,
+  "rdf232_oof_scan5023_mm": 4.8852,
+  "matched_composite5": 10.5387,
+  "all_zero_dual_ref_flips": true,
+  "promotion_gate_passed": false,
+  "elapsed_s": 175.35
+}

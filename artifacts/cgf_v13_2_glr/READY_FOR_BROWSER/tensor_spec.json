@@ -1,0 +1,261 @@
+{
+  "totalBytes": 475880,
+  "tensors": [
+    {
+      "name": "x_mu",
+      "shape": [
+        1,
+        2676
+      ],
+      "dtype": "float16",
+      "byteOffset": 0,
+      "byteLength": 5352,
+      "kb": 5.23
+    },
+    {
+      "name": "x_sd",
+      "shape": [
+        1,
+        2676
+      ],
+      "dtype": "float16",
+      "byteOffset": 5352,
+      "byteLength": 5352,
+      "kb": 5.23
+    },
+    {
+      "name": "U_rrr",
+      "shape": [
+        2676,
+        48
+      ],
+      "dtype": "float16",
+      "byteOffset": 10704,
+      "byteLength": 256896,
+      "kb": 250.88
+    },
+    {
+      "name": "V_rrr",
+      "shape": [
+        48,
+        1404
+      ],
+      "dtype": "float16",
+      "byteOffset": 267600,
+      "byteLength": 134784,
+      "kb": 131.62
+    },
+    {
+      "name": "b_rrr",
+      "shape": [
+        1404
+      ],
+      "dtype": "float16",
+      "byteOffset": 402384,
+      "byteLength": 2808,
+      "kb": 2.74
+    },
+    {
+      "name": "n_mu",
+      "shape": [
+        1,
+        16
+      ],
+      "dtype": "float16",
+      "byteOffset": 405192,
+      "byteLength": 32,
+      "kb": 0.03
+    },
+    {
+      "name": "n_sd",
+      "shape": [
+        1,
+        16
+      ],
+      "dtype": "float16",
+      "byteOffset": 405224,
+      "byteLength": 32,
+      "kb": 0.03
+    },
+    {
+      "name": "s_mu",
+      "shape": [
+        1,
+        36
+      ],
+      "dtype": "float16",
+      "byteOffset": 405256,
+      "byteLength": 72,
+      "kb": 0.07
+    },
+    {
+      "name": "s_sd",
+      "shape": [
+        1,
+        36
+      ],
+      "dtype": "float16",
+      "byteOffset": 405328,
+      "byteLength": 72,
+      "kb": 0.07
+    },
+    {
+      "name": "nasal_w",
+      "shape": [
+        468
+      ],
+      "dtype": "float16",
+      "byteOffset": 405400,
+      "byteLength": 936,
+      "kb": 0.91
+    },
+    {
+      "name": "net.gauge_u",
+      "shape": [
+        48,
+        16
+      ],
+      "dtype": "float16",
+      "byteOffset": 406336,
+      "byteLength": 1536,
+      "kb": 1.5
+    },
+    {
+      "name": "net.gauge_v",
+      "shape": [
+        16,
+        1404
+      ],
+      "dtype": "float16",
+      "byteOffset": 407872,
+      "byteLength": 44928,
+      "kb": 43.88
+    },
+    {
+      "name": "net.res_phys.0.weight",
+      "shape": [
+        64,
+        100
+      ],
+      "dtype": "float16",
+      "byteOffset": 452800,
+      "byteLength": 12800,
+      "kb": 12.5
+    },
+    {
+      "name": "net.res_phys.0.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float16",
+      "byteOffset": 465600,
+      "byteLength": 128,
+      "kb": 0.12
+    },
+    {
+      "name": "net.res_phys.3.weight",
+      "shape": [
+        48,
+        64
+      ],
+      "dtype": "float16",
+      "byteOffset": 465728,
+      "byteLength": 6144,
+      "kb": 6.0
+    },
+    {
+      "name": "net.res_phys.3.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "float16",
+      "byteOffset": 471872,
+      "byteLength": 96,
+      "kb": 0.09
+    },
+    {
+      "name": "net.alpha_gate.0.weight",
+      "shape": [
+        16,
+        8
+      ],
+      "dtype": "float16",
+      "byteOffset": 471968,
+      "byteLength": 256,
+      "kb": 0.25
+    },
+    {
+      "name": "net.alpha_gate.0.bias",
+      "shape": [
+        16
+      ],
+      "dtype": "float16",
+      "byteOffset": 472224,
+      "byteLength": 32,
+      "kb": 0.03
+    },
+    {
+      "name": "net.alpha_gate.2.weight",
+      "shape": [
+        1,
+        16
+      ],
+      "dtype": "float16",
+      "byteOffset": 472256,
+      "byteLength": 32,
+      "kb": 0.03
+    },
+    {
+      "name": "net.alpha_gate.2.bias",
+      "shape": [
+        1
+      ],
+      "dtype": "float16",
+      "byteOffset": 472288,
+      "byteLength": 2,
+      "kb": 0.0
+    },
+    {
+      "name": "net.nasal_head.0.weight",
+      "shape": [
+        32,
+        52
+      ],
+      "dtype": "float16",
+      "byteOffset": 472290,
+      "byteLength": 3328,
+      "kb": 3.25
+    },
+    {
+      "name": "net.nasal_head.0.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "float16",
+      "byteOffset": 475618,
+      "byteLength": 64,
+      "kb": 0.06
+    },
+    {
+      "name": "net.nasal_head.2.weight",
+      "shape": [
+        3,
+        32
+      ],
+      "dtype": "float16",
+      "byteOffset": 475682,
+      "byteLength": 192,
+      "kb": 0.19
+    },
+    {
+      "name": "net.nasal_head.2.bias",
+      "shape": [
+        3
+      ],
+      "dtype": "float16",
+      "byteOffset": 475874,
+      "byteLength": 6,
+      "kb": 0.01
+    }
+  ]
+}

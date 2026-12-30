@@ -1,0 +1,114 @@
+{
+  "detectors": {
+    "mediapipe": {
+      "detector": "mediapipe_478",
+      "n_subjects": 232,
+      "epipolar_sampson_px": 0.7762694628910182,
+      "epipolar_sampson_mm": 0.34210877834828224,
+      "scan_reproj_all_mm": 7.315839718754773,
+      "scan_reproj_nose_mm": 5.730897829672787,
+      "scan_reproj_jaw_mm": 14.444454686854208
+    },
+    "glr_small": {
+      "detector": "glr_small",
+      "n_subjects": 232,
+      "n_rigid_anchors": 167,
+      "epipolar_sampson_px": 0.5183586934432319,
+      "epipolar_sampson_mm": 0.22957973294909284,
+      "uncertainty_calibration": {
+        "n_subjects": 232,
+        "per_subject_mean_spearman": 0.6474544338282836,
+        "pooled_frontal_spearman": 0.640703984116865,
+        "pooled_oblique_spearman": 0.6449212314193733
+      }
+    },
+    "sapiens03b": {
+      "detector": "sapiens03b_274",
+      "n_subjects": 232,
+      "epipolar_sampson_px": 0.8081203190367945,
+      "epipolar_sampson_mm": 0.35692242750257164,
+      "mean_keypoint_confidence": 0.6531133390091062
+    },
+    "glr_large": {
+      "detector": "glr_large",
+      "n_subjects": 232,
+      "n_rigid_anchors": 167,
+      "epipolar_sampson_px": 0.39603977402641666,
+      "epipolar_sampson_mm": 0.17526628608633762,
+      "uncertainty_calibration": {
+        "n_subjects": 232,
+        "per_subject_mean_spearman": 0.6292210615168465,
+        "pooled_frontal_spearman": 0.5955968371325611,
+        "pooled_oblique_spearman": 0.628125078691135
+      }
+    }
+  },
+  "paired_vs_mediapipe": {
+    "glr_small": {
+      "epipolar_px": {
+        "n": 232,
+        "meanDelta": -0.25791076944778635,
+        "ci95": [
+          -0.2782838847108067,
+          -0.23684053506757818
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "epipolar_mm": {
+        "n": 232,
+        "meanDelta": -0.11252904539918938,
+        "ci95": [
+          -0.12153436398147459,
+          -0.10340861499365421
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      }
+    },
+    "sapiens03b": {
+      "epipolar_px": {
+        "n": 232,
+        "meanDelta": 0.03185085614577622,
+        "ci95": [
+          0.006544739813036446,
+          0.057693429640291845
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      },
+      "epipolar_mm": {
+        "n": 232,
+        "meanDelta": 0.014813649154289414,
+        "ci95": [
+          0.003649894254545441,
+          0.026268721214660697
+        ],
+        "strictWin": false,
+        "strictLoss": true
+      }
+    },
+    "glr_large": {
+      "epipolar_px": {
+        "n": 232,
+        "meanDelta": -0.3802296888646016,
+        "ci95": [
+          -0.40131835382081027,
+          -0.35901560805724636
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      },
+      "epipolar_mm": {
+        "n": 232,
+        "meanDelta": -0.16684249226194464,
+        "ci95": [
+          -0.17612470270826083,
+          -0.1574741370193065
+        ],
+        "strictWin": true,
+        "strictLoss": false
+      }
+    }
+  }
+}

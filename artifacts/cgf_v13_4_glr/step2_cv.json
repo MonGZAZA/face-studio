@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-12-30T09:10:05.944508+00:00",
+  "total_s": 47.1,
+  "peak_vram_mb": 362.69,
+  "frozen_sha256": "f1c5909f7270728583d69928620789f0fed454081426b831958b190976114caa",
+  "bin_mb": 0.6126,
+  "bin_bytes": 642352,
+  "whole_mm": 6.8979105949401855,
+  "nose_mm": 4.860769271850586,
+  "scan_5023_rms_mm": 5.045396450521617,
+  "ref_ratio_mape": 5.8811648077007765,
+  "f17_ref_ratio_mape": 5.461606142830323,
+  "tip_slope_raw": 0.41449757731378617,
+  "tip_slope_safe": 0.3839221011197549,
+  "tip_retention_pct": 92.62,
+  "alpha_real": {
+    "env0_clean5": 0.8145,
+    "env1_drop234": 0.0,
+    "env2_turntable": 0.1741,
+    "env3_selfie": 0.8045
+  },
+  "has_rgb0_max_delta_mm": 0.0,
+  "post_guard_flips": 0,
+  "conformal_q90_mm": 9.46616373062134,
+  "conformal_oof_cov_pct": 89.65517241379311,
+  "paired_vs_x0_whole": {
+    "n": 232,
+    "meanDelta": -17.97494702503599,
+    "ci95": [
+      -18.764965409297368,
+      -17.184075552225114
+    ],
+    "strictWin": true,
+    "strictLoss": false
+  }
+}
