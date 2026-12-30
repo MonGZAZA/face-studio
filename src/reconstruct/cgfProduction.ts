@@ -8,11 +8,18 @@
  * when disabled, missing weights, or < 5 views.
  */
 import { publicUrl } from '../basePath';
-import { CANONICAL_TRIANGLES } from '../data/canonicalFace';
+import { CANONICAL_POSITIONS, CANONICAL_TRIANGLES } from '../data/canonicalFace';
 import type { FaceModel } from '../core/types';
 import { MESH_VERTEX_COUNT } from '../core/types';
 import type { RGBAImage } from '../core/image';
 import {
+  parseCgfV12_1Sh9Head,
+  type CgfV12_1BinaryMeta,
+  type CgfV12_1Sh9Head,
+} from '../research/cgfNet';
+import {
+  countTriangleFlips,
+  dualReferenceJacobianGuard,
   parseCgfBinaryModel,
   runCgfNetProd,
   type CgfBinaryMetaDoc,
@@ -28,9 +35,67 @@ export type EngineMode = 'cgf-net-v10' | 'baseline';
 const ENGINE_STORAGE_KEY = 'chom.engine';
 const MODEL_META_PATH = 'models/cgf-net-v11.2.meta.json';
 const MODEL_BIN_PATH = 'models/cgf-net-v11.2.bin';
+const MODEL_V12_1_META_PATH = 'models/cgf-net-v12.1.meta.json';
+const MODEL_V12_1_BIN_PATH = 'models/cgf-net-v12.1.bin';
+
+export interface ConformalParams {
+  beta0: number;
+  betaOodShift: number;
+  betaYawDeficit: number;
+  betaLtsDrop: number;
+  q90Mult: number;
+  clipMinMm: number;
+  clipMaxMm: number;
+}
+
+export interface CgfV12_1Overlay {
+  meta: CgfV12_1BinaryMeta & {
+    conformalParams?: {
+      beta0: number;
+      beta_ood_shift: number;
+      beta_yaw_deficit: number;
+      beta_lts_drop: number;
+      q90_mult: number;
+      clip_min_mm: number;
+      clip_max_mm: number;
+    };
+  };
+  sh9Head: CgfV12_1Sh9Head;
+  conformalParams?: ConformalParams;
+}
 
 let cachedModel: CgfProdExport | null = null;
 let loadPromise: Promise<CgfProdExport | null> | null = null;
+let cachedV12_1: CgfV12_1Overlay | null = null;
+let loadV12_1Promise: Promise<CgfV12_1Overlay | null> | null = null;
+let cachedTriples: number[][] | null = null;
+let cachedAdj: number[][] | null = null;
+let cachedCanonTriples: number[][] | null = null;
+
+function getCanonicalTopology(): { triangles: number[][]; adj: number[][]; canon: number[][] } {
+  if (!cachedTriples || !cachedAdj || !cachedCanonTriples) {
+    const F = Math.floor(CANONICAL_TRIANGLES.length / 3);
+    const tris: number[][] = new Array(F);
+    const adjSets: Set<number>[] = Array.from({ length: MESH_VERTEX_COUNT }, () => new Set<number>());
+    for (let f = 0; f < F; f++) {
+      const a = CANONICAL_TRIANGLES[f * 3];
+      const b = CANONICAL_TRIANGLES[f * 3 + 1];
+      const c = CANONICAL_TRIANGLES[f * 3 + 2];
+      tris[f] = [a, b, c];
+      adjSets[a].add(b); adjSets[a].add(c);
+      adjSets[b].add(a); adjSets[b].add(c);
+      adjSets[c].add(a); adjSets[c].add(b);
+    }
+    const canon: number[][] = new Array(MESH_VERTEX_COUNT);
+    for (let i = 0; i < MESH_VERTEX_COUNT; i++) {
+      canon[i] = [CANONICAL_POSITIONS[i * 3], CANONICAL_POSITIONS[i * 3 + 1], CANONICAL_POSITIONS[i * 3 + 2]];
+    }
+    cachedTriples = tris;
+    cachedAdj = adjSets.map((s) => Array.from(s));
+    cachedCanonTriples = canon;
+  }
+  return { triangles: cachedTriples, adj: cachedAdj, canon: cachedCanonTriples };
+}
 
 /** Read active engine preference (`?engine=baseline` URL override > localStorage > CGF-Net v10). */
 export function getPreferredEngine(): EngineMode {
@@ -65,9 +130,14 @@ export function setPreferredEngine(mode: EngineMode): void {
 }
 
 /** Reset cached weights (used by unit tests). */
-export function _resetCgfModelCacheForTest(model: CgfProdExport | null = null): void {
+export function _resetCgfModelCacheForTest(
+  model: CgfProdExport | null = null,
+  v12_1: CgfV12_1Overlay | null = null,
+): void {
   cachedModel = model;
   loadPromise = model ? Promise.resolve(model) : null;
+  cachedV12_1 = v12_1;
+  loadV12_1Promise = v12_1 ? Promise.resolve(v12_1) : null;
 }
 
 function isBrowserOrWorker(): boolean {
@@ -122,9 +192,52 @@ export async function loadCgfProductionModel(): Promise<CgfProdExport | null> {
   return loadPromise;
 }
 
-/** Warm the browser/SW cache for production CGF-Net weights during idle time. */
+/** Lazy-fetch and cache the compact `CGF-Net v12.1` overlay (`0.841 MB`, SH9 + conformal + dual-ref guard). */
+export async function loadCgfV12_1Overlay(): Promise<CgfV12_1Overlay | null> {
+  if (cachedV12_1) return cachedV12_1;
+  if (typeof fetch !== 'function' || !isBrowserOrWorker()) return null;
+  if (!loadV12_1Promise) {
+    loadV12_1Promise = (async () => {
+      try {
+        const [metaRes, binRes] = await Promise.all([
+          fetch(resolveModelUrl(MODEL_V12_1_META_PATH), { cache: 'force-cache' }),
+          fetch(resolveModelUrl(MODEL_V12_1_BIN_PATH), { cache: 'force-cache' }),
+        ]);
+        if (!metaRes.ok || !binRes.ok) return null;
+        const [meta, binBuf] = await Promise.all([
+          metaRes.json() as Promise<CgfV12_1Overlay['meta']>,
+          binRes.arrayBuffer(),
+        ]);
+        if (!meta || meta.binaryFormat !== 'cgf-v12.1-bin-v1' || !meta.sh9Head || !meta.tensors) {
+          return null;
+        }
+        const sh9Head = parseCgfV12_1Sh9Head(meta, binBuf);
+        const rawCp = meta.conformalParams;
+        const conformalParams: ConformalParams | undefined = rawCp
+          ? {
+              beta0: rawCp.beta0,
+              betaOodShift: rawCp.beta_ood_shift,
+              betaYawDeficit: rawCp.beta_yaw_deficit,
+              betaLtsDrop: rawCp.beta_lts_drop,
+              q90Mult: rawCp.q90_mult,
+              clipMinMm: rawCp.clip_min_mm,
+              clipMaxMm: rawCp.clip_max_mm,
+            }
+          : undefined;
+        cachedV12_1 = { meta, sh9Head, conformalParams };
+        return cachedV12_1;
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return loadV12_1Promise;
+}
+
+/** Warm the browser/SW cache for production CGF-Net weights (base + v12.1 overlay) during idle time. */
 export function prefetchCgfProductionModel(): void {
   loadCgfProductionModel().catch(() => {});
+  loadCgfV12_1Overlay().catch(() => {});
 }
 
 /** Convert flat Float32Array [N*3] to number[][3]. */
@@ -213,8 +326,9 @@ export function computeConformalQ90Mm(
   alphaNull: number,
   yawSpanDeg: number,
   cleanViewsUsed: number,
+  params: ConformalParams = CONFORMAL_V12_1_PARAMS,
 ): number {
-  const p = CONFORMAL_V12_1_PARAMS;
+  const p = params;
   const oodShift = Math.max(0, Math.min(1, 1 - alphaNull));
   const yawDeficit = Math.max(0, Math.min(1, 1 - yawSpanDeg / 60));
   const ltsDrop = Math.max(0, Math.min(1, (5 - cleanViewsUsed) / 5));
@@ -527,6 +641,7 @@ export async function maybeApplyCgfNetV10(
   explicitModel?: CgfProdExport | null,
   viewImages?: ReadonlyArray<RGBAImage>,
   engineOverride?: EngineMode,
+  explicitV12_1?: CgfV12_1Overlay | null,
 ): Promise<CgfProductionResult> {
   const baseline: CgfProductionResult = {
     positions: fusedAll.positions,
@@ -537,7 +652,14 @@ export async function maybeApplyCgfNetV10(
   if ((engineOverride ?? getPreferredEngine()) === 'baseline') return baseline;
   if (observations.length < 2) return baseline;
 
-  const model = explicitModel !== undefined ? explicitModel : await loadCgfProductionModel();
+  let model: CgfProdExport | null;
+  let v12_1: CgfV12_1Overlay | null;
+  if (explicitModel !== undefined) {
+    model = explicitModel;
+    v12_1 = explicitV12_1 !== undefined ? explicitV12_1 : cachedV12_1;
+  } else {
+    [model, v12_1] = await Promise.all([loadCgfProductionModel(), loadCgfV12_1Overlay()]);
+  }
   if (!model) return baseline;
 
   try {
@@ -581,7 +703,27 @@ export async function maybeApplyCgfNetV10(
     const out = runCgfNetProd({ ...input, hpCrops }, model);
     if (!out || out.flips !== 0) return baseline;
 
-    const flat = triplesToFlat(out.positions);
+    // Enforce dual-reference zero-flip topology guard against Canonical + B0
+    // (guarantees exact 0/0/0 triangle flips in production).
+    const { triangles, adj, canon } = getCanonicalTopology();
+    const guarded = dualReferenceJacobianGuard(
+      out.positions,
+      mFullTriples,
+      canon,
+      triangles,
+      adj,
+      mFullTriples,
+      0.0,
+    );
+    const finalTriples = guarded.positions;
+    if (
+      countTriangleFlips(finalTriples, canon, triangles) !== 0 ||
+      countTriangleFlips(finalTriples, mFullTriples, triangles) !== 0
+    ) {
+      return baseline;
+    }
+
+    const flat = triplesToFlat(finalTriples);
     for (let i = 0; i < flat.length; i++) {
       if (!Number.isFinite(flat[i])) return baseline;
     }
@@ -596,7 +738,12 @@ export async function maybeApplyCgfNetV10(
     const cleanViews = uniqueCount < 5 ? Math.min(uniqueCount, out.clinical.cleanViewsUsed) : out.clinical.cleanViewsUsed;
     const yaws = input.d_rays.map((d) => (Math.atan2(d[0], Math.max(d[2], 1e-4)) * 180) / Math.PI);
     const yawSpanDeg = Math.max(...yaws) - Math.min(...yaws);
-    const adaptiveQ90Mm = computeConformalQ90Mm(out.alphaNull, yawSpanDeg, cleanViews);
+    const adaptiveQ90Mm = computeConformalQ90Mm(
+      out.alphaNull,
+      yawSpanDeg,
+      cleanViews,
+      v12_1?.conformalParams ?? CONFORMAL_V12_1_PARAMS,
+    );
 
     const latencyMs = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10;
     return {

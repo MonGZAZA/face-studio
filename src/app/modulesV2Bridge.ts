@@ -19,6 +19,10 @@ import {
   surfaceChange,
   upperCraniumStableMask,
 } from '../modules_v2/scanCompare';
+import {
+  approximateViewFromPose,
+  type TextureView,
+} from '../modules_v2/textureBaker';
 import { TextureBakeWorker } from '../modules_v2/textureBaker/workerClient';
 
 /** Zero-copy off-main-thread reconstruction via `modules_v2/autoCapture/reconstructWorker.ts`. */
@@ -222,16 +226,84 @@ export function compareScansUpperCranium(
   };
 }
 
+function pitchRadFromSimR(R: ArrayLike<number> | undefined): number {
+  if (!R || R.length < 9) return 0;
+  const r12 = Number(R[5]);
+  const r22 = Number(R[8]);
+  if (!Number.isFinite(r12) || !Number.isFinite(r22)) return 0;
+  const pitch = Math.atan2(r12, Math.max(Math.abs(r22), 1e-4));
+  return Number.isFinite(pitch) ? Math.max(-0.9, Math.min(0.9, pitch)) : 0;
+}
+
 /**
- * Attempt seamless multi-view Spherical-Harmonics UV bake via `TextureBakeWorker`.
- * Cleanly falls back to `model.texture` when worker APIs or multi-view matrices are unavailable.
+ * Build up to 5 pose-diverse calibrated pinhole `TextureView`s for `TextureBakeWorker`
+ * from `model.hairViews`, falling back cleanly to the single frontal frame.
+ */
+export function buildTextureBakeViews(model: FaceModel): TextureView[] {
+  const hairViews = model.hairViews ?? [];
+  if (hairViews.length > 0) {
+    // Pick up to 5 pose-diverse views sorted by yaw spread, keeping the most frontal first.
+    const sorted = [...hairViews].sort((a, b) => Math.abs(a.yawDeg) - Math.abs(b.yawDeg));
+    const chosen: typeof hairViews = [sorted[0]];
+    const remaining = sorted.slice(1);
+    while (chosen.length < 5 && remaining.length > 0) {
+      let bestIdx = 0;
+      let bestDist = -1;
+      for (let i = 0; i < remaining.length; i++) {
+        let minD = Infinity;
+        for (const c of chosen) {
+          minD = Math.min(minD, Math.abs(remaining[i].yawDeg - c.yawDeg));
+        }
+        if (minD > bestDist) {
+          bestDist = minD;
+          bestIdx = i;
+        }
+      }
+      chosen.push(remaining.splice(bestIdx, 1)[0]);
+    }
+    return chosen.map((v, idx) => {
+      const yawRad = (v.yawDeg * Math.PI) / 180;
+      const pitchRad = pitchRadFromSimR(v.sim?.R);
+      const distance =
+        v.distanceCm !== undefined && Number.isFinite(v.distanceCm) && v.distanceCm > 5
+          ? v.distanceCm
+          : 50;
+      const confidence = idx === 0 ? 1.0 : Math.max(0.4, 0.9 - Math.abs(v.yawDeg) / 180);
+      return approximateViewFromPose(
+        v.image.width,
+        v.image.height,
+        v.image.data,
+        yawRad,
+        pitchRad,
+        { distance, confidence },
+      );
+    });
+  }
+  if (!model.frontal?.image) return [];
+  return [
+    approximateViewFromPose(
+      model.frontal.image.width,
+      model.frontal.image.height,
+      model.frontal.image.data,
+      0,
+      0,
+      { distance: 50, confidence: 1.0 },
+    ),
+  ];
+}
+
+/**
+ * Attempt seamless multi-view Spherical-Harmonics UV bake via `TextureBakeWorker`
+ * using up to 5 pose-diverse views from `model.hairViews` (with frontal fallback).
+ * Cleanly falls back to `model.texture` when worker APIs are unavailable.
  */
 export async function bakeSeamlessSkinTexture(
   model: FaceModel,
-): Promise<{ texture: RGBAImage; elapsedMs: number; usedV2Worker: boolean }> {
+): Promise<{ texture: RGBAImage; elapsedMs: number; usedV2Worker: boolean; viewsUsed: number }> {
   const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
-  if (typeof Worker === 'undefined' || !model.frontal?.image) {
-    return { texture: model.texture, elapsedMs: 0, usedV2Worker: false };
+  const views = buildTextureBakeViews(model);
+  if (typeof Worker === 'undefined' || views.length === 0) {
+    return { texture: model.texture, elapsedMs: 0, usedV2Worker: false, viewsUsed: views.length };
   }
   const worker = new TextureBakeWorker();
   try {
@@ -243,30 +315,21 @@ export async function bakeSeamlessSkinTexture(
       normals,
       triangles: model.triangles,
       uvs: model.uvs,
-      views: [
-        {
-          width: model.frontal.image.width,
-          height: model.frontal.image.height,
-          rgba: model.frontal.image.data,
-          worldToCamera: new Float64Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]),
-          fx: model.frontal.image.width * 1.1,
-          fy: model.frontal.image.height * 1.1,
-          cx: model.frontal.image.width / 2,
-          cy: model.frontal.image.height / 2,
-        },
-      ],
+      views,
     });
     const elapsedMs = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10;
     return {
       texture: { width: res.width, height: res.height, data: new Uint8ClampedArray(res.rgba) },
       elapsedMs,
       usedV2Worker: true,
+      viewsUsed: views.length,
     };
   } catch {
     return {
       texture: model.texture,
       elapsedMs: Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10,
       usedV2Worker: false,
+      viewsUsed: views.length,
     };
   } finally {
     worker.dispose();

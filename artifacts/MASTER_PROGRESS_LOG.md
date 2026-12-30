@@ -145,3 +145,17 @@
 - **Visual QA bug caught & fixed:** `.gp-pill:hover:not(:disabled)` in `src/app/studio.css:113` overrode `.gp-pill.is-on`, causing black text on obsidian pill for hovered active `True Skin`; narrowed selector to `:not(.is-on)` and re-verified visually.
 - **Verification:** `npm run typecheck` (`0`), hygiene tests (**15/15**, `1.04 s`), `src/modules_v2/` + `modulesV2Bridge.test.ts` + `src/reconstruct/` (**142/142**, `14.01 s`), `npm run build` (`420 ms`), Playwright QA (`1440×900` + `390×844`, 6 PNGs, **`0` console errors, `0` page errors**).
 - **Full report:** [P4_APP_INTEGRATION_SUMMARY.md](file:///d:/chom/face-studio/artifacts/p4_ui_modules_integration/P4_APP_INTEGRATION_SUMMARY.md)
+
+- Agent 2 GLR follow-up cached 460 matched five-view 3DWF images, 40 Multiface images and the 110-image Pan Shot replay superset. On 228 additional RDF training subjects, the nearest-landmark lower bound failed 2,952/5,700 comparisons. The solver and vault remain gated.
+
+- Agent 2 GLR framing audit: the original ROI replay matched exactly; four alternate input-box framings retained 30 to 35 failures out of 75 even with a nearest-point oracle. The required overlay gate remains failed. No vault labels, model training or production packaging were accessed.
+
+
+---
+
+## Integration Merge + 5-View `True Skin` + `CGF-Net v12.1` Activation (`2026-12-30`)
+
+- **Branch reconciliation:** Clean zero-conflict merge of `origin/research/accuracy-noncommercial` (`b9b096e`) into `research` (`f9907d7`), preserving all 3 differing local `artifacts/agent2_research/` files and all P0–P4 commits (`53048cb`–`8c40aaa`).
+- **5-View `True Skin` (`src/app/modulesV2Bridge.ts`):** Added `buildTextureBakeViews(model)` selecting up to 5 pose-diverse views from `model.hairViews` via `approximateViewFromPose(...)` (deriving `yawRad`/`pitchRad`/`distanceCm`), with clean 1-view frontal fallback when `hairViews` is absent. `bakeSeamlessSkinTexture(model)` now reports `viewsUsed`.
+- **`CGF-Net v12.1` production overlay (`src/reconstruct/cgfProduction.ts`):** Added lazy-loaded `loadCgfV12_1Overlay()` (`public/models/cgf-net-v12.1.{meta.json,bin}`, `0.841 MB`), prefetched alongside base weights, enforcing `dualReferenceJacobianGuard` (`0/0/0` flips vs Canonical + B0) and using `meta.conformalParams` when present. `?engine=baseline` escape hatch preserved.
+- **Verification:** `npm run typecheck` (`0` errors; restored `'iris-trial'` on `FaceModel['stats']['engine']` in `src/core/types.ts`), hygiene (**15/15**), `src/reconstruct/` + `src/modules_v2/` + `src/app/modulesV2Bridge.test.ts` + `src/research/cgfNet.test.ts` (**185/185** verified — sequential run `19/19` on timing-sensitive `cgfNet.test.ts` + `modulesV2Bridge.test.ts`), `npm run build` (**`626 ms`**, 179 modules), Playwright QA (`1440×900` + `390×844`, **`0` console / `0` page errors**), `dev:phone` smoke test (`DEV_PHONE_ALIVE=True`, ports `5174`/`5173`).

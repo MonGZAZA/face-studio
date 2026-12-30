@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { CANONICAL_POSITIONS, CANONICAL_TRIANGLES } from '../data/canonicalFace';
+import type { FaceModel } from '../core/types';
+import { CANONICAL_POSITIONS, CANONICAL_TRIANGLES, CANONICAL_UVS } from '../data/canonicalFace';
 import { AutoCaptureGate, sampleCaptureFrame } from '../modules_v2/autoCapture';
 import {
+  buildTextureBakeViews,
   compareScansUpperCranium,
   exportWatertightGlbBytes,
   exportWatertightObjText,
@@ -94,5 +96,41 @@ describe('modulesV2Bridge', () => {
     }
     expect(fired).not.toBeNull();
     expect(fired?.target).toBe('front');
+  });
+
+  it('builds up to 5 pose-diverse TextureViews from hairViews and falls back to 1 frontal view', () => {
+    const img = { width: 8, height: 8, data: new Uint8ClampedArray(8 * 8 * 4).fill(200) };
+    const dummyModel: FaceModel = {
+      positions: CANONICAL_POSITIONS,
+      uvs: CANONICAL_UVS,
+      triangles: CANONICAL_TRIANGLES,
+      texture: img,
+      coverage: new Uint8Array(8 * 8).fill(255),
+      source: 'scan',
+      frontal: { image: img, landmarks: new Float32Array(468 * 3) },
+      hairViews: [-40, -20, 0, 20, 40, -5].map((yawDeg) => ({
+        image: img,
+        sim: { s: 1, R: [1, 0, 0, 0, 1, 0, 0, 0, 1], t: [0, 0, 0] },
+        yawDeg,
+        distanceCm: 48,
+      })),
+      stats: { viewsUsed: 5, yawRangeDeg: [-40, 40], meanResidualCm: 0.02 },
+    };
+
+    const views5 = buildTextureBakeViews(dummyModel);
+    expect(views5).toHaveLength(5);
+    for (const v of views5) {
+      expect(v.fx).toBeGreaterThan(0);
+      expect(v.fy).toBeGreaterThan(0);
+      for (let i = 0; i < 16; i++) {
+        expect(Number.isFinite(v.worldToCamera[i])).toBe(true);
+      }
+    }
+    expect(views5[0].confidence).toBe(1.0);
+
+    const fallbackModel: FaceModel = { ...dummyModel, hairViews: undefined };
+    const views1 = buildTextureBakeViews(fallbackModel);
+    expect(views1).toHaveLength(1);
+    expect(views1[0].confidence).toBe(1.0);
   });
 });

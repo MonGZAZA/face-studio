@@ -93,7 +93,7 @@ export interface FaceModel {
     /** Vertical field of view of the scan camera, measured from the scan itself (absent when the scan could not tell). */
     cameraVfovDeg?: number;
     /** Active 3D shape engine used for reconstruction. */
-    engine?: 'baseline' | 'cgf-net-v10';
+    engine?: 'baseline' | 'cgf-net-v10' | 'iris-trial';
     /** Conformal 90% 3D surface uncertainty bound in mm (from CGF-Net). */
     conformalQ90Mm?: number;
     /** Capture reliability tier from Best-3-of-5 LTS & conformal ray gate. */
