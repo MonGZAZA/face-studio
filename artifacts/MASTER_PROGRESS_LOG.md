@@ -422,3 +422,8 @@
 - Re-ran CPU XNNPACK FP32/FP16 inference on the same 10 hash-verified images and analyzed output residual structure. Global translation correction changed max drift only **0.911359 → 0.899600 px**. A per-landmark bias fit over all samples left **0.866353 px**.
 - Subject-held-out correction stayed far above threshold: training subject 1 / testing subject 2 yielded **0.769718 px** uncorrected, **0.891181 px** landmark bias, **0.808235 px** affine; training subject 2 / testing subject 1 yielded **0.911359 px**, **0.803214 px**, and **0.900074 px**, respectively.
 - No output correction was added. The diagnostic does not prove all correction families impossible, but rules out a stable global offset/affine fix. Runner: `scripts/agent2_fp16_litert/diagnose_fp16_drift_structure.py`; metrics: `artifacts/agent2_fp16_litert/fp16_drift_structure.json`.
+
+## 2026-12-30 — v13.2 final postprocessing contract audit
+
+- Audited the published browser metadata, tensor spec, golden fixture, waterfall JSON, and v13.2 report without opening the protected v13.2 training-source directory. These public artifacts expose aggregate tip gains/slopes and guard-retention metrics but no per-vertex EIV equation or localized guard rule.
+- Raw-core vs final fixture deltas exceed 0.1 mm at **86 / 113 / 123** of 468 vertices for subjects 1–3; maximum deltas are **8.532 / 13.979 / 10.251 mm**, despite per-axis median absolute differences below **0.00005 mm**. Final postprocessed parity remains unverified; fixture-only fitting would not establish the general solver contract.
