@@ -1,0 +1,148 @@
+{
+  "experiment": "M1_GNM_Synth_pinhole_joint_expression_neutralizer",
+  "solver": "pinhole_joint",
+  "seed": 15293922373593098309,
+  "subjects": 1,
+  "topology": "glr663",
+  "glr_meta_sha256": "6e3426d4e9d84eeef0fc6fd29b00ed01ce7ea57d7da85e729a00c16bf41102b2",
+  "stress": "asymmetric transient expression",
+  "occlusion_enabled": false,
+  "asset": "artifacts/agent2_meaningful/gnm_v4/v4_0/gnm_head.npz",
+  "asset_sha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "vault_reads": 0,
+  "baseline_rms_mean_mm": 0.33699756218988736,
+  "candidate_rms_mean_mm": 0.33483908350115776,
+  "relative_rms_reduction": 0.006405027605254185,
+  "subject_reduction_median": 0.006405027605254185,
+  "subjects_improved_fraction": 1.0,
+  "wall_clock_seconds": 35.7735013999918,
+  "gpu_vram_mb": 0,
+  "learned_parameter_count": 0,
+  "candidate_fp16_kb": 0,
+  "browser_ts_ms": null,
+  "interpretation_limit": "GNM-Synth only; pinhole_oracle receives exact synthetic intrinsics/extrinsics, pinhole_estimated fits focal/poses from upper-face correspondences then variable-projects expression, pinhole_joint refines all views with the full GNM identity/expression bases, and affine uses orthographic structure from motion; expression coefficients centered across five views; M1 does not reject occlusions; not RDF-232 or device evidence.",
+  "per_subject": [
+    {
+      "ray_triangulation_rms_mm": 0.8555205313115088,
+      "baseline_rms_mm": 0.33699756218988736,
+      "candidate_rms_mm": 0.33483908350115776,
+      "baseline_mean_mm": 0.28739162284503755,
+      "candidate_mean_mm": 0.2850243961047695,
+      "eval_points": 663,
+      "anchors": 663,
+      "noise_sigma_px": 1.4362031762354144,
+      "focal_mm": [
+        66.92195813600568,
+        66.92195813600568,
+        66.92195813600568,
+        66.92195813600568,
+        66.92195813600568
+      ],
+      "yaw_deg": [
+        -34.79684873578543,
+        -22.215806673983494,
+        -3.460960388260917,
+        16.017493606963672,
+        32.96474510173766
+      ],
+      "expression_coefficients": [
+        [
+          -0.26644435923296805,
+          -0.2626886414016905,
+          -0.4635063067756541,
+          0.6337737106428196
+        ],
+        [
+          0.5382918609699076,
+          -0.4690508002205161,
+          0.16489202358222108,
+          -0.11931930991277855
+        ],
+        [
+          -0.46919699994046316,
+          0.1530987910510852,
+          0.03947297854161766,
+          -0.0894924700514093
+        ],
+        [
+          0.3284147276939374,
+          0.47225188068718976,
+          0.8136153928636309,
+          -0.4300707270228082
+        ],
+        [
+          -0.13106522949041385,
+          0.10638876988393159,
+          -0.5544740882118154,
+          0.0051087963441764465
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "expression_accepted": true,
+        "delta_bic_expression_minus_static": -2720.059678196396,
+        "rss_static_px2": 46367.703503188,
+        "rss_expression_px2": 30117.38266002562,
+        "static_nfev": 49,
+        "expression_nfev": 120,
+        "static_success": true,
+        "expression_success": false,
+        "focal_mm": 66.63118802795609,
+        "identity_modes": 253,
+        "expression_coefficients": [
+          [
+            0.08802649154374569,
+            -0.05134220925756573,
+            0.04430489342956945,
+            0.06991835168002221
+          ],
+          [
+            0.16850826488143647,
+            -0.16881869126434954,
+            0.07008809705480298,
+            0.021060173797282485
+          ],
+          [
+            -0.018387860814084646,
+            0.0662248182478977,
+            0.07794610018097249,
+            -0.02626403213241763
+          ],
+          [
+            0.1066413954419149,
+            0.13350353911936846,
+            0.20368755429456414,
+            -0.015457848092856647
+          ],
+          [
+            -0.3447882910530124,
+            0.020432543154649124,
+            -0.3960266449599091,
+            -0.049256645252030426
+          ]
+        ],
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            -0.2247077622547533,
+            -0.1529439967205933,
+            0.22289155081799011,
+            -0.2224298915123852,
+            -0.3478520913952293,
+            0.47761057392133416,
+            0.25654612977510227,
+            0.32901202899653015,
+            -0.6636228275843623,
+            0.19603414549785925,
+            -0.6662779831024169,
+            -0.3319809033598248
+          ],
+          "focal_mm_estimate": 66.57588901759375,
+          "fit_rms_px": 1.8907438105680623,
+          "nfev": 18,
+          "success": true
+        }
+      }
+    }
+  ]
+}

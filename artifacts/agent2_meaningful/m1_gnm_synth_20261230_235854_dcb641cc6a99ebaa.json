@@ -1,0 +1,6924 @@
+{
+  "experiment": "M1_GNM_Synth_pinhole_oracle_expression_neutralizer",
+  "solver": "pinhole_oracle",
+  "seed": 15903971480323091370,
+  "subjects": 100,
+  "stress": "neutral",
+  "occlusion_enabled": false,
+  "asset": "artifacts/agent2_meaningful/gnm_v4/v4_0/gnm_head.npz",
+  "asset_sha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "vault_reads": 0,
+  "baseline_rms_mean_mm": 1.0332939826229381,
+  "candidate_rms_mean_mm": 1.0332939826229381,
+  "relative_rms_reduction": 0.0,
+  "subject_reduction_median": 0.0,
+  "subjects_improved_fraction": 0.0,
+  "wall_clock_seconds": 47.36769450001884,
+  "gpu_vram_mb": 0,
+  "learned_parameter_count": 0,
+  "candidate_fp16_kb": 0,
+  "browser_ts_ms": null,
+  "interpretation_limit": "GNM-Synth only; the pinhole_oracle receives exact synthetic intrinsics/extrinsics, while affine estimates cameras from rigid upper-face structure; expression coefficients centered across five views; M1 does not reject occlusions; not RDF-232 or device evidence.",
+  "per_subject": [
+    {
+      "ray_triangulation_rms_mm": 1.2120281991773127,
+      "baseline_rms_mm": 1.1985554741370386,
+      "candidate_rms_mm": 1.1985554741370386,
+      "baseline_mean_mm": 1.0325813184900403,
+      "candidate_mean_mm": 1.0325813184900403,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4941125031038156,
+      "focal_mm": [
+        48.498828825317034,
+        48.498828825317034,
+        48.498828825317034,
+        48.498828825317034,
+        48.498828825317034
+      ],
+      "yaw_deg": [
+        -33.05899315676859,
+        -18.94243466056928,
+        -2.7431541527276946,
+        19.412553239317134,
+        36.708577379886925
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1551.825573493566,
+        "rss_expression_px2": 1516.9688400334323,
+        "delta_bic_expression_minus_static": 88.0617796600401,
+        "expression_accepted": false,
+        "cost_expression": 758.4844200167162,
+        "optimality_expression": 2.0250192392268218e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.7994508587806438,
+      "baseline_rms_mm": 0.7978144617286225,
+      "candidate_rms_mm": 0.7978144617286225,
+      "baseline_mean_mm": 0.6736884658348801,
+      "candidate_mean_mm": 0.6736884658348801,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.473261850483568,
+      "focal_mm": [
+        69.688981583047,
+        69.688981583047,
+        69.688981583047,
+        69.688981583047,
+        69.688981583047
+      ],
+      "yaw_deg": [
+        -36.593646658862404,
+        -18.284286010357977,
+        1.6619105219388415,
+        16.889364601056517,
+        36.6099010226134
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1430.9831501271938,
+        "rss_expression_px2": 1412.9489369012445,
+        "delta_bic_expression_minus_static": 97.69548234074693,
+        "expression_accepted": false,
+        "cost_expression": 706.4744684506222,
+        "optimality_expression": 1.324881668551825e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.8504748331400895,
+      "baseline_rms_mm": 0.8360767443771631,
+      "candidate_rms_mm": 0.8360767443771631,
+      "baseline_mean_mm": 0.7051823616840008,
+      "candidate_mean_mm": 0.7051823616840008,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.268129122129232,
+      "focal_mm": [
+        59.218591626676115,
+        59.218591626676115,
+        59.218591626676115,
+        59.218591626676115,
+        59.218591626676115
+      ],
+      "yaw_deg": [
+        -37.72058501712879,
+        -17.777362854802018,
+        2.7854400577768192,
+        17.0055192728972,
+        33.537481769830286
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1036.6011058137667,
+        "rss_expression_px2": 997.9083429585594,
+        "delta_bic_expression_minus_static": 73.35153304349039,
+        "expression_accepted": false,
+        "cost_expression": 498.9541714792797,
+        "optimality_expression": 1.144638463301817e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.680693212787666,
+      "baseline_rms_mm": 0.6680452527625064,
+      "candidate_rms_mm": 0.6680452527625064,
+      "baseline_mean_mm": 0.5735813980475214,
+      "candidate_mean_mm": 0.5735813980475214,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8073211618857381,
+      "focal_mm": [
+        43.73382251697854,
+        43.73382251697854,
+        43.73382251697854,
+        43.73382251697854,
+        43.73382251697854
+      ],
+      "yaw_deg": [
+        -34.06315282265655,
+        -18.95416829844917,
+        0.18776425669688665,
+        18.182604747727964,
+        39.122962596370684
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 422.03310584737045,
+        "rss_expression_px2": 408.4951333340141,
+        "delta_bic_expression_minus_static": 78.57132284751718,
+        "expression_accepted": false,
+        "cost_expression": 204.24756666700705,
+        "optimality_expression": 5.2215372932096216e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.7925985655297743,
+      "baseline_rms_mm": 0.7688172242532498,
+      "candidate_rms_mm": 0.7688172242532498,
+      "baseline_mean_mm": 0.6640387209658254,
+      "candidate_mean_mm": 0.6640387209658254,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4159174034612065,
+      "focal_mm": [
+        68.66893436047935,
+        68.66893436047935,
+        68.66893436047935,
+        68.66893436047935,
+        68.66893436047935
+      ],
+      "yaw_deg": [
+        -35.492511233725864,
+        -19.45715537564934,
+        0.8119102061702786,
+        17.862253888386725,
+        33.40881344617992
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 1332.4621602069237,
+        "rss_expression_px2": 1317.2784769022828,
+        "delta_bic_expression_minus_static": 98.86872704242893,
+        "expression_accepted": false,
+        "cost_expression": 658.6392384511414,
+        "optimality_expression": 0.0024933777776823263,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.4329258130532039,
+      "baseline_rms_mm": 1.4302803269397373,
+      "candidate_rms_mm": 1.4302803269397373,
+      "baseline_mean_mm": 1.159079850057851,
+      "candidate_mean_mm": 1.159079850057851,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.954881425904629,
+      "focal_mm": [
+        27.261817148343262,
+        27.261817148343262,
+        27.261817148343262,
+        27.261817148343262,
+        27.261817148343262
+      ],
+      "yaw_deg": [
+        -35.5527769970925,
+        -15.973458652793804,
+        -2.507309252808952,
+        17.55927058997895,
+        36.145444107589334
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 617.4999757600609,
+        "rss_expression_px2": 609.0650203361142,
+        "delta_bic_expression_minus_static": 96.66709111563081,
+        "expression_accepted": false,
+        "cost_expression": 304.5325101680571,
+        "optimality_expression": 3.241468721171259e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.598760874056016,
+      "baseline_rms_mm": 0.5924792109959407,
+      "candidate_rms_mm": 0.5924792109959407,
+      "baseline_mean_mm": 0.5228710356271409,
+      "candidate_mean_mm": 0.5228710356271409,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3604158989111146,
+      "focal_mm": [
+        83.83904705533837,
+        83.83904705533837,
+        83.83904705533837,
+        83.83904705533837,
+        83.83904705533837
+      ],
+      "yaw_deg": [
+        -37.197570649671405,
+        -19.838779583450325,
+        -0.8289662062825288,
+        16.54920726487874,
+        34.17337636515663
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1236.0762762553234,
+        "rss_expression_px2": 1218.0745681513674,
+        "delta_bic_expression_minus_static": 95.78707965617409,
+        "expression_accepted": false,
+        "cost_expression": 609.0372840756837,
+        "optimality_expression": 1.46620786836138e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.9792611558250746,
+      "baseline_rms_mm": 0.9730591614325826,
+      "candidate_rms_mm": 0.9730591614325826,
+      "baseline_mean_mm": 0.8074592235950859,
+      "candidate_mean_mm": 0.8074592235950859,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6532089436170345,
+      "focal_mm": [
+        71.41439397793214,
+        71.41439397793214,
+        71.41439397793214,
+        71.41439397793214,
+        71.41439397793214
+      ],
+      "yaw_deg": [
+        -37.79022457687797,
+        -16.415637091416347,
+        -0.3176949471324264,
+        14.875403847445924,
+        33.27780854683333
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1966.5420832531142,
+        "rss_expression_px2": 1921.8726730616527,
+        "delta_bic_expression_minus_static": 87.81334711977478,
+        "expression_accepted": false,
+        "cost_expression": 960.9363365308263,
+        "optimality_expression": 2.934668634679838e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 2.090804479839955,
+      "baseline_rms_mm": 2.0593510133820896,
+      "candidate_rms_mm": 2.0593510133820896,
+      "baseline_mean_mm": 1.7629861581213477,
+      "candidate_mean_mm": 1.7629861581213477,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.227536019003352,
+      "focal_mm": [
+        22.658937448477825,
+        22.658937448477825,
+        22.658937448477825,
+        22.658937448477825,
+        22.658937448477825
+      ],
+      "yaw_deg": [
+        -33.110295217229265,
+        -14.745835833544122,
+        -5.890416074267671,
+        16.22730550304943,
+        36.62910904486585
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 966.1549970520751,
+        "rss_expression_px2": 948.9198778172329,
+        "delta_bic_expression_minus_static": 92.59102207914083,
+        "expression_accepted": false,
+        "cost_expression": 474.45993890861644,
+        "optimality_expression": 4.43732869825908e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 2.7884317929758615,
+      "baseline_rms_mm": 2.796634484028202,
+      "candidate_rms_mm": 2.796634484028202,
+      "baseline_mean_mm": 2.34667093876827,
+      "candidate_mean_mm": 2.34667093876827,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6023436357777863,
+      "focal_mm": [
+        22.117955691768802,
+        22.117955691768802,
+        22.117955691768802,
+        22.117955691768802,
+        22.117955691768802
+      ],
+      "yaw_deg": [
+        -37.931798976264034,
+        -17.495297150030275,
+        -0.4972042721974767,
+        19.426912209753674,
+        32.38043228076633
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1829.548504035866,
+        "rss_expression_px2": 1774.4709730935033,
+        "delta_bic_expression_minus_static": 80.52672570558775,
+        "expression_accepted": false,
+        "cost_expression": 887.2354865467516,
+        "optimality_expression": 0.0005070346155662264,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.2569802206958092,
+      "baseline_rms_mm": 1.2750167186571815,
+      "candidate_rms_mm": 1.2750167186571815,
+      "baseline_mean_mm": 1.0377442422339906,
+      "candidate_mean_mm": 1.0377442422339906,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.5454314350875595,
+      "focal_mm": [
+        41.57595685375297,
+        41.57595685375297,
+        41.57595685375297,
+        41.57595685375297,
+        41.57595685375297
+      ],
+      "yaw_deg": [
+        -35.76905482735686,
+        -19.06117469230769,
+        1.9397591603459228,
+        17.48538280255118,
+        36.46495322122009
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1596.3912192860716,
+        "rss_expression_px2": 1549.752764698496,
+        "delta_bic_expression_minus_static": 81.40675755020646,
+        "expression_accepted": false,
+        "cost_expression": 774.876382349248,
+        "optimality_expression": 4.973374097971828e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.9780613028556047,
+      "baseline_rms_mm": 0.9766514982283072,
+      "candidate_rms_mm": 0.9766514982283072,
+      "baseline_mean_mm": 0.8166829808174252,
+      "candidate_mean_mm": 0.8166829808174252,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.5563191408486179,
+      "focal_mm": [
+        68.29720378651487,
+        68.29720378651487,
+        68.29720378651487,
+        68.29720378651487,
+        68.29720378651487
+      ],
+      "yaw_deg": [
+        -36.22822035053492,
+        -15.75547654846752,
+        1.8162244412623532,
+        16.45216854900483,
+        36.82804199302723
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1752.9495402507616,
+        "rss_expression_px2": 1720.018637965805,
+        "delta_bic_expression_minus_static": 91.66482637430039,
+        "expression_accepted": false,
+        "cost_expression": 860.0093189829025,
+        "optimality_expression": 8.712966518942267e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.6056024801420056,
+      "baseline_rms_mm": 0.6041703175307955,
+      "candidate_rms_mm": 0.6041703175307955,
+      "baseline_mean_mm": 0.5235087131473967,
+      "candidate_mean_mm": 0.5235087131473967,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.2707561907734943,
+      "focal_mm": [
+        80.9172521903358,
+        80.9172521903358,
+        80.9172521903358,
+        80.9172521903358,
+        80.9172521903358
+      ],
+      "yaw_deg": [
+        -35.32090397021732,
+        -16.89605767405762,
+        0.46651211405841797,
+        18.093865558432228,
+        36.59192892074741
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 998.0651654494488,
+        "rss_expression_px2": 971.8969733246016,
+        "delta_bic_expression_minus_static": 84.3649172867237,
+        "expression_accepted": false,
+        "cost_expression": 485.9484866623008,
+        "optimality_expression": 6.25422171651735e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.2227406786669288,
+      "baseline_rms_mm": 1.204289195566065,
+      "candidate_rms_mm": 1.204289195566065,
+      "baseline_mean_mm": 1.0732122836496327,
+      "candidate_mean_mm": 1.0732122836496327,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.265911861453898,
+      "focal_mm": [
+        38.07929525760825,
+        38.07929525760825,
+        38.07929525760825,
+        38.07929525760825,
+        38.07929525760825
+      ],
+      "yaw_deg": [
+        -37.60521875947276,
+        -17.71033259154115,
+        -2.5550591332653614,
+        16.77319531769016,
+        35.61666757975267
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1121.2354779463344,
+        "rss_expression_px2": 1095.0389952082462,
+        "delta_bic_expression_minus_static": 87.17537292328912,
+        "expression_accepted": false,
+        "cost_expression": 547.5194976041231,
+        "optimality_expression": 3.933609241357772e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.4717983896907122,
+      "baseline_rms_mm": 0.4720094714860032,
+      "candidate_rms_mm": 0.4720094714860032,
+      "baseline_mean_mm": 0.4114066591713985,
+      "candidate_mean_mm": 0.4114066591713985,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.1609348909157335,
+      "focal_mm": [
+        78.32156886155259,
+        78.32156886155259,
+        78.32156886155259,
+        78.32156886155259,
+        78.32156886155259
+      ],
+      "yaw_deg": [
+        -35.24509727591185,
+        -19.539448930337116,
+        0.867038451034073,
+        17.657447673663036,
+        35.19339341666733
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 882.3143522098832,
+        "rss_expression_px2": 857.331812106755,
+        "delta_bic_expression_minus_static": 82.29648910322074,
+        "expression_accepted": false,
+        "cost_expression": 428.6659060533775,
+        "optimality_expression": 3.6808942240895703e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 2.576753948296592,
+      "baseline_rms_mm": 2.4983656408205714,
+      "candidate_rms_mm": 2.4983656408205714,
+      "baseline_mean_mm": 2.1321739407059956,
+      "candidate_mean_mm": 2.1321739407059956,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6438005613662998,
+      "focal_mm": [
+        22.678423983794687,
+        22.678423983794687,
+        22.678423983794687,
+        22.678423983794687,
+        22.678423983794687
+      ],
+      "yaw_deg": [
+        -33.666518565056336,
+        -16.817013047508627,
+        0.13151256617486728,
+        17.191901357313043,
+        35.89401416380791
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1819.2357741833903,
+        "rss_expression_px2": 1774.480313156853,
+        "delta_bic_expression_minus_static": 85.9583790753355,
+        "expression_accepted": false,
+        "cost_expression": 887.2401565784265,
+        "optimality_expression": 0.00026423391796015494,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5479431965032122,
+      "baseline_rms_mm": 0.5411004809880122,
+      "candidate_rms_mm": 0.5411004809880122,
+      "baseline_mean_mm": 0.45693933001071996,
+      "candidate_mean_mm": 0.45693933001071996,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8203132968051972,
+      "focal_mm": [
+        56.86805959930496,
+        56.86805959930496,
+        56.86805959930496,
+        56.86805959930496,
+        56.86805959930496
+      ],
+      "yaw_deg": [
+        -35.64180671834183,
+        -14.050430041710166,
+        -0.8712055736996954,
+        18.24394426535576,
+        36.912908737485495
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 426.5173171965587,
+        "rss_expression_px2": 417.68128347948686,
+        "delta_bic_expression_minus_static": 89.77399766594021,
+        "expression_accepted": false,
+        "cost_expression": 208.84064173974343,
+        "optimality_expression": 3.0922674341127276e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.5831324923915298,
+      "baseline_rms_mm": 1.5347338490368614,
+      "candidate_rms_mm": 1.5347338490368614,
+      "baseline_mean_mm": 1.3589680072535646,
+      "candidate_mean_mm": 1.3589680072535646,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4536450762490531,
+      "focal_mm": [
+        31.269709726253577,
+        31.269709726253577,
+        31.269709726253577,
+        31.269709726253577,
+        31.269709726253577
+      ],
+      "yaw_deg": [
+        -35.50848216123942,
+        -18.233978652163376,
+        1.03473871775037,
+        15.54923001468504,
+        36.563206687587396
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1380.9838352982313,
+        "rss_expression_px2": 1337.4393541259137,
+        "delta_bic_expression_minus_static": 79.11319184275357,
+        "expression_accepted": false,
+        "cost_expression": 668.7196770629569,
+        "optimality_expression": 8.911882378015434e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.9105239018993286,
+      "baseline_rms_mm": 0.8839778727926275,
+      "candidate_rms_mm": 0.8839778727926275,
+      "baseline_mean_mm": 0.7281886126834143,
+      "candidate_mean_mm": 0.7281886126834143,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3875877842412812,
+      "focal_mm": [
+        54.31613230561033,
+        54.31613230561033,
+        54.31613230561033,
+        54.31613230561033,
+        54.31613230561033
+      ],
+      "yaw_deg": [
+        -38.25525284226659,
+        -18.520131220144975,
+        1.9915558429318305,
+        20.582072474427715,
+        32.52369855286738
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1211.4285869797613,
+        "rss_expression_px2": 1201.4522010800795,
+        "delta_bic_expression_minus_static": 101.93238449946908,
+        "expression_accepted": false,
+        "cost_expression": 600.7261005400397,
+        "optimality_expression": 1.7990083506447263e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.6852997520530438,
+      "baseline_rms_mm": 0.6722349732573845,
+      "candidate_rms_mm": 0.6722349732573845,
+      "baseline_mean_mm": 0.5863207079526614,
+      "candidate_mean_mm": 0.5863207079526614,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.9259753237096855,
+      "focal_mm": [
+        49.56630427894056,
+        49.56630427894056,
+        49.56630427894056,
+        49.56630427894056,
+        49.56630427894056
+      ],
+      "yaw_deg": [
+        -35.72372470973544,
+        -17.73799536063242,
+        -0.6514897792887561,
+        19.058319330648914,
+        35.68945152496491
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 559.5293012384295,
+        "rss_expression_px2": 554.0030880427968,
+        "delta_bic_expression_minus_static": 100.34232202612593,
+        "expression_accepted": false,
+        "cost_expression": 277.0015440213984,
+        "optimality_expression": 0.0009659331326474785,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.757630354199347,
+      "baseline_rms_mm": 1.7476126700794994,
+      "candidate_rms_mm": 1.7476126700794994,
+      "baseline_mean_mm": 1.460340069512048,
+      "candidate_mean_mm": 1.460340069512048,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.7124394072905234,
+      "focal_mm": [
+        35.74750984082709,
+        35.74750984082709,
+        35.74750984082709,
+        35.74750984082709,
+        35.74750984082709
+      ],
+      "yaw_deg": [
+        -35.70673678139776,
+        -17.99116114412895,
+        -1.576977972709204,
+        12.712817560669416,
+        34.06416716450861
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1979.574045298328,
+        "rss_expression_px2": 1913.4521590913387,
+        "delta_bic_expression_minus_static": 77.25717018077616,
+        "expression_accepted": false,
+        "cost_expression": 956.7260795456693,
+        "optimality_expression": 0.00027354618237040995,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.6080681330913841,
+      "baseline_rms_mm": 0.6045474852221118,
+      "candidate_rms_mm": 0.6045474852221118,
+      "baseline_mean_mm": 0.5235917034350224,
+      "candidate_mean_mm": 0.5235917034350224,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0748899535997452,
+      "focal_mm": [
+        65.09961324477447,
+        65.09961324477447,
+        65.09961324477447,
+        65.09961324477447,
+        65.09961324477447
+      ],
+      "yaw_deg": [
+        -36.95173283684647,
+        -19.148386810339463,
+        0.3645745467470378,
+        21.54129662369508,
+        35.7490835810149
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 742.7996293771718,
+        "rss_expression_px2": 728.2886238627777,
+        "delta_bic_expression_minus_static": 90.93118898523412,
+        "expression_accepted": false,
+        "cost_expression": 364.14431193138887,
+        "optimality_expression": 9.010571375256404e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.9959762404831279,
+      "baseline_rms_mm": 0.9861802159154408,
+      "candidate_rms_mm": 0.9861802159154408,
+      "baseline_mean_mm": 0.8471655030052276,
+      "candidate_mean_mm": 0.8471655030052276,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.2332518445329628,
+      "focal_mm": [
+        46.07394632722788,
+        46.07394632722788,
+        46.07394632722788,
+        46.07394632722788,
+        46.07394632722788
+      ],
+      "yaw_deg": [
+        -32.99413399683247,
+        -19.128536658412404,
+        0.44524823997151525,
+        16.11293271654945,
+        37.87978566330449
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 948.260706575657,
+        "rss_expression_px2": 934.5046653771474,
+        "delta_bic_expression_minus_static": 95.84259451346635,
+        "expression_accepted": false,
+        "cost_expression": 467.2523326885737,
+        "optimality_expression": 1.371678717987379e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.4641904486917035,
+      "baseline_rms_mm": 1.4743050868987524,
+      "candidate_rms_mm": 1.4743050868987524,
+      "baseline_mean_mm": 1.2585304188434947,
+      "candidate_mean_mm": 1.2585304188434947,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.9952881948524943,
+      "focal_mm": [
+        24.317211917181403,
+        24.317211917181403,
+        24.317211917181403,
+        24.317211917181403,
+        24.317211917181403
+      ],
+      "yaw_deg": [
+        -35.605556685464485,
+        -16.36045103144787,
+        -3.3574104146902517,
+        21.86810857003985,
+        36.99789824459882
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 680.6635023830663,
+        "rss_expression_px2": 662.2217113928712,
+        "delta_bic_expression_minus_static": 83.50198863891075,
+        "expression_accepted": false,
+        "cost_expression": 331.1108556964356,
+        "optimality_expression": 2.77222693512158e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.9189609178834537,
+      "baseline_rms_mm": 0.9229177918243678,
+      "candidate_rms_mm": 0.9229177918243678,
+      "baseline_mean_mm": 0.7846483917140056,
+      "candidate_mean_mm": 0.7846483917140056,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.9654194681594912,
+      "focal_mm": [
+        40.92407572281584,
+        40.92407572281584,
+        40.92407572281584,
+        40.92407572281584,
+        40.92407572281584
+      ],
+      "yaw_deg": [
+        -35.5878420186835,
+        -18.281620325613638,
+        2.201156138534034,
+        15.483352795406713,
+        35.57895761282974
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 600.5081670881725,
+        "rss_expression_px2": 588.6279752554843,
+        "delta_bic_expression_minus_static": 90.68832893138803,
+        "expression_accepted": false,
+        "cost_expression": 294.31398762774216,
+        "optimality_expression": 4.306717073632171e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.9799214554653974,
+      "baseline_rms_mm": 1.930307314088401,
+      "candidate_rms_mm": 1.930307314088401,
+      "baseline_mean_mm": 1.6487060822750002,
+      "candidate_mean_mm": 1.6487060822750002,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.548088111608989,
+      "focal_mm": [
+        29.12417111044884,
+        29.12417111044884,
+        29.12417111044884,
+        29.12417111044884,
+        29.12417111044884
+      ],
+      "yaw_deg": [
+        -33.32570552797143,
+        -13.922086273054923,
+        -1.2589177443640054,
+        19.519031074733793,
+        38.60727199930776
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1580.3130885804262,
+        "rss_expression_px2": 1505.3905110858677,
+        "delta_bic_expression_minus_static": 63.24311393669165,
+        "expression_accepted": false,
+        "cost_expression": 752.6952555429339,
+        "optimality_expression": 0.00017526934050238197,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.6964532393660574,
+      "baseline_rms_mm": 1.671999900862911,
+      "candidate_rms_mm": 1.671999900862911,
+      "baseline_mean_mm": 1.449152191402869,
+      "candidate_mean_mm": 1.449152191402869,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3840314869190988,
+      "focal_mm": [
+        30.028291954561627,
+        30.028291954561627,
+        30.028291954561627,
+        30.028291954561627,
+        30.028291954561627
+      ],
+      "yaw_deg": [
+        -38.30010129872639,
+        -21.02775714470273,
+        2.1141803919778956,
+        18.741418838129835,
+        37.58187503084861
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1296.6959751107674,
+        "rss_expression_px2": 1268.5440379398653,
+        "delta_bic_expression_minus_static": 88.79926315772555,
+        "expression_accepted": false,
+        "cost_expression": 634.2720189699327,
+        "optimality_expression": 4.435673906755255e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5634822599285172,
+      "baseline_rms_mm": 0.5548768826305552,
+      "candidate_rms_mm": 0.5548768826305552,
+      "baseline_mean_mm": 0.479253690064717,
+      "candidate_mean_mm": 0.479253690064717,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3568740331147975,
+      "focal_mm": [
+        81.65046818332866,
+        81.65046818332866,
+        81.65046818332866,
+        81.65046818332866,
+        81.65046818332866
+      ],
+      "yaw_deg": [
+        -37.64992782052263,
+        -19.573043003962297,
+        3.1871100779366914,
+        18.54516552684457,
+        35.5600567808931
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 1294.016341352064,
+        "rss_expression_px2": 1273.9608944864153,
+        "delta_bic_expression_minus_static": 94.87576812690445,
+        "expression_accepted": false,
+        "cost_expression": 636.9804472432077,
+        "optimality_expression": 0.003053728873055661,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.4073718428724225,
+      "baseline_rms_mm": 0.408184488350335,
+      "candidate_rms_mm": 0.408184488350335,
+      "baseline_mean_mm": 0.3552279689353543,
+      "candidate_mean_mm": 0.3552279689353543,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8680166671523546,
+      "focal_mm": [
+        81.8449549867276,
+        81.8449549867276,
+        81.8449549867276,
+        81.8449549867276,
+        81.8449549867276
+      ],
+      "yaw_deg": [
+        -32.394228275769734,
+        -17.174406029297735,
+        1.33099595237061,
+        18.442463667756602,
+        34.80686752886419
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 585.9493754940083,
+        "rss_expression_px2": 578.5445413408481,
+        "delta_bic_expression_minus_static": 97.66178916481007,
+        "expression_accepted": false,
+        "cost_expression": 289.27227067042406,
+        "optimality_expression": 0.0005045549705755548,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.592876540429184,
+      "baseline_rms_mm": 1.5523928961267905,
+      "candidate_rms_mm": 1.5523928961267905,
+      "baseline_mean_mm": 1.3087392334926302,
+      "candidate_mean_mm": 1.3087392334926302,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6840056560475494,
+      "focal_mm": [
+        45.33572534441818,
+        45.33572534441818,
+        45.33572534441818,
+        45.33572534441818,
+        45.33572534441818
+      ],
+      "yaw_deg": [
+        -33.07235974389111,
+        -19.945160398502992,
+        -2.568812539967517,
+        19.464702157882208,
+        34.06534073406354
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1970.6193358691487,
+        "rss_expression_px2": 1938.6817230538186,
+        "delta_bic_expression_minus_static": 94.18485978019483,
+        "expression_accepted": false,
+        "cost_expression": 969.3408615269093,
+        "optimality_expression": 8.330325636052294e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.7537652241730699,
+      "baseline_rms_mm": 0.7411951223659499,
+      "candidate_rms_mm": 0.7411951223659499,
+      "baseline_mean_mm": 0.6344761560609482,
+      "candidate_mean_mm": 0.6344761560609482,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.777629035443221,
+      "focal_mm": [
+        84.61329503564684,
+        84.61329503564684,
+        84.61329503564684,
+        84.61329503564684,
+        84.61329503564684
+      ],
+      "yaw_deg": [
+        -38.810932528862736,
+        -18.416628325184735,
+        -0.2888964226794134,
+        19.715809015098007,
+        35.777685413010815
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 5,
+        "rss_static_px2": 2396.4440146626757,
+        "rss_expression_px2": 2368.911859018753,
+        "delta_bic_expression_minus_static": 98.77788337962801,
+        "expression_accepted": false,
+        "cost_expression": 1184.4559295093766,
+        "optimality_expression": 1.619082468096167e-08,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.648688560406856,
+      "baseline_rms_mm": 1.640668963666325,
+      "candidate_rms_mm": 1.640668963666325,
+      "baseline_mean_mm": 1.4118028569642342,
+      "candidate_mean_mm": 1.4118028569642342,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.569184623955905,
+      "focal_mm": [
+        32.37410452302719,
+        32.37410452302719,
+        32.37410452302719,
+        32.37410452302719,
+        32.37410452302719
+      ],
+      "yaw_deg": [
+        -37.73940609677498,
+        -18.102591113733578,
+        -1.04223564762321,
+        16.01857026582102,
+        32.71848279638994
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1521.0500183869244,
+        "rss_expression_px2": 1480.096792779382,
+        "delta_bic_expression_minus_static": 83.66925725138225,
+        "expression_accepted": false,
+        "cost_expression": 740.048396389691,
+        "optimality_expression": 7.884020760684507e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.49059576681691563,
+      "baseline_rms_mm": 0.4870492680216872,
+      "candidate_rms_mm": 0.4870492680216872,
+      "baseline_mean_mm": 0.41831212428839043,
+      "candidate_mean_mm": 0.41831212428839043,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.7908704086300556,
+      "focal_mm": [
+        56.25667934688936,
+        56.25667934688936,
+        56.25667934688936,
+        56.25667934688936,
+        56.25667934688936
+      ],
+      "yaw_deg": [
+        -38.37810367461108,
+        -15.58243881330545,
+        2.4345518610723533,
+        17.700831234618942,
+        37.56090636011273
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 400.1792911538654,
+        "rss_expression_px2": 384.397152541051,
+        "delta_bic_expression_minus_static": 71.2439837117193,
+        "expression_accepted": false,
+        "cost_expression": 192.1985762705255,
+        "optimality_expression": 2.2093603888606594e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.0860547646667242,
+      "baseline_rms_mm": 1.0643097662695264,
+      "candidate_rms_mm": 1.0643097662695264,
+      "baseline_mean_mm": 0.9185581451554777,
+      "candidate_mean_mm": 0.9185581451554777,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.1263872535976822,
+      "focal_mm": [
+        36.7240455921168,
+        36.7240455921168,
+        36.7240455921168,
+        36.7240455921168,
+        36.7240455921168
+      ],
+      "yaw_deg": [
+        -38.39490097792488,
+        -19.796050001830146,
+        -0.020840464910825904,
+        16.20759685069303,
+        37.61382072448752
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 847.6384208573721,
+        "rss_expression_px2": 813.3523035453618,
+        "delta_bic_expression_minus_static": 70.2327236058627,
+        "expression_accepted": false,
+        "cost_expression": 406.6761517726809,
+        "optimality_expression": 5.827613540532184e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.7783066257364037,
+      "baseline_rms_mm": 0.772681322290269,
+      "candidate_rms_mm": 0.772681322290269,
+      "baseline_mean_mm": 0.668573054707773,
+      "candidate_mean_mm": 0.668573054707773,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0926720841379778,
+      "focal_mm": [
+        56.64775052279573,
+        56.64775052279573,
+        56.64775052279573,
+        56.64775052279573,
+        56.64775052279573
+      ],
+      "yaw_deg": [
+        -36.62686397982929,
+        -13.350207645093718,
+        -0.9753985758144967,
+        15.883035583609624,
+        34.293166443207866
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 892.1821594204966,
+        "rss_expression_px2": 873.3689789410541,
+        "delta_bic_expression_minus_static": 89.4112171985355,
+        "expression_accepted": false,
+        "cost_expression": 436.68448947052707,
+        "optimality_expression": 3.4719703307928285e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.8530485382408484,
+      "baseline_rms_mm": 0.8273530742754683,
+      "candidate_rms_mm": 0.8273530742754683,
+      "baseline_mean_mm": 0.7085782879259293,
+      "candidate_mean_mm": 0.7085782879259293,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6739025462167492,
+      "focal_mm": [
+        74.49424508181548,
+        74.49424508181548,
+        74.49424508181548,
+        74.49424508181548,
+        74.49424508181548
+      ],
+      "yaw_deg": [
+        -34.56733737053296,
+        -18.058836280405647,
+        1.0038089443832137,
+        18.842607544988294,
+        35.95643079066639
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1778.5373011164384,
+        "rss_expression_px2": 1700.5448161082822,
+        "delta_bic_expression_minus_static": 66.82203102092068,
+        "expression_accepted": false,
+        "cost_expression": 850.2724080541411,
+        "optimality_expression": 7.99054469098337e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.020316635923762,
+      "baseline_rms_mm": 1.0179729094922114,
+      "candidate_rms_mm": 1.0179729094922114,
+      "baseline_mean_mm": 0.8734059984058928,
+      "candidate_mean_mm": 0.8734059984058928,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.5470813375288772,
+      "focal_mm": [
+        57.52853544997756,
+        57.52853544997756,
+        57.52853544997756,
+        57.52853544997756,
+        57.52853544997756
+      ],
+      "yaw_deg": [
+        -37.77813158178257,
+        -16.0940483215744,
+        -3.250666289216318,
+        17.60511101390536,
+        38.15183121818987
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1675.5155002705417,
+        "rss_expression_px2": 1616.36646712147,
+        "delta_bic_expression_minus_static": 75.36836869339109,
+        "expression_accepted": false,
+        "cost_expression": 808.183233560735,
+        "optimality_expression": 3.3689844713080674e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.9821559378901834,
+      "baseline_rms_mm": 0.9932995487425724,
+      "candidate_rms_mm": 0.9932995487425724,
+      "baseline_mean_mm": 0.8678450490648731,
+      "candidate_mean_mm": 0.8678450490648731,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6248903203260525,
+      "focal_mm": [
+        50.14445270776694,
+        50.14445270776694,
+        50.14445270776694,
+        50.14445270776694,
+        50.14445270776694
+      ],
+      "yaw_deg": [
+        -40.838295225869594,
+        -16.74419108835912,
+        -0.630597070837605,
+        21.18479985402155,
+        32.77942206586819
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1884.0979489587867,
+        "rss_expression_px2": 1828.7426527587904,
+        "delta_bic_expression_minus_static": 81.24324392866436,
+        "expression_accepted": false,
+        "cost_expression": 914.3713263793952,
+        "optimality_expression": 4.383590930956416e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.6958718809108394,
+      "baseline_rms_mm": 0.6658500161912813,
+      "candidate_rms_mm": 0.6658500161912813,
+      "baseline_mean_mm": 0.5744802826038679,
+      "candidate_mean_mm": 0.5744802826038679,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0920877678178242,
+      "focal_mm": [
+        58.63156403472262,
+        58.63156403472262,
+        58.63156403472262,
+        58.63156403472262,
+        58.63156403472262
+      ],
+      "yaw_deg": [
+        -35.74230435777739,
+        -16.10042606569215,
+        1.459213391376201,
+        19.16686637864721,
+        34.43067013867928
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 862.2310015089595,
+        "rss_expression_px2": 851.4079455881999,
+        "delta_bic_expression_minus_static": 97.7443736189328,
+        "expression_accepted": false,
+        "cost_expression": 425.70397279409997,
+        "optimality_expression": 1.6448324458906427e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.4207825711927294,
+      "baseline_rms_mm": 0.41807247466456554,
+      "candidate_rms_mm": 0.41807247466456554,
+      "baseline_mean_mm": 0.3752642798511648,
+      "candidate_mean_mm": 0.3752642798511648,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0681604759939418,
+      "focal_mm": [
+        77.13530771934191,
+        77.13530771934191,
+        77.13530771934191,
+        77.13530771934191,
+        77.13530771934191
+      ],
+      "yaw_deg": [
+        -36.645133693623876,
+        -16.467442691115508,
+        4.297239234097002,
+        22.978683179554107,
+        37.28472911717784
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 5,
+        "rss_static_px2": 734.1846096773745,
+        "rss_expression_px2": 702.6050315318912,
+        "delta_bic_expression_minus_static": 67.66394915641695,
+        "expression_accepted": false,
+        "cost_expression": 351.3025157659456,
+        "optimality_expression": 5.633677118654923e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.540828706984725,
+      "baseline_rms_mm": 0.5424729332361137,
+      "candidate_rms_mm": 0.5424729332361137,
+      "baseline_mean_mm": 0.4677956899725374,
+      "candidate_mean_mm": 0.4677956899725374,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8309766633708093,
+      "focal_mm": [
+        55.120697685558184,
+        55.120697685558184,
+        55.120697685558184,
+        55.120697685558184,
+        55.120697685558184
+      ],
+      "yaw_deg": [
+        -40.37676319751649,
+        -18.909049291280997,
+        1.5059317073841152,
+        16.3013882720573,
+        35.401720123490385
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 455.4227830618046,
+        "rss_expression_px2": 442.6724370392029,
+        "delta_bic_expression_minus_static": 82.61067242640556,
+        "expression_accepted": false,
+        "cost_expression": 221.33621851960146,
+        "optimality_expression": 2.2289475509751355e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.7480870993364067,
+      "baseline_rms_mm": 0.7455855522894705,
+      "candidate_rms_mm": 0.7455855522894705,
+      "baseline_mean_mm": 0.6513619999972418,
+      "candidate_mean_mm": 0.6513619999972418,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.9593463414877937,
+      "focal_mm": [
+        45.732549300824594,
+        45.732549300824594,
+        45.732549300824594,
+        45.732549300824594,
+        45.732549300824594
+      ],
+      "yaw_deg": [
+        -37.753137936887676,
+        -17.84915470316623,
+        -3.0322521710626287,
+        15.488012784740961,
+        38.58341667559633
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 654.3308109362458,
+        "rss_expression_px2": 636.2758573576186,
+        "delta_bic_expression_minus_static": 83.00932288474377,
+        "expression_accepted": false,
+        "cost_expression": 318.1379286788093,
+        "optimality_expression": 4.222422830935102e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.7129203646749767,
+      "baseline_rms_mm": 0.6936488709215631,
+      "candidate_rms_mm": 0.6936488709215631,
+      "baseline_mean_mm": 0.6064592479797973,
+      "candidate_mean_mm": 0.6064592479797973,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.2065605369269314,
+      "focal_mm": [
+        53.81147456783982,
+        53.81147456783982,
+        53.81147456783982,
+        53.81147456783982,
+        53.81147456783982
+      ],
+      "yaw_deg": [
+        -36.67552171325857,
+        -16.917137513954206,
+        0.7778280972932717,
+        18.299806068840727,
+        39.50240075658003
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 976.6567224935314,
+        "rss_expression_px2": 952.9881991295122,
+        "delta_bic_expression_minus_static": 86.31953015310441,
+        "expression_accepted": false,
+        "cost_expression": 476.4940995647561,
+        "optimality_expression": 3.8614616642007604e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.44049614929142517,
+      "baseline_rms_mm": 0.4369943568988503,
+      "candidate_rms_mm": 0.4369943568988503,
+      "baseline_mean_mm": 0.3711544002948327,
+      "candidate_mean_mm": 0.3711544002948327,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.9354695396172946,
+      "focal_mm": [
+        79.40602111934518,
+        79.40602111934518,
+        79.40602111934518,
+        79.40602111934518,
+        79.40602111934518
+      ],
+      "yaw_deg": [
+        -34.38789047210321,
+        -18.28739228670326,
+        2.3526663772411665,
+        20.430648612359263,
+        33.560567884779545
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 5,
+        "rss_static_px2": 630.1079944705199,
+        "rss_expression_px2": 608.5097162856168,
+        "delta_bic_expression_minus_static": 76.38772174730546,
+        "expression_accepted": false,
+        "cost_expression": 304.2548581428084,
+        "optimality_expression": 0.0011489142508480654,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.39421567522702944,
+      "baseline_rms_mm": 0.3864993463162968,
+      "candidate_rms_mm": 0.3864993463162968,
+      "baseline_mean_mm": 0.3268653301666407,
+      "candidate_mean_mm": 0.3268653301666407,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.776440888928067,
+      "focal_mm": [
+        76.62358837889789,
+        76.62358837889789,
+        76.62358837889789,
+        76.62358837889789,
+        76.62358837889789
+      ],
+      "yaw_deg": [
+        -40.21527162849104,
+        -17.17302671972805,
+        0.2973471654514311,
+        18.308226538828155,
+        32.11561506005529
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 409.53045130149087,
+        "rss_expression_px2": 400.6047012529442,
+        "delta_bic_expression_minus_static": 88.71627272187803,
+        "expression_accepted": false,
+        "cost_expression": 200.3023506264721,
+        "optimality_expression": 0.0013017780496511477,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.6657155183049883,
+      "baseline_rms_mm": 0.651620937648075,
+      "candidate_rms_mm": 0.651620937648075,
+      "baseline_mean_mm": 0.5700566161729266,
+      "candidate_mean_mm": 0.5700566161729266,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.7043832323985475,
+      "focal_mm": [
+        39.17709355274731,
+        39.17709355274731,
+        39.17709355274731,
+        39.17709355274731,
+        39.17709355274731
+      ],
+      "yaw_deg": [
+        -36.25512187514598,
+        -15.81264748774566,
+        0.6847120781113121,
+        20.064490355760874,
+        35.83157046311367
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 330.9557257884995,
+        "rss_expression_px2": 319.82637847764113,
+        "delta_bic_expression_minus_static": 77.03285940910428,
+        "expression_accepted": false,
+        "cost_expression": 159.91318923882056,
+        "optimality_expression": 3.649497557489667e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 2.0045481645738366,
+      "baseline_rms_mm": 1.9921909194866987,
+      "candidate_rms_mm": 1.9921909194866987,
+      "baseline_mean_mm": 1.6862373542232,
+      "candidate_mean_mm": 1.6862373542232,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4898147699007962,
+      "focal_mm": [
+        30.35590266349154,
+        30.35590266349154,
+        30.35590266349154,
+        30.35590266349154,
+        30.35590266349154
+      ],
+      "yaw_deg": [
+        -36.167710994402164,
+        -15.819250278825484,
+        1.8392211061799797,
+        14.744482975622889,
+        33.304248066109174
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1357.2825526796423,
+        "rss_expression_px2": 1315.8712838343595,
+        "delta_bic_expression_minus_static": 80.12479656009674,
+        "expression_accepted": false,
+        "cost_expression": 657.9356419171797,
+        "optimality_expression": 5.682251838834418e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.37707425309038356,
+      "baseline_rms_mm": 0.3673344715347581,
+      "candidate_rms_mm": 0.3673344715347581,
+      "baseline_mean_mm": 0.32601607127476734,
+      "candidate_mean_mm": 0.32601607127476734,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.9501032835893708,
+      "focal_mm": [
+        82.12994671064055,
+        82.12994671064055,
+        82.12994671064055,
+        82.12994671064055,
+        82.12994671064055
+      ],
+      "yaw_deg": [
+        -34.978293598362065,
+        -16.645276913189985,
+        0.676207138695845,
+        17.960682709769376,
+        35.07471759072849
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 566.401534913076,
+        "rss_expression_px2": 547.5037096086317,
+        "delta_bic_expression_minus_static": 77.2942780432375,
+        "expression_accepted": false,
+        "cost_expression": 273.7518548043158,
+        "optimality_expression": 0.0011945905316679273,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.67425516124238,
+      "baseline_rms_mm": 1.6478944325550446,
+      "candidate_rms_mm": 1.6478944325550446,
+      "baseline_mean_mm": 1.4284613561916157,
+      "candidate_mean_mm": 1.4284613561916157,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3084773368809004,
+      "focal_mm": [
+        30.75166835873845,
+        30.75166835873845,
+        30.75166835873845,
+        30.75166835873845,
+        30.75166835873845
+      ],
+      "yaw_deg": [
+        -36.507342291959525,
+        -21.28052560254801,
+        2.2663337029754516,
+        21.00863708609158,
+        35.04980812023402
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1229.91500245249,
+        "rss_expression_px2": 1187.9227043106685,
+        "delta_bic_expression_minus_static": 76.52158069164598,
+        "expression_accepted": false,
+        "cost_expression": 593.9613521553342,
+        "optimality_expression": 5.9319878346286714e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.2482454456886667,
+      "baseline_rms_mm": 1.2392341831830058,
+      "candidate_rms_mm": 1.2392341831830058,
+      "baseline_mean_mm": 1.079105671480316,
+      "candidate_mean_mm": 1.079105671480316,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.5019400676975827,
+      "focal_mm": [
+        41.84514141759739,
+        41.84514141759739,
+        41.84514141759739,
+        41.84514141759739,
+        41.84514141759739
+      ],
+      "yaw_deg": [
+        -35.597128843359776,
+        -16.78289371020692,
+        -0.11337658868384518,
+        18.831136379067658,
+        36.69731170569607
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1477.1351134262732,
+        "rss_expression_px2": 1438.1631024025087,
+        "delta_bic_expression_minus_static": 84.20264292553813,
+        "expression_accepted": false,
+        "cost_expression": 719.0815512012543,
+        "optimality_expression": 9.376482557854615e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5515369317890084,
+      "baseline_rms_mm": 0.5474956026333352,
+      "candidate_rms_mm": 0.5474956026333352,
+      "baseline_mean_mm": 0.4586825349562321,
+      "candidate_mean_mm": 0.4586825349562321,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.7635712324730096,
+      "focal_mm": [
+        51.68349911814924,
+        51.68349911814924,
+        51.68349911814924,
+        51.68349911814924,
+        51.68349911814924
+      ],
+      "yaw_deg": [
+        -31.626352976903867,
+        -19.827720789256666,
+        0.4015049153435531,
+        19.94958504531042,
+        35.83553212116598
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 362.73205053523606,
+        "rss_expression_px2": 354.5416022649233,
+        "delta_bic_expression_minus_static": 87.94576610652793,
+        "expression_accepted": false,
+        "cost_expression": 177.27080113246166,
+        "optimality_expression": 1.7651411781116622e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.2996714599044836,
+      "baseline_rms_mm": 1.2886515626736987,
+      "candidate_rms_mm": 1.2886515626736987,
+      "baseline_mean_mm": 1.0857105507054596,
+      "candidate_mean_mm": 1.0857105507054596,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4254443146183178,
+      "focal_mm": [
+        41.538707835676476,
+        41.538707835676476,
+        41.538707835676476,
+        41.538707835676476,
+        41.538707835676476
+      ],
+      "yaw_deg": [
+        -36.52207050727406,
+        -16.9092784117134,
+        -0.8485666837106635,
+        17.98668914583847,
+        38.50767270846703
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1403.584567679913,
+        "rss_expression_px2": 1372.9634733548032,
+        "delta_bic_expression_minus_static": 88.69539947935259,
+        "expression_accepted": false,
+        "cost_expression": 686.4817366774016,
+        "optimality_expression": 5.0539015774120344e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.3291027908718671,
+      "baseline_rms_mm": 0.32060889385760927,
+      "candidate_rms_mm": 0.32060889385760927,
+      "baseline_mean_mm": 0.26637745127546414,
+      "candidate_mean_mm": 0.26637745127546414,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.7080149964832955,
+      "focal_mm": [
+        76.80305698323168,
+        76.80305698323168,
+        76.80305698323168,
+        76.80305698323168,
+        76.80305698323168
+      ],
+      "yaw_deg": [
+        -41.71055721634729,
+        -15.381606451438818,
+        1.5982979957142767,
+        22.06757846105014,
+        36.46971971893818
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 339.6576342868604,
+        "rss_expression_px2": 326.6006440295886,
+        "delta_bic_expression_minus_static": 72.23893269385518,
+        "expression_accepted": false,
+        "cost_expression": 163.3003220147943,
+        "optimality_expression": 1.6547346604056656e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.3546015388154393,
+      "baseline_rms_mm": 1.369094697006941,
+      "candidate_rms_mm": 1.369094697006941,
+      "baseline_mean_mm": 1.1687115807299464,
+      "candidate_mean_mm": 1.1687115807299464,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8747487344856645,
+      "focal_mm": [
+        22.838971838135368,
+        22.838971838135368,
+        22.838971838135368,
+        22.838971838135368,
+        22.838971838135368
+      ],
+      "yaw_deg": [
+        -36.36961192797563,
+        -17.885890837314147,
+        -3.102331328177038,
+        19.93375339500418,
+        30.981494979232025
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 544.6787499594318,
+        "rss_expression_px2": 532.6117936187,
+        "delta_bic_expression_minus_static": 88.36371210008116,
+        "expression_accepted": false,
+        "cost_expression": 266.30589680935,
+        "optimality_expression": 1.4777025626244722e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.6344616128924887,
+      "baseline_rms_mm": 1.6216785694697105,
+      "candidate_rms_mm": 1.6216785694697105,
+      "baseline_mean_mm": 1.3912517873774146,
+      "candidate_mean_mm": 1.3912517873774146,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0267109596740003,
+      "focal_mm": [
+        24.952162689930784,
+        24.952162689930784,
+        24.952162689930784,
+        24.952162689930784,
+        24.952162689930784
+      ],
+      "yaw_deg": [
+        -35.93759127513037,
+        -19.978563958781663,
+        -2.2447042186889514,
+        16.36558449694246,
+        34.83750573072616
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 670.1529329892628,
+        "rss_expression_px2": 647.9704785939316,
+        "delta_bic_expression_minus_static": 77.5565578871395,
+        "expression_accepted": false,
+        "cost_expression": 323.9852392969658,
+        "optimality_expression": 2.357276343900594e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 2.9996799295231473,
+      "baseline_rms_mm": 2.9439153595436087,
+      "candidate_rms_mm": 2.9439153595436087,
+      "baseline_mean_mm": 2.5857180398977055,
+      "candidate_mean_mm": 2.5857180398977055,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6709064460270426,
+      "focal_mm": [
+        23.140342719682657,
+        23.140342719682657,
+        23.140342719682657,
+        23.140342719682657,
+        23.140342719682657
+      ],
+      "yaw_deg": [
+        -34.86726279820808,
+        -20.422820639224422,
+        0.09927779719628863,
+        20.138034115558607,
+        34.843594931778874
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 2025.3004536696662,
+        "rss_expression_px2": 2000.459732323979,
+        "delta_bic_expression_minus_static": 98.02353278028592,
+        "expression_accepted": false,
+        "cost_expression": 1000.2298661619895,
+        "optimality_expression": 0.0002275394704156497,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.591902990176517,
+      "baseline_rms_mm": 1.590479856865823,
+      "candidate_rms_mm": 1.590479856865823,
+      "baseline_mean_mm": 1.342249187816105,
+      "candidate_mean_mm": 1.342249187816105,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.7337828680373364,
+      "focal_mm": [
+        40.54244465667209,
+        40.54244465667209,
+        40.54244465667209,
+        40.54244465667209,
+        40.54244465667209
+      ],
+      "yaw_deg": [
+        -32.36151621118639,
+        -18.865933280796238,
+        -1.0049103623927444,
+        20.95591578351186,
+        35.148983272879825
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 2201.982657880365,
+        "rss_expression_px2": 2153.7943096782183,
+        "delta_bic_expression_minus_static": 88.6289350505392,
+        "expression_accepted": false,
+        "cost_expression": 1076.8971548391091,
+        "optimality_expression": 0.00010968109927489422,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.5412257928935165,
+      "baseline_rms_mm": 1.498585919163122,
+      "candidate_rms_mm": 1.498585919163122,
+      "baseline_mean_mm": 1.3389800304016823,
+      "candidate_mean_mm": 1.3389800304016823,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4083523338687245,
+      "focal_mm": [
+        28.80139527556691,
+        28.80139527556691,
+        28.80139527556691,
+        28.80139527556691,
+        28.80139527556691
+      ],
+      "yaw_deg": [
+        -36.11893711962641,
+        -21.659295329871796,
+        -1.265086655751609,
+        19.617460590795595,
+        37.856856149053186
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1369.0816770541226,
+        "rss_expression_px2": 1332.7168797198756,
+        "delta_bic_expression_minus_static": 84.02717475915,
+        "expression_accepted": false,
+        "cost_expression": 666.3584398599378,
+        "optimality_expression": 7.125583067590924e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.4737103205776151,
+      "baseline_rms_mm": 0.45672433007925806,
+      "candidate_rms_mm": 0.45672433007925806,
+      "baseline_mean_mm": 0.40744216573995395,
+      "candidate_mean_mm": 0.40744216573995395,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.9345514925595133,
+      "focal_mm": [
+        56.60352898286586,
+        56.60352898286586,
+        56.60352898286586,
+        56.60352898286586,
+        56.60352898286586
+      ],
+      "yaw_deg": [
+        -37.12755915385004,
+        -16.990483395981585,
+        0.6828767236790662,
+        21.501854272788435,
+        42.0128351999732
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 553.3273755930582,
+        "rss_expression_px2": 534.5588805067162,
+        "delta_bic_expression_minus_static": 76.74330895049278,
+        "expression_accepted": false,
+        "cost_expression": 267.2794402533581,
+        "optimality_expression": 0.0007732170964800389,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.2736202238875927,
+      "baseline_rms_mm": 1.2838778070571835,
+      "candidate_rms_mm": 1.2838778070571835,
+      "baseline_mean_mm": 1.1133461083567955,
+      "candidate_mean_mm": 1.1133461083567955,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8073012899615694,
+      "focal_mm": [
+        24.574864584947406,
+        24.574864584947406,
+        24.574864584947406,
+        24.574864584947406,
+        24.574864584947406
+      ],
+      "yaw_deg": [
+        -34.84853190068714,
+        -15.638861078356708,
+        -3.329606446050963,
+        19.177924057424786,
+        35.98474834611043
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 433.34503439790586,
+        "rss_expression_px2": 423.6072489915349,
+        "delta_bic_expression_minus_static": 88.05250329969529,
+        "expression_accepted": false,
+        "cost_expression": 211.80362449576745,
+        "optimality_expression": 2.1217720131971873e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5993428396239373,
+      "baseline_rms_mm": 0.6064254649161587,
+      "candidate_rms_mm": 0.6064254649161587,
+      "baseline_mean_mm": 0.5342117930018906,
+      "candidate_mean_mm": 0.5342117930018906,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.416001251659997,
+      "focal_mm": [
+        76.63912967086016,
+        76.63912967086016,
+        76.63912967086016,
+        76.63912967086016,
+        76.63912967086016
+      ],
+      "yaw_deg": [
+        -34.3038300853509,
+        -20.179225208947127,
+        -4.359480554612849,
+        19.14448429126664,
+        35.45921599224505
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1368.0637631259106,
+        "rss_expression_px2": 1333.8243413566602,
+        "delta_bic_expression_minus_static": 85.53861136104427,
+        "expression_accepted": false,
+        "cost_expression": 666.9121706783301,
+        "optimality_expression": 1.1472970072645694e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.3212534292664466,
+      "baseline_rms_mm": 1.291953750246984,
+      "candidate_rms_mm": 1.291953750246984,
+      "baseline_mean_mm": 1.1258441882040988,
+      "candidate_mean_mm": 1.1258441882040988,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6655436050500323,
+      "focal_mm": [
+        44.217835304204485,
+        44.217835304204485,
+        44.217835304204485,
+        44.217835304204485,
+        44.217835304204485
+      ],
+      "yaw_deg": [
+        -39.74784117651414,
+        -14.717631801720065,
+        -4.246069026097728,
+        21.72320268297719,
+        34.04622925494255
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1895.4138973245879,
+        "rss_expression_px2": 1867.5349037698743,
+        "delta_bic_expression_minus_static": 95.64574643421457,
+        "expression_accepted": false,
+        "cost_expression": 933.7674518849371,
+        "optimality_expression": 3.15222946483118e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5911157329873777,
+      "baseline_rms_mm": 0.5900897450154952,
+      "candidate_rms_mm": 0.5900897450154952,
+      "baseline_mean_mm": 0.50724867368169,
+      "candidate_mean_mm": 0.50724867368169,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8675929777403129,
+      "focal_mm": [
+        58.44941913177417,
+        58.44941913177417,
+        58.44941913177417,
+        58.44941913177417,
+        58.44941913177417
+      ],
+      "yaw_deg": [
+        -31.271593818284174,
+        -19.458936362276177,
+        0.9675450565730166,
+        15.96496122394375,
+        35.031926781929705
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 497.3570082747849,
+        "rss_expression_px2": 486.532719923552,
+        "delta_bic_expression_minus_static": 88.74715052066819,
+        "expression_accepted": false,
+        "cost_expression": 243.266359961776,
+        "optimality_expression": 5.621082891593687e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.8667172054052201,
+      "baseline_rms_mm": 1.8162682149665745,
+      "candidate_rms_mm": 1.8162682149665745,
+      "baseline_mean_mm": 1.5525323575734986,
+      "candidate_mean_mm": 1.5525323575734986,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4878645349866577,
+      "focal_mm": [
+        31.875735698728583,
+        31.875735698728583,
+        31.875735698728583,
+        31.875735698728583,
+        31.875735698728583
+      ],
+      "yaw_deg": [
+        -34.41009713260814,
+        -18.72202550282576,
+        1.2989335303464375,
+        18.358110892906318,
+        36.917710489335356
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1465.054106208443,
+        "rss_expression_px2": 1434.774231544154,
+        "delta_bic_expression_minus_static": 89.82165179652371,
+        "expression_accepted": false,
+        "cost_expression": 717.387115772077,
+        "optimality_expression": 6.951764635232394e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.7691780075982237,
+      "baseline_rms_mm": 0.7458696710087832,
+      "candidate_rms_mm": 0.7458696710087832,
+      "baseline_mean_mm": 0.6412996640562225,
+      "candidate_mean_mm": 0.6412996640562225,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.103287679470987,
+      "focal_mm": [
+        50.205277168741276,
+        50.205277168741276,
+        50.205277168741276,
+        50.205277168741276,
+        50.205277168741276
+      ],
+      "yaw_deg": [
+        -34.131939754593915,
+        -16.307110613907767,
+        -1.6605104985246693,
+        16.49994975354031,
+        38.83886875094859
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 776.7837526671444,
+        "rss_expression_px2": 746.0810510120432,
+        "delta_bic_expression_minus_static": 71.1562836569019,
+        "expression_accepted": false,
+        "cost_expression": 373.0405255060216,
+        "optimality_expression": 2.621101111799362e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.184507882708568,
+      "baseline_rms_mm": 1.1150432602061342,
+      "candidate_rms_mm": 1.1150432602061342,
+      "baseline_mean_mm": 0.9510154252329222,
+      "candidate_mean_mm": 0.9510154252329222,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0607907304247493,
+      "focal_mm": [
+        32.005952895805926,
+        32.005952895805926,
+        32.005952895805926,
+        32.005952895805926,
+        32.005952895805926
+      ],
+      "yaw_deg": [
+        -32.94088421594118,
+        -19.53272845626758,
+        0.9264218314788337,
+        17.99491946776191,
+        36.86385334115753
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 741.2274062681295,
+        "rss_expression_px2": 721.5689456934995,
+        "delta_bic_expression_minus_static": 84.06657723342462,
+        "expression_accepted": false,
+        "cost_expression": 360.78447284674974,
+        "optimality_expression": 3.060244762309594e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.141730838567011,
+      "baseline_rms_mm": 1.1204825796340723,
+      "candidate_rms_mm": 1.1204825796340723,
+      "baseline_mean_mm": 0.9569735270528934,
+      "candidate_mean_mm": 0.9569735270528934,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0922621116803894,
+      "focal_mm": [
+        33.99301554179113,
+        33.99301554179113,
+        33.99301554179113,
+        33.99301554179113,
+        33.99301554179113
+      ],
+      "yaw_deg": [
+        -34.648607963830834,
+        -21.410261941276254,
+        1.159756659720239,
+        22.544194502670784,
+        35.021765333366936
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 837.5251168548041,
+        "rss_expression_px2": 809.842700528215,
+        "delta_bic_expression_minus_static": 77.60415982035036,
+        "expression_accepted": false,
+        "cost_expression": 404.9213502641075,
+        "optimality_expression": 1.984543450817e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.1913620534410319,
+      "baseline_rms_mm": 1.171862500210692,
+      "candidate_rms_mm": 1.171862500210692,
+      "baseline_mean_mm": 0.993831313074065,
+      "candidate_mean_mm": 0.993831313074065,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8674240017625119,
+      "focal_mm": [
+        24.378261890401376,
+        24.378261890401376,
+        24.378261890401376,
+        24.378261890401376,
+        24.378261890401376
+      ],
+      "yaw_deg": [
+        -36.45036894094093,
+        -16.42584152738297,
+        2.028336713546906,
+        17.44072786085423,
+        38.05031196614163
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 529.2207289495773,
+        "rss_expression_px2": 517.2479798149575,
+        "delta_bic_expression_minus_static": 87.90306935238159,
+        "expression_accepted": false,
+        "cost_expression": 258.62398990747874,
+        "optimality_expression": 3.1527741157333367e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.1406167920201782,
+      "baseline_rms_mm": 1.1009867494819228,
+      "candidate_rms_mm": 1.1009867494819228,
+      "baseline_mean_mm": 0.979609330802807,
+      "candidate_mean_mm": 0.979609330802807,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4353549158445786,
+      "focal_mm": [
+        42.23196861845187,
+        42.23196861845187,
+        42.23196861845187,
+        42.23196861845187,
+        42.23196861845187
+      ],
+      "yaw_deg": [
+        -38.61026364565635,
+        -21.00027977168849,
+        2.999420262614428,
+        17.979461341904933,
+        38.638694824603974
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1300.0129474168175,
+        "rss_expression_px2": 1264.9640048115639,
+        "delta_bic_expression_minus_static": 83.63359793788491,
+        "expression_accepted": false,
+        "cost_expression": 632.4820024057819,
+        "optimality_expression": 7.03568057360826e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.015426608359692,
+      "baseline_rms_mm": 0.9925013250578831,
+      "candidate_rms_mm": 0.9925013250578831,
+      "baseline_mean_mm": 0.8649823362136608,
+      "candidate_mean_mm": 0.8649823362136608,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3261415699124297,
+      "focal_mm": [
+        45.8789050108994,
+        45.8789050108994,
+        45.8789050108994,
+        45.8789050108994,
+        45.8789050108994
+      ],
+      "yaw_deg": [
+        -35.98982670421427,
+        -14.164374745690257,
+        -3.3200662346924394,
+        19.112928331255134,
+        35.36347917805343
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1196.4289709613527,
+        "rss_expression_px2": 1173.0680738919395,
+        "delta_bic_expression_minus_static": 90.94101837759433,
+        "expression_accepted": false,
+        "cost_expression": 586.5340369459698,
+        "optimality_expression": 4.857669932789577e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.235267997264721,
+      "baseline_rms_mm": 1.2044510097843704,
+      "candidate_rms_mm": 1.2044510097843704,
+      "baseline_mean_mm": 1.0279226503377885,
+      "candidate_mean_mm": 1.0279226503377885,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8304351678578705,
+      "focal_mm": [
+        23.829713501363294,
+        23.829713501363294,
+        23.829713501363294,
+        23.829713501363294,
+        23.829713501363294
+      ],
+      "yaw_deg": [
+        -35.296327396528234,
+        -20.07568348679292,
+        0.5353787387179564,
+        16.641616393431736,
+        35.92626431534826
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 482.86163289164415,
+        "rss_expression_px2": 471.0522758461658,
+        "delta_bic_expression_minus_static": 86.10031365416866,
+        "expression_accepted": false,
+        "cost_expression": 235.5261379230829,
+        "optimality_expression": 9.255264046714728e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.548935184853245,
+      "baseline_rms_mm": 0.5380558867639195,
+      "candidate_rms_mm": 0.5380558867639195,
+      "baseline_mean_mm": 0.4693004150723642,
+      "candidate_mean_mm": 0.4693004150723642,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0683862020281674,
+      "focal_mm": [
+        71.66112825385746,
+        71.66112825385746,
+        71.66112825385746,
+        71.66112825385746,
+        71.66112825385746
+      ],
+      "yaw_deg": [
+        -39.35196793578158,
+        -18.070383983856747,
+        0.20844879196575622,
+        22.19706489396158,
+        36.553396712961764
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 793.2590988064212,
+        "rss_expression_px2": 774.235528348516,
+        "delta_bic_expression_minus_static": 86.56811028475387,
+        "expression_accepted": false,
+        "cost_expression": 387.117764174258,
+        "optimality_expression": 4.313878889661282e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.9425713603849917,
+      "baseline_rms_mm": 1.9453763172892682,
+      "candidate_rms_mm": 1.9453763172892682,
+      "baseline_mean_mm": 1.6035889521544497,
+      "candidate_mean_mm": 1.6035889521544497,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6452105148712775,
+      "focal_mm": [
+        37.247855713833246,
+        37.247855713833246,
+        37.247855713833246,
+        37.247855713833246,
+        37.247855713833246
+      ],
+      "yaw_deg": [
+        -35.302466258854665,
+        -14.979595825841594,
+        -0.2747204870633036,
+        18.575246373482383,
+        34.1376507394868
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1831.2438309105785,
+        "rss_expression_px2": 1777.186446049015,
+        "delta_bic_expression_minus_static": 81.10553141500658,
+        "expression_accepted": false,
+        "cost_expression": 888.5932230245076,
+        "optimality_expression": 7.57570713858513e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.8151909097927562,
+      "baseline_rms_mm": 0.7944262201773863,
+      "candidate_rms_mm": 0.7944262201773863,
+      "baseline_mean_mm": 0.6519145325092415,
+      "candidate_mean_mm": 0.6519145325092415,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.7001068321678354,
+      "focal_mm": [
+        79.55266261285232,
+        79.55266261285232,
+        79.55266261285232,
+        79.55266261285232,
+        79.55266261285232
+      ],
+      "yaw_deg": [
+        -32.4179557385374,
+        -18.11864051128751,
+        4.32698725610879,
+        19.850503658922044,
+        37.68666327941558
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1801.759049082501,
+        "rss_expression_px2": 1775.4987992562524,
+        "delta_bic_expression_minus_static": 95.77617407549825,
+        "expression_accepted": false,
+        "cost_expression": 887.7493996281262,
+        "optimality_expression": 1.5066958440002054e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.8255703499484897,
+      "baseline_rms_mm": 0.7983617446821558,
+      "candidate_rms_mm": 0.7983617446821558,
+      "baseline_mean_mm": 0.7143144514873704,
+      "candidate_mean_mm": 0.7143144514873704,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.498127397701904,
+      "focal_mm": [
+        62.6787379801852,
+        62.6787379801852,
+        62.6787379801852,
+        62.6787379801852,
+        62.6787379801852
+      ],
+      "yaw_deg": [
+        -35.886337643236715,
+        -16.57050548350165,
+        2.0864676224596943,
+        18.121213610340426,
+        40.05936489249483
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1582.719827324429,
+        "rss_expression_px2": 1560.6614279470236,
+        "delta_bic_expression_minus_static": 96.39728154228678,
+        "expression_accepted": false,
+        "cost_expression": 780.3307139735118,
+        "optimality_expression": 1.3948577361588832e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.1293134173333996,
+      "baseline_rms_mm": 1.1168688571820733,
+      "candidate_rms_mm": 1.1168688571820733,
+      "baseline_mean_mm": 0.9145694112261044,
+      "candidate_mean_mm": 0.9145694112261044,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8126469752920827,
+      "focal_mm": [
+        26.44494101136018,
+        26.44494101136018,
+        26.44494101136018,
+        26.44494101136018,
+        26.44494101136018
+      ],
+      "yaw_deg": [
+        -38.716486348091856,
+        -20.287127942303105,
+        -1.057894808048298,
+        18.976791857212717,
+        36.19364933458646
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 460.1326548006298,
+        "rss_expression_px2": 451.7190435302755,
+        "delta_bic_expression_minus_static": 92.15468315662167,
+        "expression_accepted": false,
+        "cost_expression": 225.85952176513774,
+        "optimality_expression": 5.897427854506532e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.7595228949479822,
+      "baseline_rms_mm": 1.7001559170611538,
+      "candidate_rms_mm": 1.7001559170611538,
+      "baseline_mean_mm": 1.4823954232955001,
+      "candidate_mean_mm": 1.4823954232955001,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3068695434072182,
+      "focal_mm": [
+        26.575316971460495,
+        26.575316971460495,
+        26.575316971460495,
+        26.575316971460495,
+        26.575316971460495
+      ],
+      "yaw_deg": [
+        -34.43943926320462,
+        -21.709398119890423,
+        5.3724311386313435,
+        17.008685724012135,
+        39.5532688877318
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1082.043904406636,
+        "rss_expression_px2": 1061.4510819663546,
+        "delta_bic_expression_minus_static": 91.42468666718658,
+        "expression_accepted": false,
+        "cost_expression": 530.7255409831773,
+        "optimality_expression": 0.00010746641919467947,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.904829516718435,
+      "baseline_rms_mm": 0.8976535698089712,
+      "candidate_rms_mm": 0.8976535698089712,
+      "baseline_mean_mm": 0.7497697949681013,
+      "candidate_mean_mm": 0.7497697949681013,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.7020274050715934,
+      "focal_mm": [
+        28.405692211485235,
+        28.405692211485235,
+        28.405692211485235,
+        28.405692211485235,
+        28.405692211485235
+      ],
+      "yaw_deg": [
+        -35.49651023318333,
+        -17.899955749811284,
+        -0.4285672482433944,
+        17.61331886979123,
+        33.773603338422646
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 337.11284198406696,
+        "rss_expression_px2": 331.8507062335499,
+        "delta_bic_expression_minus_static": 94.76770449340017,
+        "expression_accepted": false,
+        "cost_expression": 165.92535311677494,
+        "optimality_expression": 4.513165549724363e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.3000968441836822,
+      "baseline_rms_mm": 1.292293686509443,
+      "candidate_rms_mm": 1.292293686509443,
+      "baseline_mean_mm": 1.1367031827361858,
+      "candidate_mean_mm": 1.1367031827361858,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4742533268770444,
+      "focal_mm": [
+        39.47311415733827,
+        39.47311415733827,
+        39.47311415733827,
+        39.47311415733827,
+        39.47311415733827
+      ],
+      "yaw_deg": [
+        -37.83695342977655,
+        -13.625207330304974,
+        4.202834118960718,
+        15.806814846930797,
+        35.679661768825184
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1404.7686223413775,
+        "rss_expression_px2": 1368.9654110114575,
+        "delta_bic_expression_minus_static": 85.08629814307699,
+        "expression_accepted": false,
+        "cost_expression": 684.4827055057287,
+        "optimality_expression": 0.00013970867257739883,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.0596072860385908,
+      "baseline_rms_mm": 1.0387817183921366,
+      "candidate_rms_mm": 1.0387817183921366,
+      "baseline_mean_mm": 0.8497031125905442,
+      "candidate_mean_mm": 0.8497031125905442,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.118609427906542,
+      "focal_mm": [
+        44.74308447189755,
+        44.74308447189755,
+        44.74308447189755,
+        44.74308447189755,
+        44.74308447189755
+      ],
+      "yaw_deg": [
+        -33.83333218755754,
+        -18.02817507152009,
+        1.2128844141756754,
+        17.026696008366454,
+        35.23589990204029
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 809.6813522856153,
+        "rss_expression_px2": 792.1069900878538,
+        "delta_bic_expression_minus_static": 88.80439798315173,
+        "expression_accepted": false,
+        "cost_expression": 396.0534950439269,
+        "optimality_expression": 1.9356183656782378e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.0369570513101705,
+      "baseline_rms_mm": 1.0407621373653784,
+      "candidate_rms_mm": 1.0407621373653784,
+      "baseline_mean_mm": 0.8900217379143246,
+      "candidate_mean_mm": 0.8900217379143246,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.486158843008595,
+      "focal_mm": [
+        52.09962666572543,
+        52.09962666572543,
+        52.09962666572543,
+        52.09962666572543,
+        52.09962666572543
+      ],
+      "yaw_deg": [
+        -35.882330549213634,
+        -16.564359285635614,
+        -0.15586834106001243,
+        19.95822843527441,
+        37.935716094254374
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1534.3110960272188,
+        "rss_expression_px2": 1490.9339513979496,
+        "delta_bic_expression_minus_static": 82.33933609170357,
+        "expression_accepted": false,
+        "cost_expression": 745.4669756989748,
+        "optimality_expression": 3.190010284015443e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.8676725572385187,
+      "baseline_rms_mm": 0.8536512740473345,
+      "candidate_rms_mm": 0.8536512740473345,
+      "baseline_mean_mm": 0.6940396745364847,
+      "candidate_mean_mm": 0.6940396745364847,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.7602686898618458,
+      "focal_mm": [
+        80.63218661196912,
+        80.63218661196912,
+        80.63218661196912,
+        80.63218661196912,
+        80.63218661196912
+      ],
+      "yaw_deg": [
+        -35.1721204383109,
+        -16.656633697405876,
+        4.645108704548532,
+        15.480123296106944,
+        35.96815204206979
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 2082.2491804485176,
+        "rss_expression_px2": 2038.3869542058478,
+        "delta_bic_expression_minus_static": 89.4326670614207,
+        "expression_accepted": false,
+        "cost_expression": 1019.1934771029239,
+        "optimality_expression": 6.451458591527626e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.4511320840329763,
+      "baseline_rms_mm": 0.4417201673445471,
+      "candidate_rms_mm": 0.4417201673445471,
+      "baseline_mean_mm": 0.37551402700219605,
+      "candidate_mean_mm": 0.37551402700219605,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.917460261406201,
+      "focal_mm": [
+        77.0200096142942,
+        77.0200096142942,
+        77.0200096142942,
+        77.0200096142942,
+        77.0200096142942
+      ],
+      "yaw_deg": [
+        -36.76365610786291,
+        -16.754528997337648,
+        2.7887799775034443,
+        17.658484988697776,
+        35.50882677258945
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 516.7309926818816,
+        "rss_expression_px2": 501.51693807525845,
+        "delta_bic_expression_minus_static": 81.1813001007828,
+        "expression_accepted": false,
+        "cost_expression": 250.75846903762923,
+        "optimality_expression": 3.7913514461251907e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5894967435382241,
+      "baseline_rms_mm": 0.5822940405465917,
+      "candidate_rms_mm": 0.5822940405465917,
+      "baseline_mean_mm": 0.4996021788998174,
+      "candidate_mean_mm": 0.4996021788998174,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3593750348939264,
+      "focal_mm": [
+        83.65293161988501,
+        83.65293161988501,
+        83.65293161988501,
+        83.65293161988501,
+        83.65293161988501
+      ],
+      "yaw_deg": [
+        -38.470374889937844,
+        -19.854289517926503,
+        -2.3525656433032642,
+        17.064611311304862,
+        38.22872837186
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1209.2394771170607,
+        "rss_expression_px2": 1179.1806499600189,
+        "delta_bic_expression_minus_static": 85.706006627337,
+        "expression_accepted": false,
+        "cost_expression": 589.5903249800094,
+        "optimality_expression": 4.347721187514253e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.480901891944959,
+      "baseline_rms_mm": 1.4229715115107981,
+      "candidate_rms_mm": 1.4229715115107981,
+      "baseline_mean_mm": 1.1791057654459014,
+      "candidate_mean_mm": 1.1791057654459014,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4564039987102293,
+      "focal_mm": [
+        37.02543767008771,
+        37.02543767008771,
+        37.02543767008771,
+        37.02543767008771,
+        37.02543767008771
+      ],
+      "yaw_deg": [
+        -38.29724836095811,
+        -15.383898337331251,
+        0.32508633205235277,
+        24.24817286012658,
+        35.03372882461347
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1340.8073091099955,
+        "rss_expression_px2": 1301.725417323294,
+        "delta_bic_expression_minus_static": 81.4729100071829,
+        "expression_accepted": false,
+        "cost_expression": 650.862708661647,
+        "optimality_expression": 0.00011296760067125433,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.8304932330882224,
+      "baseline_rms_mm": 0.8183237517195153,
+      "candidate_rms_mm": 0.8183237517195153,
+      "baseline_mean_mm": 0.73320481645098,
+      "candidate_mean_mm": 0.73320481645098,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.5461059167009457,
+      "focal_mm": [
+        62.25760389398165,
+        62.25760389398165,
+        62.25760389398165,
+        62.25760389398165,
+        62.25760389398165
+      ],
+      "yaw_deg": [
+        -38.11568527662694,
+        -22.85289884846057,
+        -1.236024839644515,
+        18.276688219973938,
+        37.55926226462569
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1448.7977971345053,
+        "rss_expression_px2": 1412.0882744013659,
+        "delta_bic_expression_minus_static": 85.23305794820028,
+        "expression_accepted": false,
+        "cost_expression": 706.0441372006829,
+        "optimality_expression": 2.022465196205303e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.6372855542468585,
+      "baseline_rms_mm": 0.616876755670097,
+      "candidate_rms_mm": 0.616876755670097,
+      "baseline_mean_mm": 0.5261180842052168,
+      "candidate_mean_mm": 0.5261180842052168,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.949948310657058,
+      "focal_mm": [
+        61.712649792168286,
+        61.712649792168286,
+        61.712649792168286,
+        61.712649792168286,
+        61.712649792168286
+      ],
+      "yaw_deg": [
+        -33.01492096849529,
+        -18.191423094945044,
+        0.9247662945417948,
+        18.86973822734631,
+        39.40979992398732
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 5,
+        "rss_static_px2": 562.9526690448155,
+        "rss_expression_px2": 547.0555814625188,
+        "delta_bic_expression_minus_static": 82.37159171479482,
+        "expression_accepted": false,
+        "cost_expression": 273.5277907312594,
+        "optimality_expression": 0.0017626679077693552,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.6761250528558257,
+      "baseline_rms_mm": 0.6513789221662937,
+      "candidate_rms_mm": 0.6513789221662937,
+      "baseline_mean_mm": 0.5635122915999665,
+      "candidate_mean_mm": 0.5635122915999665,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3686198232143587,
+      "focal_mm": [
+        76.8309957738146,
+        76.8309957738146,
+        76.8309957738146,
+        76.8309957738146,
+        76.8309957738146
+      ],
+      "yaw_deg": [
+        -35.30450885489306,
+        -17.59139154067437,
+        2.0311940373144197,
+        21.74213374713078,
+        38.73590458815345
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1250.2750829191032,
+        "rss_expression_px2": 1217.2865232832014,
+        "delta_bic_expression_minus_static": 84.2011344167947,
+        "expression_accepted": false,
+        "cost_expression": 608.6432616416007,
+        "optimality_expression": 1.5737761714262888e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.6744944898245469,
+      "baseline_rms_mm": 0.6663596063505587,
+      "candidate_rms_mm": 0.6663596063505587,
+      "baseline_mean_mm": 0.5547768967854907,
+      "candidate_mean_mm": 0.5547768967854907,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3591107518309689,
+      "focal_mm": [
+        72.1583226744053,
+        72.1583226744053,
+        72.1583226744053,
+        72.1583226744053,
+        72.1583226744053
+      ],
+      "yaw_deg": [
+        -37.33680241406286,
+        -19.448313473387532,
+        1.242561669236322,
+        17.971237361259046,
+        37.664443220026655
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1131.4276734069517,
+        "rss_expression_px2": 1106.5045894195514,
+        "delta_bic_expression_minus_static": 88.48766707249251,
+        "expression_accepted": false,
+        "cost_expression": 553.2522947097757,
+        "optimality_expression": 7.998956789379008e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.536667430512462,
+      "baseline_rms_mm": 1.4948006233279947,
+      "candidate_rms_mm": 1.4948006233279947,
+      "baseline_mean_mm": 1.3087343767884743,
+      "candidate_mean_mm": 1.3087343767884743,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.7881219901987337,
+      "focal_mm": [
+        44.18092787399568,
+        44.18092787399568,
+        44.18092787399568,
+        44.18092787399568,
+        44.18092787399568
+      ],
+      "yaw_deg": [
+        -37.46729260033833,
+        -17.22153810841317,
+        -1.3599789664903794,
+        16.195984001176384,
+        37.99305854790152
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 2263.2568285622683,
+        "rss_expression_px2": 2220.9102857657936,
+        "delta_bic_expression_minus_static": 91.73874050990949,
+        "expression_accepted": false,
+        "cost_expression": 1110.4551428828968,
+        "optimality_expression": 0.00018251928486279212,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.4454062736684277,
+      "baseline_rms_mm": 1.4404845012743692,
+      "candidate_rms_mm": 1.4404845012743692,
+      "baseline_mean_mm": 1.2701236651746233,
+      "candidate_mean_mm": 1.2701236651746233,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.263347824721094,
+      "focal_mm": [
+        28.480029765687863,
+        28.480029765687863,
+        28.480029765687863,
+        28.480029765687863,
+        28.480029765687863
+      ],
+      "yaw_deg": [
+        -36.225791083541544,
+        -21.39278644548123,
+        -0.6261367514132652,
+        21.68102493257454,
+        37.61849795502201
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1070.3648278725263,
+        "rss_expression_px2": 1040.4965187749572,
+        "delta_bic_expression_minus_static": 82.70146388024668,
+        "expression_accepted": false,
+        "cost_expression": 520.2482593874786,
+        "optimality_expression": 3.411808208397815e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.210025947749883,
+      "baseline_rms_mm": 1.1985724263883386,
+      "candidate_rms_mm": 1.1985724263883386,
+      "baseline_mean_mm": 1.040612126002118,
+      "candidate_mean_mm": 1.040612126002118,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.9530108943509783,
+      "focal_mm": [
+        30.603141108115633,
+        30.603141108115633,
+        30.603141108115633,
+        30.603141108115633,
+        30.603141108115633
+      ],
+      "yaw_deg": [
+        -35.10351747312537,
+        -15.23954798703571,
+        2.3025091605767476,
+        19.770200220053017,
+        35.76230980815621
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 631.3555114031096,
+        "rss_expression_px2": 613.6255975574643,
+        "delta_bic_expression_minus_static": 82.52615123345578,
+        "expression_accepted": false,
+        "cost_expression": 306.81279877873214,
+        "optimality_expression": 7.4784381922654575e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.43566006026298404,
+      "baseline_rms_mm": 0.4358758284337168,
+      "candidate_rms_mm": 0.4358758284337168,
+      "baseline_mean_mm": 0.3742698699117651,
+      "candidate_mean_mm": 0.3742698699117651,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.7477127114577796,
+      "focal_mm": [
+        66.90305629207529,
+        66.90305629207529,
+        66.90305629207529,
+        66.90305629207529,
+        66.90305629207529
+      ],
+      "yaw_deg": [
+        -36.60871798433148,
+        -17.8571837561119,
+        3.2969131801130036,
+        17.38702374684495,
+        36.366447456785956
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 383.57480024505014,
+        "rss_expression_px2": 375.1952150596645,
+        "delta_bic_expression_minus_static": 88.6662758652123,
+        "expression_accepted": false,
+        "cost_expression": 187.59760752983226,
+        "optimality_expression": 0.0007808646260136776,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5901351854126338,
+      "baseline_rms_mm": 0.573237563633536,
+      "candidate_rms_mm": 0.573237563633536,
+      "baseline_mean_mm": 0.4851393803966952,
+      "candidate_mean_mm": 0.4851393803966952,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0089134158854054,
+      "focal_mm": [
+        71.68956668787568,
+        71.68956668787568,
+        71.68956668787568,
+        71.68956668787568,
+        71.68956668787568
+      ],
+      "yaw_deg": [
+        -32.644766996778614,
+        -18.585471664087677,
+        1.936809332710346,
+        19.790902152168197,
+        33.23606969941282
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 688.3943061053442,
+        "rss_expression_px2": 669.2456175479203,
+        "delta_bic_expression_minus_static": 82.7886998856973,
+        "expression_accepted": false,
+        "cost_expression": 334.6228087739602,
+        "optimality_expression": 1.8607295260153478e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.899146370260349,
+      "baseline_rms_mm": 0.8837899327418987,
+      "candidate_rms_mm": 0.8837899327418987,
+      "baseline_mean_mm": 0.7725058632016624,
+      "candidate_mean_mm": 0.7725058632016624,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.5723696618361807,
+      "focal_mm": [
+        67.33300396170972,
+        67.33300396170972,
+        67.33300396170972,
+        67.33300396170972,
+        67.33300396170972
+      ],
+      "yaw_deg": [
+        -34.59377597072357,
+        -16.810901692399057,
+        2.3692071633301173,
+        15.902495751112586,
+        38.961558101076655
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1754.7661135886208,
+        "rss_expression_px2": 1736.273219030043,
+        "delta_bic_expression_minus_static": 99.70012486705276,
+        "expression_accepted": false,
+        "cost_expression": 868.1366095150215,
+        "optimality_expression": 1.7941580154001713e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.7105774137904979,
+      "baseline_rms_mm": 0.70241574076671,
+      "candidate_rms_mm": 0.70241574076671,
+      "baseline_mean_mm": 0.6152490846434381,
+      "candidate_mean_mm": 0.6152490846434381,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3082977635609163,
+      "focal_mm": [
+        69.78505493983548,
+        69.78505493983548,
+        69.78505493983548,
+        69.78505493983548,
+        69.78505493983548
+      ],
+      "yaw_deg": [
+        -35.58227583581732,
+        -16.966384912241217,
+        0.266434176985155,
+        16.10455336881156,
+        35.796536432557886
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1263.496217529993,
+        "rss_expression_px2": 1214.066649521409,
+        "delta_bic_expression_minus_static": 71.56015273601122,
+        "expression_accepted": false,
+        "cost_expression": 607.0333247607045,
+        "optimality_expression": 1.996240098378621e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.48802690455382286,
+      "baseline_rms_mm": 0.4861504298866776,
+      "candidate_rms_mm": 0.4861504298866776,
+      "baseline_mean_mm": 0.4180325713714858,
+      "candidate_mean_mm": 0.4180325713714858,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.8405354601962051,
+      "focal_mm": [
+        64.2477286245931,
+        64.2477286245931,
+        64.2477286245931,
+        64.2477286245931,
+        64.2477286245931
+      ],
+      "yaw_deg": [
+        -37.55054589559435,
+        -19.029115521783726,
+        1.7321499581616882,
+        17.70846067541266,
+        33.867392642184775
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 3,
+        "rss_static_px2": 512.3592179471261,
+        "rss_expression_px2": 503.06888194064203,
+        "delta_bic_expression_minus_static": 92.30401386077449,
+        "expression_accepted": false,
+        "cost_expression": 251.53444097032101,
+        "optimality_expression": 0.0006001225274303579,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.736891803675751,
+      "baseline_rms_mm": 0.7339024713949864,
+      "candidate_rms_mm": 0.7339024713949864,
+      "baseline_mean_mm": 0.6369566466438245,
+      "candidate_mean_mm": 0.6369566466438245,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.0499369586392722,
+      "focal_mm": [
+        53.664349182219226,
+        53.664349182219226,
+        53.664349182219226,
+        53.664349182219226,
+        53.664349182219226
+      ],
+      "yaw_deg": [
+        -35.65338245476828,
+        -18.110792476440057,
+        -2.477336241888429,
+        16.485702950795098,
+        36.21513589314366
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 662.2346364521998,
+        "rss_expression_px2": 646.0281969086641,
+        "delta_bic_expression_minus_static": 86.08522608184548,
+        "expression_accepted": false,
+        "cost_expression": 323.01409845433204,
+        "optimality_expression": 9.49731474975124e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5602400152195304,
+      "baseline_rms_mm": 0.5585267607677964,
+      "candidate_rms_mm": 0.5585267607677964,
+      "baseline_mean_mm": 0.4637768676998073,
+      "candidate_mean_mm": 0.4637768676998073,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 0.7147642764038489,
+      "focal_mm": [
+        49.60284056683206,
+        49.60284056683206,
+        49.60284056683206,
+        49.60284056683206,
+        49.60284056683206
+      ],
+      "yaw_deg": [
+        -40.23724261053707,
+        -22.223860943292387,
+        1.4257571909322775,
+        17.33109898668443,
+        33.682359170011324
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 323.87577923749575,
+        "rss_expression_px2": 314.5947031125232,
+        "delta_bic_expression_minus_static": 81.95903692723434,
+        "expression_accepted": false,
+        "cost_expression": 157.2973515562616,
+        "optimality_expression": 1.9484605218167417e-06,
+        "success_static": true,
+        "success_expression": true
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.9807050512133709,
+      "baseline_rms_mm": 0.9593664557609715,
+      "candidate_rms_mm": 0.9593664557609715,
+      "baseline_mean_mm": 0.80115626973423,
+      "candidate_mean_mm": 0.80115626973423,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.1642545811774383,
+      "focal_mm": [
+        46.513767413633026,
+        46.513767413633026,
+        46.513767413633026,
+        46.513767413633026,
+        46.513767413633026
+      ],
+      "yaw_deg": [
+        -34.69311669473901,
+        -17.585333419278935,
+        -0.7110278612526365,
+        17.948829562381672,
+        35.13146100496067
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 3,
+        "nfev_expression": 4,
+        "rss_static_px2": 1005.8649103155924,
+        "rss_expression_px2": 956.5580196918349,
+        "delta_bic_expression_minus_static": 61.61978475064724,
+        "expression_accepted": false,
+        "cost_expression": 478.27900984591747,
+        "optimality_expression": 2.876980283872399e-05,
+        "success_static": true,
+        "success_expression": true
+      }
+    }
+  ]
+}

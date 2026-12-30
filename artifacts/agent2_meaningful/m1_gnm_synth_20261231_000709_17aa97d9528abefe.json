@@ -1,0 +1,924 @@
+{
+  "experiment": "M1_GNM_Synth_pinhole_estimated_expression_neutralizer",
+  "solver": "pinhole_estimated",
+  "seed": 1705342368561676030,
+  "subjects": 10,
+  "stress": "neutral",
+  "occlusion_enabled": false,
+  "asset": "artifacts/agent2_meaningful/gnm_v4/v4_0/gnm_head.npz",
+  "asset_sha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "vault_reads": 0,
+  "baseline_rms_mean_mm": 1.3404187974116593,
+  "candidate_rms_mean_mm": 1.361092385941512,
+  "relative_rms_reduction": -0.01542323083634262,
+  "subject_reduction_median": 0.0,
+  "subjects_improved_fraction": 0.0,
+  "wall_clock_seconds": 9.98298369999975,
+  "gpu_vram_mb": 0,
+  "learned_parameter_count": 0,
+  "candidate_fp16_kb": 0,
+  "browser_ts_ms": null,
+  "interpretation_limit": "GNM-Synth only; pinhole_oracle receives exact synthetic intrinsics/extrinsics, pinhole_estimated fits GNM identity plus five poses and shared focal from upper-face correspondences, and affine uses orthographic structure from motion; expression coefficients centered across five views; M1 does not reject occlusions; not RDF-232 or device evidence.",
+  "per_subject": [
+    {
+      "ray_triangulation_rms_mm": 0.46582856275443524,
+      "baseline_rms_mm": 0.8596250951813268,
+      "candidate_rms_mm": 0.8596250951813268,
+      "baseline_mean_mm": 0.7536537671487068,
+      "candidate_mean_mm": 0.7536537671487068,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.2974004722807566,
+      "focal_mm": [
+        82.36908607602003,
+        82.36908607602003,
+        82.36908607602003,
+        82.36908607602003,
+        82.36908607602003
+      ],
+      "yaw_deg": [
+        -34.0988178587953,
+        -14.399237229105694,
+        1.6577554196768676,
+        20.648433751931712,
+        34.90880673552252
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1283.6420893006689,
+        "rss_expression_px2": 1157.5747262067898,
+        "delta_bic_expression_minus_static": 10.631550227225844,
+        "expression_accepted": false,
+        "cost_expression": 578.7873631033949,
+        "optimality_expression": 9.080563131647068e-06,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            -0.17638607730692288,
+            0.4510378886495433,
+            -0.06869925028730609,
+            0.025561641533409847,
+            0.9545130135780524,
+            0.33342589936466566,
+            -0.5758495837822584,
+            0.4902986667110317,
+            -0.5577160474850279,
+            -0.6880953149057585,
+            -0.14476684306965287,
+            -0.5090434200815582
+          ],
+          "focal_mm_estimate": 84.99999999999909,
+          "fit_rms_px": 1.4588184603474155,
+          "nfev": 47,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.8971542118884307,
+      "baseline_rms_mm": 1.3763870346735043,
+      "candidate_rms_mm": 1.5831229199720307,
+      "baseline_mean_mm": 1.2708562984026002,
+      "candidate_mean_mm": 1.445356713754806,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.3319186307144237,
+      "focal_mm": [
+        40.74290272751825,
+        40.74290272751825,
+        40.74290272751825,
+        40.74290272751825,
+        40.74290272751825
+      ],
+      "yaw_deg": [
+        -33.30253563808691,
+        -20.389633362977335,
+        -1.7130252019353884,
+        15.142165970849286,
+        35.411541736419025
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1539.5254768289872,
+        "rss_expression_px2": 1235.8829844030092,
+        "delta_bic_expression_minus_static": -101.03008051094479,
+        "expression_accepted": true,
+        "cost_expression": 617.9414922015046,
+        "optimality_expression": 7.293742805813963e-05,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            -0.2535983132264147,
+            0.05354006329005024,
+            -0.027996270804753785,
+            0.6531035933721471,
+            0.4893739501750785,
+            -0.5791666147043789,
+            -0.8167102539535168,
+            1.0979736673281861,
+            -0.22000566220308307,
+            -1.2150258756474006,
+            0.9382101813748597,
+            0.4938859712484722
+          ],
+          "focal_mm_estimate": 39.98875597326919,
+          "fit_rms_px": 1.3881553999667147,
+          "nfev": 28,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.46369097104417945,
+      "baseline_rms_mm": 1.3296113271239305,
+      "candidate_rms_mm": 1.3296113271239305,
+      "baseline_mean_mm": 1.2916795627751516,
+      "candidate_mean_mm": 1.2916795627751516,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.5760551891177275,
+      "focal_mm": [
+        82.39398771245791,
+        82.39398771245791,
+        82.39398771245791,
+        82.39398771245791,
+        82.39398771245791
+      ],
+      "yaw_deg": [
+        -37.750617498822784,
+        -17.54427129364996,
+        -1.1301833174104534,
+        17.732835975874075,
+        35.768637575945235
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1923.427178781655,
+        "rss_expression_px2": 1819.6237841947504,
+        "delta_bic_expression_minus_static": 56.61126914435199,
+        "expression_accepted": false,
+        "cost_expression": 909.8118920973752,
+        "optimality_expression": 1.6201682285554853e-05,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            0.4592101309375828,
+            0.10217604271805103,
+            1.0470183122297514,
+            0.10886228607070239,
+            -0.5595860313894417,
+            -1.0194375768863486,
+            -0.5708296283876557,
+            0.5993127088654783,
+            -0.23834577430763515,
+            0.9303504913348941,
+            -1.1497770011289927,
+            -0.8467478718665516
+          ],
+          "focal_mm_estimate": 83.439678330694,
+          "fit_rms_px": 1.73704269734371,
+          "nfev": 43,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.8548353146704271,
+      "baseline_rms_mm": 1.0865760903877075,
+      "candidate_rms_mm": 1.0865760903877075,
+      "baseline_mean_mm": 0.9676004499685804,
+      "candidate_mean_mm": 0.9676004499685804,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.1309113685874257,
+      "focal_mm": [
+        34.228984900325706,
+        34.228984900325706,
+        34.228984900325706,
+        34.228984900325706,
+        34.228984900325706
+      ],
+      "yaw_deg": [
+        -35.40670001195528,
+        -19.786041406122855,
+        3.4179828795619653,
+        16.89164947890672,
+        34.54809924935296
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1055.3443034648517,
+        "rss_expression_px2": 967.7919397821681,
+        "delta_bic_expression_minus_static": 26.729920649702535,
+        "expression_accepted": false,
+        "cost_expression": 483.89596989108406,
+        "optimality_expression": 7.226832951801043e-05,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            -0.15744617126177973,
+            0.10961343801795649,
+            -0.20829050915798747,
+            -0.005111014153156109,
+            0.0434901234636892,
+            0.18249074757470607,
+            -0.36835621135130636,
+            -0.1819227278759563,
+            -0.09137042021928082,
+            -0.3808760055110791,
+            0.49406998488983245,
+            0.3053397764265837
+          ],
+          "focal_mm_estimate": 31.006690747942496,
+          "fit_rms_px": 1.1127927044135952,
+          "nfev": 37,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.0318717836660671,
+      "baseline_rms_mm": 1.2952118026436608,
+      "candidate_rms_mm": 1.2952118026436608,
+      "baseline_mean_mm": 1.2040333742000633,
+      "candidate_mean_mm": 1.2040333742000633,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4347550523524513,
+      "focal_mm": [
+        33.4378771134475,
+        33.4378771134475,
+        33.4378771134475,
+        33.4378771134475,
+        33.4378771134475
+      ],
+      "yaw_deg": [
+        -38.23928931752829,
+        -23.072977485032844,
+        3.1273490110201885,
+        15.202947261893295,
+        37.05467434303541
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1464.3431621641898,
+        "rss_expression_px2": 1373.8534898518121,
+        "delta_bic_expression_minus_static": 48.63519105375865,
+        "expression_accepted": false,
+        "cost_expression": 686.9267449259061,
+        "optimality_expression": 0.00037954881281621056,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            0.3812664597492778,
+            -0.31422282276563507,
+            -0.9231349272112062,
+            0.39016836867403387,
+            0.5855183338206583,
+            -0.7936904829604892,
+            -0.5451481469640636,
+            -1.1326556306551965,
+            -0.7015406145360648,
+            0.057745585796465645,
+            -1.363505213207125,
+            0.4239838600064856
+          ],
+          "focal_mm_estimate": 32.83721925130225,
+          "fit_rms_px": 1.4564227108520307,
+          "nfev": 29,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.4978408711718357,
+      "baseline_rms_mm": 0.9294553558392725,
+      "candidate_rms_mm": 0.9294553558392725,
+      "baseline_mean_mm": 0.8878050677630477,
+      "candidate_mean_mm": 0.8878050677630477,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.6418054128267523,
+      "focal_mm": [
+        76.38436793538277,
+        76.38436793538277,
+        76.38436793538277,
+        76.38436793538277,
+        76.38436793538277
+      ],
+      "yaw_deg": [
+        -35.719415322475854,
+        -20.097728737676302,
+        -2.9507849841466927,
+        16.244423772806414,
+        36.38547049488283
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1824.8397444512882,
+        "rss_expression_px2": 1705.3810641415057,
+        "delta_bic_expression_minus_static": 44.875487950883624,
+        "expression_accepted": false,
+        "cost_expression": 852.6905320707529,
+        "optimality_expression": 7.494197507185163e-05,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            -0.17103721200978703,
+            -0.026173947345960385,
+            -0.0928594158119218,
+            -0.1992563333197157,
+            -0.41694530296279153,
+            0.09668667591656714,
+            -0.9409557406387858,
+            1.10695218827898,
+            1.464771787616597,
+            -2.2494673034908934,
+            1.8097675592352978,
+            -0.5375909604311929
+          ],
+          "focal_mm_estimate": 76.48986231703338,
+          "fit_rms_px": 1.8471790486682482,
+          "nfev": 39,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.62863023515959,
+      "baseline_rms_mm": 1.6875769920115384,
+      "candidate_rms_mm": 1.6875769920115384,
+      "baseline_mean_mm": 1.48620407237069,
+      "candidate_mean_mm": 1.48620407237069,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.5309870365940261,
+      "focal_mm": [
+        22.19071481816947,
+        22.19071481816947,
+        22.19071481816947,
+        22.19071481816947,
+        22.19071481816947
+      ],
+      "yaw_deg": [
+        -37.15658760373895,
+        -16.612673721131042,
+        -0.1495749199808709,
+        21.09899832655241,
+        37.2322852388502
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1499.1384827579914,
+        "rss_expression_px2": 1427.9499052784267,
+        "delta_bic_expression_minus_static": 63.166149847876355,
+        "expression_accepted": false,
+        "cost_expression": 713.9749526392134,
+        "optimality_expression": 0.00013557516791706803,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            -0.10147783692129006,
+            0.2416881620130447,
+            0.30736759738101804,
+            -0.8852374693339712,
+            -1.0715219039336847,
+            -2.5376193421332496,
+            -2.339853398405396,
+            2.9999999999999996,
+            -2.3043692191569476,
+            0.5251890747382129,
+            -1.9054096168666195,
+            -0.41153113052217477
+          ],
+          "focal_mm_estimate": 22.026820544590667,
+          "fit_rms_px": 1.481324854043247,
+          "nfev": 40,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.488620530922403,
+      "baseline_rms_mm": 1.2187662141855757,
+      "candidate_rms_mm": 1.2187662141855757,
+      "baseline_mean_mm": 1.1583455008072725,
+      "candidate_mean_mm": 1.1583455008072725,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4749097269891687,
+      "focal_mm": [
+        65.1429348877386,
+        65.1429348877386,
+        65.1429348877386,
+        65.1429348877386,
+        65.1429348877386
+      ],
+      "yaw_deg": [
+        -38.48934965658235,
+        -20.002345609923474,
+        4.604631933910061,
+        19.187659273355155,
+        35.8409358801584
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1493.4343018324787,
+        "rss_expression_px2": 1395.1787372932351,
+        "delta_bic_expression_minus_static": 44.537331767668874,
+        "expression_accepted": false,
+        "cost_expression": 697.5893686466176,
+        "optimality_expression": 1.7402987452896923e-05,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            -0.4998205246740141,
+            -0.44414720697959925,
+            0.535081953139509,
+            0.2327075969696086,
+            0.1368046540101416,
+            -0.5054446036607745,
+            -0.045026035489932024,
+            -0.5808984451031315,
+            0.5001460845043396,
+            0.6325905465744976,
+            -1.0065070104772114,
+            0.5754846262525595
+          ],
+          "focal_mm_estimate": 65.91160044128507,
+          "fit_rms_px": 1.5644577541421725,
+          "nfev": 24,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 0.5326998120292818,
+      "baseline_rms_mm": 2.2906288451435097,
+      "candidate_rms_mm": 2.2906288451435097,
+      "baseline_mean_mm": 2.1652992764420342,
+      "candidate_mean_mm": 2.1652992764420342,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.4238150120952853,
+      "focal_mm": [
+        72.53105394458586,
+        72.53105394458586,
+        72.53105394458586,
+        72.53105394458586,
+        72.53105394458586
+      ],
+      "yaw_deg": [
+        -35.56122471318272,
+        -18.907812235743993,
+        0.03743081485735195,
+        18.58949640079378,
+        39.79610519543848
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 1677.756150861495,
+        "rss_expression_px2": 1505.2925389121986,
+        "delta_bic_expression_minus_static": 5.739714445841599,
+        "expression_accepted": false,
+        "cost_expression": 752.6462694560993,
+        "optimality_expression": 6.619392161155702e-05,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            -0.7336001055534241,
+            -0.06816139390586387,
+            0.30182562359074805,
+            -0.3915541624527229,
+            0.17079984267027287,
+            0.17924469599962278,
+            0.46249926546023024,
+            -0.5755931252726771,
+            0.5523912891798821,
+            -1.0133560650767361,
+            -0.025688774227460506,
+            -0.20776515137404913
+          ],
+          "focal_mm_estimate": 66.43854934174269,
+          "fit_rms_px": 1.605616191086091,
+          "nfev": 26,
+          "success": true
+        }
+      }
+    },
+    {
+      "ray_triangulation_rms_mm": 1.0672460084003754,
+      "baseline_rms_mm": 1.3303492169265665,
+      "candidate_rms_mm": 1.3303492169265665,
+      "baseline_mean_mm": 1.210540200645906,
+      "candidate_mean_mm": 1.210540200645906,
+      "eval_points": 96,
+      "anchors": 96,
+      "noise_sigma_px": 1.7994100539206643,
+      "focal_mm": [
+        41.55758948678126,
+        41.55758948678126,
+        41.55758948678126,
+        41.55758948678126,
+        41.55758948678126
+      ],
+      "yaw_deg": [
+        -36.712721915512404,
+        -16.492870099497097,
+        -0.49197514501762135,
+        18.222665006045794,
+        35.92284658544335
+      ],
+      "expression_coefficients": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "occlusion_or_outlier_count": 0,
+      "fit": {
+        "nfev_static": 4,
+        "nfev_expression": 4,
+        "rss_static_px2": 2379.097328778984,
+        "rss_expression_px2": 2222.122007026407,
+        "delta_bic_expression_minus_static": 44.34273054571234,
+        "expression_accepted": false,
+        "cost_expression": 1111.0610035132036,
+        "optimality_expression": 0.00034591651638038456,
+        "success_static": true,
+        "success_expression": true,
+        "camera_fit": {
+          "identity_modes": 12,
+          "identity_coefficients": [
+            0.016875430238406697,
+            -0.1562455637989822,
+            0.1313105890873086,
+            0.16535882670615443,
+            0.9547962154763363,
+            0.10484764471885227,
+            -0.3328732280782121,
+            0.7512195120926118,
+            -1.1898475822656167,
+            0.10197298826235503,
+            0.3441197488082113,
+            -0.28501125620952467
+          ],
+          "focal_mm_estimate": 41.875930063637604,
+          "fit_rms_px": 1.8242753491155999,
+          "nfev": 24,
+          "success": true
+        }
+      }
+    }
+  ]
+}
