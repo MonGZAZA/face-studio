@@ -5,7 +5,7 @@
  * Those postprocessing contracts are not present in the browser handoff.
  */
 import { decodeFloat16 } from './cgfNetProd';
-import { localJacobianTopologyGuard } from './cgfNet';
+import { localJacobianTopologyGuardWithRingLists } from './cgfNet';
 
 export interface CgfV13_2TensorSpec {
   name: string;
@@ -48,6 +48,20 @@ export interface CgfV13_2GuardedForwardOutput extends CgfV13_2ForwardOutput {
 }
 
 export type CgfV13_2Weights = ReadonlyMap<string, Float32Array>;
+
+const v13_2RingListCache = new WeakMap<number[][], number[][]>();
+
+function getV13_2RingLists(adj1Ring: number[][]): number[][] {
+  const cached = v13_2RingListCache.get(adj1Ring);
+  if (cached) return cached;
+  const ringLists = adj1Ring.map((row) => {
+    const neighbors: number[] = [];
+    for (let vertex = 0; vertex < row.length; vertex++) if (row[vertex]! > 0) neighbors.push(vertex);
+    return neighbors;
+  });
+  v13_2RingListCache.set(adj1Ring, ringLists);
+  return ringLists;
+}
 
 export function parseCgfV13_2GlrTensors(spec: CgfV13_2TensorSpecDoc, buffer: ArrayBuffer): CgfV13_2Weights {
   if (buffer.byteLength !== spec.totalBytes) throw new Error(`v13.2 bin length ${buffer.byteLength} != ${spec.totalBytes}`);
@@ -204,7 +218,7 @@ export function runCgfNetV13_2WithTopologyGuard(
     forward.meshCmFlat[vertex * 3 + 1]! - base[vertex]![1]!,
     forward.meshCmFlat[vertex * 3 + 2]! - base[vertex]![2]!,
   ]);
-  const guarded = localJacobianTopologyGuard(base, delta, topology.triangles, topology.adj1Ring, 0.1, 12);
+  const guarded = localJacobianTopologyGuardWithRingLists(base, delta, topology.triangles, getV13_2RingLists(topology.adj1Ring), 0.1, 12);
   const guardedMeshCmFlat = new Float32Array(1404);
   for (let vertex = 0; vertex < 468; vertex++) {
     guardedMeshCmFlat[vertex * 3] = guarded.positions[vertex]![0]!;

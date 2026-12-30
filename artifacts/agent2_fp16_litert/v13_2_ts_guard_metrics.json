@@ -2,7 +2,7 @@
   "guard": "repository localJacobianTopologyGuard; minRatio=0.1, steps=12, fallback=64",
   "topologySource": "public/models/cgf-net-v11.2 meta triangles + adj1Ring; canonical 468 topology",
   "comparison": "guarded raw v13.2 TS core vs final golden fixture; EIV is not applied",
-  "timing": "30 synchronous local Node CPU runs per subject after 3 combined warmups; reports forward, guard-only, and combined p50/p95; excludes file read and tensor decode",
+  "timing": "30 synchronous local Node CPU runs per subject after 3 combined warmups; reports forward, matrix-built guard, precompiled-ring guard, and combined p50/p95; excludes file read and tensor decode",
   "samples": [
     {
       "subjectId": 1,
@@ -12,12 +12,14 @@
       "guardedCoreVsFinalRmsVertexMm": 1.8170479432990683,
       "guardedCoreVsFinalMaxVertexMm": 6.946400543665323,
       "measuredRuns": 30,
-      "forwardCoreP50Ms": 1.4877000000001317,
-      "forwardCoreP95Ms": 3.675899999999956,
-      "guardOnlyP50Ms": 4.332099999999855,
-      "guardOnlyP95Ms": 9.30340000000001,
-      "forwardPlusGuardP50Ms": 5.899699999999939,
-      "forwardPlusGuardP95Ms": 12.473799999999983
+      "forwardCoreP50Ms": 1.8945000000001073,
+      "forwardCoreP95Ms": 2.797800000000052,
+      "guardFromMatrixP50Ms": 2.5684000000001106,
+      "guardFromMatrixP95Ms": 9.100800000000163,
+      "guardWithCompiledRingsP50Ms": 1.713899999999967,
+      "guardWithCompiledRingsP95Ms": 7.15260000000012,
+      "forwardPlusGuardP50Ms": 4.440299999999979,
+      "forwardPlusGuardP95Ms": 14.02189999999996
     },
     {
       "subjectId": 2,
@@ -27,12 +29,14 @@
       "guardedCoreVsFinalRmsVertexMm": 4.743460134142334,
       "guardedCoreVsFinalMaxVertexMm": 13.964120166760509,
       "measuredRuns": 30,
-      "forwardCoreP50Ms": 1.4626000000000658,
-      "forwardCoreP95Ms": 2.039099999999962,
-      "guardOnlyP50Ms": 4.617600000000039,
-      "guardOnlyP95Ms": 6.189600000000155,
-      "forwardPlusGuardP50Ms": 6.100799999999936,
-      "forwardPlusGuardP95Ms": 11.245000000000118
+      "forwardCoreP50Ms": 0.9787000000001171,
+      "forwardCoreP95Ms": 1.9202000000000226,
+      "guardFromMatrixP50Ms": 2.7642000000000735,
+      "guardFromMatrixP95Ms": 4.555499999999938,
+      "guardWithCompiledRingsP50Ms": 1.7731999999998607,
+      "guardWithCompiledRingsP95Ms": 3.9675999999999476,
+      "forwardPlusGuardP50Ms": 2.99369999999999,
+      "forwardPlusGuardP95Ms": 5.73720000000003
     },
     {
       "subjectId": 3,
@@ -42,12 +46,14 @@
       "guardedCoreVsFinalRmsVertexMm": 3.259890853385016,
       "guardedCoreVsFinalMaxVertexMm": 13.811605213980993,
       "measuredRuns": 30,
-      "forwardCoreP50Ms": 0.9834000000000742,
-      "forwardCoreP95Ms": 2.069300000000112,
-      "guardOnlyP50Ms": 1.7200000000000273,
-      "guardOnlyP95Ms": 2.878300000000081,
-      "forwardPlusGuardP50Ms": 2.736099999999851,
-      "forwardPlusGuardP95Ms": 5.2543000000000575
+      "forwardCoreP50Ms": 0.9713000000001557,
+      "forwardCoreP95Ms": 3.3447000000001026,
+      "guardFromMatrixP50Ms": 1.2696999999998297,
+      "guardFromMatrixP95Ms": 3.488800000000083,
+      "guardWithCompiledRingsP50Ms": 0.7233999999998559,
+      "guardWithCompiledRingsP95Ms": 1.5497000000000298,
+      "forwardPlusGuardP50Ms": 1.9578999999998814,
+      "forwardPlusGuardP95Ms": 3.104400000000169
     }
   ]
 }

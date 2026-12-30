@@ -46,15 +46,15 @@ Focused Vitest passed **2/2**; `npm run typecheck` and `npm run build` passed (e
 
 These guard-only results show that enforcing topology alone does not reproduce the final fixture and moves it farther away on these samples. The separate EIV tip-slope transform remains necessary for final parity, and its general v13.2 definition is still absent from the published handoff. Metrics: [`v13_2_ts_guard_metrics.json`](v13_2_ts_guard_metrics.json); implementation and fixture replay: [`cgfNetV13_2Glr.ts`](../../src/research/cgfNetV13_2Glr.ts) and [`cgfNetV13_2Glr.test.ts`](../../src/research/__tests__/cgfNetV13_2Glr.test.ts).
 
-The same test records 30 synchronous CPU runs per subject after three combined warmups, with file loading and Float16 tensor decoding excluded:
+The same test records 30 synchronous CPU runs per subject after three combined warmups, with file loading and Float16 tensor decoding excluded. The precompiled-ring implementation caches neighbor lists for the topology object and calls the same guard loop without rescanning all 468×468 adjacency entries on each inference. The test asserts that matrix-built and precompiled-ring variants produce identical guard positions, retention, and flip counts:
 
-| Subject | Raw forward p50/p95 (ms) | Guard-only p50/p95 (ms) | Forward + guard p50/p95 (ms) |
-|---:|---:|---:|---:|
-| 1 | 1.381 / 2.601 | 2.449 / 7.803 | 5.675 / 10.164 |
-| 2 | 1.285 / 2.094 | 2.986 / 5.027 | 4.755 / 7.644 |
-| 3 | 1.227 / 4.853 | 3.414 / 5.770 | 5.861 / 11.159 |
+| Subject | Raw forward p50/p95 (ms) | Matrix-built guard p50/p95 (ms) | Precompiled-ring guard p50/p95 (ms) | Forward + cached guard p50/p95 (ms) |
+|---:|---:|---:|---:|---:|
+| 1 | 1.895 / 2.798 | 2.568 / 9.101 | **1.714 / 7.153** | 4.440 / 14.022 |
+| 2 | 0.979 / 1.920 | 2.764 / 4.555 | **1.773 / 3.968** | 2.994 / 5.737 |
+| 3 | 0.971 / 3.345 | 1.270 / 3.489 | **0.723 / 1.550** | 1.958 / 3.104 |
 
-The raw forward median is below 2 ms on these three fixture inputs. The guard-only work is not included in that sub-2-ms figure. The p95 values come from 30 repetitions on a local Node CPU and are exploratory, not a device guarantee. Full EIV/final pipeline timing remains unmeasured.
+Precompiled rings reduced guard p50 by **33%**, **36%**, and **43%** on the three subjects relative to rebuilding neighbors from the dense matrix. The raw forward median is below 2 ms on these fixture inputs; full forward-plus-guard p50 ranges from 1.96 to 4.44 ms. p95 is noisy in 30 local Node CPU repetitions and is not a device guarantee. Full EIV/final pipeline timing remains unmeasured.
 
 ### Current full-suite timing failures
 

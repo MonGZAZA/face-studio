@@ -7,7 +7,7 @@ import {
   runCgfNetV13_2WithTopologyGuard,
   type CgfV13_2TensorSpecDoc,
 } from '../cgfNetV13_2Glr';
-import { localJacobianTopologyGuard } from '../cgfNet';
+import { localJacobianTopologyGuard, localJacobianTopologyGuardWithRingLists } from '../cgfNet';
 import { decodeFloat16 } from '../cgfNetProd';
 
 interface InputSupplement {
@@ -147,6 +147,11 @@ describe('CGF-Net v13.2 exported Float16 core', () => {
     const adj1Ring = Array.from({ length: 468 }, (_, row) => Array.from({ length: 468 }, (_, col) =>
       decodeFloat16(adjView.getUint16(adjMeta.offset + (row * 468 + col) * 2, true))));
     const topology = { triangles: topologyMeta.model.triangles, adj1Ring };
+    const ringLists = adj1Ring.map((row) => {
+      const neighbors: number[] = [];
+      for (let vertex = 0; vertex < row.length; vertex++) if (row[vertex]! > 0) neighbors.push(vertex);
+      return neighbors;
+    });
 
     const sampleMetrics: Array<{
       subjectId: number;
@@ -158,8 +163,10 @@ describe('CGF-Net v13.2 exported Float16 core', () => {
       measuredRuns: number;
       forwardCoreP50Ms: number;
       forwardCoreP95Ms: number;
-      guardOnlyP50Ms: number;
-      guardOnlyP95Ms: number;
+      guardFromMatrixP50Ms: number;
+      guardFromMatrixP95Ms: number;
+      guardWithCompiledRingsP50Ms: number;
+      guardWithCompiledRingsP95Ms: number;
       forwardPlusGuardP50Ms: number;
       forwardPlusGuardP95Ms: number;
     }> = [];
@@ -176,7 +183,8 @@ describe('CGF-Net v13.2 exported Float16 core', () => {
         mesh[vertex * 3 + 2]! - base[vertex]![2]!,
       ]);
       const forwardTimingsMs: number[] = [];
-      const guardTimingsMs: number[] = [];
+      const guardFromMatrixTimingsMs: number[] = [];
+      const guardCompiledTimingsMs: number[] = [];
       const totalTimingsMs: number[] = [];
       let output: ReturnType<typeof runCgfNetV13_2WithTopologyGuard> | undefined;
       for (let run = 0; run < 30; run++) {
@@ -185,8 +193,14 @@ describe('CGF-Net v13.2 exported Float16 core', () => {
         forwardTimingsMs.push(performance.now() - start);
         const delta = deltaFor(coreOutput.meshCmFlat);
         start = performance.now();
-        localJacobianTopologyGuard(base, delta, topology.triangles, topology.adj1Ring, 0.1, 12);
-        guardTimingsMs.push(performance.now() - start);
+        const matrixGuard = localJacobianTopologyGuard(base, delta, topology.triangles, topology.adj1Ring, 0.1, 12);
+        guardFromMatrixTimingsMs.push(performance.now() - start);
+        start = performance.now();
+        const compiledGuard = localJacobianTopologyGuardWithRingLists(base, delta, topology.triangles, ringLists, 0.1, 12);
+        guardCompiledTimingsMs.push(performance.now() - start);
+        expect(compiledGuard.positions).toEqual(matrixGuard.positions);
+        expect(compiledGuard.retention).toBe(matrixGuard.retention);
+        expect(compiledGuard.flips).toBe(matrixGuard.flips);
         start = performance.now();
         const guardedOutput = runCgfNetV13_2WithTopologyGuard(input, weights, topology);
         totalTimingsMs.push(performance.now() - start);
@@ -194,7 +208,8 @@ describe('CGF-Net v13.2 exported Float16 core', () => {
       }
       expect(output).toBeDefined();
       const sortedForward = [...forwardTimingsMs].sort((a, b) => a - b);
-      const sortedGuard = [...guardTimingsMs].sort((a, b) => a - b);
+      const sortedGuardFromMatrix = [...guardFromMatrixTimingsMs].sort((a, b) => a - b);
+      const sortedGuardCompiled = [...guardCompiledTimingsMs].sort((a, b) => a - b);
       const sortedTotal = [...totalTimingsMs].sort((a, b) => a - b);
       let rawSqSumMm = 0;
       let guardedSqSumMm = 0;
@@ -225,8 +240,10 @@ describe('CGF-Net v13.2 exported Float16 core', () => {
         measuredRuns: forwardTimingsMs.length,
         forwardCoreP50Ms: sortedForward[Math.floor(sortedForward.length * 0.5)]!,
         forwardCoreP95Ms: sortedForward[Math.ceil(sortedForward.length * 0.95) - 1]!,
-        guardOnlyP50Ms: sortedGuard[Math.floor(sortedGuard.length * 0.5)]!,
-        guardOnlyP95Ms: sortedGuard[Math.ceil(sortedGuard.length * 0.95) - 1]!,
+        guardFromMatrixP50Ms: sortedGuardFromMatrix[Math.floor(sortedGuardFromMatrix.length * 0.5)]!,
+        guardFromMatrixP95Ms: sortedGuardFromMatrix[Math.ceil(sortedGuardFromMatrix.length * 0.95) - 1]!,
+        guardWithCompiledRingsP50Ms: sortedGuardCompiled[Math.floor(sortedGuardCompiled.length * 0.5)]!,
+        guardWithCompiledRingsP95Ms: sortedGuardCompiled[Math.ceil(sortedGuardCompiled.length * 0.95) - 1]!,
         forwardPlusGuardP50Ms: sortedTotal[Math.floor(sortedTotal.length * 0.5)]!,
         forwardPlusGuardP95Ms: sortedTotal[Math.ceil(sortedTotal.length * 0.95) - 1]!,
       });
@@ -236,7 +253,7 @@ describe('CGF-Net v13.2 exported Float16 core', () => {
       guard: 'repository localJacobianTopologyGuard; minRatio=0.1, steps=12, fallback=64',
       topologySource: 'public/models/cgf-net-v11.2 meta triangles + adj1Ring; canonical 468 topology',
       comparison: 'guarded raw v13.2 TS core vs final golden fixture; EIV is not applied',
-      timing: '30 synchronous local Node CPU runs per subject after 3 combined warmups; reports forward, guard-only, and combined p50/p95; excludes file read and tensor decode',
+      timing: '30 synchronous local Node CPU runs per subject after 3 combined warmups; reports forward, matrix-built guard, precompiled-ring guard, and combined p50/p95; excludes file read and tensor decode',
       samples: sampleMetrics,
     }, null, 2)}\n`);
   });

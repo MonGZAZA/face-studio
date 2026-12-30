@@ -178,8 +178,28 @@ export function localJacobianTopologyGuard(
   minRatio = 0.1,
   steps = 12,
 ): { positions: number[][]; retention: number; flips: number } {
+  const ringLists = adj1Ring.map((row) => {
+    const list: number[] = [];
+    for (let j = 0; j < row.length; j++) if (row[j] > 0) list.push(j);
+    return list;
+  });
+  return localJacobianTopologyGuardWithRingLists(xBase, delta, triangles, ringLists, minRatio, steps);
+}
+
+/** Same localized guard with one-ring neighbors compiled once for repeated inference. */
+export function localJacobianTopologyGuardWithRingLists(
+  xBase: number[][],
+  delta: number[][],
+  triangles: number[][],
+  ringLists: number[][],
+  minRatio = 0.1,
+  steps = 12,
+): { positions: number[][]; retention: number; flips: number } {
   const nVerts = xBase.length;
   const nTris = triangles.length;
+  if (delta.length !== nVerts || ringLists.length !== nVerts || triangles.some((face) => face.length !== 3)) {
+    throw new Error('localJacobianTopologyGuard: invalid mesh or one-ring dimensions');
+  }
   const n0Hat: [number, number, number][] = new Array(nTris);
   const area20 = new Float64Array(nTris);
   for (let t = 0; t < nTris; t++) {
@@ -189,12 +209,6 @@ export function localJacobianTopologyGuard(
     area20[t] = a2;
     n0Hat[t] = [n[0] / a2, n[1] / a2, n[2] / a2];
   }
-  const ringLists: number[][] = adj1Ring.map((row) => {
-    const list: number[] = [];
-    for (let j = 0; j < row.length; j++) if (row[j] > 0) list.push(j);
-    return list;
-  });
-
   const alpha = new Float64Array(nVerts).fill(1);
   const buildX = (): number[][] =>
     xBase.map((p, v) => [p[0] + alpha[v] * delta[v][0], p[1] + alpha[v] * delta[v][1], p[2] + alpha[v] * delta[v][2]]);
