@@ -1,0 +1,420 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w105_public_face_dataset_scout",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "downloadedBytes": 0,
+  "repos": {
+    "hsrd100": {
+      "repo": "digitalrealitylab/HSRD-100",
+      "private": false,
+      "gated": false,
+      "license": "cc-by-4.0",
+      "fileCount": 0,
+      "treeEntryTypeCounts": {
+        "directory": 50
+      },
+      "treeSamples": [
+        {
+          "type": "directory",
+          "path": "data",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "data/HSR0015",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "data/HSR0015/HSR0015-Body-009",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "data/HSR0015/HSR0015-Body-009/metadata",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "data/HSR0015/HSR0015-Body-009/scans",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "data/HSR0015/HSR0015-Body-009/source",
+          "size": 0
+        }
+      ],
+      "totalKnownBytes": 0,
+      "unknownSizeCount": 0,
+      "files": [],
+      "manifest": {
+        "path": "manifest/files.csv",
+        "bytesRead": 48523,
+        "columns": [
+          "path",
+          "size",
+          "sha256",
+          "type"
+        ],
+        "rowCount": 600,
+        "sampleRows": [
+          {
+            "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Scan.zip",
+            "size": "0",
+            "sha256": "",
+            "type": "scan"
+          },
+          {
+            "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-Lod0.zip",
+            "size": "0",
+            "sha256": "",
+            "type": "scan-lod0"
+          },
+          {
+            "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-Lod1.zip",
+            "size": "0",
+            "sha256": "",
+            "type": "scan-lod1"
+          },
+          {
+            "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-Lod2.zip",
+            "size": "0",
+            "sha256": "",
+            "type": "scan-lod2"
+          },
+          {
+            "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Reality_Capture.zip",
+            "size": "0",
+            "sha256": "",
+            "type": "reality_capture"
+          }
+        ]
+      },
+      "artifactKinds": {
+        "raw_scan": {
+          "count": 0,
+          "totalBytes": 0,
+          "minBytes": null,
+          "maxBytes": null
+        },
+        "lod0": {
+          "count": 0,
+          "totalBytes": 0,
+          "minBytes": null,
+          "maxBytes": null
+        },
+        "lod1": {
+          "count": 0,
+          "totalBytes": 0,
+          "minBytes": null,
+          "maxBytes": null
+        },
+        "lod2": {
+          "count": 0,
+          "totalBytes": 0,
+          "minBytes": null,
+          "maxBytes": null
+        },
+        "photos": {
+          "count": 0,
+          "totalBytes": 0,
+          "minBytes": null,
+          "maxBytes": null
+        },
+        "realitycapture": {
+          "count": 0,
+          "totalBytes": 0,
+          "minBytes": null,
+          "maxBytes": null
+        }
+      },
+      "onePosePerPersonExample": []
+    },
+    "multi4d": {
+      "repo": "Ubisoft/ubisoft-laforge-multi4D",
+      "accessStatus": "metadata_api_unavailable",
+      "httpStatus": 401,
+      "error": "HTTP Error 401: Unauthorized",
+      "downloadedBytes": 0
+    },
+    "realdenseface": {
+      "repo": "LinzhouLi/RealDenseFace-Ava256",
+      "private": false,
+      "gated": false,
+      "license": "cc-by-nc-4.0",
+      "fileCount": 41,
+      "treeEntryTypeCounts": {
+        "directory": 9,
+        "file": 41
+      },
+      "treeSamples": [
+        {
+          "type": "directory",
+          "path": "Images",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "metadata",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "metadata/subjects",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "registrations",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "splits",
+          "size": 0
+        },
+        {
+          "type": "directory",
+          "path": "tools",
+          "size": 0
+        }
+      ],
+      "totalKnownBytes": 3663094004,
+      "unknownSizeCount": 0,
+      "files": [
+        {
+          "path": ".gitattributes",
+          "sizeBytes": 244
+        },
+        {
+          "path": "Images/20210810--1306--FXN596.tar",
+          "sizeBytes": 131747840
+        },
+        {
+          "path": "Images/20210817--0900--NRE683.tar",
+          "sizeBytes": 98672640
+        },
+        {
+          "path": "Images/20210818--1332--CDR970.tar",
+          "sizeBytes": 101171200
+        },
+        {
+          "path": "Images/20210819--0903--DOT682.tar",
+          "sizeBytes": 75755520
+        },
+        {
+          "path": "Images/20210827--0906--KDA058.tar",
+          "sizeBytes": 96286720
+        },
+        {
+          "path": "Images/20210831--0815--XJT672.tar",
+          "sizeBytes": 122193920
+        },
+        {
+          "path": "Images/20210901--0833--LAS440.tar",
+          "sizeBytes": 113356800
+        },
+        {
+          "path": "Images/20210902--0817--IFG774.tar",
+          "sizeBytes": 108800000
+        },
+        {
+          "path": "Images/20210922--0839--UHV563.tar",
+          "sizeBytes": 104488960
+        },
+        {
+          "path": "Images/20210928--0843--PAK800.tar",
+          "sizeBytes": 103669760
+        },
+        {
+          "path": "Images/20210929--0827--MCR809.tar",
+          "sizeBytes": 82237440
+        },
+        {
+          "path": "Images/20210929--1334--SKB942.tar",
+          "sizeBytes": 100966400
+        },
+        {
+          "path": "Images/20211001--0855--KJJ701.tar",
+          "sizeBytes": 91648000
+        },
+        {
+          "path": "Images/20211001--1304--XMY093.tar",
+          "sizeBytes": 118466560
+        },
+        {
+          "path": "Images/20211006--0836--EID363.tar",
+          "sizeBytes": 81377280
+        },
+        {
+          "path": "Images/20220114--0820--JZE802.tar",
+          "sizeBytes": 80691200
+        },
+        {
+          "path": "Images/20220202--0844--THN461.tar",
+          "sizeBytes": 79697920
+        },
+        {
+          "path": "Images/20220214--0846--HOS732.tar",
+          "sizeBytes": 91412480
+        },
+        {
+          "path": "Images/20220215--0801--ONK705.tar",
+          "sizeBytes": 117821440
+        },
+        {
+          "path": "Images/20220216--1324--ZSE894.tar",
+          "sizeBytes": 101201920
+        },
+        {
+          "path": "Images/20220218--0839--XIT043.tar",
+          "sizeBytes": 70133760
+        },
+        {
+          "path": "Images/20220303--1247--TAY503.tar",
+          "sizeBytes": 91125760
+        },
+        {
+          "path": "Images/20220304--1320--NNQ107.tar",
+          "sizeBytes": 61818880
+        },
+        {
+          "path": "Images/20220307--1342--RGA575.tar",
+          "sizeBytes": 69089280
+        },
+        {
+          "path": "Images/20220310--1128--ZSC414.tar",
+          "sizeBytes": 112414720
+        },
+        {
+          "path": "Images/20220310--1336--XRZ540.tar",
+          "sizeBytes": 86773760
+        },
+        {
+          "path": "Images/20220311--1115--NFU480.tar",
+          "sizeBytes": 88811520
+        },
+        {
+          "path": "Images/20220314--1116--KMD200.tar",
+          "sizeBytes": 93573120
+        },
+        {
+          "path": "Images/20220315--0818--HDZ165.tar",
+          "sizeBytes": 79452160
+        },
+        {
+          "path": "Images/20220315--1053--FWC239.tar",
+          "sizeBytes": 99686400
+        },
+        {
+          "path": "Images/20220401--0841--PHT202.tar",
+          "sizeBytes": 85811200
+        },
+        {
+          "path": "Images/20220406--1314--PGO261.tar",
+          "sizeBytes": 114380800
+        },
+        {
+          "path": "Images/20220407--0816--OYQ923.tar",
+          "sizeBytes": 71464960
+        },
+        {
+          "path": "Images/20220412--1326--BGR645.tar",
+          "sizeBytes": 68556800
+        },
+        {
+          "path": "Images/20220426--1126--SCG995.tar",
+          "sizeBytes": 83578880
+        },
+        {
+          "path": "Images/20220510--0837--WFU321.tar",
+          "sizeBytes": 59392000
+        },
+        {
+          "path": "Images/20220510--1051--OZZ515.tar",
+          "sizeBytes": 63549440
+        },
+        {
+          "path": "Images/20220610--0901--TRP396.tar",
+          "sizeBytes": 84357120
+        },
+        {
+          "path": "Images/20220614--1135--DNM410.tar",
+          "sizeBytes": 71792640
+        },
+        {
+          "path": "Images/20220627--0812--BPM833.tar",
+          "sizeBytes": 105666560
+        }
+      ]
+    },
+    "pixel3dmm": {
+      "repo": "SimonGiebenhain/Pixel3dmm",
+      "private": false,
+      "gated": false,
+      "license": "cc-by-nc-4.0",
+      "fileCount": 4,
+      "treeEntryTypeCounts": {
+        "file": 4
+      },
+      "treeSamples": [
+        {
+          "type": "file",
+          "path": ".gitattributes",
+          "size": 1519
+        },
+        {
+          "type": "file",
+          "path": "README.md",
+          "size": 33
+        },
+        {
+          "type": "file",
+          "path": "normals.ckpt",
+          "size": 1469022184
+        },
+        {
+          "type": "file",
+          "path": "uv.ckpt",
+          "size": 2246794577
+        }
+      ],
+      "totalKnownBytes": 3715818313,
+      "unknownSizeCount": 0,
+      "files": [
+        {
+          "path": ".gitattributes",
+          "sizeBytes": 1519
+        },
+        {
+          "path": "README.md",
+          "sizeBytes": 33
+        },
+        {
+          "path": "normals.ckpt",
+          "sizeBytes": 1469022184
+        },
+        {
+          "path": "uv.ckpt",
+          "sizeBytes": 2246794577
+        }
+      ],
+      "weights": [
+        {
+          "path": "normals.ckpt",
+          "sizeBytes": 1469022184
+        },
+        {
+          "path": "uv.ckpt",
+          "sizeBytes": 2246794577
+        }
+      ]
+    }
+  },
+  "runtimeSec": 2.56,
+  "claimBoundary": "Hub metadata only; no datasets or model weights downloaded; no model accuracy claim."
+}

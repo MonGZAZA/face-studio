@@ -1,0 +1,51 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w107_mediapipe_face_crop",
+  "gpu": "NVIDIA L4",
+  "inputCount": 5,
+  "detectedCount": 1,
+  "yawProxyRange": [
+    0.15446088044780995,
+    0.15446088044780995
+  ],
+  "views": [
+    {
+      "name": "view_00.jpg",
+      "detected": false,
+      "width": 5568,
+      "height": 3712
+    },
+    {
+      "name": "view_01.jpg",
+      "detected": false,
+      "width": 5568,
+      "height": 3712
+    },
+    {
+      "name": "view_02.jpg",
+      "detected": true,
+      "crop": "view_02.jpg",
+      "yawProxy": 0.15446088044780995,
+      "faceWidthFraction": 0.037014707922935486,
+      "faceHeightFraction": 0.030866503715515137,
+      "cropSidePx": 444,
+      "cropBytes": 51962,
+      "sourceWidth": 6000,
+      "sourceHeight": 4000
+    },
+    {
+      "name": "view_03.jpg",
+      "detected": false,
+      "width": 5568,
+      "height": 3712
+    },
+    {
+      "name": "view_04.jpg",
+      "detected": false,
+      "width": 3712,
+      "height": 5568
+    }
+  ],
+  "retainedCropsOnColab": "/content/workspace/agent2_w107_hsrd_pilot/face_crops",
+  "claimBoundary": "image-only face detection/cropping feasibility; no camera metadata, model checkpoint, or geometry scoring"
+}

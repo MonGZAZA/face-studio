@@ -1,0 +1,414 @@
+{
+  "experiment": "agent2_w160_runtime_preflight",
+  "status": "complete",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.03,
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0"
+  },
+  "code": {
+    "uvfacefusionRevision": "f2b55d6f85393fe9a562fba89418c93b4dce9f5b",
+    "pixel3dmmRevision": "fcd1fa973c7715b02a8948dfc679dff53cf85924"
+  },
+  "pilot": {
+    "subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "count": 10,
+    "viewCount": 5,
+    "photoAudit": [
+      {
+        "subject": 1,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 899108,
+            "sha256": "80ec04537456d5e9e2e5cd421f781992f6af145d4fea9496dad2a600edd6d5ce"
+          },
+          {
+            "sourceViewId": 1,
+            "pilotIndex": 1,
+            "bytes": 918025,
+            "sha256": "3bae25c8bc2eaebf290ed280d8b927f9f3921fc56e4b67ca09622a08ef3f8e7c"
+          },
+          {
+            "sourceViewId": 8,
+            "pilotIndex": 2,
+            "bytes": 965161,
+            "sha256": "8374a906e986131509b212cece263dc4b249cfe179872ad06a407df7c4b0182c"
+          },
+          {
+            "sourceViewId": 3,
+            "pilotIndex": 3,
+            "bytes": 919874,
+            "sha256": "5fa54eb12fc3b39f9100290c92a120f6eed2a286b318279dcb4716efe91b18e1"
+          },
+          {
+            "sourceViewId": 9,
+            "pilotIndex": 4,
+            "bytes": 868783,
+            "sha256": "acaa9f68322041d2bc0ac2636bc5aa195a3aec7b0be6785ce3e41be0b6c85383"
+          }
+        ]
+      },
+      {
+        "subject": 2,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 696721,
+            "sha256": "905ff86ecd589e52a6b20ff2a6e414dae828fd70cddc3ad6bab674185b723cef"
+          },
+          {
+            "sourceViewId": 7,
+            "pilotIndex": 1,
+            "bytes": 738923,
+            "sha256": "e4ec9c73ce07568063fafa018615c3d3398c3c4e17f8d02a4c55d123cc2b500b"
+          },
+          {
+            "sourceViewId": 2,
+            "pilotIndex": 2,
+            "bytes": 598239,
+            "sha256": "1bed597a961ae510d5b6562aa5774b6c486b310bd2dfcbc348726fac76a92090"
+          },
+          {
+            "sourceViewId": 3,
+            "pilotIndex": 3,
+            "bytes": 698325,
+            "sha256": "51c2578a42b584da88c5ca92e5b18777d04008cd6f9a40ecfb5aa544df2d636c"
+          },
+          {
+            "sourceViewId": 9,
+            "pilotIndex": 4,
+            "bytes": 854085,
+            "sha256": "af0cd88e77b2f657cd11599f259146c11e2c492b5414d5b89e93848ccc2c5b1a"
+          }
+        ]
+      },
+      {
+        "subject": 3,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 689445,
+            "sha256": "9aa17ee34be96771d780da055e062e2df37da33764acc55e8e70d09243d07a6f"
+          },
+          {
+            "sourceViewId": 1,
+            "pilotIndex": 1,
+            "bytes": 703448,
+            "sha256": "25c7ba889ee22ece07f80f46528f7dd0bfadc47f28cf846b9387c536fbcb21f0"
+          },
+          {
+            "sourceViewId": 8,
+            "pilotIndex": 2,
+            "bytes": 711621,
+            "sha256": "74d0e0d5347e4e74400f3ca5bdf0ff4bfeca5f791610f1cb8816e5bf63035d62"
+          },
+          {
+            "sourceViewId": 3,
+            "pilotIndex": 3,
+            "bytes": 743687,
+            "sha256": "01441013384d161213ee1c64ba62b6b9efc473ee573f65f4be5df155cbe19d0b"
+          },
+          {
+            "sourceViewId": 9,
+            "pilotIndex": 4,
+            "bytes": 704136,
+            "sha256": "2f3202e17ab2cf30a12aedc728fdb90eb655a796d914890dc7e088e6d6e6db74"
+          }
+        ]
+      },
+      {
+        "subject": 4,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 473284,
+            "sha256": "ec1fbdd553ea50d86435c63fccc9004288becffef9b07157de9edcf6c5f49e3b"
+          },
+          {
+            "sourceViewId": 7,
+            "pilotIndex": 1,
+            "bytes": 570892,
+            "sha256": "5a4519dbec39ec4539f7157b8353fc02e3c213dedcd3b090b8225fa5edd8b7e1"
+          },
+          {
+            "sourceViewId": 8,
+            "pilotIndex": 2,
+            "bytes": 554450,
+            "sha256": "03e9893eb40146cc572fbce1ffc0f6c6baf7ec56d353b89db0936e620868c194"
+          },
+          {
+            "sourceViewId": 3,
+            "pilotIndex": 3,
+            "bytes": 508081,
+            "sha256": "b1fca2aaba11660c4fe17132c111e93539208041f3b4c9594aa0b1f3b190b451"
+          },
+          {
+            "sourceViewId": 4,
+            "pilotIndex": 4,
+            "bytes": 648604,
+            "sha256": "6ac2d31304fecdeda8c7bf58d7110ee854ef37817e3bf3205b6e0d6b98964a68"
+          }
+        ]
+      },
+      {
+        "subject": 5,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 721195,
+            "sha256": "c5556f0d3b04e61af704cb69df5c299beeaa9f865c8aa7a5d5fa4ed0cc87be40"
+          },
+          {
+            "sourceViewId": 1,
+            "pilotIndex": 1,
+            "bytes": 741362,
+            "sha256": "d0bca0769ebcf24fa4651028944a6cbf085a980e37f611d255cfa75c9f262770"
+          },
+          {
+            "sourceViewId": 2,
+            "pilotIndex": 2,
+            "bytes": 680916,
+            "sha256": "941ecac7146b89f5f7750311f3411eb1c5aca5430555c91cde1125c269e27435"
+          },
+          {
+            "sourceViewId": 3,
+            "pilotIndex": 3,
+            "bytes": 701804,
+            "sha256": "7906f6bc3fe9b1a18d386c36e6a4188f1dcf7334311c4cb5ebab90a0246fa9b2"
+          },
+          {
+            "sourceViewId": 9,
+            "pilotIndex": 4,
+            "bytes": 676375,
+            "sha256": "03910222468446fb4dc56c795b705fac97c54e066783dcfa6b858f497e3c5820"
+          }
+        ]
+      },
+      {
+        "subject": 6,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 920062,
+            "sha256": "30614e2cffaa44e888e06df61edb7fd592fcd47173a2357a0b62a8c13c28c9f2"
+          },
+          {
+            "sourceViewId": 1,
+            "pilotIndex": 1,
+            "bytes": 771177,
+            "sha256": "d214ffb250cd802c8567990294e9e813d5a965f02ecfbaddbf2eaad2bd1d08c0"
+          },
+          {
+            "sourceViewId": 2,
+            "pilotIndex": 2,
+            "bytes": 874292,
+            "sha256": "edfa2a98424d6940a581a4eee4eb54f496c617d8fe206f92e3a0f46280c7e71f"
+          },
+          {
+            "sourceViewId": 8,
+            "pilotIndex": 3,
+            "bytes": 993836,
+            "sha256": "a6ec244ef411249e3d96eb4d0d1e04a53939657b8f293d3c3a96ade99d69c53f"
+          },
+          {
+            "sourceViewId": 4,
+            "pilotIndex": 4,
+            "bytes": 1033585,
+            "sha256": "3a06b6065aa343e936801b45556203f1b983de993a8749880e934a65fce0272b"
+          }
+        ]
+      },
+      {
+        "subject": 7,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 814957,
+            "sha256": "16da7206321d10f5f32200bb481c5dbed5e1e72996d445d3dec27e801be514d5"
+          },
+          {
+            "sourceViewId": 7,
+            "pilotIndex": 1,
+            "bytes": 875951,
+            "sha256": "7b7b3f43e6aae5ea14db93f8b07014ddabd9e3882d4e08de078dc8f1dbf36c52"
+          },
+          {
+            "sourceViewId": 8,
+            "pilotIndex": 2,
+            "bytes": 895730,
+            "sha256": "7465bbdc4d731f85a97149a51abfd0ffb96cda07812cf421291f368489bd5d5c"
+          },
+          {
+            "sourceViewId": 3,
+            "pilotIndex": 3,
+            "bytes": 806544,
+            "sha256": "c6bdc3e907476bef8e0ed38a0fc1a641173ae02fa877679675963cfe1a1e3502"
+          },
+          {
+            "sourceViewId": 9,
+            "pilotIndex": 4,
+            "bytes": 833691,
+            "sha256": "ab42d2828a60ba716926f6490e2b045e308f95d710e9b1a399635e2657c31947"
+          }
+        ]
+      },
+      {
+        "subject": 8,
+        "views": [
+          {
+            "sourceViewId": 1,
+            "pilotIndex": 0,
+            "bytes": 812095,
+            "sha256": "8f76c414895aa5ded62dfa254b9d39fc13a3197c10b2b2b26d591f51043b3017"
+          },
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 1,
+            "bytes": 845961,
+            "sha256": "4a9d9af50c76197b4269caf1bad35f0e813249dbf218d10a67e744d24f89e261"
+          },
+          {
+            "sourceViewId": 2,
+            "pilotIndex": 2,
+            "bytes": 810600,
+            "sha256": "f3a0d17af31067da1f4dc50202bcf9345a3386b1f7596ee095196466e0046ed7"
+          },
+          {
+            "sourceViewId": 8,
+            "pilotIndex": 3,
+            "bytes": 911163,
+            "sha256": "1f08997363f1797309c411e00a6af44f455a586b9b6b1a3b5d6f104ad57d5eb2"
+          },
+          {
+            "sourceViewId": 9,
+            "pilotIndex": 4,
+            "bytes": 905733,
+            "sha256": "c3e2bced7abc6f7c685c1c3b341d74f5963f12cc53c26cdbb8ba88ef6290a9eb"
+          }
+        ]
+      },
+      {
+        "subject": 9,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 885668,
+            "sha256": "70495cbc3deb3b7ee37f48ebd9741fab86a8ed43258b4abb2b3b7ca7abf76fc1"
+          },
+          {
+            "sourceViewId": 7,
+            "pilotIndex": 1,
+            "bytes": 833432,
+            "sha256": "cbfe43f030fb5864d9e19c6eb49334e565b2df6e762ad6b463b544cb914f9650"
+          },
+          {
+            "sourceViewId": 2,
+            "pilotIndex": 2,
+            "bytes": 857488,
+            "sha256": "db82b549f97b078ab7594cdee8042766d494128e7ec18edf91bf5ea7a81df6a4"
+          },
+          {
+            "sourceViewId": 3,
+            "pilotIndex": 3,
+            "bytes": 810108,
+            "sha256": "8cc4481ef8daa75dbdc158862a3dc9e902c4d7eef96f2e8258d91f2625e753be"
+          },
+          {
+            "sourceViewId": 9,
+            "pilotIndex": 4,
+            "bytes": 821238,
+            "sha256": "5f844e2c083555286824fdf39353ac2011cb8791d6561f3c2d62208d2b846520"
+          }
+        ]
+      },
+      {
+        "subject": 10,
+        "views": [
+          {
+            "sourceViewId": 0,
+            "pilotIndex": 0,
+            "bytes": 857788,
+            "sha256": "e60c230b717358f8cfe152557d202664c5d0d162180eedc27c130a0b0f68957e"
+          },
+          {
+            "sourceViewId": 7,
+            "pilotIndex": 1,
+            "bytes": 764034,
+            "sha256": "7f0071b8134af2f5452b2427cb0563a643578c7a948ec03fd8c0c02b8191c45c"
+          },
+          {
+            "sourceViewId": 2,
+            "pilotIndex": 2,
+            "bytes": 771294,
+            "sha256": "c27acc61b4fac65fe5c49b69604ca7a3c5ebcb6568b63cf8fef58e7a2d0e8f64"
+          },
+          {
+            "sourceViewId": 3,
+            "pilotIndex": 3,
+            "bytes": 746241,
+            "sha256": "6762b6993a8e881c7df5a5e4cec1a2249b84c667ceb754abc0c76ec91f389abc"
+          },
+          {
+            "sourceViewId": 9,
+            "pilotIndex": 4,
+            "bytes": 663651,
+            "sha256": "ada514da1d55c73d81c5cb9fa97260a2c93293d4daa3fb9f6d086b7dd26a987e"
+          }
+        ]
+      }
+    ],
+    "captureManifest": "/content/workspace/.cache/agent2_w160/w160-pilot-capture/input-manifest.json"
+  },
+  "packagesPresent": {
+    "numpy": true,
+    "PIL": true,
+    "cv2": true,
+    "torchvision": true,
+    "open3d": false,
+    "nvdiffrast": false,
+    "facer": false,
+    "timm": true,
+    "pytorch_lightning": true,
+    "omegaconf": true,
+    "environs": true,
+    "einops": true,
+    "kornia": false,
+    "trimesh": true,
+    "tqdm": true,
+    "transformers": true,
+    "huggingface_hub": true,
+    "safetensors": true
+  },
+  "requirements": {
+    "UVFaceFusion": {},
+    "Pixel3DMM": {
+      "requirements.txt": "numpy==1.23\nomegaconf\nopencv-python\ntensorboard\nwandb\nscikit-image\npyvista\ndreifus\nchumpy\nh5py\npytorch_lightning\neinops\nmediapy\nface-alignment==1.3.3\nninja\n\ninsightface\nonnxruntime\nloguru\nyacs\n\ndistinctipy\nvalidators\ntimm\ntyro\nenvirons",
+      "environment.yml": "# Note: conda dependencies have only 1 \"=\"\n#       pip dependencies have 2 \"==\"\n# Fuse pip dependencies together under one \" - pip\" item\n#       Otherwise, only some of the are installed, because conda creates a temporary requirements.txt file\n#       only the last -pip section\n\nname: p3dmm\n\nchannels:\n  - pytorch\n  - conda-forge\n  - defaults\n\ndependencies:\n  - python=3.9\n  - pip\n  - jupyter\n\n  # CUDA and PyTorch\n  - gcc<12  # Needs to be <12 because nvcc does not like gcc>11\n  - gxx\n  - torchvision\n\n  -\n  - nvidia/label/cuda-11.8.0::cuda-nvcc  # for nvcc\n  - nvidia/label/cuda-11.8.0::cuda-cccl\n  - nvidia/label/cuda-11.8.0::cuda-cudart\n  - nvidia/label/cuda-11.8.0::cuda-cudart-dev  # for cuda_runtime.h\n  - nvidia/label/cuda-11.8.0::libcusparse\n  - nvidia/label/cuda-11.8.0::libcusparse-dev\n  - nvidia/label/cuda-11.8.0::libcublas\n  - nvidia/label/cuda-11.8.0::libcublas-dev\n  - nvidia/label/cuda-11.8.0::libcurand\n  - nvidia/label/cuda-11.8.0::libcurand-dev\n  - nvidia/label/cuda-11.8.0::libcusolver\n  - nvidia/label/cuda-11.8.0::libcusolver-dev\n  - pip:\n\n  - pip:\n      - --extra-index-url https://download.pytorch.org/whl/cu118\n      - torch==2.7+cu118\n      - torchvision==0.22+cu118\n      - tyro\n      - environs\n\n      - omegaconf\n      - dreifus\n      - wandb\n      - pytorch_lightning\n      - opencv-python\n      - tensorboard\n      - wandb\n      - scikit-image\n      - pyvista\n      - chumpy\n      - h5py\n      - einops\n      - ninja\n      - mediapy\n      - face-alignment==1.3.3\n      - numpy==1.23\n\n\n      - git+https://github.com/facebookresearch/pytorch3d.git@stable\n      - git+https://github.com/NVlabs/nvdiffrast.git\n\n    # for MICA\n      - insightface\n      - onnxruntime\n      - loguru\n      - yacs\n\n    # facer\n      - distinctipy\n      - validators\n      - timm\n",
+      "pyproject.toml": "[build-system]\nrequires = [\"setuptools>=61.0\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"pixel3dmm\"  # DON'T FORGET TO REMOVE empty FROM git remote!!!\nversion = \"0.0.1\"\ndescription = \"<<<ENTER_DESCRIPTION>>>\"\nauthors = [\n    { name = \"Simon Giebenhain\", email = \"simon.giebenhain@tum.de\" },\n]\nreadme = \"README.md\"\nlicense = { text = \"CC BY-NC 4.0\" }\nrequires-python = \">=3.9.0\"\nclassifiers = [\n    \"Development Status :: 3 - Alpha\",\n    \"Programming Language :: Python :: 3\",\n    \"Operating System :: OS Independent\"\n]\n# urls = { Documentation = \"<<<ENTER_LINK_TO_DOCUMENTATION>>>\" }\n# Main dependencies\ndependencies = [\n]\n\n[project.optional-dependencies]\n# Development packages, install via <<<PROJECT_NAME>>>[dev]\ndev = [\n]\n\n[project.scripts]\n# E.g., ns-download-data = \"scripts.downloads.download_data:entrypoint\"\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\ninclude = [\"pixel3dmm*\"]  # Keep the '*', otherwise submodules are not found\n"
+    }
+  },
+  "freeWorkspaceGiB": 171.88,
+  "boundary": "input staging and runtime inventory only; no model inference or scan metrics"
+}

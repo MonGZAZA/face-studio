@@ -1,0 +1,293 @@
+{
+  "experiment": "agent2_w112_xmp_mesh_projection_sanity",
+  "status": "COMPLETE",
+  "gpu": "NVIDIA L4",
+  "posePrefix": "data/HSR0040/HSR0040-Body-004",
+  "cameraImage": "HSR0040-Body-004_A17",
+  "imageShape": [
+    3712,
+    5568
+  ],
+  "xmp": {
+    "posePrior": "locked",
+    "coordinates": "absolute",
+    "calibrationPrior": "exact",
+    "distortionModel": "brown3",
+    "focalLength35mm": 61.7934230391002,
+    "intrinsicsProjectionUsed": "f_px=focalLength35mm/36*imageWidth; principal point as image-center plus normalized XMP offset; distortion omitted in this coarse test"
+  },
+  "scanObj": {
+    "name": "HSR0040-Body-004_LOD2.obj",
+    "vertices": 5002
+  },
+  "imageOnlyPoseDetected": true,
+  "imageOnlySegmentationAvailable": true,
+  "imageOnlyForegroundMaskFraction": 0.32539939199985135,
+  "imageOnlyHeadBoxPx": [
+    2120.1525707244873,
+    361.01088256835936,
+    3698.0383071899414,
+    1099.2477081298828
+  ],
+  "candidateConventionScores": [
+    {
+      "rotationInterpretation": "R_world_minus_camera_center",
+      "axisSigns": [
+        1,
+        1,
+        1
+      ],
+      "positiveDepthVertexFraction": 1.0,
+      "inFrameVertexFraction": 0.6181527389044382,
+      "projectedBoundsPx": [
+        1343.2705572555603,
+        307.8767150712679,
+        4026.5526774053105,
+        3711.631317625651
+      ],
+      "foregroundAgreementAmongInFrameVertices": 0.9172056921086675,
+      "headBoxAgreementAmongInFrameVertices": 0.19566623544631306
+    },
+    {
+      "rotationInterpretation": "R_world_minus_camera_center",
+      "axisSigns": [
+        -1,
+        1,
+        1
+      ],
+      "positiveDepthVertexFraction": 1.0,
+      "inFrameVertexFraction": 0.6181527389044382,
+      "projectedBoundsPx": [
+        1528.3139206949388,
+        307.8767150712679,
+        4211.596040844689,
+        3711.631317625651
+      ],
+      "foregroundAgreementAmongInFrameVertices": 0.8075679172056921,
+      "headBoxAgreementAmongInFrameVertices": 0.1869340232858991
+    },
+    {
+      "rotationInterpretation": "R_world_minus_camera_center",
+      "axisSigns": [
+        -1,
+        -1,
+        1
+      ],
+      "positiveDepthVertexFraction": 1.0,
+      "inFrameVertexFraction": 0.6173530587764894,
+      "projectedBoundsPx": [
+        1528.3139206949388,
+        0.7062884584818221,
+        4211.596040844689,
+        3394.0960005841903
+      ],
+      "foregroundAgreementAmongInFrameVertices": 0.7606865284974094,
+      "headBoxAgreementAmongInFrameVertices": 0.09455958549222798
+    },
+    {
+      "rotationInterpretation": "R_world_minus_camera_center",
+      "axisSigns": [
+        1,
+        -1,
+        1
+      ],
+      "positiveDepthVertexFraction": 1.0,
+      "inFrameVertexFraction": 0.6173530587764894,
+      "projectedBoundsPx": [
+        1343.2705572555603,
+        0.7062884584818221,
+        4026.5526774053105,
+        3394.0960005841903
+      ],
+      "foregroundAgreementAmongInFrameVertices": 0.7616580310880829,
+      "headBoxAgreementAmongInFrameVertices": 0.08873056994818652
+    },
+    {
+      "rotationInterpretation": "R_transpose_world_minus_camera_center",
+      "axisSigns": [
+        -1,
+        -1,
+        1
+      ],
+      "positiveDepthVertexFraction": 1.0,
+      "inFrameVertexFraction": 0.00739704118352659,
+      "projectedBoundsPx": [
+        5219.933734493504,
+        3451.915001793336,
+        5560.37932438505,
+        3711.470304656703
+      ],
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_transpose_world_minus_camera_center",
+      "axisSigns": [
+        1,
+        -1,
+        1
+      ],
+      "positiveDepthVertexFraction": 1.0,
+      "inFrameVertexFraction": 0.0069972011195521796,
+      "projectedBoundsPx": [
+        10.494485592394085,
+        3478.592006854884,
+        334.93286360674574,
+        3711.470304656703
+      ],
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_transpose_world_minus_camera_center",
+      "axisSigns": [
+        -1,
+        1,
+        1
+      ],
+      "positiveDepthVertexFraction": 1.0,
+      "inFrameVertexFraction": 0.006597361055577769,
+      "projectedBoundsPx": [
+        5274.935915960597,
+        4.684042997598908,
+        5560.37932438505,
+        250.05771386212177
+      ],
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_transpose_world_minus_camera_center",
+      "axisSigns": [
+        1,
+        1,
+        1
+      ],
+      "positiveDepthVertexFraction": 1.0,
+      "inFrameVertexFraction": 0.006197520991603359,
+      "projectedBoundsPx": [
+        13.989586354270614,
+        4.684042997598908,
+        279.9306821396526,
+        223.3807088005742
+      ],
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_transpose_world_minus_camera_center",
+      "axisSigns": [
+        1,
+        1,
+        -1
+      ],
+      "positiveDepthVertexFraction": 0.0,
+      "inFrameVertexFraction": 0.0,
+      "projectedBoundsPx": null,
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_transpose_world_minus_camera_center",
+      "axisSigns": [
+        1,
+        -1,
+        -1
+      ],
+      "positiveDepthVertexFraction": 0.0,
+      "inFrameVertexFraction": 0.0,
+      "projectedBoundsPx": null,
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_transpose_world_minus_camera_center",
+      "axisSigns": [
+        -1,
+        1,
+        -1
+      ],
+      "positiveDepthVertexFraction": 0.0,
+      "inFrameVertexFraction": 0.0,
+      "projectedBoundsPx": null,
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_transpose_world_minus_camera_center",
+      "axisSigns": [
+        -1,
+        -1,
+        -1
+      ],
+      "positiveDepthVertexFraction": 0.0,
+      "inFrameVertexFraction": 0.0,
+      "projectedBoundsPx": null,
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_world_minus_camera_center",
+      "axisSigns": [
+        1,
+        1,
+        -1
+      ],
+      "positiveDepthVertexFraction": 0.0,
+      "inFrameVertexFraction": 0.0,
+      "projectedBoundsPx": null,
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_world_minus_camera_center",
+      "axisSigns": [
+        1,
+        -1,
+        -1
+      ],
+      "positiveDepthVertexFraction": 0.0,
+      "inFrameVertexFraction": 0.0,
+      "projectedBoundsPx": null,
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_world_minus_camera_center",
+      "axisSigns": [
+        -1,
+        1,
+        -1
+      ],
+      "positiveDepthVertexFraction": 0.0,
+      "inFrameVertexFraction": 0.0,
+      "projectedBoundsPx": null,
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    },
+    {
+      "rotationInterpretation": "R_world_minus_camera_center",
+      "axisSigns": [
+        -1,
+        -1,
+        -1
+      ],
+      "positiveDepthVertexFraction": 0.0,
+      "inFrameVertexFraction": 0.0,
+      "projectedBoundsPx": null,
+      "foregroundAgreementAmongInFrameVertices": 0.0,
+      "headBoxAgreementAmongInFrameVertices": 0.0
+    }
+  ],
+  "photoArchive": {
+    "bytes": 1166678818,
+    "sha256": "cb94743c0bf06aeca419743cbf0306089833aec87f04343d2fdb6f565516d8d3"
+  },
+  "scanArchive": {
+    "bytes": 23356602,
+    "reusedColabScratch": true
+  },
+  "archivesRemovedAfterInspection": true,
+  "runtimeSec": 10.1,
+  "claimBoundary": "coarse convention sanity only; no optimized camera fit, no model input calibration, no scan-accuracy result"
+}

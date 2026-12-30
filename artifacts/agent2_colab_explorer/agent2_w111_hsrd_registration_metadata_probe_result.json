@@ -1,0 +1,86 @@
+{
+  "experiment": "agent2_w111_hsrd_registration_metadata_probe",
+  "status": "COMPLETE",
+  "gpu": "NVIDIA L4",
+  "posePrefix": "data/HSR0040/HSR0040-Body-004",
+  "photoArchive": {
+    "bytes": 1166678818,
+    "sha256": "cb94743c0bf06aeca419743cbf0306089833aec87f04343d2fdb6f565516d8d3",
+    "path": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Photos.zip"
+  },
+  "scanArchive": {
+    "bytes": 23356602,
+    "sha256": "21a4af8dbb047115069491ba27b474e4b3d9e2a88b183e2d4b08337082ca1c81",
+    "path": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-LOD2.zip"
+  },
+  "photoProbe": {
+    "rgbFound": true,
+    "rgbArchiveName": "HSR0040-Body-004_A12.jpg",
+    "rgbBytes": 9225364,
+    "xmpFoundForSameBasename": true,
+    "xmpArchiveName": "HSR0040-Body-004_A12.xmp",
+    "xmpBytes": 1199,
+    "xmpText": "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\">\r\n  <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\r\n    <rdf:Description xmlns:xcr=\"http://www.capturingreality.com/ns/xcr/1.1#\" xcr:Version=\"3\"\r\n       xcr:PosePrior=\"locked\" xcr:Coordinates=\"absolute\" xcr:DistortionModel=\"brown3\"\r\n       xcr:FocalLength35mm=\"92.4469662521268\" xcr:Skew=\"0\" xcr:AspectRatio=\"1\"\r\n       xcr:PrincipalPointU=\"-0.00419264595099708\" xcr:PrincipalPointV=\"0.00344031321529184\"\r\n       xcr:CalibrationPrior=\"exact\" xcr:CalibrationGroup=\"-1\" xcr:DistortionGroup=\"-1\"\r\n       xcr:InTexturing=\"1\" xcr:InMeshing=\"1\" xcr:latitude=\"179.998597310777569N\"\r\n       xcr:longitude=\"102.099443789640745E\" xcr:version=\"2.2.0.0\" xcr:altitude=\"643119440/10000\">\r\n      <xcr:Rotation>-0.979678617510887 -0.200305016708113 0.0103781825730993 -0.0133066588047558 0.0132792507570597 -0.999823281550687 0.20013180462738 -0.979643589159289 -0.0156747885374725</xcr:Rotation>\r\n      <xcr:Position>-0.568807950557143 2.65337770995553 1.04523857956526</xcr:Position>\r\n      <xcr:DistortionCoeficients>0.0753308324380043 -1.68259486792809 2.8936578458598 0 0 0</xcr:DistortionCoeficients>\r\n    </rdf:Description>\r\n  </rdf:RDF>\r\n</x:xmpmeta>\r\n",
+    "xmpLinesWithCameraPoseTerms": [
+      "xcr:PosePrior=\"locked\" xcr:Coordinates=\"absolute\" xcr:DistortionModel=\"brown3\"",
+      "xcr:FocalLength35mm=\"92.4469662521268\" xcr:Skew=\"0\" xcr:AspectRatio=\"1\"",
+      "xcr:CalibrationPrior=\"exact\" xcr:CalibrationGroup=\"-1\" xcr:DistortionGroup=\"-1\"",
+      "<xcr:Rotation>-0.979678617510887 -0.200305016708113 0.0103781825730993 -0.0133066588047558 0.0132792507570597 -0.999823281550687 0.20013180462738 -0.979643589159289 -0.0156747885374725</xcr:Rotation>",
+      "<xcr:Position>-0.568807950557143 2.65337770995553 1.04523857956526</xcr:Position>"
+    ]
+  },
+  "scanProbe": {
+    "objName": "HSR0040-Body-004_LOD2.obj",
+    "objBytes": 975193,
+    "vertexCount": 5002,
+    "faceCount": 9996,
+    "vertexBounds": {
+      "min": [
+        -0.3082316358625931,
+        -0.27515556362940574,
+        -5.164896867216138e-05
+      ],
+      "max": [
+        0.2981263916820677,
+        0.21802902622599632,
+        1.8684012165731039
+      ]
+    },
+    "headerLines": [
+      "#",
+      "# Wavefront OBJ file",
+      "# Created in RealityCapture",
+      "# Engine version v1.4.2.117426",
+      "# 5002 vertices, 9996 faces",
+      "#",
+      "mtllib HSR0040-Body-004_LOD2.mtl",
+      "",
+      "v -0.2503961990931866 -0.006225672940165896 0.01524694461190712 0.317647 0.317647 0.317647",
+      "v -0.24635403433107776 0.006094157656979511 0.003830905843200791 0.380392 0.372549 0.368627",
+      "v -0.24261999611805416 0.0009290181195160241 0.0005318520572905658 0.305882 0.301961 0.290196",
+      "v -0.15586017295214714 0.05474948791094891 0.23010503814985143 0.262745 0.34902 0.443137",
+      "v -0.13667011801996888 0.04072568925099483 0.2850296684324335 0.423529 0.54902 0.670588",
+      "v -0.10590844612620305 0.017716750671613068 0.3304219333703711 0.376471 0.454902 0.545098",
+      "v -0.2532794565595759 0.022671455387609939 0.1974995101180088 0.223529 0.313726 0.407843",
+      "v -0.23570908364954108 0.025720367640653938 0.20894325477168969 0.270588 0.384314 0.498039",
+      "v -0.17756335454683537 0.053219869027393427 0.22214074301924748 0.172549 0.25098 0.333333",
+      "v -0.26181761970790448 -0.007468445332376796 0.10298779836417556 0.454902 0.505882 0.564706",
+      "v -0.25130760046997099 -0.03959600128383285 0.08445864950945938 0.27451 0.364706 0.45098",
+      "v -0.2510011865928777 -0.03532692905234361 0.1056883286843304 0.376471 0.478431 0.603922",
+      "v -0.2534630070149643 -0.01645929491791624 0.11873209652579396 0.2 0.290196 0.380392",
+      "v -0.24528588377081537 -0.04971093485571741 0.11329388141073774 0.247059 0.34902 0.458824",
+      "v -0.253482153408176 -0.026618370323565789 0.14172945580837505 0.34902 0.454902 0.560784",
+      "v -0.2594701435590749 -0.015253414183921873 0.17950984921361363 0.215686 0.298039 0.388235",
+      "v -0.2593469882791881 -0.045823361638598788 0.19239186374738416 0.470588 0.603922 0.709804",
+      "v -0.25966059565344348 -0.02486167968040479 0.19111491091020903 0.690196 0.792157 0.894118",
+      "v -0.2524175148909267 -0.00893953436908234 0.13799526750665329 0.172549 0.262745 0.352941",
+      "v -0.19162143017723955 0.04129530265979704 0.1758941255673256 0.196078 0.290196 0.392157",
+      "v -0.17203183248992086 0.02270364120640357 0.17728848168769804 0.145098 0.235294 0.333333",
+      "v -0.1645500188561552 0.040522358032567169 0.1737463550514734 0.184314 0.278431 0.380392"
+    ]
+  },
+  "archivesRemovedAfterInspection": true,
+  "payloadRemainsOnColabOnly": true,
+  "runtimeSec": 9.68,
+  "claimBoundary": "one-pose format/metadata probe; XMP fields are not yet verified as scan-aligned camera calibration; no model inference or accuracy score"
+}

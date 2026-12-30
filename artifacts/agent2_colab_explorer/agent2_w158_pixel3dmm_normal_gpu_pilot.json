@@ -1,0 +1,45 @@
+{
+  "experiment": "agent2_w158_pixel3dmm_normal_gpu_pilot",
+  "status": "one_image_l4_inference_passed_runtime_only",
+  "gpu": {
+    "gpuName": "NVIDIA L4",
+    "vramGiB": 22.03,
+    "cudaVersion": "13.0"
+  },
+  "torch": "2.14.1+cu130",
+  "checkpoint": {
+    "bytes": 1469022184,
+    "sha256": "e856799d55db54c7537c8ee3c5a4938c13cc0b24082ce7e4e7f35f0d0f0e28da",
+    "staging": "reused_verified_colab_ephemeral_checkpoint",
+    "source": "https://huggingface.co/SimonGiebenhain/Pixel3dmm/resolve/main/normals.ckpt",
+    "storage": "Colab ephemeral workspace only; not collected"
+  },
+  "officialCodeCommit": "fcd1fa973c7715b02a8948dfc679dff53cf85924",
+  "input": {
+    "subject": 1,
+    "viewId": 0,
+    "shape": [
+      1,
+      1,
+      512,
+      512,
+      3
+    ],
+    "note": "512-square resized source photo; all-foreground mask; runtime smoke only, not official face-crop/parser preprocessing"
+  },
+  "output": {
+    "shape": [
+      1,
+      1,
+      3,
+      512,
+      512
+    ],
+    "finite": true,
+    "normalNormMean": 0.856239378452301,
+    "normalNormMedian": 0.8395162224769592,
+    "coordinateFrame": "FLAME coordinate system per official Pixel3DMM README"
+  },
+  "inferenceSecondsTwoPassFlipTTA": 0.40796138599398546,
+  "claimBoundary": "single-image load and GPU inference feasibility only; no faithful preprocessing validation, cross-view consistency, scan score, accuracy, or production result"
+}

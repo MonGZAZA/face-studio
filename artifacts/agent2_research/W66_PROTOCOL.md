@@ -1,0 +1,8 @@
+# W66 HumanStereoPreview teacher feasibility
+
+- **Source:** `asergiu/HumanStereoPreview`, publicly listed as ungated and CC BY-NC 4.0 in the W63 audit. The W63 Hub API reported 17,261 files and 4,080,972,154 bytes with 103 synthetic subject folders, 1,438 sessions, RGB, metric depth, normals, masks, and calibration; no meshes.
+- **Gate:** recheck the live Hub API license, gating, file count, and total byte size. Download only if still public/ungated/CC BY-NC 4.0, <=4.5 GiB, and `/content` ephemeral free space is at least twice the reported size. Never store the dataset on C: or Drive Desktop.
+- **Stage:** download to `/content/nvme_cache/agent2_humanstereo_preview` on Colab only. Retain no data files in repository outputs; collect only aggregate inventory and example tensor/image metadata.
+- **Feasibility question:** do RGB, physical-depth, normal, mask, and per-session metadata decode into aligned, finite arrays suitable for per-view auxiliary supervision? Verify the on-disk inventory against the W63 counts and inspect one matched RGB/depth/normal tuple.
+- **Stop conditions:** any license/access change, size drift above 4.5 GiB, insufficient ephemeral disk, subject/session count mismatch, unaligned sample filenames, unsupported/corrupt target arrays, or non-finite metric depth.
+- **No model claim:** this wave only prepares a data and label audit. A later teacher-training experiment must keep calibration out of the model input, use HumanStereo identities as training-only synthetic data, include a shuffled-target control, and evaluate transfer on subject-disjoint RDF-232 with locked RDF-11 and external cohorts untouched.

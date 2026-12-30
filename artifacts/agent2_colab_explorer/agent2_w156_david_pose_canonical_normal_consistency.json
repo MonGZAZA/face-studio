@@ -1,0 +1,7716 @@
+{
+  "experiment": "agent2_w156_david_pose_canonical_normal_consistency",
+  "status": "completed_consistency_only_axis_convention_assumed",
+  "gpu": {
+    "gpuName": "NVIDIA L4",
+    "vramGiB": 22.03
+  },
+  "onnxruntime": "1.30.0",
+  "sessionProviders": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "model": {
+    "sha256": "3d37ecc812b6b50a09c514f3c8c8ad95da5cd6ae9b68c425bc52f1c9cd78c344",
+    "bytes": 449232211,
+    "storage": "Colab ephemeral workspace only; not collected"
+  },
+  "subjects": 232,
+  "selectedDistinctRgbViewsPerSubject": 5,
+  "selection": "five unique source photos nearest five fixed yaw quantiles; SHA-256 ties; image-only",
+  "landmarkContract": "normalized MediaPipe x,y,z passed to fuseShape with original width and height",
+  "normalConvention": {
+    "publishedDocumentation": "channel axis convention not specified in DAViD model card/demo",
+    "assumptionForThisExploratoryRun": "DAViD x-right/y-down/z-toward; converted by diag(1,-1,-1) to Face Studio observation x-right/y-up/z-away before R^T",
+    "implication": "consistency result is conditional and is not normal accuracy or validated frame correctness"
+  },
+  "support": {
+    "minDetectedDistinctPhotos": 5,
+    "subjectsWithFive": 232
+  },
+  "meanPairwiseAngularDisagreementDegrees": {
+    "raw": 40.44792856580603,
+    "canonicalized": 68.32663737728909,
+    "shuffledRotation": 59.171321754975104
+  },
+  "canonicalMinusShuffledRotation": {
+    "meanCandidateMinusControlDegrees": 9.155315622313982,
+    "ci95": [
+      8.512056395529271,
+      9.789672790200695
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "canonicalMinusRaw": {
+    "meanCandidateMinusControlDegrees": 27.87870881148305,
+    "ci95": [
+      27.308917341195386,
+      28.443359071893333
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "selectedPhotoAudit": [
+    {
+      "subject": 1,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -39.82664489746094,
+        -15.880314826965332,
+        16.04542350769043,
+        33.461055755615234,
+        38.38982391357422
+      ]
+    },
+    {
+      "subject": 2,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -45.89825439453125,
+        -8.268409729003906,
+        -5.225231170654297,
+        36.69944381713867,
+        47.92744827270508
+      ]
+    },
+    {
+      "subject": 3,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.678340911865234,
+        -19.833765029907227,
+        17.36444091796875,
+        29.436647415161133,
+        41.00543975830078
+      ]
+    },
+    {
+      "subject": 4,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -59.25129318237305,
+        -18.632413864135742,
+        1.760676622390747,
+        14.133328437805176,
+        52.92294692993164
+      ]
+    },
+    {
+      "subject": 5,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -47.19717788696289,
+        -33.0955696105957,
+        -8.704533576965332,
+        28.550506591796875,
+        47.692386627197266
+      ]
+    },
+    {
+      "subject": 6,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        4
+      ],
+      "selectedYawDeg": [
+        -68.9694595336914,
+        -31.431011199951172,
+        0.08890309929847717,
+        11.655733108520508,
+        39.85190200805664
+      ]
+    },
+    {
+      "subject": 7,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.677364349365234,
+        -6.733518600463867,
+        10.688003540039062,
+        23.257137298583984,
+        50.762359619140625
+      ]
+    },
+    {
+      "subject": 8,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        1,
+        0,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -55.88848876953125,
+        -24.468963623046875,
+        0.538539469242096,
+        14.9716215133667,
+        60.100589752197266
+      ]
+    },
+    {
+      "subject": 9,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -34.34883499145508,
+        1.7025156021118164,
+        8.798121452331543,
+        39.850467681884766,
+        64.44197082519531
+      ]
+    },
+    {
+      "subject": 10,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -5.27918004989624,
+        0.4836292266845703,
+        27.79182243347168,
+        55.12323760986328
+      ]
+    },
+    {
+      "subject": 11,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -52.660404205322266,
+        -10.072504043579102,
+        -0.5458325147628784,
+        22.91124153137207,
+        50.89862823486328
+      ]
+    },
+    {
+      "subject": 12,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -61.07130432128906,
+        -32.40382766723633,
+        -2.3626339435577393,
+        19.206035614013672,
+        41.82342529296875
+      ]
+    },
+    {
+      "subject": 13,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -40.94101333618164,
+        -8.481531143188477,
+        2.4572863578796387,
+        17.693347930908203,
+        56.19832229614258
+      ]
+    },
+    {
+      "subject": 15,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -71.9004135131836,
+        -14.97445011138916,
+        -5.506200313568115,
+        22.434755325317383,
+        47.986106872558594
+      ]
+    },
+    {
+      "subject": 16,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -35.16168975830078,
+        -8.803780555725098,
+        -2.912485361099243,
+        25.979467391967773,
+        41.69792938232422
+      ]
+    },
+    {
+      "subject": 17,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -67.87665557861328,
+        -21.20529556274414,
+        0.6190930008888245,
+        4.989563941955566,
+        53.75379943847656
+      ]
+    },
+    {
+      "subject": 18,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -26.62598419189453,
+        -3.008624792098999,
+        14.480118751525879,
+        61.25321960449219
+      ]
+    },
+    {
+      "subject": 19,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -71.09895324707031,
+        -13.527172088623047,
+        -8.415446281433105,
+        7.286321640014648,
+        41.06523132324219
+      ]
+    },
+    {
+      "subject": 20,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -56.06624984741211,
+        -10.824821472167969,
+        10.088013648986816,
+        21.68962860107422,
+        60.88771438598633
+      ]
+    },
+    {
+      "subject": 21,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -58.03693389892578,
+        -11.808250427246094,
+        5.42125129699707,
+        26.097640991210938,
+        41.526649475097656
+      ]
+    },
+    {
+      "subject": 22,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -33.50973129272461,
+        -7.1777663230896,
+        -2.3853657245635986,
+        9.18290901184082,
+        35.7825813293457
+      ]
+    },
+    {
+      "subject": 23,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -34.80078887939453,
+        -20.178207397460938,
+        -10.10774040222168,
+        26.912473678588867,
+        31.94837188720703
+      ]
+    },
+    {
+      "subject": 24,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -62.862548828125,
+        -20.811403274536133,
+        -2.8729143142700195,
+        6.0407891273498535,
+        24.11098289489746
+      ]
+    },
+    {
+      "subject": 25,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -36.86807632446289,
+        -31.2589111328125,
+        1.051681399345398,
+        20.584430694580078,
+        40.17377853393555
+      ]
+    },
+    {
+      "subject": 26,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -41.732975006103516,
+        -8.424812316894531,
+        -2.834158182144165,
+        21.68175506591797,
+        37.714962005615234
+      ]
+    },
+    {
+      "subject": 27,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -35.67599868774414,
+        -13.38546085357666,
+        14.30103874206543,
+        28.90658187866211,
+        32.79658508300781
+      ]
+    },
+    {
+      "subject": 28,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -10.784967422485352,
+        -4.471308708190918,
+        22.421142578125,
+        50.63085174560547
+      ]
+    },
+    {
+      "subject": 29,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -31.261083602905273,
+        -12.268195152282715,
+        12.04017162322998,
+        21.248538970947266,
+        50.399070739746094
+      ]
+    },
+    {
+      "subject": 30,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -65.2936782836914,
+        -35.08721923828125,
+        -9.64528751373291,
+        12.106345176696777,
+        42.802162170410156
+      ]
+    },
+    {
+      "subject": 31,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -38.26914596557617,
+        -19.613264083862305,
+        -6.697856426239014,
+        12.744804382324219,
+        39.406925201416016
+      ]
+    },
+    {
+      "subject": 32,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -55.34426498413086,
+        -23.680986404418945,
+        7.471377372741699,
+        14.550772666931152,
+        40.37218475341797
+      ]
+    },
+    {
+      "subject": 34,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        4
+      ],
+      "selectedYawDeg": [
+        -38.968284606933594,
+        -22.192110061645508,
+        -3.5244216918945312,
+        19.266342163085938,
+        71.0490951538086
+      ]
+    },
+    {
+      "subject": 35,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -55.99340057373047,
+        -27.38243293762207,
+        -2.0630598068237305,
+        20.688819885253906,
+        26.14192771911621
+      ]
+    },
+    {
+      "subject": 36,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -36.39495086669922,
+        -10.352333068847656,
+        -2.754979133605957,
+        29.0705509185791,
+        43.142391204833984
+      ]
+    },
+    {
+      "subject": 37,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -32.136009216308594,
+        -25.639368057250977,
+        -0.1667134314775467,
+        23.9247989654541,
+        38.37272644042969
+      ]
+    },
+    {
+      "subject": 38,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -59.47181701660156,
+        -12.879608154296875,
+        -9.26167106628418,
+        20.98976707458496,
+        40.00102996826172
+      ]
+    },
+    {
+      "subject": 39,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -34.27176284790039,
+        -1.291664481163025,
+        4.2296857833862305,
+        30.892608642578125,
+        66.26802825927734
+      ]
+    },
+    {
+      "subject": 40,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.819129943847656,
+        -28.422922134399414,
+        -7.171093940734863,
+        31.144804000854492,
+        39.8726692199707
+      ]
+    },
+    {
+      "subject": 41,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -64.52496337890625,
+        -35.34419250488281,
+        -4.438925266265869,
+        9.519042015075684,
+        39.31694793701172
+      ]
+    },
+    {
+      "subject": 42,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -53.08660888671875,
+        -8.550152778625488,
+        -2.586238384246826,
+        11.737041473388672,
+        69.71817779541016
+      ]
+    },
+    {
+      "subject": 43,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -47.348724365234375,
+        -38.82876968383789,
+        -10.574821472167969,
+        3.5174179077148438,
+        32.56624984741211
+      ]
+    },
+    {
+      "subject": 44,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -33.2824821472168,
+        -9.027295112609863,
+        11.006126403808594,
+        35.746952056884766,
+        37.84537124633789
+      ]
+    },
+    {
+      "subject": 45,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.33174133300781,
+        -35.506996154785156,
+        -3.792185068130493,
+        24.435169219970703,
+        49.232276916503906
+      ]
+    },
+    {
+      "subject": 46,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -33.13095474243164,
+        -22.947839736938477,
+        8.587137222290039,
+        23.74220848083496,
+        39.922203063964844
+      ]
+    },
+    {
+      "subject": 47,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -66.88630676269531,
+        -9.79234790802002,
+        -2.655202865600586,
+        29.136987686157227,
+        52.77584457397461
+      ]
+    },
+    {
+      "subject": 48,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -21.65816879272461,
+        -20.502044677734375,
+        8.09823226928711,
+        20.184476852416992,
+        57.061744689941406
+      ]
+    },
+    {
+      "subject": 49,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -49.505802154541016,
+        -15.28884220123291,
+        -1.473564624786377,
+        23.9053955078125,
+        44.138450622558594
+      ]
+    },
+    {
+      "subject": 50,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -58.573829650878906,
+        -3.12628173828125,
+        0.07672131061553955,
+        40.02892303466797,
+        48.88350296020508
+      ]
+    },
+    {
+      "subject": 51,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -48.274906158447266,
+        -3.5891377925872803,
+        -2.2152743339538574,
+        11.422528266906738,
+        32.02149200439453
+      ]
+    },
+    {
+      "subject": 52,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        2,
+        7,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -38.0433349609375,
+        -2.603132963180542,
+        -1.1158264875411987,
+        21.0976505279541,
+        45.95579147338867
+      ]
+    },
+    {
+      "subject": 53,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -39.606712341308594,
+        -18.96983528137207,
+        -0.5813518166542053,
+        24.430747985839844,
+        45.38569259643555
+      ]
+    },
+    {
+      "subject": 54,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -30.231813430786133,
+        -8.766764640808105,
+        19.316944122314453,
+        30.852821350097656
+      ]
+    },
+    {
+      "subject": 55,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -45.11857223510742,
+        -11.238780975341797,
+        11.730498313903809,
+        28.32137107849121,
+        57.001033782958984
+      ]
+    },
+    {
+      "subject": 56,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -63.019004821777344,
+        -5.874427318572998,
+        -1.9096910953521729,
+        18.485321044921875,
+        48.99156188964844
+      ]
+    },
+    {
+      "subject": 57,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -37.374839782714844,
+        -13.779251098632812,
+        2.021894693374634,
+        35.56590270996094,
+        40.539451599121094
+      ]
+    },
+    {
+      "subject": 58,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -32.544921875,
+        -4.002810478210449,
+        1.2117828130722046,
+        21.15024185180664,
+        60.78021240234375
+      ]
+    },
+    {
+      "subject": 59,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -65.10346984863281,
+        -4.946627140045166,
+        0.858163058757782,
+        33.29926681518555,
+        36.19365310668945
+      ]
+    },
+    {
+      "subject": 60,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -41.639102935791016,
+        -17.357097625732422,
+        4.870885848999023,
+        26.03175163269043,
+        50.779666900634766
+      ]
+    },
+    {
+      "subject": 61,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -55.771949768066406,
+        -18.332901000976562,
+        13.608203887939453,
+        38.987091064453125,
+        59.07673263549805
+      ]
+    },
+    {
+      "subject": 62,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -31.792551040649414,
+        -4.901458263397217,
+        5.5709428787231445,
+        17.385007858276367,
+        36.36773681640625
+      ]
+    },
+    {
+      "subject": 63,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -56.75132369995117,
+        -4.790771961212158,
+        -2.6220498085021973,
+        11.545408248901367,
+        46.22658920288086
+      ]
+    },
+    {
+      "subject": 64,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -73.0225601196289,
+        -16.67584228515625,
+        -0.4972383975982666,
+        39.63250732421875,
+        61.70978927612305
+      ]
+    },
+    {
+      "subject": 65,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        2,
+        7,
+        8,
+        4
+      ],
+      "selectedYawDeg": [
+        -60.6634521484375,
+        -1.273331880569458,
+        3.0365405082702637,
+        15.238786697387695,
+        57.141357421875
+      ]
+    },
+    {
+      "subject": 66,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -51.64455032348633,
+        -11.809500694274902,
+        -6.362825393676758,
+        30.924226760864258,
+        43.877193450927734
+      ]
+    },
+    {
+      "subject": 67,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -47.95479965209961,
+        -26.56846046447754,
+        -5.468173503875732,
+        27.857715606689453,
+        39.33866882324219
+      ]
+    },
+    {
+      "subject": 68,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -30.196386337280273,
+        -7.126230716705322,
+        8.481247901916504,
+        36.78746032714844
+      ]
+    },
+    {
+      "subject": 69,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        6,
+        0,
+        2,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -35.32709503173828,
+        -5.194534778594971,
+        20.2686824798584,
+        34.82482147216797
+      ]
+    },
+    {
+      "subject": 70,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -50.7026481628418,
+        -22.61509132385254,
+        14.693649291992188,
+        33.016334533691406,
+        75.0
+      ]
+    },
+    {
+      "subject": 71,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        6,
+        0,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -66.2099838256836,
+        -42.46215057373047,
+        -4.799501419067383,
+        19.1423397064209,
+        36.98225021362305
+      ]
+    },
+    {
+      "subject": 72,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -58.18267059326172,
+        -23.700763702392578,
+        -0.17807741463184357,
+        13.797319412231445,
+        63.197364807128906
+      ]
+    },
+    {
+      "subject": 73,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -40.55461120605469,
+        -19.00141143798828,
+        -1.9603132009506226,
+        17.270689010620117,
+        51.838191986083984
+      ]
+    },
+    {
+      "subject": 74,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -25.072954177856445,
+        0.18595373630523682,
+        18.776023864746094,
+        43.68814468383789
+      ]
+    },
+    {
+      "subject": 75,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -37.95882034301758,
+        -19.875722885131836,
+        -2.5815422534942627,
+        12.778562545776367,
+        37.002262115478516
+      ]
+    },
+    {
+      "subject": 76,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        10,
+        9
+      ],
+      "selectedYawDeg": [
+        -37.347782135009766,
+        -8.923376083374023,
+        -3.1275105476379395,
+        23.854482650756836,
+        41.65386199951172
+      ]
+    },
+    {
+      "subject": 77,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -44.081382751464844,
+        -8.556537628173828,
+        -1.198106050491333,
+        24.46871566772461,
+        56.99595260620117
+      ]
+    },
+    {
+      "subject": 78,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -48.143089294433594,
+        -45.566917419433594,
+        -1.548219084739685,
+        11.45068073272705,
+        46.26362228393555
+      ]
+    },
+    {
+      "subject": 79,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -54.401878356933594,
+        -14.401545524597168,
+        1.6355503797531128,
+        46.48444747924805,
+        53.386234283447266
+      ]
+    },
+    {
+      "subject": 80,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.53175735473633,
+        -18.935222625732422,
+        9.03006649017334,
+        32.81109619140625,
+        43.714534759521484
+      ]
+    },
+    {
+      "subject": 81,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -42.06688690185547,
+        -4.3698506355285645,
+        -0.6949232816696167,
+        12.95374584197998,
+        44.654632568359375
+      ]
+    },
+    {
+      "subject": 82,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -10.264898300170898,
+        -1.0800138711929321,
+        13.407551765441895,
+        37.292388916015625
+      ]
+    },
+    {
+      "subject": 83,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -60.01444625854492,
+        -1.465264081954956,
+        1.7462917566299438,
+        14.567900657653809,
+        72.54010009765625
+      ]
+    },
+    {
+      "subject": 84,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -48.082664489746094,
+        -17.770456314086914,
+        -1.5925650596618652,
+        14.285354614257812,
+        40.93364715576172
+      ]
+    },
+    {
+      "subject": 85,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -39.447513580322266,
+        -22.933277130126953,
+        -8.794021606445312,
+        31.064098358154297,
+        37.24159240722656
+      ]
+    },
+    {
+      "subject": 86,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -52.48741912841797,
+        -8.128778457641602,
+        -0.5672181844711304,
+        14.722081184387207,
+        49.36180114746094
+      ]
+    },
+    {
+      "subject": 87,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -21.34453582763672,
+        -5.449748992919922,
+        6.839770793914795,
+        38.369998931884766
+      ]
+    },
+    {
+      "subject": 88,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -50.63330078125,
+        -11.56362533569336,
+        -3.252589225769043,
+        26.812835693359375,
+        66.06123352050781
+      ]
+    },
+    {
+      "subject": 89,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -32.252079010009766,
+        -20.19524574279785,
+        13.402361869812012,
+        37.77272415161133,
+        46.0225830078125
+      ]
+    },
+    {
+      "subject": 90,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -38.85867691040039,
+        -7.059642791748047,
+        -2.7583253383636475,
+        32.400291442871094,
+        55.4548454284668
+      ]
+    },
+    {
+      "subject": 91,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        6,
+        0,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -39.7655143737793,
+        -4.736703395843506,
+        24.962810516357422,
+        39.592529296875
+      ]
+    },
+    {
+      "subject": 92,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -67.64520263671875,
+        -22.653902053833008,
+        -0.6068962216377258,
+        31.66284942626953,
+        61.516357421875
+      ]
+    },
+    {
+      "subject": 93,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -68.22803497314453,
+        -29.908248901367188,
+        -2.8592474460601807,
+        15.759552955627441,
+        47.93976593017578
+      ]
+    },
+    {
+      "subject": 94,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -50.71500778198242,
+        -12.424735069274902,
+        -7.74574613571167,
+        6.54458475112915,
+        31.908145904541016
+      ]
+    },
+    {
+      "subject": 95,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        1,
+        0,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -44.31644821166992,
+        -43.80572509765625,
+        -3.542541027069092,
+        10.137646675109863,
+        45.471309661865234
+      ]
+    },
+    {
+      "subject": 96,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -48.966468811035156,
+        -15.429364204406738,
+        -10.67713737487793,
+        7.489798069000244,
+        44.72077941894531
+      ]
+    },
+    {
+      "subject": 98,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -50.276187896728516,
+        -8.62515926361084,
+        10.140883445739746,
+        23.97829818725586,
+        51.74481201171875
+      ]
+    },
+    {
+      "subject": 99,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.30339050292969,
+        -23.872806549072266,
+        1.1103684902191162,
+        37.31804656982422,
+        50.54734802246094
+      ]
+    },
+    {
+      "subject": 101,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -71.59986114501953,
+        -12.416736602783203,
+        -4.116683483123779,
+        21.5882568359375,
+        35.54631042480469
+      ]
+    },
+    {
+      "subject": 102,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        1,
+        0,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -34.42831802368164,
+        -32.42734146118164,
+        -3.7878048419952393,
+        34.13274383544922,
+        46.01995849609375
+      ]
+    },
+    {
+      "subject": 103,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        6,
+        0,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -45.021549224853516,
+        -9.95974063873291,
+        13.826590538024902,
+        26.929784774780273
+      ]
+    },
+    {
+      "subject": 104,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -40.458282470703125,
+        -8.081844329833984,
+        -3.6478052139282227,
+        28.777467727661133,
+        49.511173248291016
+      ]
+    },
+    {
+      "subject": 105,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -45.30641174316406,
+        -16.518295288085938,
+        8.311695098876953,
+        20.828826904296875,
+        62.96455001831055
+      ]
+    },
+    {
+      "subject": 106,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -44.5465202331543,
+        -9.913643836975098,
+        -3.365107536315918,
+        13.61086368560791,
+        45.214111328125
+      ]
+    },
+    {
+      "subject": 107,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -38.4957275390625,
+        -4.574528217315674,
+        0.6047217845916748,
+        34.713191986083984,
+        64.58844757080078
+      ]
+    },
+    {
+      "subject": 108,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -28.346994400024414,
+        -14.052000999450684,
+        -3.8542919158935547,
+        32.42757797241211,
+        56.67027282714844
+      ]
+    },
+    {
+      "subject": 109,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -48.74637985229492,
+        -3.8656890392303467,
+        -2.910754442214966,
+        12.307476997375488,
+        42.3221549987793
+      ]
+    },
+    {
+      "subject": 110,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -49.42843246459961,
+        -5.405833721160889,
+        -2.126826524734497,
+        7.389101505279541,
+        38.27375411987305
+      ]
+    },
+    {
+      "subject": 111,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -20.438344955444336,
+        -4.096603870391846,
+        18.327957153320312,
+        30.93155288696289
+      ]
+    },
+    {
+      "subject": 112,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        6,
+        0,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -45.79150390625,
+        -3.544670820236206,
+        13.33283519744873,
+        52.70550537109375
+      ]
+    },
+    {
+      "subject": 113,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -23.277881622314453,
+        -9.658514022827148,
+        9.100337028503418,
+        44.840667724609375
+      ]
+    },
+    {
+      "subject": 114,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -59.79302215576172,
+        -12.190895080566406,
+        -3.816530227661133,
+        18.751955032348633,
+        37.71046447753906
+      ]
+    },
+    {
+      "subject": 115,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -2.086716890335083,
+        -0.19627177715301514,
+        43.14986801147461,
+        49.18950653076172
+      ]
+    },
+    {
+      "subject": 116,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        5,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -15.248894691467285,
+        -5.290289402008057,
+        10.160682678222656,
+        45.25098419189453
+      ]
+    },
+    {
+      "subject": 117,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -18.496376037597656,
+        -5.635960578918457,
+        32.640838623046875,
+        48.931522369384766
+      ]
+    },
+    {
+      "subject": 118,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        10,
+        9
+      ],
+      "selectedYawDeg": [
+        -31.723203659057617,
+        -2.254092216491699,
+        0.10506091266870499,
+        10.759093284606934,
+        34.941158294677734
+      ]
+    },
+    {
+      "subject": 119,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -54.49504470825195,
+        -42.106327056884766,
+        6.392154693603516,
+        36.89388656616211,
+        46.962181091308594
+      ]
+    },
+    {
+      "subject": 120,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -73.89247131347656,
+        -9.915387153625488,
+        -5.127082824707031,
+        20.931018829345703,
+        46.998046875
+      ]
+    },
+    {
+      "subject": 121,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -65.92037963867188,
+        -11.059514045715332,
+        -2.3652169704437256,
+        7.236477375030518,
+        32.61528396606445
+      ]
+    },
+    {
+      "subject": 122,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        0,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -39.02067947387695,
+        -7.879880428314209,
+        7.715575695037842,
+        38.67210006713867
+      ]
+    },
+    {
+      "subject": 123,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -50.19284439086914,
+        -17.606985092163086,
+        -4.0283427238464355,
+        5.969348430633545,
+        35.005210876464844
+      ]
+    },
+    {
+      "subject": 124,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -70.65696716308594,
+        -25.953750610351562,
+        -6.0519890785217285,
+        6.719549655914307,
+        44.90556716918945
+      ]
+    },
+    {
+      "subject": 125,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -44.4717903137207,
+        -10.014801979064941,
+        1.1287566423416138,
+        38.777191162109375,
+        62.85662841796875
+      ]
+    },
+    {
+      "subject": 126,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -32.36921691894531,
+        -11.681662559509277,
+        8.11618423461914,
+        44.36477279663086
+      ]
+    },
+    {
+      "subject": 127,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -7.671577453613281,
+        -1.5059627294540405,
+        11.716165542602539,
+        75.0
+      ]
+    },
+    {
+      "subject": 128,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -59.34640884399414,
+        -33.99884796142578,
+        -2.640345335006714,
+        42.508121490478516,
+        60.9860725402832
+      ]
+    },
+    {
+      "subject": 129,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -40.71514892578125,
+        -15.60285758972168,
+        -7.623022556304932,
+        15.344632148742676,
+        23.979467391967773
+      ]
+    },
+    {
+      "subject": 130,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -15.561235427856445,
+        -3.4579904079437256,
+        15.549519538879395,
+        47.781558990478516
+      ]
+    },
+    {
+      "subject": 131,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -55.4721565246582,
+        -22.07923126220703,
+        4.711657524108887,
+        18.2944393157959,
+        53.72820281982422
+      ]
+    },
+    {
+      "subject": 132,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.454803466796875,
+        -13.732177734375,
+        -4.699021339416504,
+        20.315433502197266,
+        44.249385833740234
+      ]
+    },
+    {
+      "subject": 134,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        4
+      ],
+      "selectedYawDeg": [
+        -33.88425064086914,
+        -7.437931060791016,
+        -0.620969295501709,
+        7.689830303192139,
+        39.06582260131836
+      ]
+    },
+    {
+      "subject": 135,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -34.22261047363281,
+        -18.700881958007812,
+        0.6539189219474792,
+        18.124446868896484,
+        42.96427536010742
+      ]
+    },
+    {
+      "subject": 136,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -58.61198425292969,
+        -25.785701751708984,
+        -13.160859107971191,
+        19.310867309570312,
+        27.235010147094727
+      ]
+    },
+    {
+      "subject": 137,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -20.790700912475586,
+        -1.2228187322616577,
+        14.879385948181152,
+        44.81119155883789
+      ]
+    },
+    {
+      "subject": 138,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -50.70573043823242,
+        -41.835182189941406,
+        -8.014228820800781,
+        12.545429229736328,
+        44.60968017578125
+      ]
+    },
+    {
+      "subject": 139,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -69.98338317871094,
+        -31.869260787963867,
+        -0.501107394695282,
+        13.534364700317383,
+        49.203487396240234
+      ]
+    },
+    {
+      "subject": 140,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -63.8917236328125,
+        -21.287254333496094,
+        -1.8568413257598877,
+        13.23846435546875,
+        67.34661865234375
+      ]
+    },
+    {
+      "subject": 141,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -41.83523178100586,
+        -19.134031295776367,
+        1.3239909410476685,
+        19.744014739990234,
+        50.9216194152832
+      ]
+    },
+    {
+      "subject": 142,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.73556900024414,
+        -28.14402198791504,
+        -4.876833438873291,
+        6.464111328125,
+        41.60771942138672
+      ]
+    },
+    {
+      "subject": 144,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -47.57786178588867,
+        -26.734750747680664,
+        -8.575618743896484,
+        30.690847396850586,
+        34.2252082824707
+      ]
+    },
+    {
+      "subject": 145,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -47.33419418334961,
+        -31.31122398376465,
+        -1.1911065578460693,
+        34.40689468383789,
+        46.30609893798828
+      ]
+    },
+    {
+      "subject": 146,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -56.61008834838867,
+        -20.933429718017578,
+        10.722853660583496,
+        26.26675033569336,
+        47.823036193847656
+      ]
+    },
+    {
+      "subject": 148,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -56.16836929321289,
+        -19.736452102661133,
+        -10.956483840942383,
+        15.908294677734375,
+        38.862667083740234
+      ]
+    },
+    {
+      "subject": 149,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -33.11122512817383,
+        -9.796283721923828,
+        -2.4129092693328857,
+        25.373729705810547,
+        32.32732009887695
+      ]
+    },
+    {
+      "subject": 150,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -36.90736389160156,
+        -5.282360076904297,
+        -1.3624871969223022,
+        37.54128646850586,
+        39.52483367919922
+      ]
+    },
+    {
+      "subject": 151,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -36.01249694824219,
+        -16.7603759765625,
+        1.8838374614715576,
+        7.5807881355285645,
+        36.619384765625
+      ]
+    },
+    {
+      "subject": 152,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -51.85857391357422,
+        -10.137297630310059,
+        -2.0227067470550537,
+        32.89570236206055,
+        45.94179916381836
+      ]
+    },
+    {
+      "subject": 153,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -65.95278930664062,
+        -8.590513229370117,
+        -4.924951553344727,
+        31.986766815185547,
+        48.089447021484375
+      ]
+    },
+    {
+      "subject": 154,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -39.17466354370117,
+        -2.3733174800872803,
+        3.2624001502990723,
+        22.293506622314453,
+        29.354389190673828
+      ]
+    },
+    {
+      "subject": 155,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -42.64321517944336,
+        -7.854197025299072,
+        -2.896238088607788,
+        11.176817893981934,
+        33.81747817993164
+      ]
+    },
+    {
+      "subject": 156,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        2,
+        8,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -6.43844747543335,
+        9.76143741607666,
+        15.636667251586914,
+        38.187747955322266
+      ]
+    },
+    {
+      "subject": 157,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -40.96946716308594,
+        -5.435516357421875,
+        -2.205855131149292,
+        15.430827140808105,
+        42.97029113769531
+      ]
+    },
+    {
+      "subject": 158,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -48.190128326416016,
+        -30.85524559020996,
+        -16.0446720123291,
+        9.718672752380371,
+        27.790576934814453
+      ]
+    },
+    {
+      "subject": 159,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        4
+      ],
+      "selectedYawDeg": [
+        -59.53496551513672,
+        -32.88383865356445,
+        -7.505117416381836,
+        7.724159240722656,
+        50.98870849609375
+      ]
+    },
+    {
+      "subject": 160,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -70.73362731933594,
+        -21.03856086730957,
+        5.011133670806885,
+        26.984458923339844,
+        46.41741180419922
+      ]
+    },
+    {
+      "subject": 162,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        3,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -15.771273612976074,
+        14.346879005432129,
+        15.330945014953613,
+        50.127281188964844
+      ]
+    },
+    {
+      "subject": 163,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -73.3249282836914,
+        -22.988569259643555,
+        -7.4953932762146,
+        13.392658233642578,
+        54.37677001953125
+      ]
+    },
+    {
+      "subject": 164,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        2,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -3.6015915870666504,
+        12.28260326385498,
+        27.001798629760742,
+        65.31856536865234
+      ]
+    },
+    {
+      "subject": 165,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -39.263465881347656,
+        -14.833748817443848,
+        15.289796829223633,
+        45.1595573425293,
+        55.669193267822266
+      ]
+    },
+    {
+      "subject": 166,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -35.715816497802734,
+        -5.008855819702148,
+        24.029993057250977,
+        49.78541564941406
+      ]
+    },
+    {
+      "subject": 167,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -24.471426010131836,
+        4.98130464553833,
+        26.61617088317871,
+        42.66780471801758
+      ]
+    },
+    {
+      "subject": 168,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -24.218544006347656,
+        -15.139373779296875,
+        -1.577845573425293,
+        29.5811767578125,
+        39.571781158447266
+      ]
+    },
+    {
+      "subject": 169,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -48.561431884765625,
+        -30.30664825439453,
+        -13.22279167175293,
+        8.364069938659668,
+        40.122798919677734
+      ]
+    },
+    {
+      "subject": 170,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.92356491088867,
+        -18.084627151489258,
+        -1.0272611379623413,
+        18.70188331604004,
+        29.680091857910156
+      ]
+    },
+    {
+      "subject": 171,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -5.388646125793457,
+        -3.4837965965270996,
+        13.229155540466309,
+        44.86878967285156
+      ]
+    },
+    {
+      "subject": 172,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -49.950469970703125,
+        -19.539196014404297,
+        10.439311981201172,
+        27.102092742919922,
+        46.81306838989258
+      ]
+    },
+    {
+      "subject": 173,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -63.85612487792969,
+        -5.796497821807861,
+        17.227340698242188,
+        23.38869857788086,
+        51.50503921508789
+      ]
+    },
+    {
+      "subject": 174,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -15.963166236877441,
+        -6.1545257568359375,
+        6.950861930847168,
+        62.89280700683594
+      ]
+    },
+    {
+      "subject": 176,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -74.17667388916016,
+        -12.27384090423584,
+        -5.395841598510742,
+        8.455127716064453,
+        34.13479232788086
+      ]
+    },
+    {
+      "subject": 177,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -66.56942749023438,
+        -18.658140182495117,
+        0.12867698073387146,
+        12.268515586853027,
+        44.30095672607422
+      ]
+    },
+    {
+      "subject": 178,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -34.10563659667969,
+        -27.272424697875977,
+        -11.9049654006958,
+        6.9457478523254395,
+        47.598175048828125
+      ]
+    },
+    {
+      "subject": 179,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -67.54014587402344,
+        -27.387670516967773,
+        -9.013368606567383,
+        19.20962142944336,
+        37.34864044189453
+      ]
+    },
+    {
+      "subject": 180,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -29.40499496459961,
+        -16.668777465820312,
+        3.8594977855682373,
+        41.00191116333008,
+        48.701637268066406
+      ]
+    },
+    {
+      "subject": 181,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -33.581199645996094,
+        -6.873956203460693,
+        -3.0052785873413086,
+        7.884738445281982,
+        39.68461990356445
+      ]
+    },
+    {
+      "subject": 182,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -11.519899368286133,
+        -4.181335926055908,
+        19.95229148864746,
+        44.04132080078125
+      ]
+    },
+    {
+      "subject": 183,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -35.33609390258789,
+        -27.96074867248535,
+        -2.5419435501098633,
+        11.474560737609863,
+        45.524635314941406
+      ]
+    },
+    {
+      "subject": 184,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -70.66529083251953,
+        -11.320377349853516,
+        -3.630082130432129,
+        33.14341354370117,
+        37.477195739746094
+      ]
+    },
+    {
+      "subject": 185,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -50.75305938720703,
+        -19.01592254638672,
+        4.801452159881592,
+        37.05744171142578,
+        41.60956573486328
+      ]
+    },
+    {
+      "subject": 186,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -51.53657913208008,
+        -5.4494948387146,
+        -1.8555618524551392,
+        23.866371154785156,
+        40.91762924194336
+      ]
+    },
+    {
+      "subject": 187,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -30.7347469329834,
+        -4.41360330581665,
+        8.859747886657715,
+        42.35661697387695
+      ]
+    },
+    {
+      "subject": 188,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -67.75325775146484,
+        -24.453086853027344,
+        -12.63454532623291,
+        1.1186549663543701,
+        27.186464309692383
+      ]
+    },
+    {
+      "subject": 189,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -22.54250717163086,
+        -12.437596321105957,
+        11.748648643493652,
+        51.1822624206543
+      ]
+    },
+    {
+      "subject": 190,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        6,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -33.3092155456543,
+        -24.649389266967773,
+        -5.491235256195068,
+        11.280355453491211,
+        59.11469650268555
+      ]
+    },
+    {
+      "subject": 191,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -40.513980865478516,
+        -37.24738311767578,
+        -7.305565357208252,
+        27.412185668945312,
+        54.17372131347656
+      ]
+    },
+    {
+      "subject": 192,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -61.18663787841797,
+        -33.12326431274414,
+        -0.9303234219551086,
+        31.328327178955078,
+        44.12797164916992
+      ]
+    },
+    {
+      "subject": 193,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        1,
+        0,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -30.80927085876465,
+        -30.436941146850586,
+        4.322460651397705,
+        26.095693588256836,
+        54.90294647216797
+      ]
+    },
+    {
+      "subject": 194,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -45.21172332763672,
+        -22.565319061279297,
+        3.344076633453369,
+        13.401359558105469,
+        53.27904510498047
+      ]
+    },
+    {
+      "subject": 195,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -11.405874252319336,
+        10.06734561920166,
+        42.485015869140625,
+        52.4647216796875
+      ]
+    },
+    {
+      "subject": 196,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -66.4134292602539,
+        -20.868640899658203,
+        0.5732264518737793,
+        32.52155685424805,
+        59.666927337646484
+      ]
+    },
+    {
+      "subject": 197,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -35.63872528076172,
+        -15.987528800964355,
+        3.645871162414551,
+        11.884286880493164,
+        34.951045989990234
+      ]
+    },
+    {
+      "subject": 198,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -37.26618194580078,
+        -4.678648948669434,
+        34.24614715576172,
+        47.73634338378906
+      ]
+    },
+    {
+      "subject": 199,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -29.42051887512207,
+        -7.51796293258667,
+        -4.069549083709717,
+        11.778423309326172,
+        42.56073760986328
+      ]
+    },
+    {
+      "subject": 200,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -64.38504028320312,
+        -7.9212327003479,
+        -1.6687592267990112,
+        30.41303062438965,
+        39.333351135253906
+      ]
+    },
+    {
+      "subject": 201,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -54.70765686035156,
+        -0.9612237215042114,
+        5.173608779907227,
+        19.490652084350586,
+        61.33175277709961
+      ]
+    },
+    {
+      "subject": 202,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -53.17770767211914,
+        -27.082611083984375,
+        -4.441626071929932,
+        21.570171356201172,
+        44.04566955566406
+      ]
+    },
+    {
+      "subject": 203,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -33.25108337402344,
+        -10.799396514892578,
+        -2.703164577484131,
+        13.082321166992188,
+        47.45100402832031
+      ]
+    },
+    {
+      "subject": 204,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -44.22739791870117,
+        -14.407464027404785,
+        0.4730236530303955,
+        12.14769458770752,
+        44.6149787902832
+      ]
+    },
+    {
+      "subject": 205,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -55.596717834472656,
+        -24.01046371459961,
+        -9.228606224060059,
+        22.043649673461914,
+        41.86998748779297
+      ]
+    },
+    {
+      "subject": 206,
+      "detectedDistinctPhotos": 5,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -31.853317260742188,
+        -28.240718841552734,
+        -3.943286895751953,
+        6.211223602294922,
+        55.204505920410156
+      ]
+    },
+    {
+      "subject": 207,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -19.897510528564453,
+        -2.33034086227417,
+        13.698208808898926,
+        62.75990676879883
+      ]
+    },
+    {
+      "subject": 208,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        9,
+        3
+      ],
+      "selectedYawDeg": [
+        -40.78561782836914,
+        -25.089357376098633,
+        6.053448677062988,
+        31.594261169433594,
+        32.27193069458008
+      ]
+    },
+    {
+      "subject": 209,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -67.18492889404297,
+        -20.49714469909668,
+        -5.171982288360596,
+        11.184711456298828,
+        51.01893615722656
+      ]
+    },
+    {
+      "subject": 210,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -49.44258499145508,
+        -35.241580963134766,
+        -13.856679916381836,
+        4.2123942375183105,
+        39.82427978515625
+      ]
+    },
+    {
+      "subject": 211,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -13.872408866882324,
+        -0.6951909065246582,
+        20.156566619873047,
+        45.18592834472656
+      ]
+    },
+    {
+      "subject": 212,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -42.23146438598633,
+        -9.381499290466309,
+        -2.3343610763549805,
+        31.00163459777832,
+        53.645591735839844
+      ]
+    },
+    {
+      "subject": 213,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -6.104987144470215,
+        0.9720228314399719,
+        13.26341438293457,
+        56.92954635620117
+      ]
+    },
+    {
+      "subject": 215,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -22.86960220336914,
+        -5.985097885131836,
+        18.186687469482422,
+        50.9272575378418
+      ]
+    },
+    {
+      "subject": 216,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -43.44365310668945,
+        -6.7561421394348145,
+        -4.563643932342529,
+        22.45486068725586,
+        30.278888702392578
+      ]
+    },
+    {
+      "subject": 217,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -74.69090270996094,
+        -19.713985443115234,
+        -1.3002275228500366,
+        32.59400939941406,
+        50.09596252441406
+      ]
+    },
+    {
+      "subject": 218,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -46.54694366455078,
+        -5.983965873718262,
+        -1.9607551097869873,
+        14.776093482971191,
+        50.29933547973633
+      ]
+    },
+    {
+      "subject": 219,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -58.50399398803711,
+        -22.849506378173828,
+        3.242192506790161,
+        39.14106750488281,
+        43.38203811645508
+      ]
+    },
+    {
+      "subject": 220,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -23.04894256591797,
+        0.44293904304504395,
+        37.74515151977539,
+        56.453575134277344
+      ]
+    },
+    {
+      "subject": 221,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -32.81935119628906,
+        -16.779207229614258,
+        7.629306316375732,
+        22.67144775390625,
+        33.26869201660156
+      ]
+    },
+    {
+      "subject": 222,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -36.25246047973633,
+        -19.749004364013672,
+        -3.660245656967163,
+        11.754020690917969,
+        48.872371673583984
+      ]
+    },
+    {
+      "subject": 223,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        1,
+        7,
+        8,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -21.051959991455078,
+        -13.016265869140625,
+        2.7483441829681396,
+        24.9442195892334
+      ]
+    },
+    {
+      "subject": 224,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -37.3408317565918,
+        -9.092759132385254,
+        12.941219329833984,
+        15.480936050415039,
+        49.15829086303711
+      ]
+    },
+    {
+      "subject": 225,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -71.00641632080078,
+        -7.56117057800293,
+        -1.9759929180145264,
+        9.641807556152344,
+        39.45539093017578
+      ]
+    },
+    {
+      "subject": 227,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -46.786006927490234,
+        -28.345827102661133,
+        -5.10490608215332,
+        8.792617797851562,
+        44.461666107177734
+      ]
+    },
+    {
+      "subject": 228,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -38.44544219970703,
+        -33.692481994628906,
+        0.903596818447113,
+        17.431631088256836,
+        57.256744384765625
+      ]
+    },
+    {
+      "subject": 229,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -41.096317291259766,
+        -15.168490409851074,
+        -3.5406670570373535,
+        28.73054313659668,
+        50.376747131347656
+      ]
+    },
+    {
+      "subject": 230,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -44.23533248901367,
+        -17.42886734008789,
+        0.5165359973907471,
+        34.11486053466797,
+        56.70756149291992
+      ]
+    },
+    {
+      "subject": 231,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -35.629676818847656,
+        -20.545589447021484,
+        1.4087049961090088,
+        12.056143760681152,
+        54.34149932861328
+      ]
+    },
+    {
+      "subject": 232,
+      "detectedDistinctPhotos": 9,
+      "selectedViews": [
+        6,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -28.85276985168457,
+        -6.174528121948242,
+        20.753366470336914,
+        45.747798919677734
+      ]
+    },
+    {
+      "subject": 233,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -38.72303771972656,
+        -22.38117790222168,
+        -6.075182914733887,
+        8.613471031188965,
+        43.371360778808594
+      ]
+    },
+    {
+      "subject": 234,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "selectedYawDeg": [
+        -59.59230041503906,
+        -37.53774642944336,
+        -5.412166595458984,
+        10.244109153747559,
+        43.54901885986328
+      ]
+    },
+    {
+      "subject": 235,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        1,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -44.58849334716797,
+        -11.195012092590332,
+        10.191563606262207,
+        42.59270095825195,
+        64.8718032836914
+      ]
+    },
+    {
+      "subject": 236,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        4
+      ],
+      "selectedYawDeg": [
+        -48.98409652709961,
+        -10.278030395507812,
+        -2.8229928016662598,
+        26.089767456054688,
+        47.53388214111328
+      ]
+    },
+    {
+      "subject": 237,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -66.60258483886719,
+        -8.128395080566406,
+        -4.704854488372803,
+        21.55835723876953,
+        38.55820083618164
+      ]
+    },
+    {
+      "subject": 238,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        8,
+        3
+      ],
+      "selectedYawDeg": [
+        -75.0,
+        -7.778876781463623,
+        -2.042631149291992,
+        6.156702995300293,
+        43.77774429321289
+      ]
+    },
+    {
+      "subject": 239,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        2,
+        7,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -46.52926254272461,
+        -1.2414973974227905,
+        -0.578490674495697,
+        28.512928009033203,
+        49.69370651245117
+      ]
+    },
+    {
+      "subject": 240,
+      "detectedDistinctPhotos": 6,
+      "selectedViews": [
+        0,
+        1,
+        8,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -73.77342987060547,
+        -31.838403701782227,
+        9.635034561157227,
+        38.052574157714844,
+        55.606327056884766
+      ]
+    },
+    {
+      "subject": 241,
+      "detectedDistinctPhotos": 7,
+      "selectedViews": [
+        0,
+        7,
+        2,
+        3,
+        9
+      ],
+      "selectedYawDeg": [
+        -39.41592788696289,
+        -5.631016731262207,
+        0.3819226622581482,
+        38.6141471862793,
+        60.46711730957031
+      ]
+    },
+    {
+      "subject": 242,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        6,
+        0,
+        2,
+        8,
+        4
+      ],
+      "selectedYawDeg": [
+        -60.30670166015625,
+        -8.263932228088379,
+        5.843446731567383,
+        11.710302352905273,
+        58.55341720581055
+      ]
+    },
+    {
+      "subject": 243,
+      "detectedDistinctPhotos": 8,
+      "selectedViews": [
+        0,
+        7,
+        8,
+        9,
+        4
+      ],
+      "selectedYawDeg": [
+        -36.74837875366211,
+        -8.591514587402344,
+        11.459887504577637,
+        12.471898078918457,
+        43.805965423583984
+      ]
+    }
+  ],
+  "subjectResults": [
+    {
+      "subject": 1,
+      "meanPairwiseDegrees": {
+        "raw": 34.184439602235265,
+        "canonical": 62.713084153284875,
+        "shuffledRotation": 51.989178832619835
+      },
+      "canonicalMinusShuffledDegrees": 10.72390532066504,
+      "canonicalMinusRawDegrees": 28.52864455104961,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 2,
+      "meanPairwiseDegrees": {
+        "raw": 41.32015989505908,
+        "canonical": 66.97988503234455,
+        "shuffledRotation": 59.1082989930587
+      },
+      "canonicalMinusShuffledDegrees": 7.871586039285852,
+      "canonicalMinusRawDegrees": 25.659725137285477,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 3,
+      "meanPairwiseDegrees": {
+        "raw": 36.9350528611635,
+        "canonical": 63.9435881438529,
+        "shuffledRotation": 58.34025961429008
+      },
+      "canonicalMinusShuffledDegrees": 5.603328529562816,
+      "canonicalMinusRawDegrees": 27.0085352826894,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 4,
+      "meanPairwiseDegrees": {
+        "raw": 39.37424538425415,
+        "canonical": 71.64678918344438,
+        "shuffledRotation": 57.93999428446472
+      },
+      "canonicalMinusShuffledDegrees": 13.706794898979666,
+      "canonicalMinusRawDegrees": 32.27254379919023,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 5,
+      "meanPairwiseDegrees": {
+        "raw": 42.11622715589667,
+        "canonical": 71.35278420783077,
+        "shuffledRotation": 69.38691017996777
+      },
+      "canonicalMinusShuffledDegrees": 1.965874027862995,
+      "canonicalMinusRawDegrees": 29.2365570519341,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 6,
+      "meanPairwiseDegrees": {
+        "raw": 40.87426343477247,
+        "canonical": 73.10936781469405,
+        "shuffledRotation": 60.3567271775564
+      },
+      "canonicalMinusShuffledDegrees": 12.752640637137652,
+      "canonicalMinusRawDegrees": 32.23510437992158,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 7,
+      "meanPairwiseDegrees": {
+        "raw": 41.640687791812354,
+        "canonical": 61.757014362661344,
+        "shuffledRotation": 62.292852923442844
+      },
+      "canonicalMinusShuffledDegrees": -0.5358385607814995,
+      "canonicalMinusRawDegrees": 20.11632657084899,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 8,
+      "meanPairwiseDegrees": {
+        "raw": 47.9783246493563,
+        "canonical": 67.18522094309785,
+        "shuffledRotation": 70.59308504041252
+      },
+      "canonicalMinusShuffledDegrees": -3.407864097314672,
+      "canonicalMinusRawDegrees": 19.206896293741544,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 9,
+      "meanPairwiseDegrees": {
+        "raw": 39.04592724214893,
+        "canonical": 63.12044014712408,
+        "shuffledRotation": 54.98275098973973
+      },
+      "canonicalMinusShuffledDegrees": 8.13768915738435,
+      "canonicalMinusRawDegrees": 24.07451290497515,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 10,
+      "meanPairwiseDegrees": {
+        "raw": 42.96242400353513,
+        "canonical": 69.5759584097635,
+        "shuffledRotation": 62.723279661555026
+      },
+      "canonicalMinusShuffledDegrees": 6.852678748208476,
+      "canonicalMinusRawDegrees": 26.613534406228368,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 11,
+      "meanPairwiseDegrees": {
+        "raw": 36.001526690414416,
+        "canonical": 64.03506980131638,
+        "shuffledRotation": 52.301965885792356
+      },
+      "canonicalMinusShuffledDegrees": 11.733103915524026,
+      "canonicalMinusRawDegrees": 28.033543110901967,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 12,
+      "meanPairwiseDegrees": {
+        "raw": 40.32085226461039,
+        "canonical": 72.09636344791329,
+        "shuffledRotation": 60.99862764758941
+      },
+      "canonicalMinusShuffledDegrees": 11.097735800323882,
+      "canonicalMinusRawDegrees": 31.775511183302903,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 13,
+      "meanPairwiseDegrees": {
+        "raw": 36.660526034264656,
+        "canonical": 64.40592594162584,
+        "shuffledRotation": 50.06107202909296
+      },
+      "canonicalMinusShuffledDegrees": 14.344853912532876,
+      "canonicalMinusRawDegrees": 27.745399907361183,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 15,
+      "meanPairwiseDegrees": {
+        "raw": 43.71715596544352,
+        "canonical": 69.2402778718704,
+        "shuffledRotation": 59.116592172470334
+      },
+      "canonicalMinusShuffledDegrees": 10.12368569940007,
+      "canonicalMinusRawDegrees": 25.523121906426887,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 16,
+      "meanPairwiseDegrees": {
+        "raw": 35.844504926113885,
+        "canonical": 60.713679902544925,
+        "shuffledRotation": 55.54028099574721
+      },
+      "canonicalMinusShuffledDegrees": 5.173398906797715,
+      "canonicalMinusRawDegrees": 24.86917497643104,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 17,
+      "meanPairwiseDegrees": {
+        "raw": 45.323461542233915,
+        "canonical": 71.73342506382625,
+        "shuffledRotation": 62.14243569735419
+      },
+      "canonicalMinusShuffledDegrees": 9.590989366472058,
+      "canonicalMinusRawDegrees": 26.40996352159233,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 18,
+      "meanPairwiseDegrees": {
+        "raw": 39.337181966764135,
+        "canonical": 72.3422051116232,
+        "shuffledRotation": 63.054585050843265
+      },
+      "canonicalMinusShuffledDegrees": 9.287620060779936,
+      "canonicalMinusRawDegrees": 33.00502314485907,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 19,
+      "meanPairwiseDegrees": {
+        "raw": 36.82121051581639,
+        "canonical": 64.73148106505991,
+        "shuffledRotation": 49.80501022461489
+      },
+      "canonicalMinusShuffledDegrees": 14.92647084044502,
+      "canonicalMinusRawDegrees": 27.91027054924352,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 20,
+      "meanPairwiseDegrees": {
+        "raw": 46.19072287074228,
+        "canonical": 72.65712856433488,
+        "shuffledRotation": 62.57566922455386
+      },
+      "canonicalMinusShuffledDegrees": 10.08145933978102,
+      "canonicalMinusRawDegrees": 26.466405693592606,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 21,
+      "meanPairwiseDegrees": {
+        "raw": 41.080700655613626,
+        "canonical": 67.71851775505303,
+        "shuffledRotation": 53.361401796525215
+      },
+      "canonicalMinusShuffledDegrees": 14.357115958527814,
+      "canonicalMinusRawDegrees": 26.637817099439403,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 22,
+      "meanPairwiseDegrees": {
+        "raw": 34.54699294702657,
+        "canonical": 55.096174995222256,
+        "shuffledRotation": 42.03532984819009
+      },
+      "canonicalMinusShuffledDegrees": 13.060845147032168,
+      "canonicalMinusRawDegrees": 20.54918204819569,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 23,
+      "meanPairwiseDegrees": {
+        "raw": 38.49437549845244,
+        "canonical": 65.9564840279526,
+        "shuffledRotation": 55.79557129477505
+      },
+      "canonicalMinusShuffledDegrees": 10.160912733177547,
+      "canonicalMinusRawDegrees": 27.462108529500156,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 24,
+      "meanPairwiseDegrees": {
+        "raw": 39.519797831567985,
+        "canonical": 67.88141209511674,
+        "shuffledRotation": 57.827776428547374
+      },
+      "canonicalMinusShuffledDegrees": 10.05363566656937,
+      "canonicalMinusRawDegrees": 28.36161426354876,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 25,
+      "meanPairwiseDegrees": {
+        "raw": 41.15239146782504,
+        "canonical": 70.76167205640152,
+        "shuffledRotation": 60.650629732889186
+      },
+      "canonicalMinusShuffledDegrees": 10.111042323512336,
+      "canonicalMinusRawDegrees": 29.609280588576482,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 26,
+      "meanPairwiseDegrees": {
+        "raw": 34.33887586965247,
+        "canonical": 60.92215949165004,
+        "shuffledRotation": 51.39718262349773
+      },
+      "canonicalMinusShuffledDegrees": 9.524976868152315,
+      "canonicalMinusRawDegrees": 26.583283621997573,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 27,
+      "meanPairwiseDegrees": {
+        "raw": 39.703507649787525,
+        "canonical": 66.1669099638938,
+        "shuffledRotation": 65.04096423434109
+      },
+      "canonicalMinusShuffledDegrees": 1.1259457295527113,
+      "canonicalMinusRawDegrees": 26.463402314106276,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 28,
+      "meanPairwiseDegrees": {
+        "raw": 39.302841238609865,
+        "canonical": 72.60029182515564,
+        "shuffledRotation": 55.851940625556225
+      },
+      "canonicalMinusShuffledDegrees": 16.748351199599412,
+      "canonicalMinusRawDegrees": 33.29745058654577,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 29,
+      "meanPairwiseDegrees": {
+        "raw": 43.23930167320226,
+        "canonical": 68.33238246841555,
+        "shuffledRotation": 67.1116087436449
+      },
+      "canonicalMinusShuffledDegrees": 1.2207737247706518,
+      "canonicalMinusRawDegrees": 25.093080795213282,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 30,
+      "meanPairwiseDegrees": {
+        "raw": 41.63009965287488,
+        "canonical": 72.1969205770838,
+        "shuffledRotation": 64.278245337601
+      },
+      "canonicalMinusShuffledDegrees": 7.918675239482795,
+      "canonicalMinusRawDegrees": 30.56682092420892,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 31,
+      "meanPairwiseDegrees": {
+        "raw": 37.09479624602101,
+        "canonical": 57.89914950288562,
+        "shuffledRotation": 51.53753706153689
+      },
+      "canonicalMinusShuffledDegrees": 6.361612441348733,
+      "canonicalMinusRawDegrees": 20.80435325686461,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 32,
+      "meanPairwiseDegrees": {
+        "raw": 39.4669166181324,
+        "canonical": 68.22750357182085,
+        "shuffledRotation": 58.89899766809488
+      },
+      "canonicalMinusShuffledDegrees": 9.328505903725969,
+      "canonicalMinusRawDegrees": 28.760586953688446,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 34,
+      "meanPairwiseDegrees": {
+        "raw": 41.1474815796811,
+        "canonical": 74.8668868221458,
+        "shuffledRotation": 61.95712371897944
+      },
+      "canonicalMinusShuffledDegrees": 12.909763103166362,
+      "canonicalMinusRawDegrees": 33.7194052424647,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 35,
+      "meanPairwiseDegrees": {
+        "raw": 36.663356308784216,
+        "canonical": 64.16267492688135,
+        "shuffledRotation": 55.86149573747796
+      },
+      "canonicalMinusShuffledDegrees": 8.301179189403392,
+      "canonicalMinusRawDegrees": 27.499318618097135,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 36,
+      "meanPairwiseDegrees": {
+        "raw": 34.09036554506424,
+        "canonical": 66.48363349229207,
+        "shuffledRotation": 51.89189712813298
+      },
+      "canonicalMinusShuffledDegrees": 14.59173636415909,
+      "canonicalMinusRawDegrees": 32.393267947227834,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 37,
+      "meanPairwiseDegrees": {
+        "raw": 45.61533077323601,
+        "canonical": 67.24488413977903,
+        "shuffledRotation": 63.307697049595006
+      },
+      "canonicalMinusShuffledDegrees": 3.9371870901840254,
+      "canonicalMinusRawDegrees": 21.62955336654302,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 38,
+      "meanPairwiseDegrees": {
+        "raw": 42.47307680506651,
+        "canonical": 72.20241202249177,
+        "shuffledRotation": 57.75612572027145
+      },
+      "canonicalMinusShuffledDegrees": 14.446286302220322,
+      "canonicalMinusRawDegrees": 29.72933521742526,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 39,
+      "meanPairwiseDegrees": {
+        "raw": 39.3847613522271,
+        "canonical": 69.57350648588701,
+        "shuffledRotation": 56.33024841244965
+      },
+      "canonicalMinusShuffledDegrees": 13.24325807343736,
+      "canonicalMinusRawDegrees": 30.188745133659907,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 40,
+      "meanPairwiseDegrees": {
+        "raw": 38.8385967723062,
+        "canonical": 71.0365749642448,
+        "shuffledRotation": 61.62753794047787
+      },
+      "canonicalMinusShuffledDegrees": 9.409037023766935,
+      "canonicalMinusRawDegrees": 32.19797819193861,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 41,
+      "meanPairwiseDegrees": {
+        "raw": 41.29077927901643,
+        "canonical": 66.50953796757223,
+        "shuffledRotation": 61.795586741128545
+      },
+      "canonicalMinusShuffledDegrees": 4.713951226443683,
+      "canonicalMinusRawDegrees": 25.218758688555802,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 42,
+      "meanPairwiseDegrees": {
+        "raw": 42.09944998572102,
+        "canonical": 69.75508010334997,
+        "shuffledRotation": 58.74430150184922
+      },
+      "canonicalMinusShuffledDegrees": 11.010778601500746,
+      "canonicalMinusRawDegrees": 27.655630117628945,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 43,
+      "meanPairwiseDegrees": {
+        "raw": 40.39650530845417,
+        "canonical": 66.41635758513816,
+        "shuffledRotation": 57.13779593975795
+      },
+      "canonicalMinusShuffledDegrees": 9.278561645380208,
+      "canonicalMinusRawDegrees": 26.01985227668399,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 44,
+      "meanPairwiseDegrees": {
+        "raw": 42.8994274529992,
+        "canonical": 71.98145825170124,
+        "shuffledRotation": 65.22909636292934
+      },
+      "canonicalMinusShuffledDegrees": 6.752361888771901,
+      "canonicalMinusRawDegrees": 29.082030798702043,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 45,
+      "meanPairwiseDegrees": {
+        "raw": 39.7266463541524,
+        "canonical": 73.11684355765665,
+        "shuffledRotation": 61.03560453849684
+      },
+      "canonicalMinusShuffledDegrees": 12.08123901915981,
+      "canonicalMinusRawDegrees": 33.39019720350425,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 46,
+      "meanPairwiseDegrees": {
+        "raw": 36.65397454685596,
+        "canonical": 62.27955576973767,
+        "shuffledRotation": 56.061219692437064
+      },
+      "canonicalMinusShuffledDegrees": 6.218336077300606,
+      "canonicalMinusRawDegrees": 25.625581222881706,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 47,
+      "meanPairwiseDegrees": {
+        "raw": 40.24851621760142,
+        "canonical": 72.0108268264443,
+        "shuffledRotation": 57.71674180629191
+      },
+      "canonicalMinusShuffledDegrees": 14.294085020152394,
+      "canonicalMinusRawDegrees": 31.76231060884288,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 48,
+      "meanPairwiseDegrees": {
+        "raw": 43.23324770134892,
+        "canonical": 64.11821526024124,
+        "shuffledRotation": 56.682743378644986
+      },
+      "canonicalMinusShuffledDegrees": 7.435471881596257,
+      "canonicalMinusRawDegrees": 20.88496755889232,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 49,
+      "meanPairwiseDegrees": {
+        "raw": 39.20271132579427,
+        "canonical": 69.64509134628386,
+        "shuffledRotation": 55.446223166265995
+      },
+      "canonicalMinusShuffledDegrees": 14.198868180017868,
+      "canonicalMinusRawDegrees": 30.442380020489594,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 50,
+      "meanPairwiseDegrees": {
+        "raw": 39.30836143302544,
+        "canonical": 68.65916069258178,
+        "shuffledRotation": 55.681859826840366
+      },
+      "canonicalMinusShuffledDegrees": 12.977300865741412,
+      "canonicalMinusRawDegrees": 29.35079925955634,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 51,
+      "meanPairwiseDegrees": {
+        "raw": 36.30161658643978,
+        "canonical": 60.37013132340023,
+        "shuffledRotation": 46.76223902342091
+      },
+      "canonicalMinusShuffledDegrees": 13.60789229997932,
+      "canonicalMinusRawDegrees": 24.068514736960452,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 52,
+      "meanPairwiseDegrees": {
+        "raw": 37.48594695908216,
+        "canonical": 61.45845747660083,
+        "shuffledRotation": 53.78948032435685
+      },
+      "canonicalMinusShuffledDegrees": 7.668977152243976,
+      "canonicalMinusRawDegrees": 23.972510517518664,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 53,
+      "meanPairwiseDegrees": {
+        "raw": 35.54317558050427,
+        "canonical": 63.30273039166004,
+        "shuffledRotation": 52.76629195528005
+      },
+      "canonicalMinusShuffledDegrees": 10.536438436379989,
+      "canonicalMinusRawDegrees": 27.759554811155773,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 54,
+      "meanPairwiseDegrees": {
+        "raw": 38.0888626614681,
+        "canonical": 67.0627073891587,
+        "shuffledRotation": 56.52014890008635
+      },
+      "canonicalMinusShuffledDegrees": 10.542558489072356,
+      "canonicalMinusRawDegrees": 28.973844727690604,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 55,
+      "meanPairwiseDegrees": {
+        "raw": 36.092725644893136,
+        "canonical": 67.70769418059339,
+        "shuffledRotation": 53.79200087455056
+      },
+      "canonicalMinusShuffledDegrees": 13.915693306042833,
+      "canonicalMinusRawDegrees": 31.614968535700257,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 56,
+      "meanPairwiseDegrees": {
+        "raw": 42.22889519915068,
+        "canonical": 69.87709104720305,
+        "shuffledRotation": 57.93630570212214
+      },
+      "canonicalMinusShuffledDegrees": 11.940785345080911,
+      "canonicalMinusRawDegrees": 27.648195848052374,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 57,
+      "meanPairwiseDegrees": {
+        "raw": 35.1401363876685,
+        "canonical": 63.231436524893844,
+        "shuffledRotation": 58.693715298002914
+      },
+      "canonicalMinusShuffledDegrees": 4.53772122689093,
+      "canonicalMinusRawDegrees": 28.091300137225346,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 58,
+      "meanPairwiseDegrees": {
+        "raw": 40.93190178718781,
+        "canonical": 63.66220811059503,
+        "shuffledRotation": 57.15892786332997
+      },
+      "canonicalMinusShuffledDegrees": 6.50328024726506,
+      "canonicalMinusRawDegrees": 22.73030632340722,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 59,
+      "meanPairwiseDegrees": {
+        "raw": 34.28280817381733,
+        "canonical": 62.565291390857546,
+        "shuffledRotation": 51.13108397516064
+      },
+      "canonicalMinusShuffledDegrees": 11.434207415696903,
+      "canonicalMinusRawDegrees": 28.282483217040216,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 60,
+      "meanPairwiseDegrees": {
+        "raw": 41.68147932372728,
+        "canonical": 73.1663388115197,
+        "shuffledRotation": 58.965830377609805
+      },
+      "canonicalMinusShuffledDegrees": 14.200508433909889,
+      "canonicalMinusRawDegrees": 31.484859487792413,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 61,
+      "meanPairwiseDegrees": {
+        "raw": 43.84287817821082,
+        "canonical": 76.48243616262232,
+        "shuffledRotation": 63.95525378577016
+      },
+      "canonicalMinusShuffledDegrees": 12.52718237685216,
+      "canonicalMinusRawDegrees": 32.6395579844115,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 62,
+      "meanPairwiseDegrees": {
+        "raw": 41.07449996014552,
+        "canonical": 62.69702609395698,
+        "shuffledRotation": 61.7980877601801
+      },
+      "canonicalMinusShuffledDegrees": 0.8989383337768757,
+      "canonicalMinusRawDegrees": 21.622526133811455,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 63,
+      "meanPairwiseDegrees": {
+        "raw": 36.80845602425497,
+        "canonical": 57.15411285055423,
+        "shuffledRotation": 54.14534242902924
+      },
+      "canonicalMinusShuffledDegrees": 3.0087704215249857,
+      "canonicalMinusRawDegrees": 20.345656826299255,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 64,
+      "meanPairwiseDegrees": {
+        "raw": 41.303866201686816,
+        "canonical": 77.94538494694476,
+        "shuffledRotation": 60.844930731066164
+      },
+      "canonicalMinusShuffledDegrees": 17.100454215878592,
+      "canonicalMinusRawDegrees": 36.64151874525794,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 65,
+      "meanPairwiseDegrees": {
+        "raw": 36.3361082489142,
+        "canonical": 64.5507498091169,
+        "shuffledRotation": 46.01451974836978
+      },
+      "canonicalMinusShuffledDegrees": 18.536230060747116,
+      "canonicalMinusRawDegrees": 28.214641560202693,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 66,
+      "meanPairwiseDegrees": {
+        "raw": 38.01735789834059,
+        "canonical": 65.72924394238096,
+        "shuffledRotation": 57.42438112278993
+      },
+      "canonicalMinusShuffledDegrees": 8.30486281959103,
+      "canonicalMinusRawDegrees": 27.71188604404037,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 67,
+      "meanPairwiseDegrees": {
+        "raw": 41.05248265678891,
+        "canonical": 67.249589632437,
+        "shuffledRotation": 61.154561724428106
+      },
+      "canonicalMinusShuffledDegrees": 6.095027908008888,
+      "canonicalMinusRawDegrees": 26.197106975648083,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 68,
+      "meanPairwiseDegrees": {
+        "raw": 41.39643109421277,
+        "canonical": 73.94280357371548,
+        "shuffledRotation": 63.19919142552432
+      },
+      "canonicalMinusShuffledDegrees": 10.743612148191161,
+      "canonicalMinusRawDegrees": 32.54637247950271,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 69,
+      "meanPairwiseDegrees": {
+        "raw": 44.50809621537758,
+        "canonical": 77.9661572230029,
+        "shuffledRotation": 70.0464433168414
+      },
+      "canonicalMinusShuffledDegrees": 7.9197139061614905,
+      "canonicalMinusRawDegrees": 33.45806100762532,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 70,
+      "meanPairwiseDegrees": {
+        "raw": 39.938071261946796,
+        "canonical": 73.20250718222232,
+        "shuffledRotation": 58.68261873324062
+      },
+      "canonicalMinusShuffledDegrees": 14.519888448981696,
+      "canonicalMinusRawDegrees": 33.264435920275524,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 71,
+      "meanPairwiseDegrees": {
+        "raw": 46.25550050147151,
+        "canonical": 80.85481809319657,
+        "shuffledRotation": 69.7268941807247
+      },
+      "canonicalMinusShuffledDegrees": 11.127923912471871,
+      "canonicalMinusRawDegrees": 34.59931759172506,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 72,
+      "meanPairwiseDegrees": {
+        "raw": 36.901142800023834,
+        "canonical": 67.61533521586486,
+        "shuffledRotation": 63.49486631908038
+      },
+      "canonicalMinusShuffledDegrees": 4.12046889678448,
+      "canonicalMinusRawDegrees": 30.714192415841026,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 73,
+      "meanPairwiseDegrees": {
+        "raw": 39.48368246113974,
+        "canonical": 69.75482949510388,
+        "shuffledRotation": 58.55288881616839
+      },
+      "canonicalMinusShuffledDegrees": 11.201940678935486,
+      "canonicalMinusRawDegrees": 30.271147033964134,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 74,
+      "meanPairwiseDegrees": {
+        "raw": 48.2415960863189,
+        "canonical": 78.09766497713211,
+        "shuffledRotation": 74.34999074130312
+      },
+      "canonicalMinusShuffledDegrees": 3.7476742358289954,
+      "canonicalMinusRawDegrees": 29.856068890813212,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 75,
+      "meanPairwiseDegrees": {
+        "raw": 36.1780218727559,
+        "canonical": 64.0453476795447,
+        "shuffledRotation": 48.736295132221585
+      },
+      "canonicalMinusShuffledDegrees": 15.30905254732312,
+      "canonicalMinusRawDegrees": 27.867325806788806,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 76,
+      "meanPairwiseDegrees": {
+        "raw": 39.77270909167805,
+        "canonical": 62.28879184002718,
+        "shuffledRotation": 58.1716872710813
+      },
+      "canonicalMinusShuffledDegrees": 4.1171045689458765,
+      "canonicalMinusRawDegrees": 22.516082748349127,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 77,
+      "meanPairwiseDegrees": {
+        "raw": 41.22592909034842,
+        "canonical": 64.5823246974611,
+        "shuffledRotation": 54.67214067984037
+      },
+      "canonicalMinusShuffledDegrees": 9.910184017620736,
+      "canonicalMinusRawDegrees": 23.35639560711268,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 78,
+      "meanPairwiseDegrees": {
+        "raw": 44.065163046759764,
+        "canonical": 69.59772635954297,
+        "shuffledRotation": 68.18486404923627
+      },
+      "canonicalMinusShuffledDegrees": 1.412862310306707,
+      "canonicalMinusRawDegrees": 25.53256331278321,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 79,
+      "meanPairwiseDegrees": {
+        "raw": 44.524694697580934,
+        "canonical": 73.37501688356407,
+        "shuffledRotation": 70.15308223765261
+      },
+      "canonicalMinusShuffledDegrees": 3.2219346459114604,
+      "canonicalMinusRawDegrees": 28.85032218598314,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 80,
+      "meanPairwiseDegrees": {
+        "raw": 36.13045992652427,
+        "canonical": 64.39157761320428,
+        "shuffledRotation": 57.274233473256984
+      },
+      "canonicalMinusShuffledDegrees": 7.117344139947292,
+      "canonicalMinusRawDegrees": 28.26111768668001,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 81,
+      "meanPairwiseDegrees": {
+        "raw": 36.0390611064912,
+        "canonical": 56.22014425616815,
+        "shuffledRotation": 54.296247384677045
+      },
+      "canonicalMinusShuffledDegrees": 1.9238968714911024,
+      "canonicalMinusRawDegrees": 20.18108314967695,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 82,
+      "meanPairwiseDegrees": {
+        "raw": 36.4166196853623,
+        "canonical": 66.481196336524,
+        "shuffledRotation": 52.631686555612944
+      },
+      "canonicalMinusShuffledDegrees": 13.849509780911049,
+      "canonicalMinusRawDegrees": 30.064576651161694,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 83,
+      "meanPairwiseDegrees": {
+        "raw": 41.05868197737172,
+        "canonical": 68.51992900445127,
+        "shuffledRotation": 52.60997707500263
+      },
+      "canonicalMinusShuffledDegrees": 15.909951929448638,
+      "canonicalMinusRawDegrees": 27.46124702707955,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 84,
+      "meanPairwiseDegrees": {
+        "raw": 39.79296483448546,
+        "canonical": 60.494506162571255,
+        "shuffledRotation": 60.53113654978954
+      },
+      "canonicalMinusShuffledDegrees": -0.03663038721828116,
+      "canonicalMinusRawDegrees": 20.701541328085796,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 85,
+      "meanPairwiseDegrees": {
+        "raw": 34.701049270848685,
+        "canonical": 62.145146315170734,
+        "shuffledRotation": 53.34623532117573
+      },
+      "canonicalMinusShuffledDegrees": 8.798910993995001,
+      "canonicalMinusRawDegrees": 27.44409704432205,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 86,
+      "meanPairwiseDegrees": {
+        "raw": 41.78266097441589,
+        "canonical": 61.466379061354075,
+        "shuffledRotation": 57.2559313374514
+      },
+      "canonicalMinusShuffledDegrees": 4.210447723902675,
+      "canonicalMinusRawDegrees": 19.683718086938185,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 87,
+      "meanPairwiseDegrees": {
+        "raw": 39.89442781845743,
+        "canonical": 69.9545540541794,
+        "shuffledRotation": 54.6550479826229
+      },
+      "canonicalMinusShuffledDegrees": 15.2995060715565,
+      "canonicalMinusRawDegrees": 30.060126235721967,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 88,
+      "meanPairwiseDegrees": {
+        "raw": 44.31853805439801,
+        "canonical": 72.56504341485949,
+        "shuffledRotation": 63.38051796839865
+      },
+      "canonicalMinusShuffledDegrees": 9.184525446460839,
+      "canonicalMinusRawDegrees": 28.246505360461477,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 89,
+      "meanPairwiseDegrees": {
+        "raw": 41.62513355127252,
+        "canonical": 72.35591391003271,
+        "shuffledRotation": 63.365754943474336
+      },
+      "canonicalMinusShuffledDegrees": 8.990158966558376,
+      "canonicalMinusRawDegrees": 30.730780358760192,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 90,
+      "meanPairwiseDegrees": {
+        "raw": 34.98551944116171,
+        "canonical": 60.71061275211123,
+        "shuffledRotation": 54.640067747045975
+      },
+      "canonicalMinusShuffledDegrees": 6.070545005065256,
+      "canonicalMinusRawDegrees": 25.725093310949518,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 91,
+      "meanPairwiseDegrees": {
+        "raw": 50.233973313344805,
+        "canonical": 80.59202974356569,
+        "shuffledRotation": 75.26459092435766
+      },
+      "canonicalMinusShuffledDegrees": 5.327438819208027,
+      "canonicalMinusRawDegrees": 30.358056430220884,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 92,
+      "meanPairwiseDegrees": {
+        "raw": 47.91550243579552,
+        "canonical": 77.98680292427213,
+        "shuffledRotation": 65.34173963635524
+      },
+      "canonicalMinusShuffledDegrees": 12.645063287916884,
+      "canonicalMinusRawDegrees": 30.07130048847661,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 93,
+      "meanPairwiseDegrees": {
+        "raw": 49.25564310746077,
+        "canonical": 77.74101988317798,
+        "shuffledRotation": 71.18983124118358
+      },
+      "canonicalMinusShuffledDegrees": 6.5511886419944005,
+      "canonicalMinusRawDegrees": 28.485376775717214,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 94,
+      "meanPairwiseDegrees": {
+        "raw": 38.515878605457615,
+        "canonical": 59.62580936515337,
+        "shuffledRotation": 57.120027469885294
+      },
+      "canonicalMinusShuffledDegrees": 2.505781895268079,
+      "canonicalMinusRawDegrees": 21.109930759695757,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 95,
+      "meanPairwiseDegrees": {
+        "raw": 43.72726577813978,
+        "canonical": 70.12509858556261,
+        "shuffledRotation": 67.40560081545897
+      },
+      "canonicalMinusShuffledDegrees": 2.7194977701036436,
+      "canonicalMinusRawDegrees": 26.39783280742283,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 96,
+      "meanPairwiseDegrees": {
+        "raw": 40.469276976795825,
+        "canonical": 63.486568234690615,
+        "shuffledRotation": 62.96764442568026
+      },
+      "canonicalMinusShuffledDegrees": 0.518923809010353,
+      "canonicalMinusRawDegrees": 23.01729125789479,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 98,
+      "meanPairwiseDegrees": {
+        "raw": 33.58621944553077,
+        "canonical": 65.86633173093142,
+        "shuffledRotation": 50.624665690383964
+      },
+      "canonicalMinusShuffledDegrees": 15.241666040547457,
+      "canonicalMinusRawDegrees": 32.28011228540065,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 99,
+      "meanPairwiseDegrees": {
+        "raw": 38.00964464860563,
+        "canonical": 72.26805303540266,
+        "shuffledRotation": 59.26618021510096
+      },
+      "canonicalMinusShuffledDegrees": 13.001872820301699,
+      "canonicalMinusRawDegrees": 34.25840838679703,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 101,
+      "meanPairwiseDegrees": {
+        "raw": 41.64950402386701,
+        "canonical": 70.61313327460313,
+        "shuffledRotation": 57.58650070941551
+      },
+      "canonicalMinusShuffledDegrees": 13.026632565187619,
+      "canonicalMinusRawDegrees": 28.96362925073612,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 102,
+      "meanPairwiseDegrees": {
+        "raw": 47.16625576510885,
+        "canonical": 73.10837446943502,
+        "shuffledRotation": 72.73111133077056
+      },
+      "canonicalMinusShuffledDegrees": 0.3772631386644605,
+      "canonicalMinusRawDegrees": 25.94211870432617,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 103,
+      "meanPairwiseDegrees": {
+        "raw": 47.04068139505374,
+        "canonical": 78.96413163420716,
+        "shuffledRotation": 68.81788366768397
+      },
+      "canonicalMinusShuffledDegrees": 10.146247966523191,
+      "canonicalMinusRawDegrees": 31.923450239153425,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 104,
+      "meanPairwiseDegrees": {
+        "raw": 35.98482175788285,
+        "canonical": 65.89066683781631,
+        "shuffledRotation": 49.86031927458772
+      },
+      "canonicalMinusShuffledDegrees": 16.030347563228595,
+      "canonicalMinusRawDegrees": 29.905845079933464,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 105,
+      "meanPairwiseDegrees": {
+        "raw": 42.03196669822446,
+        "canonical": 71.56910889284013,
+        "shuffledRotation": 55.53638361680329
+      },
+      "canonicalMinusShuffledDegrees": 16.032725276036842,
+      "canonicalMinusRawDegrees": 29.537142194615676,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 106,
+      "meanPairwiseDegrees": {
+        "raw": 39.7562011403272,
+        "canonical": 60.523400213472016,
+        "shuffledRotation": 53.77295444469921
+      },
+      "canonicalMinusShuffledDegrees": 6.750445768772806,
+      "canonicalMinusRawDegrees": 20.767199073144816,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 107,
+      "meanPairwiseDegrees": {
+        "raw": 37.82392354323262,
+        "canonical": 70.27764804179996,
+        "shuffledRotation": 55.33388396007914
+      },
+      "canonicalMinusShuffledDegrees": 14.943764081720822,
+      "canonicalMinusRawDegrees": 32.45372449856735,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 108,
+      "meanPairwiseDegrees": {
+        "raw": 38.75568425434588,
+        "canonical": 64.78001534895408,
+        "shuffledRotation": 58.040655311449555
+      },
+      "canonicalMinusShuffledDegrees": 6.739360037504525,
+      "canonicalMinusRawDegrees": 26.0243310946082,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 109,
+      "meanPairwiseDegrees": {
+        "raw": 41.814633313484876,
+        "canonical": 60.734344771419146,
+        "shuffledRotation": 58.33848084815772
+      },
+      "canonicalMinusShuffledDegrees": 2.395863923261423,
+      "canonicalMinusRawDegrees": 18.91971145793427,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 110,
+      "meanPairwiseDegrees": {
+        "raw": 40.680983698193614,
+        "canonical": 65.49573422188062,
+        "shuffledRotation": 53.67817432814792
+      },
+      "canonicalMinusShuffledDegrees": 11.817559893732707,
+      "canonicalMinusRawDegrees": 24.81475052368701,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 111,
+      "meanPairwiseDegrees": {
+        "raw": 35.774021605742924,
+        "canonical": 67.42473182005789,
+        "shuffledRotation": 51.700574603569706
+      },
+      "canonicalMinusShuffledDegrees": 15.72415721648818,
+      "canonicalMinusRawDegrees": 31.650710214314962,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 112,
+      "meanPairwiseDegrees": {
+        "raw": 43.2925613267969,
+        "canonical": 74.6236548508302,
+        "shuffledRotation": 63.499699857302275
+      },
+      "canonicalMinusShuffledDegrees": 11.123954993527931,
+      "canonicalMinusRawDegrees": 31.331093524033307,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 113,
+      "meanPairwiseDegrees": {
+        "raw": 39.99307780738279,
+        "canonical": 72.30022524842676,
+        "shuffledRotation": 60.87457372900303
+      },
+      "canonicalMinusShuffledDegrees": 11.425651519423724,
+      "canonicalMinusRawDegrees": 32.307147441043966,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 114,
+      "meanPairwiseDegrees": {
+        "raw": 43.59067785198995,
+        "canonical": 71.46385129876231,
+        "shuffledRotation": 62.27505012659725
+      },
+      "canonicalMinusShuffledDegrees": 9.188801172165057,
+      "canonicalMinusRawDegrees": 27.873173446772356,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 115,
+      "meanPairwiseDegrees": {
+        "raw": 48.90329246167524,
+        "canonical": 74.9730274295317,
+        "shuffledRotation": 72.84636175923973
+      },
+      "canonicalMinusShuffledDegrees": 2.1266656702919704,
+      "canonicalMinusRawDegrees": 26.069734967856455,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 116,
+      "meanPairwiseDegrees": {
+        "raw": 37.578295202425046,
+        "canonical": 68.25094921593589,
+        "shuffledRotation": 50.758712413359966
+      },
+      "canonicalMinusShuffledDegrees": 17.492236802575924,
+      "canonicalMinusRawDegrees": 30.672654013510844,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 117,
+      "meanPairwiseDegrees": {
+        "raw": 46.565602835255504,
+        "canonical": 82.47405845891419,
+        "shuffledRotation": 69.55291929455612
+      },
+      "canonicalMinusShuffledDegrees": 12.921139164358067,
+      "canonicalMinusRawDegrees": 35.90845562365868,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 118,
+      "meanPairwiseDegrees": {
+        "raw": 33.964319407873305,
+        "canonical": 60.38369584141037,
+        "shuffledRotation": 44.44521457415619
+      },
+      "canonicalMinusShuffledDegrees": 15.938481267254183,
+      "canonicalMinusRawDegrees": 26.419376433537067,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 119,
+      "meanPairwiseDegrees": {
+        "raw": 41.83448284257639,
+        "canonical": 74.24317500519342,
+        "shuffledRotation": 69.88114023341296
+      },
+      "canonicalMinusShuffledDegrees": 4.362034771780458,
+      "canonicalMinusRawDegrees": 32.40869216261703,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 120,
+      "meanPairwiseDegrees": {
+        "raw": 40.794361027320704,
+        "canonical": 72.65844277832662,
+        "shuffledRotation": 55.543169964501466
+      },
+      "canonicalMinusShuffledDegrees": 17.11527281382515,
+      "canonicalMinusRawDegrees": 31.864081751005912,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 121,
+      "meanPairwiseDegrees": {
+        "raw": 36.21034033106222,
+        "canonical": 63.96926365171271,
+        "shuffledRotation": 49.207392134020665
+      },
+      "canonicalMinusShuffledDegrees": 14.761871517692043,
+      "canonicalMinusRawDegrees": 27.75892332065049,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 122,
+      "meanPairwiseDegrees": {
+        "raw": 43.37908971165139,
+        "canonical": 74.29217715969348,
+        "shuffledRotation": 64.57164568050928
+      },
+      "canonicalMinusShuffledDegrees": 9.720531479184203,
+      "canonicalMinusRawDegrees": 30.91308744804209,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 123,
+      "meanPairwiseDegrees": {
+        "raw": 34.12747173167204,
+        "canonical": 57.41479506965451,
+        "shuffledRotation": 47.082840543734264
+      },
+      "canonicalMinusShuffledDegrees": 10.331954525920246,
+      "canonicalMinusRawDegrees": 23.28732333798247,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 124,
+      "meanPairwiseDegrees": {
+        "raw": 39.065422507666156,
+        "canonical": 67.1179461149819,
+        "shuffledRotation": 56.091958108648086
+      },
+      "canonicalMinusShuffledDegrees": 11.025988006333819,
+      "canonicalMinusRawDegrees": 28.05252360731575,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 125,
+      "meanPairwiseDegrees": {
+        "raw": 36.73125691321393,
+        "canonical": 67.65903342691293,
+        "shuffledRotation": 54.77189574906581
+      },
+      "canonicalMinusShuffledDegrees": 12.887137677847115,
+      "canonicalMinusRawDegrees": 30.927776513698994,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 126,
+      "meanPairwiseDegrees": {
+        "raw": 43.4750679147639,
+        "canonical": 71.71306125411304,
+        "shuffledRotation": 57.029005184203164
+      },
+      "canonicalMinusShuffledDegrees": 14.684056069909879,
+      "canonicalMinusRawDegrees": 28.237993339349146,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 127,
+      "meanPairwiseDegrees": {
+        "raw": 51.435995050915096,
+        "canonical": 77.97203331873705,
+        "shuffledRotation": 73.46397133274826
+      },
+      "canonicalMinusShuffledDegrees": 4.508061985988789,
+      "canonicalMinusRawDegrees": 26.53603826782195,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 128,
+      "meanPairwiseDegrees": {
+        "raw": 41.93246232994021,
+        "canonical": 75.56136439118092,
+        "shuffledRotation": 64.21329136384614
+      },
+      "canonicalMinusShuffledDegrees": 11.348073027334777,
+      "canonicalMinusRawDegrees": 33.62890206124071,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 129,
+      "meanPairwiseDegrees": {
+        "raw": 38.503529915589624,
+        "canonical": 63.45937211577391,
+        "shuffledRotation": 53.52076394178776
+      },
+      "canonicalMinusShuffledDegrees": 9.938608173986147,
+      "canonicalMinusRawDegrees": 24.955842200184286,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 130,
+      "meanPairwiseDegrees": {
+        "raw": 42.66780485054349,
+        "canonical": 76.19138158757372,
+        "shuffledRotation": 58.95091653280931
+      },
+      "canonicalMinusShuffledDegrees": 17.240465054764407,
+      "canonicalMinusRawDegrees": 33.523576737030226,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 131,
+      "meanPairwiseDegrees": {
+        "raw": 39.51504666354052,
+        "canonical": 73.67427074626475,
+        "shuffledRotation": 54.30600312140382
+      },
+      "canonicalMinusShuffledDegrees": 19.368267624860934,
+      "canonicalMinusRawDegrees": 34.159224082724236,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 132,
+      "meanPairwiseDegrees": {
+        "raw": 41.213645847310644,
+        "canonical": 64.56586160458512,
+        "shuffledRotation": 64.48194378954598
+      },
+      "canonicalMinusShuffledDegrees": 0.0839178150391433,
+      "canonicalMinusRawDegrees": 23.35221575727448,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 134,
+      "meanPairwiseDegrees": {
+        "raw": 34.30962557981975,
+        "canonical": 60.04151660764292,
+        "shuffledRotation": 49.41689454910462
+      },
+      "canonicalMinusShuffledDegrees": 10.6246220585383,
+      "canonicalMinusRawDegrees": 25.731891027823167,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 135,
+      "meanPairwiseDegrees": {
+        "raw": 36.17184714468806,
+        "canonical": 67.45688406009636,
+        "shuffledRotation": 52.8832725230258
+      },
+      "canonicalMinusShuffledDegrees": 14.573611537070555,
+      "canonicalMinusRawDegrees": 31.2850369154083,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 136,
+      "meanPairwiseDegrees": {
+        "raw": 43.40708943204906,
+        "canonical": 75.70594593610006,
+        "shuffledRotation": 62.61798296957956
+      },
+      "canonicalMinusShuffledDegrees": 13.087962966520507,
+      "canonicalMinusRawDegrees": 32.298856504051,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 137,
+      "meanPairwiseDegrees": {
+        "raw": 39.440336111299004,
+        "canonical": 68.69986060500183,
+        "shuffledRotation": 54.21281617915994
+      },
+      "canonicalMinusShuffledDegrees": 14.487044425841894,
+      "canonicalMinusRawDegrees": 29.259524493702827,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 138,
+      "meanPairwiseDegrees": {
+        "raw": 37.83322827591028,
+        "canonical": 66.81901135900272,
+        "shuffledRotation": 56.218816472399034
+      },
+      "canonicalMinusShuffledDegrees": 10.600194886603681,
+      "canonicalMinusRawDegrees": 28.985783083092436,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 139,
+      "meanPairwiseDegrees": {
+        "raw": 43.26677119113239,
+        "canonical": 70.68789558218583,
+        "shuffledRotation": 58.751381559694
+      },
+      "canonicalMinusShuffledDegrees": 11.936514022491828,
+      "canonicalMinusRawDegrees": 27.42112439105344,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 140,
+      "meanPairwiseDegrees": {
+        "raw": 50.882967001622916,
+        "canonical": 80.56983207957558,
+        "shuffledRotation": 67.2895525052465
+      },
+      "canonicalMinusShuffledDegrees": 13.280279574329072,
+      "canonicalMinusRawDegrees": 29.68686507795266,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 141,
+      "meanPairwiseDegrees": {
+        "raw": 39.73661157803507,
+        "canonical": 63.51438447348575,
+        "shuffledRotation": 56.19575127830914
+      },
+      "canonicalMinusShuffledDegrees": 7.318633195176609,
+      "canonicalMinusRawDegrees": 23.77777289545068,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 142,
+      "meanPairwiseDegrees": {
+        "raw": 34.73643713152063,
+        "canonical": 59.98513544058527,
+        "shuffledRotation": 58.94119866693202
+      },
+      "canonicalMinusShuffledDegrees": 1.0439367736532503,
+      "canonicalMinusRawDegrees": 25.248698309064636,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 144,
+      "meanPairwiseDegrees": {
+        "raw": 43.10235304471775,
+        "canonical": 73.10045630630647,
+        "shuffledRotation": 67.0105299890917
+      },
+      "canonicalMinusShuffledDegrees": 6.0899263172147755,
+      "canonicalMinusRawDegrees": 29.998103261588717,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 145,
+      "meanPairwiseDegrees": {
+        "raw": 42.112270948070844,
+        "canonical": 71.88968535403312,
+        "shuffledRotation": 68.4530435288564
+      },
+      "canonicalMinusShuffledDegrees": 3.4366418251767215,
+      "canonicalMinusRawDegrees": 29.777414405962276,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 146,
+      "meanPairwiseDegrees": {
+        "raw": 39.678859356790966,
+        "canonical": 71.70484901632025,
+        "shuffledRotation": 62.67047261441186
+      },
+      "canonicalMinusShuffledDegrees": 9.034376401908396,
+      "canonicalMinusRawDegrees": 32.02598965952929,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 148,
+      "meanPairwiseDegrees": {
+        "raw": 39.78120919812332,
+        "canonical": 64.20428707870198,
+        "shuffledRotation": 59.60952786431361
+      },
+      "canonicalMinusShuffledDegrees": 4.594759214388368,
+      "canonicalMinusRawDegrees": 24.42307788057866,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 149,
+      "meanPairwiseDegrees": {
+        "raw": 38.76785529324208,
+        "canonical": 58.96991209906675,
+        "shuffledRotation": 51.33258996310068
+      },
+      "canonicalMinusShuffledDegrees": 7.637322135966066,
+      "canonicalMinusRawDegrees": 20.202056805824668,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 150,
+      "meanPairwiseDegrees": {
+        "raw": 42.2870713109656,
+        "canonical": 64.94547813137254,
+        "shuffledRotation": 63.248406866376754
+      },
+      "canonicalMinusShuffledDegrees": 1.6970712649957846,
+      "canonicalMinusRawDegrees": 22.658406820406938,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 151,
+      "meanPairwiseDegrees": {
+        "raw": 40.183098666079864,
+        "canonical": 65.2398172800109,
+        "shuffledRotation": 51.58550812516218
+      },
+      "canonicalMinusShuffledDegrees": 13.654309154848718,
+      "canonicalMinusRawDegrees": 25.056718613931032,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 152,
+      "meanPairwiseDegrees": {
+        "raw": 39.88741689022123,
+        "canonical": 66.10179755859828,
+        "shuffledRotation": 62.71584721000463
+      },
+      "canonicalMinusShuffledDegrees": 3.3859503485936457,
+      "canonicalMinusRawDegrees": 26.214380668377046,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 153,
+      "meanPairwiseDegrees": {
+        "raw": 37.66012065823723,
+        "canonical": 69.9012295521288,
+        "shuffledRotation": 55.90905765845631
+      },
+      "canonicalMinusShuffledDegrees": 13.992171893672484,
+      "canonicalMinusRawDegrees": 32.241108893891564,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 154,
+      "meanPairwiseDegrees": {
+        "raw": 36.973844162159864,
+        "canonical": 56.241151271920344,
+        "shuffledRotation": 50.7810404017544
+      },
+      "canonicalMinusShuffledDegrees": 5.460110870165941,
+      "canonicalMinusRawDegrees": 19.26730710976048,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 155,
+      "meanPairwiseDegrees": {
+        "raw": 39.773369553626864,
+        "canonical": 61.51023566624478,
+        "shuffledRotation": 51.741940688814296
+      },
+      "canonicalMinusShuffledDegrees": 9.768294977430486,
+      "canonicalMinusRawDegrees": 21.736866112617918,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 156,
+      "meanPairwiseDegrees": {
+        "raw": 41.650432197540006,
+        "canonical": 66.91438016452227,
+        "shuffledRotation": 56.42481094024423
+      },
+      "canonicalMinusShuffledDegrees": 10.489569224278043,
+      "canonicalMinusRawDegrees": 25.263947966982265,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 157,
+      "meanPairwiseDegrees": {
+        "raw": 42.3457811607146,
+        "canonical": 61.6196498919731,
+        "shuffledRotation": 62.82068151548401
+      },
+      "canonicalMinusShuffledDegrees": -1.2010316235109144,
+      "canonicalMinusRawDegrees": 19.273868731258496,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 158,
+      "meanPairwiseDegrees": {
+        "raw": 38.19646465758092,
+        "canonical": 61.56107658837253,
+        "shuffledRotation": 57.60305574669502
+      },
+      "canonicalMinusShuffledDegrees": 3.9580208416775093,
+      "canonicalMinusRawDegrees": 23.36461193079161,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 159,
+      "meanPairwiseDegrees": {
+        "raw": 49.190373171585165,
+        "canonical": 78.35996734297514,
+        "shuffledRotation": 66.2313538997341
+      },
+      "canonicalMinusShuffledDegrees": 12.128613443241036,
+      "canonicalMinusRawDegrees": 29.169594171389974,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 160,
+      "meanPairwiseDegrees": {
+        "raw": 36.371587760202615,
+        "canonical": 69.61207362098118,
+        "shuffledRotation": 53.12575374085272
+      },
+      "canonicalMinusShuffledDegrees": 16.486319880128455,
+      "canonicalMinusRawDegrees": 33.24048586077856,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 162,
+      "meanPairwiseDegrees": {
+        "raw": 44.801977212638405,
+        "canonical": 73.55758440252404,
+        "shuffledRotation": 63.998859833690496
+      },
+      "canonicalMinusShuffledDegrees": 9.558724568833547,
+      "canonicalMinusRawDegrees": 28.755607189885637,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 163,
+      "meanPairwiseDegrees": {
+        "raw": 41.72150675453394,
+        "canonical": 71.14057683995134,
+        "shuffledRotation": 60.79473044495936
+      },
+      "canonicalMinusShuffledDegrees": 10.345846394991973,
+      "canonicalMinusRawDegrees": 29.419070085417395,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 164,
+      "meanPairwiseDegrees": {
+        "raw": 42.405036734534306,
+        "canonical": 76.89895537543698,
+        "shuffledRotation": 59.472280913459386
+      },
+      "canonicalMinusShuffledDegrees": 17.426674461977598,
+      "canonicalMinusRawDegrees": 34.49391864090268,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 165,
+      "meanPairwiseDegrees": {
+        "raw": 45.644914259929706,
+        "canonical": 71.88689650600978,
+        "shuffledRotation": 69.62077601504737
+      },
+      "canonicalMinusShuffledDegrees": 2.2661204909624075,
+      "canonicalMinusRawDegrees": 26.24198224608007,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 166,
+      "meanPairwiseDegrees": {
+        "raw": 44.12832693155254,
+        "canonical": 81.79100332995964,
+        "shuffledRotation": 67.23571297502583
+      },
+      "canonicalMinusShuffledDegrees": 14.555290354933803,
+      "canonicalMinusRawDegrees": 37.66267639840709,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 167,
+      "meanPairwiseDegrees": {
+        "raw": 50.10945217590002,
+        "canonical": 80.06228376142991,
+        "shuffledRotation": 77.33409334302713
+      },
+      "canonicalMinusShuffledDegrees": 2.728190418402775,
+      "canonicalMinusRawDegrees": 29.952831585529893,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 168,
+      "meanPairwiseDegrees": {
+        "raw": 44.53754673414209,
+        "canonical": 69.31086607722071,
+        "shuffledRotation": 69.94506961098506
+      },
+      "canonicalMinusShuffledDegrees": -0.6342035337643495,
+      "canonicalMinusRawDegrees": 24.77331934307862,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 169,
+      "meanPairwiseDegrees": {
+        "raw": 42.671220399377845,
+        "canonical": 63.15405835701408,
+        "shuffledRotation": 64.48089835170443
+      },
+      "canonicalMinusShuffledDegrees": -1.3268399946903457,
+      "canonicalMinusRawDegrees": 20.482837957636235,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 170,
+      "meanPairwiseDegrees": {
+        "raw": 35.052848838741205,
+        "canonical": 58.678424663351905,
+        "shuffledRotation": 56.73589525712212
+      },
+      "canonicalMinusShuffledDegrees": 1.942529406229788,
+      "canonicalMinusRawDegrees": 23.6255758246107,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 171,
+      "meanPairwiseDegrees": {
+        "raw": 45.6102955326896,
+        "canonical": 68.6443097047239,
+        "shuffledRotation": 68.37149252784221
+      },
+      "canonicalMinusShuffledDegrees": 0.27281717688168783,
+      "canonicalMinusRawDegrees": 23.034014172034297,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 172,
+      "meanPairwiseDegrees": {
+        "raw": 36.686392091483484,
+        "canonical": 69.9851538974451,
+        "shuffledRotation": 53.01413889878803
+      },
+      "canonicalMinusShuffledDegrees": 16.97101499865707,
+      "canonicalMinusRawDegrees": 33.29876180596162,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 173,
+      "meanPairwiseDegrees": {
+        "raw": 42.74898681547606,
+        "canonical": 68.78283657915622,
+        "shuffledRotation": 61.55384053949624
+      },
+      "canonicalMinusShuffledDegrees": 7.228996039659982,
+      "canonicalMinusRawDegrees": 26.033849763680166,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 174,
+      "meanPairwiseDegrees": {
+        "raw": 39.707714704608534,
+        "canonical": 70.5870160265276,
+        "shuffledRotation": 52.79815374454898
+      },
+      "canonicalMinusShuffledDegrees": 17.788862281978624,
+      "canonicalMinusRawDegrees": 30.879301321919073,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 176,
+      "meanPairwiseDegrees": {
+        "raw": 41.46534218619425,
+        "canonical": 68.54667618346161,
+        "shuffledRotation": 55.184796380593276
+      },
+      "canonicalMinusShuffledDegrees": 13.361879802868337,
+      "canonicalMinusRawDegrees": 27.081333997267365,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 177,
+      "meanPairwiseDegrees": {
+        "raw": 44.34601019763348,
+        "canonical": 73.73366126628527,
+        "shuffledRotation": 63.49565059928939
+      },
+      "canonicalMinusShuffledDegrees": 10.238010666995876,
+      "canonicalMinusRawDegrees": 29.387651068651785,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 178,
+      "meanPairwiseDegrees": {
+        "raw": 42.04860314533811,
+        "canonical": 60.66998275025296,
+        "shuffledRotation": 62.809291157829605
+      },
+      "canonicalMinusShuffledDegrees": -2.1393084075766424,
+      "canonicalMinusRawDegrees": 18.62137960491485,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 179,
+      "meanPairwiseDegrees": {
+        "raw": 43.893752769602024,
+        "canonical": 78.79318950055274,
+        "shuffledRotation": 67.6716442670881
+      },
+      "canonicalMinusShuffledDegrees": 11.121545233464644,
+      "canonicalMinusRawDegrees": 34.89943673095072,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 180,
+      "meanPairwiseDegrees": {
+        "raw": 41.21287651596972,
+        "canonical": 71.29134380211637,
+        "shuffledRotation": 61.157684187683756
+      },
+      "canonicalMinusShuffledDegrees": 10.133659614432617,
+      "canonicalMinusRawDegrees": 30.078467286146655,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 181,
+      "meanPairwiseDegrees": {
+        "raw": 36.36791149796579,
+        "canonical": 54.13348911297082,
+        "shuffledRotation": 51.00396158334879
+      },
+      "canonicalMinusShuffledDegrees": 3.129527529622031,
+      "canonicalMinusRawDegrees": 17.76557761500503,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 182,
+      "meanPairwiseDegrees": {
+        "raw": 41.12424245244402,
+        "canonical": 73.18467999924985,
+        "shuffledRotation": 60.26608304566243
+      },
+      "canonicalMinusShuffledDegrees": 12.918596953587425,
+      "canonicalMinusRawDegrees": 32.06043754680583,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 183,
+      "meanPairwiseDegrees": {
+        "raw": 38.70484285684657,
+        "canonical": 63.42058961864802,
+        "shuffledRotation": 53.72860051786722
+      },
+      "canonicalMinusShuffledDegrees": 9.691989100780802,
+      "canonicalMinusRawDegrees": 24.715746761801455,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 184,
+      "meanPairwiseDegrees": {
+        "raw": 41.04897549405743,
+        "canonical": 73.14902103814624,
+        "shuffledRotation": 62.11313622471014
+      },
+      "canonicalMinusShuffledDegrees": 11.035884813436105,
+      "canonicalMinusRawDegrees": 32.100045544088815,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 185,
+      "meanPairwiseDegrees": {
+        "raw": 44.72612549477861,
+        "canonical": 73.00006843235515,
+        "shuffledRotation": 66.54378749524608
+      },
+      "canonicalMinusShuffledDegrees": 6.456280937109071,
+      "canonicalMinusRawDegrees": 28.273942937576543,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 186,
+      "meanPairwiseDegrees": {
+        "raw": 48.54189970585585,
+        "canonical": 69.07624853021574,
+        "shuffledRotation": 66.87402091035803
+      },
+      "canonicalMinusShuffledDegrees": 2.202227619857709,
+      "canonicalMinusRawDegrees": 20.53434882435989,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 187,
+      "meanPairwiseDegrees": {
+        "raw": 39.26197737125531,
+        "canonical": 72.14597981996499,
+        "shuffledRotation": 55.756017924772564
+      },
+      "canonicalMinusShuffledDegrees": 16.389961895192428,
+      "canonicalMinusRawDegrees": 32.88400244870968,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 188,
+      "meanPairwiseDegrees": {
+        "raw": 35.108459500784775,
+        "canonical": 56.5542019359702,
+        "shuffledRotation": 52.980302590118484
+      },
+      "canonicalMinusShuffledDegrees": 3.5738993458517143,
+      "canonicalMinusRawDegrees": 21.445742435185423,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 189,
+      "meanPairwiseDegrees": {
+        "raw": 42.98740751697249,
+        "canonical": 69.02835148848617,
+        "shuffledRotation": 62.760025832362615
+      },
+      "canonicalMinusShuffledDegrees": 6.268325656123551,
+      "canonicalMinusRawDegrees": 26.040943971513677,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 190,
+      "meanPairwiseDegrees": {
+        "raw": 39.77122211453066,
+        "canonical": 66.04415928342146,
+        "shuffledRotation": 61.8192848580264
+      },
+      "canonicalMinusShuffledDegrees": 4.224874425395065,
+      "canonicalMinusRawDegrees": 26.272937168890806,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 191,
+      "meanPairwiseDegrees": {
+        "raw": 41.69046960077354,
+        "canonical": 73.56419681053126,
+        "shuffledRotation": 65.39553139468204
+      },
+      "canonicalMinusShuffledDegrees": 8.168665415849219,
+      "canonicalMinusRawDegrees": 31.873727209757718,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 192,
+      "meanPairwiseDegrees": {
+        "raw": 39.792649672860534,
+        "canonical": 75.09975021549243,
+        "shuffledRotation": 62.88834018142255
+      },
+      "canonicalMinusShuffledDegrees": 12.211410034069885,
+      "canonicalMinusRawDegrees": 35.3071005426319,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 193,
+      "meanPairwiseDegrees": {
+        "raw": 44.92860446590881,
+        "canonical": 74.1017517478876,
+        "shuffledRotation": 68.29485697910808
+      },
+      "canonicalMinusShuffledDegrees": 5.806894768779529,
+      "canonicalMinusRawDegrees": 29.173147281978792,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 194,
+      "meanPairwiseDegrees": {
+        "raw": 37.85918368032401,
+        "canonical": 67.5980765496158,
+        "shuffledRotation": 54.3725469117676
+      },
+      "canonicalMinusShuffledDegrees": 13.225529637848197,
+      "canonicalMinusRawDegrees": 29.73889286929179,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 195,
+      "meanPairwiseDegrees": {
+        "raw": 36.973327589931955,
+        "canonical": 68.52811002235391,
+        "shuffledRotation": 54.98852704819907
+      },
+      "canonicalMinusShuffledDegrees": 13.539582974154847,
+      "canonicalMinusRawDegrees": 31.55478243242196,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 196,
+      "meanPairwiseDegrees": {
+        "raw": 39.629463994401995,
+        "canonical": 74.18028271605749,
+        "shuffledRotation": 60.51715718975157
+      },
+      "canonicalMinusShuffledDegrees": 13.663125526305919,
+      "canonicalMinusRawDegrees": 34.550818721655496,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 197,
+      "meanPairwiseDegrees": {
+        "raw": 39.56292142637669,
+        "canonical": 59.923066642846436,
+        "shuffledRotation": 54.613410307511536
+      },
+      "canonicalMinusShuffledDegrees": 5.3096563353349,
+      "canonicalMinusRawDegrees": 20.360145216469746,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 198,
+      "meanPairwiseDegrees": {
+        "raw": 45.717977389171196,
+        "canonical": 83.16516919620953,
+        "shuffledRotation": 71.79453582613101
+      },
+      "canonicalMinusShuffledDegrees": 11.370633370078522,
+      "canonicalMinusRawDegrees": 37.44719180703834,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 199,
+      "meanPairwiseDegrees": {
+        "raw": 37.18615133866209,
+        "canonical": 53.95448386521032,
+        "shuffledRotation": 53.21030319841977
+      },
+      "canonicalMinusShuffledDegrees": 0.7441806667905482,
+      "canonicalMinusRawDegrees": 16.768332526548228,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 200,
+      "meanPairwiseDegrees": {
+        "raw": 40.699607355934155,
+        "canonical": 69.24573583907677,
+        "shuffledRotation": 55.77851744004111
+      },
+      "canonicalMinusShuffledDegrees": 13.467218399035666,
+      "canonicalMinusRawDegrees": 28.546128483142617,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 201,
+      "meanPairwiseDegrees": {
+        "raw": 32.33857816714148,
+        "canonical": 61.01716050264581,
+        "shuffledRotation": 48.29511408602033
+      },
+      "canonicalMinusShuffledDegrees": 12.722046416625481,
+      "canonicalMinusRawDegrees": 28.67858233550433,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 202,
+      "meanPairwiseDegrees": {
+        "raw": 39.085451934609424,
+        "canonical": 69.61295982748031,
+        "shuffledRotation": 57.42412909058951
+      },
+      "canonicalMinusShuffledDegrees": 12.1888307368908,
+      "canonicalMinusRawDegrees": 30.527507892870887,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 203,
+      "meanPairwiseDegrees": {
+        "raw": 36.964640400477855,
+        "canonical": 55.5686612838824,
+        "shuffledRotation": 60.440411953198996
+      },
+      "canonicalMinusShuffledDegrees": -4.871750669316597,
+      "canonicalMinusRawDegrees": 18.604020883404544,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 204,
+      "meanPairwiseDegrees": {
+        "raw": 39.838287364985874,
+        "canonical": 64.79708058573682,
+        "shuffledRotation": 54.59992025541194
+      },
+      "canonicalMinusShuffledDegrees": 10.197160330324884,
+      "canonicalMinusRawDegrees": 24.958793220750948,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 205,
+      "meanPairwiseDegrees": {
+        "raw": 39.6328831600098,
+        "canonical": 72.11453393498145,
+        "shuffledRotation": 58.72825662443938
+      },
+      "canonicalMinusShuffledDegrees": 13.38627731054207,
+      "canonicalMinusRawDegrees": 32.481650774971655,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 206,
+      "meanPairwiseDegrees": {
+        "raw": 39.97324779022139,
+        "canonical": 64.97695197096762,
+        "shuffledRotation": 55.65902997668545
+      },
+      "canonicalMinusShuffledDegrees": 9.317921994282166,
+      "canonicalMinusRawDegrees": 25.003704180746226,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 207,
+      "meanPairwiseDegrees": {
+        "raw": 37.13230497930313,
+        "canonical": 71.11308519673352,
+        "shuffledRotation": 56.08515805115584
+      },
+      "canonicalMinusShuffledDegrees": 15.027927145577685,
+      "canonicalMinusRawDegrees": 33.98078021743039,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 208,
+      "meanPairwiseDegrees": {
+        "raw": 35.910261588326655,
+        "canonical": 63.66822071361622,
+        "shuffledRotation": 57.612722283028766
+      },
+      "canonicalMinusShuffledDegrees": 6.0554984305874555,
+      "canonicalMinusRawDegrees": 27.757959125289567,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 209,
+      "meanPairwiseDegrees": {
+        "raw": 45.21831232739241,
+        "canonical": 67.6505601977531,
+        "shuffledRotation": 63.63646155901356
+      },
+      "canonicalMinusShuffledDegrees": 4.014098638739533,
+      "canonicalMinusRawDegrees": 22.432247870360683,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 210,
+      "meanPairwiseDegrees": {
+        "raw": 41.16558077659179,
+        "canonical": 63.96362855451743,
+        "shuffledRotation": 59.72281066448181
+      },
+      "canonicalMinusShuffledDegrees": 4.240817890035615,
+      "canonicalMinusRawDegrees": 22.79804777792564,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 211,
+      "meanPairwiseDegrees": {
+        "raw": 49.273106200030334,
+        "canonical": 79.35675444793488,
+        "shuffledRotation": 70.95835468447459
+      },
+      "canonicalMinusShuffledDegrees": 8.39839976346029,
+      "canonicalMinusRawDegrees": 30.08364824790454,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 212,
+      "meanPairwiseDegrees": {
+        "raw": 35.40466906782254,
+        "canonical": 63.94352996731474,
+        "shuffledRotation": 52.856672479299945
+      },
+      "canonicalMinusShuffledDegrees": 11.086857488014793,
+      "canonicalMinusRawDegrees": 28.5388608994922,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 213,
+      "meanPairwiseDegrees": {
+        "raw": 41.182215241028956,
+        "canonical": 75.69247103656069,
+        "shuffledRotation": 59.69446192242363
+      },
+      "canonicalMinusShuffledDegrees": 15.998009114137062,
+      "canonicalMinusRawDegrees": 34.510255795531734,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 215,
+      "meanPairwiseDegrees": {
+        "raw": 38.43082552384709,
+        "canonical": 70.99250946047042,
+        "shuffledRotation": 55.67757198174208
+      },
+      "canonicalMinusShuffledDegrees": 15.314937478728332,
+      "canonicalMinusRawDegrees": 32.561683936623325,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 216,
+      "meanPairwiseDegrees": {
+        "raw": 36.24196993225733,
+        "canonical": 59.25078025102596,
+        "shuffledRotation": 55.33829756212633
+      },
+      "canonicalMinusShuffledDegrees": 3.9124826888996296,
+      "canonicalMinusRawDegrees": 23.00881031876863,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 217,
+      "meanPairwiseDegrees": {
+        "raw": 42.153970212110934,
+        "canonical": 80.52668938618883,
+        "shuffledRotation": 68.62758087952707
+      },
+      "canonicalMinusShuffledDegrees": 11.899108506661761,
+      "canonicalMinusRawDegrees": 38.3727191740779,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 218,
+      "meanPairwiseDegrees": {
+        "raw": 41.6187560562809,
+        "canonical": 61.159412796539584,
+        "shuffledRotation": 55.039337505712425
+      },
+      "canonicalMinusShuffledDegrees": 6.12007529082716,
+      "canonicalMinusRawDegrees": 19.540656740258683,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 219,
+      "meanPairwiseDegrees": {
+        "raw": 38.052444837888395,
+        "canonical": 70.11400369860807,
+        "shuffledRotation": 59.699415672718786
+      },
+      "canonicalMinusShuffledDegrees": 10.414588025889287,
+      "canonicalMinusRawDegrees": 32.06155886071968,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 220,
+      "meanPairwiseDegrees": {
+        "raw": 47.10484021566703,
+        "canonical": 85.70817732098205,
+        "shuffledRotation": 68.48588866354059
+      },
+      "canonicalMinusShuffledDegrees": 17.222288657441453,
+      "canonicalMinusRawDegrees": 38.60333710531501,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 221,
+      "meanPairwiseDegrees": {
+        "raw": 39.10171603234113,
+        "canonical": 64.88269671741052,
+        "shuffledRotation": 58.3428430865991
+      },
+      "canonicalMinusShuffledDegrees": 6.539853630811422,
+      "canonicalMinusRawDegrees": 25.780980685069395,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 222,
+      "meanPairwiseDegrees": {
+        "raw": 34.44584526614169,
+        "canonical": 57.5698010096627,
+        "shuffledRotation": 49.636371387652005
+      },
+      "canonicalMinusShuffledDegrees": 7.933429622010692,
+      "canonicalMinusRawDegrees": 23.12395574352101,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 223,
+      "meanPairwiseDegrees": {
+        "raw": 42.04168689700306,
+        "canonical": 75.30638326509661,
+        "shuffledRotation": 59.54096790948004
+      },
+      "canonicalMinusShuffledDegrees": 15.765415355616575,
+      "canonicalMinusRawDegrees": 33.26469636809355,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 224,
+      "meanPairwiseDegrees": {
+        "raw": 32.07440797607531,
+        "canonical": 55.901551311453126,
+        "shuffledRotation": 44.17300584873783
+      },
+      "canonicalMinusShuffledDegrees": 11.728545462715296,
+      "canonicalMinusRawDegrees": 23.82714333537782,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 225,
+      "meanPairwiseDegrees": {
+        "raw": 35.98984336655513,
+        "canonical": 63.245475743646054,
+        "shuffledRotation": 50.25784183228839
+      },
+      "canonicalMinusShuffledDegrees": 12.987633911357662,
+      "canonicalMinusRawDegrees": 27.255632377090926,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 227,
+      "meanPairwiseDegrees": {
+        "raw": 38.510330631761114,
+        "canonical": 63.38060120739355,
+        "shuffledRotation": 54.313886090755986
+      },
+      "canonicalMinusShuffledDegrees": 9.066715116637567,
+      "canonicalMinusRawDegrees": 24.87027057563244,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 228,
+      "meanPairwiseDegrees": {
+        "raw": 40.80680247519565,
+        "canonical": 66.57107021409854,
+        "shuffledRotation": 65.30198824717155
+      },
+      "canonicalMinusShuffledDegrees": 1.26908196692699,
+      "canonicalMinusRawDegrees": 25.764267738902888,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 229,
+      "meanPairwiseDegrees": {
+        "raw": 39.68094173214379,
+        "canonical": 68.55104105073742,
+        "shuffledRotation": 59.39806420727107
+      },
+      "canonicalMinusShuffledDegrees": 9.152976843466355,
+      "canonicalMinusRawDegrees": 28.87009931859363,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 230,
+      "meanPairwiseDegrees": {
+        "raw": 42.326525268291654,
+        "canonical": 68.60426179582689,
+        "shuffledRotation": 60.62647351601246
+      },
+      "canonicalMinusShuffledDegrees": 7.977788279814426,
+      "canonicalMinusRawDegrees": 26.277736527535232,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 231,
+      "meanPairwiseDegrees": {
+        "raw": 41.04121130011495,
+        "canonical": 64.28251528073794,
+        "shuffledRotation": 63.58374807046166
+      },
+      "canonicalMinusShuffledDegrees": 0.6987672102762801,
+      "canonicalMinusRawDegrees": 23.241303980622988,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 232,
+      "meanPairwiseDegrees": {
+        "raw": 40.98939218613497,
+        "canonical": 71.68543803748578,
+        "shuffledRotation": 68.64036908949517
+      },
+      "canonicalMinusShuffledDegrees": 3.0450689479906146,
+      "canonicalMinusRawDegrees": 30.69604585135081,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 233,
+      "meanPairwiseDegrees": {
+        "raw": 35.178245356321895,
+        "canonical": 60.202527345702265,
+        "shuffledRotation": 53.1115481946484
+      },
+      "canonicalMinusShuffledDegrees": 7.090979151053865,
+      "canonicalMinusRawDegrees": 25.02428198938037,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 234,
+      "meanPairwiseDegrees": {
+        "raw": 41.6205216782091,
+        "canonical": 73.12120757521278,
+        "shuffledRotation": 60.788970015089
+      },
+      "canonicalMinusShuffledDegrees": 12.33223756012378,
+      "canonicalMinusRawDegrees": 31.500685897003677,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 235,
+      "meanPairwiseDegrees": {
+        "raw": 44.983116274857885,
+        "canonical": 77.44659239345899,
+        "shuffledRotation": 65.1121780367619
+      },
+      "canonicalMinusShuffledDegrees": 12.334414356697081,
+      "canonicalMinusRawDegrees": 32.4634761186011,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 236,
+      "meanPairwiseDegrees": {
+        "raw": 38.704555407589936,
+        "canonical": 65.57186580615857,
+        "shuffledRotation": 61.89166124007134
+      },
+      "canonicalMinusShuffledDegrees": 3.6802045660872267,
+      "canonicalMinusRawDegrees": 26.867310398568634,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 237,
+      "meanPairwiseDegrees": {
+        "raw": 40.8058149142405,
+        "canonical": 69.9482587830318,
+        "shuffledRotation": 55.63537193142012
+      },
+      "canonicalMinusShuffledDegrees": 14.312886851611687,
+      "canonicalMinusRawDegrees": 29.142443868791304,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 238,
+      "meanPairwiseDegrees": {
+        "raw": 41.92131527957194,
+        "canonical": 67.44099690655602,
+        "shuffledRotation": 55.900006330029484
+      },
+      "canonicalMinusShuffledDegrees": 11.54099057652654,
+      "canonicalMinusRawDegrees": 25.51968162698408,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 239,
+      "meanPairwiseDegrees": {
+        "raw": 44.43541207842938,
+        "canonical": 67.23754306894598,
+        "shuffledRotation": 61.43072617552092
+      },
+      "canonicalMinusShuffledDegrees": 5.806816893425065,
+      "canonicalMinusRawDegrees": 22.802130990516602,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 240,
+      "meanPairwiseDegrees": {
+        "raw": 41.95513797479029,
+        "canonical": 75.77235371034348,
+        "shuffledRotation": 64.66822308593261
+      },
+      "canonicalMinusShuffledDegrees": 11.104130624410871,
+      "canonicalMinusRawDegrees": 33.81721573555319,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 241,
+      "meanPairwiseDegrees": {
+        "raw": 41.27384859998793,
+        "canonical": 68.32570814795851,
+        "shuffledRotation": 64.65428110806263
+      },
+      "canonicalMinusShuffledDegrees": 3.6714270398958746,
+      "canonicalMinusRawDegrees": 27.05185954797058,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 242,
+      "meanPairwiseDegrees": {
+        "raw": 46.814766909630514,
+        "canonical": 76.14588599265615,
+        "shuffledRotation": 69.13635102014527
+      },
+      "canonicalMinusShuffledDegrees": 7.0095349725108775,
+      "canonicalMinusRawDegrees": 29.331119083025634,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    },
+    {
+      "subject": 243,
+      "meanPairwiseDegrees": {
+        "raw": 34.36507863231865,
+        "canonical": 63.352612581666776,
+        "shuffledRotation": 45.73829740294294
+      },
+      "canonicalMinusShuffledDegrees": 17.614315178723835,
+      "canonicalMinusRawDegrees": 28.987533949348126,
+      "minimumLandmarksPerPair": {
+        "raw": 468,
+        "canonical": 468,
+        "shuffledRotation": 468
+      }
+    }
+  ],
+  "elapsedSeconds": 153.405,
+  "claimBoundary": "RDF-232 development consistency diagnostic only; no scan target, RDF-11, external cohorts, mesh accuracy, or production claim. Axis convention remains an explicit unverified assumption."
+}

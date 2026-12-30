@@ -1,0 +1,1282 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w135_guard_displacement_alignment_audit",
+  "status": "diagnostic_complete",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 92.54,
+  "subjects": 232,
+  "arms": [
+    "local",
+    "fullAnchor",
+    "null00",
+    "null01",
+    "null02",
+    "null03",
+    "null04",
+    "null05",
+    "null06",
+    "null07",
+    "null08",
+    "null09"
+  ],
+  "nullSeeds": [
+    20261340,
+    20261341,
+    20261342,
+    20261343,
+    20261344,
+    20261345,
+    20261346,
+    20261347,
+    20261348,
+    20261349
+  ],
+  "categories": {
+    "anchors": 4,
+    "oneRing": 24,
+    "remaining": 440
+  },
+  "perArmCategory": {
+    "local": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.035728611140351356,
+            "ci95": [
+              0.02483854158901899,
+              0.04740412246680754
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.2848202060137329,
+            "ci95": [
+              0.18574421753753617,
+              0.39981021243950415
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 0.5839375298598717,
+            "ci95": [
+              0.4055477530021092,
+              0.7937920788303018
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.05089791056939405,
+            "ci95": [
+              0.03791031225279672,
+              0.06471191785140977
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.44526631451106036,
+            "ci95": [
+              0.3099108055815796,
+              0.5962141227557793
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 0.7450008049357613,
+            "ci95": [
+              0.5341333891661378,
+              0.9846503117665715
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.06565787673568185,
+            "ci95": [
+              0.0540380931929137,
+              0.07720477740949326
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.0451526165460603,
+            "ci95": [
+              0.8442178946139591,
+              1.2603571621462086
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.3576447283750255,
+            "ci95": [
+              1.1056278622441225,
+              1.6221981566732724
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "fullAnchor": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.06205114519327943,
+            "ci95": [
+              0.03964648636786572,
+              0.08528586558702578
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.26025039587041426,
+            "ci95": [
+              -0.011665634562036597,
+              0.5287254837582466
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 5.722288660576631,
+            "ci95": [
+              5.21627636622509,
+              6.247565977680015
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.1291332847994736,
+            "ci95": [
+              0.10871951334441385,
+              0.15020428557778862
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.8142233819929316,
+            "ci95": [
+              0.6347236127854989,
+              1.0062883732421424
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.890074236050847,
+            "ci95": [
+              3.5267479952151795,
+              4.265760618340406
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08141920509628703,
+            "ci95": [
+              0.06984941776962947,
+              0.09386430328297474
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.1413560609895237,
+            "ci95": [
+              0.9346152588793115,
+              1.3549511869771846
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.9853522877617633,
+            "ci95": [
+              1.7142606501401576,
+              2.26490138509002
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null00": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08089984590584083,
+            "ci95": [
+              0.06009021848699846,
+              0.10211794845227845
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5025444906706729,
+            "ci95": [
+              0.30163715319619677,
+              0.7157418379386995
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.7218351615913985,
+            "ci95": [
+              3.3241028190686785,
+              4.1312465085904915
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.0723922765050545,
+            "ci95": [
+              0.05580840953124576,
+              0.09008843121540347
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.49944722073538067,
+            "ci95": [
+              0.342919527818357,
+              0.6704570997428273
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.708899688643277,
+            "ci95": [
+              2.4021048139913086,
+              3.0344269721036663
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07332738618033388,
+            "ci95": [
+              0.06166818600524928,
+              0.08544506900471191
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.0945672013761951,
+            "ci95": [
+              0.8911984386556709,
+              1.3126526332490542
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.7129375249717875,
+            "ci95": [
+              1.4523402094825448,
+              1.9884774799552505
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null01": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08364349895193049,
+            "ci95": [
+              0.05854870605750154,
+              0.10852840866028944
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.4519185807941289,
+            "ci95": [
+              0.20867369815482406,
+              0.7014223189775607
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.9930797356726795,
+            "ci95": [
+              3.5911622943581434,
+              4.407692190873083
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08260424573532434,
+            "ci95": [
+              0.06336561802010442,
+              0.10206648004352935
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5618664728919709,
+            "ci95": [
+              0.38451122156287254,
+              0.7395440185282788
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.9530230712432592,
+            "ci95": [
+              2.6332302190261796,
+              3.28402862734069
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07526647263607786,
+            "ci95": [
+              0.06376434722991423,
+              0.08720090132192126
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.1073590112434568,
+            "ci95": [
+              0.8958448679843611,
+              1.3283229108397185
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.781065531899851,
+            "ci95": [
+              1.5182237201402304,
+              2.0577139419733266
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null02": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07220230156389303,
+            "ci95": [
+              0.04941012954549134,
+              0.09553779646856533
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.4726737395635453,
+            "ci95": [
+              0.2262241892942131,
+              0.7303136321250349
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.8589614449903884,
+            "ci95": [
+              3.451346656243349,
+              4.279877382446209
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07724840986539393,
+            "ci95": [
+              0.05999258797606232,
+              0.09528275632287815
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5064440945627844,
+            "ci95": [
+              0.35083463309148816,
+              0.6760184933624032
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.754418038857275,
+            "ci95": [
+              2.437703562513899,
+              3.079406149670371
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07325673168816138,
+            "ci95": [
+              0.06175345230702956,
+              0.08566427658409431
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.0922896041629264,
+            "ci95": [
+              0.8810264349909015,
+              1.311496842013681
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.6894994031681538,
+            "ci95": [
+              1.420533782305807,
+              1.9669061113992439
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null03": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08098274061520552,
+            "ci95": [
+              0.05935656581102099,
+              0.10268993530490692
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5342617886429973,
+            "ci95": [
+              0.30580527638566907,
+              0.7781187350367966
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.973694022616436,
+            "ci95": [
+              3.5541487269713707,
+              4.413062191860558
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08414136820045251,
+            "ci95": [
+              0.06611735224382598,
+              0.10253549382122681
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5367817717818714,
+            "ci95": [
+              0.37217562631947915,
+              0.7057946811641465
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.9643096466477314,
+            "ci95": [
+              2.6325149865780046,
+              3.3107866510000186
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07335435783966988,
+            "ci95": [
+              0.06175202216251568,
+              0.08535821790755233
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.095437709280314,
+            "ci95": [
+              0.8899204940838451,
+              1.3129833126906574
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.7187990772050386,
+            "ci95": [
+              1.4557233963818343,
+              2.001127169979663
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null04": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.05757900323028323,
+            "ci95": [
+              0.03595334389788934,
+              0.07885716681766067
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.3334053852916535,
+            "ci95": [
+              0.10877340342608635,
+              0.5676493177359024
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 4.158176183186728,
+            "ci95": [
+              3.7536156495904613,
+              4.579441647623376
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07899897661715433,
+            "ci95": [
+              0.060154638552351036,
+              0.09847605951284187
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5391524374307697,
+            "ci95": [
+              0.3654146580611,
+              0.7197723727448546
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.9938432044863443,
+            "ci95": [
+              2.674098051044135,
+              3.331214657913888
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07509016112635436,
+            "ci95": [
+              0.06366143978477873,
+              0.08683866007574172
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.1071307722661319,
+            "ci95": [
+              0.8991765602824601,
+              1.3273964988239537
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.7365759080257461,
+            "ci95": [
+              1.4827864091282166,
+              2.001802984882492
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null05": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08085523102761663,
+            "ci95": [
+              0.05838149875213777,
+              0.1035588360214927
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.48567667096082506,
+            "ci95": [
+              0.27886589669365563,
+              0.6950756914078675
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.840705096721649,
+            "ci95": [
+              3.462676904530361,
+              4.220716631431775
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.0793644722949027,
+            "ci95": [
+              0.061347009553167575,
+              0.097913088547811
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5069057967096737,
+            "ci95": [
+              0.3462535052040049,
+              0.6812022223808841
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.828137813344726,
+            "ci95": [
+              2.5209016058316327,
+              3.1446927648746867
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07489523799757017,
+            "ci95": [
+              0.06315301577157448,
+              0.08683738359214846
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.1047234270373558,
+            "ci95": [
+              0.9021252338567102,
+              1.320971086903857
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.7535610713653618,
+            "ci95": [
+              1.490623800828122,
+              2.0295075827979945
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null06": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07733107141042449,
+            "ci95": [
+              0.055706609831420416,
+              0.10003090521088874
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5033982456180042,
+            "ci95": [
+              0.29251183962915095,
+              0.7162826461051107
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.643184069672535,
+            "ci95": [
+              3.2666358518317855,
+              4.018504705813167
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.0706140681251217,
+            "ci95": [
+              0.05294363095998615,
+              0.08894809348895595
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.45211939335050244,
+            "ci95": [
+              0.29565077929364747,
+              0.6146256223914934
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.7322907500589886,
+            "ci95": [
+              2.4344135595300904,
+              3.054742157160594
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.0740473813347276,
+            "ci95": [
+              0.06267406410744303,
+              0.0859651914550529
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.0975490019081804,
+            "ci95": [
+              0.8938198869825363,
+              1.3139962764422919
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.6974325526621539,
+            "ci95": [
+              1.436495870116139,
+              1.9813349784852787
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null07": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.0905825364115399,
+            "ci95": [
+              0.0690614452623714,
+              0.11293433708738904
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.6069706195387347,
+            "ci95": [
+              0.38971614603370686,
+              0.8242854264195494
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.810177118099969,
+            "ci95": [
+              3.418248382872292,
+              4.215657907788609
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.0856360986957764,
+            "ci95": [
+              0.06825013376875522,
+              0.1031063651690131
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5453250296499593,
+            "ci95": [
+              0.3867915652644005,
+              0.7173580020700128
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.8012703129126497,
+            "ci95": [
+              2.4899872257972695,
+              3.127003286008244
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07500792387764736,
+            "ci95": [
+              0.06347923842763363,
+              0.08710061538426332
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.1102076304204642,
+            "ci95": [
+              0.9034529722253455,
+              1.3334805564301728
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.766901041733749,
+            "ci95": [
+              1.4936368685660286,
+              2.049696461358658
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null08": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08755432777076655,
+            "ci95": [
+              0.06483204296745153,
+              0.10992401777168259
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.567254707698935,
+            "ci95": [
+              0.3193888058596901,
+              0.8215708675256383
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.9567153872600915,
+            "ci95": [
+              3.5627331424857775,
+              4.364672890832198
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07721972157993025,
+            "ci95": [
+              0.058724146521138935,
+              0.09576561288936473
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.46415704410236147,
+            "ci95": [
+              0.2933458926063065,
+              0.6450899074406816
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.8927298054719963,
+            "ci95": [
+              2.591656162629664,
+              3.2092876187985997
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07523251308574455,
+            "ci95": [
+              0.06375655523809515,
+              0.0871418731262087
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.1097458622884866,
+            "ci95": [
+              0.9087357664609892,
+              1.3328485757973074
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.781893874496764,
+            "ci95": [
+              1.5202573811949693,
+              2.0644366686702122
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    },
+    "null09": {
+      "anchors": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.08227719404234889,
+            "ci95": [
+              0.06167819625666668,
+              0.10301568413373827
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.586600475735834,
+            "ci95": [
+              0.36395860970590327,
+              0.8208381071911546
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 3.8672323488983613,
+            "ci95": [
+              3.468017752394722,
+              4.290915352064345
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "oneRing": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.07856917403515926,
+            "ci95": [
+              0.06136350834212549,
+              0.09631149197552515
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 0.5164789191995086,
+            "ci95": [
+              0.3607438001619773,
+              0.6823125099252592
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 2.834953533100157,
+            "ci95": [
+              2.520881836435051,
+              3.170256573643974
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      },
+      "remaining": {
+        "subjectMean": {
+          "cosineMean": {
+            "mean": 0.0748369496821432,
+            "ci95": [
+              0.06329954448688584,
+              0.0869166734124582
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "towardProjectionMm": {
+            "mean": 1.1081387292835239,
+            "ci95": [
+              0.8991660255398931,
+              1.3246846730452029
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "guardShiftMm": {
+            "mean": 1.7494964789995004,
+            "ci95": [
+              1.4780483060331107,
+              2.0381328511063925
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "nearZeroResidualVertices": 0
+      }
+    }
+  },
+  "fullAnchorMinusMeanNull": {
+    "anchors": {
+      "fullAnchorMinusMeanNullCosine": {
+        "mean": -0.017339629899705524,
+        "ci95": [
+          -0.03682785850629505,
+          0.0023509962203206577
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusMeanNullProjectionMm": {
+        "mean": -0.2442200745811188,
+        "ci95": [
+          -0.4714918361356481,
+          -0.016501965944109326
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "oneRing": {
+      "fullAnchorMinusMeanNullCosine": {
+        "mean": 0.05045440363404662,
+        "ci95": [
+          0.0367686085212442,
+          0.06400572370526035
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusMeanNullProjectionMm": {
+        "mean": 0.3013555639514534,
+        "ci95": [
+          0.20412322326893126,
+          0.4010786564885802
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "remaining": {
+      "fullAnchorMinusMeanNullCosine": {
+        "mean": 0.006987693551444009,
+        "ci95": [
+          0.0052801641992372954,
+          0.00881022548298575
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusMeanNullProjectionMm": {
+        "mean": 0.03864116606282038,
+        "ci95": [
+          0.023389415382253875,
+          0.05485829756963762
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "guardedTriangleFlips": 0,
+  "definition": "guard shift is postguard minus preguard in mm; towardProjectionMm is its signed projection onto the preguard vector toward the exact nearest scan point; cosine is between these vectors, with zero for near-zero shift/residual.",
+  "claimBoundary": "RDF-232 diagnostic only; no candidate selection, locked/external cohort, or production claim."
+}

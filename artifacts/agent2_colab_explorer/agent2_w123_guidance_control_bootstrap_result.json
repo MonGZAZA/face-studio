@@ -1,0 +1,429 @@
+{
+  "experiment": "agent2_w123_closed_loop_yaw_gap_guidance",
+  "sourceResult": "artifacts/agent2_colab_explorer/agent2_w123_closed_loop_yaw_gap_guidance_result.json",
+  "gpu": "NVIDIA L4",
+  "seed": 20261324,
+  "comparisons": [
+    {
+      "kViews": 2,
+      "contrast": "guided minus ten-draw random mean",
+      "meanDeg": 6.203591401129139,
+      "ci95Deg": [
+        4.191858188793717,
+        8.427530281448734
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 2,
+      "contrast": "yaw-quantile minus ten-draw random mean",
+      "meanDeg": 11.39482686146866,
+      "ci95Deg": [
+        9.967206697159389,
+        12.965768385163672
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 2,
+      "contrast": "guided minus yaw-quantile",
+      "meanDeg": -5.191235460339522,
+      "ci95Deg": [
+        -7.079873589475916,
+        -2.91746379395782
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 3,
+      "contrast": "guided minus ten-draw random mean",
+      "meanDeg": -1.7054483824413067,
+      "ci95Deg": [
+        -4.531742065532486,
+        1.1833701115956088
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 3,
+      "contrast": "yaw-quantile minus ten-draw random mean",
+      "meanDeg": 12.306349997835452,
+      "ci95Deg": [
+        10.834263548011617,
+        13.635138401806625
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 3,
+      "contrast": "guided minus yaw-quantile",
+      "meanDeg": -14.011798380276758,
+      "ci95Deg": [
+        -16.829585967126537,
+        -10.619244326107209
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 4,
+      "contrast": "guided minus ten-draw random mean",
+      "meanDeg": 0.36531751156235237,
+      "ci95Deg": [
+        -2.6699896610493914,
+        3.6641573363315327
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 4,
+      "contrast": "yaw-quantile minus ten-draw random mean",
+      "meanDeg": 2.5742430712240703,
+      "ci95Deg": [
+        1.2556304550174273,
+        4.0009829172261355
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 4,
+      "contrast": "guided minus yaw-quantile",
+      "meanDeg": -2.2089255596617177,
+      "ci95Deg": [
+        -5.383173028771949,
+        1.5114770964073476
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 5,
+      "contrast": "guided minus ten-draw random mean",
+      "meanDeg": 3.0774906122110295,
+      "ci95Deg": [
+        0.23920001521099854,
+        6.253237481492134
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 5,
+      "contrast": "yaw-quantile minus ten-draw random mean",
+      "meanDeg": -17.65353408828583,
+      "ci95Deg": [
+        -19.296514057934978,
+        -15.977548735406106
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    },
+    {
+      "kViews": 5,
+      "contrast": "guided minus yaw-quantile",
+      "meanDeg": 20.73102470049686,
+      "ci95Deg": [
+        17.19983418118981,
+        24.69041221214077
+      ],
+      "subjects": 13,
+      "bootstrapResamples": 10000
+    }
+  ],
+  "perSubject": [
+    {
+      "subject": "20220216--1324--ZSE894",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        7.1962088189059505,
+        0.24565420400848362,
+        -0.21830274245943523,
+        1.7168584495088255
+      ],
+      "quantileMinusRandomDegByK": [
+        16.281720522998633,
+        15.270006684031664,
+        8.376189161767543,
+        -10.976974463830803
+      ],
+      "guidedMinusQuantileDegByK": [
+        -9.08551170409268,
+        -15.024352480023177,
+        -8.594491904226976,
+        12.693832913339627
+      ]
+    },
+    {
+      "subject": "20220310--1128--ZSC414",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        13.036984587449929,
+        3.640603518791523,
+        5.433806893707717,
+        8.491226841340145
+      ],
+      "quantileMinusRandomDegByK": [
+        16.036352726651746,
+        15.307037631868893,
+        3.3836938669135104,
+        -19.334336913328922
+      ],
+      "guidedMinusQuantileDegByK": [
+        -2.9993681392018288,
+        -11.666434113077365,
+        2.050113026794208,
+        27.825563754669083
+      ]
+    },
+    {
+      "subject": "20220831--1047--ZUS575",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        4.33582852094168,
+        -0.32120493479932954,
+        0.43492444734834046,
+        1.8421699506995628
+      ],
+      "quantileMinusRandomDegByK": [
+        14.850220319689026,
+        16.035523110343096,
+        6.59013378206449,
+        -14.155149245460775
+      ],
+      "guidedMinusQuantileDegByK": [
+        -10.514391798747349,
+        -16.35672804514243,
+        -6.15520933471615,
+        15.997319196160337
+      ]
+    },
+    {
+      "subject": "20230303--1634--ZKN852",
+      "frames": 57,
+      "guidedMinusRandomDegByK": [
+        6.111315528093266,
+        1.0306943400985955,
+        3.0897447693627034,
+        5.714117045251489
+      ],
+      "quantileMinusRandomDegByK": [
+        11.940506658178089,
+        13.190516031133408,
+        1.983101574569753,
+        -16.045225765718175
+      ],
+      "guidedMinusQuantileDegByK": [
+        -5.82919113008482,
+        -12.159821691034814,
+        1.1066431947929507,
+        21.75934281096966
+      ]
+    },
+    {
+      "subject": "20230320--0810--ZJN985",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        3.1284959714810006,
+        -5.296956295942612,
+        -5.44850490986881,
+        -1.547786295354851
+      ],
+      "quantileMinusRandomDegByK": [
+        8.274883521994637,
+        11.271659303626963,
+        0.4738764087442348,
+        -16.169843334699042
+      ],
+      "guidedMinusQuantileDegByK": [
+        -5.146387550513636,
+        -16.56861559956958,
+        -5.922381318613045,
+        14.62205703934418
+      ]
+    },
+    {
+      "subject": "20230323--1348--ZQK191",
+      "frames": 59,
+      "guidedMinusRandomDegByK": [
+        11.014456648318388,
+        6.236411477338749,
+        10.879041549697611,
+        10.402281280681423
+      ],
+      "quantileMinusRandomDegByK": [
+        10.764604800547517,
+        14.312842519629012,
+        3.2709207606303488,
+        -16.587320589827158
+      ],
+      "guidedMinusQuantileDegByK": [
+        0.24985184777087988,
+        -8.076431042290265,
+        7.608120789067261,
+        26.989601870508594
+      ]
+    },
+    {
+      "subject": "20230324--1118--ZZS850",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        1.1738071728858113,
+        -9.546052743041411,
+        -7.284868242572886,
+        -2.9075672264946633
+      ],
+      "quantileMinusRandomDegByK": [
+        8.027047857384765,
+        11.87337712209308,
+        0.44401999338946896,
+        -19.236314476384827
+      ],
+      "guidedMinusQuantileDegByK": [
+        -6.853240684498954,
+        -21.41942986513449,
+        -7.728888235962355,
+        16.32874724989016
+      ]
+    },
+    {
+      "subject": "20230421--1716--ZWR419",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        4.066270178411056,
+        -7.20498037177134,
+        -2.983719564527417,
+        0.46037113325413465
+      ],
+      "quantileMinusRandomDegByK": [
+        8.772939639552284,
+        12.665644299503176,
+        2.136263588305065,
+        -22.86845862650075
+      ],
+      "guidedMinusQuantileDegByK": [
+        -4.706669461141229,
+        -19.870624671274513,
+        -5.119983152832483,
+        23.328829759754885
+      ]
+    },
+    {
+      "subject": "20230512--1009--ZEL435",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        1.3040807332408444,
+        -7.841950936679978,
+        -7.547278898092214,
+        -5.735062225825697
+      ],
+      "quantileMinusRandomDegByK": [
+        10.389503014852384,
+        11.133583849951128,
+        1.17909693421293,
+        -17.13741212699645
+      ],
+      "guidedMinusQuantileDegByK": [
+        -9.08542228161154,
+        -18.9755347866311,
+        -8.726375832305143,
+        11.40234990117076
+      ]
+    },
+    {
+      "subject": "20230607--1652--ZUE409",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        13.451844481007647,
+        8.032136314266861,
+        11.199045603321796,
+        16.090448771539442
+      ],
+      "quantileMinusRandomDegByK": [
+        8.707851126672983,
+        6.0699691954872215,
+        -2.037206030261943,
+        -21.908210940291575
+      ],
+      "guidedMinusQuantileDegByK": [
+        4.743993354334661,
+        1.96216711877964,
+        13.23625163358374,
+        37.99865971183102
+      ]
+    },
+    {
+      "subject": "20230703--0826--ZWG600",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        5.2074082655154195,
+        -5.8559355037995635,
+        -0.6640049849704117,
+        2.472028224412071
+      ],
+      "quantileMinusRandomDegByK": [
+        12.008828334236995,
+        9.561488302805214,
+        2.271431003563371,
+        -17.951403437691987
+      ],
+      "guidedMinusQuantileDegByK": [
+        -6.801420068721574,
+        -15.417423806604782,
+        -2.935435988533783,
+        20.42343166210405
+      ]
+    },
+    {
+      "subject": "20230718--1434--YYA788",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        7.445837294936327,
+        -4.054153759445728,
+        -3.7837608549199673,
+        -0.8142026268605856
+      ],
+      "quantileMinusRandomDegByK": [
+        12.502309395463232,
+        10.905180269393773,
+        2.468234189627771,
+        -19.75572646343736
+      ],
+      "guidedMinusQuantileDegByK": [
+        -5.056472100526907,
+        -14.959334028839498,
+        -6.251995044547738,
+        18.94152383657677
+      ]
+    },
+    {
+      "subject": "20230915--1145--ZEM686",
+      "frames": 60,
+      "guidedMinusRandomDegByK": [
+        3.1741500134914835,
+        -1.235094280761238,
+        1.6430045842835554,
+        3.8224946365920824
+      ],
+      "quantileMinusRandomDegByK": [
+        9.575981280870284,
+        12.385721651994258,
+        2.925404692386372,
+        -17.369566763547976
+      ],
+      "guidedMinusQuantileDegByK": [
+        -6.4018312673788005,
+        -13.620815932755502,
+        -1.2824001081028167,
+        21.192061400140048
+      ]
+    }
+  ],
+  "note": "Subject-level paired means computed from the frozen W123 per-frame selector outcomes; no selector or input changes."
+}

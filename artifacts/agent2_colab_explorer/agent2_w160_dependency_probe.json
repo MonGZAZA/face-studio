@@ -1,0 +1,88 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3",
+  "importsPresent": {
+    "torch": true,
+    "torchvision": true,
+    "numpy": true,
+    "cv2": true,
+    "facer": false,
+    "kornia": false,
+    "nvdiffrast": false,
+    "pytorch_lightning": true,
+    "timm": true,
+    "omegaconf": true,
+    "environs": true,
+    "einops": true,
+    "mediapipe": true,
+    "PIL": true,
+    "trimesh": true,
+    "open3d": false
+  },
+  "importVersions": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "cv2": "4.14.0",
+    "pytorch_lightning": "2.6.6",
+    "timm": "1.0.32",
+    "omegaconf": "2.4.0",
+    "environs": "available",
+    "einops": "0.8.2",
+    "mediapipe": "1.5.0",
+    "PIL": "13.0.0",
+    "trimesh": "5.2.6"
+  },
+  "systemTools": {
+    "python3.10": null,
+    "python3.11": null,
+    "uv": "/usr/local/bin/uv",
+    "conda": null,
+    "micromamba": null,
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "gcc": "/usr/bin/gcc",
+    "g++": "/usr/bin/g++"
+  },
+  "cudaHome": null,
+  "sourceImports": {
+    "preprocess.py": [
+      "import os",
+      "import argparse",
+      "import numpy as np",
+      "import torch",
+      "import cv2",
+      "import facer",
+      "from pixel3dmm.lightning.p3dmm_system import system as p3dmm_system",
+      "from pixel3dmm import env_paths"
+    ],
+    "infer.py": [
+      "import numpy as np",
+      "import torch",
+      "import open3d as o3d",
+      "import os",
+      "import cv2",
+      "from matplotlib import pyplot as plt",
+      "import random",
+      "from reconstruct_mesh_utils import sample_uv_pointmap_local_masked",
+      "from utils import load_obj",
+      "from utils import masked_gaussian_blur",
+      "import argparse",
+      "import sys",
+      "from vggt.models.vggt import VGGT",
+      "from vggt.utils.load_fn import load_and_preprocess_images",
+      "from vggt.utils.pose_enc import pose_encoding_to_extri_intri",
+      "from vggt.utils.geometry import unproject_depth_map_to_point_map",
+      "from models import MultiViewFusionCompletionNet",
+      "from utils import mesh_refiner",
+      "from utils import bake_pointmap_to_uv_nvdiffrast",
+      "from utils import umeyama",
+      "import nvdiffrast.torch as dr"
+    ],
+    "models.py": [
+      "import torch",
+      "import torch.nn as nn",
+      "import torch.nn.functional as F"
+    ]
+  },
+  "boundary": "dependency/source inspection only; no install or inference"
+}

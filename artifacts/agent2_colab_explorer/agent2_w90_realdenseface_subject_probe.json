@@ -1,0 +1,76 @@
+{
+  "subject": "20230718--1434--YYA788",
+  "downloadedBytes": {
+    "image_tar": 59361280,
+    "registration": 6028562
+  },
+  "tarMembers": 2880,
+  "jpgCount": 1440,
+  "frameDirectories": 60,
+  "cameraCountFirstFrame": 24,
+  "sampleImagePath": "images/035868/401457.jpg",
+  "sampleImageSizePx": [
+    667,
+    1024
+  ],
+  "registrationArrays": {
+    "identity": {
+      "shape": [
+        60,
+        300
+      ],
+      "dtype": "float32"
+    },
+    "expression": {
+      "shape": [
+        60,
+        100
+      ],
+      "dtype": "float32"
+    },
+    "pose": {
+      "shape": [
+        60,
+        15
+      ],
+      "dtype": "float32"
+    },
+    "translation": {
+      "shape": [
+        60,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "v_offsets": {
+      "shape": [
+        60,
+        5023,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "frame_ids": {
+      "shape": [
+        60
+      ],
+      "dtype": "<U6"
+    },
+    "vertices_world": {
+      "shape": [
+        60,
+        5023,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "joints_world": {
+      "shape": [
+        60,
+        5,
+        3
+      ],
+      "dtype": "float32"
+    }
+  }
+}

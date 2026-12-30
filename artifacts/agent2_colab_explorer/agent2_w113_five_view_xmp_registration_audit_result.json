@@ -1,0 +1,127 @@
+{
+  "experiment": "agent2_w113_five_view_xmp_registration_audit",
+  "status": "COMPLETE",
+  "gpu": "NVIDIA L4",
+  "posePrefix": "data/HSR0040/HSR0040-Body-004",
+  "viewCount": 5,
+  "fixedTransform": "x_camera = R_world_to_camera * (x_world - camera_center); no fit or optimization",
+  "selectedViewRule": "the exact five RGB views previously selected by image-only MediaPipe pose-yaw quantiles",
+  "views": [
+    {
+      "camera": "HSR0040-Body-004_BC01",
+      "imageShape": [
+        5568,
+        3712
+      ],
+      "imageSha256": "027d3992bd3a9567678c8c16604f27d1aa83826447dbc8a9bc39f58d1d046568",
+      "posePrior": "locked",
+      "coordinates": "absolute",
+      "calibrationPrior": "exact",
+      "projectedVertexFractionInFrame": 0.7327069172331068,
+      "projectedVertexForegroundAgreement": 0.7918144611186904,
+      "projectedTopSixPercentHeadboxAgreement": 0.6312292358803987,
+      "imageOnlyForegroundFraction": 0.40138629878554793,
+      "headBoxPx": [
+        606.9891471862793,
+        591.4807559967041,
+        2160.023090362549,
+        1839.7420166015625
+      ]
+    },
+    {
+      "camera": "HSR0040-Body-004_C01",
+      "imageShape": [
+        5568,
+        3712
+      ],
+      "imageSha256": "6a450e97366fcdaa778bd2af6ff402a05cb430b351ed26a27957fe4648100745",
+      "posePrior": "locked",
+      "coordinates": "absolute",
+      "calibrationPrior": "exact",
+      "projectedVertexFractionInFrame": 0.7662934826069572,
+      "projectedVertexForegroundAgreement": 0.9543438559874772,
+      "projectedTopSixPercentHeadboxAgreement": 0.18604651162790697,
+      "imageOnlyForegroundFraction": 0.38108440433945207,
+      "headBoxPx": [
+        1793.2465240478516,
+        2300.808397293091,
+        2536.065266418457,
+        3037.325637817383
+      ]
+    },
+    {
+      "camera": "HSR0040-Body-004_A17",
+      "imageShape": [
+        3712,
+        5568
+      ],
+      "imageSha256": "f2b4e42206bd917eda00c731cf6192d7aafaa39a727843bccec8854bbdb59f99",
+      "posePrior": "locked",
+      "coordinates": "absolute",
+      "calibrationPrior": "exact",
+      "projectedVertexFractionInFrame": 0.6181527389044382,
+      "projectedVertexForegroundAgreement": 0.9172056921086675,
+      "projectedTopSixPercentHeadboxAgreement": 0.9269102990033222,
+      "imageOnlyForegroundFraction": 0.32539939199985135,
+      "headBoxPx": [
+        2120.1525707244873,
+        361.01088256835936,
+        3698.0383071899414,
+        1099.2477081298828
+      ]
+    },
+    {
+      "camera": "HSR0040-Body-004_F06",
+      "imageShape": [
+        5568,
+        3712
+      ],
+      "imageSha256": "f0e47764c8f3dddc3cf72e30130751b24970df1c6594b360708bbb3f515e080a",
+      "posePrior": "locked",
+      "coordinates": "absolute",
+      "calibrationPrior": "exact",
+      "projectedVertexFractionInFrame": 0.7441023590563774,
+      "projectedVertexForegroundAgreement": 0.999462654486835,
+      "projectedTopSixPercentHeadboxAgreement": 1.0,
+      "imageOnlyForegroundFraction": 0.6081242026481372,
+      "headBoxPx": [
+        921.4350860595703,
+        620.4749038696289,
+        2766.8816101074217,
+        1811.2300884246827
+      ]
+    },
+    {
+      "camera": "HSR0040-Body-004_F04",
+      "imageShape": [
+        5568,
+        3712
+      ],
+      "imageSha256": "cad81298d538ff2830233158e71c75057dfe8749ee676ad05e1cf2c9d2a422f2",
+      "posePrior": "locked",
+      "coordinates": "absolute",
+      "calibrationPrior": "exact",
+      "projectedVertexFractionInFrame": 0.7315073970411835,
+      "projectedVertexForegroundAgreement": 0.9967204154140475,
+      "projectedTopSixPercentHeadboxAgreement": 0.7475083056478405,
+      "imageOnlyForegroundFraction": 0.5444793640693123,
+      "headBoxPx": [
+        1584.0761917114257,
+        680.1660690307617,
+        3241.5375701904295,
+        1925.2135162353516
+      ]
+    }
+  ],
+  "photoArchive": {
+    "bytes": 1166678818,
+    "sha256": "cb94743c0bf06aeca419743cbf0306089833aec87f04343d2fdb6f565516d8d3"
+  },
+  "scanArchive": {
+    "bytes": 23356602,
+    "sha256": "21a4af8dbb047115069491ba27b474e4b3d9e2a88b183e2d4b08337082ca1c81"
+  },
+  "archivesRemovedAfterInspection": true,
+  "runtimeSec": 11.47,
+  "claimBoundary": "five-view camera/scan registration feasibility only; XMP is used only by evaluator diagnostics and never passed to a reconstruction model; no accuracy score"
+}

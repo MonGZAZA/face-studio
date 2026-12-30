@@ -1,0 +1,352 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w139_fusion_input_signal_inventory",
+  "status": "diagnostic_complete",
+  "gpu": "metadata-only on Colab Pro NVIDIA L4",
+  "runtimeSec": 11.929,
+  "inventories": {
+    "w124Fusion": {
+      "rows": 232,
+      "keys": [
+        "local",
+        "localMesh",
+        "nonlocal",
+        "nonlocalMesh",
+        "ratioAnchored",
+        "ratioAnchoredMesh",
+        "ratioBlend25",
+        "ratioBlend25Mesh",
+        "ratioBlend50",
+        "ratioBlend50Mesh",
+        "ratioBlend75",
+        "ratioBlend75Mesh",
+        "raw",
+        "rawMesh",
+        "shuffled",
+        "shuffledMesh",
+        "subject",
+        "w70",
+        "w70Mesh",
+        "w71",
+        "w71Mesh",
+        "w72",
+        "w72Mesh",
+        "w73",
+        "w73Mesh",
+        "w74",
+        "w74Mesh"
+      ],
+      "nonMeshFields": {
+        "local": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        },
+        "nonlocal": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        },
+        "raw": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        },
+        "shuffled": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        },
+        "subject": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "int",
+            "value": 1
+          },
+          "distinctTypeCount": 1
+        },
+        "w70": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        },
+        "w71": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        },
+        "w72": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        },
+        "w73": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        },
+        "w74": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "list",
+            "length": 5,
+            "elementType": "dict"
+          },
+          "distinctTypeCount": 1
+        }
+      },
+      "excludedMeshOrTargetFieldNames": [
+        "localMesh",
+        "nonlocalMesh",
+        "ratioAnchored",
+        "ratioAnchoredMesh",
+        "ratioBlend25",
+        "ratioBlend25Mesh",
+        "ratioBlend50",
+        "ratioBlend50Mesh",
+        "ratioBlend75",
+        "ratioBlend75Mesh",
+        "rawMesh",
+        "shuffledMesh",
+        "w70Mesh",
+        "w71Mesh",
+        "w72Mesh",
+        "w73Mesh",
+        "w74Mesh"
+      ]
+    },
+    "w78Support": {
+      "rows": 232,
+      "keys": [
+        "local",
+        "nonlocal",
+        "ratioAnchored",
+        "raw",
+        "shuffled",
+        "subject",
+        "support",
+        "w70",
+        "w71",
+        "w72",
+        "w73",
+        "w74"
+      ],
+      "nonMeshFields": {
+        "local": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        },
+        "nonlocal": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        },
+        "raw": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        },
+        "shuffled": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        },
+        "subject": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "int",
+            "value": 1
+          },
+          "distinctTypeCount": 1
+        },
+        "support": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "detectedFrames",
+              "localNeighborCounts",
+              "localSlotsWithNeighbors",
+              "nonlocalNeighborCounts",
+              "nonlocalSlotsWithNeighbors",
+              "selectedSourceViewIdsForAuditOnly",
+              "selectedT",
+              "selectedYaw",
+              "shuffledControlSubject",
+              "subject",
+              "uniqueSourceViews",
+              "w70SlotsWithNeighbors",
+              "w71SlotsWithNeighbors",
+              "w72SlotsWithNeighbors",
+              "w73SlotsWithNeighbors",
+              "w74SlotsWithNeighbors"
+            ],
+            "keyCount": 16
+          },
+          "distinctTypeCount": 1
+        },
+        "w70": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        },
+        "w71": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        },
+        "w72": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        },
+        "w73": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        },
+        "w74": {
+          "presentRows": 232,
+          "rowExample": {
+            "type": "dict",
+            "keys": [
+              "baryRefApePct",
+              "noseMm",
+              "refRatioApePct",
+              "scanRmsMm",
+              "tgtRatio",
+              "wholeMm"
+            ],
+            "keyCount": 6
+          },
+          "distinctTypeCount": 1
+        }
+      },
+      "excludedMeshOrTargetFieldNames": [
+        "ratioAnchored"
+      ]
+    }
+  },
+  "claimBoundary": "schema inventory only. No scan/target reads, model fitting, feature selection, locked/external access, or production claim."
+}

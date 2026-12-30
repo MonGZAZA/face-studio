@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w108_runtime_dependency_repair",
+  "gpu": "NVIDIA L4",
+  "dependencies": [
+    "moviepy==1.0.3",
+    "addict",
+    "pycolmap",
+    "evo"
+  ],
+  "reason": "official requirements omit moviepy.editor, addict, pycolmap, and evo imports used by eagerly imported API/export/pose modules",
+  "runtimeSec": 3.73,
+  "claimBoundary": "isolated dependency repair only; no model inference"
+}

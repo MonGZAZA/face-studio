@@ -1,0 +1,282 @@
+{
+  "experiment": "agent2_w108_faceanything_five_view_pilot",
+  "gpu": "NVIDIA L4",
+  "vramGiB": 22.0343017578125,
+  "python": "3.12 isolated venv",
+  "torch": "2.9.0+cu128",
+  "inputs": [
+    {
+      "rgb": "view_00.jpg",
+      "rgbBytes": 578500,
+      "rgbSha256": "d1f316c39c2febca5f8839f8703102d8fc68b5c404cb4ca9c15bd226ebf4bf92",
+      "mask": "view_00.mask.png",
+      "maskBytes": 6360,
+      "maskSupportFraction": 0.8002738047303093,
+      "width": 1195,
+      "height": 1195
+    },
+    {
+      "rgb": "view_01.jpg",
+      "rgbBytes": 189124,
+      "rgbSha256": "841118ecc40d3d242d01a85fb141f4670b3aff18eb8aa4ebc1c5a7f701cacaf1",
+      "mask": "view_01.mask.png",
+      "maskBytes": 1581,
+      "maskSupportFraction": 1.0,
+      "width": 571,
+      "height": 572
+    },
+    {
+      "rgb": "view_02.jpg",
+      "rgbBytes": 549499,
+      "rgbSha256": "36391639386d3f73d207746fc94440f79c442cb6f3e7006d73123a612ea78a83",
+      "mask": "view_02.mask.png",
+      "maskBytes": 7817,
+      "maskSupportFraction": 0.5994839177199558,
+      "width": 1214,
+      "height": 1214
+    },
+    {
+      "rgb": "view_03.jpg",
+      "rgbBytes": 808703,
+      "rgbSha256": "060837a4d04c886888c367b6ea2e48f6ef02fa73fc09084618dbd3e258da5af2",
+      "mask": "view_03.mask.png",
+      "maskBytes": 8420,
+      "maskSupportFraction": 0.8409383058916882,
+      "width": 1420,
+      "height": 1420
+    },
+    {
+      "rgb": "view_04.jpg",
+      "rgbBytes": 597915,
+      "rgbSha256": "67342400659dfcb8d8e05616534e60999948c237880fb12fe9063215e35da4bb",
+      "mask": "view_04.mask.png",
+      "maskBytes": 7519,
+      "maskSupportFraction": 0.7504159938485198,
+      "width": 1275,
+      "height": 1275
+    }
+  ],
+  "inputContract": "exactly five RGB crops; no XMP, camera IDs, or extrinsics passed",
+  "checkpointRepo": "UmutKocasari/FaceAnything",
+  "checkpointLicense": "cc-by-nc-4.0",
+  "checkpointBytes": 15458082007,
+  "baseModel": "depth-anything/DA3-GIANT-1.1",
+  "allModelPayloadsRemainOnColab": true,
+  "checkpointSha256": "b563aec09dc8401d8270ed41c89e69e4c765f3806255607cae420af6d80efb1a",
+  "checkpointDownloadedBytes": 15458082007,
+  "modelLoadSec": 40.4,
+  "modelLoadPeakAllocatedGiB": 5.2463154792785645,
+  "modelLoadPeakReservedGiB": 5.283203125,
+  "inferenceSec": 4.422,
+  "inferencePeakAllocatedGiB": 9.148799419403076,
+  "inferencePeakReservedGiB": 12.32421875,
+  "depthShape": [
+    5,
+    504,
+    504
+  ],
+  "intrinsicsShape": [
+    5,
+    3,
+    3
+  ],
+  "extrinsicsShape": [
+    5,
+    4,
+    4
+  ],
+  "canonicalShape": [
+    5,
+    504,
+    504,
+    3
+  ],
+  "validFractionPerView": [
+    0.8002999811035525,
+    1.0,
+    0.5995567208364827,
+    0.840982457797934,
+    0.75036611866969
+  ],
+  "depthFiniteFractionPerView": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "canonicalFiniteFractionPerView": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "poseRotationDeterminants": [
+    1.000000238418579,
+    1.0,
+    0.9999997615814209,
+    1.0,
+    1.0
+  ],
+  "poseOrthogonalityResiduals": [
+    3.4043524230339423e-07,
+    1.936751508450715e-07,
+    3.7193532863582944e-07,
+    1.3421326603860728e-07,
+    2.8544527169061414e-08
+  ],
+  "poseTranslations": [
+    [
+      -1.0428693294525146,
+      0.0923137292265892,
+      1.0917145013809204
+    ],
+    [
+      -0.8332908153533936,
+      -0.5107341408729553,
+      1.0384607315063477
+    ],
+    [
+      -0.662227213382721,
+      -0.37679606676101685,
+      0.4788482189178467
+    ],
+    [
+      -1.159551629825728e-05,
+      0.0001475812605349347,
+      -4.391541369841434e-05
+    ],
+    [
+      0.5325739979743958,
+      0.05511818826198578,
+      0.07092072069644928
+    ]
+  ],
+  "canonicalPairwiseNearestNeighborDistances": [
+    {
+      "views": [
+        0,
+        1
+      ],
+      "median": 0.013367621221348595,
+      "p95": 0.09307583205373736,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        0,
+        2
+      ],
+      "median": 0.005081316953061233,
+      "p95": 0.03405558607247806,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        0,
+        3
+      ],
+      "median": 0.026196661015854505,
+      "p95": 0.084686272338684,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        0,
+        4
+      ],
+      "median": 0.07368888255514276,
+      "p95": 0.14584307123716758,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        1,
+        2
+      ],
+      "median": 0.038310995294312214,
+      "p95": 0.10493648972932124,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        1,
+        3
+      ],
+      "median": 0.08007862450217956,
+      "p95": 0.1307957764150971,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        1,
+        4
+      ],
+      "median": 0.1407175910870112,
+      "p95": 0.17856062437667064,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        2,
+        3
+      ],
+      "median": 0.0068434453527319965,
+      "p95": 0.07254395993636553,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        2,
+        4
+      ],
+      "median": 0.02095239817192621,
+      "p95": 0.09725781089774932,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    },
+    {
+      "views": [
+        3,
+        4
+      ],
+      "median": 0.0026867350879730568,
+      "p95": 0.02778793703568962,
+      "sampleCount": [
+        5000,
+        5000
+      ]
+    }
+  ],
+  "status": "COMPLETE",
+  "claimBoundary": "single-identity inference feasibility only; no scan score, no accuracy or production claim",
+  "runtimeSec": 90.813,
+  "workspaceFreeBytesAfterRun": 211945861120
+}

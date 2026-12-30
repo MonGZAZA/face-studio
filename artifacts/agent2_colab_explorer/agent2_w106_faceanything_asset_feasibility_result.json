@@ -1,0 +1,58 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w106_faceanything_asset_feasibility",
+  "gpu": "NVIDIA L4",
+  "vramGiB": 22.0343017578125,
+  "workspaceDisk": {
+    "freeBytes": 241542676480,
+    "totalBytes": 253055008768
+  },
+  "bridgeDisk": {
+    "freeBytes": 229465542656,
+    "totalBytes": 253055008768
+  },
+  "rawRgbVideoInventory": {
+    "roots": [
+      "/content/workspace/research-data",
+      "/content/workspace/data",
+      "/content/workspace/artifacts"
+    ],
+    "count": 0,
+    "byExtension": {}
+  },
+  "hsrdManifest": {
+    "bytesRead": 48523,
+    "rowCount": 600,
+    "typeCounts": {
+      "scan": 100,
+      "scan-lod0": 100,
+      "scan-lod1": 100,
+      "scan-lod2": 100,
+      "reality_capture": 100,
+      "photos": 100
+    }
+  },
+  "singleArchiveHeadProbes": [
+    {
+      "kind": "-Scan-LOD2.zip",
+      "manifestPath": "data/HSR0040/HSR0040-Body-004/scans/HSR0040-Body-004-Scan-Lod2.zip",
+      "headError": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "kind": "-Reality_Capture.zip",
+      "manifestPath": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Reality_Capture.zip",
+      "headError": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "kind": "-Photos.zip",
+      "manifestPath": "data/HSR0040/HSR0040-Body-004/source/HSR0040-Body-004-Photos.zip",
+      "httpStatus": 200,
+      "contentLength": "1166678818",
+      "linkedSize": null,
+      "contentType": "application/zip"
+    }
+  ],
+  "payloadBytesDownloaded": 0,
+  "runtimeSec": 1.35,
+  "claimBoundary": "metadata and HEAD only; no image, mesh, checkpoint, or dataset archive downloaded"
+}

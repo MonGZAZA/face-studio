@@ -1,0 +1,80 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w126_ratio_target_disagreement_audit",
+  "status": "complete_metric_definition_audit",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 11.044,
+  "subjects": 232,
+  "targetDefinition": "signed target disagreement is 100*(baryRefTargetRatio/refRatioTarget - 1); positive means baryRef target ratio exceeds refRatio target ratio",
+  "signedTargetDisagreementPct": {
+    "mean": 6.994720689592428,
+    "ci95": [
+      6.389445828681593,
+      7.601698677370809
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "absoluteTargetDisagreementPct": {
+    "mean": 7.186458988164627,
+    "ci95": [
+      6.632445025715004,
+      7.750806171767705
+    ],
+    "subjects": 232,
+    "bootstrapResamples": 10000
+  },
+  "targetDisagreementDistributionPct": {
+    "median": 6.645771711591419,
+    "q25": 3.75462768292375,
+    "q75": 10.293981326006485,
+    "positiveSubjects": 217,
+    "negativeSubjects": 15,
+    "equalSubjects": 0
+  },
+  "w125PairedApeCandidateMinusRaw": {
+    "refRatioApePct": {
+      "mean": -1.2535072958846245,
+      "ci95": [
+        -1.929582541883312,
+        -0.5689083427830818
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "baryRefApePct": {
+      "mean": -0.2026005698912492,
+      "ci95": [
+        -0.7709997432800575,
+        0.34734679810017294
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    }
+  },
+  "associationWithTargetDisagreement": {
+    "absoluteDisagreementVsRefRatioApeGain": {
+      "spearmanRho": 0.07514909124181281,
+      "ci95": [
+        -0.0577153528573462,
+        0.20757959196484213
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "absoluteDisagreementVsBaryRefApeGain": {
+      "spearmanRho": 0.05986135309501691,
+      "ci95": [
+        -0.07379405098905334,
+        0.19203378320121406
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    }
+  },
+  "provenance": {
+    "geometricCache": "research-data/cgf-geometric-cache.npz",
+    "candidateResult": "artifacts/agent2_colab_explorer/agent2_w125_postfusion_ratio_anchor_transfer_result.json"
+  },
+  "claimBoundary": "RDF-232 metric-definition diagnostic only; no model selection or validation claim; no RDF-11 or external cohort."
+}

@@ -1,0 +1,92 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w66_humanstereo_teacher_ingest",
+  "repo": "asergiu/HumanStereoPreview",
+  "private": false,
+  "gated": false,
+  "license": "cc-by-nc-4.0",
+  "fileCount": 17261,
+  "reportedBytes": 4080972154,
+  "ephemeralFreeBytesBefore": 248325701632,
+  "destination": "/content/nvme_cache/agent2_humanstereo_preview",
+  "gpuName": "NVIDIA L4",
+  "downloaded": true,
+  "localFileCount": 17261,
+  "localBytes": 4080972154,
+  "subjectFolderCount": 103,
+  "nonSubjectTopLevelFolders": [
+    "manifest"
+  ],
+  "sessionCount": 1438,
+  "selectedPrefixCounts": {
+    "image_left": 1438,
+    "depth_map_phys_left": 1438,
+    "normal_map_left": 1438,
+    "mask_left": 1438
+  },
+  "matchedSampleArrays": {
+    "mask_left": {
+      "format": "npz",
+      "arrays": {
+        "arr_0": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "bool",
+          "finite": null
+        }
+      },
+      "finite": true
+    },
+    "depth_map_phys_left": {
+      "format": "npz",
+      "arrays": {
+        "arr_0": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "float16",
+          "finite": true,
+          "min": 126.5,
+          "max": 597.5
+        }
+      },
+      "finite": true
+    },
+    "image_left": {
+      "format": "image",
+      "shape": [
+        512,
+        512,
+        4
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0
+    },
+    "normal_map_left": {
+      "format": "npz",
+      "arrays": {
+        "arr_0": {
+          "shape": [
+            512,
+            512,
+            3
+          ],
+          "dtype": "float16",
+          "finite": true,
+          "min": -0.99951171875,
+          "max": 0.99951171875
+        }
+      },
+      "finite": true
+    }
+  },
+  "matchedRgbDepthNormalTuple": true,
+  "ephemeralFreeBytesAfter": 248325668864,
+  "status": "feasible_for_supervision_design",
+  "runtimeSec": 35.383
+}

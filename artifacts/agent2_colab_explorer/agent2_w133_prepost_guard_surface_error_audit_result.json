@@ -1,0 +1,356 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w133_prepost_guard_surface_error_audit",
+  "status": "diagnostic_complete",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 54.204,
+  "subjects": 232,
+  "meshesEvaluated": 928,
+  "guardedTriangleFlips": 0,
+  "preGuardOrientationReversals": {
+    "local": 416,
+    "full": 991
+  },
+  "metrics": {
+    "localPre": {
+      "scanRmsMm": {
+        "mean": 20.775823552032996,
+        "ci95": [
+          20.193220891520895,
+          21.36196584033555
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "anchorsMseMm2": {
+        "mean": 28.968628803460764,
+        "ci95": [
+          26.417754690477558,
+          31.67537619400898
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "oneRingMseMm2": {
+        "mean": 66.9191031476547,
+        "ci95": [
+          61.616254817617346,
+          72.26396211205885
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "remainingMseMm2": {
+        "mean": 476.49982958826524,
+        "ci95": [
+          451.2865291266606,
+          501.8565384042674
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "fullPre": {
+      "scanRmsMm": {
+        "mean": 20.776433369209027,
+        "ci95": [
+          20.198182467653833,
+          21.3494506384792
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "anchorsMseMm2": {
+        "mean": 31.64599990510735,
+        "ci95": [
+          28.510349633878675,
+          35.00415760152813
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "oneRingMseMm2": {
+        "mean": 66.9191031476547,
+        "ci95": [
+          61.71987886022905,
+          72.12050317392267
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "remainingMseMm2": {
+        "mean": 476.49982958826524,
+        "ci95": [
+          451.76074077014266,
+          501.4062156479934
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "localGuarded": {
+      "scanRmsMm": {
+        "mean": 19.88320523705976,
+        "ci95": [
+          19.349560639364963,
+          20.428908195783354
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "anchorsMseMm2": {
+        "mean": 26.1020193246418,
+        "ci95": [
+          23.77421255382741,
+          28.518344670836008
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "oneRingMseMm2": {
+        "mean": 60.01898228711095,
+        "ci95": [
+          55.24829106803598,
+          64.95291163967602
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "remainingMseMm2": {
+        "mean": 435.49756165208487,
+        "ci95": [
+          413.53675837516784,
+          458.44533651368374
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "fullGuarded": {
+      "scanRmsMm": {
+        "mean": 19.83655707589511,
+        "ci95": [
+          19.298018775315118,
+          20.36988728663017
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "anchorsMseMm2": {
+        "mean": 18.792416541740813,
+        "ci95": [
+          16.920765788673325,
+          20.73367943528654
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "oneRingMseMm2": {
+        "mean": 49.22222422320267,
+        "ci95": [
+          45.14244520325085,
+          53.50086257010698
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "remainingMseMm2": {
+        "mean": 434.1974196927301,
+        "ci95": [
+          412.4039356996273,
+          457.2042418685453
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "pairedComparisons": {
+    "fullPreMinuslocalPre": {
+      "scanRmsMm": {
+        "mean": 0.0006098171760296,
+        "ci95": [
+          0.00024822940086496284,
+          0.001009553259816663
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "anchorsMseMm2": {
+        "mean": 2.677371101646588,
+        "ci95": [
+          0.9308216622677343,
+          4.463276118361229
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "oneRingMseMm2": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "remainingMseMm2": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "fullGuardedMinuslocalGuarded": {
+      "scanRmsMm": {
+        "mean": -0.04664816116464549,
+        "ci95": [
+          -0.05605599088915463,
+          -0.03776632249355317
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "anchorsMseMm2": {
+        "mean": -7.309602782900991,
+        "ci95": [
+          -8.914131176022106,
+          -5.801369722855502
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "oneRingMseMm2": {
+        "mean": -10.796758063908282,
+        "ci95": [
+          -13.37444883271538,
+          -8.527380105159406
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "remainingMseMm2": {
+        "mean": -1.3001419593547952,
+        "ci95": [
+          -1.5765546552066145,
+          -1.0350932450130068
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "fullGuardedMinusfullPre": {
+      "scanRmsMm": {
+        "mean": -0.9398762933139143,
+        "ci95": [
+          -1.1269286645897503,
+          -0.7708529031482237
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "anchorsMseMm2": {
+        "mean": -12.853583363366537,
+        "ci95": [
+          -15.654372811632166,
+          -10.36115390394397
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "oneRingMseMm2": {
+        "mean": -17.696878924452026,
+        "ci95": [
+          -20.90235418772389,
+          -14.711651184949382
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "remainingMseMm2": {
+        "mean": -42.30240989553517,
+        "ci95": [
+          -51.40190833437032,
+          -33.76172684965463
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "localGuardedMinuslocalPre": {
+      "scanRmsMm": {
+        "mean": -0.8926183149732393,
+        "ci95": [
+          -1.0756021392756494,
+          -0.7188039168201644
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "anchorsMseMm2": {
+        "mean": -2.866609478818959,
+        "ci95": [
+          -4.0103570960719015,
+          -1.806512254733464
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "oneRingMseMm2": {
+        "mean": -6.900120860543744,
+        "ci95": [
+          -9.235636351488788,
+          -4.783070368602358
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "remainingMseMm2": {
+        "mean": -41.00226793618038,
+        "ci95": [
+          -49.97149869737954,
+          -32.344991226854
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "guardShiftMm": {
+    "local": {
+      "mean": 1.31961422178069,
+      "ci95": [
+        3.1731259841905057e-09,
+        6.311180758476254
+      ]
+    },
+    "full": {
+      "mean": 2.1149699547404373,
+      "ci95": [
+        7.44398881424857e-09,
+        7.258523702621458
+      ]
+    }
+  },
+  "guardChangedVertices": {
+    "local": {
+      "mean": 42.05603448275862,
+      "min": 0,
+      "max": 228
+    },
+    "full": {
+      "mean": 91.13793103448276,
+      "min": 0,
+      "max": 265
+    }
+  },
+  "categoryVertexCounts": {
+    "anchors": 4,
+    "oneRing": 24,
+    "remaining": 440
+  },
+  "claimBoundary": "RDF-232 diagnostic decomposition only; no candidate promotion, locked/external cohort, or production claim."
+}

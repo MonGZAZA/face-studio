@@ -1,0 +1,100 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w67_tiny_geometry_student",
+  "status": "pretraining_gate_failed",
+  "dataset": "asergiu/HumanStereoPreview",
+  "license": "cc-by-nc-4.0",
+  "subjects": 103,
+  "sessions": 1438,
+  "trainingSubjects": 82,
+  "validationSubjects": 21,
+  "trainingSessions": 1122,
+  "validationSessions": 316,
+  "input": "one RGB 64x64 crop per forward pass; shared weights for later five-view use",
+  "trainingOnlyLabels": [
+    "left physical depth map",
+    "left normal map",
+    "left foreground mask"
+  ],
+  "calibrationUsed": false,
+  "meshSurfaceGroundTruth": false,
+  "architecture": "depthwise-separable 64x64 RGB encoder and compact upsampling decoder; 3 normal channels plus normalized-depth channel",
+  "parameterCount": 12620,
+  "parameterLimit": 100000,
+  "epochsPerArm": 10,
+  "seed": 6700,
+  "normalization": "per-session robust in-mask depth median and IQR scale; unit normals",
+  "alignedTrainingLoss": [
+    0.5158373796277576,
+    0.4498389545414183,
+    0.41134241554472184,
+    0.3888046443462372,
+    0.3750471704536014,
+    0.3633318576547835,
+    0.3550515141752031,
+    0.3460584382216136,
+    0.33608685930569965,
+    0.3265613615512848
+  ],
+  "shuffledTrainingLoss": [
+    0.5950342052512698,
+    0.5436490078767141,
+    0.5299994796514511,
+    0.5191704382499059,
+    0.5116078721152412,
+    0.5043941289186478,
+    0.49936896397007835,
+    0.496906856695811,
+    0.49789711501863265,
+    0.4943537414073944
+  ],
+  "alignedStudentMinusTrainPixelMean": {
+    "normalAngularErrorDeg": {
+      "meanCandidateMinusBaseline": -2.7085531374943734,
+      "ci95": [
+        -3.409794850606489,
+        -2.028685619782765
+      ],
+      "subjects": 21,
+      "bootstrapResamples": 10000
+    },
+    "normalizedDepthRmse": {
+      "meanCandidateMinusBaseline": 0.14198759201445849,
+      "ci95": [
+        0.1195595338464439,
+        0.1644875759333834
+      ],
+      "subjects": 21,
+      "bootstrapResamples": 10000
+    }
+  },
+  "shuffledTargetControlMinusTrainPixelMean": {
+    "normalAngularErrorDeg": {
+      "meanCandidateMinusBaseline": 1.5741031090961408,
+      "ci95": [
+        1.186433017533943,
+        1.9499321542281922
+      ],
+      "subjects": 21,
+      "bootstrapResamples": 10000
+    },
+    "normalizedDepthRmse": {
+      "meanCandidateMinusBaseline": 0.13432406018939985,
+      "ci95": [
+        0.11527448530282754,
+        0.15309723708953238
+      ],
+      "subjects": 21,
+      "bootstrapResamples": 10000
+    }
+  },
+  "decisionGates": {
+    "alignedNormalCiUpperBelowZero": true,
+    "alignedDepthCiUpperBelowZero": false,
+    "shuffledIntervalsIncludeZero": false
+  },
+  "finalWeights": "artifacts/agent2_colab_explorer/agent2_w67_tiny_geometry_student_weights.npz",
+  "gpuName": "NVIDIA L4",
+  "runtimeSec": 106.376,
+  "claimBoundary": "Synthetic held-out map prediction only. No RDF-232, RDF-11, external scan, mesh, browser-latency, or production improvement is claimed."
+}

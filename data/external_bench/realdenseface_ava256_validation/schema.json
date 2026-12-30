@@ -1,0 +1,112 @@
+{
+  "format_version": "1.0",
+  "model": "standard FLAME 2023 (flame2023.pkl); not FLAME 2023 Open",
+  "vertex_count": 5023,
+  "joint_count": 5,
+  "arrays": {
+    "frame_ids": {
+      "dtype": "fixed-width Unicode U6",
+      "shape": [
+        "F"
+      ],
+      "note": "Original six-digit source frame IDs"
+    },
+    "identity": {
+      "dtype": "float32",
+      "shape": [
+        "F",
+        300
+      ]
+    },
+    "expression": {
+      "dtype": "float32",
+      "shape": [
+        "F",
+        100
+      ]
+    },
+    "pose": {
+      "dtype": "float32",
+      "shape": [
+        "F",
+        15
+      ],
+      "representation": "axis-angle rotation vectors in radians; root, neck, jaw, left eye, right eye"
+    },
+    "translation": {
+      "dtype": "float32",
+      "shape": [
+        "F",
+        3
+      ],
+      "units": "unscaled FLAME model units"
+    },
+    "v_offsets": {
+      "dtype": "float32",
+      "shape": [
+        "F",
+        5023,
+        3
+      ],
+      "space": "expression-deformed local mesh, before pose corrective and LBS",
+      "units": "unscaled FLAME model units"
+    },
+    "vertices_world": {
+      "dtype": "float32",
+      "shape": [
+        "F",
+        5023,
+        3
+      ],
+      "space": "Ava capture world; includes pose, offsets, translation, and outer scale 1000",
+      "units": "millimeters"
+    },
+    "joints_world": {
+      "dtype": "float32",
+      "shape": [
+        "F",
+        5,
+        3
+      ],
+      "space": "Ava capture world",
+      "units": "millimeters"
+    }
+  },
+  "camera": {
+    "K": "3x3 pixel intrinsics for the provided image dimensions",
+    "R": "3x3 world-to-camera rotation",
+    "t": "3-vector world-to-camera translation in the same units as vertices_world",
+    "extrinsics": "Column-vector convention: X_camera = R @ X_world + t",
+    "projection": "u=fx*X_camera.x/X_camera.z+cx; v=fy*X_camera.y/X_camera.z+cy",
+    "axes": "Camera x right, y down, z forward. Pixels x right, y down.",
+    "distortion": "No additional distortion is applied by the legacy training loader.",
+    "width_height": "Use each camera's explicit width and height; observed training images are 667x1024."
+  },
+  "bbox_xyxy": "Float pixel coordinates [xmin,ymin,xmax,ymax] in provided image. Preserve original values; legacy loader clips before crop/pad/resize.",
+  "segmentation_values": {
+    "0": "No class name assigned in the upstream datasheet; preserved as supplied and excluded by the >0 training mask",
+    "1": "Hair",
+    "2": "Body",
+    "3": "Chair",
+    "4": "Apparel",
+    "5": "Lenses",
+    "6": "UpperLip",
+    "7": "LowerLip",
+    "8": "UpperTeeth",
+    "9": "LowerTeeth",
+    "10": "TongueVisible"
+  },
+  "foreground": "segmentation > 0 reproduces the legacy training background-replacement mask. It is not a FLAME visibility mask or alpha matte.",
+  "depth_target": "(z_camera_vertex-z_camera_neck_joint)/1000; joint index 1 is neck; training scale_depth is a separate loss/network scaling.",
+  "frame_key": [
+    "subject_id",
+    "frame_id"
+  ],
+  "observation_key": [
+    "subject_id",
+    "frame_id",
+    "camera_id"
+  ],
+  "registration_row": "Zero-based row within the subject NPZ, not the global legacy_frame_index",
+  "split": "Original 95/5 identity split from frozen JSON insertion order; 243 train / 13 validation subjects"
+}

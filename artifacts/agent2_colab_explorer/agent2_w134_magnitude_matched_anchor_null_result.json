@@ -1,0 +1,285 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w134_magnitude_matched_anchor_null",
+  "status": "diagnostic_complete",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 90.369,
+  "subjects": 232,
+  "nullSeeds": [
+    20261340,
+    20261341,
+    20261342,
+    20261343,
+    20261344,
+    20261345,
+    20261346,
+    20261347,
+    20261348,
+    20261349
+  ],
+  "nullConstruction": "At each of four anchors, draw a fixed seeded isotropic random unit vector and multiply by that subject-anchor raw-minus-local displacement norm; keep all other preguard vertices equal to local. Guard every arm identically.",
+  "meanScanRmsMm": {
+    "local": 19.883205857256364,
+    "fullAnchor": 19.836557551190772,
+    "null00": 19.860869209314213,
+    "null01": 19.8522314814658,
+    "null02": 19.859775975346565,
+    "null03": 19.85428817827126,
+    "null04": 19.85119262389068,
+    "null05": 19.855684322015993,
+    "null06": 19.86008802621529,
+    "null07": 19.85291154990936,
+    "null08": 19.85597664426113,
+    "null09": 19.853630361372026
+  },
+  "pairedComparisons": {
+    "fullAnchorMinusLocal": {
+      "mean": -0.046648306065592275,
+      "ci95": [
+        -0.05650282998023362,
+        -0.03767060231545876
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    },
+    "fullAnchorMinusMeanRandomNull": {
+      "mean": -0.01910728601546123,
+      "ci95": [
+        -0.02576197265679466,
+        -0.01301450269489453
+      ],
+      "subjects": 232,
+      "bootstrapResamples": 10000
+    }
+  },
+  "perNullSeed": {
+    "20261340": {
+      "meanScanRmsMm": 19.860869209314213,
+      "nullMinusLocal": {
+        "mean": -0.022336647942148406,
+        "ci95": [
+          -0.02793327449210759,
+          -0.017264709647359523
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.024311658123443866,
+        "ci95": [
+          -0.03199378298274402,
+          -0.01729469495857584
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261341": {
+      "meanScanRmsMm": 19.8522314814658,
+      "nullMinusLocal": {
+        "mean": -0.030974375790563124,
+        "ci95": [
+          -0.03896569081678473,
+          -0.023922653033815584
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.015673930275029148,
+        "ci95": [
+          -0.022812913717894717,
+          -0.008961827462089475
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261342": {
+      "meanScanRmsMm": 19.859775975346565,
+      "nullMinusLocal": {
+        "mean": -0.02342988190979793,
+        "ci95": [
+          -0.02845082753177347,
+          -0.018822633051152893
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.02321842415579434,
+        "ci95": [
+          -0.03144208354682758,
+          -0.01574504163501592
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261343": {
+      "meanScanRmsMm": 19.85428817827126,
+      "nullMinusLocal": {
+        "mean": -0.028917678985102422,
+        "ci95": [
+          -0.03512342672409682,
+          -0.023129957374827616
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.01773062708048985,
+        "ci95": [
+          -0.024895679655260055,
+          -0.011136991068206986
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261344": {
+      "meanScanRmsMm": 19.85119262389068,
+      "nullMinusLocal": {
+        "mean": -0.03201323336568372,
+        "ci95": [
+          -0.03934968481289929,
+          -0.02519028845789104
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.014635072699908552,
+        "ci95": [
+          -0.020595273452586143,
+          -0.008443271741271019
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261345": {
+      "meanScanRmsMm": 19.855684322015993,
+      "nullMinusLocal": {
+        "mean": -0.02752153524037065,
+        "ci95": [
+          -0.033732313534309125,
+          -0.021988783160160327
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.01912677082522162,
+        "ci95": [
+          -0.02655549713506781,
+          -0.011973663201106006
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261346": {
+      "meanScanRmsMm": 19.86008802621529,
+      "nullMinusLocal": {
+        "mean": -0.023117831041072977,
+        "ci95": [
+          -0.02874040828439696,
+          -0.01818516670629896
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.023530475024519295,
+        "ci95": [
+          -0.03130867370757563,
+          -0.016368379109892355
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261347": {
+      "meanScanRmsMm": 19.85291154990936,
+      "nullMinusLocal": {
+        "mean": -0.0302943073470017,
+        "ci95": [
+          -0.03664736558908019,
+          -0.024487768139304786
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.01635399871859057,
+        "ci95": [
+          -0.0244441454395138,
+          -0.00857091971255582
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261348": {
+      "meanScanRmsMm": 19.85597664426113,
+      "nullMinusLocal": {
+        "mean": -0.027229212995233208,
+        "ci95": [
+          -0.03300691941945717,
+          -0.021806569962665955
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.019419093070359064,
+        "ci95": [
+          -0.026697476105443364,
+          -0.012549273798177983
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    },
+    "20261349": {
+      "meanScanRmsMm": 19.853630361372026,
+      "nullMinusLocal": {
+        "mean": -0.029575495884336275,
+        "ci95": [
+          -0.036469717799075714,
+          -0.02322209671396634
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      },
+      "fullAnchorMinusNull": {
+        "mean": -0.017072810181255997,
+        "ci95": [
+          -0.025692728958253204,
+          -0.009146859612444354
+        ],
+        "subjects": 232,
+        "bootstrapResamples": 10000
+      }
+    }
+  },
+  "fractionSubjectsFullCloserThanMeanNull": 0.6508620689655172,
+  "meanGuardShiftMm": {
+    "local": 1.31961422178069,
+    "fullAnchor": 2.1149699547404373,
+    "null00": 1.7811825593539319,
+    "null01": 1.8600720207160155,
+    "null02": 1.7626530171996964,
+    "null03": 1.8019440103459743,
+    "null04": 1.821748566188819,
+    "null05": 1.8265064141023113,
+    "null06": 1.7671325618019844,
+    "null07": 1.8374095048000068,
+    "null08": 1.8574480361610948,
+    "null09": 1.8232612361524194
+  },
+  "meshesGuarded": 2784,
+  "retainedTriangleFlips": 0,
+  "claimBoundary": "RDF-232 diagnostic null comparison only; no seed or arm selection, no locked/external validation, no production claim."
+}

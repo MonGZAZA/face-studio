@@ -1,0 +1,396 @@
+{
+  "status": "COMPLETE",
+  "experiment": "agent2_w103_locked_rdf11_nonnasal_mean",
+  "subjects": 11,
+  "seed": 20261303,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vramGiB": 22.0343017578125
+  },
+  "checkpointSha256": "aff806b4d198cd6b0d46c4160139c3da8dc0fd3b9d07522d5af8d58cf64ceba4",
+  "w3TrainCacheSha256": "98c6e1cc551e9630eb1a98dc57df76be37397a06532902933eb57b7d9481701f",
+  "topology": {
+    "path": "/content/drive/MyDrive/face-studio-colab/data/agent2_wave1_rdf232_fuseshape_payload.zip!src/data/canonicalFace.ts",
+    "sha256": "631108cf4d9ea9321d4a948e51cbcb64a1fd8cd638a9e916cc226638ea214c3f",
+    "shape": [
+      898,
+      3
+    ]
+  },
+  "noseVerticesForcedZero": 87,
+  "baselineMetrics": {
+    "wholeRmseMm": 5.681110923940485,
+    "noseRmseMm": 2.3339598178863525,
+    "scan5023RmsMm": 4.83334790576588,
+    "refRatioApePercent": 12.872079933417819,
+    "baryRefApePercent": 5.704493063401061
+  },
+  "candidateMetrics": {
+    "wholeRmseMm": 5.654415477405895,
+    "noseRmseMm": 2.3339598178863525,
+    "scan5023RmsMm": 4.477951066060499,
+    "refRatioApePercent": 11.876003816985564,
+    "baryRefApePercent": 5.675047247403479
+  },
+  "comparisons": {
+    "wholeRmseMm": {
+      "pairedDeltaCandidateMinusRaw": -0.026695446534590286,
+      "ci95": [
+        -0.15700077577070756,
+        0.1178635727275501
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "noseRmseMm": {
+      "pairedDeltaCandidateMinusRaw": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "scan5023RmsMm": {
+      "pairedDeltaCandidateMinusRaw": -0.35539683970538055,
+      "ci95": [
+        -0.4808642877773805,
+        -0.2226074961098758
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "refRatioApePercent": {
+      "pairedDeltaCandidateMinusRaw": -0.996076116432252,
+      "ci95": [
+        -1.3263704258278985,
+        -0.5421053258139549
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    },
+    "baryRefApePercent": {
+      "pairedDeltaCandidateMinusRaw": -0.02944581599758157,
+      "ci95": [
+        -0.660606385238299,
+        0.6068014017286537
+      ],
+      "subjects": 11,
+      "bootstrapResamples": 10000
+    }
+  },
+  "baseFlips": 0,
+  "retainedFlips": 0,
+  "perSubject": [
+    {
+      "subject": 1,
+      "wholeRmseMm": {
+        "baseline": 5.599823474884033,
+        "candidate": 5.690568923950195,
+        "delta": 0.09074544906616211
+      },
+      "noseRmseMm": {
+        "baseline": 2.8068342208862305,
+        "candidate": 2.8068342208862305,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 4.115237593650818,
+        "candidate": 3.63494336605072,
+        "delta": -0.48029422760009766
+      },
+      "refRatioApePercent": {
+        "baseline": 18.262649679587305,
+        "candidate": 16.952010500207983,
+        "delta": -1.3106391793793222
+      },
+      "baryRefApePercent": {
+        "baseline": 2.9352079329087344,
+        "candidate": 1.7944342666671664,
+        "delta": -1.140773666241568
+      }
+    },
+    {
+      "subject": 2,
+      "wholeRmseMm": {
+        "baseline": 6.059178352355957,
+        "candidate": 5.890555381774902,
+        "delta": -0.1686229705810547
+      },
+      "noseRmseMm": {
+        "baseline": 1.5344642400741577,
+        "candidate": 1.5344642400741577,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 5.650177001953125,
+        "candidate": 4.982189238071442,
+        "delta": -0.6679877638816833
+      },
+      "refRatioApePercent": {
+        "baseline": 25.61859525861687,
+        "candidate": 24.120428657184377,
+        "delta": -1.4981666014324944
+      },
+      "baryRefApePercent": {
+        "baseline": 16.07746002621109,
+        "candidate": 14.693083983537147,
+        "delta": -1.3843760426739422
+      }
+    },
+    {
+      "subject": 5,
+      "wholeRmseMm": {
+        "baseline": 5.583673000335693,
+        "candidate": 5.436554431915283,
+        "delta": -0.14711856842041016
+      },
+      "noseRmseMm": {
+        "baseline": 2.089151620864868,
+        "candidate": 2.089151620864868,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 4.1594454646110535,
+        "candidate": 3.6675289273262024,
+        "delta": -0.4919165372848511
+      },
+      "refRatioApePercent": {
+        "baseline": 7.489290873757537,
+        "candidate": 6.362057595797066,
+        "delta": -1.127233277960471
+      },
+      "baryRefApePercent": {
+        "baseline": 2.744804376361898,
+        "candidate": 3.764713355855276,
+        "delta": 1.019908979493378
+      }
+    },
+    {
+      "subject": 6,
+      "wholeRmseMm": {
+        "baseline": 6.907937049865723,
+        "candidate": 6.762055397033691,
+        "delta": -0.14588165283203125
+      },
+      "noseRmseMm": {
+        "baseline": 3.4736015796661377,
+        "candidate": 3.4736015796661377,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 5.629217624664307,
+        "candidate": 5.264319181442261,
+        "delta": -0.3648984432220459
+      },
+      "refRatioApePercent": {
+        "baseline": 0.6223994880017125,
+        "candidate": 0.40584570261633646,
+        "delta": -0.21655378538537606
+      },
+      "baryRefApePercent": {
+        "baseline": 1.73636000783024,
+        "candidate": 2.7405013893585073,
+        "delta": 1.0041413815282674
+      }
+    },
+    {
+      "subject": 7,
+      "wholeRmseMm": {
+        "baseline": 5.185613632202148,
+        "candidate": 5.1383056640625,
+        "delta": -0.04730796813964844
+      },
+      "noseRmseMm": {
+        "baseline": 2.0627050399780273,
+        "candidate": 2.0627050399780273,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 3.9583536982536316,
+        "candidate": 3.821997046470642,
+        "delta": -0.1363566517829895
+      },
+      "refRatioApePercent": {
+        "baseline": 14.368951711127043,
+        "candidate": 15.278011714065688,
+        "delta": 0.9090600029386451
+      },
+      "baryRefApePercent": {
+        "baseline": 10.26087823273456,
+        "candidate": 11.213549581825832,
+        "delta": 0.9526713490912719
+      }
+    },
+    {
+      "subject": 8,
+      "wholeRmseMm": {
+        "baseline": 6.83648157119751,
+        "candidate": 6.4644694328308105,
+        "delta": -0.3720121383666992
+      },
+      "noseRmseMm": {
+        "baseline": 2.6057639122009277,
+        "candidate": 2.6057639122009277,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 8.078156113624573,
+        "candidate": 7.558424472808838,
+        "delta": -0.5197316408157349
+      },
+      "refRatioApePercent": {
+        "baseline": 30.639509077032614,
+        "candidate": 29.16191723066115,
+        "delta": -1.477591846371464
+      },
+      "baryRefApePercent": {
+        "baseline": 17.035462135192915,
+        "candidate": 15.711738203519943,
+        "delta": -1.3237239316729728
+      }
+    },
+    {
+      "subject": 9,
+      "wholeRmseMm": {
+        "baseline": 6.10654878616333,
+        "candidate": 6.460158824920654,
+        "delta": 0.3536100387573242
+      },
+      "noseRmseMm": {
+        "baseline": 3.202178955078125,
+        "candidate": 3.202178955078125,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 4.665570557117462,
+        "candidate": 4.688674509525299,
+        "delta": 0.023103952407836914
+      },
+      "refRatioApePercent": {
+        "baseline": 3.8639042780699517,
+        "candidate": 2.7448355763156185,
+        "delta": -1.1190687017543333
+      },
+      "baryRefApePercent": {
+        "baseline": 0.7058489861185957,
+        "candidate": 1.775681450430877,
+        "delta": 1.0698324643122814
+      }
+    },
+    {
+      "subject": 10,
+      "wholeRmseMm": {
+        "baseline": 5.788247108459473,
+        "candidate": 5.502801418304443,
+        "delta": -0.2854456901550293
+      },
+      "noseRmseMm": {
+        "baseline": 2.2442500591278076,
+        "candidate": 2.2442500591278076,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 5.627176761627197,
+        "candidate": 5.083624720573425,
+        "delta": -0.543552041053772
+      },
+      "refRatioApePercent": {
+        "baseline": 6.429607728741837,
+        "candidate": 5.205166703045783,
+        "delta": -1.2244410256960547
+      },
+      "baryRefApePercent": {
+        "baseline": 2.4683793366113926,
+        "candidate": 1.2895110670212873,
+        "delta": -1.1788682695901054
+      }
+    },
+    {
+      "subject": 11,
+      "wholeRmseMm": {
+        "baseline": 4.887478828430176,
+        "candidate": 5.01236629486084,
+        "delta": 0.12488746643066406
+      },
+      "noseRmseMm": {
+        "baseline": 1.9958834648132324,
+        "candidate": 1.9958834648132324,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 3.7998077273368835,
+        "candidate": 3.5585668683052063,
+        "delta": -0.24124085903167725
+      },
+      "refRatioApePercent": {
+        "baseline": 17.297584099838616,
+        "candidate": 15.890696306333618,
+        "delta": -1.406887793504998
+      },
+      "baryRefApePercent": {
+        "baseline": 4.858677916647602,
+        "candidate": 3.600984545244157,
+        "delta": -1.2576933714034455
+      }
+    },
+    {
+      "subject": 12,
+      "wholeRmseMm": {
+        "baseline": 3.9994776248931885,
+        "candidate": 4.4046244621276855,
+        "delta": 0.40514683723449707
+      },
+      "noseRmseMm": {
+        "baseline": 0.9099969267845154,
+        "candidate": 0.9099969267845154,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 2.8243601322174072,
+        "candidate": 2.804010510444641,
+        "delta": -0.020349621772766113
+      },
+      "refRatioApePercent": {
+        "baseline": 9.081119126985548,
+        "candidate": 7.76854871272592,
+        "delta": -1.3125704142596284
+      },
+      "baryRefApePercent": {
+        "baseline": 3.7605656925400077,
+        "candidate": 4.918612430307723,
+        "delta": 1.1580467377677155
+      }
+    },
+    {
+      "subject": 13,
+      "wholeRmseMm": {
+        "baseline": 5.5377607345581055,
+        "candidate": 5.436110019683838,
+        "delta": -0.10165071487426758
+      },
+      "noseRmseMm": {
+        "baseline": 2.7487258911132812,
+        "candidate": 2.7487258911132812,
+        "delta": 0.0
+      },
+      "scan5023RmsMm": {
+        "baseline": 4.659324288368225,
+        "candidate": 4.19318288564682,
+        "delta": -0.46614140272140503
+      },
+      "refRatioApePercent": {
+        "baseline": 7.91926794583695,
+        "candidate": 6.7465232878876735,
+        "delta": -1.1727446579492762
+      },
+      "baryRefApePercent": {
+        "baseline": 0.16577905425463335,
+        "candidate": 0.9227094476703557,
+        "delta": 0.7569303934157223
+      }
+    }
+  ],
+  "runtimeSec": 3.68,
+  "claimBoundary": "Single frozen RDF-11 check only. No sealed external vault opened; no external or production claim."
+}

@@ -1,0 +1,784 @@
+{
+  "campaign": "agent2_face_studio_3d_accuracy",
+  "experiment": "agent2_w138_complete_guard_gate_sensitivity",
+  "status": "diagnostic_complete",
+  "gpu": "NVIDIA L4",
+  "runtimeSec": 87.827,
+  "subjects": 232,
+  "thresholds": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "steps": 12,
+  "support": {
+    "localNeighborSlots": 1077,
+    "totalSlots": 1160,
+    "fraction": 0.928448275862069
+  },
+  "results": {
+    "0.05": {
+      "absoluteMetrics": {
+        "raw": {
+          "wholeMm": {
+            "mean": 15.743730236744058,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 8.225401191875852,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 21.301990516226866,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 11.620468761349574,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 6.076235693999818,
+            "subjects": 232
+          }
+        },
+        "local": {
+          "wholeMm": {
+            "mean": 14.72944569998774,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 7.625577173356352,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 19.94082728593514,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 12.295661311474952,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 6.020829827743293,
+            "subjects": 232
+          }
+        },
+        "fullAnchor": {
+          "wholeMm": {
+            "mean": 14.572789891012784,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 7.556585389992287,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 19.8977647978684,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 10.426447577119689,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 6.1073546059073776,
+            "subjects": 232
+          }
+        },
+        "shuffled": {
+          "wholeMm": {
+            "mean": 15.870230913162231,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 8.695112666179394,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 20.79583303167902,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 12.649333772009342,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 7.618548325161657,
+            "subjects": 232
+          }
+        }
+      },
+      "pairedComparisons": {
+        "fullAnchorMinusRaw": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -1.1709403457312748,
+            "ci95": [
+              -1.3934947525632793,
+              -0.95099702878245
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -0.6688158018835659,
+            "ci95": [
+              -0.8955991609343167,
+              -0.4414590217430017
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -1.4042257183584674,
+            "ci95": [
+              -1.7329959744780228,
+              -1.0822417354532359
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -1.1940211842298867,
+            "ci95": [
+              -1.9188639225543227,
+              -0.4792236577786318
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": 0.031118911907559138,
+            "ci95": [
+              -0.5726394475944665,
+              0.621647231393742
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "fullAnchorMinusLocal": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -0.15665580897495665,
+            "ci95": [
+              -0.1790768382878139,
+              -0.13583337068557738
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -0.06899178336406576,
+            "ci95": [
+              -0.0936558790761849,
+              -0.046482732352511644
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -0.04306248806673905,
+            "ci95": [
+              -0.05274034208007928,
+              -0.0344621885310987
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -1.8692137343552633,
+            "ci95": [
+              -2.595715323894421,
+              -1.1334370701209187
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": 0.08652477816408459,
+            "ci95": [
+              -0.5345872733721554,
+              0.7117414728324669
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "fullAnchorMinusShuffled": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -1.2974410221494477,
+            "ci95": [
+              -1.6651458016757308,
+              -0.9364199681528684
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -1.1385272761871075,
+            "ci95": [
+              -1.5212323763761026,
+              -0.7611496456738178
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -0.8980682338106221,
+            "ci95": [
+              -1.3883765162578945,
+              -0.4199454023920261
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -2.2228861948896523,
+            "ci95": [
+              -3.2389269835836916,
+              -1.2331261916280154
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": -1.5111937192542788,
+            "ci95": [
+              -2.338511578698003,
+              -0.7026407003117813
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        }
+      },
+      "decisionGates": {
+        "scanGainOverRaw": true,
+        "scanNoninferiorToLocalWithin0p05mm": true,
+        "wholeNoninferiorToRawWithin0p05mm": true,
+        "noseNoninferiorToRawWithin0p05mm": true,
+        "refRatioNoClearRegression": true,
+        "baryRefNoClearRegression": false,
+        "scanGainOverShuffledNull": true,
+        "localSupportAtLeast90Percent": true,
+        "zeroRetainedTriangleFlips": true,
+        "allPass": false
+      },
+      "guardRetention": {
+        "raw": 0.9558493494987488,
+        "local": 0.9423965811729431,
+        "fullAnchor": 0.8874338269233704,
+        "shuffled": 0.8805631995201111
+      },
+      "retainedTriangleFlips": 0
+    },
+    "0.1": {
+      "absoluteMetrics": {
+        "raw": {
+          "wholeMm": {
+            "mean": 15.703615085832004,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 8.154907159764191,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 21.236361331980802,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 11.593448288052867,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 6.073552006738444,
+            "subjects": 232
+          }
+        },
+        "local": {
+          "wholeMm": {
+            "mean": 14.692818086722802,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 7.510510370649141,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 19.883205857256364,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 12.285919867891328,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 5.932913860393532,
+            "subjects": 232
+          }
+        },
+        "fullAnchor": {
+          "wholeMm": {
+            "mean": 14.516412595222736,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 7.442707132676552,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 19.836557551190772,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 10.339940992168241,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 5.870951436847195,
+            "subjects": 232
+          }
+        },
+        "shuffled": {
+          "wholeMm": {
+            "mean": 15.772238127116498,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 8.533139352140756,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 20.666743393602044,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 12.50304666584268,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 7.601197869692506,
+            "subjects": 232
+          }
+        }
+      },
+      "pairedComparisons": {
+        "fullAnchorMinusRaw": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -1.1872024906092677,
+            "ci95": [
+              -1.4130044752153859,
+              -0.9599426193483945
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -0.7122000270876391,
+            "ci95": [
+              -0.9297313456134549,
+              -0.49223734286838566
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -1.399803780790033,
+            "ci95": [
+              -1.7345587266287927,
+              -1.0665063430266137
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -1.2535072958846245,
+            "ci95": [
+              -1.9236495198925174,
+              -0.5881096372755978
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": -0.2026005698912492,
+            "ci95": [
+              -0.7591739560260077,
+              0.34432602414151436
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "fullAnchorMinusLocal": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -0.17640549150006524,
+            "ci95": [
+              -0.20011046919329414,
+              -0.1541109220734958
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -0.06780323797258837,
+            "ci95": [
+              -0.09543647267695131,
+              -0.03952408317348054
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -0.046648306065592275,
+            "ci95": [
+              -0.056165313605090667,
+              -0.0377140014336027
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -1.9459788757230863,
+            "ci95": [
+              -2.6733576061867357,
+              -1.2295043328119872
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": -0.06196242354633751,
+            "ci95": [
+              -0.6800532462081057,
+              0.5783212242846146
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "fullAnchorMinusShuffled": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -1.255825531893763,
+            "ci95": [
+              -1.6191296962828472,
+              -0.9004349306739612
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -1.0904322194642033,
+            "ci95": [
+              -1.4752879092662499,
+              -0.7194496989250183
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -0.8301858424112715,
+            "ci95": [
+              -1.3148985196161886,
+              -0.3443376199053282
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -2.1631056736744383,
+            "ci95": [
+              -3.177616445964654,
+              -1.1598623361887177
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": -1.730246432845312,
+            "ci95": [
+              -2.5785356902429313,
+              -0.9106888635680538
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        }
+      },
+      "decisionGates": {
+        "scanGainOverRaw": true,
+        "scanNoninferiorToLocalWithin0p05mm": true,
+        "wholeNoninferiorToRawWithin0p05mm": true,
+        "noseNoninferiorToRawWithin0p05mm": true,
+        "refRatioNoClearRegression": true,
+        "baryRefNoClearRegression": false,
+        "scanGainOverShuffledNull": true,
+        "localSupportAtLeast90Percent": true,
+        "zeroRetainedTriangleFlips": true,
+        "allPass": false
+      },
+      "guardRetention": {
+        "raw": 0.9506466388702393,
+        "local": 0.93606036901474,
+        "fullAnchor": 0.8746547102928162,
+        "shuffled": 0.8700007200241089
+      },
+      "retainedTriangleFlips": 0
+    },
+    "0.2": {
+      "absoluteMetrics": {
+        "raw": {
+          "wholeMm": {
+            "mean": 15.609525906628576,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 8.011019911231665,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 21.090085701695806,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 11.915595349912316,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 6.287119614115401,
+            "subjects": 232
+          }
+        },
+        "local": {
+          "wholeMm": {
+            "mean": 14.578564672634519,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 7.2864517189305404,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 19.708990310800488,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 12.494278760661654,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 6.1374880172373745,
+            "subjects": 232
+          }
+        },
+        "fullAnchor": {
+          "wholeMm": {
+            "mean": 14.358469662995175,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 7.1786650357575255,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 19.648232850535162,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 10.516342267611739,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 6.033985860653166,
+            "subjects": 232
+          }
+        },
+        "shuffled": {
+          "wholeMm": {
+            "mean": 15.580549980032034,
+            "subjects": 232
+          },
+          "noseMm": {
+            "mean": 8.204138836983976,
+            "subjects": 232
+          },
+          "scanRmsMm": {
+            "mean": 20.373231447462377,
+            "subjects": 232
+          },
+          "refRatioApePct": {
+            "mean": 12.828902138274454,
+            "subjects": 232
+          },
+          "baryRefApePct": {
+            "mean": 8.033935821544109,
+            "subjects": 232
+          }
+        }
+      },
+      "pairedComparisons": {
+        "fullAnchorMinusRaw": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -1.2510562436334018,
+            "ci95": [
+              -1.4841005312985387,
+              -1.0208059563718992
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -0.8323548754741406,
+            "ci95": [
+              -1.05369311691872,
+              -0.6162503729606497
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -1.4418528511606414,
+            "ci95": [
+              -1.7672247908495622,
+              -1.1150853952457167
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -1.3992530823005773,
+            "ci95": [
+              -2.1055706351568486,
+              -0.6771588729224025
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": -0.2531337534622362,
+            "ci95": [
+              -0.8407791113132546,
+              0.3381162560384963
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "fullAnchorMinusLocal": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -0.22009500963934536,
+            "ci95": [
+              -0.2465751890478463,
+              -0.19438665324244012
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -0.1077866831730152,
+            "ci95": [
+              -0.15248609172372982,
+              -0.06796330031135994
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -0.06075746026532403,
+            "ci95": [
+              -0.07462259227859563,
+              -0.04858901248923664
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -1.9779364930499164,
+            "ci95": [
+              -2.754708886635408,
+              -1.2191270134388463
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": -0.10350215658420814,
+            "ci95": [
+              -0.7635480395582722,
+              0.5643723145014125
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        },
+        "fullAnchorMinusShuffled": {
+          "wholeMm": {
+            "meanCandidateMinusBaseline": -1.2220803170368588,
+            "ci95": [
+              -1.5973074300535792,
+              -0.8516306248204463
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "noseMm": {
+            "meanCandidateMinusBaseline": -1.0254738012264515,
+            "ci95": [
+              -1.4133663148715578,
+              -0.6489065840583423
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "scanRmsMm": {
+            "meanCandidateMinusBaseline": -0.7249985969272154,
+            "ci95": [
+              -1.2163168924764312,
+              -0.24933024720642077
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "refRatioApePct": {
+            "meanCandidateMinusBaseline": -2.312559870662716,
+            "ci95": [
+              -3.3154505032011894,
+              -1.304500730898976
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          },
+          "baryRefApePct": {
+            "meanCandidateMinusBaseline": -1.9999499608909443,
+            "ci95": [
+              -2.882466668192841,
+              -1.1745094880984501
+            ],
+            "subjects": 232,
+            "bootstrapResamples": 10000
+          }
+        }
+      },
+      "decisionGates": {
+        "scanGainOverRaw": true,
+        "scanNoninferiorToLocalWithin0p05mm": true,
+        "wholeNoninferiorToRawWithin0p05mm": true,
+        "noseNoninferiorToRawWithin0p05mm": true,
+        "refRatioNoClearRegression": true,
+        "baryRefNoClearRegression": false,
+        "scanGainOverShuffledNull": true,
+        "localSupportAtLeast90Percent": true,
+        "zeroRetainedTriangleFlips": true,
+        "allPass": false
+      },
+      "guardRetention": {
+        "raw": 0.937594473361969,
+        "local": 0.9192706346511841,
+        "fullAnchor": 0.8440297842025757,
+        "shuffled": 0.8499206304550171
+      },
+      "retainedTriangleFlips": 0
+    }
+  },
+  "claimBoundary": "RDF-232 strict-gate sensitivity diagnostic only; no threshold selected and no locked/external/production claim."
+}

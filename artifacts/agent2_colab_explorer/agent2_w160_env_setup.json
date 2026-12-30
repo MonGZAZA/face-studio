@@ -1,0 +1,13 @@
+{
+  "experiment": "agent2_w160_env_setup",
+  "python": "/content/workspace/.cache/agent2_w160/venv_base_torch/bin/python",
+  "venvCreated": true,
+  "cudaHome": "/usr/local/cuda",
+  "success": true,
+  "error": null,
+  "commandLogsTail": [
+    "Using Python 3.13.18 environment at: .cache/agent2_w160/venv_base_torch\nResolved 1 package in 594ms\nChecked 1 package in 0.28ms\n",
+    "/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\n{\"imports\": {\"facer\": \"available\", \"kornia\": \"0.10.0\", \"nvdiffrast.torch\": \"0.4.0\", \"igl\": \"available\", \"pixel3dmm.lightning.p3dmm_system\": \"available\"}, \"torch\": \"2.14.1+cu130\", \"cuda\": \"13.0\", \"cuda_available\": true, \"gpu\": \"NVIDIA L4\"}\n"
+  ],
+  "boundary": "isolated Colab venv only; base runtime unchanged; no inference or scan metric"
+}

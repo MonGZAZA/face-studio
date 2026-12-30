@@ -1,0 +1,267 @@
+{
+  "experiment": "agent2_w91_realdenseface_validation_ingest",
+  "status": "complete",
+  "gpu": "NVIDIA L4",
+  "repo": "LinzhouLi/RealDenseFace-Ava256",
+  "public": true,
+  "gated": false,
+  "license": "CC BY-NC 4.0",
+  "split": "validation",
+  "subjects": 13,
+  "observationRows": 18635,
+  "filesVerified": 47,
+  "bytesVerified": 1191608182,
+  "subjectsList": [
+    "20220216--1324--ZSE894",
+    "20220310--1128--ZSC414",
+    "20220831--1047--ZUS575",
+    "20230303--1634--ZKN852",
+    "20230320--0810--ZJN985",
+    "20230323--1348--ZQK191",
+    "20230324--1118--ZZS850",
+    "20230421--1716--ZWR419",
+    "20230512--1009--ZEL435",
+    "20230607--1652--ZUE409",
+    "20230703--0826--ZWG600",
+    "20230718--1434--YYA788",
+    "20230915--1145--ZEM686"
+  ],
+  "files": [
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/LICENSE",
+      "bytes": 19338,
+      "sha256": "a37b2952e5cfae01539e593a641638fbaa4d5eea2de6736623ad1bdf218e6041"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/THIRD_PARTY_NOTICES.md",
+      "bytes": 1960,
+      "sha256": "49a51de18fe120eceb2c04e5b58564b411539b79621496cb0ccef6e814e353f3"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/schema.json",
+      "bytes": 3316,
+      "sha256": "e03df0b2d592cdf64978c5bfe92b0c6d2d748920f6d0a23adaa3e08a006cc99d"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/cameras.json",
+      "bytes": 7825447,
+      "sha256": "04e6d4f881a0fd7981b0df6df714f2f71aa1bd733203b3c8bd87039978dbc821"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/frames.parquet",
+      "bytes": 146381,
+      "sha256": "0a4352714f282f820d921e7ff764c5aefd2b2f7adab25ef04da5513603d11de2"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/images.parquet",
+      "bytes": 33568995,
+      "sha256": "3b7db66d9a9919cd9f84aef26f9ec0ed6f2d7f952bd5f1e4ba850345db710e92"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/splits/validation_subjects.txt",
+      "bytes": 299,
+      "sha256": "34ea26f6705817dd4ca75a05c0d7dbc7642c3385dca170e9c67cf4ca00347344"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/checksums.sha256",
+      "bytes": 114439,
+      "sha256": "af00f4f6eeac6d41b06d5e6a1364df24eb4d286709323a28ef9aac21e5d40c39"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20220216--1324--ZSE894.tar",
+      "bytes": 101201920,
+      "sha256": "0669e5cc34350f6abb2005fd0d6c066604abb1550d9c46628588e28056a6881c"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20220216--1324--ZSE894.npz",
+      "bytes": 6033207,
+      "sha256": "45942ee76032cbac080e1b3d628a627533f0b0d5e0246890ee0a5ee487403ad3"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20220216--1324--ZSE894.parquet",
+      "bytes": 149795,
+      "sha256": "61c4ef39ba83b3a4f5d2f6c611ee2828ad013a087724971c3b97c49c7734c072"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20220310--1128--ZSC414.tar",
+      "bytes": 112414720,
+      "sha256": "5d5d9b60e78f573d948d226faca5077e9561ea7587e85f2b4d473edd67b48c5b"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20220310--1128--ZSC414.npz",
+      "bytes": 5980970,
+      "sha256": "f56864454017d7de8c57de714a7934e1603ee2136f539a7244f515d84523b86c"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20220310--1128--ZSC414.parquet",
+      "bytes": 150637,
+      "sha256": "d9806752c1c53e07fa0bc8a7ad68a8292286cff08aa93b27f7fef7f495cc7379"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20220831--1047--ZUS575.tar",
+      "bytes": 79011840,
+      "sha256": "f071a57983f14a2025404fa7d190ee46c55258260be79064061f2035d36f3477"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20220831--1047--ZUS575.npz",
+      "bytes": 6018072,
+      "sha256": "ca5068101619c639d8a54061c34edda7b3fe5918a4b8d987739a20f16f80685c"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20220831--1047--ZUS575.parquet",
+      "bytes": 149992,
+      "sha256": "65c303a3d5d55dd7cb75e8be3ee9ce1a458c5fd62ab5b19c8bcc7eedd1f5f19a"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230303--1634--ZKN852.tar",
+      "bytes": 76554240,
+      "sha256": "04e3cbfcd2b3eef462ac9820fc93fbafe2f1f3b647904c519e8d6eabb3b2a571"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230303--1634--ZKN852.npz",
+      "bytes": 5746075,
+      "sha256": "32b3b166e9ae0907912f869c43e95ae6339cd9df7817d27a027fe30c4b470ad0"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230303--1634--ZKN852.parquet",
+      "bytes": 143496,
+      "sha256": "5f6b9199b8382fa471e12114f7c14c3489711fa4d437ce62fa6bc29c55474e83"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230320--0810--ZJN985.tar",
+      "bytes": 81940480,
+      "sha256": "bc94a8ea487709a1a214f1af011fe2891c49f976f7bf50e3684cfb6b37f48529"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230320--0810--ZJN985.npz",
+      "bytes": 6039693,
+      "sha256": "38792f26f7b1db0c841b90e90d0b49c9945de2ac377a7a4ee42cde4e4f418f9e"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230320--0810--ZJN985.parquet",
+      "bytes": 149653,
+      "sha256": "76ee45bca5b16144d4c6efdd78d0905ee5ba959cd09dbb4affc72e750eb44be5"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230323--1348--ZQK191.tar",
+      "bytes": 95825920,
+      "sha256": "91194659c567c128f270792118fc9f304cee804991d541285f3785a80e916108"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230323--1348--ZQK191.npz",
+      "bytes": 6053135,
+      "sha256": "e8a940329deda23f4279bec25d5be7271c281edae8b3557273fa0bec70d9c845"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230323--1348--ZQK191.parquet",
+      "bytes": 148084,
+      "sha256": "5d808700a3c0bff203f5188ec4b80723805c4da0a935b3ced9706329b1bf9197"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230324--1118--ZZS850.tar",
+      "bytes": 78059520,
+      "sha256": "5a80af1f1499e044281bc98a39042a990fff94f37ea550d4953f3abce6bc697f"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230324--1118--ZZS850.npz",
+      "bytes": 6060627,
+      "sha256": "e543e8f568c133fddb988c525fde292ee08b5811468b20983e5472fab339925e"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230324--1118--ZZS850.parquet",
+      "bytes": 149422,
+      "sha256": "fad3581d6c6dd108837151f63aec04415f98130abfb3a5b169dae1621aba8f53"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230421--1716--ZWR419.tar",
+      "bytes": 78458880,
+      "sha256": "501212045e1116de2b263be13a4088bd0aa7a88a04ac6531dc3c4f45821c4394"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230421--1716--ZWR419.npz",
+      "bytes": 6046367,
+      "sha256": "df1a0837c339963766b8badd9827651086ae9a42abd2eaa005c7f056bb3f0c9f"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230421--1716--ZWR419.parquet",
+      "bytes": 149976,
+      "sha256": "1aa072c52a903dc59ba54316bf3704399a20c87a9ff1fa4a36e020489801cef9"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230512--1009--ZEL435.tar",
+      "bytes": 79636480,
+      "sha256": "193780b74e8f2ef20b83a8bc7a0fd5e11d3e86115b8af5ac381af3804b3fe4f6"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230512--1009--ZEL435.npz",
+      "bytes": 6048094,
+      "sha256": "2b60365ba2312714c17c2c13a8fed81ef7da5ccd1ab2bb4b41e96f474a36f182"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230512--1009--ZEL435.parquet",
+      "bytes": 150434,
+      "sha256": "33131e8712f7d4e854d8c77b116eaf5be188116167ea8d715469114aa50b4b4d"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230607--1652--ZUE409.tar",
+      "bytes": 65218560,
+      "sha256": "0f262e752609b8e893b6005520714c8c6f8e3d03cdbdb8a075b6566dacb4bae4"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230607--1652--ZUE409.npz",
+      "bytes": 6049951,
+      "sha256": "9a339aa98d3ad9799e87c24ab14bcf2bc2edaa41eec6e300dd44bed726cb0170"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230607--1652--ZUE409.parquet",
+      "bytes": 149449,
+      "sha256": "d2227aa81f32938c48d9640d1de95916f7f548391b360f6ef44aefbc3c421a34"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230703--0826--ZWG600.tar",
+      "bytes": 78448640,
+      "sha256": "9691c5f0334c4ba1fb34a9f9a1d173e39ba43135a166a1cdc355c350b25da6b2"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230703--0826--ZWG600.npz",
+      "bytes": 6043984,
+      "sha256": "0ad3d5e641cebfefcded5adc50f9a723c83d47a4f28223a81e027bcde799200f"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230703--0826--ZWG600.parquet",
+      "bytes": 150049,
+      "sha256": "761a5b9895dab230b9c6d9719fd2e8f658130086e60ab988fe03b52cb770aabd"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230718--1434--YYA788.tar",
+      "bytes": 59361280,
+      "sha256": "dcd9954d89d6a90191b19152d854286a6110bab4c80d9d103d383b042755d96d"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230718--1434--YYA788.npz",
+      "bytes": 6028562,
+      "sha256": "6cf4a8471a428952f010564a01fddc5cb4b03d936c6ee28e24a9972116ac04e2"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230718--1434--YYA788.parquet",
+      "bytes": 149749,
+      "sha256": "b93e6ee7ca7436b889b1486a6bd0d20a3c69b70a9c68f0aab19389cb333955b3"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/Images/20230915--1145--ZEM686.tar",
+      "bytes": 83650560,
+      "sha256": "9326955419de9a83f5d82ec91a4339a6777ced07606bf16e2a0cf0e15b7a293c"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/registrations/20230915--1145--ZEM686.npz",
+      "bytes": 6056046,
+      "sha256": "5b4e122d40fd4b83db66c4176a3ff563c8f32a715dcad749edf3a4e219f5acd9"
+    },
+    {
+      "path": "data/external_bench/realdenseface_ava256_validation/metadata/subjects/20230915--1145--ZEM686.parquet",
+      "bytes": 149448,
+      "sha256": "f4a4e87e852a0dbd0e4e36cef44465ca3ebe519277e4b77145cc84154813004f"
+    }
+  ],
+  "claimBoundary": "Staged validation-only RGB, per-frame registered FLAME vertex targets and metadata. No training split downloaded. Registered target is a fitted FLAME surface, not a physical scan; separate FLAME topology/model license may be needed for triangle-surface metrics."
+}

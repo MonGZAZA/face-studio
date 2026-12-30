@@ -1,0 +1,2151 @@
+{
+  "experiment": "agent2_w118_rgb_scan_headbox_audit",
+  "status": "COMPLETE",
+  "gpu": "NVIDIA L4",
+  "vramGiB": 22.0343017578125,
+  "protocol": "image-only head boxes frozen before XMP/mesh access; top 6 percent world-Z mesh vertices projected by fixed XMP with Brown3",
+  "summary": {
+    "viewCount": 45,
+    "imageDetectorCount": 18,
+    "projectedScanHeadBoxCount": 40,
+    "comparableViewCount": 18,
+    "centerDistancePxMedian": 508.4220399244171,
+    "centerDistancePxMean": 697.2685986327882,
+    "boxIouMedian": 0.12489938150899554,
+    "viewsWithNoScanHeadProjection": [
+      {
+        "identity": "HSR0023",
+        "slot": 1,
+        "camera": "HSR0023-Body-046_BC03.jpg"
+      },
+      {
+        "identity": "HSR0027",
+        "slot": 1,
+        "camera": "HSR0027-Body-004_E14.jpg"
+      },
+      {
+        "identity": "HSR0102",
+        "slot": 1,
+        "camera": "HSR0102-Body-019_B15.JPG"
+      },
+      {
+        "identity": "HSR0102",
+        "slot": 4,
+        "camera": "HSR0102-Body-019_F01.JPG"
+      },
+      {
+        "identity": "HSR0161",
+        "slot": 3,
+        "camera": "HSR0161-Body-007_F13.JPG"
+      }
+    ]
+  },
+  "views": [
+    {
+      "identity": "HSR0015",
+      "poseId": "009",
+      "slot": 0,
+      "camera": "HSR0015-Body-009_B01.jpg",
+      "cropSha256": "afc2562153355b87f4a36ee26a993aa2c9dd2e50972f0f6fccc1f73b0d9bec2c",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          2244,
+          -192,
+          3392,
+          956
+        ],
+        "cropPixels": [
+          1148,
+          1148
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1525.7203953148205,
+            622.155113839764,
+            2289.9934681462923,
+            1420.2575633784527
+          ],
+          "widthPx": 764.2730728314718,
+          "heightPx": 798.1024495386887,
+          "centerXY": [
+            1907.8569317305564,
+            1021.2063386091083
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0015",
+      "poseId": "009",
+      "slot": 1,
+      "camera": "HSR0015-Body-009_B04.jpg",
+      "cropSha256": "1b424fd89b451725b1714b2e9c3830d72bdd6e083fd0268e683f51e472a47442",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            1777.3687044382095,
+            2120.8229627609253,
+            2163.311660528183,
+            2437.585041999817
+          ],
+          "widthPx": 385.94295608997345,
+          "heightPx": 316.7620792388916,
+          "centerXY": [
+            1970.3401824831963,
+            2279.204002380371
+          ]
+        },
+        "cropRectXYXY": [
+          1446,
+          1625,
+          2744,
+          2923
+        ],
+        "cropPixels": [
+          1298,
+          1298
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1432.8391498526614,
+            2274.7745465925946,
+            2212.242562466491,
+            2875.903232523007
+          ],
+          "widthPx": 779.4034126138297,
+          "heightPx": 601.1286859304123,
+          "centerXY": [
+            1822.5408561595764,
+            2575.338889557801
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.11902066288393312,
+        "centerDistancePx": 330.9690503133261,
+        "centerDistanceInRgbBoxDiagonals": 0.6628798199964133,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0015",
+      "poseId": "009",
+      "slot": 2,
+      "camera": "HSR0015-Body-009_A03.jpg",
+      "cropSha256": "2eb3c7504bf60fea0c02133e9a157a410f987e75b3838e710689177a8e4653c8",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          2211,
+          2090,
+          4020,
+          3898
+        ],
+        "cropPixels": [
+          1809,
+          1808
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1854.0454747610988,
+            2668.9294772701855,
+            3170.6868932720117,
+            3710.96496129993
+          ],
+          "widthPx": 1316.641418510913,
+          "heightPx": 1042.0354840297446,
+          "centerXY": [
+            2512.366184016555,
+            3189.947219285058
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0015",
+      "poseId": "009",
+      "slot": 3,
+      "camera": "HSR0015-Body-009_A04.jpg",
+      "cropSha256": "d263e60958220e96eb6d4c885a0a3b1f3011b95f25a0f77af9740d2a1eb7daf9",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          2025,
+          1012,
+          3442,
+          2429
+        ],
+        "cropPixels": [
+          1417,
+          1417
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1986.3689403998198,
+            1902.8488459481587,
+            2903.3730879498125,
+            2460.912256255949
+          ],
+          "widthPx": 917.0041475499927,
+          "heightPx": 558.0634103077905,
+          "centerXY": [
+            2444.871014174816,
+            2181.8805511020537
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0015",
+      "poseId": "009",
+      "slot": 4,
+      "camera": "HSR0015-Body-009_F05.jpg",
+      "cropSha256": "3d66e5f9b17dec781ce1351417407ed9314a8700f19b42fe6978b7f8e5c112ee",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          2243,
+          2494,
+          3872,
+          4122
+        ],
+        "cropPixels": [
+          1629,
+          1628
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            2053.3801902782916,
+            2522.728341327174,
+            3623.3498319055307,
+            3546.6644623680054
+          ],
+          "widthPx": 1569.969641627239,
+          "heightPx": 1023.9361210408315,
+          "centerXY": [
+            2838.365011091911,
+            3034.6964018475896
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0023",
+      "poseId": "046",
+      "slot": 0,
+      "camera": "HSR0023-Body-046_BC01.jpg",
+      "cropSha256": "a473eeb0f7ebe729867755a2c188ca7935128d6d0d0bb44143860df5ab8113f2",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          554,
+          1737,
+          1560,
+          2742
+        ],
+        "cropPixels": [
+          1006,
+          1005
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1116.4679616697074,
+            1818.4370566520488,
+            1910.3281571819414,
+            2153.6837193052866
+          ],
+          "widthPx": 793.860195512234,
+          "heightPx": 335.24666265323776,
+          "centerXY": [
+            1513.3980594258244,
+            1986.0603879786677
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0023",
+      "poseId": "046",
+      "slot": 1,
+      "camera": "HSR0023-Body-046_BC03.jpg",
+      "cropSha256": "5fbfd279886a168b9d91bf3c7a6bc2d9c156c182de461c6127b732c0e3fa5b10",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          2522,
+          -222,
+          3295,
+          551
+        ],
+        "cropPixels": [
+          773,
+          773
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 0,
+        "scanHeadBox": null
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0023",
+      "poseId": "046",
+      "slot": 2,
+      "camera": "HSR0023-Body-046_B07.jpg",
+      "cropSha256": "754ada827f4bb534be8135fc26f6b48613ad081fd78a8ace35ef3bdc87dbb45b",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            405.08043843507767,
+            2430.681020975113,
+            1700.1208309531212,
+            3319.5730080604553
+          ],
+          "widthPx": 1295.0403925180435,
+          "heightPx": 888.8919870853424,
+          "centerXY": [
+            1052.6006346940994,
+            2875.127014517784
+          ]
+        },
+        "cropRectXYXY": [
+          -173,
+          1605,
+          2328,
+          4106
+        ],
+        "cropPixels": [
+          2501,
+          2501
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1241.7675674228904,
+            1765.6834271397126,
+            2581.6143325262365,
+            2401.2183931996005
+          ],
+          "widthPx": 1339.8467651033461,
+          "heightPx": 635.5349660598879,
+          "centerXY": [
+            1911.6909499745634,
+            2083.4509101696567
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.0,
+        "centerDistancePx": 1168.2410812860992,
+        "centerDistanceInRgbBoxDiagonals": 0.7437468509922507,
+        "scanBoundsIntersectRgbHeadBox": false
+      }
+    },
+    {
+      "identity": "HSR0023",
+      "poseId": "046",
+      "slot": 3,
+      "camera": "HSR0023-Body-046_FA04.jpg",
+      "cropSha256": "14be5361a255e0ead74e7faff1cec450da9e4a72307c396ea17be187ae50dc4c",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            2762.7809382379055,
+            670.3397121429443,
+            3199.1017996668816,
+            970.9148788452148
+          ],
+          "widthPx": 436.32086142897606,
+          "heightPx": 300.5751667022705,
+          "centerXY": [
+            2980.9413689523935,
+            820.6272954940796
+          ]
+        },
+        "cropRectXYXY": [
+          2539,
+          372,
+          3454,
+          1288
+        ],
+        "cropPixels": [
+          915,
+          916
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            2853.2649764892117,
+            405.52103372925194,
+            3689.0480354412293,
+            885.7592382769399
+          ],
+          "widthPx": 835.7830589520177,
+          "heightPx": 480.23820454768793,
+          "centerXY": [
+            3271.1565059652203,
+            645.6401360030959
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.16265589306119882,
+        "centerDistancePx": 338.8883765166589,
+        "centerDistanceInRgbBoxDiagonals": 0.6396154870273024,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0023",
+      "poseId": "046",
+      "slot": 4,
+      "camera": "HSR0023-Body-046_F05.jpg",
+      "cropSha256": "218350ab45c08b9103b48dc8483a51fb6467563fe530b9b5d08ed403a13de95d",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          932,
+          1881,
+          3414,
+          4364
+        ],
+        "cropPixels": [
+          2482,
+          2483
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1475.0470448680232,
+            1727.1179088195884,
+            3063.1163958191823,
+            2303.8715287165965
+          ],
+          "widthPx": 1588.069350951159,
+          "heightPx": 576.7536198970081,
+          "centerXY": [
+            2269.0817203436027,
+            2015.4947187680923
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0027",
+      "poseId": "004",
+      "slot": 0,
+      "camera": "HSR0027-Body-004_B04.jpg",
+      "cropSha256": "3b903382641ae05331ad356cd3d8a77fcc20b4d2a882c203283000ebff4fabe9",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            1140.2156193852425,
+            1813.7587070465088,
+            1704.9068044424057,
+            2187.7529340982437
+          ],
+          "widthPx": 564.6911850571632,
+          "heightPx": 373.9942270517349,
+          "centerXY": [
+            1422.561211913824,
+            2000.7558205723763
+          ]
+        },
+        "cropRectXYXY": [
+          759,
+          1259,
+          2172,
+          2672
+        ],
+        "cropPixels": [
+          1413,
+          1413
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1330.5070527225098,
+            1789.1857137569637,
+            2372.8831921050546,
+            2152.5491612553096
+          ],
+          "widthPx": 1042.3761393825448,
+          "heightPx": 363.363447498346,
+          "centerXY": [
+            1851.6951224137822,
+            1970.8674375061366
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.27389427999280663,
+        "centerDistancePx": 430.1734866112745,
+        "centerDistanceInRgbBoxDiagonals": 0.6351212365496155,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0027",
+      "poseId": "004",
+      "slot": 1,
+      "camera": "HSR0027-Body-004_E14.jpg",
+      "cropSha256": "40f1461c1e6e64ceb721358febeff487abbc5b5c7fe701c8fd5ffe96ed7d0e54",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          2848,
+          2830,
+          3404,
+          3386
+        ],
+        "cropPixels": [
+          556,
+          556
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 0,
+        "scanHeadBox": null
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0027",
+      "poseId": "004",
+      "slot": 2,
+      "camera": "HSR0027-Body-004_D04.jpg",
+      "cropSha256": "4b16201c7cacde034e2a3ee97fc4d36bb25bfcc1005b3894ef77657e8b8baabd",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            329.82123947143555,
+            1968.5906310081482,
+            610.1093091964722,
+            2145.041416168213
+          ],
+          "widthPx": 280.2880697250366,
+          "heightPx": 176.4507851600647,
+          "centerXY": [
+            469.96527433395386,
+            2056.8160235881805
+          ]
+        },
+        "cropRectXYXY": [
+          188,
+          1770,
+          746,
+          2328
+        ],
+        "cropPixels": [
+          558,
+          558
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1338.0668558065172,
+            1966.2706843058322,
+            2303.6002062797784,
+            2337.1529426411867
+          ],
+          "widthPx": 965.5333504732612,
+          "heightPx": 370.88225833535444,
+          "centerXY": [
+            1820.8335310431478,
+            2151.711813473509
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.0,
+        "centerDistancePx": 1354.1972743741944,
+        "centerDistanceInRgbBoxDiagonals": 4.088706927664589,
+        "scanBoundsIntersectRgbHeadBox": false
+      }
+    },
+    {
+      "identity": "HSR0027",
+      "poseId": "004",
+      "slot": 3,
+      "camera": "HSR0027-Body-004_F04.jpg",
+      "cropSha256": "8618a1027c560c364ff183ba3b0ab15a63c86c6484150020015a10b0ed1cd407",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1744,
+          1614,
+          2848,
+          2718
+        ],
+        "cropPixels": [
+          1104,
+          1104
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1571.5501137420958,
+            1862.6266318160674,
+            2358.8582902994526,
+            2237.8345670190947
+          ],
+          "widthPx": 787.3081765573568,
+          "heightPx": 375.2079352030273,
+          "centerXY": [
+            1965.2042020207741,
+            2050.2305994175813
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0027",
+      "poseId": "004",
+      "slot": 4,
+      "camera": "HSR0027-Body-004_FA01.jpg",
+      "cropSha256": "e2e5f7bb2804190d7d9fda914662c67775f453e893275da42d375d4aeea6bb70",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            2055.802529156208,
+            1465.9780868291855,
+            2563.2208876013756,
+            1792.2597118616104
+          ],
+          "widthPx": 507.41835844516754,
+          "heightPx": 326.2816250324249,
+          "centerXY": [
+            2309.511708378792,
+            1629.118899345398
+          ]
+        },
+        "cropRectXYXY": [
+          1627,
+          841,
+          2908,
+          2122
+        ],
+        "cropPixels": [
+          1281,
+          1281
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 300,
+        "positiveCameraDepthTopVertices": 300,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1726.2793259288553,
+            1445.5162355599712,
+            2403.294751040401,
+            1917.6062285170328
+          ],
+          "widthPx": 677.0154251115457,
+          "heightPx": 472.08999295706167,
+          "centerXY": [
+            2064.7870384846283,
+            1681.561232038502
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.3049553808610636,
+        "centerDistancePx": 250.2805671903065,
+        "centerDistanceInRgbBoxDiagonals": 0.4148741336195629,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0028",
+      "poseId": "016",
+      "slot": 0,
+      "camera": "HSR0028-Body-016_B06.jpg",
+      "cropSha256": "e4c1bd4ebb8aef77bd32f4c1b9169e53054eb38bc0333cbf933403d29916d9b9",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1374,
+          1189,
+          2444,
+          2259
+        ],
+        "cropPixels": [
+          1070,
+          1070
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1544.5200907477729,
+            1246.58483101945,
+            2373.5317397366557,
+            2163.306767803874
+          ],
+          "widthPx": 829.0116489888828,
+          "heightPx": 916.7219367844243,
+          "centerXY": [
+            1959.0259152422143,
+            1704.945799411662
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0028",
+      "poseId": "016",
+      "slot": 1,
+      "camera": "HSR0028-Body-016_B04.jpg",
+      "cropSha256": "5c0609c7605b29ca90838184d1f61557f4237dfb52d785877d286a4e8ae5595c",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            1411.4507665038109,
+            1677.1838722229004,
+            2028.0961428880692,
+            2110.2268526554108
+          ],
+          "widthPx": 616.6453763842583,
+          "heightPx": 433.0429804325104,
+          "centerXY": [
+            1719.77345469594,
+            1893.7053624391556
+          ]
+        },
+        "cropRectXYXY": [
+          1108,
+          1206,
+          2478,
+          2575
+        ],
+        "cropPixels": [
+          1370,
+          1369
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1534.724824800315,
+            1371.2973633529612,
+            2379.4710534854457,
+            2264.93805450259
+          ],
+          "widthPx": 844.7462286851307,
+          "heightPx": 893.640691149629,
+          "centerXY": [
+            1957.0979391428805,
+            1818.1177089277758
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.26432709818233363,
+        "centerDistancePx": 249.07108278835278,
+        "centerDistanceInRgbBoxDiagonals": 0.3305476901490288,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0028",
+      "poseId": "016",
+      "slot": 2,
+      "camera": "HSR0028-Body-016_A05.jpg",
+      "cropSha256": "acb14f78e9aa831b57778e6732c0bc06e38039b1bdec1752c730dfdfc4f989e4",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            1386.4149488061666,
+            2318.556004524231,
+            2755.9955988526344,
+            3089.6343519687653
+          ],
+          "widthPx": 1369.5806500464678,
+          "heightPx": 771.0783474445343,
+          "centerXY": [
+            2071.2052738294005,
+            2704.095178246498
+          ]
+        },
+        "cropRectXYXY": [
+          765,
+          1423,
+          3418,
+          4076
+        ],
+        "cropPixels": [
+          2653,
+          2653
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1543.2850279299307,
+            1322.0765997132655,
+            3262.9197182571115,
+            2846.1054375686995
+          ],
+          "widthPx": 1719.6346903271808,
+          "heightPx": 1524.028837855434,
+          "centerXY": [
+            2403.1023730935212,
+            2084.0910186409824
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.21065251866394744,
+        "centerDistancePx": 703.2501990245572,
+        "centerDistanceInRgbBoxDiagonals": 0.4474390394897571,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0028",
+      "poseId": "016",
+      "slot": 3,
+      "camera": "HSR0028-Body-016_F03.jpg",
+      "cropSha256": "26cf3215695337cf7ca9d69a65ee384acc46424f49e0c7094bba76c4e76f53f9",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            1430.6695796251297,
+            1629.562331199646,
+            2474.3297984600067,
+            2248.0081129074097
+          ],
+          "widthPx": 1043.660218834877,
+          "heightPx": 618.4457817077637,
+          "centerXY": [
+            1952.4996890425682,
+            1938.7852220535278
+          ]
+        },
+        "cropRectXYXY": [
+          853,
+          912,
+          2905,
+          2964
+        ],
+        "cropPixels": [
+          2052,
+          2052
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1445.7890592774984,
+            787.4635690464413,
+            2883.2590775495883,
+            2288.9870636119786
+          ],
+          "widthPx": 1437.4700182720899,
+          "heightPx": 1501.5234945655372,
+          "centerXY": [
+            2164.5240684135433,
+            1538.2253163292098
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.293436963396322,
+        "centerDistancePx": 453.21360915303694,
+        "centerDistanceInRgbBoxDiagonals": 0.37358809339724197,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0028",
+      "poseId": "016",
+      "slot": 4,
+      "camera": "HSR0028-Body-016_F05.jpg",
+      "cropSha256": "8f28ef4505425a5c8cc241b20aec8b59a1cb5764e77f1c424f3fe6ea10f23125",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            1539.9132936000824,
+            2974.329214334488,
+            2515.4508693814278,
+            3591.079794406891
+          ],
+          "widthPx": 975.5375757813454,
+          "heightPx": 616.750580072403,
+          "centerXY": [
+            2027.682081490755,
+            3282.7045043706894
+          ]
+        },
+        "cropRectXYXY": [
+          933,
+          2134,
+          3098,
+          4299
+        ],
+        "cropPixels": [
+          2165,
+          2165
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1337.166660414562,
+            1559.6027514660846,
+            2852.285077224737,
+            3086.8817319611708
+          ],
+          "widthPx": 1515.118416810175,
+          "heightPx": 1527.2789804950862,
+          "centerXY": [
+            2094.72586881965,
+            2323.2422417136277
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.03913192908012622,
+        "centerDistancePx": 961.8018002075119,
+        "centerDistanceInRgbBoxDiagonals": 0.8333444227584633,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0042",
+      "poseId": "003",
+      "slot": 0,
+      "camera": "HSR0042-Body-003_B04.jpg",
+      "cropSha256": "3ae34ecf5788028ce9bca5ffd8bbe8bed5480276dba71478ae32b9855fb274d2",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            632.6541910171509,
+            1314.857237815857,
+            1310.5928608179092,
+            1799.2310202121735
+          ],
+          "widthPx": 677.9386698007584,
+          "heightPx": 484.3737823963165,
+          "centerXY": [
+            971.6235259175301,
+            1557.0441290140152
+          ]
+        },
+        "cropRectXYXY": [
+          297,
+          847,
+          1823,
+          2374
+        ],
+        "cropPixels": [
+          1526,
+          1527
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1356.8244956559531,
+            1474.373500820464,
+            2321.147261475748,
+            1968.6693847923884
+          ],
+          "widthPx": 964.322765819795,
+          "heightPx": 494.29588397192447,
+          "centerXY": [
+            1838.9858785658507,
+            1721.5214428064262
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.0,
+        "centerDistancePx": 882.8194818557172,
+        "centerDistanceInRgbBoxDiagonals": 1.05955553101497,
+        "scanBoundsIntersectRgbHeadBox": false
+      }
+    },
+    {
+      "identity": "HSR0042",
+      "poseId": "003",
+      "slot": 1,
+      "camera": "HSR0042-Body-003_AB04.jpg",
+      "cropSha256": "966e67c3e7ca9358f20b8ad47feb355ed423741d7ef20133346fa92b6785eae8",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            2390.3997396230698,
+            643.6661005020142,
+            2796.7553666830063,
+            897.7306017875671
+          ],
+          "widthPx": 406.3556270599365,
+          "heightPx": 254.06450128555298,
+          "centerXY": [
+            2593.577553153038,
+            770.6983511447906
+          ]
+        },
+        "cropRectXYXY": [
+          2117,
+          271,
+          3080,
+          1233
+        ],
+        "cropPixels": [
+          963,
+          962
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            2541.965741632883,
+            583.0651434258962,
+            3427.48606750202,
+            1241.6268803870971
+          ],
+          "widthPx": 885.5203258691372,
+          "heightPx": 658.561736961201,
+          "centerXY": [
+            2984.7259045674514,
+            912.3460119064966
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.10412636004853044,
+        "centerDistancePx": 416.00612088462924,
+        "centerDistanceInRgbBoxDiagonals": 0.8680487557901475,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0042",
+      "poseId": "003",
+      "slot": 2,
+      "camera": "HSR0042-Body-003_D06.jpg",
+      "cropSha256": "2647b4b238c3c046d5b4a2450564195430384a24f14568d53072672a66d2b26a",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1538,
+          1286,
+          2833,
+          2581
+        ],
+        "cropPixels": [
+          1295,
+          1295
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1296.30681261255,
+            1785.5501242140467,
+            2320.8748407441444,
+            2286.9803489289866
+          ],
+          "widthPx": 1024.5680281315945,
+          "heightPx": 501.43022471493987,
+          "centerXY": [
+            1808.5908266783472,
+            2036.2652365715167
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0042",
+      "poseId": "003",
+      "slot": 3,
+      "camera": "HSR0042-Body-003_F06.jpg",
+      "cropSha256": "e5c874a041685bf5da7e36079ce28431cfa795da45d5a76d73080a0fb6da4c90",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            1663.3933344483376,
+            1026.889165878296,
+            2362.9944630861282,
+            1513.6390869617462
+          ],
+          "widthPx": 699.6011286377907,
+          "heightPx": 486.7499210834503,
+          "centerXY": [
+            2013.193898767233,
+            1270.264126420021
+          ]
+        },
+        "cropRectXYXY": [
+          1167,
+          557,
+          2680,
+          2070
+        ],
+        "cropPixels": [
+          1513,
+          1513
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1191.0576915193067,
+            1316.6810421189161,
+            2165.6100216632453,
+            1808.41807278216
+          ],
+          "widthPx": 974.5523301439387,
+          "heightPx": 491.7370306632438,
+          "centerXY": [
+            1678.333856591276,
+            1562.549557450538
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.13722296563141978,
+        "centerDistancePx": 444.479494508778,
+        "centerDistanceInRgbBoxDiagonals": 0.5215231729466469,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0042",
+      "poseId": "003",
+      "slot": 4,
+      "camera": "HSR0042-Body-003_F02.jpg",
+      "cropSha256": "da1bc1cec7412b7da4dd8843a6de70d53703d8659bc08d605b87ad007758f620",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1859,
+          1475,
+          3427,
+          3042
+        ],
+        "cropPixels": [
+          1568,
+          1567
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            993.8486297240612,
+            1433.768494257531,
+            2440.6473789093907,
+            2379.8625751603813
+          ],
+          "widthPx": 1446.7987491853296,
+          "heightPx": 946.0940809028502,
+          "centerXY": [
+            1717.2480043167259,
+            1906.8155347089562
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0081",
+      "poseId": "010",
+      "slot": 0,
+      "camera": "HSR0081-Body-010_F05.jpg",
+      "cropSha256": "00844bd450414cc57a863245127b7bed7fbbb0fdd2a784bde21e77f1809d47b1",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          889,
+          2523,
+          1242,
+          2876
+        ],
+        "cropPixels": [
+          353,
+          353
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            459.40226852168325,
+            1944.7819909413995,
+            1857.1464535028624,
+            3164.568892903388
+          ],
+          "widthPx": 1397.7441849811792,
+          "heightPx": 1219.7869019619886,
+          "centerXY": [
+            1158.274361012273,
+            2554.675441922394
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0081",
+      "poseId": "010",
+      "slot": 1,
+      "camera": "HSR0081-Body-010_A05.jpg",
+      "cropSha256": "b5d9470d97cfa725f0c8c8471f0d9ec2657b0e56afa9d248033fa115d0c0346b",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            2040.5928918123245,
+            2355.3933143615723,
+            3253.278758764267,
+            3086.8753147125244
+          ],
+          "widthPx": 1212.6858669519424,
+          "heightPx": 731.4820003509521,
+          "centerXY": [
+            2646.9358252882957,
+            2721.1343145370483
+          ]
+        },
+        "cropRectXYXY": [
+          1429,
+          1495,
+          3889,
+          3955
+        ],
+        "cropPixels": [
+          2460,
+          2460
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 260,
+        "scanHeadBox": {
+          "boxXYXY": [
+            2471.932120755426,
+            1814.1856446940478,
+            3701.19594363958,
+            2922.657305271154
+          ],
+          "widthPx": 1229.2638228841543,
+          "heightPx": 1108.4716605771064,
+          "centerXY": [
+            3086.564032197503,
+            2368.421474982601
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.24536199942712156,
+        "centerDistancePx": 563.6304706957973,
+        "centerDistanceInRgbBoxDiagonals": 0.39798289544201015,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0081",
+      "poseId": "010",
+      "slot": 2,
+      "camera": "HSR0081-Body-010_A02.jpg",
+      "cropSha256": "3ed96ef3c66b56518c440502fdbfccacac3578a0b1b62b65ae475d4875fa4bba",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            1222.5296035408974,
+            1890.7561511993408,
+            2153.8498318195343,
+            2453.262370109558
+          ],
+          "widthPx": 931.3202282786369,
+          "heightPx": 562.5062189102173,
+          "centerXY": [
+            1688.1897176802158,
+            2172.0092606544495
+          ]
+        },
+        "cropRectXYXY": [
+          835,
+          1265,
+          2570,
+          3001
+        ],
+        "cropPixels": [
+          1735,
+          1736
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 293,
+        "scanHeadBox": {
+          "boxXYXY": [
+            33.38483783872698,
+            1606.9648577989467,
+            3175.8469429747647,
+            2881.7039106367843
+          ],
+          "widthPx": 3142.4621051360377,
+          "heightPx": 1274.7390528378376,
+          "centerXY": [
+            1604.6158904067458,
+            2244.3343842178656
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.13077810013405797,
+        "centerDistancePx": 110.52378976310578,
+        "centerDistanceInRgbBoxDiagonals": 0.10158322365839735,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0081",
+      "poseId": "010",
+      "slot": 3,
+      "camera": "HSR0081-Body-010_F06.jpg",
+      "cropSha256": "35b9c247f746d19183cefac3f164e72aab644f53bb398f7f5405141b93f21945",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          687,
+          1979,
+          1392,
+          2685
+        ],
+        "cropPixels": [
+          705,
+          706
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            834.7289117290952,
+            1948.5018687849504,
+            2082.1561038475306,
+            2600.8494327623866
+          ],
+          "widthPx": 1247.4271921184354,
+          "heightPx": 652.3475639774363,
+          "centerXY": [
+            1458.442507788313,
+            2274.6756507736686
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0081",
+      "poseId": "010",
+      "slot": 4,
+      "camera": "HSR0081-Body-010_F03.jpg",
+      "cropSha256": "dbb73a2d3ca9e479b8faf959bf9b06080112896c443e7bb4f8e7825fd51d0a67",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          -313,
+          1889,
+          1283,
+          3485
+        ],
+        "cropPixels": [
+          1596,
+          1596
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 300,
+        "scanHeadBox": {
+          "boxXYXY": [
+            17.484531351880378,
+            1778.2949102407815,
+            2353.85924773427,
+            3576.2729284794273
+          ],
+          "widthPx": 2336.3747163823896,
+          "heightPx": 1797.9780182386457,
+          "centerXY": [
+            1185.6718895430752,
+            2677.2839193601044
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0102",
+      "poseId": "019",
+      "slot": 0,
+      "camera": "HSR0102-Body-019_B06.JPG",
+      "cropSha256": "23f5400d90e0f99c64cb49efd1fc39ae6b607b7f85cb3cca0a3e3a1c3cdf3952",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          199,
+          800,
+          1389,
+          1989
+        ],
+        "cropPixels": [
+          1190,
+          1189
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            6.816098406406354,
+            2706.1289309760637,
+            342.93907145501726,
+            3663.3225483018177
+          ],
+          "widthPx": 336.1229730486109,
+          "heightPx": 957.1936173257541,
+          "centerXY": [
+            174.8775849307118,
+            3184.7257396389405
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0102",
+      "poseId": "019",
+      "slot": 1,
+      "camera": "HSR0102-Body-019_B15.JPG",
+      "cropSha256": "945aa58c3c132d336325b365d873fb63e58b60d55bfce1300da740c7b0603503",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1872,
+          1013,
+          2130,
+          1271
+        ],
+        "cropPixels": [
+          258,
+          258
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 0,
+        "scanHeadBox": null
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0102",
+      "poseId": "019",
+      "slot": 2,
+      "camera": "HSR0102-Body-019_A05.JPG",
+      "cropSha256": "93b85a1166918d52bf5d69144e97959f71e87e6297a0dc1219f1f9f006a5f403",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          -227,
+          1473,
+          2926,
+          4625
+        ],
+        "cropPixels": [
+          3153,
+          3152
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            2980.1917941197607,
+            1617.612230198773,
+            3517.7858969004965,
+            3373.2813665282897
+          ],
+          "widthPx": 537.5941027807357,
+          "heightPx": 1755.6691363295167,
+          "centerXY": [
+            3248.9888455101286,
+            2495.4467983635313
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0102",
+      "poseId": "019",
+      "slot": 3,
+      "camera": "HSR0102-Body-019_F03.JPG",
+      "cropSha256": "9efccec95b0b86442b71773ab86e793dd74552c1c51d4148fa9104cfae6ca85a",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            801.897264033556,
+            2693.0433349609375,
+            1690.4778225421906,
+            3380.9094619750977
+          ],
+          "widthPx": 888.5805585086346,
+          "heightPx": 687.8661270141602,
+          "centerXY": [
+            1246.1875432878733,
+            3036.9763984680176
+          ]
+        },
+        "cropRectXYXY": [
+          116,
+          1912,
+          2387,
+          4184
+        ],
+        "cropPixels": [
+          2271,
+          2272
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            282.2908475847871,
+            2647.9155582687913,
+            898.3438814440772,
+            4370.128273340915
+          ],
+          "widthPx": 616.05303385929,
+          "heightPx": 1722.212715072124,
+          "centerXY": [
+            590.3173645144321,
+            3509.021915804853
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.04131275879707349,
+        "centerDistancePx": 808.0796135543244,
+        "centerDistanceInRgbBoxDiagonals": 0.7191144305203846,
+        "scanBoundsIntersectRgbHeadBox": true
+      }
+    },
+    {
+      "identity": "HSR0102",
+      "poseId": "019",
+      "slot": 4,
+      "camera": "HSR0102-Body-019_F01.JPG",
+      "cropSha256": "e16336614ef226105c05ae26395f6389c386b7f45d19702e17217f0bda79d179",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          231,
+          -925,
+          1380,
+          224
+        ],
+        "cropPixels": [
+          1149,
+          1149
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 0,
+        "scanHeadBox": null
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0112",
+      "poseId": "007",
+      "slot": 0,
+      "camera": "HSR0112-Body-007_B09.JPG",
+      "cropSha256": "3687edd689eaa032768375720d7b0486750e74b997f09c41180f1eec9cfcae4d",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1374,
+          1595,
+          2997,
+          3219
+        ],
+        "cropPixels": [
+          1623,
+          1624
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1698.693316447108,
+            1055.7684451905652,
+            2735.3967107800954,
+            2481.638632894718
+          ],
+          "widthPx": 1036.7033943329875,
+          "heightPx": 1425.8701877041526,
+          "centerXY": [
+            2217.0450136136014,
+            1768.7035390426415
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0112",
+      "poseId": "007",
+      "slot": 1,
+      "camera": "HSR0112-Body-007_C02.JPG",
+      "cropSha256": "0e018a19742046f1d5a72c7bea321208a5d7b4e7e1df5f1e3e191dea1b1909b9",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          639,
+          2132,
+          2097,
+          3591
+        ],
+        "cropPixels": [
+          1458,
+          1459
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            562.7702268305031,
+            2249.112331584629,
+            1718.798990458194,
+            3715.230000142525
+          ],
+          "widthPx": 1156.028763627691,
+          "heightPx": 1466.1176685578962,
+          "centerXY": [
+            1140.7846086443487,
+            2982.171165863577
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0112",
+      "poseId": "007",
+      "slot": 2,
+      "camera": "HSR0112-Body-007_D05.JPG",
+      "cropSha256": "6fe6d1d67186b23fa290d547ada0c5596e36c29bc768e5e06e0964c024c9e1b5",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            3254.13176381588,
+            1696.525460243225,
+            3705.7579276561737,
+            1961.5875101089478
+          ],
+          "widthPx": 451.6261638402939,
+          "heightPx": 265.06204986572266,
+          "centerXY": [
+            3479.9448457360268,
+            1829.0564851760864
+          ]
+        },
+        "cropRectXYXY": [
+          3026,
+          1339,
+          4038,
+          2351
+        ],
+        "cropPixels": [
+          1012,
+          1012
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            562.6596388521647,
+            1129.3523646898866,
+            1716.789833431618,
+            2810.5992413648187
+          ],
+          "widthPx": 1154.1301945794535,
+          "heightPx": 1681.246876674932,
+          "centerXY": [
+            1139.7247361418913,
+            1969.9758030273526
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.0,
+        "centerDistancePx": 2344.459088039809,
+        "centerDistanceInRgbBoxDiagonals": 4.477028538016495,
+        "scanBoundsIntersectRgbHeadBox": false
+      }
+    },
+    {
+      "identity": "HSR0112",
+      "poseId": "007",
+      "slot": 3,
+      "camera": "HSR0112-Body-007_A04.JPG",
+      "cropSha256": "31f190b1a3ef61efd59ee88f1f25d2df9e1bb3be145b0e6cd63b7dd71305386d",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1477,
+          1686,
+          2797,
+          3006
+        ],
+        "cropPixels": [
+          1320,
+          1320
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1565.0740708504554,
+            2484.0302757708137,
+            2142.1991013884435,
+            3372.1201370734198
+          ],
+          "widthPx": 577.1250305379881,
+          "heightPx": 888.0898613026061,
+          "centerXY": [
+            1853.6365861194495,
+            2928.075206422117
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0112",
+      "poseId": "007",
+      "slot": 4,
+      "camera": "HSR0112-Body-007_D03.JPG",
+      "cropSha256": "6a8d8ad8e01e86c4771a94faaf6c223ad3e9242d4b3d9e92567df39f44b55009",
+      "imageOnly": {
+        "detected": true,
+        "rgbHeadBox": {
+          "boxXYXY": [
+            2162.597103834152,
+            2175.360541820526,
+            2356.745124578476,
+            2295.4032526016235
+          ],
+          "widthPx": 194.14802074432373,
+          "heightPx": 120.04271078109741,
+          "centerXY": [
+            2259.671114206314,
+            2235.381897211075
+          ]
+        },
+        "cropRectXYXY": [
+          1337,
+          1740,
+          2092,
+          2496
+        ],
+        "cropPixels": [
+          755,
+          756
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            1743.2975936426255,
+            2548.479767453286,
+            2352.574182362306,
+            3341.9727758557183
+          ],
+          "widthPx": 609.2765887196806,
+          "heightPx": 793.4930084024322,
+          "centerXY": [
+            2047.9358880024658,
+            2945.226271654502
+          ]
+        }
+      },
+      "comparison": {
+        "boxIoU": 0.0,
+        "centerDistancePx": 740.7501886227064,
+        "centerDistanceInRgbBoxDiagonals": 3.245170070214021,
+        "scanBoundsIntersectRgbHeadBox": false
+      }
+    },
+    {
+      "identity": "HSR0161",
+      "poseId": "007",
+      "slot": 0,
+      "camera": "HSR0161-Body-007_B06.JPG",
+      "cropSha256": "912dd881de0ddac60aee2e503c0166874a8e7fb9079a92ed8a40c797a5812770",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          723,
+          1283,
+          1590,
+          2150
+        ],
+        "cropPixels": [
+          867,
+          867
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            843.4767715775517,
+            2772.2358348407115,
+            1536.4581991826599,
+            4135.6556485609035
+          ],
+          "widthPx": 692.9814276051081,
+          "heightPx": 1363.419813720192,
+          "centerXY": [
+            1189.9674853801057,
+            3453.9457417008075
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0161",
+      "poseId": "007",
+      "slot": 1,
+      "camera": "HSR0161-Body-007_C09.JPG",
+      "cropSha256": "03a943fb87a3665ef046cb44a19b7de057bc1e7c3e5b549ad13fd1d3dcedc0d3",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          943,
+          1177,
+          1778,
+          2012
+        ],
+        "cropPixels": [
+          835,
+          835
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            926.4430257779331,
+            2621.6679600428106,
+            1574.8884825736884,
+            3670.457933592861
+          ],
+          "widthPx": 648.4454567957553,
+          "heightPx": 1048.7899735500505,
+          "centerXY": [
+            1250.665754175811,
+            3146.062946817836
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0161",
+      "poseId": "007",
+      "slot": 2,
+      "camera": "HSR0161-Body-007_A01.JPG",
+      "cropSha256": "65c69c7a6d00c66dece6a38b886cb14c3d8861dc648babcfd4be2038daa1c18a",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          2210,
+          1622,
+          3544,
+          2956
+        ],
+        "cropPixels": [
+          1334,
+          1334
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            2088.6061475128618,
+            1830.6597706916957,
+            3558.255073697367,
+            3510.349826253116
+          ],
+          "widthPx": 1469.6489261845054,
+          "heightPx": 1679.6900555614204,
+          "centerXY": [
+            2823.4306106051145,
+            2670.504798472406
+          ]
+        }
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0161",
+      "poseId": "007",
+      "slot": 3,
+      "camera": "HSR0161-Body-007_F13.JPG",
+      "cropSha256": "f11f6f01ec7660090f4138313ffb7c32345e9b1e54693267560e99fb9c7d1569",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1606,
+          2279,
+          2209,
+          2883
+        ],
+        "cropPixels": [
+          603,
+          604
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 0,
+        "scanHeadBox": null
+      },
+      "comparison": null
+    },
+    {
+      "identity": "HSR0161",
+      "poseId": "007",
+      "slot": 4,
+      "camera": "HSR0161-Body-007_EF01.JPG",
+      "cropSha256": "9125ace9299f771d19cf18f540c3d056b5ae25ee811ce13f401535edee752bec",
+      "imageOnly": {
+        "detected": false,
+        "rgbHeadBox": null,
+        "cropRectXYXY": [
+          1675,
+          1431,
+          2623,
+          2379
+        ],
+        "cropPixels": [
+          948,
+          948
+        ]
+      },
+      "projectedScan": {
+        "topSixPercentVertexCount": 301,
+        "positiveCameraDepthTopVertices": 301,
+        "sourceFrameTopVertices": 301,
+        "scanHeadBox": {
+          "boxXYXY": [
+            2043.5556848755568,
+            2530.125330686066,
+            2695.837899905255,
+            3841.728155090771
+          ],
+          "widthPx": 652.2822150296984,
+          "heightPx": 1311.6028244047052,
+          "centerXY": [
+            2369.696792390406,
+            3185.9267428884186
+          ]
+        }
+      },
+      "comparison": null
+    }
+  ],
+  "runtimeSec": 3.0,
+  "claimBoundary": "alignment diagnostic only; no crop changes, accuracy correction, or CGF 5,023-point result"
+}
