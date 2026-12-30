@@ -216,3 +216,10 @@ To test whether single-tensor preservation missed error cancellation, evaluated 
 - Best pair: tensors **149 and 194**, **16,914,264 B (16.1307 MiB)**, max Euclidean landmark drift **0.779794 px**.
 - All 150 models stayed within the 15.9–16.2 MiB raw size band; **0/150** passed both size and `<0.02 px` drift gates.
 - The best pair improves on the best single preservation (**0.836859 px**) but remains about **39×** above the accuracy limit. This is a bounded pair search over top single-tensor candidates, not an exhaustive search over every possible tensor pair or subset. No candidate was promoted.
+
+### Best-pair triple extension
+
+Extended the best pair (149, 194) with each of the 14 remaining top-ranked tensors whose combined size could remain under 16.2 MiB. The runner is `scripts/agent2_fp16_litert/search_bestpair_triples.py`; measurements are in `precision_bestpair_triples.json`.
+
+- Best triple: tensors **149, 167, and 194**, **16,915,692 B (16.1321 MiB)**, max drift **0.721039 px**.
+- **0/14** triple candidates passed both size and `<0.02 px` drift gates. The best triple is about **36×** over the drift limit. This targeted extension does not cover arbitrary triples or larger subsets.

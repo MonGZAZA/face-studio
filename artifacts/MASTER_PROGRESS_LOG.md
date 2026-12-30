@@ -390,3 +390,8 @@
 
 - Evaluated 150 size-feasible distinct pairs among the 18 candidates that survived the top-20 individual sensitivity ranking and raw-size filter, using ten hash-verified images and the FP32 XNNPACK CPU reference. Reproducible runner: `scripts/agent2_fp16_litert/search_precision_pairs.py`; ledger: `artifacts/agent2_fp16_litert/precision_pair_search.json`.
 - Best pair preserved tensors 149 + 194: 16,914,264 B / 16.1307 MiB and 0.779794 px max Euclidean drift. All 150 candidates fit the raw-size band; 0 passed both size and <0.02 px drift. This bounded top-ranked pair search is not exhaustive over all pairs/subsets and did not produce a promotable model.
+
+## 2026-12-30 — Best-pair triple extension
+
+- Extended the best pair (tensors 149 and 194) with 14 remaining ranked tensors that kept the combined file within 16.2 MiB. Runner: `scripts/agent2_fp16_litert/search_bestpair_triples.py`; ledger: `artifacts/agent2_fp16_litert/precision_bestpair_triples.json`.
+- Best triple: tensors 149, 167, 194; 16,915,692 B / 16.1321 MiB; max Euclidean drift 0.721039 px. 0/14 passed both size and <0.02 px accuracy gates. This is a focused best-pair extension, not an exhaustive triple search.
