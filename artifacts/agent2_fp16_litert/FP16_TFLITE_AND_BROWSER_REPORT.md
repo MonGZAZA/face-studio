@@ -276,3 +276,22 @@ The residual is not a common global shift or affine mapping that can plausibly c
 Read-only audit of `READY_FOR_BROWSER/cgf-net-v13.2-glr.meta.json`, `tensor_spec.json`, `golden_parity_fixture.json`, `step2_waterfall.json`, and `CGF_V13_2_GLR_REPORT.md` found the network tensors and aggregate values (`tipGain`, `tipGtMuMm`, mean tip/alar slopes, guard retention, and final golden meshes), but no per-vertex EIV calibration equation or localized guard acceptance/retention rule. The final fixture can verify outputs, but three samples cannot determine a general transformation without risking fixture-specific overfit. The published metadata therefore does not supply enough contract to establish final postprocessed parity. The protected `research/cgf_v13_2_glr/` training source was not read or changed.
 
 Raw-core vs final fixture deltas are strongly localized: **86**, **113**, and **123** of 468 vertices exceed 0.1 mm for subjects 1–3, while per-axis median absolute differences remain below **0.00005 mm**. Maximum vertex deltas are **8.532**, **13.979**, and **10.251 mm**. This supports that postprocessing is material and cannot be ignored in a final-mesh parity claim; the exact general transform remains unspecified in the browser export/report.
+
+## Reversible FP16 buffer-transform sweep (2026-12-30)
+
+A pure-Python FlatBuffer-object repacker generated reversible alternatives that rearrange each FP16 tensor buffer as `byte-planes`, `delta16`, `delta16-byte-planes`, `xor16`, `xor16-byte-planes`, `row-delta16`, or `row-delta16-byte-planes`. Every candidate buffer was inverse-transformed and checked byte-for-byte against its source before compression. The candidates are wire representations only; they require inverse transformation before model inference. No browser decode path or production model change was made.
+
+Brotli measurements used Node zlib with `LGWIN=24`. q5 covered standard FP16 and all seven candidates; q11 covered the three strongest q5 transforms. Full per-candidate records and elapsed times are in [`compression_transform_sweep_q5.json`](compression_transform_sweep_q5.json) and [`compression_transform_sweep_q11.json`](compression_transform_sweep_q11.json). Generator and runner: [`generate_lossless_weight_transforms.py`](../../scripts/agent2_fp16_litert/generate_lossless_weight_transforms.py) and [`measure_transform_brotli.mjs`](../../scripts/agent2_fp16_litert/measure_transform_brotli.mjs).
+
+| Wire representation | q5 bytes | q11 bytes |
+|---|---:|---:|
+| Standard FP16 TFLite | 15,370,797 | not rerun in this subset (prior standard q11/LGWIN24: 14,677,845) |
+| Byte planes | **14,248,853** | **14,106,090** |
+| XOR16 then byte planes | 14,837,073 | 14,691,605 |
+| Delta16 then byte planes | 14,898,170 | 14,576,438 |
+| Delta16 | 15,764,480 | not measured |
+| Row delta16 then byte planes | 14,920,121 | not measured |
+| Row delta16 | 15,772,296 | not measured |
+| XOR16 | 15,768,776 | not measured |
+
+Byte planes remain best at both measured qualities. Its q11 result is **1,106,090 bytes (8.51%) over** the 13,000,000-byte ceiling. The transform search therefore does not meet transfer-size acceptance; its candidates were not inference-tested or promoted. The raw FP16 model remains 16,759,932 bytes, and the previously measured standard q11/LGWIN24 result remains 14,677,845 bytes.

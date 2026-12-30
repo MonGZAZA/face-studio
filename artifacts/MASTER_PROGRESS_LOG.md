@@ -427,3 +427,10 @@
 
 - Audited the published browser metadata, tensor spec, golden fixture, waterfall JSON, and v13.2 report without opening the protected v13.2 training-source directory. These public artifacts expose aggregate tip gains/slopes and guard-retention metrics but no per-vertex EIV equation or localized guard rule.
 - Raw-core vs final fixture deltas exceed 0.1 mm at **86 / 113 / 123** of 468 vertices for subjects 1–3; maximum deltas are **8.532 / 13.979 / 10.251 mm**, despite per-axis median absolute differences below **0.00005 mm**. Final postprocessed parity remains unverified; fixture-only fitting would not establish the general solver contract.
+
+## 2026-12-30 — Reversible FP16 transform compression sweep
+
+- Generated and byte-for-byte round-trip validated seven reversible per-buffer FP16 wire transforms. Brotli q5/LGWIN24 covered standard plus all candidates; q11/LGWIN24 covered byte planes, XOR16+byte planes, and delta16+byte planes.
+- Best: byte planes at **14,248,853 B (q5)** and **14,106,090 B (q11)**. q11 remains **1,106,090 B over** the 13,000,000-byte ceiling. XOR+byte planes measured 14,691,605 B at q11; delta+byte planes 14,576,438 B. No inference decoder or production change was made because the size gate still fails.
+- Detailed records: `artifacts/agent2_fp16_litert/compression_transform_sweep_q5.json` and `_q11.json`; reproducible generator/runner under `scripts/agent2_fp16_litert/`. Temporary candidate FlatBuffers are not retained; scripts and compact measurements are retained.
+- Acceptance remains open. FP16 accuracy, transfer size, v13.2 Composite-5, complete postprocessed parity, and physical-device latency gates are not satisfied or verified. Production defaults unchanged.
