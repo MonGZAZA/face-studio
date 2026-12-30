@@ -478,3 +478,9 @@
 - Re-ran the existing cumulative ranked tensor-preservation experiment on ten hash-verified images at 15 preservation counts from 1 through all 237 eligible tensors. Evidence: `artifacts/agent2_fp16_litert/precision_frontier_followup.json`.
 - Preservation counts 1 and 3 fit the raw-size band at **16,760,784 B** and **16,922,784 B**, but max drift remained **0.8369 px** and **0.8570 px**. At 200 preserved tensors, drift was still **0.5307 px** and size was **31,156,548 B**. Exact parity required all 237 tensors in FP32, **33,359,088 B**.
 - No tested mixed-precision point passes both gates. Updated the detailed Agent 2 report; no production model or default changed. The complete objective remains open.
+
+## 2026-12-30 — INT16 constant-storage alternatives
+
+- Symmetric per-tensor INT16 constants plus standard FP32 DEQUANTIZE ran through the same ten-image parity suite. Raw size was **16,774,952 B**, maximum landmark drift **0.652156 px**, and minimum variance correlation **0.9999991**. This fits the binary raw-size band but fails the `<0.02 px` drift requirement.
+- Per-axis INT16 serialized to **18,557,136 B**, beyond the raw-size band; LiteRT 2.5.0/XNNPACK rejected per-channel INT16 DEQUANTIZE (`Type 7 not supported for per-channel`), so it has no valid inference parity result. Temporary candidate binaries were removed.
+- No INT16 model was promoted. Measurements and experiment code are recorded in the Agent 2 report and artifacts.
