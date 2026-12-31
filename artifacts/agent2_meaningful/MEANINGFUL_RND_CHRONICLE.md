@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-31 (workspace local time)  
 **Repository:** `D:\chom\face-studio`, branch `research`, latest pushed Agent 2 closeout `c4a193a`  
-**Disposition:** M1 and M2 are not promoted. M1 RDF-232 failed before fold training; M2 completed one five-fold RDF-232 comparison and was rejected. M3 passed synthetic stress/control gates, but its RDF-232 one-shot was stopped at user wrap-up before fold fitting; it produced no scan comparison. M5 compression candidates fail their pixel-precision gates. No candidate is promoted. M4 remains incomplete pending the Colab worker. M6 synthetic checks pass at point-estimate level, with the 95% TEM interval marginally crossing 0.45 mm. M7 synthetic gates pass; its one-shot RDF-232 evaluation is running and not yet scored.
+**Disposition:** M1 and M2 are not promoted. M1 RDF-232 failed before fold training; M2 completed one five-fold RDF-232 comparison and was rejected. M3 passed synthetic stress/control gates, but its RDF-232 one-shot was stopped at user wrap-up before fold fitting; it produced no scan comparison. M5 compression candidates fail their pixel-precision gates. No candidate is promoted. M4 remains incomplete pending the Colab worker. M6 synthetic checks pass at point-estimate level, with the 95% TEM interval marginally crossing 0.45 mm. M7 passed synthetic gates but was rejected after one five-fold RDF-232 scan evaluation.
 
 ## Scope and integrity
 
@@ -49,6 +49,7 @@ The exact-camera oracle is only an upper bound. Earlier affine and joint bundle 
 ## M4 — single-pass architecture compression (not run; L4 worker unavailable for a valid campaign run)
 
 - Required target remains a single-pass unified solver under 450 KB, with subject-disjoint train–OOF gap <=0.12 mm and no worse exact 5,023-scan RMS than the declared baseline. No M4 candidate or holdout query was run.
+- Read-only size audit: v12.1 browser weights are **880,194 B**; v13.5 hybrid weights are **654,538 B** (combined **1,534,732 B**). The existing v14 bundle is **927,370 B**, which is **60.43%** of that combined size and **477,370 B above** the strict 450,000-byte target. Its existing stage components are W1 **654,668 B**, W2 **6,346 B**, W3 **266,356 B**. This identifies a minimum 51.48% reduction from v14 while preserving the declared OOF and scan gates; no other model's artifact was modified.
 - The bridge status check at wrap-up reported an idle NVIDIA L4, but its last heartbeat was 2026-12-30T00:27:07Z while the workspace date was 2026-12-31. AGENTS.md requires a recent heartbeat before submitting a high-performance job. I did not submit a job against the stale worker. Resume M4 after the user starts/reconnects the Colab worker and its heartbeat is recent; this is a concrete environment blocker, not evidence that M4 passed.
 
 ## M5 — GLR-Small storage compression (one fixed INT8 candidate evaluated; rejected)
@@ -74,7 +75,12 @@ The fixed candidate first fits neutral geometry, estimates a per-view isotropic 
 - Fresh stress cohort: 100 subjects, five views per scan, per-view sigma uniform 0.55–3.5 px and sparse 2.5% point outliers. Baseline scan-rescan TEM **0.74124 mm**; weighted candidate **0.67204 mm**; paired delta **-0.06920 mm** (95% CI **[-0.07762, -0.06104] mm**), all 100 subjects improved. Neutral geometry RMS changed **0.77440 -> 0.70459 mm**.
 - Fresh clean control: 100 subjects, per-view sigma uniform 0.65–0.95 px. Baseline TEM **0.26332 mm**, candidate **0.26220 mm**, mean delta **-0.00112 mm**. Neutral geometry RMS **0.27617 -> 0.27514 mm**. Synthetic gates pass.
 - Runtime **337.52 s** CPU, 0 MB GPU VRAM, 0 learned parameters, 0 KB weights, browser TS unmeasured, 0 vault reads. Seed **15032535808357073833**. Artifact `m7_residual_weighting_result.json`; failed/complete sentinel `m7_residual_weighting_attempt.json`; code `m7_residual_uncertainty_lab.py`.
-- The single subject-disjoint RDF-232 query is currently running. Stress and clean real-data groups were frozen before cache access as max estimated sigma >=1.50 px and <=1.25 px, respectively; subjects in the interval are reported but excluded from these subgroup contrasts. No result or promotion claim exists yet.
+### M7 RDF-232 five-fold result (single query complete; candidate rejected)
+
+- Cohort: 232 subject-disjoint subjects, folds **47/47/46/46/46**, Ridge alpha 500. Exact point-to-triangle RMS was measured against each registered 5,023-vertex scan. Runtime **4,347.25 s** CPU, GPU VRAM **0 MB**, no vault reads. Median per-subject solver time **15.91 s**, p95 **21.70 s**.
+- Mean exact scan RMS: MediaPipe **6.9423 mm**; static GLR **7.0028 mm**; M1 expression **7.0133 mm**; M7 residual-weighted **7.0564 mm**; v11.2 anchor **5.7273 mm**. Paired M7-minus-MediaPipe **+0.1141 mm** (95% CI [+0.0408, +0.1900], 109/232 improved); M7-minus-v11.2 **+1.3291 mm** (CI [+1.1619, +1.5011], 28/232 improved); M7-minus-M1 **+0.0431 mm** (CI [-0.0068, +0.0940]).
+- Whole-mesh OOF RMSE **7.8727 mm**, mean fold training RMSE **7.5307 mm**, absolute train–OOF gap **0.3420 mm** (limit <=0.15, fail). Frozen subgroup rule found **232 stress / 0 clean** subjects; therefore the clean regression check is unavailable and fails. Triple-reference flips **0/0/0**. S_N shuffle and has_rgb=0 drift remain unverified. Candidate rejected; no threshold or model retuning.
+- Artifacts: `m7_rdf232_one_shot_result.json`, `m7_rdf232_one_shot_attempt.json`, evaluator `scripts/agent2_meaningful/m7_rdf_oof_once.py`. No second query is allowed for M7.
 
 ## M2 — local cross-view occlusion rejection (synthetic and RDF-232 evaluation complete; candidate rejected)
 
@@ -101,22 +107,21 @@ The fixed candidate first fits neutral geometry, estimates a per-view isotropic 
 - The frozen M3 evaluator opened the cached RDF-232 inputs and completed input geometry for 125/232 subjects, then was stopped when the user requested wrap-up. It did not fit any fold, generate OOF predictions, or compute scan metrics. The attempt sentinel is marked interrupted and consumed; do not rerun. Thus no M3 actual-scan comparison or promotion claim is available. This does not alter the completed M2 comparison above.
 
 
-## Closeout status
+## Current status
 
-- The requested actual-scan comparison is the completed M2 five-fold evaluation above. MediaPipe scored 6.9423 mm and M2 scored 8.0831 mm exact scan-surface RMS; M2 was worse by +1.1408 mm (paired 95% CI [+0.2809, +2.7186]). The existing v11.2 anchor scored 5.7273 mm.
-- M1 and M3 do not have completed RDF-232 scan comparisons: M1 failed before fitting; M3 was stopped before fold fitting at wrap-up. Their single-use attempts must not be rerun.
-- No candidate passed all requested promotion gates. `has_rgb=0` drift remains unverified for M2/M3; the M2 triple-reference flips were 0/0/0.
-- Across reported experiments, the sealed blind vault was never read.
-
-
-## Latest continuation checkpoint — M4/M5
-
-- The only new M5 run was one predeclared per-channel INT8 storage candidate on the fixed 10-image validation set. It is rejected from its measured >59 px error; no threshold or scale search followed.
-- The M4 high-compute run remains unsubmitted until the required Colab L4 heartbeat is live and recent. The queue reported one existing Agent 3 job; no queue entry was modified.
+- M7 is the latest completed actual-scan comparison. Its residual-weighted candidate scored 7.0564 mm against MediaPipe 6.9423 mm and the v11.2 anchor 5.7273 mm. It failed the paired accuracy and train–OOF gap gates; its frozen clean subgroup was empty. Do not rerun its one-shot query.
+- M2 also completed one RDF-232 query and was worse than MediaPipe by +1.1408 mm (95% CI [+0.2809, +2.7186]). M1 failed before fitting; M3 was stopped before fold fitting. Those attempts are consumed.
+- No candidate is promoted. M4 remains blocked on a recent Colab L4 heartbeat; M8 is formulated but not run.
+- `has_rgb=0` drift remains unverified for RDF candidates. The sealed blind vault was never read.
 
 
-## Latest continuation checkpoint — M7 RDF-232 in progress
+## Latest continuation checkpoint — M7 complete
 
 - M6 completed the fresh 100-subject synthetic pair run; TEM point estimate 0.4213 mm, 95% CI [0.3903, 0.4525], with all descriptor ICC point estimates above 0.95. The interval marginally crosses the clinical threshold.
-- M7 passed one frozen synthetic stress/clean evaluation. Its single subject-disjoint RDF-232 attempt was opened after code, cache-presence, and synthetic-gate preflight. At the latest checkpoint the process is alive and calculating input geometry; no fold output or scan score is available yet.
+- M7 completed the one allowed subject-disjoint RDF-232 query. The candidate was rejected: exact scan RMS 7.0564 mm, paired +0.1141 mm versus MediaPipe, train–OOF gap 0.3420 mm, and no subjects in the frozen clean subgroup. Full measurements are in the M7 result section and JSON artifact.
 - M4 still awaits a recent Colab L4 heartbeat. M5/M6 did not consume RDF-232.
+
+
+### M8 hypothesis from the M7 failure
+
+The frozen residual threshold classified every RDF subject as high-noise, so the residual scale is not separating detector noise from camera/model mismatch in this domain. M8 will test one combined physical candidate on fresh GNM-Synth: first fit shared effective focal length and horizontal principal-point offset from rigid upper-face invariants, then use the resulting per-view reprojection residuals for precision weighting. Compare against the same calibrated unweighted fit; use one high-noise/off-axis stress cohort and one centered low-noise clean control. Freeze the math before synthetic evaluation; if synthetic gates pass, allow one RDF-232 five-fold query only. This candidate is formulated but not run.
