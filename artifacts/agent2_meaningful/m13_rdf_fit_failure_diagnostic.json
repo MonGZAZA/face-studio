@@ -1,0 +1,55 @@
+{
+  "status": "COMPLETE",
+  "type": "post_hoc_descriptive_diagnostic",
+  "source": "artifacts/agent2_meaningful/m13_rdf232_one_shot_result.json",
+  "sourceSha256": "f4b988e6b449f088543d8f311cecd9844847a9882536805efc4d2f3df9791884",
+  "subjects": 232,
+  "noRefitOrRetuning": true,
+  "noAdditionalRdfQuery": true,
+  "m13SyntheticStressK1Range": [
+    -0.18,
+    0.18
+  ],
+  "estimatedK1": {
+    "mean": 68.2777181951878,
+    "median": -8.67173889517189,
+    "min": -31.561312167363766,
+    "max": 651.6681195404043,
+    "outsideSyntheticStressRangeCount": 232,
+    "negativeCount": 150,
+    "positiveCount": 82
+  },
+  "jointFitRmsPx": {
+    "mean": 72.5148161992926,
+    "median": 72.81966784316833,
+    "quantiles10_90": [
+      62.031240575122574,
+      83.76873869592987
+    ],
+    "min": 49.090796515024245,
+    "max": 93.25753383478717,
+    "reportedConvergedCount": 86
+  },
+  "focalMm": {
+    "atLowerBound22Count": 60,
+    "atUpperBound85Count": 19
+  },
+  "pairedCandidateMinusPinholeScanRmsMm": {
+    "mean": 0.0009013596793700909,
+    "median": 0.030970275402069092,
+    "sd": 0.42233708668316927,
+    "improvedCount": 110,
+    "quantiles": [
+      -1.1646413803100586,
+      -0.529186874628067,
+      -0.2778199315071106,
+      0.030970275402069092,
+      0.24729803204536438,
+      0.49630564451217657,
+      1.6797050833702087
+    ],
+    "pearsonK1VsDelta": 0.019298833349742077,
+    "pearsonAbsK1VsDelta": 0.01797005382971106
+  },
+  "interpretationBoundary": "The optimizer's radial parameters are far outside the synthetic stress range and reprojection residuals remain large; this is evidence of failed model fit/identifiability on this cached cohort, not an estimate of physical RDF lens distortion or a causal explanation of scan error."
+}

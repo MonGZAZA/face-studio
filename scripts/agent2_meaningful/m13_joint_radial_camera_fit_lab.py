@@ -23,7 +23,7 @@ BOOT=10_000
 ATTEMPT=OUT/"m13_joint_radial_camera_fit_attempt.json"
 
 
-def joint_camera_fit(xy,model,anchors,rigid_mask,image_wh):
+def joint_camera_fit(xy,model,anchors,rigid_mask,image_wh,radial_corner_gain=None):
     image_wh=np.asarray(image_wh,dtype=np.float64)
     if image_wh.ndim==1: image_wh=np.repeat(image_wh[None],common.VIEWS,axis=0)
     ids=anchors[rigid_mask]
@@ -47,6 +47,14 @@ def joint_camera_fit(xy,model,anchors,rigid_mask,image_wh):
         lo[off+5],hi[off+5]=.25,2.
     lo[focal_index],hi[focal_index]=22.,85.
     max_shift=.12*float(np.max(image_wh[:,0])); lo[cx_index],hi[cx_index]=-max_shift,max_shift
+    if radial_corner_gain is not None:
+        # Bound the radial magnification at the most oblique sensor corner,
+        # evaluated at the minimum allowed focal length. This is a fixed
+        # physical envelope, not a cohort-fitted k1 range.
+        sensor_w,sensor_h=36.,24.
+        r2_corner=(sensor_w*sensor_w+sensor_h*sensor_h)/(4.*22.*22.)
+        k1_limit=float(radial_corner_gain)/r2_corner
+        lo[k1_index],hi[k1_index]=-k1_limit,k1_limit
 
     def unpack(p):
         alpha=p[:len(active)]; cams=[]
