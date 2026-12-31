@@ -1,7 +1,7 @@
 # Agent 2 Meaningful R&D Chronicle
 
 **Updated:** 2026-12-31 (workspace local time)  
-**Repository:** `D:\chom\face-studio`, branch `research`, latest pushed Agent 2 result `3f1c0f4`  
+**Repository:** `D:\chom\face-studio`, branch `research`, latest pushed Agent 2 result `3f1c0f4`
 **Disposition:** M1, M2, M7, M8, and M13 were rejected on RDF-232 or failed before valid OOF. M3 was stopped before fold fitting. M5 compression candidates failed pixel-precision gates. M6 synthetic repeatability was marginal at the confidence-interval boundary. M10–M12 failed synthetic gates. No candidate is promoted. M4 remains incomplete because the Colab L4 worker is unavailable. M13 passed synthetic stress/control but failed RDF fit diagnostics and scan-domain gates; M14 is testing a fixed physical radial envelope on fresh synthetic subjects.
 
 ## Scope and integrity
