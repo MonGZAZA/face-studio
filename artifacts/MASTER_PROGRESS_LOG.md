@@ -759,3 +759,15 @@
   - **★ Track A (`4DMaja + H4`, `FTR2`):** **NEW ALL-TIME `RDF-232` OOF RECORD: `3.7571 mm`** (**`-0.3535 mm` vs `v15-safe`**, **`-0.1014 [-0.1238, -0.0792]` ABOVE `H0`**, **`env3_selfie = 3.7567 mm`**, **`100.0%` ret**, **`0/0/0` flips**).
 - **Stage 3 (`03_eval_independent.py`, `0.15 s`):** `4DMaja-88` held-out `nlen/icd` shift **`0.12%`**; `NoW-20` eval-only `78%` valid / `100%` finite GLR; `RDF-232` proportions matched (`alar=41.72`, `icd=38.51`, `tip=19.40 mm`).
 - **Stage 4 TS Proof (`src/research/ftr2OpenPrior.ts` + test):** **`1.10 KB` (`1,130 B`, `CRC32 = 9e8ddeb4`)**, `typecheck` `0` errors, `vitest` **`1/1 passed (14 ms)`**, `< 1e-4 mm` PyTorch FP16 parity.
+
+
+---
+
+## 2027-01-01 — `CGF-Net v16-Direct` (`3.6891 mm` OOF, `1.777 mm` Nose, `24.51 KB` FP16)
+
+- **Full Report:** [STAGE_V16_DIRECT5023.md](file:///d:/chom/face-studio/artifacts/STAGE_V16_DIRECT5023.md)
+- **Vault & License:** `sealed_blind_vault.npz` **100% SEALED**; `NoW-20` eval-only; Texas 3DFRD excluded; peak VRAM `124.72 MB` on RTX 5050.
+- **Stage 1 (`build_open_5023_prior.py`, `325.39 s`):** Sequential streaming `bsdtar` unpack (`< 1.5 GB` disk!) registered **`2,362` commercial-safe 3D heads** (`2,000` TripoSR CC0 + `352` 4DMaja + `10` HSRD-100) → `open_prior_5023.npz` (`61.14 KB`, `K=80+16` basis + split oral/lip mask).
+- **Stage 2 (`train_v16_stage1_direct5023.py`, `102.17 s`):** Raw unguarded **`3.4494 mm`** (`-0.6612 mm` vs `v15`!); guarded `s2c = 3.7693 mm` (`0/0/0`), **`forehead_brow` `6.367 → 4.864 mm` (`-1.503 mm`!)**, **`lips_philtrum` `6.177 (+4.60) → 5.405 (+3.41)`**, **`chin_jaw` bias `+1.91 → +0.37 mm`**, **`s2a` Nose `1.717 mm`!**
+- **Stage 3 (`train_v16_photometric_fusion.py`, `63.05 s`):** Matched `64×64` full-face crops from **`1,160` real `RDF-232` photos** flipped `MicroNormalCurvNet` to **`STRICT WIN: 3.6954 mm` (`-0.0617 [-0.0780, -0.0450]`, `HarshLight = 0.0734 mm`)**; **NEW ALL-TIME `RDF-232` OOF RECORD: `S3_H1_GrazingContour_on_FTR2 = 3.6891 mm` (`-0.0680 [-0.0841, -0.0515]` vs `FTR2`, `-0.4215 mm` vs `v15`!, Nose `1.777 mm`, `0/0/0` flips)**.
+- **Stage 4 TS Proof (`src/research/cgfV16Direct.ts` + test):** `public/models/cgf_v16_direct.bin` = **`24.51 KB`** (`CRC32 = c189c473`), `typecheck 0`, `vitest` **`1/1 passed (24 ms)`**, `< 1e-4 mm` parity across **20 golden cases**, `120`-perm `S_5` invariant, `hasRgb=0` exact `0.000000 mm`; `NoW-20` eval-only `78%` valid / `0/0/0`.

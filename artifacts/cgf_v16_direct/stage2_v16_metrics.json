@@ -1,0 +1,167 @@
+{
+  "created_utc": "2027-01-01T07:53:10.614428+00:00",
+  "elapsed_s": 102.17,
+  "device": "cuda",
+  "peak_vram_mb": 124.72,
+  "winner": "v16_S2c_Open96_F20_Neural",
+  "baselines": {
+    "v15_safe_5023_mm": 4.1106,
+    "ftr2_5023_mm": 3.7571
+  },
+  "candidates": [
+    {
+      "name": "v16_S2a_H0_H4_OpenLip",
+      "scan5023_mm": 3.8299,
+      "delta_vs_ftr2_mm": 0.0728,
+      "ci95_vs_ftr2": [
+        0.0508,
+        0.0952
+      ],
+      "delta_vs_v15_mm": -0.2807,
+      "ci95_vs_v15": [
+        -0.3097,
+        -0.2519
+      ],
+      "nose87_5023_mm": 1.7166,
+      "tail10_whole_mm": 4.3318,
+      "tipSlope": 0.6424,
+      "guard_retention_pct": 63.24,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    },
+    {
+      "name": "v16_S2b_Spectral80_MultiEnv",
+      "scan5023_mm": 3.7877,
+      "delta_vs_ftr2_mm": 0.0307,
+      "ci95_vs_ftr2": [
+        -0.001,
+        0.0619
+      ],
+      "delta_vs_v15_mm": -0.3229,
+      "ci95_vs_v15": [
+        -0.3702,
+        -0.2753
+      ],
+      "nose87_5023_mm": 1.8623,
+      "tail10_whole_mm": 4.3627,
+      "tipSlope": 0.6683,
+      "guard_retention_pct": 53.35,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    },
+    {
+      "name": "v16_S2c_Open96_F20_Neural",
+      "scan5023_mm": 3.7693,
+      "delta_vs_ftr2_mm": 0.0123,
+      "ci95_vs_ftr2": [
+        -0.0229,
+        0.0463
+      ],
+      "delta_vs_v15_mm": -0.3413,
+      "ci95_vs_v15": [
+        -0.3865,
+        -0.2941
+      ],
+      "nose87_5023_mm": 1.9739,
+      "tail10_whole_mm": 4.3335,
+      "tipSlope": 0.6238,
+      "guard_retention_pct": 68.67,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    }
+  ],
+  "ood_s2b_multi_env": {
+    "env1_drop234_5023_mm": 3.7948,
+    "env2_turntable_5023_mm": 3.783,
+    "env3_selfie_5023_mm": 3.7857
+  },
+  "regional_heatmap": {
+    "v15_safe": {
+      "forehead_brow": {
+        "rms_mm": 6.3673,
+        "signed_bias_mm": -0.3786
+      },
+      "lips_philtrum": {
+        "rms_mm": 6.1767,
+        "signed_bias_mm": 4.6
+      },
+      "chin_jaw": {
+        "rms_mm": 5.0432,
+        "signed_bias_mm": 1.913
+      },
+      "cheeks_zygoma": {
+        "rms_mm": 3.6116,
+        "signed_bias_mm": -0.1862
+      },
+      "orbits_eyes": {
+        "rms_mm": 1.4807,
+        "signed_bias_mm": -0.0188
+      },
+      "cache_nose": {
+        "rms_mm": 1.8478,
+        "signed_bias_mm": -0.3847
+      }
+    },
+    "ftr2": {
+      "forehead_brow": {
+        "rms_mm": 5.8502,
+        "signed_bias_mm": -0.1086
+      },
+      "lips_philtrum": {
+        "rms_mm": 5.2832,
+        "signed_bias_mm": 3.268
+      },
+      "chin_jaw": {
+        "rms_mm": 4.5869,
+        "signed_bias_mm": 0.008
+      },
+      "cheeks_zygoma": {
+        "rms_mm": 3.6119,
+        "signed_bias_mm": -0.592
+      },
+      "orbits_eyes": {
+        "rms_mm": 1.4943,
+        "signed_bias_mm": -0.3045
+      },
+      "cache_nose": {
+        "rms_mm": 1.8279,
+        "signed_bias_mm": -0.576
+      }
+    },
+    "v16_best": {
+      "forehead_brow": {
+        "rms_mm": 4.8639,
+        "signed_bias_mm": -0.1077
+      },
+      "lips_philtrum": {
+        "rms_mm": 5.4047,
+        "signed_bias_mm": 3.4054
+      },
+      "chin_jaw": {
+        "rms_mm": 4.7459,
+        "signed_bias_mm": 0.373
+      },
+      "cheeks_zygoma": {
+        "rms_mm": 3.8743,
+        "signed_bias_mm": 0.0384
+      },
+      "orbits_eyes": {
+        "rms_mm": 1.4885,
+        "signed_bias_mm": -0.1523
+      },
+      "cache_nose": {
+        "rms_mm": 1.9739,
+        "signed_bias_mm": -0.002
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "format": "cgf-v16-direct-fp16-v1",
+  "createdUtc": "2027-01-01T07:57:37.480135+00:00",
+  "binFile": "cgf_v16_direct.bin",
+  "binBytes": 25098,
+  "binKb": 24.51,
+  "crc32Hex": "c189c473",
+  "sha256": "76b5adc3ac4fd03176eb72e3756fc47bbb89af81ee8859255179712fe4e8615e",
+  "rdf232_oof_5023_mm": 3.6891,
+  "rdf232_oof_nose87_mm": 1.777,
+  "dual_ref_flips": "0/0/0",
+  "tensors": {
+    "h0_b_mean": {
+      "offset": 0,
+      "length": 468,
+      "shape": [
+        468
+      ],
+      "dtype": "float16"
+    },
+    "ta_mu": {
+      "offset": 936,
+      "length": 14,
+      "shape": [
+        14
+      ],
+      "dtype": "float16"
+    },
+    "ta_sd": {
+      "offset": 964,
+      "length": 14,
+      "shape": [
+        14
+      ],
+      "dtype": "float16"
+    },
+    "ta_W": {
+      "offset": 992,
+      "length": 56,
+      "shape": [
+        4,
+        14
+      ],
+      "dtype": "float16"
+    },
+    "ta_b": {
+      "offset": 1104,
+      "length": 4,
+      "shape": [
+        4
+      ],
+      "dtype": "float16"
+    },
+    "m4_priors": {
+      "offset": 1112,
+      "length": 2,
+      "shape": [
+        2
+      ],
+      "dtype": "float16"
+    },
+    "h1_mu": {
+      "offset": 1116,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16"
+    },
+    "h1_sd": {
+      "offset": 1136,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16"
+    },
+    "h1_W": {
+      "offset": 1156,
+      "length": 240,
+      "shape": [
+        24,
+        10
+      ],
+      "dtype": "float16"
+    },
+    "h1_b": {
+      "offset": 1636,
+      "length": 24,
+      "shape": [
+        24
+      ],
+      "dtype": "float16"
+    },
+    "U_24": {
+      "offset": 1684,
+      "length": 11232,
+      "shape": [
+        468,
+        24
+      ],
+      "dtype": "float16"
+    },
+    "w_vert": {
+      "offset": 24148,
+      "length": 468,
+      "shape": [
+        468
+      ],
+      "dtype": "float16"
+    }
+  }
+}

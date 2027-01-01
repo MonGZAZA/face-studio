@@ -1,0 +1,91 @@
+{
+  "created_utc": "2027-01-01T07:55:38.682016+00:00",
+  "elapsed_s": 63.05,
+  "device": "cuda",
+  "peak_vram_mb": 97.71,
+  "baselines": {
+    "v15_safe_5023_mm": 4.1106,
+    "ftr2_5023_mm": 3.7571
+  },
+  "candidates": [
+    {
+      "name": "S3_FullFace_MicroNormal_Poisson",
+      "verdict": "WIN_ABOVE_FTR2",
+      "scan5023_mm": 3.6954,
+      "delta_vs_ftr2_mm": -0.0617,
+      "ci95_vs_ftr2": [
+        -0.078,
+        -0.045
+      ],
+      "delta_vs_v15_mm": -0.4152,
+      "nose87_5023_mm": 1.7821,
+      "tipSlope": 0.654,
+      "guard_retention_pct": 74.45,
+      "harshlight_drift_mm": 0.0734,
+      "has_rgb0_drift_mm": 0.0,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    },
+    {
+      "name": "S3_H1_GrazingContour_on_FTR2",
+      "verdict": "WIN_ABOVE_FTR2",
+      "scan5023_mm": 3.6891,
+      "delta_vs_ftr2_mm": -0.068,
+      "ci95_vs_ftr2": [
+        -0.0841,
+        -0.0515
+      ],
+      "delta_vs_v15_mm": -0.4215,
+      "nose87_5023_mm": 1.7768,
+      "tipSlope": 0.6507,
+      "guard_retention_pct": 76.81,
+      "harshlight_drift_mm": null,
+      "has_rgb0_drift_mm": 0.0,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    },
+    {
+      "name": "S3_Joint_FullFace_plus_H1",
+      "verdict": "WIN_ABOVE_FTR2",
+      "scan5023_mm": 3.6901,
+      "delta_vs_ftr2_mm": -0.0669,
+      "ci95_vs_ftr2": [
+        -0.0828,
+        -0.0507
+      ],
+      "delta_vs_v15_mm": -0.4205,
+      "nose87_5023_mm": 1.7768,
+      "tipSlope": 0.652,
+      "guard_retention_pct": 75.25,
+      "harshlight_drift_mm": null,
+      "has_rgb0_drift_mm": 0.0,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    }
+  ],
+  "fine_guard_s2c_on_ftr2": {
+    "scan5023_mm": 3.769,
+    "delta_vs_ftr2_mm": 0.0119,
+    "ci95_vs_ftr2": [
+      -0.0233,
+      0.0459
+    ],
+    "nose87_5023_mm": 1.9739,
+    "guard_retention_pct": 99.98,
+    "flips": {
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0
+    }
+  },
+  "best_stage3": "S3_H1_GrazingContour_on_FTR2"
+}
