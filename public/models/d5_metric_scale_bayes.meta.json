@@ -1,0 +1,96 @@
+{
+  "format": "D5SC",
+  "version": 1,
+  "createdUtc": "2027-01-01T09:52:03.449793+00:00",
+  "binFile": "d5_metric_scale_bayes.bin",
+  "binBytes": 136,
+  "binKb": 0.13,
+  "crc32Hex": "ae7275d8",
+  "rdf232_oof_5023_mm": 3.6513,
+  "delta_vs_v16_mm": -0.0378,
+  "q90_coverage_pct": 88.36,
+  "dual_ref_flips": "460/88/197",
+  "tensors": {
+    "allo_mu": {
+      "offset": 0,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16",
+      "bytes": 20
+    },
+    "allo_sd": {
+      "offset": 20,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16",
+      "bytes": 20
+    },
+    "allo_W": {
+      "offset": 40,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16",
+      "bytes": 20
+    },
+    "allo_b": {
+      "offset": 60,
+      "length": 1,
+      "shape": [
+        1
+      ],
+      "dtype": "float16",
+      "bytes": 2
+    },
+    "studio_mu": {
+      "offset": 62,
+      "length": 8,
+      "shape": [
+        8
+      ],
+      "dtype": "float16",
+      "bytes": 16
+    },
+    "studio_sd": {
+      "offset": 78,
+      "length": 8,
+      "shape": [
+        8
+      ],
+      "dtype": "float16",
+      "bytes": 16
+    },
+    "studio_W": {
+      "offset": 94,
+      "length": 8,
+      "shape": [
+        8
+      ],
+      "dtype": "float16",
+      "bytes": 16
+    },
+    "studio_b": {
+      "offset": 110,
+      "length": 1,
+      "shape": [
+        1
+      ],
+      "dtype": "float16",
+      "bytes": 2
+    },
+    "scalars": {
+      "offset": 112,
+      "length": 5,
+      "shape": [
+        5
+      ],
+      "dtype": "float16",
+      "bytes": 10
+    }
+  }
+}

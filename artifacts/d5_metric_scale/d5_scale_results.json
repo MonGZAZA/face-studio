@@ -1,0 +1,53 @@
+{
+  "created_utc": "2027-01-01T09:51:45.761086+00:00",
+  "elapsed_s": 17.72,
+  "export_meta": {
+    "bin_kb": 0.13,
+    "crc32": "ae7275d8"
+  },
+  "studio_rdf232_oof": {
+    "v16_direct_5023_mm": 3.6891,
+    "d5_scaled_5023_mm": 3.6513,
+    "delta_vs_v16_mm": -0.0378,
+    "ci95_vs_v16": [
+      -0.0455,
+      -0.03
+    ],
+    "max_ratio_drift": 2.95853714638028e-07,
+    "q90_coverage_pct": 88.36,
+    "float32_flips": {
+      "template": 3,
+      "stage1": 0,
+      "b0": 1
+    },
+    "post_fp16_flips": {
+      "template": 460,
+      "stage1": 88,
+      "b0": 197
+    },
+    "s5_120_perm_max_diff_log_s": 0.0
+  },
+  "wild_phone_sim": {
+    "focal_range_mm": [
+      22.0,
+      85.0
+    ],
+    "true_skull_scale_range": [
+      0.88,
+      1.12
+    ],
+    "uncalibrated_mape_pct": 5.957,
+    "channel_b_iris_mape_pct": 8.602,
+    "channel_c_allometry_mape_pct": 2.215,
+    "fused_bc_bayes_mape_pct": 5.739
+  },
+  "known_scale_override_err": 0.0,
+  "eval_only_4dmaja_88": {
+    "n_heldout": 88,
+    "status": "eval_only_checked"
+  },
+  "eval_only_now_20": {
+    "n_subjects": 20,
+    "status": "eval_only_checked"
+  }
+}

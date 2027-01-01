@@ -816,3 +816,12 @@
 - **Step 1 Dual-FOV Student (`d4_train_dualfov_normal_net.py`, `23.49 s`):** **`5.67 KB` FP16** (`2,905` params `< 24 KB`), Global val cos **`0.8910` clean / `0.8911` HarshLight**, Foveated val cos **`0.9488` clean / `0.9493` HarshLight**, crease MAE **`0.1949`**.
 - **Step 2 ZNCC Ray Sweep & 4-Step Mesh BiNI (`d4_bini_5023_solver.py`, `41.86 s`):** **`3.6438 mm`** (`-0.0452 mm [-0.0537, -0.0368]` vs `v16-Direct`; **`-0.1132 mm [-0.1322, -0.0942]`** vs `FTR2`; `forehead_brow` **`-0.0740 mm [-0.0928, -0.0548]`**; `cache_nose` **`-0.0526 mm [-0.0875, -0.0175]`**), **`HarshLight = 0.0415 mm` (`< 0.05 mm`)**, **`has_rgb=0 = 0.000000 mm`**, **`0/0/0`** post-FP16 feasible flips, **`35.80 KB` `D4BN` FP16** (CRC32 `e506c519`).
 - **Step 3 TS Port (`src/research/d4DualFovBini.ts`):** **`maxDiffRgb = 9.537e-6 mm`**, **`maxDiffNoRgb = 0.000e+0 mm`**, `S_5` 120-perm drift **`4.470e-8`**, **`medianMs = 0.074 ms/case`** (`< 5.5 ms`), `vitest` **`2/2 (98 ms)`**, `typecheck` **`0` errors**.
+
+
+---
+
+## 2027-01-01 — Mission D5: 3D Corneal-Limbus Iris + Craniofacial Allometry Bayes Scale Engine (`3.6513 mm`, `0.13 KB` FP16, `0.005 ms` TS)
+
+- **Full Report:** [DESIGN_5_LIMBUS_ALLOMETRY_SCALE.md](file:///d:/chom/face-studio/artifacts/DESIGN_5_LIMBUS_ALLOMETRY_SCALE.md)
+- **Step 1 4-Channel Empirical-Bayes Scale (`d5_3d_limbus_allometry_scale.py`, `17.72 s`):** Studio `RDF-232` OOF **`3.6513 mm`** (**`-0.0378 mm [-0.0455, -0.0300]`** vs `v16-Direct`), inner-4-fold CV conformal **`Q90 = 88.36%`**, `ratioDrift = 2.96e-7`, `S_5` 120-perm drift **`0.000e+0`**, wild-phone sim (`g_studio=0`, `22–85 mm`): `uncal 5.957%`, `B(iris) 8.602%`, **`C(allo) 2.215%`**, `B+C Bayes 5.739%`, `knownScaleMm` override err `0.0`, **`0.13 KB` `D5SC` FP16** (CRC32 `ae7275d8`).
+- **Step 2 TS Port (`src/research/d5MetricScaleBayes.ts`):** **`maxDiffMm = 9.537e-6 mm`**, **`maxRatioDrift = 5.454e-8`**, **`maxPermDrift = 1.388e-17`**, **`medianMs = 0.005 ms/case`**, `vitest` **`2/2`**, `typecheck` **`0` errors**.
