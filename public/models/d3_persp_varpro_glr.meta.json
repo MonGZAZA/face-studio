@@ -1,0 +1,53 @@
+{
+  "format": "D3VP",
+  "version": 1,
+  "createdUtc": "2027-01-01T09:37:39.652373+00:00",
+  "binFile": "d3_persp_varpro_glr.bin",
+  "binBytes": 4016,
+  "binKb": 3.92,
+  "crc32Hex": "37dec798",
+  "n_params_learned": 675,
+  "k_shape": 32,
+  "k_ba": 3,
+  "rdf232_oof_5023_mm": 3.7439,
+  "delta_vs_v16_mm": 0.0548,
+  "dual_ref_flips": "0/0/0",
+  "tensors": {
+    "z_anat": {
+      "offset": 0,
+      "length": 663,
+      "shape": [
+        663
+      ],
+      "dtype": "float16",
+      "bytes": 1326
+    },
+    "p12": {
+      "offset": 1326,
+      "length": 12,
+      "shape": [
+        12
+      ],
+      "dtype": "float16",
+      "bytes": 24
+    },
+    "m_non_contour": {
+      "offset": 1350,
+      "length": 663,
+      "shape": [
+        663
+      ],
+      "dtype": "float16",
+      "bytes": 1326
+    },
+    "rigid_mask": {
+      "offset": 2676,
+      "length": 663,
+      "shape": [
+        663
+      ],
+      "dtype": "float16",
+      "bytes": 1326
+    }
+  }
+}

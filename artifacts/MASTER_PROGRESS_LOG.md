@@ -795,3 +795,14 @@
 - **Step 1 Full Corpus Stream (`d2_complete_open_corpus.py`, `760.35 s`):** Streamed all `6,747` `TripoSR` CC0-1.0 PLYs (`6,105` reg, `642` rej) + `352/352` `4DMaja` train (`88` held out) + `10/10` `HSRD-100` = **`6,467` quality-scored heads** (`n_eff = 3,618.8`), Ledoit-Wolf shrink `prior = 0.00228`, `clean = 0.18865`.
 - **Step 2 PoU Wavelets & Nested GCV (`d2_anatomical_wavelet_fusion.py`, `76.53 s`):** 5 implicit cotangent heat-diffused masks (`max|sum(Psi)-1| = 1.19e-7`), `K_total = 120` (`K_glob=32 + [20,28,24,16]`). **`D2_PoU_GCV_Compact16_FP16 = 3.5464 mm`** (**`-0.1426 mm [-0.1699, -0.1156]`** vs `v16-Direct`, **`0/0/0`** post-FP16 feasible flips). Honest regional Pareto audit: **3/5 PASS** (`whole 3.5464 < 3.6891`, `cheek 3.4822 <= 3.56`, `jaw 4.4394 <= 4.55`), **2/5 narrow misses** (`brow 5.5748` vs `<= 4.82`; `nose 1.7466` vs `<= 1.71`).
 - **Step 3 FP16 Export & TS Port (`src/research/d2AnatomicalPrior.ts`):** `public/models/d2_anatomical_prior.bin` = **`61.08 KB`** (basis bank `53.49 KB`, CRC32 `c653d7eb`), **`maxDiff = 1.907e-5 mm`**, **`0.061 ms/case`** median, `S_5` 120-perm drift `2.384e-7`, `hasRgb=0` exact `0.000000 mm`, `vitest` **`2/2 (104 ms)`**, `typecheck` **`0` errors**.
+
+
+---
+
+## 2027-01-01 — Mission D3: `S_5`-Invariant Perspective VarPro BA on `GLR-663` (`3.92 KB` FP16, `0.000e+0 mm` `S_5`, `1.172e-6 mm` TS Parity)
+
+- **Full Report:** [DESIGN_3_GLR_PERSP_VARPRO.md](file:///d:/chom/face-studio/artifacts/DESIGN_3_GLR_PERSP_VARPRO.md)
+- **Step 1 Unrolled 3-Step Schur-Complement BA (`d3_glr_persp_varpro.py`, `236.85 s`):** `675` learned params (`663` multipliers + `12` hyperparams), **`3.92 KB` FP16** (`D3VP`, CRC32 `37dec798`), **`0/0/0`** post-FP16 feasible flips, **`20/20`** `NoW-20` finite Cholesky solves, Python `S_5` 120-perm drift **`9.326e-14 mm`**.
+  - Clean `RDF-232` OOF: `3.7439 mm` (`+0.0548 mm [+0.0372, +0.0733]` vs `v16-Direct`; not promoted over `v16`/`D1` on clean studio).
+  - Stress immunity: **`env_selfie_persp` `3.7096 mm` (`-0.0550 mm` gain)**, `env_turntable_110` `+0.0031 mm`, `env1_drop234_2v` `+0.0206 mm`, **`outlier_k1` `+0.0068 mm`**, **`outlier_k2` `+0.0114 mm`**.
+- **Step 2 Allocation-Free TS Port (`src/research/d3PerspVarProGlr.ts`):** Exact `U_j^T M_j U_j` factorization, **`maxDiffMm = 1.172e-6 mm`**, **`maxPermMm = 0.000e+0 mm`** across all `120` `S_5` permutations, **`medianMs = 4.538 ms/case`** (honest pure-JS single-thread FP64 vs `< 2.5 ms` stretch target), `vitest` **`2/2 (812 ms)`**, `typecheck` **`0` errors**.
