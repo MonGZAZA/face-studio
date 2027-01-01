@@ -785,3 +785,13 @@
   - **NEW ALL-TIME `RDF-232` OOF RECORD: `D1_S3_H1_GrazingContour = 3.4908 mm`** (**`-0.1983 mm [-0.2411, -0.1556]`** vs `v16-Direct 3.6891 mm`, **`-0.2662 mm`** vs `FTR2 3.7571 mm`, **`-0.6198 mm`** vs `v15-safe 4.1106 mm`, **`0/0/0` post-FP16 feasible flips**, `72.91%` normal retention, `2.922%` fallback tris, `has_rgb=0 = 0.000000 mm`).
   - Also `WIN`: `D1_S3_FullFace_MicroNormal = 3.5038 mm` (`HarshLight = 0.0681 mm`, `0/0/0`), `D1_S3_Joint_FullFace_H1 = 3.4945 mm` (`0/0/0`). Nose `87v` trade-off logged honestly (`D1_S2a 1.7145 mm` vs Champion `2.0390 mm`).
 - **Step 4 TypeScript Port (`src/research/d1TangentGuard.ts` + test):** Zero dependencies, zero RNG, **`maxDiffMm = 0.000e+0 mm`** bit-exact parity across 20 golden subjects, **`0/0/0` post-FP16 flips**, **`medianMs = 0.560 ms/case`** (`< 1.0 ms` budget), `vitest` **`2/2 passed (52 ms)`**, `typecheck` **`0` errors**.
+
+
+---
+
+## 2027-01-01 — Mission D2: Full 6,467/7,109-Head Quality-Weighted Prior & PoU Anatomical Wavelets (`3.5464 mm` OOF, `61.08 KB` FP16, `0.061 ms` TS)
+
+- **Full Report:** [DESIGN_2_ANATOMICAL_WAVELETS.md](file:///d:/chom/face-studio/artifacts/DESIGN_2_ANATOMICAL_WAVELETS.md)
+- **Step 1 Full Corpus Stream (`d2_complete_open_corpus.py`, `760.35 s`):** Streamed all `6,747` `TripoSR` CC0-1.0 PLYs (`6,105` reg, `642` rej) + `352/352` `4DMaja` train (`88` held out) + `10/10` `HSRD-100` = **`6,467` quality-scored heads** (`n_eff = 3,618.8`), Ledoit-Wolf shrink `prior = 0.00228`, `clean = 0.18865`.
+- **Step 2 PoU Wavelets & Nested GCV (`d2_anatomical_wavelet_fusion.py`, `76.53 s`):** 5 implicit cotangent heat-diffused masks (`max|sum(Psi)-1| = 1.19e-7`), `K_total = 120` (`K_glob=32 + [20,28,24,16]`). **`D2_PoU_GCV_Compact16_FP16 = 3.5464 mm`** (**`-0.1426 mm [-0.1699, -0.1156]`** vs `v16-Direct`, **`0/0/0`** post-FP16 feasible flips). Honest regional Pareto audit: **3/5 PASS** (`whole 3.5464 < 3.6891`, `cheek 3.4822 <= 3.56`, `jaw 4.4394 <= 4.55`), **2/5 narrow misses** (`brow 5.5748` vs `<= 4.82`; `nose 1.7466` vs `<= 1.71`).
+- **Step 3 FP16 Export & TS Port (`src/research/d2AnatomicalPrior.ts`):** `public/models/d2_anatomical_prior.bin` = **`61.08 KB`** (basis bank `53.49 KB`, CRC32 `c653d7eb`), **`maxDiff = 1.907e-5 mm`**, **`0.061 ms/case`** median, `S_5` 120-perm drift `2.384e-7`, `hasRgb=0` exact `0.000000 mm`, `vitest` **`2/2 (104 ms)`**, `typecheck` **`0` errors**.

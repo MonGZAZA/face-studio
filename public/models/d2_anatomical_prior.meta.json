@@ -1,0 +1,314 @@
+{
+  "format": "D2AP",
+  "version": 1,
+  "createdUtc": "2027-01-01T09:29:46.567559+00:00",
+  "binFile": "d2_anatomical_prior.bin",
+  "binBytes": 62544,
+  "binKb": 61.08,
+  "crc32Hex": "c653d7eb",
+  "k_glob": 32,
+  "k_regional": {
+    "brow": 20,
+    "nose": 28,
+    "jaw_lip": 24,
+    "cheek": 16
+  },
+  "k_total": 120,
+  "d_feat": 19,
+  "rdf232_oof_compact_5023_mm": 3.5464,
+  "rdf232_oof_glr_5023_mm": 3.6016,
+  "dual_ref_flips": "0/0/0",
+  "tensors": {
+    "h0_b_mean": {
+      "offset": 0,
+      "length": 468,
+      "shape": [
+        468
+      ],
+      "dtype": "float16",
+      "bytes": 936
+    },
+    "h4_mu": {
+      "offset": 936,
+      "length": 17,
+      "shape": [
+        17
+      ],
+      "dtype": "float16",
+      "bytes": 34
+    },
+    "h4_sd": {
+      "offset": 970,
+      "length": 17,
+      "shape": [
+        17
+      ],
+      "dtype": "float16",
+      "bytes": 34
+    },
+    "h4_W": {
+      "offset": 1004,
+      "length": 68,
+      "shape": [
+        4,
+        17
+      ],
+      "dtype": "float16",
+      "bytes": 136
+    },
+    "h4_b": {
+      "offset": 1140,
+      "length": 4,
+      "shape": [
+        4
+      ],
+      "dtype": "float16",
+      "bytes": 8
+    },
+    "m4_priors": {
+      "offset": 1148,
+      "length": 2,
+      "shape": [
+        2
+      ],
+      "dtype": "float16",
+      "bytes": 4
+    },
+    "U_glob": {
+      "offset": 1152,
+      "length": 14976,
+      "shape": [
+        468,
+        32
+      ],
+      "dtype": "float16",
+      "bytes": 29952
+    },
+    "feat_mu": {
+      "offset": 31104,
+      "length": 19,
+      "shape": [
+        19
+      ],
+      "dtype": "float16",
+      "bytes": 38
+    },
+    "feat_sd": {
+      "offset": 31142,
+      "length": 19,
+      "shape": [
+        19
+      ],
+      "dtype": "float16",
+      "bytes": 38
+    },
+    "W_glob": {
+      "offset": 31180,
+      "length": 608,
+      "shape": [
+        32,
+        19
+      ],
+      "dtype": "float16",
+      "bytes": 1216
+    },
+    "b_glob": {
+      "offset": 32396,
+      "length": 32,
+      "shape": [
+        32
+      ],
+      "dtype": "float16",
+      "bytes": 64
+    },
+    "h1_mu": {
+      "offset": 32460,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16",
+      "bytes": 20
+    },
+    "h1_sd": {
+      "offset": 32480,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16",
+      "bytes": 20
+    },
+    "h1_W": {
+      "offset": 32500,
+      "length": 240,
+      "shape": [
+        24,
+        10
+      ],
+      "dtype": "float16",
+      "bytes": 480
+    },
+    "h1_b": {
+      "offset": 32980,
+      "length": 24,
+      "shape": [
+        24
+      ],
+      "dtype": "float16",
+      "bytes": 48
+    },
+    "idx_brow": {
+      "offset": 33028,
+      "length": 122,
+      "shape": [
+        122
+      ],
+      "dtype": "float16",
+      "bytes": 244
+    },
+    "U_brow": {
+      "offset": 33272,
+      "length": 2440,
+      "shape": [
+        122,
+        20
+      ],
+      "dtype": "float16",
+      "bytes": 4880
+    },
+    "W_brow": {
+      "offset": 38152,
+      "length": 380,
+      "shape": [
+        20,
+        19
+      ],
+      "dtype": "float16",
+      "bytes": 760
+    },
+    "b_brow": {
+      "offset": 38912,
+      "length": 20,
+      "shape": [
+        20
+      ],
+      "dtype": "float16",
+      "bytes": 40
+    },
+    "idx_nose": {
+      "offset": 38952,
+      "length": 109,
+      "shape": [
+        109
+      ],
+      "dtype": "float16",
+      "bytes": 218
+    },
+    "U_nose": {
+      "offset": 39170,
+      "length": 3052,
+      "shape": [
+        109,
+        28
+      ],
+      "dtype": "float16",
+      "bytes": 6104
+    },
+    "W_nose": {
+      "offset": 45274,
+      "length": 532,
+      "shape": [
+        28,
+        19
+      ],
+      "dtype": "float16",
+      "bytes": 1064
+    },
+    "b_nose": {
+      "offset": 46338,
+      "length": 28,
+      "shape": [
+        28
+      ],
+      "dtype": "float16",
+      "bytes": 56
+    },
+    "idx_jaw_lip": {
+      "offset": 46394,
+      "length": 169,
+      "shape": [
+        169
+      ],
+      "dtype": "float16",
+      "bytes": 338
+    },
+    "U_jaw_lip": {
+      "offset": 46732,
+      "length": 4056,
+      "shape": [
+        169,
+        24
+      ],
+      "dtype": "float16",
+      "bytes": 8112
+    },
+    "W_jaw_lip": {
+      "offset": 54844,
+      "length": 456,
+      "shape": [
+        24,
+        19
+      ],
+      "dtype": "float16",
+      "bytes": 912
+    },
+    "b_jaw_lip": {
+      "offset": 55756,
+      "length": 24,
+      "shape": [
+        24
+      ],
+      "dtype": "float16",
+      "bytes": 48
+    },
+    "idx_cheek": {
+      "offset": 55804,
+      "length": 179,
+      "shape": [
+        179
+      ],
+      "dtype": "float16",
+      "bytes": 358
+    },
+    "U_cheek": {
+      "offset": 56162,
+      "length": 2864,
+      "shape": [
+        179,
+        16
+      ],
+      "dtype": "float16",
+      "bytes": 5728
+    },
+    "W_cheek": {
+      "offset": 61890,
+      "length": 304,
+      "shape": [
+        16,
+        19
+      ],
+      "dtype": "float16",
+      "bytes": 608
+    },
+    "b_cheek": {
+      "offset": 62498,
+      "length": 16,
+      "shape": [
+        16
+      ],
+      "dtype": "float16",
+      "bytes": 32
+    }
+  }
+}

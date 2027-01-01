@@ -1,0 +1,46 @@
+{
+  "created_utc": "2027-01-01T09:11:52.307233+00:00",
+  "elapsed_s": 760.35,
+  "device": "cuda",
+  "total_corpus_registered": 6467,
+  "triposr_cc0": {
+    "seen": 6747,
+    "registered": 6105,
+    "rejected": 642,
+    "mean_proj_rms_cm": 1.784,
+    "elapsed_s": 639.66
+  },
+  "m4dmaja_train352": {
+    "attempted": 352,
+    "registered": 352,
+    "elapsed_s": 118.45
+  },
+  "hsrd100_ccby4": {
+    "attempted": 10,
+    "registered": 10
+  },
+  "quality_weights": {
+    "effective_sample_size": 3618.8,
+    "triposr_mean_w": 0.5927,
+    "triposr_p10_w": 0.1623,
+    "triposr_p90_w": 1.0,
+    "m4dmaja_w": 3.0,
+    "hsrd100_w": 6.0,
+    "mean_sym_triposr": 0.1367,
+    "mean_sym_clean": 0.0473,
+    "mean_lap_triposr": 0.0869,
+    "mean_lap_clean": 0.055
+  },
+  "ledoit_wolf": {
+    "shrinkage_prior": 0.00228,
+    "shrinkage_clean": 0.18865,
+    "top_5_eigvals": [
+      2.930113,
+      1.151769,
+      0.538994,
+      0.367258,
+      0.242681
+    ]
+  },
+  "out_npz_mb": 7.219
+}
