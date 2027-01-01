@@ -1,0 +1,94 @@
+{
+  "format": "frontier-stack-fp16-v1",
+  "createdUtc": "2027-01-01T06:46:44.309172+00:00",
+  "binFile": "frontier_stack_fp16.bin",
+  "binBytes": 24134,
+  "binKb": 23.57,
+  "crc32Hex": "286798b7",
+  "sha256": "b7c6602915774ce31d7dbffef096b65c4714c3f16c05c7ab0fe7fe4760798e4f",
+  "tensors": {
+    "h0_b_mean": {
+      "offset": 0,
+      "length": 468,
+      "shape": [
+        468
+      ],
+      "dtype": "float16"
+    },
+    "h4_mu": {
+      "offset": 936,
+      "length": 12,
+      "shape": [
+        12
+      ],
+      "dtype": "float16"
+    },
+    "h4_sd": {
+      "offset": 960,
+      "length": 12,
+      "shape": [
+        12
+      ],
+      "dtype": "float16"
+    },
+    "h4_W": {
+      "offset": 984,
+      "length": 48,
+      "shape": [
+        4,
+        12
+      ],
+      "dtype": "float16"
+    },
+    "h4_b": {
+      "offset": 1080,
+      "length": 4,
+      "shape": [
+        4
+      ],
+      "dtype": "float16"
+    },
+    "h1_mu": {
+      "offset": 1088,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16"
+    },
+    "h1_sd": {
+      "offset": 1108,
+      "length": 10,
+      "shape": [
+        10
+      ],
+      "dtype": "float16"
+    },
+    "h1_W": {
+      "offset": 1128,
+      "length": 240,
+      "shape": [
+        24,
+        10
+      ],
+      "dtype": "float16"
+    },
+    "h1_b": {
+      "offset": 1608,
+      "length": 24,
+      "shape": [
+        24
+      ],
+      "dtype": "float16"
+    },
+    "U_24": {
+      "offset": 1656,
+      "length": 11232,
+      "shape": [
+        468,
+        24
+      ],
+      "dtype": "float16"
+    }
+  }
+}

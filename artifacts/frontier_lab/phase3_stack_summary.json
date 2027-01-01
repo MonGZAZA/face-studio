@@ -1,0 +1,151 @@
+{
+  "created_utc": "2027-01-01T06:46:44.309172+00:00",
+  "elapsed_s": 58.21,
+  "peak_vram_mb": 97.6,
+  "pairwise_corr_vs_h0": {
+    "H1_pure": {
+      "H1_pure": 1.0,
+      "H3_pure": 0.1527,
+      "H4_pure": 0.0002
+    },
+    "H3_pure": {
+      "H1_pure": 0.1527,
+      "H3_pure": 1.0,
+      "H4_pure": 0.1355
+    },
+    "H4_pure": {
+      "H1_pure": 0.0002,
+      "H3_pure": 0.1355,
+      "H4_pure": 1.0
+    }
+  },
+  "waterfall": [
+    {
+      "step": "Step0_CGF_v15_Safe",
+      "scan5023_mm": 4.1106,
+      "delta_vs_v15_mm": -0.0,
+      "ci95_vs_v15": [
+        -0.0,
+        -0.0
+      ],
+      "delta_vs_prev_mm": -0.0,
+      "ci95_vs_prev": [
+        -0.0,
+        -0.0
+      ],
+      "nose87_5023_mm": 1.8478,
+      "tail10_whole_mm": 4.6197,
+      "tipSlope": 0.6523,
+      "guard_retention_pct": 0.0,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    },
+    {
+      "step": "Step1_plus_H0_MeanNormalDebias",
+      "scan5023_mm": 3.8584,
+      "delta_vs_v15_mm": -0.2521,
+      "ci95_vs_v15": [
+        -0.2796,
+        -0.225
+      ],
+      "delta_vs_prev_mm": -0.2521,
+      "ci95_vs_prev": [
+        -0.2796,
+        -0.225
+      ],
+      "nose87_5023_mm": 1.7594,
+      "tail10_whole_mm": 4.3476,
+      "tipSlope": 0.6582,
+      "guard_retention_pct": 66.8,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    },
+    {
+      "step": "Step2_plus_H4_PerspScale",
+      "scan5023_mm": 3.8399,
+      "delta_vs_v15_mm": -0.2707,
+      "ci95_vs_v15": [
+        -0.3018,
+        -0.2399
+      ],
+      "delta_vs_prev_mm": -0.0185,
+      "ci95_vs_prev": [
+        -0.0281,
+        -0.009
+      ],
+      "nose87_5023_mm": 1.7849,
+      "tail10_whole_mm": 4.3369,
+      "tipSlope": 0.653,
+      "guard_retention_pct": 66.99,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    },
+    {
+      "step": "Step3_plus_H3_Spectral48",
+      "scan5023_mm": 3.8742,
+      "delta_vs_v15_mm": -0.2364,
+      "ci95_vs_v15": [
+        -0.2829,
+        -0.1901
+      ],
+      "delta_vs_prev_mm": 0.0343,
+      "ci95_vs_prev": [
+        0.001,
+        0.0678
+      ],
+      "nose87_5023_mm": 1.9385,
+      "tail10_whole_mm": 4.474,
+      "tipSlope": 0.6694,
+      "guard_retention_pct": 67.21,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    },
+    {
+      "step": "Step4_plus_H1_GrazingRim",
+      "scan5023_mm": 3.8724,
+      "delta_vs_v15_mm": -0.2382,
+      "ci95_vs_v15": [
+        -0.284,
+        -0.193
+      ],
+      "delta_vs_prev_mm": -0.0017,
+      "ci95_vs_prev": [
+        -0.0069,
+        0.0035
+      ],
+      "nose87_5023_mm": 1.9386,
+      "tail10_whole_mm": 4.4701,
+      "tipSlope": 0.667,
+      "guard_retention_pct": 71.1,
+      "flips": {
+        "flips_vs_template": 0,
+        "flips_vs_stage1": 0,
+        "flips_vs_b0": 0
+      }
+    }
+  ],
+  "ood_checks": {
+    "env1_drop234_5023_mm": 3.923,
+    "harshlight_drift_mm": 0.0592,
+    "has_rgb0_max_diff_mm": 0.0
+  },
+  "browser_export": {
+    "bin_path": "d:\\chom\\face-studio\\artifacts\\frontier_lab\\frontier_stack_fp16.bin",
+    "bin_kb": 23.57,
+    "crc32_hex": "286798b7",
+    "sha256": "b7c6602915774ce31d7dbffef096b65c4714c3f16c05c7ab0fe7fe4760798e4f",
+    "note": "Exports H0+H4+H1 compact FP16 bundle (< 25 KB!) with 10-subject golden parity fixture; H3 uses fold-local SVD projection in Python and is documented separately in the ablation table."
+  }
+}

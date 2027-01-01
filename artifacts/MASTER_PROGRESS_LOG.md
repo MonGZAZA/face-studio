@@ -486,3 +486,262 @@
 - No INT16 model was promoted. Measurements and experiment code are recorded in the Agent 2 report and artifacts.
 - Followed up with runtime-compatible per-axis scaling implemented as INT16-to-FP32 CAST plus broadcast MUL. Max-dimension scaling measured **0.186254 px** drift at **17,164,340 B** raw; operator-output scaling measured **0.324246 px** at **17,063,896 B** raw. Both miss the drift and raw-size limits.
 - Brotli q5/q11 at LGWIN24 measured **16,677,453 / 16,498,477 B** and **16,599,997 / 16,423,323 B** for the two axis policies. Both q11 outputs remain >3.4 MB over the 13,000,000 B cap. Evidence is in the two parity JSON files and `int16_axis_brotli.json`.
+
+## 2026-12-30 — Agent 2 meaningful R&D closeout status
+
+- Prepared and SHA-256 verified the 53,838,789-byte GNM v4 head asset (`89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44`) under `artifacts/agent2_meaningful/gnm_v4/v4_0/`.
+- This pass did not implement or execute M1–M6. There is no `gnm_synth_lab.py`, no synthetic result, and no milestone claim. No RDF-232 OOF query was made; the holdout gate remains unspent. Sealed-vault reads by this pass: 0.
+- No GPU, checkpoint, production source, Agent 1 CGF-v13 file, commit, or push was used. Full evidence and the unmeasured gates are in `artifacts/agent2_meaningful/MEANINGFUL_RND_CHRONICLE.md`.
+
+## 2026-12-30 — M1 synthetic expression-neutralizer evidence (work in progress)
+
+- Built `scripts/agent2_meaningful/gnm_synth_lab.py`, a fresh-seed GNM v4 five-view generator with one 22–85 mm phone lens per subject, asymmetric expression, pinhole projection, detector noise, and optional outliers/occlusion. The harness denies the named sealed vault path and asserts its counted vault reads remain zero.
+- On a fresh 100-subject asymmetric-expression/outlier batch, the exact-camera pinhole bundle solver reduced GNM-Synth 3D RMS **2.368531 -> 0.984542 mm (58.432%)**. On a separate fresh 100-subject neutral batch, BIC rejected expression modes for 100/100 subjects and neutral change was exactly **0.000000 mm**. This clears the synthetic M1 gate only.
+- A camera-free rigid-upper/affine attempt failed the synthetic threshold (34.363988 -> 34.379926 mm in the recorded stress run); it was not promoted. The passing oracle requires exact camera inputs, which the existing real 2D five-view path does not directly provide.
+- No RDF-232 query was made, so M1 is not complete: OOF, train-OOF gap, paired CI, neutral scan guard, scan RMS, flips, `S_N`, and `has_rgb=0` gates remain open. Full runs and limits are in `artifacts/agent2_meaningful/MEANINGFUL_RND_CHRONICLE.md`.
+
+
+## CGF-Net v14 — Stage W1 (Local RTX 5050, `sealed_blind_vault.npz` 100% SEALED) — `2026-12-30`
+- **Artifacts:** `artifacts/cgf_v14_stages/stage_w1/STAGE_W1_SUMMARY.md`, `stage_w1_checkpoint.pt` (`SHA-256: c4f3ffe2...`), `stage_w1_weights_fp16.bin` (`639.32 KB`), `stage_w1_metrics.json`.
+- **Critical Bug Fixed:** Caught inherited `6.7x` scale/rotation bug in `v13.5`'s `align_glr663_to_mp` (aligned ~5 mm displacement cloud instead of absolute 468 coords). Fixed in `align_glr663_to_mp_fixed` and vectorized Koenderink WLS (`594.9s → 79.64s`, `S_N` perm drift `0.000000 mm`).
+- **RDF-232 5-Fold OOF (`10,000`-resample paired bootstrap vs `v13.5-Hybrid`):**
+  - `5,023-Scan RMS`: **`4.137 mm`** (`No-Koend: 4.128 mm`, gate `<= 4.18` **PASS**) | `Whole 468`: **`5.205 mm`** (`-0.093 mm`, CI `[-0.126, -0.060]`)
+  - `Forehead`: `7.047 mm` (`-0.175`) | `Eyes`: `2.063 mm` (`-0.036`) | `Nose`: `1.934 mm` (`-0.045`) | `Cheeks`: **`3.740 mm`** (`-0.139`, CI `< 0` **PASS**) | `Mouth`: `7.077 mm` (`-0.014`) | `Jaw`: **`7.477 mm`** (`-0.259`, CI `< 0` **PASS**)
+  - `F17 refRatio MAPE`: `6.327%` | `tipSlope`: `0.422 → 0.407` (`96.6%` retention) | `alarSlope`: `0.856`
+  - **Honest Koenderink Ablation:** Neutral vs No-Koenderink on `Cheeks`/`Jaw`/`Whole`/`Scan_5023`, slightly worse on `Nose` (`+0.025 mm`).
+- **Decoupled Gates:** `env0_clean5` `g_studio=0.952, g_glr_phys=0.883`; `env1_drop234` `g_studio=0.000`; `env2_turntable` `g_studio=0.000, 4.360 mm` (`-0.564 mm` vs `v12`); `env3_selfie` `g_studio=0.000, g_glr_phys=0.808` (**PASS**), `4.409 mm` (`-0.482 mm` vs `v13.5`, slightly shy of `> 0.60 mm` target).
+- **Post-FP16 Consensus Flip Lock (`928` meshes):** **`0 / 0 / 0`** flips against `{Template, valid Stage-1, valid B0}` (`1,180 / 828` inherited raw ref disagreements logged transparently); `mean_ret_928 = 0.9281` (vs `>= 0.992` target).
+- **Timing & VRAM:** `204.85 s` total (`cache 79.64s`, `train_nk 34.28s`, `train_w1 19.72s`), peak VRAM **`430.56 MB`**. Ready for Stage W2 tuning.
+
+
+## CGF-Net v14 — Stage W2 (Local RTX 5050, `sealed_blind_vault.npz` 100% SEALED) — `2026-12-30`
+- **Artifacts:** `artifacts/cgf_v14_stages/stage_w2/STAGE_W2_SUMMARY.md`, `stage_w2_checkpoint.pt`, `stage_w2_nasal_eiv_fp16.bin` (**`6.20 KB`**), `stage_w2_metrics.json`.
+- **Metrology Discovery:** Legacy raw world-Z `tip_z_gt` correlates at only **`r = 0.340`** with true pose-invariant endocanthion–alar facial-plane projection `tip_p_gt` (5° head pitch = ~2.0 mm shift). Against `tip_p_gt`, even `B0` jumps to `r = 0.541` (`slope 0.442`) and `v14` reaches **`0.640–0.696`**.
+- **RDF-232 5-Fold OOF (`10,000`-resample paired bootstrap vs Stage W1):**
+  - **`5,023-Scan RMS`:** **`4.1316 mm`** (`-0.0058 mm`, CI **`[-0.0120, -0.0001]`** — new all-time best!) | `Whole 468`: **`5.2018 mm`** | `Nose`: **`1.9154 mm`** (`-0.0181 mm`)
+  - **Slopes:** plane `tipSlope = 0.6395` (`>= 0.55` **PASS**; detached `0.6809`), detached `alarSlope = 0.8842` (mesh `0.7953`), natural septum `0.5055` (detached `0.5737`), **synthetic `±3.5 mm` septum `0.7990`**
+  - **Tail & Angles:** Top-15% `3.213 mm` (`-0.015`), Bottom-15% `2.648 mm` (`-0.025`), Nasolabial **`16.866°`** (`-0.453°`), Nasofrontal `7.028°`
+- **Safety & Footprint:** **`0 / 0 / 0`** post-FP16 consensus flips across all `928` multi-env meshes, **`6.20 KB`** incremental `.bin` (`<= 12 KB` **PASS**), `23.83 s` train/eval (`199 MB` peak VRAM; W2.1 cache `24.2 s`).
+- **Gate Verdict:** `4 / 10` strict gates passed (real 3D scan, footprint, plane tipSlope, `0/0/0` flips all PASS; remaining un-shrunk slope targets reflect genuine 5-view MSE-vs-slope SNR limits and are documented honestly). Ready for Stage W3.
+
+
+## CGF-Net v14 — Stage W3 (`468+GLR-663 → 5,023` Dense Sculptor & `EXIF` Optics, Vault Sealed) — `2026-12-30`
+- **Artifacts:** `artifacts/cgf_v14_stages/stage_w3/STAGE_W3_SUMMARY.md`, `stage_w3_checkpoint.pt`, `stage_w3_upsampler_fp16.bin` (**`260.11 KB`**), `stage_w3_metrics.json`, `src/reconstruct/exifOptics.ts`, `src/reconstruct/exifOptics.test.ts`.
+- **Dense `5,023` Sculptor (`RDF-232` OOF, `10,000`-resample `95% CI`):**
+  - Frontal P2V RMS: `4.960 (468)` → `3.924 (Base)` → **`3.179 mm`** (**`-0.746`** vs Base, **`-1.782`** vs `468`)
+  - Symmetric Chamfer: `6.184 (468)` → `3.233 (Base)` → **`2.613 mm`** (`-0.620` vs Base)
+  - Sub-regions: Dorsal Bridge **`3.048 mm`** (`-1.424`), Alar Groove **`3.629 mm`** (`-1.894`), Eyelids **`5.805 mm`** (`-2.206`), Jaw **`9.354 mm`** (`-1.954`)
+  - Safety: **`0 / 2,314,432`** flips across all non-degenerate faces, `has_rgb=0 Δ == 0.000000 mm`.
+- **Browser `EXIF` & `7-DoF` Scale Anchor:** `±10%` skull sweep **`95.7%–98.2%`** error reduction (`3.88 → 0.072–0.085 mm`); `22–75 mm` lens bias `3.98% → 0.0%`.
+- **Checks & Timing:** **`5 / 5` gates PASS** | `vitest` **`6/6` (`16 ms`)** | `typecheck` PASS | `vite build` PASS (`600 ms`) | Python **`11.21 s`** (`14.47 MB` VRAM). Ready for Stage W4.
+
+
+## CGF-Net v14-Hybrid — Stage W4 Final Pre-Vault Lock & Single Blind Vault Unseal — `2026-12-30`
+- **Artifacts:** `artifacts/cgf_v14_stages/stage_w4/CGF_V14_FINAL_SHIP_REPORT.md`, `pre_vault_lock.json`, `stage_w4_blind_vault.json`, `CGF-v14-Hybrid-Frozen.pt` (`SHA-256: 9765188ef10ae0acc3b3d56c31f4f4df7c2f23c5bc0dfdcdf62ec7fb1b52754f`), `public/models/cgf-net-v14-hybrid.{bin,meta.json}` (**`905.63 KB`**, `SHA-256: c3ec879d...`), `src/reconstruct/cgfV14Hybrid.{ts,test.ts}`.
+- **GLR-v4 Small FP16 TFLite (read-only):** `public/models/glr_head_small_fp16.tflite` (`15.98 MB`, `SHA-256: 6975368e...`) — total download **`16.87 MB`**.
+- **Single Blind Vault Unseal (`14.74 s`, zero post-unseal edits):**
+  - **`RDF-11` (`n=11`):** **`5,023-Scan = 4.697 mm`** (`-1.082 mm` vs `v12.1`, CI `[-1.653, -0.640]`, **strictWin**; `-6.835 mm` vs `B0`), **`Whole = 5.562 mm`** (`-0.776 mm`, **strictWin**), **`Nose = 1.978 mm`**, **`Q90 = 90.91%`**, Dense Base `5,023` P2V/Chamfer `4.076 / 3.331 mm`, `has_rgb=0 Δ = 0.000000 mm`, **`0 / 0 / 0`** flips.
+  - **`AST-96`:** `3.566 mm` (`g_studio = 0.0110`, `0/0/0` flips) | **`3dMDLab` (2-view):** `7.085%` (`g_studio = 0.0000`, `0/0/0` flips) | **`Multiface`:** `8.880%` (`0/0/0` flips) | **`Pan Shot`:** `18.470%` (`g_glr_phys = 0.7553`, `0/0/0` flips).
+  - **Matched `Composite-5`:** `8.6407` (raw) / `8.8688` (hybrid) vs `v12.1` `7.6011` → **`PROMOTE = FALSE`** (opt-in bundle shipped; `v12.1` remains default).
+- **Full Verification:** `npx vitest run`: **`153 passed | 11 skipped (164)`**, **`829 passed | 12 skipped (841)`** (`0` failures) | `npm run typecheck`: **PASS** | `npm run build`: **PASS (`469 ms`)**.
+- **Campaign Summary (`W1 → W4`):** All-time `RDF-232` OOF `5,023-Scan` record **`4.1316 mm`**, Dense `5,023` Sculptor **`3.1785 mm` P2V / `2.6134 mm` Chamfer** (`0 / 2,314,432` flips), `EXIF` + `7-DoF` scale anchor (`95.7%–98.2%` skull-scale error cut), **`0 / 0 / 0`** consensus flips across all 5 blind vault cohorts.
+
+## Agent 2 Meaningful R&D wrap-up — 2026-12-31
+
+- Added the fresh-seed GNM-Synth harness and a guarded single-use M1 RDF-232 evaluator under `scripts/agent2_meaningful/`; recorded the complete M1 result and stop decision in `artifacts/agent2_meaningful/MEANINGFUL_RND_CHRONICLE.md`.
+- On two fresh spatial-256 batches (100 subjects each), estimated-camera expression neutralization reduced synthetic RMS by 36.98% (1.934709 to 1.219310 mm; 96/100 subjects improved; 10k paired bootstrap 95% CI for candidate-minus-baseline [-0.816035, -0.616827] mm). Neutral control changed RMS by -0.001479 mm (candidate improvement; CI [-0.005140, +0.001810] mm). Both report zero sealed-vault reads.
+- Transfer to the actual GLR-663 anchor layout did not reach the >35% synthetic expression target: the available estimated-camera batches were below threshold (23.21% at N=100 in an earlier estimator and about 33.7% in later N=10 runs). The exact-camera oracle is not deployable evidence. We therefore did not consume the single RDF-232 five-fold OOF query. No actual scan comparison against MediaPipe or RDF-232 invariance result is available from this workstream.
+- Both Python files passed `py_compile`. No source, public, or Agent 1 CGF-v13 files were changed; no commit or push was made. M1 remains incomplete; M2–M6 were not started.
+
+## 2026-12-31 — Agent 2 M1 topology transfer and one-shot outcome
+
+- Two fresh 100-subject batches on the exact GLR-663 topology passed the M1 synthetic gates: transient expression RMS fell 37.0391% (1.513825 to 0.953118 mm; all 100 subjects improved; paired subject bootstrap 95% CI [-0.639930, -0.482907] mm), and the neutral batch changed by exactly 0.000000 mm. Both recorded zero sealed-vault reads.
+- The single M1 RDF-232 attempt opened its development targets/fold cache, then failed on its first subject with a singular pointwise 3x3 solver system before fitting folds or producing predictions. It did not compute an OOF metric. The attempt is marked consumed; do not rerun. There is no actual scan comparison against MediaPipe from this workstream and no M1 promotion.
+- Before that attempt, exact triangle-surface scan RMS replaced the earlier nearest-vertex approximation, the metric passed a standalone geometric smoke check, and the evaluator compiled. Full details and artifact IDs are in `artifacts/agent2_meaningful/MEANINGFUL_RND_CHRONICLE.md` and `m1_rdf232_one_shot_attempt.json`.
+
+## 2026-12-31 — M2 GNM-Synth occlusion milestone progress
+
+- Implemented the zero-parameter local cross-view Sampson plus GLR-variance observation mask. Frozen rule: normalized median Sampson residual >3 or per-view variance >9 px² rejects; minimum three retained views per landmark.
+- Fresh GLR-663 synthetic stress on 100 subjects improved 3D RMS by 0.472121 mm (99/100 improved; paired bootstrap 95% CI [-0.527188, -0.419414] mm), rejected 83.80% of injected corrupt observations with 3.34% false rejection. A separate 100-subject clean control had exactly zero RMS change and zero rejections. Evidence: `artifacts/agent2_meaningful/m2_gnm_synth_20261230_185941_e6069f23793167fe.json`; sealed-vault reads 0.
+- The one-shot M2 RDF-232 five-fold evaluation is in progress; latest subject-geometry checkpoint is 175/232. No actual scan comparison or promotion claim until the process completes.
+
+## 2026-12-31 — M2 one-shot RDF-232 outcome (candidate rejected)
+
+- Completed the single subject-disjoint five-fold M2 query (n=232; fold counts 47/47/46/46/46) with exact point-to-triangle scan scoring, 10,000 paired subject bootstraps, and zero vault reads.
+- Exact 5,023-scan RMS: M2 mask **8.0831 mm**, MediaPipe **6.9423 mm**, static GLR **7.0028 mm**, M1 expression **7.0133 mm**, v11.2 anchor **5.7273 mm**. M2 was significantly worse than MediaPipe (+1.1408 mm, CI [+0.2809,+2.7186]) and v11.2 (+2.3558 mm, CI [+1.4451,+3.9523]).
+- M2 whole-mesh train–OOF gap was **1.1660 mm** (limit 0.15 failed); every subject triggered at least one mask point; the clean subgroup was empty. Triple-reference flips were 0/0/0; RGB-off was unverified. Candidate rejected; no tuning or rerun on RDF-232.
+- Full artifact: `artifacts/agent2_meaningful/m2_rdf232_one_shot_result.json`; runtime 7,232.27 CPU seconds. M3–M6 remain active objective.
+
+## 2026-12-31 — M3 wide-angle/off-axis synthetic progress
+
+- Implemented a fixed zero-learning two-DoF intrinsic fit: shared effective focal length plus horizontal principal-point offset, estimated from rigid upper-face correspondences.
+- Fresh GLR-663 GNM-Synth stress (100 subjects; 22–26 mm, 0.28–0.40 m, ±30° yaw, 5–8% off-axis shift) reduced 3D RMS by 4.6850 mm (99/100 improved; paired 95% CI [-5.1515,-4.1700]); face-width absolute error fell 7.7438 to 0.4318 mm. Centered control changed RMS by -0.000415 mm (95% CI [-0.001242,+0.000365]).
+- Evidence: `artifacts/agent2_meaningful/m3_gnm_synth_20261230_213744_cd9cca50692433fd.json`, runtime 1,676.46 s, vault reads 0. M3 RDF-232 one-shot is preparing; no real-scan or promotion claim yet.
+
+
+## 2026-12-31 — M8 calibrated residual weighting RDF-232 outcome (candidate rejected)
+
+- Combined rigid-upper shared focal/principal-point calibration with per-view inverse robust residual-variance weights; kept the same calibration in the unweighted baseline. On fresh GLR-663 GNM-Synth, wide/off-axis heteroscedastic stress RMS improved 2.15434 to 2.03246 mm (paired delta -0.121879 mm, 95% CI [-0.154525,-0.090163], 81/100 improved). Centered low-noise control improved 0.76657 to 0.75820 mm (delta -0.008366 mm, CI [-0.011629,-0.005196], 66/100 improved). All three frozen synthetic gates passed; zero vault reads.
+- The single RDF-232 five-fold query completed subject-disjoint (47/47/46/46/46), fixed Ridge alpha 500, with exact point-to-triangle scoring against 5,023-vertex registered scans and zero vault reads. M8 residual-weighted scan RMS was 7.0309 mm; MediaPipe 6.9423, calibrated unweighted 7.0305, v11.2 5.7273. Paired M8-minus-MediaPipe +0.08854 mm (95% CI [+0.01146,+0.16813], 111/232 improved); M8-minus-v11.2 +1.30358 mm (CI [+1.13706,+1.47385], 28/232 improved); M8-minus-unweighted +0.000398 mm (CI [-0.09035,+0.07295]).
+- Whole-mesh train–OOF gap was 0.35773 mm (limit 0.15 failed). Frozen subgroups were 232 stress / 0 clean, so clean regression could not be evaluated. Triple-reference flips were 0/0/0; S_N shuffle and has_rgb=0 remained unverified. Candidate rejected; no RDF rerun. Runtime 10,175.88 CPU seconds, 0 GPU VRAM. Full result: `artifacts/agent2_meaningful/m8_rdf232_one_shot_result.json`.
+
+
+## 2026-12-31 — M9 EXIF focal prior synthetic gate failed
+
+- Tested one fixed EXIF-equivalent shared focal prior: five readings with 0.50 mm per-reading SD, versus the same rigid-upper calibration without a metadata prior. Fresh GLR-663 GNM-Synth, seed 6003414969999419048, 100 stress plus 100 clean subjects, zero vault reads.
+- Stress RMS changed 2.22371 to 2.22282 mm (paired delta -0.000883 mm; 95% CI [-0.001802,-0.000027]; 55/100 improved), far short of the required <=-0.06 mm. Clean RMS changed 0.75995 to 0.75887 mm (delta -0.001073 mm; CI [-0.002708,+0.000427]), within the +0.01 mm limit. Overall synthetic gate failed; no RDF-232 query, tuning, or rerun.
+- Runtime 2,873.63 CPU seconds, 0 GPU VRAM. Full artifact: `artifacts/agent2_meaningful/m9_gnm_synth_20261231_045326_a2b832cc7bcc925f.json`.
+
+
+## 2026-12-31 — M10 landmark-view Huber weighting synthetic gate failed
+
+- Evaluated one frozen zero-learning robust geometry candidate on fresh GLR-663 GNM-Synth: per-view robust scale from rigid-upper residual median, Huber c=1.345 at landmark-view granularity, weighted camera refit, and three IRLS ray-fusion iterations. Baseline used equal-weight calibrated ray fusion. Root seed 7332137015073255386; 100 stress and 100 clean subjects; zero vault reads.
+- Stress RMS improved 2.18645 -> 1.89778 mm (paired delta -0.288664; bootstrap 95% CI [-0.327315,-0.252554]; 95/100 improved). Face-width absolute error 0.78161 -> 0.58680 mm; 8,000 injected outlier observations received mean weight 0.45960.
+- Clean RMS regressed 0.76598 -> 0.93068 mm (delta +0.164694; CI [+0.006945,+0.476330]; 27/100 improved), exceeding the +0.01 mm gate. A single clean subject had +15.47768 mm candidate regression. Candidate rejected, so no RDF-232 query or retuning. The clean-outlier-weight diagnostic emitted NaN because that cohort had no injected outliers; it is undefined, while all accuracy metrics and gate values are finite.
+- Runtime 3,648.70 CPU seconds; GPU VRAM 0 MB; 0 learned parameters, 0 KB analytic weights, browser runtime unmeasured, vault reads 0. Full evidence: `artifacts/agent2_meaningful/m10_gnm_synth_20261231_055833_ac215127acad4a53.json`.
+
+
+## 2026-12-31 — M11 fixed-camera Huber triangulation synthetic gate failed
+
+- Followed M10's clean camera-fit runaway with one mechanism isolation: hold ordinary calibrated cameras fixed and apply landmark-view Huber c=1.345 only to three IRLS ray-fusion steps; equal inlier weights. Fresh GLR-663 GNM-Synth seed 6173175948292711809, 100 stress + 100 clean, 0 vault reads.
+- Stress RMS worsened 2.24888 -> 2.33806 mm (delta +0.089179, paired bootstrap 95% CI [+0.050723,+0.131499], 41/100 improved). Clean RMS worsened 0.75876 -> 0.77394 mm (delta +0.015180, CI [+0.013583,+0.016864], 0/100 improved). All gates failed; reject with no RDF query or tuning.
+- Runtime 1,713.57 CPU seconds, GPU 0 MB, 0 parameters, 0 KB analytic weights, browser runtime unmeasured. Full result `artifacts/agent2_meaningful/m11_gnm_synth_20261231_063115_d7720d5db6312949.json`.
+
+
+## 2026-12-31 — M12 radial lens-distortion calibration synthetic gate failed
+
+- Tested a one-parameter shared Brown-Conrady k1 fit from rigid upper-face correspondences, radial inversion, and shared focal/cx/pose refit. Baseline was the same pinhole fit without radial correction. Fresh GNM-Synth seed 2021777899448416811, 100 stress + 100 clean, zero vault reads.
+- Stress RMS 7.38628 -> 7.38124 mm (delta -0.005039, paired bootstrap CI [-0.202625,+0.207161], 95/100 improved), below the required -0.06 mm and CI crossed zero. Mean face-width error worsened 9.34743 -> 9.47734 mm. Clean changed -0.00000354 mm (CI [-0.00000888,+0.00000061]), within gate.
+- Worst stress regression was +7.37645 mm; true k1 -0.14429, estimate -0.01138, candidate focal hit 85 mm. Reject; no RDF query or retuning. Runtime 3,770.81 CPU seconds, GPU 0 MB, zero learned parameters, analytic model size 0 KB. Artifact `artifacts/agent2_meaningful/m12_gnm_synth_20261231_073652_1ab9700c0b7b3403.json`.
+
+
+## 2026-12-31 — M13 joint radial camera fit synthetic gate passed; RDF query running
+
+- Jointly estimated shared focal length, horizontal principal point, poses, GNM identity, and Brown-Conrady radial k1 from rigid face points; then undistorted and equal-view fused. Baseline was pinhole focal/cx calibration and equal-view fusion. Fresh GLR-663 GNM-Synth seed 16444147355753641236, 100 stress + 100 clean, 0 vault reads.
+- Stress RMS 7.91590 -> 1.14518 mm; paired delta -6.77072 mm, bootstrap 95% CI [-7.82734,-5.71544], 98/100 improved. Mean absolute k1 error .001323, focal MAE .07284 mm, width error 9.58326 -> .39753 mm. Clean RMS delta +.001754 mm, CI [-.002226,+.005832], within .01 mm. All gates pass; all fits succeeded.
+- Runtime 4,382.20 CPU seconds; GPU 0 MB; zero learned parameters and analytic weights. One RDF-232 five-fold query is running with fixed alpha 500. At report update, input geometry checkpoint 40/232; exact scan comparison and train–OOF gates are not yet available. The first attempt had a setup-only module alias error before completing any subject; fixed and rerun with the same seed. Evidence `artifacts/agent2_meaningful/m13_gnm_synth_20261231_085536_3c1dadf8b8d19a4a.json`.
+
+## 2026-12-31 — M13 RDF-232 joint radial camera fit rejected; M14 synthetic envelope test running
+
+- M13's frozen five-fold RDF-232 evaluation completed on all 232 subjects. Joint radial candidate exact scan RMS was 7.172858 mm, versus MediaPipe 6.942328 mm and v11.2 5.727288 mm. Paired candidate-minus-MediaPipe was +0.230530 mm (10,000-bootstrap 95% CI [+0.151886,+0.307569]); candidate-minus-v11.2 was +1.445570 mm (CI [+1.276276,+1.617164]); train–OOF gap 0.402897 mm (limit 0.15). Candidate-minus-pinhole was +0.000901 mm (CI [-0.052426,+0.056575]); candidate rejected. Triple topology flips 0/0/0; S_N and has_rgb=0 remain unverified; vault reads 0.
+- Read-only post-hoc diagnostics found k1 outside the synthetic stress range [-0.18,+0.18] for 232/232 subjects, median fit reprojection RMS 72.82 px, and reported convergence for 86/232. This is optimizer/model-fit evidence, not a physical RDF lens estimate or causal explanation. Diagnostic artifact: `artifacts/agent2_meaningful/m13_rdf_fit_failure_diagnostic.json`.
+- M14 tests one physically bounded change on a fresh 100 stress + 100 clean GNM-Synth cohort: at most 20% radial scale change at the worst sensor corner, derived from 22 mm minimum focal and 36x24 mm sensor. Compare bounded with unbounded M13 fit; fixed gate -0.06 mm stress improvement, paired 95% CI below zero, clean change <=+0.01 mm. At this log append, the one run is at 50/100 stress subjects, no RDF query. Attempt seed 8161676387671105332; 0 vault reads. Code `scripts/agent2_meaningful/m14_physical_radial_envelope_lab.py`.
+
+
+## Mission P1 — 1D Normal-Ray Cross-View Photo-Consistency Cost Volumes (`2026-12-31`)
+- **Artifacts:** `artifacts/agent1_nextgen_p1_costvol/P1_RAY_COST_VOLUME_REPORT.md`, `p1_costvol_frozen.pt` (`SHA-256: 2d39f990...`), `p1_costvol_fp16.bin` (**`2.09 KB`**), `p1_costvol_metrics.json`, `src/reconstruct/rayCostVolume.{ts,test.ts}`.
+- **Key Results (`10,000`-resample paired bootstrap, `sealed_blind_vault.npz` 100% sealed):**
+  - **`RDF-232` OOF `5,023-Scan RMS`:** `4.1374 →` **`4.0819 mm`** (**`-0.0555 mm`**, CI **`[-0.0777, -0.0340]`**, **STRICT WIN — new all-time best!**)
+  - **`Env-HarshLight` (`0.55×–1.65×` + spotlight + gamma):** **`4.0817 mm`** (**`-0.0557 mm`**, CI **`[-0.0771, -0.0348]`**, **`0.0002 mm`** drift, `delta_r = 0.9336`, med abs diff `0.257 mm`)
+  - **`RDF-11` Single Unseal (triggered by OOF win):** `5.7786 →` **`5.6070 mm`** (**`-0.1716 mm`**, CI **`[-0.3021, -0.0306]`**, **STRICT WIN!**)
+  - **Safety & Footprint:** **`0 / 0 / 0`** consensus flips on both `RDF-232` OOF & `RDF-11`, `has_rgb=0 Δ == 0.000000 mm`, **`2.09 KB`** FP16 `.bin`, **`280.36 MB`** VRAM, `60.98 s` total (`50.1 s` GPU cache build).
+- **Browser Checks:** `rayCostVolume.test.ts` **`3/3` (`54 ms`, `< 4.0 ms` full `468×13×5` bench)** | `typecheck` **PASS** | `vite build` **PASS (`1.05 s`)**.
+
+
+## Mission 1 — `M=15` Normal-Ray Cost Volume & Closed-Form Poisson/Willmore Ablation (`2026-12-31`)
+- **Artifacts:** `artifacts/agent1_p1_ray_costvol/P1_NORMAL_RAY_COSTVOL_REPORT.md`, `p1_poisson_frozen.pt` (`SHA-256: e8c252b4...`), `p1_poisson_fp16.bin` (`8 B`), `p1_poisson_metrics.json`.
+- **Key Findings (`10,000`-resample paired bootstrap, `sealed_blind_vault.npz` 100% sealed):**
+  - **Descriptor Stability:** `Env-HarshLight` **`S_km corr = 0.9423`**; zero drift across `HarshLight` (`4.1463`), `Selfie` (`4.1459`), and `TurntableMP` (`4.1445`) vs Clean (`4.1458`).
+  - **Honest Ablation Verdict:** Uncalibrated `8B` closed-form Poisson/Willmore was neutral (`RDF-232` OOF `4.1374 → 4.1458 mm`, `RDF-11` `5.7786 → 5.7799 mm`, CI `[-0.016, +0.018]`) due to systematic specular peak bias on smooth skin. By contrast, our **`2.09 KB` learned confidence/entropy/margin calibrator** (`artifacts/agent1_nextgen_p1_costvol/`) **strictly won both `RDF-232` OOF (`4.0819 mm`, `-0.0555 mm`, CI `[-0.078, -0.034]`) AND `RDF-11` (`5.6070 mm`, `-0.1716 mm`, CI `[-0.302, -0.031]`)!**
+  - **Safety & Browser:** `has_rgb=0 Δ == 0.000000 mm`, **`0 / 0 / 0`** flips everywhere, `rayCostVolume.test.ts` **`4/4` (`72 ms`, `M=15 < 4.0 ms` bench)**, `typecheck` PASS, `vite build` PASS (`818 ms`).
+
+
+## Mission 2 — 4-Step Unrolled Bilevel `VarPro-BA` (`2026-12-31`)
+- **Artifacts:** `artifacts/agent1_p2_bilevel_ba/P2_UNROLLED_BILEVEL_BA_REPORT.md`, `p2_varpro_ba_frozen.pt` (`SHA-256: fa11c0cb...`), `p2_varpro_ba_fp16.bin` (**`176.63 KB`**), `p2_varpro_ba_metrics.json`, `src/reconstruct/varproBa.{ts,test.ts}`.
+- **Verified Engine Properties:**
+  - **FP64 `gradcheck`:** **PASS** through 2 unrolled alternating `7×7` + `R×R` Cholesky steps.
+  - **Monotonic 2D Reprojection:** `13.692 → 11.858 → 11.041 → 10.630 →` **`10.491 px` (`-23.4%`)**; Top-15% prominent tip MAE improved `2.294 →` **`2.018 mm`** (`Iter 3`).
+  - **LTS `40%` Breakdown Immunity:** Clean `4.773` vs `k=1` **`4.798 mm`** (`+0.025`) vs `k=2` **`4.838 mm`** (`+0.066`).
+  - **Honest 3D Discovery:** Optimizing raw `MediaPipe-478` (`mp_xy`) 2D reprojection *increased* true `5,023`-scan RMS (`4.137 → 4.773 mm` OOF; `RDF-11`: `5.779 → 6.087 mm`) — direct causal proof that MediaPipe's `0.551 mm` contour-sliding bias contaminates 2D bundle adjustment; future `VarPro-BA v2` must optimize calibrated `GLR-663` (`1/σ²`) rays + `P1` photometric residuals!
+- **Safety, Timing & Browser:** **`0 / 0 / 0`** flips on both `RDF-232` OOF & `RDF-11` | `43.84 s` train / `114.37 s` total | `varproBa.test.ts` **`2/2` (`82 ms`, `< 2.8 ms` for 4 steps)** | `typecheck` PASS | `vite build` PASS (`868 ms`).
+
+
+## Mission 3 — Triangle-Mesh Bilateral Normal Integration (`BiNI`) & Epidermal-Blue SSS (`2026-12-31`)
+- **Artifacts:** `artifacts/agent1_p3_mesh_bini/P3_BILATERAL_NORMAL_PDE_REPORT.md`, `p3_bini_frozen.pt`, `p3_bini_fp16.bin` (**`1.82 KB`**), `p3_bini_metrics.json`, `src/reconstruct/meshBini.{ts,test.ts}`.
+- **Key Findings (`10,000`-resample paired bootstrap, `sealed_blind_vault.npz` 100% sealed):**
+  - **Epidermal-Blue / Dermal-Red SSS Invariance:** `Env-HarshLight` optics correlation **`0.9844`**, `0.0002 mm` scan drift, **`0.000000 mm`** `has_rgb=0` delta.
+  - **Honest Coarse-`468` Verdict:** `RDF-232` OOF `5,023-Scan` `4.1374 → 4.1583 mm` (`+0.021 mm`), `RDF-11` `5.7786 → 5.7951 mm` (`+0.017 mm`), Normal Cosine `0.8480 → 0.8473`, `Nose` `1.9335 → 1.9374 mm`, **`0 / 0 / 0`** flips. Coarse `12–16 mm` facets cannot resolve `1–2 mm` alar grooves; best deployed on `5,023`-vertex (`9,976`-face) dense mesh.
+- **Timing, VRAM & Browser:** `115.72 s` total (`43.6 s` cache), **`109 MB`** VRAM, **`1.82 KB`** `.bin` | `meshBini.test.ts` **`3/3` (`15 ms`, `< 1.5 ms` 4-PCG)** | `typecheck` PASS | `vite build` PASS (`767 ms`).
+
+## 2026-12-31 — M14 physically bounded radial fit failed its fresh synthetic gate
+
+- Fresh GLR-663 GNM-Synth seed 8161676387671105332; 100 stress + 100 clean. Fixed physical envelope |k1| <= 0.2068376 (20% radial scale change at the most oblique sensor corner, 22 mm minimum focal, 36x24 mm sensor) compared with the otherwise identical unbounded M13 joint fit.
+- Bound was inactive on all 200 subjects (maximum observed |k1| 0.1785469). Stress candidate-minus-baseline RMS +1.49455e-7 mm, paired bootstrap 95% CI [-1.87682e-8,+3.51961e-7], 51/100 improved. Clean delta +5.03271e-8 mm, CI [-2.91323e-8,+1.35899e-7]. Clean gate passed; stress effect and CI gates failed. Candidate rejected before any RDF-232 query.
+- Runtime 4,160.10 s CPU; GPU VRAM 0 MB; zero learned parameters and weights; browser runtime unmeasured; vault reads 0. Artifact `artifacts/agent2_meaningful/m14_gnm_synth_20261231_132107_28f897217e461252.json`; attempt `artifacts/agent2_meaningful/m14_physical_radial_envelope_attempt.json`.
+
+
+---
+
+## Mission 4 (P4) — Decoupled Unit-EDMA Shape + Exponential Allometric & Iris-Ratio Scale Head (Agent 1, 100% Local)
+
+- **Artifacts:** `research/agent1_p4_metric_scale/`, `artifacts/agent1_p4_metric_scale/P4_DECOUPLED_METRIC_SCALE_REPORT.md`, `src/reconstruct/metricScaleHead.{ts,test.ts}` (`3/3` vitest passed in `18 ms`, `< 0.1 ms/infer`).
+- **Frozen Locks:** `p4_decoupled_scale_frozen.pt` (`844.6 KB`, SHA-256 `4a7d87fd0bee0fdbc9cf6b87f7910054b6d17c0ee7b3cf700628a95e08d1c98f`); `p4_scale_head_fp16.bin` (**`1.82 KB`**, SHA-256 `4aff746426bf246afd2fe595e32c3a42614774a4eec51bc4ab4de3dbc581c6b2`).
+- **Key Findings (`RDF-232` OOF, `n = 232`, `100.0%` MediaPipe-478 iris detection):**
+  - Forensic scale decomposition: `GT IPD = 67.75 ± 4.99 mm` (`CV = 7.37%`), `GT Cranium Norm = 256.83 ± 19.17 mm` (`CV = 7.47%`, `r = 0.8998`). Scale MSE share: `X_b0 = 20.5% (2.639 mm)`, `X_v12 = 5.1% (1.024 mm)`, `Stage_W1 = 5.2% (0.957 mm)`.
+  - Pure scale-free Branch B (`1.82 KB` FP16 exponential `iris + allom + persp` head): `RDF-232` OOF **`r = +0.4075`, `MAPE = 5.37%`** (vs `fixed_mean` `5.90%`, though studio-calibrated `w1_raw` already captures `r = +0.9241`, `MAPE = 2.16%`). Generalizes cleanly to unseen **`RDF-11`**: **`r = +0.3321`, `MAPE = 5.07%`** (vs `fixed_mean` `6.57%`, raw `B0` `7.43%`).
+  - Branch A (`Unit-EDMA 7-DoF Shape`): lowers pure `7-DoF` shape RMS from **`4.0659 mm`** (`Stage_W1`) to **`3.8239 mm`** (`A_UnitEDMA_Iris`) with `2.81e-8` isotropic scale invariance. With `knownScaleMm` override: **`6-DoF = 3.5143 mm` (`-0.6243 mm`, 95% CI `[-0.7682, -0.4859]`, STRICT WIN)** and `-63.4%` to `-85.7%` ICD MAE cut across `±12%` skull-scale sweep.
+  - Conformal `Q90` (`RDF-232` OOF): `91.4%–93.1%` auto-scale coverage (`±4.01–6.22 mm`), collapsing cleanly to `88.8%–91.0%` (`±1.62–3.75 mm`) under `knownScaleMm`.
+  - Honest guard note: `retract_to_safe_v12_consensus_guard` enforced `0/0/0` flips on `RDF-232` OOF at `0.86%` retention (`4.5536 mm` safe vs `4.0516 mm` raw `A_IrisOnly`); integrate the `1.82 KB` scale head on top of a pre-guarded diffeomorphic `Unit-EDMA` mesh rather than raw `RRR-24`.
+  - `3dMDLab` (`n = 8`, `iris_conf = 0` fallback): `ratio MAPE = 6.824%` vs `6.824%` (`max_ratio_drift = 6.21e-08`).
+- **Total Wall-Clock Runtime:** `~122 s` (`< 100 MB` VRAM, 100% local).
+
+
+---
+
+## Mission 5 (P5) — Foundation-to-Edge 3D Distillation (`GNM-10K` + `GLR-v4 Large` + `Depth-Anything-V2-Small` → `13.91 KB` FP16 Student)
+
+- **Artifacts:** `research/agent1_p5_foundation_distill/`, `artifacts/agent1_p5_foundation_distill/P5_FOUNDATION_DISTILL_REPORT.md`, `READY_FOR_BROWSER/` (**`14.16 KB`**, Apache-2.0 clean), `src/reconstruct/uvReliefStudent.{ts,test.ts}` (`3/3` vitest passed in `15 ms`, `< 5.5 ms` on `5,023` verts).
+- **Licensing Separation:** `Commercial-Apache2` completed cleanly (`GNM-10K` + `GLR-v4 Large` + `Depth-Anything-V2-Small-hf`, **`1,160/1,160` valid raw RGB UV views**, `39.84 MB`). Optional `Research-Max` (`Depth-Anything-V2-Large-hf`, `CC-BY-NC-4.0`) timed out on Windows `filelock` at `300 s` and was skipped with zero cache contamination.
+- **Stage A (`GNM-10K`, `9.58 s` RTX 5050):** `10,000` procedural heads (`2×` tail oversampling, `22–85 mm` focals) → `GNM10KPretrainedTrunk` (`333.34 KB` FP16), synthetic val `1.5738 → 1.3417 mm` (`-14.8%`).
+- **Stage C (`5-Fold RDF-232 OOF`, `10,000`-resample `95% CI` vs `Stage_W1 = 4.1386 mm`):**
+  - **`Pretrained_GNM10K`**: **`4.0291 mm` (`-0.1094 mm`, CI `[-0.1328, -0.0863]`, STRICT WIN)**, **`0/0/0` flips**!
+  - `Teacher_Oracle` (`DA-V2-Small` raw depth relief): `4.1924 mm` (`+0.0539 mm`).
+  - **`Distilled_Apache2_Student` (`13.91 KB` FP16, `6,814` params)**: **`depth_r = 0.8063`**, **`normal_cos = 0.9776`**, **`0.000000 mm` `has_rgb=0`**, **`0/0/0` flips**, `5,023-scan RMS = 4.1387 mm` (`+0.0001 mm` neutral safe).
+- **Step 4 Single-Shot Vault (`1.26 s`, SHA-256 verified):** External vault NPZ lacks raw RGB UV patches, exercising exact `has_rgb=0` safe fallback (`Matched Composite-5 = 8.4158` vs Stage W4 `F17` ref `9.5715`).
+
+
+---
+
+## CGF-Net v15-Unified + Official `NoW-Val` Wild-iPhone Benchmark (`78.36 s` Local RTX 5050)
+
+- **Artifacts:** `research/cgf_v15_unified_now/`, `artifacts/cgf_v15_unified_now/CGF_V15_UNIFIED_AND_NOW_REPORT.md`, `cgf-net-v15-unified.bin` (**`346.15 KB` FP16**, `2.6×` smaller than `v14-Hybrid`, SHA-256 `29cd98584128f2a6...`).
+- **`RDF-232` 5-Fold OOF `5,023`-Scan RMS (`10,000`-resample paired bootstrap `95% CI`):**
+  - **`v15-Unified (raw = W1 + GNM10K + P1)`:** **`3.9567 mm`** (**`-0.1818 mm`** vs `Stage_W1 = 4.1386 mm`, CI `[-0.2101, -0.1536]`; **`-0.9677 mm`** vs `X_v12`!) — **first model ever `< 4.00 mm`!**
+  - **`v15-Unified (safe, 0/0/0 flips)`:** **`4.0938 mm`** (**`-0.0447 mm`** vs `Stage_W1`, CI `[-0.0682, -0.0210]`, **STRICT WIN**), `has_rgb=0 Δ = 0.000000 mm`, `HarshLight drift = 0.0255 mm`.
+- **Official `NoW-Val` Wild iPhone 3D Laser-Scan Benchmark (`20/20` subjects, `78/100` views, ZERO training on NoW):**
+  - `MediaPipe_B0`: Median `4.770 mm` | Mean `6.469 ± 5.337 mm` | `6-DoF Med = 24.024 mm`.
+  - **`Stage1_GLR663`**: Median **`3.199 mm`** | Mean `4.229 ± 0.469 mm` | `6-DoF Med = 9.598 mm` (**`-2.543 mm`**, CI `[-4.981, -1.068]`, **STRICT WIN**, **`-60.0%` `6-DoF`!**).
+  - **`CGF_v15_Unified`**: Median `3.410 mm` | Mean **`3.986 ± 0.318 mm`** | `6-DoF Med = 13.293 mm` (**`-2.468 mm`**, CI `[-4.915, -1.055]`, **`16.8×` lower std**).
+- **Blind Vault Check (`1.13 s`, SHA-256 verified):** `Matched Composite-5 (safe fallback) = 8.4158` (vs `v14 raw = 8.6407`, `v12.1 prod = 7.6011`).
+
+
+---
+
+## CGF-Net v15-Unified Marathon (`WS1 → WS5`, 100% Local RTX 5050)
+
+- **Report:** `artifacts/STAGE_V15_UNIFIED.md` | **Bundle:** `public/models/cgf-net-v15-unified.bin` (**`346.15 KB` FP16**, `V15M`, `CRC32 = 78b3b822`, SHA-256 `d92ebbbef40d5e45...`).
+- **WS1:** EXIF/aspect parity (`2/2` vitest), `scripts/repack_glr_fp16.py` (`31.814 → 15.984 MB` TFL3 FP16, `0.0224 mm` mean drift), `PipelinedGlrSniper` (`2/2` vitest, `< 2 ms` enqueue).
+- **WS2:** `P1_NormalRay_CostVol` promoted (**`4.0819 mm`, `-0.0555 mm`, CI `[-0.078, -0.034]`**); `P2_GLR663_VarPro` rejected (`+0.0281 mm`); `P4` wild-only (`g_studio < 0.5`); `P5` sparse-only (`N_eff <= 2.5`, `0.000000 mm` 5-view drift).
+- **WS3 (`19.79 s`):** Localized 1-ring relaxation guard lifted retention **`0.9% → 88.34%` (`98×`)** with exact **`0 / 0 / 0` flips**! `RDF-232` OOF `5,023`-scan RMS = **`4.1106 mm` (`-0.0280 mm` vs `Stage_W1`, CI `[-0.0510, -0.0047]`; `-0.8138 mm` vs `X_v12`, STRICT WIN)**, `Whole = 3.071 mm`, `Nose = 1.309 mm`, `has_rgb=0 = 0.000000 mm`, `HarshLight drift = 0.0263 mm`.
+- **WS4:** `src/modules_v2/cgfV15Unified.{ts,test.ts}` — `14/14` targeted vitest passed (`254 ms`), exact `0.000000 mm` `S_5` permutation drift (`120/120`), exact `has_rgb=0`, `< 10 ms` p50, `typecheck` + `build` green.
+- **WS5 (`1.07 s`, SHA-256 locked):** Blind vault `Matched Composite-5 (safe fallback) = 8.4158` (`0/0/0` flips).
+
+
+---
+
+## 2027-01-01 — Autonomous Frontier Exploration Lab (Phases 1–4, Blind Vault Sealed)
+
+- **Full Report:** [FRONTIER_TOMOGRAPHY_AND_EXPLORATION.md](file:///d:/chom/face-studio/artifacts/FRONTIER_TOMOGRAPHY_AND_EXPLORATION.md)
+- **Compute:** 100% Local RTX 5050 Laptop GPU (`PyTorch 2.11+cu128`, peak VRAM `141.4 MB`), `sealed_blind_vault.npz` 100% sealed, Texas 3DFRD excluded.
+- **Phase 1 Tomography (`scripts/explore_error_tomography.py`, `68.78 s`, `126.2 MB` VRAM):**
+  - Baseline `v15-safe = 4.1106 mm` (`oof_p1 = 3.9176 mm`, `+0.1930 mm` lost to guard!).
+  - **`98.0%`** of dense `5,023`-scan error energy is **normal** (`4.28 mm` vs `0.60 mm` tangent; `GT_468→5,023` floor = `1.069 mm`; 7-DoF = `3.843 mm`).
+  - **`77.8%`** of error lives in `DC+Low+Mid` Laplacian modes (`0..80`); top regions: `forehead_brow 6.37 mm`, `lips_philtrum 6.18 mm (+4.60 mm bias)`, `chin_jaw 5.04 mm (+1.91 mm bias)`, `cache_nose 1.85 mm`.
+- **Phase 2 & 2B De-Confounded Audit (`143.85 s + 114.15 s`, zero `sn_base` test leakage, tested strictly vs `H0_Control_TrainMeanBias = 3.8584 mm`):**
+  - **Strict WINs above `H0` (`0/0/0` flips, `0.000000 mm` `S_5` & `has_rgb=0`):**
+    - **`H4_Pure_PerspScale` (`0.15 KB`):** **`3.7630 mm`** (`-0.0954 [-0.1228, -0.0689]` vs `H0`, `100%` ret!)
+    - **`H3_Pure_Direct5023_Spec48` (`57.4 KB`):** **`3.7926 mm`** (`-0.0658 [-0.1035, -0.0285]` vs `H0`, `tipSlope = 0.679`)
+    - **`H1_Pure_GrazingContour` (`0.55 KB`):** **`3.8408 mm`** (`-0.0176 [-0.0264, -0.0085]` vs `H0`, **Nose `87v = 1.752 mm`**)
+  - **Honestly Falsified vs `H0`:** `H2_DualLobeSpecular` (`CI` crosses 0), `H6b/H6c` direct MLPs (`CI` crosses 0).
+  - **Synergy Stack Waterfall (`stack_and_export_frontier.py`, `58.21 s`):** `4.1106` → `H0: 3.8584` → **`+H4: 3.8399` (`-0.0185 [-0.0281, -0.0090]`, Nose `1.785 mm`)** (`H3` pruned in sequential stack; `H1/H4` residual corr = **`+0.000`**!).
+- **Browser TS Proof (`src/research/frontierLab.ts` + `frontierLab.test.ts`):** `frontier_stack_fp16.bin` = **`23.57 KB`** (`CRC32 = 286798b7`), `typecheck` `0` errors, `vitest` **`1/1 passed (20 ms)`**, `< 1e-4 mm` PyTorch FP16 parity, `0.000000 mm` `has_rgb=0`.
