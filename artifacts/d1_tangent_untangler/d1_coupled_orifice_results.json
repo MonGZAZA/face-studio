@@ -1,0 +1,89 @@
+{
+  "created_utc": "2027-01-01T08:57:48.227947+00:00",
+  "elapsed_s": 79.06,
+  "device": "cuda",
+  "coupled_oral_verts": 20,
+  "coupled_eye_verts": 28,
+  "row_sum_max_err": 5.960464477539063e-08,
+  "min_lip_gap_mm": 0.15,
+  "comparison": [
+    {
+      "name": "BEFORE_v16_S2a_Uncoupled",
+      "raw_5023_mm": 3.5608,
+      "nose87_5023_mm": 1.7255,
+      "lips_philtrum_signed_bias_mm": 2.0322,
+      "subjects_with_flips": 232,
+      "flips_by_ref": {
+        "template": 13906,
+        "stage1": 11615,
+        "b0": 12330
+      },
+      "total_ref_flips": 37851
+    },
+    {
+      "name": "AFTER_D1_S2a_Coupled",
+      "raw_5023_mm": 3.5066,
+      "nose87_5023_mm": 1.7131,
+      "lips_philtrum_signed_bias_mm": 1.8877,
+      "subjects_with_flips": 232,
+      "flips_by_ref": {
+        "template": 10645,
+        "stage1": 9719,
+        "b0": 10137
+      },
+      "total_ref_flips": 30501
+    },
+    {
+      "name": "BEFORE_v16_S2b_Uncoupled",
+      "raw_5023_mm": 3.4494,
+      "nose87_5023_mm": 1.8979,
+      "lips_philtrum_signed_bias_mm": 0.8528,
+      "subjects_with_flips": 232,
+      "flips_by_ref": {
+        "template": 16410,
+        "stage1": 13952,
+        "b0": 14723
+      },
+      "total_ref_flips": 45085
+    },
+    {
+      "name": "AFTER_D1_S2b_Coupled",
+      "raw_5023_mm": 3.3522,
+      "nose87_5023_mm": 1.896,
+      "lips_philtrum_signed_bias_mm": 0.4614,
+      "subjects_with_flips": 232,
+      "flips_by_ref": {
+        "template": 12167,
+        "stage1": 11141,
+        "b0": 11711
+      },
+      "total_ref_flips": 35019
+    },
+    {
+      "name": "BEFORE_v16_S2c_Uncoupled",
+      "raw_5023_mm": 3.4496,
+      "nose87_5023_mm": 2.0338,
+      "lips_philtrum_signed_bias_mm": 1.1864,
+      "subjects_with_flips": 232,
+      "flips_by_ref": {
+        "template": 14111,
+        "stage1": 11629,
+        "b0": 12428
+      },
+      "total_ref_flips": 38168
+    },
+    {
+      "name": "AFTER_D1_S2c_Coupled",
+      "raw_5023_mm": 3.3631,
+      "nose87_5023_mm": 2.0315,
+      "lips_philtrum_signed_bias_mm": 0.796,
+      "subjects_with_flips": 232,
+      "flips_by_ref": {
+        "template": 10268,
+        "stage1": 9153,
+        "b0": 9692
+      },
+      "total_ref_flips": 29113
+    }
+  ]
+}

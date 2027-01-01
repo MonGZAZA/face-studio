@@ -771,3 +771,17 @@
 - **Stage 2 (`train_v16_stage1_direct5023.py`, `102.17 s`):** Raw unguarded **`3.4494 mm`** (`-0.6612 mm` vs `v15`!); guarded `s2c = 3.7693 mm` (`0/0/0`), **`forehead_brow` `6.367 → 4.864 mm` (`-1.503 mm`!)**, **`lips_philtrum` `6.177 (+4.60) → 5.405 (+3.41)`**, **`chin_jaw` bias `+1.91 → +0.37 mm`**, **`s2a` Nose `1.717 mm`!**
 - **Stage 3 (`train_v16_photometric_fusion.py`, `63.05 s`):** Matched `64×64` full-face crops from **`1,160` real `RDF-232` photos** flipped `MicroNormalCurvNet` to **`STRICT WIN: 3.6954 mm` (`-0.0617 [-0.0780, -0.0450]`, `HarshLight = 0.0734 mm`)**; **NEW ALL-TIME `RDF-232` OOF RECORD: `S3_H1_GrazingContour_on_FTR2 = 3.6891 mm` (`-0.0680 [-0.0841, -0.0515]` vs `FTR2`, `-0.4215 mm` vs `v15`!, Nose `1.777 mm`, `0/0/0` flips)**.
 - **Stage 4 TS Proof (`src/research/cgfV16Direct.ts` + test):** `public/models/cgf_v16_direct.bin` = **`24.51 KB`** (`CRC32 = c189c473`), `typecheck 0`, `vitest` **`1/1 passed (24 ms)`**, `< 1e-4 mm` parity across **20 golden cases**, `120`-perm `S_5` invariant, `hasRgb=0` exact `0.000000 mm`; `NoW-20` eval-only `78%` valid / `0/0/0`.
+
+
+---
+
+## 2027-01-01 — Mission D1: Coupled Orifice Kinematics & Tangent-Plane SD Flip Untangler (`3.4908 mm` OOF, `0/0/0` Post-FP16 Flips)
+
+- **Full Report:** [DESIGN_1_TANGENT_UNTANGLER.md](file:///d:/chom/face-studio/artifacts/DESIGN_1_TANGENT_UNTANGLER.md)
+- **Firewall:** `sealed_blind_vault.npz` **100% SEALED & UNTOUCHED**; Texas 3DFRD excluded; strictly 5-fold subject-disjoint `GroupKFold(5)` on `RDF-232`.
+- **Step 1 Flip Forensics (`d1_flip_forensics.py`, `98.60 s`):** **`88.0%–96.5%`** of raw `v16` flips lie in `lips_philtrum` (inner-oral slit shear); legacy pullback threw away **`49.1%–77.6%`** normal energy and inflated `S2b` lip bias `+0.8528 → +3.4413 mm`.
+- **Step 2 Coupled Orifice Kinematics (`d1_coupled_orifice_basis.py`, `79.06 s`):** Row-stochastic `C_orifice` (`20` oral + `28` eye verts, `row_sum_err = 5.96e-8`) + `0.15 mm` inter-lip clamp improved every stage: `S2a` `3.5608 → 3.5066 mm` (Nose `1.7131`), **`S2b` `3.4494 → 3.3522 mm` (`-0.0972 mm`, lipBias `+0.4614 mm`)**, **`S2c` `3.4496 → 3.3631 mm` (`-0.0865 mm`, lipBias `+0.7960 mm`)**, raw flips down **`19.4%–23.7%`**.
+- **Step 3 Tangent-Plane SD Untangler & Stage-3 Restack (`d1_tangent_untangler.py`, `110.72 s`):**
+  - **NEW ALL-TIME `RDF-232` OOF RECORD: `D1_S3_H1_GrazingContour = 3.4908 mm`** (**`-0.1983 mm [-0.2411, -0.1556]`** vs `v16-Direct 3.6891 mm`, **`-0.2662 mm`** vs `FTR2 3.7571 mm`, **`-0.6198 mm`** vs `v15-safe 4.1106 mm`, **`0/0/0` post-FP16 feasible flips**, `72.91%` normal retention, `2.922%` fallback tris, `has_rgb=0 = 0.000000 mm`).
+  - Also `WIN`: `D1_S3_FullFace_MicroNormal = 3.5038 mm` (`HarshLight = 0.0681 mm`, `0/0/0`), `D1_S3_Joint_FullFace_H1 = 3.4945 mm` (`0/0/0`). Nose `87v` trade-off logged honestly (`D1_S2a 1.7145 mm` vs Champion `2.0390 mm`).
+- **Step 4 TypeScript Port (`src/research/d1TangentGuard.ts` + test):** Zero dependencies, zero RNG, **`maxDiffMm = 0.000e+0 mm`** bit-exact parity across 20 golden subjects, **`0/0/0` post-FP16 flips**, **`medianMs = 0.560 ms/case`** (`< 1.0 ms` budget), `vitest` **`2/2 passed (52 ms)`**, `typecheck` **`0` errors**.

@@ -1,0 +1,1085 @@
+{
+  "created_utc": "2027-01-01T08:55:19.045913+00:00",
+  "elapsed_s": 98.6,
+  "device": "cuda",
+  "ref_sanity": {
+    "b0_vs_tmpl": 193,
+    "b0_vs_s1": 103,
+    "s1_vs_tmpl": 268,
+    "v15_safe_vs_all": [
+      27,
+      139,
+      109
+    ]
+  },
+  "models": [
+    {
+      "name": "Stage-2a_Raw_H0_H4_OpenLip",
+      "raw_5023_mm": 3.5608,
+      "guarded_5023_mm": 3.8299,
+      "guard_penalty_mm": 0.2691,
+      "subjects_with_flips": 232,
+      "subjects_total": 232,
+      "total_unique_flip_tri_subjects": 14820,
+      "flips_by_ref": {
+        "template": 13906,
+        "stage1": 11615,
+        "b0": 12330
+      },
+      "flips_by_region_unique_tri": {
+        "lips_philtrum": 13636,
+        "orbits_eyes": 5,
+        "alar_wings": 904,
+        "nasal_tip": 67,
+        "other": 208
+      },
+      "flips_by_ref_and_region": {
+        "template": {
+          "lips_philtrum": 12868,
+          "orbits_eyes": 5,
+          "alar_wings": 801,
+          "nasal_tip": 46,
+          "other": 186
+        },
+        "stage1": {
+          "lips_philtrum": 10654,
+          "orbits_eyes": 4,
+          "alar_wings": 730,
+          "nasal_tip": 56,
+          "other": 171
+        },
+        "b0": {
+          "lips_philtrum": 11381,
+          "orbits_eyes": 4,
+          "alar_wings": 703,
+          "nasal_tip": 60,
+          "other": 182
+        }
+      },
+      "pullback_energy_split": {
+        "total_norm_mm": 439.127,
+        "normal_energy_pct": 60.66,
+        "tangent_energy_pct": 39.34
+      },
+      "lips_philtrum_signed_bias_mm": {
+        "raw": 2.0322,
+        "guarded": 3.8326
+      },
+      "top_15_flipping_triangles": [
+        {
+          "tri": 369,
+          "verts": [
+            183,
+            42,
+            184
+          ],
+          "region": "lips_philtrum",
+          "subjects": 209
+        },
+        {
+          "tri": 335,
+          "verts": [
+            76,
+            77,
+            62
+          ],
+          "region": "lips_philtrum",
+          "subjects": 208
+        },
+        {
+          "tri": 334,
+          "verts": [
+            306,
+            292,
+            307
+          ],
+          "region": "lips_philtrum",
+          "subjects": 206
+        },
+        {
+          "tri": 699,
+          "verts": [
+            184,
+            76,
+            183
+          ],
+          "region": "lips_philtrum",
+          "subjects": 206
+        },
+        {
+          "tri": 368,
+          "verts": [
+            407,
+            408,
+            272
+          ],
+          "region": "lips_philtrum",
+          "subjects": 204
+        },
+        {
+          "tri": 701,
+          "verts": [
+            62,
+            183,
+            76
+          ],
+          "region": "lips_philtrum",
+          "subjects": 204
+        },
+        {
+          "tri": 440,
+          "verts": [
+            319,
+            318,
+            403
+          ],
+          "region": "lips_philtrum",
+          "subjects": 202
+        },
+        {
+          "tri": 448,
+          "verts": [
+            319,
+            325,
+            318
+          ],
+          "region": "lips_philtrum",
+          "subjects": 199
+        },
+        {
+          "tri": 700,
+          "verts": [
+            292,
+            306,
+            407
+          ],
+          "region": "lips_philtrum",
+          "subjects": 197
+        },
+        {
+          "tri": 698,
+          "verts": [
+            408,
+            407,
+            306
+          ],
+          "region": "lips_philtrum",
+          "subjects": 194
+        },
+        {
+          "tri": 125,
+          "verts": [
+            146,
+            91,
+            77
+          ],
+          "region": "lips_philtrum",
+          "subjects": 187
+        },
+        {
+          "tri": 124,
+          "verts": [
+            375,
+            307,
+            321
+          ],
+          "region": "lips_philtrum",
+          "subjects": 185
+        },
+        {
+          "tri": 141,
+          "verts": [
+            90,
+            91,
+            180
+          ],
+          "region": "lips_philtrum",
+          "subjects": 184
+        },
+        {
+          "tri": 423,
+          "verts": [
+            15,
+            14,
+            86
+          ],
+          "region": "lips_philtrum",
+          "subjects": 182
+        },
+        {
+          "tri": 441,
+          "verts": [
+            89,
+            179,
+            88
+          ],
+          "region": "lips_philtrum",
+          "subjects": 181
+        }
+      ],
+      "top_15_flipping_vertices": [
+        {
+          "vert": 76,
+          "flip_hits": 1132
+        },
+        {
+          "vert": 77,
+          "flip_hits": 1011
+        },
+        {
+          "vert": 179,
+          "flip_hits": 991
+        },
+        {
+          "vert": 96,
+          "flip_hits": 973
+        },
+        {
+          "vert": 86,
+          "flip_hits": 972
+        },
+        {
+          "vert": 15,
+          "flip_hits": 953
+        },
+        {
+          "vert": 90,
+          "flip_hits": 951
+        },
+        {
+          "vert": 316,
+          "flip_hits": 925
+        },
+        {
+          "vert": 307,
+          "flip_hits": 920
+        },
+        {
+          "vert": 292,
+          "flip_hits": 913
+        },
+        {
+          "vert": 306,
+          "flip_hits": 911
+        },
+        {
+          "vert": 403,
+          "flip_hits": 909
+        },
+        {
+          "vert": 325,
+          "flip_hits": 904
+        },
+        {
+          "vert": 184,
+          "flip_hits": 904
+        },
+        {
+          "vert": 180,
+          "flip_hits": 891
+        }
+      ]
+    },
+    {
+      "name": "Stage-2b_Raw_Spectral80_MultiEnv",
+      "raw_5023_mm": 3.4494,
+      "guarded_5023_mm": 3.7877,
+      "guard_penalty_mm": 0.3383,
+      "subjects_with_flips": 232,
+      "subjects_total": 232,
+      "total_unique_flip_tri_subjects": 17340,
+      "flips_by_ref": {
+        "template": 16410,
+        "stage1": 13952,
+        "b0": 14723
+      },
+      "flips_by_region_unique_tri": {
+        "lips_philtrum": 15690,
+        "orbits_eyes": 22,
+        "alar_wings": 1149,
+        "nasal_tip": 162,
+        "other": 317
+      },
+      "flips_by_ref_and_region": {
+        "template": {
+          "lips_philtrum": 14989,
+          "orbits_eyes": 20,
+          "alar_wings": 1009,
+          "nasal_tip": 112,
+          "other": 280
+        },
+        "stage1": {
+          "lips_philtrum": 12595,
+          "orbits_eyes": 16,
+          "alar_wings": 939,
+          "nasal_tip": 147,
+          "other": 255
+        },
+        "b0": {
+          "lips_philtrum": 13372,
+          "orbits_eyes": 16,
+          "alar_wings": 916,
+          "nasal_tip": 146,
+          "other": 273
+        }
+      },
+      "pullback_energy_split": {
+        "total_norm_mm": 593.934,
+        "normal_energy_pct": 53.39,
+        "tangent_energy_pct": 46.61
+      },
+      "lips_philtrum_signed_bias_mm": {
+        "raw": 0.8528,
+        "guarded": 3.4413
+      },
+      "top_15_flipping_triangles": [
+        {
+          "tri": 369,
+          "verts": [
+            183,
+            42,
+            184
+          ],
+          "region": "lips_philtrum",
+          "subjects": 212
+        },
+        {
+          "tri": 440,
+          "verts": [
+            319,
+            318,
+            403
+          ],
+          "region": "lips_philtrum",
+          "subjects": 209
+        },
+        {
+          "tri": 335,
+          "verts": [
+            76,
+            77,
+            62
+          ],
+          "region": "lips_philtrum",
+          "subjects": 207
+        },
+        {
+          "tri": 368,
+          "verts": [
+            407,
+            408,
+            272
+          ],
+          "region": "lips_philtrum",
+          "subjects": 206
+        },
+        {
+          "tri": 441,
+          "verts": [
+            89,
+            179,
+            88
+          ],
+          "region": "lips_philtrum",
+          "subjects": 206
+        },
+        {
+          "tri": 448,
+          "verts": [
+            319,
+            325,
+            318
+          ],
+          "region": "lips_philtrum",
+          "subjects": 206
+        },
+        {
+          "tri": 699,
+          "verts": [
+            184,
+            76,
+            183
+          ],
+          "region": "lips_philtrum",
+          "subjects": 206
+        },
+        {
+          "tri": 449,
+          "verts": [
+            89,
+            88,
+            96
+          ],
+          "region": "lips_philtrum",
+          "subjects": 204
+        },
+        {
+          "tri": 334,
+          "verts": [
+            306,
+            292,
+            307
+          ],
+          "region": "lips_philtrum",
+          "subjects": 202
+        },
+        {
+          "tri": 422,
+          "verts": [
+            15,
+            316,
+            14
+          ],
+          "region": "lips_philtrum",
+          "subjects": 202
+        },
+        {
+          "tri": 423,
+          "verts": [
+            15,
+            14,
+            86
+          ],
+          "region": "lips_philtrum",
+          "subjects": 202
+        },
+        {
+          "tri": 701,
+          "verts": [
+            62,
+            183,
+            76
+          ],
+          "region": "lips_philtrum",
+          "subjects": 201
+        },
+        {
+          "tri": 698,
+          "verts": [
+            408,
+            407,
+            306
+          ],
+          "region": "lips_philtrum",
+          "subjects": 197
+        },
+        {
+          "tri": 700,
+          "verts": [
+            292,
+            306,
+            407
+          ],
+          "region": "lips_philtrum",
+          "subjects": 194
+        },
+        {
+          "tri": 141,
+          "verts": [
+            90,
+            91,
+            180
+          ],
+          "region": "lips_philtrum",
+          "subjects": 193
+        }
+      ],
+      "top_15_flipping_vertices": [
+        {
+          "vert": 179,
+          "flip_hits": 1156
+        },
+        {
+          "vert": 76,
+          "flip_hits": 1142
+        },
+        {
+          "vert": 86,
+          "flip_hits": 1073
+        },
+        {
+          "vert": 96,
+          "flip_hits": 1051
+        },
+        {
+          "vert": 403,
+          "flip_hits": 1048
+        },
+        {
+          "vert": 62,
+          "flip_hits": 1036
+        },
+        {
+          "vert": 77,
+          "flip_hits": 1034
+        },
+        {
+          "vert": 15,
+          "flip_hits": 1031
+        },
+        {
+          "vert": 316,
+          "flip_hits": 1028
+        },
+        {
+          "vert": 292,
+          "flip_hits": 992
+        },
+        {
+          "vert": 42,
+          "flip_hits": 984
+        },
+        {
+          "vert": 90,
+          "flip_hits": 982
+        },
+        {
+          "vert": 183,
+          "flip_hits": 960
+        },
+        {
+          "vert": 306,
+          "flip_hits": 942
+        },
+        {
+          "vert": 272,
+          "flip_hits": 931
+        }
+      ]
+    },
+    {
+      "name": "Stage-2c_Raw_Open96_F20_Neural",
+      "raw_5023_mm": 3.4496,
+      "guarded_5023_mm": 3.7693,
+      "guard_penalty_mm": 0.3198,
+      "subjects_with_flips": 232,
+      "subjects_total": 232,
+      "total_unique_flip_tri_subjects": 15510,
+      "flips_by_ref": {
+        "template": 14111,
+        "stage1": 11629,
+        "b0": 12428
+      },
+      "flips_by_region_unique_tri": {
+        "lips_philtrum": 13656,
+        "orbits_eyes": 64,
+        "alar_wings": 893,
+        "nasal_tip": 291,
+        "other": 606
+      },
+      "flips_by_ref_and_region": {
+        "template": {
+          "lips_philtrum": 12582,
+          "orbits_eyes": 59,
+          "alar_wings": 723,
+          "nasal_tip": 215,
+          "other": 532
+        },
+        "stage1": {
+          "lips_philtrum": 10117,
+          "orbits_eyes": 51,
+          "alar_wings": 733,
+          "nasal_tip": 273,
+          "other": 455
+        },
+        "b0": {
+          "lips_philtrum": 10875,
+          "orbits_eyes": 50,
+          "alar_wings": 717,
+          "nasal_tip": 274,
+          "other": 512
+        }
+      },
+      "pullback_energy_split": {
+        "total_norm_mm": 616.311,
+        "normal_energy_pct": 49.07,
+        "tangent_energy_pct": 50.93
+      },
+      "lips_philtrum_signed_bias_mm": {
+        "raw": 1.1864,
+        "guarded": 3.4054
+      },
+      "top_15_flipping_triangles": [
+        {
+          "tri": 424,
+          "verts": [
+            317,
+            14,
+            316
+          ],
+          "region": "lips_philtrum",
+          "subjects": 206
+        },
+        {
+          "tri": 422,
+          "verts": [
+            15,
+            316,
+            14
+          ],
+          "region": "lips_philtrum",
+          "subjects": 205
+        },
+        {
+          "tri": 675,
+          "verts": [
+            86,
+            87,
+            179
+          ],
+          "region": "lips_philtrum",
+          "subjects": 204
+        },
+        {
+          "tri": 441,
+          "verts": [
+            89,
+            179,
+            88
+          ],
+          "region": "lips_philtrum",
+          "subjects": 202
+        },
+        {
+          "tri": 423,
+          "verts": [
+            15,
+            14,
+            86
+          ],
+          "region": "lips_philtrum",
+          "subjects": 199
+        },
+        {
+          "tri": 425,
+          "verts": [
+            87,
+            86,
+            14
+          ],
+          "region": "lips_philtrum",
+          "subjects": 197
+        },
+        {
+          "tri": 674,
+          "verts": [
+            316,
+            403,
+            317
+          ],
+          "region": "lips_philtrum",
+          "subjects": 197
+        },
+        {
+          "tri": 447,
+          "verts": [
+            95,
+            96,
+            88
+          ],
+          "region": "lips_philtrum",
+          "subjects": 194
+        },
+        {
+          "tri": 368,
+          "verts": [
+            407,
+            408,
+            272
+          ],
+          "region": "lips_philtrum",
+          "subjects": 187
+        },
+        {
+          "tri": 440,
+          "verts": [
+            319,
+            318,
+            403
+          ],
+          "region": "lips_philtrum",
+          "subjects": 180
+        },
+        {
+          "tri": 335,
+          "verts": [
+            76,
+            77,
+            62
+          ],
+          "region": "lips_philtrum",
+          "subjects": 177
+        },
+        {
+          "tri": 67,
+          "verts": [
+            42,
+            183,
+            80
+          ],
+          "region": "lips_philtrum",
+          "subjects": 175
+        },
+        {
+          "tri": 449,
+          "verts": [
+            89,
+            88,
+            96
+          ],
+          "region": "lips_philtrum",
+          "subjects": 175
+        },
+        {
+          "tri": 125,
+          "verts": [
+            146,
+            91,
+            77
+          ],
+          "region": "lips_philtrum",
+          "subjects": 174
+        },
+        {
+          "tri": 369,
+          "verts": [
+            183,
+            42,
+            184
+          ],
+          "region": "lips_philtrum",
+          "subjects": 168
+        }
+      ],
+      "top_15_flipping_vertices": [
+        {
+          "vert": 179,
+          "flip_hits": 1097
+        },
+        {
+          "vert": 86,
+          "flip_hits": 1053
+        },
+        {
+          "vert": 316,
+          "flip_hits": 1017
+        },
+        {
+          "vert": 15,
+          "flip_hits": 968
+        },
+        {
+          "vert": 42,
+          "flip_hits": 948
+        },
+        {
+          "vert": 62,
+          "flip_hits": 941
+        },
+        {
+          "vert": 96,
+          "flip_hits": 938
+        },
+        {
+          "vert": 403,
+          "flip_hits": 911
+        },
+        {
+          "vert": 272,
+          "flip_hits": 871
+        },
+        {
+          "vert": 183,
+          "flip_hits": 849
+        },
+        {
+          "vert": 90,
+          "flip_hits": 838
+        },
+        {
+          "vert": 77,
+          "flip_hits": 811
+        },
+        {
+          "vert": 14,
+          "flip_hits": 808
+        },
+        {
+          "vert": 180,
+          "flip_hits": 800
+        },
+        {
+          "vert": 407,
+          "flip_hits": 749
+        }
+      ]
+    },
+    {
+      "name": "Stage-3_Joint_FullFace_H1_on_FTR2",
+      "raw_5023_mm": 3.5988,
+      "guarded_5023_mm": 3.6971,
+      "guard_penalty_mm": 0.0982,
+      "subjects_with_flips": 232,
+      "subjects_total": 232,
+      "total_unique_flip_tri_subjects": 10554,
+      "flips_by_ref": {
+        "template": 9379,
+        "stage1": 8819,
+        "b0": 9104
+      },
+      "flips_by_region_unique_tri": {
+        "lips_philtrum": 10185,
+        "orbits_eyes": 17,
+        "alar_wings": 109,
+        "nasal_tip": 14,
+        "other": 229
+      },
+      "flips_by_ref_and_region": {
+        "template": {
+          "lips_philtrum": 9084,
+          "orbits_eyes": 17,
+          "alar_wings": 78,
+          "nasal_tip": 6,
+          "other": 194
+        },
+        "stage1": {
+          "lips_philtrum": 8576,
+          "orbits_eyes": 12,
+          "alar_wings": 58,
+          "nasal_tip": 11,
+          "other": 162
+        },
+        "b0": {
+          "lips_philtrum": 8858,
+          "orbits_eyes": 14,
+          "alar_wings": 45,
+          "nasal_tip": 7,
+          "other": 180
+        }
+      },
+      "pullback_energy_split": {
+        "total_norm_mm": 186.358,
+        "normal_energy_pct": 77.57,
+        "tangent_energy_pct": 22.43
+      },
+      "lips_philtrum_signed_bias_mm": {
+        "raw": 2.2356,
+        "guarded": 2.9068
+      },
+      "top_15_flipping_triangles": [
+        {
+          "tri": 361,
+          "verts": [
+            42,
+            41,
+            74
+          ],
+          "region": "lips_philtrum",
+          "subjects": 211
+        },
+        {
+          "tri": 367,
+          "verts": [
+            74,
+            184,
+            42
+          ],
+          "region": "lips_philtrum",
+          "subjects": 208
+        },
+        {
+          "tri": 369,
+          "verts": [
+            183,
+            42,
+            184
+          ],
+          "region": "lips_philtrum",
+          "subjects": 208
+        },
+        {
+          "tri": 360,
+          "verts": [
+            272,
+            304,
+            271
+          ],
+          "region": "lips_philtrum",
+          "subjects": 204
+        },
+        {
+          "tri": 366,
+          "verts": [
+            304,
+            272,
+            408
+          ],
+          "region": "lips_philtrum",
+          "subjects": 204
+        },
+        {
+          "tri": 699,
+          "verts": [
+            184,
+            76,
+            183
+          ],
+          "region": "lips_philtrum",
+          "subjects": 204
+        },
+        {
+          "tri": 368,
+          "verts": [
+            407,
+            408,
+            272
+          ],
+          "region": "lips_philtrum",
+          "subjects": 197
+        },
+        {
+          "tri": 698,
+          "verts": [
+            408,
+            407,
+            306
+          ],
+          "region": "lips_philtrum",
+          "subjects": 191
+        },
+        {
+          "tri": 399,
+          "verts": [
+            180,
+            179,
+            90
+          ],
+          "region": "lips_philtrum",
+          "subjects": 174
+        },
+        {
+          "tri": 681,
+          "verts": [
+            179,
+            180,
+            86
+          ],
+          "region": "lips_philtrum",
+          "subjects": 173
+        },
+        {
+          "tri": 141,
+          "verts": [
+            90,
+            91,
+            180
+          ],
+          "region": "lips_philtrum",
+          "subjects": 169
+        },
+        {
+          "tri": 701,
+          "verts": [
+            62,
+            183,
+            76
+          ],
+          "region": "lips_philtrum",
+          "subjects": 167
+        },
+        {
+          "tri": 335,
+          "verts": [
+            76,
+            77,
+            62
+          ],
+          "region": "lips_philtrum",
+          "subjects": 163
+        },
+        {
+          "tri": 140,
+          "verts": [
+            320,
+            404,
+            321
+          ],
+          "region": "lips_philtrum",
+          "subjects": 157
+        },
+        {
+          "tri": 359,
+          "verts": [
+            73,
+            74,
+            41
+          ],
+          "region": "lips_philtrum",
+          "subjects": 157
+        }
+      ],
+      "top_15_flipping_vertices": [
+        {
+          "vert": 180,
+          "flip_hits": 845
+        },
+        {
+          "vert": 404,
+          "flip_hits": 815
+        },
+        {
+          "vert": 76,
+          "flip_hits": 808
+        },
+        {
+          "vert": 77,
+          "flip_hits": 798
+        },
+        {
+          "vert": 90,
+          "flip_hits": 750
+        },
+        {
+          "vert": 184,
+          "flip_hits": 715
+        },
+        {
+          "vert": 408,
+          "flip_hits": 659
+        },
+        {
+          "vert": 42,
+          "flip_hits": 635
+        },
+        {
+          "vert": 96,
+          "flip_hits": 634
+        },
+        {
+          "vert": 86,
+          "flip_hits": 631
+        },
+        {
+          "vert": 315,
+          "flip_hits": 629
+        },
+        {
+          "vert": 91,
+          "flip_hits": 625
+        },
+        {
+          "vert": 321,
+          "flip_hits": 619
+        },
+        {
+          "vert": 316,
+          "flip_hits": 613
+        },
+        {
+          "vert": 272,
+          "flip_hits": 612
+        }
+      ]
+    }
+  ]
+}
