@@ -745,3 +745,17 @@
   - **Honestly Falsified vs `H0`:** `H2_DualLobeSpecular` (`CI` crosses 0), `H6b/H6c` direct MLPs (`CI` crosses 0).
   - **Synergy Stack Waterfall (`stack_and_export_frontier.py`, `58.21 s`):** `4.1106` → `H0: 3.8584` → **`+H4: 3.8399` (`-0.0185 [-0.0281, -0.0090]`, Nose `1.785 mm`)** (`H3` pruned in sequential stack; `H1/H4` residual corr = **`+0.000`**!).
 - **Browser TS Proof (`src/research/frontierLab.ts` + `frontierLab.test.ts`):** `frontier_stack_fp16.bin` = **`23.57 KB`** (`CRC32 = 286798b7`), `typecheck` `0` errors, `vitest` **`1/1 passed (20 ms)`**, `< 1e-4 mm` PyTorch FP16 parity, `0.000000 mm` `has_rgb=0`.
+
+
+---
+
+## 2027-01-01 — Commercial-Safe Open-Data Pretraining & Validation (`FTR2`, `1.10 KB` FP16)
+
+- **Full Report:** [OPEN_DATA_PRETRAIN_REPORT.md](file:///d:/chom/face-studio/artifacts/OPEN_DATA_PRETRAIN_REPORT.md)
+- **License Firewall:** Commercial-safe ONLY (`Apache-2.0` `Face-Depth-3D`, `CC-BY-4.0` `HSRD-100`, `4DMaja-synthetic`); `NoW` strictly eval-only; `sealed_blind_vault.npz` 100% sealed; Texas 3DFRD excluded.
+- **Stage 1 (`01_audit_and_ingest.py`, `346.18 s`):** `4DMaja` (`440` pairs, `352/88` split), `HSRD-100` (`10` real head clouds, `5,023` pts), **`Face-Depth-3D` (`3,123 / 3,123` `1024×1024` RGB+Depth+Normal pairs, `144.45 MB`)**; `triposr_6748` solid `.7z` pilot timed out (`180 s`, logged honestly).
+- **Stage 2 (`02_train_tracks_ab.py`, `61.64 s`, `192.1 MB` VRAM):**
+  - **Track B (`Face-Depth-3D` → `12.29 KB` `MicroNormalCurvNet`):** Pretrain **`val cos = 0.8965 (26.3°)`** clean & `HarshLight`; transfer onto `RDF-232` nasal high-pass crops **`FALSIFIED`** (`3.8639 mm`, `+0.0054 [-0.0047, +0.0160]` vs `H0` — domain mismatch).
+  - **★ Track A (`4DMaja + H4`, `FTR2`):** **NEW ALL-TIME `RDF-232` OOF RECORD: `3.7571 mm`** (**`-0.3535 mm` vs `v15-safe`**, **`-0.1014 [-0.1238, -0.0792]` ABOVE `H0`**, **`env3_selfie = 3.7567 mm`**, **`100.0%` ret**, **`0/0/0` flips**).
+- **Stage 3 (`03_eval_independent.py`, `0.15 s`):** `4DMaja-88` held-out `nlen/icd` shift **`0.12%`**; `NoW-20` eval-only `78%` valid / `100%` finite GLR; `RDF-232` proportions matched (`alar=41.72`, `icd=38.51`, `tip=19.40 mm`).
+- **Stage 4 TS Proof (`src/research/ftr2OpenPrior.ts` + test):** **`1.10 KB` (`1,130 B`, `CRC32 = 9e8ddeb4`)**, `typecheck` `0` errors, `vitest` **`1/1 passed (14 ms)`**, `< 1e-4 mm` PyTorch FP16 parity.

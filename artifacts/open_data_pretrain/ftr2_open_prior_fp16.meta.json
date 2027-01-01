@@ -1,0 +1,60 @@
+{
+  "format": "ftr2-open-prior-fp16-v1",
+  "createdUtc": "2027-01-01T07:10:51.529571+00:00",
+  "binFile": "ftr2_open_prior_fp16.bin",
+  "binBytes": 1130,
+  "binKb": 1.1,
+  "crc32Hex": "9e8ddeb4",
+  "sha256": "b089a428edf8aeb38426955034cb666a50a1038233a2ff315cd7aacf956390e3",
+  "tensors": {
+    "h0_b_mean": {
+      "offset": 0,
+      "length": 468,
+      "shape": [
+        468
+      ],
+      "dtype": "float16"
+    },
+    "ta_mu": {
+      "offset": 936,
+      "length": 14,
+      "shape": [
+        14
+      ],
+      "dtype": "float16"
+    },
+    "ta_sd": {
+      "offset": 964,
+      "length": 14,
+      "shape": [
+        14
+      ],
+      "dtype": "float16"
+    },
+    "ta_W": {
+      "offset": 992,
+      "length": 56,
+      "shape": [
+        4,
+        14
+      ],
+      "dtype": "float16"
+    },
+    "ta_b": {
+      "offset": 1104,
+      "length": 4,
+      "shape": [
+        4
+      ],
+      "dtype": "float16"
+    },
+    "m4_priors": {
+      "offset": 1112,
+      "length": 2,
+      "shape": [
+        2
+      ],
+      "dtype": "float16"
+    }
+  }
+}

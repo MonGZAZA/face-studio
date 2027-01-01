@@ -1,0 +1,331 @@
+{
+  "created_utc": "2027-01-01T07:01:40.778631+00:00",
+  "elapsed_s": 346.18,
+  "license_firewall": "commercial-safe-only (Apache-2.0, CC0-1.0, CC-BY-4.0, MIT); NoW eval-only; sealed_blind_vault untouched; Texas 3DFRD excluded",
+  "m4dmaja": {
+    "n_objs": 440,
+    "n_valid_pairs": 440,
+    "n_train": 352,
+    "n_eval": 88,
+    "landmark_shape": [
+      440,
+      68,
+      2
+    ],
+    "samples": [
+      {
+        "name": "000001.obj",
+        "n_verts": 53215,
+        "n_faces": 105840,
+        "extent": [
+          1.8105,
+          2.0019,
+          1.3937
+        ],
+        "bounds_min": [
+          -0.8963,
+          -1.1434,
+          -0.0994
+        ],
+        "bounds_max": [
+          0.9142,
+          0.8586,
+          1.2943
+        ],
+        "n_landmarks_2d": 68
+      },
+      {
+        "name": "000002.obj",
+        "n_verts": 53215,
+        "n_faces": 105840,
+        "extent": [
+          1.8105,
+          2.0019,
+          1.3933
+        ],
+        "bounds_min": [
+          -0.8964,
+          -1.1434,
+          -0.0994
+        ],
+        "bounds_max": [
+          0.9141,
+          0.8586,
+          1.2939
+        ],
+        "n_landmarks_2d": 68
+      },
+      {
+        "name": "000003.obj",
+        "n_verts": 53215,
+        "n_faces": 105840,
+        "extent": [
+          1.8105,
+          2.0019,
+          1.393
+        ],
+        "bounds_min": [
+          -0.8963,
+          -1.1434,
+          -0.0994
+        ],
+        "bounds_max": [
+          0.9141,
+          0.8586,
+          1.2936
+        ],
+        "n_landmarks_2d": 68
+      },
+      {
+        "name": "000004.obj",
+        "n_verts": 53215,
+        "n_faces": 105840,
+        "extent": [
+          1.8104,
+          2.0019,
+          1.3935
+        ],
+        "bounds_min": [
+          -0.8963,
+          -1.1434,
+          -0.0994
+        ],
+        "bounds_max": [
+          0.9141,
+          0.8586,
+          1.2941
+        ],
+        "n_landmarks_2d": 68
+      },
+      {
+        "name": "000005.obj",
+        "n_verts": 53215,
+        "n_faces": 105840,
+        "extent": [
+          1.8105,
+          2.0019,
+          1.3937
+        ],
+        "bounds_min": [
+          -0.8964,
+          -1.1434,
+          -0.0994
+        ],
+        "bounds_max": [
+          0.9142,
+          0.8586,
+          1.2943
+        ],
+        "n_landmarks_2d": 68
+      }
+    ],
+    "elapsed_s": 4.78
+  },
+  "hsrd100": {
+    "n_scans": 10,
+    "saved": "artifacts/open_data_pretrain/hsrd100_heads.npz",
+    "details": [
+      {
+        "subject_id": "HSR0015",
+        "n_body_verts": 11127,
+        "n_body_faces": 10002,
+        "body_height_raw": 1.6862,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 1951,
+        "head_extent_cm": [
+          32.41,
+          30.33,
+          26.98
+        ]
+      },
+      {
+        "subject_id": "HSR0023",
+        "n_body_verts": 10316,
+        "n_body_faces": 9998,
+        "body_height_raw": 1.6697,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 1682,
+        "head_extent_cm": [
+          31.59,
+          24.44,
+          26.54
+        ]
+      },
+      {
+        "subject_id": "HSR0027",
+        "n_body_verts": 10628,
+        "n_body_faces": 10000,
+        "body_height_raw": 1.6699,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 2901,
+        "head_extent_cm": [
+          27.28,
+          32.04,
+          26.71
+        ]
+      },
+      {
+        "subject_id": "HSR0028",
+        "n_body_verts": 10693,
+        "n_body_faces": 10012,
+        "body_height_raw": 1.6856,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 1063,
+        "head_extent_cm": [
+          23.19,
+          24.35,
+          26.94
+        ]
+      },
+      {
+        "subject_id": "HSR0040",
+        "n_body_verts": 10609,
+        "n_body_faces": 9996,
+        "body_height_raw": 1.8685,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 2149,
+        "head_extent_cm": [
+          45.92,
+          30.94,
+          29.88
+        ]
+      },
+      {
+        "subject_id": "HSR0042",
+        "n_body_verts": 10035,
+        "n_body_faces": 10010,
+        "body_height_raw": 1.8375,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 1638,
+        "head_extent_cm": [
+          26.22,
+          28.56,
+          29.39
+        ]
+      },
+      {
+        "subject_id": "HSR0081",
+        "n_body_verts": 10487,
+        "n_body_faces": 10000,
+        "body_height_raw": 1.7847,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 1936,
+        "head_extent_cm": [
+          28.41,
+          29.13,
+          28.52
+        ]
+      },
+      {
+        "subject_id": "HSR0102",
+        "n_body_verts": 12272,
+        "n_body_faces": 10016,
+        "body_height_raw": 1.7083,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 5201,
+        "head_extent_cm": [
+          39.05,
+          31.82,
+          27.32
+        ]
+      },
+      {
+        "subject_id": "HSR0112",
+        "n_body_verts": 11304,
+        "n_body_faces": 10002,
+        "body_height_raw": 1.6697,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 3232,
+        "head_extent_cm": [
+          44.55,
+          45.52,
+          26.66
+        ]
+      },
+      {
+        "subject_id": "HSR0161",
+        "n_body_verts": 10229,
+        "n_body_faces": 10002,
+        "body_height_raw": 1.7878,
+        "up_axis": 2,
+        "scale_to_cm": 100.0,
+        "n_head_verts": 2004,
+        "head_extent_cm": [
+          36.8,
+          30.82,
+          28.59
+        ]
+      }
+    ],
+    "elapsed_s": 0.55
+  },
+  "face_depth_3d": {
+    "total_ingested": 3123,
+    "cache_path": "d:\\chom\\face-studio\\artifacts\\open_data_pretrain\\face_depth_3d_cache.npz",
+    "cache_mb": 144.45,
+    "per_dataset": {
+      "face_depth_3d_apache2": {
+        "rows_ingested": 1252,
+        "rows_skipped": 0,
+        "sample_dims": {
+          "rgb": [
+            1024,
+            1024
+          ],
+          "depth": [
+            1024,
+            1024
+          ],
+          "depth_mode": "RGB"
+        }
+      },
+      "male_face_depth_3d_apache2": {
+        "rows_ingested": 905,
+        "rows_skipped": 0,
+        "sample_dims": {
+          "rgb": [
+            1024,
+            1024
+          ],
+          "depth": [
+            1024,
+            1024
+          ],
+          "depth_mode": "RGB"
+        }
+      },
+      "female_face_depth_3d_apache2": {
+        "rows_ingested": 966,
+        "rows_skipped": 0,
+        "sample_dims": {
+          "rgb": [
+            1024,
+            1024
+          ],
+          "depth": [
+            1024,
+            1024
+          ],
+          "depth_mode": "RGB"
+        }
+      }
+    },
+    "elapsed_s": 160.63
+  },
+  "triposr_6748_pilot": {
+    "total_ply_in_archive": 6747,
+    "pilot_extract_ok": false,
+    "n_pilot_loaded": 0,
+    "sample_meshes": [],
+    "elapsed_s": 180.11
+  }
+}

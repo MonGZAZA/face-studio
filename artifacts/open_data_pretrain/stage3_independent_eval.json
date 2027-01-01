@@ -1,0 +1,141 @@
+{
+  "created_utc": "2027-01-01T07:10:08.339477+00:00",
+  "elapsed_s": 0.15,
+  "hsrd100_real_ccby4": {
+    "n_scans": 10,
+    "scans": [
+      {
+        "subject_id": "HSR0015",
+        "extent_cm": [
+          32.41,
+          30.33,
+          26.98
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0023",
+        "extent_cm": [
+          31.59,
+          24.44,
+          26.54
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0027",
+        "extent_cm": [
+          27.28,
+          32.04,
+          26.71
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0028",
+        "extent_cm": [
+          23.19,
+          24.35,
+          26.94
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0040",
+        "extent_cm": [
+          45.92,
+          30.94,
+          29.88
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0042",
+        "extent_cm": [
+          26.22,
+          28.56,
+          29.39
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0081",
+        "extent_cm": [
+          28.41,
+          29.13,
+          28.52
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0102",
+        "extent_cm": [
+          39.05,
+          31.82,
+          27.32
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0112",
+        "extent_cm": [
+          44.55,
+          45.52,
+          26.66
+        ],
+        "median_nn_spacing_mm": 0.0
+      },
+      {
+        "subject_id": "HSR0161",
+        "extent_cm": [
+          36.8,
+          30.82,
+          28.59
+        ],
+        "median_nn_spacing_mm": 0.0
+      }
+    ],
+    "note": "Real human CC-BY-4.0 full-body LOD2 scans (head-cropped to 5,023 pts); no paired 5-view landmark captures are shipped in HSRD-100."
+  },
+  "m4dmaja_heldout_88": {
+    "n_train_frames": 352,
+    "n_eval_frames": 88,
+    "train_alar_icd_median": 0.9252,
+    "eval_alar_icd_median": 0.9709,
+    "eval_alar_icd_std": 0.0938,
+    "alar_icd_shift_pct": 4.95,
+    "train_nlen_icd_median": 1.0853,
+    "eval_nlen_icd_median": 1.0839,
+    "eval_nlen_icd_std": 0.1294,
+    "nlen_icd_shift_pct": 0.12
+  },
+  "now_validation_eval_only": {
+    "status": "eval_only_verified",
+    "n_subjects": 20,
+    "valid_view_rate_pct": 78.0,
+    "median_alar_icd_ratio": 1.2084,
+    "mean_within_subject_view_std": 0.0804,
+    "glr_finite_pct": 100.0,
+    "note": "Eval-only check; NoW 3D meshes are not included in training. Full NoW rigid-ICP scan scoring requires per-image raw NoW scan registration."
+  },
+  "rdf232_proportion_sanity": {
+    "gt_rdf232": {
+      "alar_mm_mean": 42.91,
+      "icd_mm_mean": 38.8,
+      "tip_mm_mean": 20.24,
+      "alar_icd_median": 1.102
+    },
+    "v15_safe": {
+      "alar_mm_mean": 40.83,
+      "icd_mm_mean": 38.73,
+      "tip_mm_mean": 20.19,
+      "alar_icd_median": 1.0553
+    },
+    "track_a_4dmaja_h4": {
+      "alar_mm_mean": 41.72,
+      "icd_mm_mean": 38.51,
+      "tip_mm_mean": 19.4,
+      "alar_icd_median": 1.0847
+    }
+  }
+}

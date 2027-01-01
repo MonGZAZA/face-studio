@@ -1,0 +1,82 @@
+{
+  "created_utc": "2027-01-01T07:08:32.284298+00:00",
+  "elapsed_s": 61.64,
+  "device": "cuda",
+  "peak_vram_mb": 192.11,
+  "baselines": {
+    "v15_safe_5023_mm": 4.1106,
+    "h0_control_5023_mm": 3.8584,
+    "ftr1_h0_h4_5023_mm": 3.8399,
+    "h4_on_h0_5023_mm": 3.763
+  },
+  "track_b_pretrain_fd3d": {
+    "n_train": 2811,
+    "n_val": 312,
+    "params_fp16_kb": 12.29,
+    "val_normal_cosine_clean": 0.8965,
+    "val_normal_mae_deg_clean": 26.29,
+    "val_normal_cosine_harsh": 0.8965,
+    "val_normal_mae_deg_harsh": 26.3,
+    "elapsed_s": 16.97
+  },
+  "track_b_transfer_rdf232": {
+    "verdict": "FALSIFIED",
+    "scan5023_mm": 3.8639,
+    "delta_vs_v15_mm": -0.2467,
+    "delta_vs_h0_mm": 0.0054,
+    "ci95_vs_h0": [
+      -0.0047,
+      0.016
+    ],
+    "nose87_5023_mm": 1.764,
+    "tipSlope": 0.6541,
+    "harshlight_drift_mm": 0.0678,
+    "has_rgb0_drift_mm": 0.0,
+    "perm_s5_drift_mm": 0.0,
+    "guard_retention_pct": 92.45,
+    "flips": {
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0
+    }
+  },
+  "track_a_4dmaja_h4": {
+    "verdict": "WIN_ABOVE_H0",
+    "m4_ratio_prior": 0.9252,
+    "m4_aspect_prior": 1.0853,
+    "scan5023_mm": 3.7571,
+    "delta_vs_v15_mm": -0.3535,
+    "delta_vs_h0_mm": -0.1014,
+    "ci95_vs_h0": [
+      -0.1238,
+      -0.0792
+    ],
+    "nose87_5023_mm": 1.8279,
+    "tipSlope": 0.6456,
+    "env3_selfie_5023_mm": 3.7567,
+    "guard_retention_pct": 100.0,
+    "flips": {
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0
+    }
+  },
+  "joint_track_a_plus_b": {
+    "verdict": "NO_EXTRA_GAIN",
+    "scan5023_mm": 3.7885,
+    "delta_vs_h0_mm": -0.0699,
+    "delta_vs_track_a_mm": 0.0315,
+    "ci95_vs_track_a": [
+      0.0157,
+      0.0478
+    ],
+    "nose87_5023_mm": 1.7661,
+    "tipSlope": 0.6503,
+    "guard_retention_pct": 73.28,
+    "flips": {
+      "flips_vs_template": 0,
+      "flips_vs_stage1": 0,
+      "flips_vs_b0": 0
+    }
+  }
+}
