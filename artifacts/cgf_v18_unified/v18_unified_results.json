@@ -1,0 +1,343 @@
+{
+  "created_utc": "2027-01-01T10:17:28.809553+00:00",
+  "elapsed_s": 120.58,
+  "device": "cuda",
+  "baselines": {
+    "ftr2_5023_mm": 3.7571,
+    "v16_direct_5023_mm": 3.6891,
+    "d1_champ_5023_mm": 3.4908
+  },
+  "progressive_stages": [
+    {
+      "stage": "Stage 1: 6-Zone PoU Base + Lip-Debiased SafeRef",
+      "scan5023_mm": 3.4946,
+      "regional": {
+        "forehead_brow": {
+          "rms_mm": 5.3186,
+          "signed_bias_mm": -0.0197
+        },
+        "lips_philtrum": {
+          "rms_mm": 4.6968,
+          "signed_bias_mm": 2.3529
+        },
+        "chin_jaw": {
+          "rms_mm": 4.5936,
+          "signed_bias_mm": 0.2056
+        },
+        "cheeks_zygoma": {
+          "rms_mm": 3.4765,
+          "signed_bias_mm": -0.1663
+        },
+        "orbits_eyes": {
+          "rms_mm": 1.4451,
+          "signed_bias_mm": -0.11
+        },
+        "cache_nose": {
+          "rms_mm": 1.7155,
+          "signed_bias_mm": -0.1816
+        }
+      },
+      "flips": {
+        "template": 0,
+        "stage1": 0,
+        "b0": 1
+      },
+      "fallback_tri_pct": 4.079
+    },
+    {
+      "stage": "Stage 2: + D2 6,467-Head PoU Wavelets (K=128)",
+      "scan5023_mm": 3.4587,
+      "regional": {
+        "forehead_brow": {
+          "rms_mm": 5.1106,
+          "signed_bias_mm": -0.0126
+        },
+        "lips_philtrum": {
+          "rms_mm": 4.7141,
+          "signed_bias_mm": 2.3807
+        },
+        "chin_jaw": {
+          "rms_mm": 4.5564,
+          "signed_bias_mm": 0.0497
+        },
+        "cheeks_zygoma": {
+          "rms_mm": 3.4551,
+          "signed_bias_mm": -0.0712
+        },
+        "orbits_eyes": {
+          "rms_mm": 1.4418,
+          "signed_bias_mm": -0.0402
+        },
+        "cache_nose": {
+          "rms_mm": 1.7279,
+          "signed_bias_mm": -0.1795
+        }
+      },
+      "flips": {
+        "template": 1,
+        "stage1": 0,
+        "b0": 0
+      },
+      "fallback_tri_pct": 4.717,
+      "median_gcv_lambdas": {
+        "glob": 74.99,
+        "brow": 31.62,
+        "nose": 31.62,
+        "chin_jaw": 177.83,
+        "cheek": 31.62,
+        "lips": 100.0
+      }
+    },
+    {
+      "stage": "Stage 3: + D4 Dual-FOV + ZNCC + 4-Step BiNI",
+      "scan5023_mm": 3.4646,
+      "regional": {
+        "forehead_brow": {
+          "rms_mm": 5.0947,
+          "signed_bias_mm": 0.1138
+        },
+        "lips_philtrum": {
+          "rms_mm": 4.72,
+          "signed_bias_mm": 2.3075
+        },
+        "chin_jaw": {
+          "rms_mm": 4.5822,
+          "signed_bias_mm": -0.1801
+        },
+        "cheeks_zygoma": {
+          "rms_mm": 3.4794,
+          "signed_bias_mm": -0.0019
+        },
+        "orbits_eyes": {
+          "rms_mm": 1.4398,
+          "signed_bias_mm": -0.0444
+        },
+        "cache_nose": {
+          "rms_mm": 1.7289,
+          "signed_bias_mm": -0.1803
+        }
+      },
+      "flips": {
+        "template": 0,
+        "stage1": 0,
+        "b0": 0
+      },
+      "fallback_tri_pct": 5.01,
+      "harshlight_drift_mm": 0.028,
+      "eta_d4": 1.0
+    },
+    {
+      "stage": "Stage 4+5: + D5 Bayes Scale + Final D1 Guard",
+      "scan5023_mm": 3.4549,
+      "regional": {
+        "forehead_brow": {
+          "rms_mm": 5.0367,
+          "signed_bias_mm": 0.0399
+        },
+        "lips_philtrum": {
+          "rms_mm": 4.7029,
+          "signed_bias_mm": 2.2809
+        },
+        "chin_jaw": {
+          "rms_mm": 4.5688,
+          "signed_bias_mm": -0.2881
+        },
+        "cheeks_zygoma": {
+          "rms_mm": 3.4732,
+          "signed_bias_mm": -0.1501
+        },
+        "orbits_eyes": {
+          "rms_mm": 1.4422,
+          "signed_bias_mm": -0.0606
+        },
+        "cache_nose": {
+          "rms_mm": 1.743,
+          "signed_bias_mm": -0.3021
+        }
+      },
+      "flips": {
+        "template": 1,
+        "stage1": 0,
+        "b0": 0
+      },
+      "fallback_tri_pct": 5.017,
+      "q90_cov_pct": 89.22,
+      "ratio_drift": 3.1313139103872345e-07
+    }
+  ],
+  "final_metrics": {
+    "scan5023_mm": 3.4549,
+    "nose87_5023_mm": 1.743,
+    "tail10_whole_mm": 3.9762,
+    "tipSlope": 0.6593,
+    "delta_vs_v16_mm": -0.2341,
+    "ci95_vs_v16": [
+      -0.2636,
+      -0.2051
+    ],
+    "delta_vs_d1_mm": -0.0359,
+    "ci95_vs_d1": [
+      -0.0702,
+      -0.0028
+    ],
+    "delta_vs_ftr2_mm": -0.3021,
+    "ci95_vs_ftr2": [
+      -0.3393,
+      -0.2646
+    ],
+    "regional_heatmap": {
+      "forehead_brow": {
+        "rms_mm": 5.0367,
+        "signed_bias_mm": 0.0399
+      },
+      "lips_philtrum": {
+        "rms_mm": 4.7029,
+        "signed_bias_mm": 2.2809
+      },
+      "chin_jaw": {
+        "rms_mm": 4.5688,
+        "signed_bias_mm": -0.2881
+      },
+      "cheeks_zygoma": {
+        "rms_mm": 3.4732,
+        "signed_bias_mm": -0.1501
+      },
+      "orbits_eyes": {
+        "rms_mm": 1.4422,
+        "signed_bias_mm": -0.0606
+      },
+      "cache_nose": {
+        "rms_mm": 1.743,
+        "signed_bias_mm": -0.3021
+      }
+    },
+    "lips_philtrum_raw_bias_mm": 0.3193,
+    "lips_philtrum_guarded_bias_mm": 2.2809,
+    "harshlight_drift_mm": 0.028,
+    "has_rgb0_drift_mm": 0.0,
+    "q90_coverage_pct": 89.22,
+    "ratio_drift": 3.1313139103872345e-07,
+    "known_scale_err": 0.0,
+    "wild_phone_scale": {
+      "uncal_mape_pct": 5.954,
+      "iris_mape_pct": 9.056,
+      "allo_mape_pct": 2.254,
+      "bayes_bc_mape_pct": 2.343
+    },
+    "fallback_tri_pct": 5.017,
+    "post_fp16_flips": {
+      "template": 1,
+      "stage1": 0,
+      "b0": 0
+    }
+  },
+  "safe_ref_lip_bias": {
+    "before_mm": 3.268,
+    "after_mm": 2.8365,
+    "flips": {
+      "template": 0,
+      "stage1": 0,
+      "b0": 0
+    }
+  },
+  "learned_pou_weights": [
+    [
+      0.3499999940395355,
+      0.550000011920929,
+      0.10000000149011612
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.7199999690055847,
+      0.27000001072883606,
+      0.009999999776482582
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.44999998807907104,
+      0.5,
+      0.05000000074505806
+    ],
+    [
+      0.1600000113248825,
+      0.7899999618530273,
+      0.05000000074505806
+    ]
+  ],
+  "stress_matrix": {
+    "clean_5v": {
+      "v18_5023_mm": 3.4549,
+      "g_d3": 0.0,
+      "flips": "1/0/0"
+    },
+    "d3_gated_regimes": [
+      {
+        "suite": "clean_5v",
+        "scan5023_mm": 3.7646,
+        "mean_kappa": 0.0096,
+        "finite": true
+      },
+      {
+        "suite": "env_selfie_persp",
+        "scan5023_mm": 3.7096,
+        "mean_kappa": 0.0027,
+        "finite": true
+      },
+      {
+        "suite": "env_turntable_110",
+        "scan5023_mm": 3.7677,
+        "mean_kappa": 0.0093,
+        "finite": true
+      },
+      {
+        "suite": "env1_drop234_2v",
+        "scan5023_mm": 3.7852,
+        "mean_kappa": 0.0111,
+        "finite": true
+      },
+      {
+        "suite": "outlier_k1_corrupt",
+        "scan5023_mm": 3.7714,
+        "mean_kappa": 0.009,
+        "finite": true
+      },
+      {
+        "suite": "outlier_k2_corrupt",
+        "scan5023_mm": 3.776,
+        "mean_kappa": 0.0087,
+        "finite": true
+      }
+    ]
+  },
+  "eval_only": {
+    "4dmaja_88_heldout": 88,
+    "now_20_subjects": 20,
+    "now_20_finite_and_zero_rgb_drift": true
+  },
+  "export_meta": {
+    "bin_kb": 101.68,
+    "crc32": "179e1bcb",
+    "format": "V18U"
+  },
+  "gates": {
+    "beat_v16_direct_ci": true,
+    "beat_d1_champ_ci": true,
+    "cache_nose_le_1_725": false,
+    "forehead_brow_le_4_85": false,
+    "cheeks_zygoma_le_3_50": true,
+    "chin_jaw_le_4_45": false,
+    "lips_bias_lt_0_75": false,
+    "post_fp16_flips_0_0_0": false,
+    "harshlight_lt_0_05": true,
+    "q90_coverage_86_94": true,
+    "has_rgb0_drift_0": true
+  }
+}

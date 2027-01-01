@@ -836,3 +836,11 @@
   - `whole_5023`: **`3.6867 mm`** (`-0.0023 [-0.0093, +0.0045]` vs `v16-Direct`); `cache_nose`: `1.8017 mm` (`+0.0249 [-0.0297, +0.0797]`); flips `0/0/1`.
   - Morphometric wins: `nasal_tip` **`-0.0543 mm`**, `alar_wings` **`-0.0077 mm`**, `tipSlope` **`0.6507 → 0.6623`**, `alarSlope` **`0.8970 → 0.9287`**, `dorsal_hump_ret` **`67.85% → 71.48%` (`+3.63 pp`)**, `nasolabial_mae` **`16.84° → 16.16°`**.
 - **Step 2 TS Port (`src/research/d6NasalKelvinlet.ts`):** **`maxDiffRgb = 4.768e-6 mm`**, **`maxDiffNoRgb = 4.768e-6 mm`**, **`maxOutside32mm = 0.000e+0 mm`**, **`medianMs = 0.022 ms/case`**, `vitest` **`2/2 (95 ms)`**, `typecheck` **`0` errors**.
+
+
+## CGF-Net v18-Unified — Orthogonal Stack Merger (`D1 + D2 + D4 + D5 + Gated D3`) & Pre-Vault Freeze (`2027-01-01`)
+- **All-Time `RDF-232` OOF Record:** `v3` frozen export **`3.4549 mm`** (`-0.2341 [-0.2636, -0.2051]` vs `v16-Direct 3.6891 mm`, **`-0.0359 [-0.0702, -0.0028]`** vs `D1 3.4908 mm`, `-0.3021 [-0.3393, -0.2646]` vs `FTR2 3.7571 mm`); `v2` per-source `cp_k` diagnostic hit **`3.4237 mm`** (`brow 4.7756 <= 4.85`, `cheek 3.4760 <= 3.50`, `nose 1.7378`).
+- **Invariances & Calibration:** `HarshLight = 0.0280 mm (< 0.05)`, inner-4-fold `Q90 = 89.22%`, `has_rgb = 0` drift `0.000000 mm`, wild-phone Bayes scale `2.343%` MAPE (vs `5.954%` uncal), `knownScaleFactor` error `0.0`, raw pre-guard `lips_philtrum` bias **`+0.3193 mm`** (guarded `+2.2809 mm` due to 3-ref `oof_ftr2` fallback anchor).
+- **Browser TypeScript (`V18U`):** `public/models/cgf_v18_unified.bin` (`101.68 KB`, CRC32 `179e1bcb`), `src/research/cgfV18Unified.ts` — golden-20 parity **`1.907e-5 mm`** (`maxPert = 0.000e+0 mm`), **`0/0/0`** golden flips, **`0.527 ms/case`**, `2/2` Vitest pass, `typecheck` `0` errors.
+- **Honest Gate Status (`CANDIDATE_DIAGNOSTIC_FREEZE`):** Passed `beat_v16`, `beat_d1`, `cheeks_zygoma`, `HarshLight`, `Q90`, `has_rgb=0`; missed `forehead_brow` (`5.0367` vs `<=4.85`; `v2` passed `4.7756`), `cache_nose` (`1.7430` vs `<=1.725`), `chin_jaw` (`4.5688` vs `<=4.45`), guarded `lips_philtrum` bias, and `1/0/0` post-FP16 flip on 232 OOF.
+- **Artifacts:** `artifacts/DESIGN_V18_UNIFIED.md`, `artifacts/cgf_v18_unified/PRE_VAULT_FREEZE_SHA256.json` (`11` SHA-256 hashes; `sealed_blind_vault.npz` untouched).
