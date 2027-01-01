@@ -1,0 +1,52 @@
+{
+  "created_utc": "2027-01-01T09:48:00.962910+00:00",
+  "elapsed_s": 41.86,
+  "device": "cuda",
+  "export_meta": {
+    "bin_kb": 35.8,
+    "crc32": "e506c519",
+    "d_photo": 70
+  },
+  "baselines": {
+    "v16_direct_5023_mm": 3.6891,
+    "ftr2_5023_mm": 3.7571
+  },
+  "clean_oof": {
+    "scan5023_mm": 3.6438,
+    "delta_vs_ftr2_mm": -0.1132,
+    "ci95_vs_ftr2": [
+      -0.1322,
+      -0.0942
+    ],
+    "delta_vs_v16_mm": -0.0452,
+    "ci95_vs_v16": [
+      -0.0537,
+      -0.0368
+    ],
+    "forehead_brow_delta_vs_ftr2_mm": -0.074,
+    "forehead_brow_ci95": [
+      -0.0928,
+      -0.0548
+    ],
+    "cache_nose_delta_vs_ftr2_mm": -0.0526,
+    "cache_nose_ci95": [
+      -0.0875,
+      -0.0175
+    ],
+    "nose87_5023_mm": 1.7752,
+    "tail10_whole_mm": 4.1164,
+    "tipSlope": 0.6472,
+    "harshlight_drift_mm": 0.0415,
+    "has_rgb0_drift_mm": 0.0,
+    "fallback_tri_pct": 3.348,
+    "post_fp16_flips": {
+      "template": 0,
+      "stage1": 0,
+      "b0": 0
+    }
+  },
+  "eval_only_now_20": {
+    "has_rgb0_fallback_drift_mm": 0.0,
+    "status": "verified_zero_drift"
+  }
+}

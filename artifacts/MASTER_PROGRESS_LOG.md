@@ -806,3 +806,13 @@
   - Clean `RDF-232` OOF: `3.7439 mm` (`+0.0548 mm [+0.0372, +0.0733]` vs `v16-Direct`; not promoted over `v16`/`D1` on clean studio).
   - Stress immunity: **`env_selfie_persp` `3.7096 mm` (`-0.0550 mm` gain)**, `env_turntable_110` `+0.0031 mm`, `env1_drop234_2v` `+0.0206 mm`, **`outlier_k1` `+0.0068 mm`**, **`outlier_k2` `+0.0114 mm`**.
 - **Step 2 Allocation-Free TS Port (`src/research/d3PerspVarProGlr.ts`):** Exact `U_j^T M_j U_j` factorization, **`maxDiffMm = 1.172e-6 mm`**, **`maxPermMm = 0.000e+0 mm`** across all `120` `S_5` permutations, **`medianMs = 4.538 ms/case`** (honest pure-JS single-thread FP64 vs `< 2.5 ms` stretch target), `vitest` **`2/2 (812 ms)`**, `typecheck` **`0` errors**.
+
+
+---
+
+## 2027-01-01 — Mission D4: Dual-FOV Photometric Normal Distillation + ZNCC & 4-Step Mesh BiNI (`3.6438 mm`, `35.80 KB` FP16, `0.0415 mm` HarshLight)
+
+- **Full Report:** [DESIGN_4_DUALFOV_BINI5023.md](file:///d:/chom/face-studio/artifacts/DESIGN_4_DUALFOV_BINI5023.md)
+- **Step 1 Dual-FOV Student (`d4_train_dualfov_normal_net.py`, `23.49 s`):** **`5.67 KB` FP16** (`2,905` params `< 24 KB`), Global val cos **`0.8910` clean / `0.8911` HarshLight**, Foveated val cos **`0.9488` clean / `0.9493` HarshLight**, crease MAE **`0.1949`**.
+- **Step 2 ZNCC Ray Sweep & 4-Step Mesh BiNI (`d4_bini_5023_solver.py`, `41.86 s`):** **`3.6438 mm`** (`-0.0452 mm [-0.0537, -0.0368]` vs `v16-Direct`; **`-0.1132 mm [-0.1322, -0.0942]`** vs `FTR2`; `forehead_brow` **`-0.0740 mm [-0.0928, -0.0548]`**; `cache_nose` **`-0.0526 mm [-0.0875, -0.0175]`**), **`HarshLight = 0.0415 mm` (`< 0.05 mm`)**, **`has_rgb=0 = 0.000000 mm`**, **`0/0/0`** post-FP16 feasible flips, **`35.80 KB` `D4BN` FP16** (CRC32 `e506c519`).
+- **Step 3 TS Port (`src/research/d4DualFovBini.ts`):** **`maxDiffRgb = 9.537e-6 mm`**, **`maxDiffNoRgb = 0.000e+0 mm`**, `S_5` 120-perm drift **`4.470e-8`**, **`medianMs = 0.074 ms/case`** (`< 5.5 ms`), `vitest` **`2/2 (98 ms)`**, `typecheck` **`0` errors**.
