@@ -1,0 +1,127 @@
+{
+  "format": "D6KV",
+  "version": 1,
+  "createdUtc": "2027-01-01T09:58:16.416190+00:00",
+  "binFile": "d6_nasal_kelvinlet.bin",
+  "binBytes": 5640,
+  "binKb": 5.51,
+  "crc32Hex": "b57edf86",
+  "poisson_nu": 0.42,
+  "radii_cm": [
+    0.45,
+    0.9
+  ],
+  "win_inner_cm": 2.2,
+  "win_outer_cm": 3.2,
+  "n_anchors": 9,
+  "anchor_idx": [
+    168,
+    6,
+    195,
+    1,
+    4,
+    19,
+    2,
+    129,
+    358
+  ],
+  "rdf232_oof_whole_mm": 3.6867,
+  "rdf232_oof_nose_mm": 1.8017,
+  "dual_ref_flips": "0/0/1",
+  "tensors": {
+    "anchor_pos": {
+      "offset": 0,
+      "length": 27,
+      "shape": [
+        9,
+        3
+      ],
+      "dtype": "float16",
+      "bytes": 54
+    },
+    "geo_mu": {
+      "offset": 54,
+      "length": 22,
+      "shape": [
+        22
+      ],
+      "dtype": "float16",
+      "bytes": 44
+    },
+    "geo_sd": {
+      "offset": 98,
+      "length": 22,
+      "shape": [
+        22
+      ],
+      "dtype": "float16",
+      "bytes": 44
+    },
+    "rgb_mu": {
+      "offset": 142,
+      "length": 4,
+      "shape": [
+        4
+      ],
+      "dtype": "float16",
+      "bytes": 8
+    },
+    "rgb_sd": {
+      "offset": 150,
+      "length": 4,
+      "shape": [
+        4
+      ],
+      "dtype": "float16",
+      "bytes": 8
+    },
+    "geo_fc1.weight": {
+      "offset": 158,
+      "length": 704,
+      "shape": [
+        32,
+        22
+      ],
+      "dtype": "float16",
+      "bytes": 1408
+    },
+    "geo_fc1.bias": {
+      "offset": 1566,
+      "length": 32,
+      "shape": [
+        32
+      ],
+      "dtype": "float16",
+      "bytes": 64
+    },
+    "geo_fc2.weight": {
+      "offset": 1630,
+      "length": 1728,
+      "shape": [
+        54,
+        32
+      ],
+      "dtype": "float16",
+      "bytes": 3456
+    },
+    "geo_fc2.bias": {
+      "offset": 5086,
+      "length": 54,
+      "shape": [
+        54
+      ],
+      "dtype": "float16",
+      "bytes": 108
+    },
+    "rgb_fc.weight": {
+      "offset": 5194,
+      "length": 216,
+      "shape": [
+        54,
+        4
+      ],
+      "dtype": "float16",
+      "bytes": 432
+    }
+  }
+}

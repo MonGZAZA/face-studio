@@ -1,0 +1,62 @@
+{
+  "created_utc": "2027-01-01T09:57:09.486999+00:00",
+  "elapsed_s": 67.12,
+  "device": "cuda",
+  "export_meta": {
+    "bin_kb": 5.51,
+    "crc32": "b57edf86"
+  },
+  "max_outside_32mm_disp_mm": 0.0,
+  "fallback_tri_pct": 1.269,
+  "post_fp16_flips": {
+    "template": 0,
+    "stage1": 0,
+    "b0": 1
+  },
+  "v16_direct_scorecard": {
+    "whole_5023_mm": 3.6891,
+    "cache_nose_87v_mm": 1.7769,
+    "nasal_tip_mm": 2.0573,
+    "nasal_bridge_mm": 1.7063,
+    "columella_mm": 1.8912,
+    "alar_wings_mm": 1.4212,
+    "tipSlope": 0.6507,
+    "alarSlope": 0.897,
+    "dorsal_hump_ret_pct": 67.85,
+    "nasolabial_mae_deg": 16.84,
+    "nasofrontal_mae_deg": 6.31,
+    "tail10_nose_mm": 2.1045
+  },
+  "d6_kelvinlet_scorecard": {
+    "whole_5023_mm": 3.6867,
+    "cache_nose_87v_mm": 1.8017,
+    "nasal_tip_mm": 2.003,
+    "nasal_bridge_mm": 1.7256,
+    "columella_mm": 1.98,
+    "alar_wings_mm": 1.4135,
+    "tipSlope": 0.6623,
+    "alarSlope": 0.9287,
+    "dorsal_hump_ret_pct": 71.48,
+    "nasolabial_mae_deg": 16.16,
+    "nasofrontal_mae_deg": 6.62,
+    "tail10_nose_mm": 2.1214
+  },
+  "delta_whole_vs_v16_mm": -0.0023,
+  "ci95_whole_vs_v16": [
+    -0.0093,
+    0.0045
+  ],
+  "delta_nose_vs_v16_mm": 0.0249,
+  "ci95_nose_vs_v16": [
+    -0.0297,
+    0.0797
+  ],
+  "eval_only_4dmaja_88": {
+    "n_heldout": 88,
+    "status": "eval_only_checked"
+  },
+  "eval_only_now_20": {
+    "n_subjects": 20,
+    "status": "eval_only_checked"
+  }
+}

@@ -825,3 +825,14 @@
 - **Full Report:** [DESIGN_5_LIMBUS_ALLOMETRY_SCALE.md](file:///d:/chom/face-studio/artifacts/DESIGN_5_LIMBUS_ALLOMETRY_SCALE.md)
 - **Step 1 4-Channel Empirical-Bayes Scale (`d5_3d_limbus_allometry_scale.py`, `17.72 s`):** Studio `RDF-232` OOF **`3.6513 mm`** (**`-0.0378 mm [-0.0455, -0.0300]`** vs `v16-Direct`), inner-4-fold CV conformal **`Q90 = 88.36%`**, `ratioDrift = 2.96e-7`, `S_5` 120-perm drift **`0.000e+0`**, wild-phone sim (`g_studio=0`, `22–85 mm`): `uncal 5.957%`, `B(iris) 8.602%`, **`C(allo) 2.215%`**, `B+C Bayes 5.739%`, `knownScaleMm` override err `0.0`, **`0.13 KB` `D5SC` FP16** (CRC32 `ae7275d8`).
 - **Step 2 TS Port (`src/research/d5MetricScaleBayes.ts`):** **`maxDiffMm = 9.537e-6 mm`**, **`maxRatioDrift = 5.454e-8`**, **`maxPermDrift = 1.388e-17`**, **`medianMs = 0.005 ms/case`**, `vitest` **`2/2`**, `typecheck` **`0` errors**.
+
+
+---
+
+## 2027-01-01 — Mission D6: Analytic 3D Elastic Kelvinlet Nasal Sculptor (`5.51 KB` FP16, `0.000 mm` >32mm, `0.022 ms` TS)
+
+- **Full Report:** [DESIGN_6_NASAL_KELVINLETS.md](file:///d:/chom/face-studio/artifacts/DESIGN_6_NASAL_KELVINLETS.md)
+- **Step 1 Elastic Kelvinlet Sculptor (`d6_nasal_kelvinlet_sculptor.py`, `67.12 s`):** 9 canonical nasal sites × 2 radii (`4.5, 9.0 mm`, `nu = 0.42`), exact `0.000000 mm` outside `32 mm` radius, **`5.51 KB` `D6KV` FP16** (CRC32 `b57edf86`).
+  - `whole_5023`: **`3.6867 mm`** (`-0.0023 [-0.0093, +0.0045]` vs `v16-Direct`); `cache_nose`: `1.8017 mm` (`+0.0249 [-0.0297, +0.0797]`); flips `0/0/1`.
+  - Morphometric wins: `nasal_tip` **`-0.0543 mm`**, `alar_wings` **`-0.0077 mm`**, `tipSlope` **`0.6507 → 0.6623`**, `alarSlope` **`0.8970 → 0.9287`**, `dorsal_hump_ret` **`67.85% → 71.48%` (`+3.63 pp`)**, `nasolabial_mae` **`16.84° → 16.16°`**.
+- **Step 2 TS Port (`src/research/d6NasalKelvinlet.ts`):** **`maxDiffRgb = 4.768e-6 mm`**, **`maxDiffNoRgb = 4.768e-6 mm`**, **`maxOutside32mm = 0.000e+0 mm`**, **`medianMs = 0.022 ms/case`**, `vitest` **`2/2 (95 ms)`**, `typecheck` **`0` errors**.
